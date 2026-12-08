@@ -5370,9 +5370,10 @@ pub fn NSFileProviderItem::namespace_policy(
 /// that contentType is not available on iOS 13 and earlier, so typeIdentifier
 /// is required in order to target iOS 13 and earlier.
 ///
-/// Deprecated: iOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/fileprovider/nsfileprovideritemprotocol/typeidentifier
+#deprecated("Apple SDK: iOS 15.0, visionOS 1.0.")
 pub fn NSFileProviderItem::type_identifier(self : NSFileProviderItem) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -13917,9 +13918,10 @@ pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::item_for_identifier(
 ///
 /// Metadata contains NSURLNameKey, NSURLFileSizeKey, NSURLIsPackageKey.
 ///
-/// Deprecated: iOS 11.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use the corresponding method on NSFileProviderManager instead.
 ///
 /// Docs: https://developer.apple.com/documentation/fileprovider/nsfileproviderextension/writeplaceholder(at:withmetadata:)
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use the corresponding method on NSFileProviderManager instead.")
 pub fn NSFileProviderExtension::write_placeholder_at_url(
   placeholder_url : @Foundation.NSURL,
   with_metadata~ : @Foundation.NSDictionary,
@@ -13942,9 +13944,10 @@ pub fn NSFileProviderExtension::write_placeholder_at_url(
 /// performance. To write out a placeholder, use the writePlaceHolderAtURL: method
 /// above.
 ///
-/// Deprecated: iOS 11.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/fileprovider/nsfileproviderextension/placeholderurl(for:)
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0.")
 pub fn NSFileProviderExtension::placeholder_url_for_url(
   url : @Foundation.NSURL,
 ) -> @Foundation.NSURL {
@@ -13968,9 +13971,10 @@ pub fn NSFileProviderExtension::placeholder_url_for_url(
 /// documentStorageURL, you should pass this identifier to your file coordinator's
 /// setPurposeIdentifier: method.
 ///
-/// Deprecated: iOS 11.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/fileprovider/nsfileproviderextension/provideridentifier
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0.")
 pub fn NSFileProviderExtension::provider_identifier(
   self : NSFileProviderExtension,
 ) -> String {
@@ -13988,9 +13992,10 @@ pub fn NSFileProviderExtension::provider_identifier(
 /// storage URL is the folder "File Provider Storage" in the corresponding
 /// container.
 ///
-/// Deprecated: iOS 11.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/fileprovider/nsfileproviderextension/documentstorageurl
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0.")
 pub fn NSFileProviderExtension::document_storage_url(
   self : NSFileProviderExtension,
 ) -> @Foundation.NSURL {

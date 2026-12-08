@@ -608,6 +608,8 @@ pub extend MKMapItemDetailViewControllerDelegate with IsMKMapItemDetailViewContr
 }
 
 ///|
+/// Deprecated in the SDK: iOS 5.0.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoderdelegate
 pub struct MKReverseGeocoderDelegate(Object)
 
@@ -1479,6 +1481,8 @@ pub impl @Foundation.IsNSObject for MKMapItemIdentifier with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkplacemark
 pub struct MKPlacemark(Object)
 
@@ -6101,6 +6105,8 @@ pub impl @Foundation.IsNSObject for MKMarkerAnnotationView with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpinannotationview
 pub struct MKPinAnnotationView(Object)
 
@@ -9947,6 +9953,8 @@ pub impl @Foundation.IsNSObject for MKMapItemDetailViewController with fn as_nso
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0. Use MKOverlayRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview
 pub struct MKOverlayView(Object)
 
@@ -10311,6 +10319,8 @@ pub impl @Foundation.IsNSObject for MKMapFeatureAnnotation with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: iOS 5.0.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoder
 pub struct MKReverseGeocoder(Object)
 
@@ -10414,6 +10424,8 @@ pub impl @Foundation.IsNSObject for MKReverseGeocoder with fn as_nsobject(self) 
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview
 pub struct MKOverlayPathView(Object)
 
@@ -10573,6 +10585,8 @@ pub impl @Foundation.IsNSObject for MKOverlayPathView with fn as_nsobject(self) 
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0. Use MKPolygonRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpolygonview
 pub struct MKPolygonView(Object)
 
@@ -10740,6 +10754,8 @@ pub impl @Foundation.IsNSObject for MKPolygonView with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0. Use MKPolylineRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpolylineview
 pub struct MKPolylineView(Object)
 
@@ -10909,6 +10925,8 @@ pub impl @Foundation.IsNSObject for MKPolylineView with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0. Use MKCircleRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkcircleview
 pub struct MKCircleView(Object)
 
@@ -12233,9 +12251,10 @@ pub fn MKMapViewDelegate::map_view_did_deselect_annotation(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use -mapView:rendererForOverlay:.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkmapviewdelegate/mapview(_:viewfor:)-6j267
+#deprecated("Apple SDK: iOS 13.0. Use -mapView:rendererForOverlay:.")
 pub fn MKMapViewDelegate::map_view_view_for_overlay(
   self : MKMapViewDelegate,
   map_view : MKMapView,
@@ -12256,9 +12275,10 @@ pub fn MKMapViewDelegate::map_view_view_for_overlay(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use -mapView:didAddOverlayRenderers:.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkmapviewdelegate/mapview(_:didaddoverlayviews:)
+#deprecated("Apple SDK: iOS 13.0. Use -mapView:didAddOverlayRenderers:.")
 pub fn MKMapViewDelegate::map_view_did_add_overlay_views(
   self : MKMapViewDelegate,
   map_view : MKMapView,
@@ -13269,6 +13289,8 @@ pub fn MKMapItemDetailViewControllerDelegate::on_map_item_detail_view_controller
 }
 
 ///|
+/// Deprecated on iOS 5.0, watchOS 2.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoderdelegate/reversegeocoder:didfindplacemark:
 pub fn MKReverseGeocoderDelegate::reverse_geocoder_did_find_placemark(
   self : MKReverseGeocoderDelegate,
@@ -13284,6 +13306,8 @@ pub fn MKReverseGeocoderDelegate::reverse_geocoder_did_find_placemark(
 }
 
 ///|
+/// Deprecated on iOS 5.0, watchOS 2.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoderdelegate/reversegeocoder:didfailwitherror:
 pub fn MKReverseGeocoderDelegate::reverse_geocoder_did_fail_with_error(
   self : MKReverseGeocoderDelegate,
@@ -16954,7 +16978,10 @@ pub fn MKMapItemIdentifier::class_for_keyed_unarchiver() -> Class raise @Objc2Ru
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkplacemark/init(coordinate:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::init_with_coordinate(
   self : MKPlacemark,
   coordinate : @CoreLocation.CLLocationCoordinate2D,
@@ -16983,7 +17010,10 @@ extern "C" fn mkplacemark_initWithCoordinate_addressDictionary_(
 ) -> NullableObject = "objc2_MKPlacemark_initWithCoordinate_addressDictionary_"
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkplacemark/init(coordinate:addressdictionary:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::init_with_coordinate_address_dictionary(
   self : MKPlacemark,
   coordinate : @CoreLocation.CLLocationCoordinate2D,
@@ -17017,7 +17047,10 @@ extern "C" fn mkplacemark_initWithCoordinate_postalAddress_(
 ) -> NullableObject = "objc2_MKPlacemark_initWithCoordinate_postalAddress_"
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkplacemark/init(coordinate:postaladdress:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::init_with_coordinate_postal_address(
   self : MKPlacemark,
   coordinate : @CoreLocation.CLLocationCoordinate2D,
@@ -17037,7 +17070,10 @@ pub fn MKPlacemark::init_with_coordinate_postal_address(
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkplacemark/countrycode
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::country_code(self : MKPlacemark) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -17047,6 +17083,8 @@ pub fn MKPlacemark::country_code(self : MKPlacemark) -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17055,7 +17093,10 @@ pub fn MKPlacemark::supports_secure_coding() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/corelocation/clplacemark/init(placemark:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::init_with_placemark(
   self : MKPlacemark,
   placemark : @CoreLocation.CLPlacemark,
@@ -17074,7 +17115,10 @@ pub fn MKPlacemark::init_with_placemark(
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/corelocation/clplacemark/init
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::init(self : MKPlacemark) -> MKPlacemark {
   MKPlacemark::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17089,7 +17133,10 @@ pub fn MKPlacemark::init(self : MKPlacemark) -> MKPlacemark {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/corelocation/clplacemark/new
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::new() -> MKPlacemark {
   MKPlacemark::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17104,7 +17151,10 @@ pub fn MKPlacemark::new() -> MKPlacemark {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17113,7 +17163,10 @@ pub fn MKPlacemark::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17122,7 +17175,10 @@ pub fn MKPlacemark::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::alloc() -> MKPlacemark {
   MKPlacemark::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17137,7 +17193,10 @@ pub fn MKPlacemark::alloc() -> MKPlacemark {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17147,7 +17206,10 @@ pub fn MKPlacemark::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -17159,7 +17221,10 @@ pub fn MKPlacemark::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -17176,7 +17241,10 @@ pub fn MKPlacemark::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17186,7 +17254,10 @@ pub fn MKPlacemark::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17196,7 +17267,10 @@ pub fn MKPlacemark::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17206,7 +17280,10 @@ pub fn MKPlacemark::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17215,7 +17292,10 @@ pub fn MKPlacemark::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17224,7 +17304,10 @@ pub fn MKPlacemark::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17233,7 +17316,10 @@ pub fn MKPlacemark::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -17247,7 +17333,10 @@ pub fn MKPlacemark::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -17261,7 +17350,10 @@ pub fn MKPlacemark::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17270,7 +17362,10 @@ pub fn MKPlacemark::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17280,7 +17375,10 @@ pub fn MKPlacemark::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -17304,7 +17402,10 @@ pub fn MKPlacemark::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -17316,7 +17417,10 @@ pub fn MKPlacemark::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17325,7 +17429,10 @@ pub fn MKPlacemark::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17334,7 +17441,10 @@ pub fn MKPlacemark::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn[S : @Foundation.ToNSString] MKPlacemark::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -17354,7 +17464,10 @@ pub fn[S : @Foundation.ToNSString] MKPlacemark::key_paths_for_values_affecting_v
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn[S : @Foundation.ToNSString] MKPlacemark::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -17367,7 +17480,10 @@ pub fn[S : @Foundation.ToNSString] MKPlacemark::automatically_notifies_observers
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn[S : @Foundation.ToNSString] MKPlacemark::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -17385,7 +17501,10 @@ pub fn[S : @Foundation.ToNSString] MKPlacemark::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -17403,7 +17522,10 @@ pub fn MKPlacemark::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayO
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPlacemark"),
@@ -17415,6 +17537,7 @@ pub fn MKPlacemark::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MKPlacemark::alloc()` then `MKPlacemark::init_with_coordinate`.
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::new_with_coordinate(
   coordinate : @CoreLocation.CLLocationCoordinate2D,
 ) -> MKPlacemark {
@@ -17425,6 +17548,7 @@ pub fn MKPlacemark::new_with_coordinate(
 
 ///|
 /// `MKPlacemark::alloc()` then `MKPlacemark::init_with_coordinate_address_dictionary`.
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::new_with_coordinate_address_dictionary(
   coordinate : @CoreLocation.CLLocationCoordinate2D,
   address_dictionary? : @Foundation.NSDictionary,
@@ -17440,6 +17564,7 @@ pub fn MKPlacemark::new_with_coordinate_address_dictionary(
 
 ///|
 /// `MKPlacemark::alloc()` then `MKPlacemark::init_with_coordinate_postal_address`.
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::new_with_coordinate_postal_address(
   coordinate : @CoreLocation.CLLocationCoordinate2D,
   postal_address : @Contacts.CNPostalAddress,
@@ -17455,6 +17580,7 @@ pub fn MKPlacemark::new_with_coordinate_postal_address(
 
 ///|
 /// `MKPlacemark::alloc()` then `MKPlacemark::init_with_placemark`.
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems.")
 pub fn MKPlacemark::new_with_placemark(
   placemark : @CoreLocation.CLPlacemark,
 ) -> MKPlacemark {
@@ -17509,7 +17635,10 @@ pub fn MKMapItem::alternate_identifiers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use location, address and addressRepresentations instead.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkmapitem/placemark
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use location, address and addressRepresentations instead.")
 pub fn MKMapItem::placemark(self : MKMapItem) -> MKPlacemark {
   MKPlacemark::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17758,7 +17887,10 @@ pub fn MKMapItem::map_item_for_current_location() -> MKMapItem {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use init(location:address:).
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkmapitem/init(placemark:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use init(location:address:).")
 pub fn MKMapItem::init_with_placemark(
   self : MKMapItem,
   placemark : MKPlacemark,
@@ -18538,6 +18670,7 @@ pub async fn MKMapItem::open_maps_with_items_launch_options_from_scene_async(
 
 ///|
 /// `MKMapItem::alloc()` then `MKMapItem::init_with_placemark`.
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use init(location:address:).")
 pub fn MKMapItem::new_with_placemark(placemark : MKPlacemark) -> MKMapItem {
   MKMapItem::init_with_placemark(MKMapItem::alloc(), placemark)
 }
@@ -27943,9 +28076,10 @@ pub fn MKLocalSearchCompleter::set_region_priority(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0. Use resultTypes.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mklocalsearchcompleter/filtertype-swift.property
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0. Use resultTypes.")
 pub fn MKLocalSearchCompleter::filter_type(
   self : MKLocalSearchCompleter,
 ) -> MKSearchCompletionFilterType {
@@ -27959,9 +28093,10 @@ pub fn MKLocalSearchCompleter::filter_type(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0. Use resultTypes.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mklocalsearchcompleter/filtertype-swift.property
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0. Use resultTypes.")
 pub fn MKLocalSearchCompleter::set_filter_type(
   self : MKLocalSearchCompleter,
   value : MKSearchCompletionFilterType,
@@ -35105,9 +35240,10 @@ pub fn MKMapView::set_point_of_interest_filter(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0. Use pointOfInterestFilter.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkmapview/showspointsofinterest
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0. Use pointOfInterestFilter.")
 pub fn MKMapView::shows_points_of_interest(self : MKMapView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -35116,9 +35252,10 @@ pub fn MKMapView::shows_points_of_interest(self : MKMapView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0. Use pointOfInterestFilter.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkmapview/showspointsofinterest
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0. Use pointOfInterestFilter.")
 pub fn MKMapView::set_shows_points_of_interest(
   self : MKMapView,
   value : Bool,
@@ -35791,9 +35928,10 @@ pub fn MKMapView::set_selectable_map_features(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use -rendererForOverlay:.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkmapview/view(for:)-38z60
+#deprecated("Apple SDK: iOS 13.0. Use -rendererForOverlay:.")
 pub fn MKMapView::view_for_overlay(
   self : MKMapView,
   overlay : MKOverlay,
@@ -36489,9 +36627,10 @@ pub fn MKMapSnapshotOptions::set_point_of_interest_filter(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0. Use preferredConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkmapsnapshotter/options/showspointsofinterest
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0. Use preferredConfiguration.")
 pub fn MKMapSnapshotOptions::shows_points_of_interest(
   self : MKMapSnapshotOptions,
 ) -> Bool {
@@ -36502,9 +36641,10 @@ pub fn MKMapSnapshotOptions::shows_points_of_interest(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0. Use preferredConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkmapsnapshotter/options/showspointsofinterest
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0. Use preferredConfiguration.")
 pub fn MKMapSnapshotOptions::set_shows_points_of_interest(
   self : MKMapSnapshotOptions,
   value : Bool,
@@ -39501,6 +39641,8 @@ pub fn MKMarkerAnnotationView::new_with_frame(
 }
 
 ///|
+/// Deprecated on macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpinannotationview/redpincolor()
 pub fn MKPinAnnotationView::red_pin_color() -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -39516,6 +39658,8 @@ pub fn MKPinAnnotationView::red_pin_color() -> @Foundation.NSObject {
 }
 
 ///|
+/// Deprecated on macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpinannotationview/greenpincolor()
 pub fn MKPinAnnotationView::green_pin_color() -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -39531,6 +39675,8 @@ pub fn MKPinAnnotationView::green_pin_color() -> @Foundation.NSObject {
 }
 
 ///|
+/// Deprecated on macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpinannotationview/purplepincolor()
 pub fn MKPinAnnotationView::purple_pin_color() -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(
@@ -39546,6 +39692,8 @@ pub fn MKPinAnnotationView::purple_pin_color() -> @Foundation.NSObject {
 }
 
 ///|
+/// Deprecated on macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpinannotationview/pintintcolor
 pub fn MKPinAnnotationView::pin_tint_color(
   self : MKPinAnnotationView,
@@ -39562,6 +39710,8 @@ pub fn MKPinAnnotationView::pin_tint_color(
 }
 
 ///|
+/// Deprecated on macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpinannotationview/pintintcolor
 pub fn MKPinAnnotationView::set_pin_tint_color(
   self : MKPinAnnotationView,
@@ -39575,9 +39725,10 @@ pub fn MKPinAnnotationView::set_pin_tint_color(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpinannotationview/animatesdrop
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::animates_drop(self : MKPinAnnotationView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -39586,9 +39737,10 @@ pub fn MKPinAnnotationView::animates_drop(self : MKPinAnnotationView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpinannotationview/animatesdrop
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::set_animates_drop(
   self : MKPinAnnotationView,
   value : Bool,
@@ -39601,9 +39753,10 @@ pub fn MKPinAnnotationView::set_animates_drop(
 }
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, watchOS 2.0. Use pinTintColor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpinannotationview/pincolor
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, watchOS 2.0. Use pinTintColor instead.")
 pub fn MKPinAnnotationView::pin_color(
   self : MKPinAnnotationView,
 ) -> MKPinAnnotationColor {
@@ -39617,9 +39770,10 @@ pub fn MKPinAnnotationView::pin_color(
 }
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, watchOS 2.0. Use pinTintColor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpinannotationview/pincolor
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, watchOS 2.0. Use pinTintColor instead.")
 pub fn MKPinAnnotationView::set_pin_color(
   self : MKPinAnnotationView,
   value : MKPinAnnotationColor,
@@ -39632,7 +39786,8 @@ pub fn MKPinAnnotationView::set_pin_color(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MKPinAnnotationView::default_animation_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -39650,9 +39805,10 @@ pub fn[S : @Foundation.ToNSString] MKPinAnnotationView::default_animation_for_ke
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkannotationview/init(annotation:reuseidentifier:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::init_with_annotation(
   self : MKPinAnnotationView,
   annotation? : MKAnnotation,
@@ -39683,9 +39839,10 @@ pub fn MKPinAnnotationView::init_with_annotation(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkannotationview/init(coder:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::init_with_coder(
   self : MKPinAnnotationView,
   a_decoder : @Foundation.NSCoder,
@@ -39703,9 +39860,10 @@ pub fn MKPinAnnotationView::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(frame:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::init_with_frame(
   self : MKPinAnnotationView,
   frame_rect : @CoreFoundation.CGRect,
@@ -39727,9 +39885,10 @@ pub fn MKPinAnnotationView::init_with_frame(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/focusview
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::focus_view() -> @AppKit.NSView? {
   match
     @Objc2Runtime.msg_send_id(
@@ -39743,9 +39902,10 @@ pub fn MKPinAnnotationView::focus_view() -> @AppKit.NSView? {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultmenu
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::default_menu() -> @AppKit.NSMenu? {
   match
     @Objc2Runtime.msg_send_id(
@@ -39759,9 +39919,10 @@ pub fn MKPinAnnotationView::default_menu() -> @AppKit.NSMenu? {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/iscompatiblewithresponsivescrolling
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::is_compatible_with_responsive_scrolling() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -39770,9 +39931,10 @@ pub fn MKPinAnnotationView::is_compatible_with_responsive_scrolling() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultfocusringtype
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::default_focus_ring_type() -> @AppKit.NSFocusRingType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -39784,9 +39946,10 @@ pub fn MKPinAnnotationView::default_focus_ring_type() -> @AppKit.NSFocusRingType
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -39795,9 +39958,10 @@ pub fn MKPinAnnotationView::requires_constraint_based_layout() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::init(
   self : MKPinAnnotationView,
 ) -> MKPinAnnotationView {
@@ -39814,9 +39978,10 @@ pub fn MKPinAnnotationView::init(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -39834,9 +39999,10 @@ pub fn MKPinAnnotationView::restorable_state_key_paths() -> @Foundation.NSArrayO
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MKPinAnnotationView::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -39855,9 +40021,10 @@ pub fn[S : @Foundation.ToNSString] MKPinAnnotationView::allowed_classes_for_rest
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -39866,9 +40033,10 @@ pub fn MKPinAnnotationView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -39877,9 +40045,10 @@ pub fn MKPinAnnotationView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::new() -> MKPinAnnotationView {
   MKPinAnnotationView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -39894,9 +40063,10 @@ pub fn MKPinAnnotationView::new() -> MKPinAnnotationView {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::alloc() -> MKPinAnnotationView {
   MKPinAnnotationView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -39911,9 +40081,10 @@ pub fn MKPinAnnotationView::alloc() -> MKPinAnnotationView {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -39925,9 +40096,10 @@ pub fn MKPinAnnotationView::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -39939,9 +40111,10 @@ pub fn MKPinAnnotationView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -39958,9 +40131,10 @@ pub fn MKPinAnnotationView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -39970,9 +40144,10 @@ pub fn MKPinAnnotationView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -39982,9 +40157,10 @@ pub fn MKPinAnnotationView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -39994,9 +40170,10 @@ pub fn MKPinAnnotationView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -40005,9 +40182,10 @@ pub fn MKPinAnnotationView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -40016,9 +40194,10 @@ pub fn MKPinAnnotationView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -40027,9 +40206,10 @@ pub fn MKPinAnnotationView::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -40043,9 +40223,10 @@ pub fn MKPinAnnotationView::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -40059,9 +40240,10 @@ pub fn MKPinAnnotationView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -40070,9 +40252,10 @@ pub fn MKPinAnnotationView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -40082,9 +40265,10 @@ pub fn MKPinAnnotationView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -40108,9 +40292,10 @@ pub fn MKPinAnnotationView::cancel_previous_perform_requests_with_target_selecto
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -40122,9 +40307,10 @@ pub fn MKPinAnnotationView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -40133,9 +40319,10 @@ pub fn MKPinAnnotationView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -40144,9 +40331,10 @@ pub fn MKPinAnnotationView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MKPinAnnotationView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -40166,9 +40354,10 @@ pub fn[S : @Foundation.ToNSString] MKPinAnnotationView::key_paths_for_values_aff
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MKPinAnnotationView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -40181,9 +40370,10 @@ pub fn[S : @Foundation.ToNSString] MKPinAnnotationView::automatically_notifies_o
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MKPinAnnotationView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -40201,9 +40391,10 @@ pub fn[S : @Foundation.ToNSString] MKPinAnnotationView::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -40221,9 +40412,10 @@ pub fn MKPinAnnotationView::class_fallbacks_for_keyed_archiver() -> @Foundation.
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPinAnnotationView"),
@@ -40250,6 +40442,7 @@ pub fn MKPinAnnotationView::new_with_annotation(
 
 ///|
 /// `MKPinAnnotationView::alloc()` then `MKPinAnnotationView::init_with_coder`.
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::new_with_coder(
   a_decoder : @Foundation.NSCoder,
 ) -> MKPinAnnotationView? {
@@ -40260,6 +40453,7 @@ pub fn MKPinAnnotationView::new_with_coder(
 
 ///|
 /// `MKPinAnnotationView::alloc()` then `MKPinAnnotationView::init_with_frame`.
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MKPinAnnotationView::new_with_frame(
   frame_rect : @CoreFoundation.CGRect,
 ) -> MKPinAnnotationView {
@@ -53561,6 +53755,8 @@ pub fn MKMapItemDetailViewController::class_for_keyed_unarchiver() -> Class rais
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/initwithoverlay:
 pub fn MKOverlayView::init_with_overlay(
   self : MKOverlayView,
@@ -53580,6 +53776,8 @@ pub fn MKOverlayView::init_with_overlay(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/overlay
 pub fn MKOverlayView::overlay(self : MKOverlayView) -> MKOverlay? {
   match
@@ -53602,6 +53800,8 @@ extern "C" fn mkoverlayview_pointForMapPoint__pack(
 ) -> Double = "objc2_MKOverlayView_pointForMapPoint__pack"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/pointformappoint:
 pub fn MKOverlayView::point_for_map_point(
   self : MKOverlayView,
@@ -53624,6 +53824,8 @@ extern "C" fn mkoverlayview_mapPointForPoint__pack(
 ) -> Double = "objc2_MKOverlayView_mapPointForPoint__pack"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/mappointforpoint:
 pub fn MKOverlayView::map_point_for_point(
   self : MKOverlayView,
@@ -53648,6 +53850,8 @@ extern "C" fn mkoverlayview_rectForMapRect__pack(
 ) -> Double = "objc2_MKOverlayView_rectForMapRect__pack"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/rectformaprect:
 pub fn MKOverlayView::rect_for_map_rect(
   self : MKOverlayView,
@@ -53681,6 +53885,8 @@ extern "C" fn mkoverlayview_mapRectForRect__pack(
 ) -> Double = "objc2_MKOverlayView_mapRectForRect__pack"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/maprectforrect:
 pub fn MKOverlayView::map_rect_for_rect(
   self : MKOverlayView,
@@ -53713,6 +53919,8 @@ extern "C" fn mkoverlayview_canDrawMapRect_zoomScale_(
 ) -> Bool = "objc2_MKOverlayView_canDrawMapRect_zoomScale_"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/candrawmaprect:zoomscale:
 pub fn MKOverlayView::can_draw_map_rect(
   self : MKOverlayView,
@@ -53742,6 +53950,8 @@ extern "C" fn mkoverlayview_drawMapRect_zoomScale_inContext_(
 ) -> Unit = "objc2_MKOverlayView_drawMapRect_zoomScale_inContext_"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/drawmaprect:zoomscale:incontext:
 pub fn MKOverlayView::draw_map_rect(
   self : MKOverlayView,
@@ -53762,6 +53972,8 @@ pub fn MKOverlayView::draw_map_rect(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/setneedsdisplayinmaprect:
 pub fn MKOverlayView::set_needs_display_in_map_rect(
   self : MKOverlayView,
@@ -53789,6 +54001,8 @@ extern "C" fn mkoverlayview_setNeedsDisplayInMapRect_zoomScale_(
 ) -> Unit = "objc2_MKOverlayView_setNeedsDisplayInMapRect_zoomScale_"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/setneedsdisplayinmaprect:zoomscale:
 pub fn MKOverlayView::set_needs_display_in_map_rect_zoom_scale(
   self : MKOverlayView,
@@ -53806,7 +54020,8 @@ pub fn MKOverlayView::set_needs_display_in_map_rect_zoom_scale(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::appearance() -> MKOverlayView {
   MKOverlayView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -53821,7 +54036,8 @@ pub fn MKOverlayView::appearance() -> MKOverlayView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::appearance_when_contained_in_instances_of_classes(
   container_types : @Foundation.NSArray,
 ) -> MKOverlayView {
@@ -53841,7 +54057,8 @@ pub fn MKOverlayView::appearance_when_contained_in_instances_of_classes(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::appearance_for_trait_collection(
   trait_ : @UIKit.UITraitCollection,
 ) -> MKOverlayView {
@@ -53859,7 +54076,8 @@ pub fn MKOverlayView::appearance_for_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::appearance_for_trait_collection_when_contained_in_instances_of_classes(
   trait_ : @UIKit.UITraitCollection,
   container_types : @Foundation.NSArray,
@@ -53881,9 +54099,10 @@ pub fn MKOverlayView::appearance_for_trait_collection_when_contained_in_instance
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::layer_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -53892,9 +54111,10 @@ pub fn MKOverlayView::layer_class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::init_with_frame(
   self : MKOverlayView,
   frame : @CoreFoundation.CGRect,
@@ -53916,9 +54136,10 @@ pub fn MKOverlayView::init_with_frame(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(coder:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::init_with_coder(
   self : MKOverlayView,
   coder : @Foundation.NSCoder,
@@ -53936,9 +54157,10 @@ pub fn MKOverlayView::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::init(self : MKOverlayView) -> MKOverlayView {
   MKOverlayView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -53958,9 +54180,10 @@ extern "C" fn mkoverlayview_userInterfaceLayoutDirectionForSemanticContentAttrib
 ) -> Int64 = "objc2_MKOverlayView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::user_interface_layout_direction_for_semantic_content_attribute(
   attribute : @UIKit.UISemanticContentAttribute,
 ) -> @UIKit.UIUserInterfaceLayoutDirection {
@@ -53979,9 +54202,10 @@ extern "C" fn mkoverlayview_userInterfaceLayoutDirectionForSemanticContentAttrib
 ) -> Int64 = "objc2_MKOverlayView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
   semantic_content_attribute : @UIKit.UISemanticContentAttribute,
   layout_direction : @UIKit.UIUserInterfaceLayoutDirection,
@@ -53996,9 +54220,10 @@ pub fn MKOverlayView::user_interface_layout_direction_for_semantic_content_attri
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animations_enabled(enabled : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54008,9 +54233,10 @@ pub fn MKOverlayView::set_animations_enabled(enabled : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::are_animations_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54019,9 +54245,10 @@ pub fn MKOverlayView::are_animations_enabled() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::perform_without_animation(
   actions_without_animation : () -> Unit,
 ) -> Unit {
@@ -54044,9 +54271,10 @@ pub fn MKOverlayView::perform_without_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::inherited_animation_duration() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54055,9 +54283,10 @@ pub fn MKOverlayView::inherited_animation_duration() -> Double {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::animate_with_duration_delay(
   duration : Double,
   delay : Double,
@@ -54104,9 +54333,10 @@ pub fn MKOverlayView::animate_with_duration_delay_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::animate_with_duration_animations_completion(
   duration : Double,
   animations : () -> Unit,
@@ -54141,9 +54371,10 @@ pub fn MKOverlayView::animate_with_duration_animations_completion_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::animate_with_duration(
   duration : Double,
   animations~ : () -> Unit,
@@ -54172,9 +54403,10 @@ pub fn MKOverlayView::animate_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::animate_with_spring_duration(
   duration : Double,
   bounce~ : Double,
@@ -54233,9 +54465,10 @@ pub fn MKOverlayView::animate_with_spring_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::animate_with_duration_delay_using_spring_with_damping(
   duration : Double,
   delay : Double,
@@ -54294,9 +54527,10 @@ pub fn MKOverlayView::animate_with_duration_delay_using_spring_with_damping_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::transition_with_view(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -54343,9 +54577,10 @@ pub fn MKOverlayView::transition_with_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::transition_from_view(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -54392,9 +54627,10 @@ pub fn MKOverlayView::transition_from_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::perform_system_animation(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -54446,9 +54682,10 @@ pub fn MKOverlayView::perform_system_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::modify_animations_with_repeat_count(
   count : Double,
   autoreverses~ : Bool,
@@ -54483,9 +54720,10 @@ pub fn MKOverlayView::modify_animations_with_repeat_count_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::animate_keyframes_with_duration(
   duration : Double,
   delay~ : Double,
@@ -54532,9 +54770,10 @@ pub fn MKOverlayView::animate_keyframes_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::add_keyframe_with_relative_start_time(
   frame_start_time : Double,
   relative_duration~ : Double,
@@ -54571,9 +54810,10 @@ pub fn MKOverlayView::add_keyframe_with_relative_start_time_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54589,9 +54829,10 @@ extern "C" fn mkoverlayview_beginAnimations_context_(
 ) -> Unit = "objc2_MKOverlayView_beginAnimations_context_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -54608,9 +54849,10 @@ pub fn MKOverlayView::begin_animations(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54619,9 +54861,10 @@ pub fn MKOverlayView::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animation_delegate(
   delegate : @Foundation.NSObject?,
 ) -> Unit {
@@ -54644,9 +54887,10 @@ extern "C" fn mkoverlayview_setAnimationWillStartSelector_(
 ) -> Unit = "objc2_MKOverlayView_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animation_will_start_selector(
   selector : Sel?,
 ) -> Unit {
@@ -54662,9 +54906,10 @@ extern "C" fn mkoverlayview_setAnimationDidStopSelector_(
 ) -> Unit = "objc2_MKOverlayView_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
   mkoverlayview_setAnimationDidStopSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -54675,9 +54920,10 @@ pub fn MKOverlayView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
 extern "C" fn mkoverlayview_setAnimationDuration_(duration : Double) -> Unit = "objc2_MKOverlayView_setAnimationDuration_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animation_duration(duration : Double) -> Unit {
   mkoverlayview_setAnimationDuration_(duration)
 }
@@ -54686,17 +54932,19 @@ pub fn MKOverlayView::set_animation_duration(duration : Double) -> Unit {
 extern "C" fn mkoverlayview_setAnimationDelay_(delay : Double) -> Unit = "objc2_MKOverlayView_setAnimationDelay_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animation_delay(delay : Double) -> Unit {
   mkoverlayview_setAnimationDelay_(delay)
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -54708,9 +54956,10 @@ pub fn MKOverlayView::set_animation_start_date(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animation_curve(
   curve : @UIKit.UIViewAnimationCurve,
 ) -> Unit {
@@ -54727,17 +54976,19 @@ extern "C" fn mkoverlayview_setAnimationRepeatCount_(
 ) -> Unit = "objc2_MKOverlayView_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animation_repeat_count(repeat_count : Double) -> Unit {
   mkoverlayview_setAnimationRepeatCount_(repeat_count)
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -54749,9 +55000,10 @@ pub fn MKOverlayView::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -54771,9 +55023,10 @@ extern "C" fn mkoverlayview_setAnimationTransition_forView_cache_(
 ) -> Unit = "objc2_MKOverlayView_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_animation_transition(
   transition : @UIKit.UIViewAnimationTransition,
   for_view~ : @UIKit.UIView,
@@ -54788,9 +55041,10 @@ pub fn MKOverlayView::set_animation_transition(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn[S : @Foundation.ToNSString] MKOverlayView::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -54803,9 +55057,10 @@ pub fn[S : @Foundation.ToNSString] MKOverlayView::clear_text_input_context_ident
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54814,9 +55069,10 @@ pub fn MKOverlayView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54825,9 +55081,10 @@ pub fn MKOverlayView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::new() -> MKOverlayView {
   MKOverlayView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -54842,9 +55099,10 @@ pub fn MKOverlayView::new() -> MKOverlayView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::alloc() -> MKOverlayView {
   MKOverlayView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -54859,9 +55117,10 @@ pub fn MKOverlayView::alloc() -> MKOverlayView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54871,9 +55130,10 @@ pub fn MKOverlayView::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -54885,9 +55145,10 @@ pub fn MKOverlayView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -54904,9 +55165,10 @@ pub fn MKOverlayView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54916,9 +55178,10 @@ pub fn MKOverlayView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54928,9 +55191,10 @@ pub fn MKOverlayView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54940,9 +55204,10 @@ pub fn MKOverlayView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54951,9 +55216,10 @@ pub fn MKOverlayView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54962,9 +55228,10 @@ pub fn MKOverlayView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -54973,9 +55240,10 @@ pub fn MKOverlayView::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -54989,9 +55257,10 @@ pub fn MKOverlayView::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -55005,9 +55274,10 @@ pub fn MKOverlayView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -55016,9 +55286,10 @@ pub fn MKOverlayView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -55028,9 +55299,10 @@ pub fn MKOverlayView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -55054,9 +55326,10 @@ pub fn MKOverlayView::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -55068,9 +55341,10 @@ pub fn MKOverlayView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -55079,9 +55353,10 @@ pub fn MKOverlayView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -55090,9 +55365,10 @@ pub fn MKOverlayView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn[S : @Foundation.ToNSString] MKOverlayView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -55112,9 +55388,10 @@ pub fn[S : @Foundation.ToNSString] MKOverlayView::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn[S : @Foundation.ToNSString] MKOverlayView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -55127,9 +55404,10 @@ pub fn[S : @Foundation.ToNSString] MKOverlayView::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn[S : @Foundation.ToNSString] MKOverlayView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -55147,9 +55425,10 @@ pub fn[S : @Foundation.ToNSString] MKOverlayView::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -55167,9 +55446,10 @@ pub fn MKOverlayView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKOverlayView"),
@@ -55178,9 +55458,10 @@ pub fn MKOverlayView::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub async fn MKOverlayView::animate_with_duration_delay_options_animations_async(
   duration : Double,
   delay : Double,
@@ -55200,9 +55481,10 @@ pub async fn MKOverlayView::animate_with_duration_delay_options_animations_async
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub async fn MKOverlayView::animate_with_duration_animations_async(
   duration : Double,
   animations : () -> Unit,
@@ -55218,9 +55500,10 @@ pub async fn MKOverlayView::animate_with_duration_animations_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub async fn MKOverlayView::animate_with_spring_duration_async(
   duration : Double,
   bounce~ : Double,
@@ -55245,9 +55528,10 @@ pub async fn MKOverlayView::animate_with_spring_duration_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub async fn MKOverlayView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
   duration : Double,
   delay : Double,
@@ -55271,9 +55555,10 @@ pub async fn MKOverlayView::animate_with_duration_delay_using_spring_with_dampin
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub async fn MKOverlayView::transition_with_view_async(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -55293,9 +55578,10 @@ pub async fn MKOverlayView::transition_with_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub async fn MKOverlayView::transition_from_view_async(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -55315,9 +55601,10 @@ pub async fn MKOverlayView::transition_from_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub async fn MKOverlayView::perform_system_animation_async(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -55339,9 +55626,10 @@ pub async fn MKOverlayView::perform_system_animation_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub async fn MKOverlayView::animate_keyframes_with_duration_async(
   duration : Double,
   delay~ : Double,
@@ -55372,6 +55660,7 @@ pub fn MKOverlayView::new_with_overlay(overlay : MKOverlay) -> MKOverlayView {
 
 ///|
 /// `MKOverlayView::alloc()` then `MKOverlayView::init_with_frame`.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::new_with_frame(
   frame : @CoreFoundation.CGRect,
 ) -> MKOverlayView {
@@ -55382,6 +55671,7 @@ pub fn MKOverlayView::new_with_frame(
 
 ///|
 /// `MKOverlayView::alloc()` then `MKOverlayView::init_with_coder`.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayRenderer.")
 pub fn MKOverlayView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> MKOverlayView? {
@@ -56079,6 +56369,8 @@ pub fn MKMapFeatureAnnotation::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated on iOS 5.0, watchOS 2.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoder/initwithcoordinate:
 pub fn MKReverseGeocoder::init_with_coordinate(
   self : MKReverseGeocoder,
@@ -56099,6 +56391,8 @@ pub fn MKReverseGeocoder::init_with_coordinate(
 }
 
 ///|
+/// Deprecated on iOS 5.0, watchOS 2.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoder/start
 pub fn MKReverseGeocoder::start(self : MKReverseGeocoder) -> Unit {
   @Objc2Runtime.msg_send_void(
@@ -56108,6 +56402,8 @@ pub fn MKReverseGeocoder::start(self : MKReverseGeocoder) -> Unit {
 }
 
 ///|
+/// Deprecated on iOS 5.0, watchOS 2.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoder/cancel
 pub fn MKReverseGeocoder::cancel(self : MKReverseGeocoder) -> Unit {
   @Objc2Runtime.msg_send_void(
@@ -56117,6 +56413,8 @@ pub fn MKReverseGeocoder::cancel(self : MKReverseGeocoder) -> Unit {
 }
 
 ///|
+/// Deprecated on iOS 5.0, watchOS 2.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoder/delegate
 pub fn MKReverseGeocoder::delegate(
   self : MKReverseGeocoder,
@@ -56133,6 +56431,8 @@ pub fn MKReverseGeocoder::delegate(
 }
 
 ///|
+/// Deprecated on iOS 5.0, watchOS 2.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoder/delegate
 pub fn MKReverseGeocoder::set_delegate(
   self : MKReverseGeocoder,
@@ -56146,6 +56446,8 @@ pub fn MKReverseGeocoder::set_delegate(
 }
 
 ///|
+/// Deprecated on iOS 5.0, watchOS 2.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoder/coordinate
 pub fn MKReverseGeocoder::coordinate(
   self : MKReverseGeocoder,
@@ -56160,6 +56462,8 @@ pub fn MKReverseGeocoder::coordinate(
 }
 
 ///|
+/// Deprecated on iOS 5.0, watchOS 2.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoder/placemark
 pub fn MKReverseGeocoder::placemark(self : MKReverseGeocoder) -> MKPlacemark? {
   match
@@ -56174,6 +56478,8 @@ pub fn MKReverseGeocoder::placemark(self : MKReverseGeocoder) -> MKPlacemark? {
 }
 
 ///|
+/// Deprecated on iOS 5.0, watchOS 2.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkreversegeocoder/querying
 pub fn MKReverseGeocoder::is_querying(self : MKReverseGeocoder) -> Bool {
   @Objc2Runtime.msg_send_bool(
@@ -56183,9 +56489,10 @@ pub fn MKReverseGeocoder::is_querying(self : MKReverseGeocoder) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56194,9 +56501,10 @@ pub fn MKReverseGeocoder::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56205,9 +56513,10 @@ pub fn MKReverseGeocoder::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::init(self : MKReverseGeocoder) -> MKReverseGeocoder {
   MKReverseGeocoder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -56222,9 +56531,10 @@ pub fn MKReverseGeocoder::init(self : MKReverseGeocoder) -> MKReverseGeocoder {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::new() -> MKReverseGeocoder {
   MKReverseGeocoder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -56239,9 +56549,10 @@ pub fn MKReverseGeocoder::new() -> MKReverseGeocoder {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::alloc() -> MKReverseGeocoder {
   MKReverseGeocoder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -56256,9 +56567,10 @@ pub fn MKReverseGeocoder::alloc() -> MKReverseGeocoder {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -56270,9 +56582,10 @@ pub fn MKReverseGeocoder::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -56284,9 +56597,10 @@ pub fn MKReverseGeocoder::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -56303,9 +56617,10 @@ pub fn MKReverseGeocoder::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56315,9 +56630,10 @@ pub fn MKReverseGeocoder::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56327,9 +56643,10 @@ pub fn MKReverseGeocoder::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56339,9 +56656,10 @@ pub fn MKReverseGeocoder::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56350,9 +56668,10 @@ pub fn MKReverseGeocoder::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56361,9 +56680,10 @@ pub fn MKReverseGeocoder::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56372,9 +56692,10 @@ pub fn MKReverseGeocoder::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -56388,9 +56709,10 @@ pub fn MKReverseGeocoder::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -56404,9 +56726,10 @@ pub fn MKReverseGeocoder::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56415,9 +56738,10 @@ pub fn MKReverseGeocoder::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56427,9 +56751,10 @@ pub fn MKReverseGeocoder::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -56453,9 +56778,10 @@ pub fn MKReverseGeocoder::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -56467,9 +56793,10 @@ pub fn MKReverseGeocoder::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56478,9 +56805,10 @@ pub fn MKReverseGeocoder::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56489,9 +56817,10 @@ pub fn MKReverseGeocoder::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn[S : @Foundation.ToNSString] MKReverseGeocoder::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -56511,9 +56840,10 @@ pub fn[S : @Foundation.ToNSString] MKReverseGeocoder::key_paths_for_values_affec
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn[S : @Foundation.ToNSString] MKReverseGeocoder::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -56526,9 +56856,10 @@ pub fn[S : @Foundation.ToNSString] MKReverseGeocoder::automatically_notifies_obs
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn[S : @Foundation.ToNSString] MKReverseGeocoder::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -56546,9 +56877,10 @@ pub fn[S : @Foundation.ToNSString] MKReverseGeocoder::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -56566,9 +56898,10 @@ pub fn MKReverseGeocoder::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn MKReverseGeocoder::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKReverseGeocoder"),
@@ -56590,6 +56923,8 @@ pub fn MKReverseGeocoder::new_with_coordinate(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/fillcolor
 pub fn MKOverlayPathView::fill_color(
   self : MKOverlayPathView,
@@ -56606,6 +56941,8 @@ pub fn MKOverlayPathView::fill_color(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/fillcolor
 pub fn MKOverlayPathView::set_fill_color(
   self : MKOverlayPathView,
@@ -56619,6 +56956,8 @@ pub fn MKOverlayPathView::set_fill_color(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/strokecolor
 pub fn MKOverlayPathView::stroke_color(
   self : MKOverlayPathView,
@@ -56635,6 +56974,8 @@ pub fn MKOverlayPathView::stroke_color(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/strokecolor
 pub fn MKOverlayPathView::set_stroke_color(
   self : MKOverlayPathView,
@@ -56648,6 +56989,8 @@ pub fn MKOverlayPathView::set_stroke_color(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/linewidth
 pub fn MKOverlayPathView::line_width(self : MKOverlayPathView) -> Double {
   @Objc2Runtime.msg_send_f64(
@@ -56657,6 +57000,8 @@ pub fn MKOverlayPathView::line_width(self : MKOverlayPathView) -> Double {
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/linewidth
 pub fn MKOverlayPathView::set_line_width(
   self : MKOverlayPathView,
@@ -56670,6 +57015,8 @@ pub fn MKOverlayPathView::set_line_width(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/linejoin
 pub fn MKOverlayPathView::line_join(
   self : MKOverlayPathView,
@@ -56684,6 +57031,8 @@ pub fn MKOverlayPathView::line_join(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/linejoin
 pub fn MKOverlayPathView::set_line_join(
   self : MKOverlayPathView,
@@ -56697,6 +57046,8 @@ pub fn MKOverlayPathView::set_line_join(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/linecap
 pub fn MKOverlayPathView::line_cap(
   self : MKOverlayPathView,
@@ -56711,6 +57062,8 @@ pub fn MKOverlayPathView::line_cap(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/linecap
 pub fn MKOverlayPathView::set_line_cap(
   self : MKOverlayPathView,
@@ -56724,6 +57077,8 @@ pub fn MKOverlayPathView::set_line_cap(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/miterlimit
 pub fn MKOverlayPathView::miter_limit(self : MKOverlayPathView) -> Double {
   @Objc2Runtime.msg_send_f64(
@@ -56733,6 +57088,8 @@ pub fn MKOverlayPathView::miter_limit(self : MKOverlayPathView) -> Double {
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/miterlimit
 pub fn MKOverlayPathView::set_miter_limit(
   self : MKOverlayPathView,
@@ -56746,6 +57103,8 @@ pub fn MKOverlayPathView::set_miter_limit(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/linedashphase
 pub fn MKOverlayPathView::line_dash_phase(self : MKOverlayPathView) -> Double {
   @Objc2Runtime.msg_send_f64(
@@ -56755,6 +57114,8 @@ pub fn MKOverlayPathView::line_dash_phase(self : MKOverlayPathView) -> Double {
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/linedashphase
 pub fn MKOverlayPathView::set_line_dash_phase(
   self : MKOverlayPathView,
@@ -56768,6 +57129,8 @@ pub fn MKOverlayPathView::set_line_dash_phase(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/linedashpattern
 pub fn MKOverlayPathView::line_dash_pattern(
   self : MKOverlayPathView,
@@ -56784,6 +57147,8 @@ pub fn MKOverlayPathView::line_dash_pattern(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/linedashpattern
 pub fn MKOverlayPathView::set_line_dash_pattern(
   self : MKOverlayPathView,
@@ -56797,6 +57162,8 @@ pub fn MKOverlayPathView::set_line_dash_pattern(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/createpath
 pub fn MKOverlayPathView::create_path(self : MKOverlayPathView) -> Unit {
   @Objc2Runtime.msg_send_void(
@@ -56810,6 +57177,8 @@ pub fn MKOverlayPathView::create_path(self : MKOverlayPathView) -> Unit {
 extern "C" fn mkoverlaypathview_path(obj : Object) -> @CoreGraphics.CGPath = "objc2_MKOverlayPathView_path"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/path
 pub fn MKOverlayPathView::path(
   self : MKOverlayPathView,
@@ -56825,6 +57194,8 @@ extern "C" fn mkoverlaypathview_setPath_(
 ) -> Unit = "objc2_MKOverlayPathView_setPath_"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/path
 pub fn MKOverlayPathView::set_path(
   self : MKOverlayPathView,
@@ -56834,6 +57205,8 @@ pub fn MKOverlayPathView::set_path(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/invalidatepath
 pub fn MKOverlayPathView::invalidate_path(self : MKOverlayPathView) -> Unit {
   @Objc2Runtime.msg_send_void(
@@ -56851,6 +57224,8 @@ extern "C" fn mkoverlaypathview_applyStrokePropertiesToContext_atZoomScale_(
 ) -> Unit = "objc2_MKOverlayPathView_applyStrokePropertiesToContext_atZoomScale_"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/applystrokepropertiestocontext:atzoomscale:
 pub fn MKOverlayPathView::apply_stroke_properties_to_context(
   self : MKOverlayPathView,
@@ -56874,6 +57249,8 @@ extern "C" fn mkoverlaypathview_applyFillPropertiesToContext_atZoomScale_(
 ) -> Unit = "objc2_MKOverlayPathView_applyFillPropertiesToContext_atZoomScale_"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/applyfillpropertiestocontext:atzoomscale:
 pub fn MKOverlayPathView::apply_fill_properties_to_context(
   self : MKOverlayPathView,
@@ -56897,6 +57274,8 @@ extern "C" fn mkoverlaypathview_strokePath_inContext_(
 ) -> Unit = "objc2_MKOverlayPathView_strokePath_inContext_"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/strokepath:incontext:
 pub fn MKOverlayPathView::stroke_path(
   self : MKOverlayPathView,
@@ -56916,6 +57295,8 @@ extern "C" fn mkoverlaypathview_fillPath_inContext_(
 ) -> Unit = "objc2_MKOverlayPathView_fillPath_inContext_"
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKOverlayPathRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlaypathview/fillpath:incontext:
 pub fn MKOverlayPathView::fill_path(
   self : MKOverlayPathView,
@@ -56927,7 +57308,8 @@ pub fn MKOverlayPathView::fill_path(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::appearance() -> MKOverlayPathView {
   MKOverlayPathView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -56942,7 +57324,8 @@ pub fn MKOverlayPathView::appearance() -> MKOverlayPathView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::appearance_when_contained_in_instances_of_classes(
   container_types : @Foundation.NSArray,
 ) -> MKOverlayPathView {
@@ -56962,7 +57345,8 @@ pub fn MKOverlayPathView::appearance_when_contained_in_instances_of_classes(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::appearance_for_trait_collection(
   trait_ : @UIKit.UITraitCollection,
 ) -> MKOverlayPathView {
@@ -56980,7 +57364,8 @@ pub fn MKOverlayPathView::appearance_for_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::appearance_for_trait_collection_when_contained_in_instances_of_classes(
   trait_ : @UIKit.UITraitCollection,
   container_types : @Foundation.NSArray,
@@ -57002,9 +57387,10 @@ pub fn MKOverlayPathView::appearance_for_trait_collection_when_contained_in_inst
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/initwithoverlay:
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::init_with_overlay(
   self : MKOverlayPathView,
   overlay : MKOverlay,
@@ -57023,9 +57409,10 @@ pub fn MKOverlayPathView::init_with_overlay(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::layer_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -57034,9 +57421,10 @@ pub fn MKOverlayPathView::layer_class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::init_with_frame(
   self : MKOverlayPathView,
   frame : @CoreFoundation.CGRect,
@@ -57058,9 +57446,10 @@ pub fn MKOverlayPathView::init_with_frame(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(coder:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::init_with_coder(
   self : MKOverlayPathView,
   coder : @Foundation.NSCoder,
@@ -57078,9 +57467,10 @@ pub fn MKOverlayPathView::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::init(self : MKOverlayPathView) -> MKOverlayPathView {
   MKOverlayPathView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -57100,9 +57490,10 @@ extern "C" fn mkoverlaypathview_userInterfaceLayoutDirectionForSemanticContentAt
 ) -> Int64 = "objc2_MKOverlayPathView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::user_interface_layout_direction_for_semantic_content_attribute(
   attribute : @UIKit.UISemanticContentAttribute,
 ) -> @UIKit.UIUserInterfaceLayoutDirection {
@@ -57121,9 +57512,10 @@ extern "C" fn mkoverlaypathview_userInterfaceLayoutDirectionForSemanticContentAt
 ) -> Int64 = "objc2_MKOverlayPathView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
   semantic_content_attribute : @UIKit.UISemanticContentAttribute,
   layout_direction : @UIKit.UIUserInterfaceLayoutDirection,
@@ -57138,9 +57530,10 @@ pub fn MKOverlayPathView::user_interface_layout_direction_for_semantic_content_a
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animations_enabled(enabled : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -57150,9 +57543,10 @@ pub fn MKOverlayPathView::set_animations_enabled(enabled : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::are_animations_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -57161,9 +57555,10 @@ pub fn MKOverlayPathView::are_animations_enabled() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::perform_without_animation(
   actions_without_animation : () -> Unit,
 ) -> Unit {
@@ -57186,9 +57581,10 @@ pub fn MKOverlayPathView::perform_without_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::inherited_animation_duration() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -57197,9 +57593,10 @@ pub fn MKOverlayPathView::inherited_animation_duration() -> Double {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::animate_with_duration_delay(
   duration : Double,
   delay : Double,
@@ -57246,9 +57643,10 @@ pub fn MKOverlayPathView::animate_with_duration_delay_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::animate_with_duration_animations_completion(
   duration : Double,
   animations : () -> Unit,
@@ -57283,9 +57681,10 @@ pub fn MKOverlayPathView::animate_with_duration_animations_completion_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::animate_with_duration(
   duration : Double,
   animations~ : () -> Unit,
@@ -57314,9 +57713,10 @@ pub fn MKOverlayPathView::animate_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::animate_with_spring_duration(
   duration : Double,
   bounce~ : Double,
@@ -57375,9 +57775,10 @@ pub fn MKOverlayPathView::animate_with_spring_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::animate_with_duration_delay_using_spring_with_damping(
   duration : Double,
   delay : Double,
@@ -57436,9 +57837,10 @@ pub fn MKOverlayPathView::animate_with_duration_delay_using_spring_with_damping_
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::transition_with_view(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -57485,9 +57887,10 @@ pub fn MKOverlayPathView::transition_with_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::transition_from_view(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -57534,9 +57937,10 @@ pub fn MKOverlayPathView::transition_from_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::perform_system_animation(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -57588,9 +57992,10 @@ pub fn MKOverlayPathView::perform_system_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::modify_animations_with_repeat_count(
   count : Double,
   autoreverses~ : Bool,
@@ -57625,9 +58030,10 @@ pub fn MKOverlayPathView::modify_animations_with_repeat_count_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::animate_keyframes_with_duration(
   duration : Double,
   delay~ : Double,
@@ -57674,9 +58080,10 @@ pub fn MKOverlayPathView::animate_keyframes_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::add_keyframe_with_relative_start_time(
   frame_start_time : Double,
   relative_duration~ : Double,
@@ -57713,9 +58120,10 @@ pub fn MKOverlayPathView::add_keyframe_with_relative_start_time_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -57731,9 +58139,10 @@ extern "C" fn mkoverlaypathview_beginAnimations_context_(
 ) -> Unit = "objc2_MKOverlayPathView_beginAnimations_context_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -57750,9 +58159,10 @@ pub fn MKOverlayPathView::begin_animations(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -57761,9 +58171,10 @@ pub fn MKOverlayPathView::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animation_delegate(
   delegate : @Foundation.NSObject?,
 ) -> Unit {
@@ -57786,9 +58197,10 @@ extern "C" fn mkoverlaypathview_setAnimationWillStartSelector_(
 ) -> Unit = "objc2_MKOverlayPathView_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animation_will_start_selector(
   selector : Sel?,
 ) -> Unit {
@@ -57804,9 +58216,10 @@ extern "C" fn mkoverlaypathview_setAnimationDidStopSelector_(
 ) -> Unit = "objc2_MKOverlayPathView_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animation_did_stop_selector(
   selector : Sel?,
 ) -> Unit {
@@ -57821,9 +58234,10 @@ extern "C" fn mkoverlaypathview_setAnimationDuration_(
 ) -> Unit = "objc2_MKOverlayPathView_setAnimationDuration_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animation_duration(duration : Double) -> Unit {
   mkoverlaypathview_setAnimationDuration_(duration)
 }
@@ -57832,17 +58246,19 @@ pub fn MKOverlayPathView::set_animation_duration(duration : Double) -> Unit {
 extern "C" fn mkoverlaypathview_setAnimationDelay_(delay : Double) -> Unit = "objc2_MKOverlayPathView_setAnimationDelay_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animation_delay(delay : Double) -> Unit {
   mkoverlaypathview_setAnimationDelay_(delay)
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -57854,9 +58270,10 @@ pub fn MKOverlayPathView::set_animation_start_date(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animation_curve(
   curve : @UIKit.UIViewAnimationCurve,
 ) -> Unit {
@@ -57873,9 +58290,10 @@ extern "C" fn mkoverlaypathview_setAnimationRepeatCount_(
 ) -> Unit = "objc2_MKOverlayPathView_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animation_repeat_count(
   repeat_count : Double,
 ) -> Unit {
@@ -57883,9 +58301,10 @@ pub fn MKOverlayPathView::set_animation_repeat_count(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -57897,9 +58316,10 @@ pub fn MKOverlayPathView::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -57919,9 +58339,10 @@ extern "C" fn mkoverlaypathview_setAnimationTransition_forView_cache_(
 ) -> Unit = "objc2_MKOverlayPathView_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_animation_transition(
   transition : @UIKit.UIViewAnimationTransition,
   for_view~ : @UIKit.UIView,
@@ -57936,9 +58357,10 @@ pub fn MKOverlayPathView::set_animation_transition(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn[S : @Foundation.ToNSString] MKOverlayPathView::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -57951,9 +58373,10 @@ pub fn[S : @Foundation.ToNSString] MKOverlayPathView::clear_text_input_context_i
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -57962,9 +58385,10 @@ pub fn MKOverlayPathView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -57973,9 +58397,10 @@ pub fn MKOverlayPathView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::new() -> MKOverlayPathView {
   MKOverlayPathView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -57990,9 +58415,10 @@ pub fn MKOverlayPathView::new() -> MKOverlayPathView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::alloc() -> MKOverlayPathView {
   MKOverlayPathView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -58007,9 +58433,10 @@ pub fn MKOverlayPathView::alloc() -> MKOverlayPathView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -58021,9 +58448,10 @@ pub fn MKOverlayPathView::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -58035,9 +58463,10 @@ pub fn MKOverlayPathView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -58054,9 +58483,10 @@ pub fn MKOverlayPathView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -58066,9 +58496,10 @@ pub fn MKOverlayPathView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -58078,9 +58509,10 @@ pub fn MKOverlayPathView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -58090,9 +58522,10 @@ pub fn MKOverlayPathView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -58101,9 +58534,10 @@ pub fn MKOverlayPathView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -58112,9 +58546,10 @@ pub fn MKOverlayPathView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -58123,9 +58558,10 @@ pub fn MKOverlayPathView::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -58139,9 +58575,10 @@ pub fn MKOverlayPathView::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -58155,9 +58592,10 @@ pub fn MKOverlayPathView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -58166,9 +58604,10 @@ pub fn MKOverlayPathView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -58178,9 +58617,10 @@ pub fn MKOverlayPathView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -58204,9 +58644,10 @@ pub fn MKOverlayPathView::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -58218,9 +58659,10 @@ pub fn MKOverlayPathView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -58229,9 +58671,10 @@ pub fn MKOverlayPathView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -58240,9 +58683,10 @@ pub fn MKOverlayPathView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn[S : @Foundation.ToNSString] MKOverlayPathView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -58262,9 +58706,10 @@ pub fn[S : @Foundation.ToNSString] MKOverlayPathView::key_paths_for_values_affec
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn[S : @Foundation.ToNSString] MKOverlayPathView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -58277,9 +58722,10 @@ pub fn[S : @Foundation.ToNSString] MKOverlayPathView::automatically_notifies_obs
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn[S : @Foundation.ToNSString] MKOverlayPathView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -58297,9 +58743,10 @@ pub fn[S : @Foundation.ToNSString] MKOverlayPathView::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -58317,9 +58764,10 @@ pub fn MKOverlayPathView::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKOverlayPathView"),
@@ -58328,9 +58776,10 @@ pub fn MKOverlayPathView::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub async fn MKOverlayPathView::animate_with_duration_delay_options_animations_async(
   duration : Double,
   delay : Double,
@@ -58350,9 +58799,10 @@ pub async fn MKOverlayPathView::animate_with_duration_delay_options_animations_a
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub async fn MKOverlayPathView::animate_with_duration_animations_async(
   duration : Double,
   animations : () -> Unit,
@@ -58368,9 +58818,10 @@ pub async fn MKOverlayPathView::animate_with_duration_animations_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub async fn MKOverlayPathView::animate_with_spring_duration_async(
   duration : Double,
   bounce~ : Double,
@@ -58395,9 +58846,10 @@ pub async fn MKOverlayPathView::animate_with_spring_duration_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub async fn MKOverlayPathView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
   duration : Double,
   delay : Double,
@@ -58421,9 +58873,10 @@ pub async fn MKOverlayPathView::animate_with_duration_delay_using_spring_with_da
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub async fn MKOverlayPathView::transition_with_view_async(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -58443,9 +58896,10 @@ pub async fn MKOverlayPathView::transition_with_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub async fn MKOverlayPathView::transition_from_view_async(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -58465,9 +58919,10 @@ pub async fn MKOverlayPathView::transition_from_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub async fn MKOverlayPathView::perform_system_animation_async(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -58489,9 +58944,10 @@ pub async fn MKOverlayPathView::perform_system_animation_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKOverlayPathRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub async fn MKOverlayPathView::animate_keyframes_with_duration_async(
   duration : Double,
   delay~ : Double,
@@ -58514,6 +58970,7 @@ pub async fn MKOverlayPathView::animate_keyframes_with_duration_async(
 
 ///|
 /// `MKOverlayPathView::alloc()` then `MKOverlayPathView::init_with_overlay`.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::new_with_overlay(
   overlay : MKOverlay,
 ) -> MKOverlayPathView {
@@ -58524,6 +58981,7 @@ pub fn MKOverlayPathView::new_with_overlay(
 
 ///|
 /// `MKOverlayPathView::alloc()` then `MKOverlayPathView::init_with_frame`.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::new_with_frame(
   frame : @CoreFoundation.CGRect,
 ) -> MKOverlayPathView {
@@ -58534,6 +58992,7 @@ pub fn MKOverlayPathView::new_with_frame(
 
 ///|
 /// `MKOverlayPathView::alloc()` then `MKOverlayPathView::init_with_coder`.
+#deprecated("Apple SDK: iOS 13.0. Use MKOverlayPathRenderer.")
 pub fn MKOverlayPathView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> MKOverlayPathView? {
@@ -58541,6 +59000,8 @@ pub fn MKOverlayPathView::new_with_coder(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKPolygonRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpolygonview/initwithpolygon:
 pub fn MKPolygonView::init_with_polygon(
   self : MKPolygonView,
@@ -58560,6 +59021,8 @@ pub fn MKPolygonView::init_with_polygon(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKPolygonRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpolygonview/polygon
 pub fn MKPolygonView::polygon(self : MKPolygonView) -> MKPolygon? {
   match
@@ -58574,7 +59037,8 @@ pub fn MKPolygonView::polygon(self : MKPolygonView) -> MKPolygon? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::appearance() -> MKPolygonView {
   MKPolygonView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -58589,7 +59053,8 @@ pub fn MKPolygonView::appearance() -> MKPolygonView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::appearance_when_contained_in_instances_of_classes(
   container_types : @Foundation.NSArray,
 ) -> MKPolygonView {
@@ -58609,7 +59074,8 @@ pub fn MKPolygonView::appearance_when_contained_in_instances_of_classes(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::appearance_for_trait_collection(
   trait_ : @UIKit.UITraitCollection,
 ) -> MKPolygonView {
@@ -58627,7 +59093,8 @@ pub fn MKPolygonView::appearance_for_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::appearance_for_trait_collection_when_contained_in_instances_of_classes(
   trait_ : @UIKit.UITraitCollection,
   container_types : @Foundation.NSArray,
@@ -58649,9 +59116,10 @@ pub fn MKPolygonView::appearance_for_trait_collection_when_contained_in_instance
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/initwithoverlay:
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::init_with_overlay(
   self : MKPolygonView,
   overlay : MKOverlay,
@@ -58670,9 +59138,10 @@ pub fn MKPolygonView::init_with_overlay(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::layer_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -58681,9 +59150,10 @@ pub fn MKPolygonView::layer_class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::init_with_frame(
   self : MKPolygonView,
   frame : @CoreFoundation.CGRect,
@@ -58705,9 +59175,10 @@ pub fn MKPolygonView::init_with_frame(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(coder:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::init_with_coder(
   self : MKPolygonView,
   coder : @Foundation.NSCoder,
@@ -58725,9 +59196,10 @@ pub fn MKPolygonView::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::init(self : MKPolygonView) -> MKPolygonView {
   MKPolygonView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -58747,9 +59219,10 @@ extern "C" fn mkpolygonview_userInterfaceLayoutDirectionForSemanticContentAttrib
 ) -> Int64 = "objc2_MKPolygonView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::user_interface_layout_direction_for_semantic_content_attribute(
   attribute : @UIKit.UISemanticContentAttribute,
 ) -> @UIKit.UIUserInterfaceLayoutDirection {
@@ -58768,9 +59241,10 @@ extern "C" fn mkpolygonview_userInterfaceLayoutDirectionForSemanticContentAttrib
 ) -> Int64 = "objc2_MKPolygonView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
   semantic_content_attribute : @UIKit.UISemanticContentAttribute,
   layout_direction : @UIKit.UIUserInterfaceLayoutDirection,
@@ -58785,9 +59259,10 @@ pub fn MKPolygonView::user_interface_layout_direction_for_semantic_content_attri
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animations_enabled(enabled : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -58797,9 +59272,10 @@ pub fn MKPolygonView::set_animations_enabled(enabled : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::are_animations_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -58808,9 +59284,10 @@ pub fn MKPolygonView::are_animations_enabled() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::perform_without_animation(
   actions_without_animation : () -> Unit,
 ) -> Unit {
@@ -58833,9 +59310,10 @@ pub fn MKPolygonView::perform_without_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::inherited_animation_duration() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -58844,9 +59322,10 @@ pub fn MKPolygonView::inherited_animation_duration() -> Double {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::animate_with_duration_delay(
   duration : Double,
   delay : Double,
@@ -58893,9 +59372,10 @@ pub fn MKPolygonView::animate_with_duration_delay_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::animate_with_duration_animations_completion(
   duration : Double,
   animations : () -> Unit,
@@ -58930,9 +59410,10 @@ pub fn MKPolygonView::animate_with_duration_animations_completion_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::animate_with_duration(
   duration : Double,
   animations~ : () -> Unit,
@@ -58961,9 +59442,10 @@ pub fn MKPolygonView::animate_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::animate_with_spring_duration(
   duration : Double,
   bounce~ : Double,
@@ -59022,9 +59504,10 @@ pub fn MKPolygonView::animate_with_spring_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::animate_with_duration_delay_using_spring_with_damping(
   duration : Double,
   delay : Double,
@@ -59083,9 +59566,10 @@ pub fn MKPolygonView::animate_with_duration_delay_using_spring_with_damping_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::transition_with_view(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -59132,9 +59616,10 @@ pub fn MKPolygonView::transition_with_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::transition_from_view(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -59181,9 +59666,10 @@ pub fn MKPolygonView::transition_from_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::perform_system_animation(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -59235,9 +59721,10 @@ pub fn MKPolygonView::perform_system_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::modify_animations_with_repeat_count(
   count : Double,
   autoreverses~ : Bool,
@@ -59272,9 +59759,10 @@ pub fn MKPolygonView::modify_animations_with_repeat_count_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::animate_keyframes_with_duration(
   duration : Double,
   delay~ : Double,
@@ -59321,9 +59809,10 @@ pub fn MKPolygonView::animate_keyframes_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::add_keyframe_with_relative_start_time(
   frame_start_time : Double,
   relative_duration~ : Double,
@@ -59360,9 +59849,10 @@ pub fn MKPolygonView::add_keyframe_with_relative_start_time_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59378,9 +59868,10 @@ extern "C" fn mkpolygonview_beginAnimations_context_(
 ) -> Unit = "objc2_MKPolygonView_beginAnimations_context_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -59397,9 +59888,10 @@ pub fn MKPolygonView::begin_animations(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59408,9 +59900,10 @@ pub fn MKPolygonView::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animation_delegate(
   delegate : @Foundation.NSObject?,
 ) -> Unit {
@@ -59433,9 +59926,10 @@ extern "C" fn mkpolygonview_setAnimationWillStartSelector_(
 ) -> Unit = "objc2_MKPolygonView_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animation_will_start_selector(
   selector : Sel?,
 ) -> Unit {
@@ -59451,9 +59945,10 @@ extern "C" fn mkpolygonview_setAnimationDidStopSelector_(
 ) -> Unit = "objc2_MKPolygonView_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
   mkpolygonview_setAnimationDidStopSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -59464,9 +59959,10 @@ pub fn MKPolygonView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
 extern "C" fn mkpolygonview_setAnimationDuration_(duration : Double) -> Unit = "objc2_MKPolygonView_setAnimationDuration_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animation_duration(duration : Double) -> Unit {
   mkpolygonview_setAnimationDuration_(duration)
 }
@@ -59475,17 +59971,19 @@ pub fn MKPolygonView::set_animation_duration(duration : Double) -> Unit {
 extern "C" fn mkpolygonview_setAnimationDelay_(delay : Double) -> Unit = "objc2_MKPolygonView_setAnimationDelay_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animation_delay(delay : Double) -> Unit {
   mkpolygonview_setAnimationDelay_(delay)
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -59497,9 +59995,10 @@ pub fn MKPolygonView::set_animation_start_date(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animation_curve(
   curve : @UIKit.UIViewAnimationCurve,
 ) -> Unit {
@@ -59516,17 +60015,19 @@ extern "C" fn mkpolygonview_setAnimationRepeatCount_(
 ) -> Unit = "objc2_MKPolygonView_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animation_repeat_count(repeat_count : Double) -> Unit {
   mkpolygonview_setAnimationRepeatCount_(repeat_count)
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -59538,9 +60039,10 @@ pub fn MKPolygonView::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -59560,9 +60062,10 @@ extern "C" fn mkpolygonview_setAnimationTransition_forView_cache_(
 ) -> Unit = "objc2_MKPolygonView_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_animation_transition(
   transition : @UIKit.UIViewAnimationTransition,
   for_view~ : @UIKit.UIView,
@@ -59577,9 +60080,10 @@ pub fn MKPolygonView::set_animation_transition(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn[S : @Foundation.ToNSString] MKPolygonView::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -59592,9 +60096,10 @@ pub fn[S : @Foundation.ToNSString] MKPolygonView::clear_text_input_context_ident
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59603,9 +60108,10 @@ pub fn MKPolygonView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59614,9 +60120,10 @@ pub fn MKPolygonView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::new() -> MKPolygonView {
   MKPolygonView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -59631,9 +60138,10 @@ pub fn MKPolygonView::new() -> MKPolygonView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::alloc() -> MKPolygonView {
   MKPolygonView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -59648,9 +60156,10 @@ pub fn MKPolygonView::alloc() -> MKPolygonView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59660,9 +60169,10 @@ pub fn MKPolygonView::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -59674,9 +60184,10 @@ pub fn MKPolygonView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -59693,9 +60204,10 @@ pub fn MKPolygonView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59705,9 +60217,10 @@ pub fn MKPolygonView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59717,9 +60230,10 @@ pub fn MKPolygonView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59729,9 +60243,10 @@ pub fn MKPolygonView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59740,9 +60255,10 @@ pub fn MKPolygonView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59751,9 +60267,10 @@ pub fn MKPolygonView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59762,9 +60279,10 @@ pub fn MKPolygonView::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -59778,9 +60296,10 @@ pub fn MKPolygonView::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -59794,9 +60313,10 @@ pub fn MKPolygonView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59805,9 +60325,10 @@ pub fn MKPolygonView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59817,9 +60338,10 @@ pub fn MKPolygonView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -59843,9 +60365,10 @@ pub fn MKPolygonView::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -59857,9 +60380,10 @@ pub fn MKPolygonView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59868,9 +60392,10 @@ pub fn MKPolygonView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59879,9 +60404,10 @@ pub fn MKPolygonView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn[S : @Foundation.ToNSString] MKPolygonView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -59901,9 +60427,10 @@ pub fn[S : @Foundation.ToNSString] MKPolygonView::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn[S : @Foundation.ToNSString] MKPolygonView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -59916,9 +60443,10 @@ pub fn[S : @Foundation.ToNSString] MKPolygonView::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn[S : @Foundation.ToNSString] MKPolygonView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -59936,9 +60464,10 @@ pub fn[S : @Foundation.ToNSString] MKPolygonView::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -59956,9 +60485,10 @@ pub fn MKPolygonView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPolygonView"),
@@ -59967,9 +60497,10 @@ pub fn MKPolygonView::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub async fn MKPolygonView::animate_with_duration_delay_options_animations_async(
   duration : Double,
   delay : Double,
@@ -59989,9 +60520,10 @@ pub async fn MKPolygonView::animate_with_duration_delay_options_animations_async
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub async fn MKPolygonView::animate_with_duration_animations_async(
   duration : Double,
   animations : () -> Unit,
@@ -60007,9 +60539,10 @@ pub async fn MKPolygonView::animate_with_duration_animations_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub async fn MKPolygonView::animate_with_spring_duration_async(
   duration : Double,
   bounce~ : Double,
@@ -60034,9 +60567,10 @@ pub async fn MKPolygonView::animate_with_spring_duration_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub async fn MKPolygonView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
   duration : Double,
   delay : Double,
@@ -60060,9 +60594,10 @@ pub async fn MKPolygonView::animate_with_duration_delay_using_spring_with_dampin
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub async fn MKPolygonView::transition_with_view_async(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -60082,9 +60617,10 @@ pub async fn MKPolygonView::transition_with_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub async fn MKPolygonView::transition_from_view_async(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -60104,9 +60640,10 @@ pub async fn MKPolygonView::transition_from_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub async fn MKPolygonView::perform_system_animation_async(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -60128,9 +60665,10 @@ pub async fn MKPolygonView::perform_system_animation_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolygonRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub async fn MKPolygonView::animate_keyframes_with_duration_async(
   duration : Double,
   delay~ : Double,
@@ -60161,6 +60699,7 @@ pub fn MKPolygonView::new_with_polygon(polygon : MKPolygon) -> MKPolygonView {
 
 ///|
 /// `MKPolygonView::alloc()` then `MKPolygonView::init_with_overlay`.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::new_with_overlay(overlay : MKOverlay) -> MKPolygonView {
   MKPolygonView::init_with_overlay(MKPolygonView::alloc(), overlay)
 }
@@ -60169,6 +60708,7 @@ pub fn MKPolygonView::new_with_overlay(overlay : MKOverlay) -> MKPolygonView {
 
 ///|
 /// `MKPolygonView::alloc()` then `MKPolygonView::init_with_frame`.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::new_with_frame(
   frame : @CoreFoundation.CGRect,
 ) -> MKPolygonView {
@@ -60179,6 +60719,7 @@ pub fn MKPolygonView::new_with_frame(
 
 ///|
 /// `MKPolygonView::alloc()` then `MKPolygonView::init_with_coder`.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolygonRenderer.")
 pub fn MKPolygonView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> MKPolygonView? {
@@ -60186,6 +60727,8 @@ pub fn MKPolygonView::new_with_coder(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKPolylineRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpolylineview/initwithpolyline:
 pub fn MKPolylineView::init_with_polyline(
   self : MKPolylineView,
@@ -60205,6 +60748,8 @@ pub fn MKPolylineView::init_with_polyline(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKPolylineRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkpolylineview/polyline
 pub fn MKPolylineView::polyline(self : MKPolylineView) -> MKPolyline? {
   match
@@ -60219,7 +60764,8 @@ pub fn MKPolylineView::polyline(self : MKPolylineView) -> MKPolyline? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::appearance() -> MKPolylineView {
   MKPolylineView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -60234,7 +60780,8 @@ pub fn MKPolylineView::appearance() -> MKPolylineView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::appearance_when_contained_in_instances_of_classes(
   container_types : @Foundation.NSArray,
 ) -> MKPolylineView {
@@ -60254,7 +60801,8 @@ pub fn MKPolylineView::appearance_when_contained_in_instances_of_classes(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::appearance_for_trait_collection(
   trait_ : @UIKit.UITraitCollection,
 ) -> MKPolylineView {
@@ -60272,7 +60820,8 @@ pub fn MKPolylineView::appearance_for_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::appearance_for_trait_collection_when_contained_in_instances_of_classes(
   trait_ : @UIKit.UITraitCollection,
   container_types : @Foundation.NSArray,
@@ -60294,9 +60843,10 @@ pub fn MKPolylineView::appearance_for_trait_collection_when_contained_in_instanc
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/initwithoverlay:
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::init_with_overlay(
   self : MKPolylineView,
   overlay : MKOverlay,
@@ -60315,9 +60865,10 @@ pub fn MKPolylineView::init_with_overlay(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::layer_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -60326,9 +60877,10 @@ pub fn MKPolylineView::layer_class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::init_with_frame(
   self : MKPolylineView,
   frame : @CoreFoundation.CGRect,
@@ -60350,9 +60902,10 @@ pub fn MKPolylineView::init_with_frame(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(coder:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::init_with_coder(
   self : MKPolylineView,
   coder : @Foundation.NSCoder,
@@ -60370,9 +60923,10 @@ pub fn MKPolylineView::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::init(self : MKPolylineView) -> MKPolylineView {
   MKPolylineView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -60392,9 +60946,10 @@ extern "C" fn mkpolylineview_userInterfaceLayoutDirectionForSemanticContentAttri
 ) -> Int64 = "objc2_MKPolylineView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::user_interface_layout_direction_for_semantic_content_attribute(
   attribute : @UIKit.UISemanticContentAttribute,
 ) -> @UIKit.UIUserInterfaceLayoutDirection {
@@ -60413,9 +60968,10 @@ extern "C" fn mkpolylineview_userInterfaceLayoutDirectionForSemanticContentAttri
 ) -> Int64 = "objc2_MKPolylineView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
   semantic_content_attribute : @UIKit.UISemanticContentAttribute,
   layout_direction : @UIKit.UIUserInterfaceLayoutDirection,
@@ -60430,9 +60986,10 @@ pub fn MKPolylineView::user_interface_layout_direction_for_semantic_content_attr
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animations_enabled(enabled : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -60442,9 +60999,10 @@ pub fn MKPolylineView::set_animations_enabled(enabled : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::are_animations_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -60453,9 +61011,10 @@ pub fn MKPolylineView::are_animations_enabled() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::perform_without_animation(
   actions_without_animation : () -> Unit,
 ) -> Unit {
@@ -60478,9 +61037,10 @@ pub fn MKPolylineView::perform_without_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::inherited_animation_duration() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -60489,9 +61049,10 @@ pub fn MKPolylineView::inherited_animation_duration() -> Double {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::animate_with_duration_delay(
   duration : Double,
   delay : Double,
@@ -60538,9 +61099,10 @@ pub fn MKPolylineView::animate_with_duration_delay_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::animate_with_duration_animations_completion(
   duration : Double,
   animations : () -> Unit,
@@ -60575,9 +61137,10 @@ pub fn MKPolylineView::animate_with_duration_animations_completion_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::animate_with_duration(
   duration : Double,
   animations~ : () -> Unit,
@@ -60606,9 +61169,10 @@ pub fn MKPolylineView::animate_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::animate_with_spring_duration(
   duration : Double,
   bounce~ : Double,
@@ -60667,9 +61231,10 @@ pub fn MKPolylineView::animate_with_spring_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::animate_with_duration_delay_using_spring_with_damping(
   duration : Double,
   delay : Double,
@@ -60728,9 +61293,10 @@ pub fn MKPolylineView::animate_with_duration_delay_using_spring_with_damping_raw
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::transition_with_view(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -60777,9 +61343,10 @@ pub fn MKPolylineView::transition_with_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::transition_from_view(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -60826,9 +61393,10 @@ pub fn MKPolylineView::transition_from_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::perform_system_animation(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -60880,9 +61448,10 @@ pub fn MKPolylineView::perform_system_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::modify_animations_with_repeat_count(
   count : Double,
   autoreverses~ : Bool,
@@ -60917,9 +61486,10 @@ pub fn MKPolylineView::modify_animations_with_repeat_count_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::animate_keyframes_with_duration(
   duration : Double,
   delay~ : Double,
@@ -60966,9 +61536,10 @@ pub fn MKPolylineView::animate_keyframes_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::add_keyframe_with_relative_start_time(
   frame_start_time : Double,
   relative_duration~ : Double,
@@ -61005,9 +61576,10 @@ pub fn MKPolylineView::add_keyframe_with_relative_start_time_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61023,9 +61595,10 @@ extern "C" fn mkpolylineview_beginAnimations_context_(
 ) -> Unit = "objc2_MKPolylineView_beginAnimations_context_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -61042,9 +61615,10 @@ pub fn MKPolylineView::begin_animations(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61053,9 +61627,10 @@ pub fn MKPolylineView::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animation_delegate(
   delegate : @Foundation.NSObject?,
 ) -> Unit {
@@ -61078,9 +61653,10 @@ extern "C" fn mkpolylineview_setAnimationWillStartSelector_(
 ) -> Unit = "objc2_MKPolylineView_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animation_will_start_selector(
   selector : Sel?,
 ) -> Unit {
@@ -61096,9 +61672,10 @@ extern "C" fn mkpolylineview_setAnimationDidStopSelector_(
 ) -> Unit = "objc2_MKPolylineView_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
   mkpolylineview_setAnimationDidStopSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -61109,9 +61686,10 @@ pub fn MKPolylineView::set_animation_did_stop_selector(selector : Sel?) -> Unit 
 extern "C" fn mkpolylineview_setAnimationDuration_(duration : Double) -> Unit = "objc2_MKPolylineView_setAnimationDuration_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animation_duration(duration : Double) -> Unit {
   mkpolylineview_setAnimationDuration_(duration)
 }
@@ -61120,17 +61698,19 @@ pub fn MKPolylineView::set_animation_duration(duration : Double) -> Unit {
 extern "C" fn mkpolylineview_setAnimationDelay_(delay : Double) -> Unit = "objc2_MKPolylineView_setAnimationDelay_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animation_delay(delay : Double) -> Unit {
   mkpolylineview_setAnimationDelay_(delay)
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -61142,9 +61722,10 @@ pub fn MKPolylineView::set_animation_start_date(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animation_curve(
   curve : @UIKit.UIViewAnimationCurve,
 ) -> Unit {
@@ -61161,9 +61742,10 @@ extern "C" fn mkpolylineview_setAnimationRepeatCount_(
 ) -> Unit = "objc2_MKPolylineView_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animation_repeat_count(
   repeat_count : Double,
 ) -> Unit {
@@ -61171,9 +61753,10 @@ pub fn MKPolylineView::set_animation_repeat_count(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -61185,9 +61768,10 @@ pub fn MKPolylineView::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -61207,9 +61791,10 @@ extern "C" fn mkpolylineview_setAnimationTransition_forView_cache_(
 ) -> Unit = "objc2_MKPolylineView_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_animation_transition(
   transition : @UIKit.UIViewAnimationTransition,
   for_view~ : @UIKit.UIView,
@@ -61224,9 +61809,10 @@ pub fn MKPolylineView::set_animation_transition(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn[S : @Foundation.ToNSString] MKPolylineView::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -61239,9 +61825,10 @@ pub fn[S : @Foundation.ToNSString] MKPolylineView::clear_text_input_context_iden
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61250,9 +61837,10 @@ pub fn MKPolylineView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61261,9 +61849,10 @@ pub fn MKPolylineView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::new() -> MKPolylineView {
   MKPolylineView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -61278,9 +61867,10 @@ pub fn MKPolylineView::new() -> MKPolylineView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::alloc() -> MKPolylineView {
   MKPolylineView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -61295,9 +61885,10 @@ pub fn MKPolylineView::alloc() -> MKPolylineView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61307,9 +61898,10 @@ pub fn MKPolylineView::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -61321,9 +61913,10 @@ pub fn MKPolylineView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -61340,9 +61933,10 @@ pub fn MKPolylineView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61352,9 +61946,10 @@ pub fn MKPolylineView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61364,9 +61959,10 @@ pub fn MKPolylineView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61376,9 +61972,10 @@ pub fn MKPolylineView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61387,9 +61984,10 @@ pub fn MKPolylineView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61398,9 +61996,10 @@ pub fn MKPolylineView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61409,9 +62008,10 @@ pub fn MKPolylineView::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -61425,9 +62025,10 @@ pub fn MKPolylineView::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -61441,9 +62042,10 @@ pub fn MKPolylineView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61452,9 +62054,10 @@ pub fn MKPolylineView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61464,9 +62067,10 @@ pub fn MKPolylineView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -61490,9 +62094,10 @@ pub fn MKPolylineView::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -61504,9 +62109,10 @@ pub fn MKPolylineView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61515,9 +62121,10 @@ pub fn MKPolylineView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61526,9 +62133,10 @@ pub fn MKPolylineView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn[S : @Foundation.ToNSString] MKPolylineView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -61548,9 +62156,10 @@ pub fn[S : @Foundation.ToNSString] MKPolylineView::key_paths_for_values_affectin
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn[S : @Foundation.ToNSString] MKPolylineView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -61563,9 +62172,10 @@ pub fn[S : @Foundation.ToNSString] MKPolylineView::automatically_notifies_observ
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn[S : @Foundation.ToNSString] MKPolylineView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -61583,9 +62193,10 @@ pub fn[S : @Foundation.ToNSString] MKPolylineView::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -61603,9 +62214,10 @@ pub fn MKPolylineView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArr
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKPolylineView"),
@@ -61614,9 +62226,10 @@ pub fn MKPolylineView::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub async fn MKPolylineView::animate_with_duration_delay_options_animations_async(
   duration : Double,
   delay : Double,
@@ -61636,9 +62249,10 @@ pub async fn MKPolylineView::animate_with_duration_delay_options_animations_asyn
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub async fn MKPolylineView::animate_with_duration_animations_async(
   duration : Double,
   animations : () -> Unit,
@@ -61654,9 +62268,10 @@ pub async fn MKPolylineView::animate_with_duration_animations_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub async fn MKPolylineView::animate_with_spring_duration_async(
   duration : Double,
   bounce~ : Double,
@@ -61681,9 +62296,10 @@ pub async fn MKPolylineView::animate_with_spring_duration_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub async fn MKPolylineView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
   duration : Double,
   delay : Double,
@@ -61707,9 +62323,10 @@ pub async fn MKPolylineView::animate_with_duration_delay_using_spring_with_dampi
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub async fn MKPolylineView::transition_with_view_async(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -61729,9 +62346,10 @@ pub async fn MKPolylineView::transition_with_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub async fn MKPolylineView::transition_from_view_async(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -61751,9 +62369,10 @@ pub async fn MKPolylineView::transition_from_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub async fn MKPolylineView::perform_system_animation_async(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -61775,9 +62394,10 @@ pub async fn MKPolylineView::perform_system_animation_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKPolylineRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub async fn MKPolylineView::animate_keyframes_with_duration_async(
   duration : Double,
   delay~ : Double,
@@ -61810,6 +62430,7 @@ pub fn MKPolylineView::new_with_polyline(
 
 ///|
 /// `MKPolylineView::alloc()` then `MKPolylineView::init_with_overlay`.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::new_with_overlay(overlay : MKOverlay) -> MKPolylineView {
   MKPolylineView::init_with_overlay(MKPolylineView::alloc(), overlay)
 }
@@ -61818,6 +62439,7 @@ pub fn MKPolylineView::new_with_overlay(overlay : MKOverlay) -> MKPolylineView {
 
 ///|
 /// `MKPolylineView::alloc()` then `MKPolylineView::init_with_frame`.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::new_with_frame(
   frame : @CoreFoundation.CGRect,
 ) -> MKPolylineView {
@@ -61828,6 +62450,7 @@ pub fn MKPolylineView::new_with_frame(
 
 ///|
 /// `MKPolylineView::alloc()` then `MKPolylineView::init_with_coder`.
+#deprecated("Apple SDK: iOS 13.0. Use MKPolylineRenderer.")
 pub fn MKPolylineView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> MKPolylineView? {
@@ -61835,6 +62458,8 @@ pub fn MKPolylineView::new_with_coder(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKCircleRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkcircleview/initwithcircle:
 pub fn MKCircleView::init_with_circle(
   self : MKCircleView,
@@ -61854,6 +62479,8 @@ pub fn MKCircleView::init_with_circle(
 }
 
 ///|
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use MKCircleRenderer.
+///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkcircleview/circle
 pub fn MKCircleView::circle(self : MKCircleView) -> MKCircle? {
   match
@@ -61868,7 +62495,8 @@ pub fn MKCircleView::circle(self : MKCircleView) -> MKCircle? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::appearance() -> MKCircleView {
   MKCircleView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -61883,7 +62511,8 @@ pub fn MKCircleView::appearance() -> MKCircleView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::appearance_when_contained_in_instances_of_classes(
   container_types : @Foundation.NSArray,
 ) -> MKCircleView {
@@ -61903,7 +62532,8 @@ pub fn MKCircleView::appearance_when_contained_in_instances_of_classes(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::appearance_for_trait_collection(
   trait_ : @UIKit.UITraitCollection,
 ) -> MKCircleView {
@@ -61921,7 +62551,8 @@ pub fn MKCircleView::appearance_for_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::appearance_for_trait_collection_when_contained_in_instances_of_classes(
   trait_ : @UIKit.UITraitCollection,
   container_types : @Foundation.NSArray,
@@ -61943,9 +62574,10 @@ pub fn MKCircleView::appearance_for_trait_collection_when_contained_in_instances
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/mapkit/mkoverlayview/initwithoverlay:
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::init_with_overlay(
   self : MKCircleView,
   overlay : MKOverlay,
@@ -61964,9 +62596,10 @@ pub fn MKCircleView::init_with_overlay(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::layer_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -61975,9 +62608,10 @@ pub fn MKCircleView::layer_class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::init_with_frame(
   self : MKCircleView,
   frame : @CoreFoundation.CGRect,
@@ -61999,9 +62633,10 @@ pub fn MKCircleView::init_with_frame(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(coder:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::init_with_coder(
   self : MKCircleView,
   coder : @Foundation.NSCoder,
@@ -62019,9 +62654,10 @@ pub fn MKCircleView::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::init(self : MKCircleView) -> MKCircleView {
   MKCircleView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -62041,9 +62677,10 @@ extern "C" fn mkcircleview_userInterfaceLayoutDirectionForSemanticContentAttribu
 ) -> Int64 = "objc2_MKCircleView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::user_interface_layout_direction_for_semantic_content_attribute(
   attribute : @UIKit.UISemanticContentAttribute,
 ) -> @UIKit.UIUserInterfaceLayoutDirection {
@@ -62062,9 +62699,10 @@ extern "C" fn mkcircleview_userInterfaceLayoutDirectionForSemanticContentAttribu
 ) -> Int64 = "objc2_MKCircleView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
   semantic_content_attribute : @UIKit.UISemanticContentAttribute,
   layout_direction : @UIKit.UIUserInterfaceLayoutDirection,
@@ -62079,9 +62717,10 @@ pub fn MKCircleView::user_interface_layout_direction_for_semantic_content_attrib
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animations_enabled(enabled : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -62091,9 +62730,10 @@ pub fn MKCircleView::set_animations_enabled(enabled : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::are_animations_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -62102,9 +62742,10 @@ pub fn MKCircleView::are_animations_enabled() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::perform_without_animation(
   actions_without_animation : () -> Unit,
 ) -> Unit {
@@ -62127,9 +62768,10 @@ pub fn MKCircleView::perform_without_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::inherited_animation_duration() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -62138,9 +62780,10 @@ pub fn MKCircleView::inherited_animation_duration() -> Double {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::animate_with_duration_delay(
   duration : Double,
   delay : Double,
@@ -62187,9 +62830,10 @@ pub fn MKCircleView::animate_with_duration_delay_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::animate_with_duration_animations_completion(
   duration : Double,
   animations : () -> Unit,
@@ -62224,9 +62868,10 @@ pub fn MKCircleView::animate_with_duration_animations_completion_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::animate_with_duration(
   duration : Double,
   animations~ : () -> Unit,
@@ -62255,9 +62900,10 @@ pub fn MKCircleView::animate_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::animate_with_spring_duration(
   duration : Double,
   bounce~ : Double,
@@ -62316,9 +62962,10 @@ pub fn MKCircleView::animate_with_spring_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::animate_with_duration_delay_using_spring_with_damping(
   duration : Double,
   delay : Double,
@@ -62377,9 +63024,10 @@ pub fn MKCircleView::animate_with_duration_delay_using_spring_with_damping_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::transition_with_view(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -62426,9 +63074,10 @@ pub fn MKCircleView::transition_with_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::transition_from_view(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -62475,9 +63124,10 @@ pub fn MKCircleView::transition_from_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::perform_system_animation(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -62529,9 +63179,10 @@ pub fn MKCircleView::perform_system_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::modify_animations_with_repeat_count(
   count : Double,
   autoreverses~ : Bool,
@@ -62566,9 +63217,10 @@ pub fn MKCircleView::modify_animations_with_repeat_count_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::animate_keyframes_with_duration(
   duration : Double,
   delay~ : Double,
@@ -62615,9 +63267,10 @@ pub fn MKCircleView::animate_keyframes_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::add_keyframe_with_relative_start_time(
   frame_start_time : Double,
   relative_duration~ : Double,
@@ -62654,9 +63307,10 @@ pub fn MKCircleView::add_keyframe_with_relative_start_time_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -62672,9 +63326,10 @@ extern "C" fn mkcircleview_beginAnimations_context_(
 ) -> Unit = "objc2_MKCircleView_beginAnimations_context_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -62691,9 +63346,10 @@ pub fn MKCircleView::begin_animations(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -62702,9 +63358,10 @@ pub fn MKCircleView::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animation_delegate(
   delegate : @Foundation.NSObject?,
 ) -> Unit {
@@ -62727,9 +63384,10 @@ extern "C" fn mkcircleview_setAnimationWillStartSelector_(
 ) -> Unit = "objc2_MKCircleView_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animation_will_start_selector(selector : Sel?) -> Unit {
   mkcircleview_setAnimationWillStartSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -62741,9 +63399,10 @@ pub fn MKCircleView::set_animation_will_start_selector(selector : Sel?) -> Unit 
 extern "C" fn mkcircleview_setAnimationDidStopSelector_(selector : Sel) -> Unit = "objc2_MKCircleView_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
   mkcircleview_setAnimationDidStopSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -62754,9 +63413,10 @@ pub fn MKCircleView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
 extern "C" fn mkcircleview_setAnimationDuration_(duration : Double) -> Unit = "objc2_MKCircleView_setAnimationDuration_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animation_duration(duration : Double) -> Unit {
   mkcircleview_setAnimationDuration_(duration)
 }
@@ -62765,17 +63425,19 @@ pub fn MKCircleView::set_animation_duration(duration : Double) -> Unit {
 extern "C" fn mkcircleview_setAnimationDelay_(delay : Double) -> Unit = "objc2_MKCircleView_setAnimationDelay_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animation_delay(delay : Double) -> Unit {
   mkcircleview_setAnimationDelay_(delay)
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -62787,9 +63449,10 @@ pub fn MKCircleView::set_animation_start_date(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animation_curve(
   curve : @UIKit.UIViewAnimationCurve,
 ) -> Unit {
@@ -62806,17 +63469,19 @@ extern "C" fn mkcircleview_setAnimationRepeatCount_(
 ) -> Unit = "objc2_MKCircleView_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animation_repeat_count(repeat_count : Double) -> Unit {
   mkcircleview_setAnimationRepeatCount_(repeat_count)
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -62828,9 +63493,10 @@ pub fn MKCircleView::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -62850,9 +63516,10 @@ extern "C" fn mkcircleview_setAnimationTransition_forView_cache_(
 ) -> Unit = "objc2_MKCircleView_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_animation_transition(
   transition : @UIKit.UIViewAnimationTransition,
   for_view~ : @UIKit.UIView,
@@ -62867,9 +63534,10 @@ pub fn MKCircleView::set_animation_transition(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn[S : @Foundation.ToNSString] MKCircleView::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -62882,9 +63550,10 @@ pub fn[S : @Foundation.ToNSString] MKCircleView::clear_text_input_context_identi
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -62893,9 +63562,10 @@ pub fn MKCircleView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -62904,9 +63574,10 @@ pub fn MKCircleView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::new() -> MKCircleView {
   MKCircleView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -62921,9 +63592,10 @@ pub fn MKCircleView::new() -> MKCircleView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::alloc() -> MKCircleView {
   MKCircleView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -62938,9 +63610,10 @@ pub fn MKCircleView::alloc() -> MKCircleView {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -62950,9 +63623,10 @@ pub fn MKCircleView::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -62964,9 +63638,10 @@ pub fn MKCircleView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -62983,9 +63658,10 @@ pub fn MKCircleView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -62995,9 +63671,10 @@ pub fn MKCircleView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -63007,9 +63684,10 @@ pub fn MKCircleView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -63019,9 +63697,10 @@ pub fn MKCircleView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -63030,9 +63709,10 @@ pub fn MKCircleView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -63041,9 +63721,10 @@ pub fn MKCircleView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -63052,9 +63733,10 @@ pub fn MKCircleView::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -63068,9 +63750,10 @@ pub fn MKCircleView::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -63084,9 +63767,10 @@ pub fn MKCircleView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -63095,9 +63779,10 @@ pub fn MKCircleView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -63107,9 +63792,10 @@ pub fn MKCircleView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -63133,9 +63819,10 @@ pub fn MKCircleView::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -63147,9 +63834,10 @@ pub fn MKCircleView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -63158,9 +63846,10 @@ pub fn MKCircleView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -63169,9 +63858,10 @@ pub fn MKCircleView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn[S : @Foundation.ToNSString] MKCircleView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -63191,9 +63881,10 @@ pub fn[S : @Foundation.ToNSString] MKCircleView::key_paths_for_values_affecting_
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn[S : @Foundation.ToNSString] MKCircleView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -63206,9 +63897,10 @@ pub fn[S : @Foundation.ToNSString] MKCircleView::automatically_notifies_observer
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn[S : @Foundation.ToNSString] MKCircleView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -63226,9 +63918,10 @@ pub fn[S : @Foundation.ToNSString] MKCircleView::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -63246,9 +63939,10 @@ pub fn MKCircleView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArray
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MKCircleView"),
@@ -63257,9 +63951,10 @@ pub fn MKCircleView::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub async fn MKCircleView::animate_with_duration_delay_options_animations_async(
   duration : Double,
   delay : Double,
@@ -63279,9 +63974,10 @@ pub async fn MKCircleView::animate_with_duration_delay_options_animations_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub async fn MKCircleView::animate_with_duration_animations_async(
   duration : Double,
   animations : () -> Unit,
@@ -63297,9 +63993,10 @@ pub async fn MKCircleView::animate_with_duration_animations_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub async fn MKCircleView::animate_with_spring_duration_async(
   duration : Double,
   bounce~ : Double,
@@ -63324,9 +64021,10 @@ pub async fn MKCircleView::animate_with_spring_duration_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub async fn MKCircleView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
   duration : Double,
   delay : Double,
@@ -63350,9 +64048,10 @@ pub async fn MKCircleView::animate_with_duration_delay_using_spring_with_damping
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub async fn MKCircleView::transition_with_view_async(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -63372,9 +64071,10 @@ pub async fn MKCircleView::transition_with_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub async fn MKCircleView::transition_from_view_async(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -63394,9 +64094,10 @@ pub async fn MKCircleView::transition_from_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub async fn MKCircleView::perform_system_animation_async(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -63418,9 +64119,10 @@ pub async fn MKCircleView::perform_system_animation_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use MKCircleRenderer.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub async fn MKCircleView::animate_keyframes_with_duration_async(
   duration : Double,
   delay~ : Double,
@@ -63451,6 +64153,7 @@ pub fn MKCircleView::new_with_circle(circle : MKCircle) -> MKCircleView {
 
 ///|
 /// `MKCircleView::alloc()` then `MKCircleView::init_with_overlay`.
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::new_with_overlay(overlay : MKOverlay) -> MKCircleView {
   MKCircleView::init_with_overlay(MKCircleView::alloc(), overlay)
 }
@@ -63459,6 +64162,7 @@ pub fn MKCircleView::new_with_overlay(overlay : MKOverlay) -> MKCircleView {
 
 ///|
 /// `MKCircleView::alloc()` then `MKCircleView::init_with_frame`.
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::new_with_frame(
   frame : @CoreFoundation.CGRect,
 ) -> MKCircleView {
@@ -63469,6 +64173,7 @@ pub fn MKCircleView::new_with_frame(
 
 ///|
 /// `MKCircleView::alloc()` then `MKCircleView::init_with_coder`.
+#deprecated("Apple SDK: iOS 13.0. Use MKCircleRenderer.")
 pub fn MKCircleView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> MKCircleView? {

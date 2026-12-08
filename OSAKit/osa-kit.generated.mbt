@@ -1670,7 +1670,8 @@ extern "C" fn osascript_initWithContentsOfURL_language_error_(
 ) -> NullableObject = "objc2_OSAScript_initWithContentsOfURL_language_error_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn OSAScript::init_with_contents_of_url_language(
   self : OSAScript,
   url : @Foundation.NSURL,
@@ -1737,7 +1738,8 @@ extern "C" fn osascript_initWithCompiledData_error_(
 ) -> NullableObject = "objc2_OSAScript_initWithCompiledData_error_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn OSAScript::init_with_compiled_data(
   self : OSAScript,
   data : @Foundation.NSData,

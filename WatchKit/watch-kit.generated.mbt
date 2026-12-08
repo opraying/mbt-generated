@@ -2,6 +2,8 @@
 // Object / NullableObject come from opraying/objc2/Objc2Runtime.
 
 ///|
+/// Deprecated in the SDK: watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate
 pub struct WKExtensionDelegate(Object)
 
@@ -744,6 +746,8 @@ pub impl @Foundation.IsNSObject for WKUserNotificationInterfaceController with f
 }
 
 ///|
+/// Deprecated in the SDK: watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension
 pub struct WKExtension(Object)
 
@@ -3307,6 +3311,8 @@ pub impl @Foundation.IsNSObject for WKAlertAction with fn as_nsobject(self) {
 ///
 /// This class provides the functionality of AVAsset for Watch OS apps. Only file-based assets are allowed.
 ///
+/// Deprecated in the SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileasset
 pub struct WKAudioFileAsset(Object)
 
@@ -3410,6 +3416,8 @@ pub impl @Foundation.IsNSObject for WKAudioFileAsset with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer
 pub struct WKAudioFilePlayer(Object)
 
@@ -3516,6 +3524,8 @@ pub impl @Foundation.IsNSObject for WKAudioFilePlayer with fn as_nsobject(self) 
 /// WatchKit corollary to AVFoundation AVQueuePlayer class
 ///
 /// This class provides the functionality of AVQueuePlayer for Watch OS apps. Only file-based assets are allowed.
+///
+/// Deprecated in the SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofilequeueplayer
 pub struct WKAudioFileQueuePlayer(Object)
@@ -3651,6 +3661,8 @@ pub impl @Foundation.IsNSObject for WKAudioFileQueuePlayer with fn as_nsobject(
 /// WatchKit corollary to AVFoundation AVPlayer class
 ///
 /// This class provides the functionality of AVPlayer for Watch OS apps. Only file-based assets are allowed.
+///
+/// Deprecated in the SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayeritem
 pub struct WKAudioFilePlayerItem(Object)
@@ -6719,9 +6731,10 @@ pub impl @Foundation.IsNSObject for WKExtendedRuntimeSession with fn as_nsobject
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/applicationdidfinishlaunching()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::application_did_finish_launching(
   self : WKExtensionDelegate,
 ) -> Unit {
@@ -6732,9 +6745,10 @@ pub fn WKExtensionDelegate::application_did_finish_launching(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/applicationdidbecomeactive()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::application_did_become_active(
   self : WKExtensionDelegate,
 ) -> Unit {
@@ -6745,9 +6759,10 @@ pub fn WKExtensionDelegate::application_did_become_active(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/applicationwillresignactive()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::application_will_resign_active(
   self : WKExtensionDelegate,
 ) -> Unit {
@@ -6758,9 +6773,10 @@ pub fn WKExtensionDelegate::application_will_resign_active(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/applicationwillenterforeground()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::application_will_enter_foreground(
   self : WKExtensionDelegate,
 ) -> Unit {
@@ -6771,9 +6787,10 @@ pub fn WKExtensionDelegate::application_will_enter_foreground(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/applicationdidenterbackground()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::application_did_enter_background(
   self : WKExtensionDelegate,
 ) -> Unit {
@@ -6784,7 +6801,10 @@ pub fn WKExtensionDelegate::application_did_enter_background(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handle(_:)-f27i
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::handle_workout_configuration(
   self : WKExtensionDelegate,
   workout_configuration : @HealthKit.HKWorkoutConfiguration,
@@ -6797,7 +6817,10 @@ pub fn WKExtensionDelegate::handle_workout_configuration(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handleactiveworkoutrecovery()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::handle_active_workout_recovery(
   self : WKExtensionDelegate,
 ) -> Unit {
@@ -6808,7 +6831,10 @@ pub fn WKExtensionDelegate::handle_active_workout_recovery(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handle(_:)-4qxgv
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::handle_extended_runtime_session(
   self : WKExtensionDelegate,
   extended_runtime_session : WKExtendedRuntimeSession,
@@ -6821,7 +6847,10 @@ pub fn WKExtensionDelegate::handle_extended_runtime_session(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handleremotenowplayingactivity()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::handle_remote_now_playing_activity(
   self : WKExtensionDelegate,
 ) -> Unit {
@@ -6832,9 +6861,10 @@ pub fn WKExtensionDelegate::handle_remote_now_playing_activity(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handleuseractivity(_:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::handle_user_activity(
   self : WKExtensionDelegate,
   user_info? : @Foundation.NSDictionary,
@@ -6852,7 +6882,10 @@ pub fn WKExtensionDelegate::handle_user_activity(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handle(_:)-5pyj1
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::handle_activity(
   self : WKExtensionDelegate,
   user_activity : @Foundation.NSUserActivity,
@@ -6865,7 +6898,10 @@ pub fn WKExtensionDelegate::handle_activity(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handle(_:completionhandler:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::handle_intent(
   self : WKExtensionDelegate,
   intent : @Intents.INIntent,
@@ -6899,7 +6935,10 @@ pub fn WKExtensionDelegate::handle_intent_raw(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handle(_:)-92ulv
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::handle_background_tasks(
   self : WKExtensionDelegate,
   background_tasks : @Foundation.NSSetOf[WKRefreshBackgroundTask],
@@ -6913,7 +6952,10 @@ pub fn WKExtensionDelegate::handle_background_tasks(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/deviceorientationdidchange()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::device_orientation_did_change(
   self : WKExtensionDelegate,
 ) -> Unit {
@@ -6924,7 +6966,10 @@ pub fn WKExtensionDelegate::device_orientation_did_change(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/didregisterforremotenotifications(withdevicetoken:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::did_register_for_remote_notifications_with_device_token(
   self : WKExtensionDelegate,
   device_token : @Foundation.NSData,
@@ -6939,7 +6984,10 @@ pub fn WKExtensionDelegate::did_register_for_remote_notifications_with_device_to
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/didfailtoregisterforremotenotificationswitherror(_:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::did_fail_to_register_for_remote_notifications_with_error(
   self : WKExtensionDelegate,
   error : @Foundation.NSError,
@@ -6958,7 +7006,10 @@ pub fn WKExtensionDelegate::did_fail_to_register_for_remote_notifications_with_e
 ///
 /// This method will be invoked even if the application was launched or resumed because of the remote background notification.!
 ///
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/didreceiveremotenotification(_:fetchcompletionhandler:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::did_receive_remote_notification_fetch(
   self : WKExtensionDelegate,
   user_info : @Foundation.NSDictionary,
@@ -6994,7 +7045,10 @@ pub fn WKExtensionDelegate::did_receive_remote_notification_fetch_raw(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/userdidacceptcloudkitshare(with:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtensionDelegate::user_did_accept_cloud_kit_share_with_metadata(
   self : WKExtensionDelegate,
   cloud_kit_share_metadata : @CloudKit.CKShareMetadata,
@@ -7007,9 +7061,10 @@ pub fn WKExtensionDelegate::user_did_accept_cloud_kit_share_with_metadata(
 }
 
 ///|
-/// Deprecated: watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 3.0. use UNUserNotificationCenterDelegate.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handleaction(withidentifier:forremotenotification:)
+#deprecated("Apple SDK: watchOS 3.0. use UNUserNotificationCenterDelegate.")
 pub fn WKExtensionDelegate::handle_action_with_identifier_for_remote_notification(
   self : WKExtensionDelegate,
   identifier : @Foundation.NSString?,
@@ -7031,9 +7086,10 @@ pub fn WKExtensionDelegate::handle_action_with_identifier_for_remote_notificatio
 }
 
 ///|
-/// Deprecated: watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 3.0. use UNUserNotificationCenterDelegate.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handleaction(withidentifier:for:)
+#deprecated("Apple SDK: watchOS 3.0. use UNUserNotificationCenterDelegate.")
 pub fn WKExtensionDelegate::handle_action_with_identifier_for_local_notification(
   self : WKExtensionDelegate,
   identifier : @Foundation.NSString?,
@@ -7055,9 +7111,10 @@ pub fn WKExtensionDelegate::handle_action_with_identifier_for_local_notification
 }
 
 ///|
-/// Deprecated: watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 3.0. use UNUserNotificationCenterDelegate.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handleaction(withidentifier:forremotenotification:withresponseinfo:)
+#deprecated("Apple SDK: watchOS 3.0. use UNUserNotificationCenterDelegate.")
 pub fn WKExtensionDelegate::handle_action_with_identifier_for_remote_notification_with_response_info(
   self : WKExtensionDelegate,
   identifier : @Foundation.NSString?,
@@ -7081,9 +7138,10 @@ pub fn WKExtensionDelegate::handle_action_with_identifier_for_remote_notificatio
 }
 
 ///|
-/// Deprecated: watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 3.0. use UNUserNotificationCenterDelegate.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handleaction(withidentifier:for:withresponseinfo:)
+#deprecated("Apple SDK: watchOS 3.0. use UNUserNotificationCenterDelegate.")
 pub fn WKExtensionDelegate::handle_action_with_identifier_for_local_notification_with_response_info(
   self : WKExtensionDelegate,
   identifier : @Foundation.NSString?,
@@ -7107,9 +7165,10 @@ pub fn WKExtensionDelegate::handle_action_with_identifier_for_local_notification
 }
 
 ///|
-/// Deprecated: watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 3.0. use UNUserNotificationCenterDelegate.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/didreceiveremotenotification(_:)
+#deprecated("Apple SDK: watchOS 3.0. use UNUserNotificationCenterDelegate.")
 pub fn WKExtensionDelegate::did_receive_remote_notification(
   self : WKExtensionDelegate,
   user_info : @Foundation.NSDictionary,
@@ -7122,9 +7181,10 @@ pub fn WKExtensionDelegate::did_receive_remote_notification(
 }
 
 ///|
-/// Deprecated: watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 3.0. use UNUserNotificationCenterDelegate.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/didreceive(_:)
+#deprecated("Apple SDK: watchOS 3.0. use UNUserNotificationCenterDelegate.")
 pub fn WKExtensionDelegate::did_receive_local_notification(
   self : WKExtensionDelegate,
   notification : @UIKit.UILocalNotification,
@@ -7137,7 +7197,10 @@ pub fn WKExtensionDelegate::did_receive_local_notification(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/handle(_:completionhandler:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub async fn WKExtensionDelegate::handle_intent_async(
   self : WKExtensionDelegate,
   intent : @Intents.INIntent,
@@ -7156,7 +7219,10 @@ pub async fn WKExtensionDelegate::handle_intent_async(
 ///
 /// This method will be invoked even if the application was launched or resumed because of the remote background notification.!
 ///
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextensiondelegate/didreceiveremotenotification(_:fetchcompletionhandler:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub async fn WKExtensionDelegate::did_receive_remote_notification_fetch_async(
   self : WKExtensionDelegate,
   user_info : @Foundation.NSDictionary,
@@ -9765,9 +9831,10 @@ pub fn WKInterfaceController::invalidate_user_activity(
 }
 
 ///|
-/// Deprecated: watchOS 4.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 4.0. Glances are no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacecontroller/beginglanceupdates()
+#deprecated("Apple SDK: watchOS 4.0. Glances are no longer supported.")
 pub fn WKInterfaceController::begin_glance_updates(
   self : WKInterfaceController,
 ) -> Unit {
@@ -9778,9 +9845,10 @@ pub fn WKInterfaceController::begin_glance_updates(
 }
 
 ///|
-/// Deprecated: watchOS 4.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 4.0. Glances are no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacecontroller/endglanceupdates()
+#deprecated("Apple SDK: watchOS 4.0. Glances are no longer supported.")
 pub fn WKInterfaceController::end_glance_updates(
   self : WKInterfaceController,
 ) -> Unit {
@@ -9791,9 +9859,10 @@ pub fn WKInterfaceController::end_glance_updates(
 }
 
 ///|
-/// Deprecated: watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 5.0. use updateUserActivity:.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacecontroller/updateuseractivity(_:userinfo:webpageurl:)
+#deprecated("Apple SDK: watchOS 5.0. use updateUserActivity:.")
 pub fn[S : @Foundation.ToNSString] WKInterfaceController::update_user_activity_user_info(
   self : WKInterfaceController,
   type_ : S,
@@ -9821,9 +9890,10 @@ pub fn[S : @Foundation.ToNSString] WKInterfaceController::update_user_activity_u
 }
 
 ///|
-/// Deprecated: watchOS 4.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 4.0. use reloadRootPageControllersWithNames:contexts:orientation:pageIndex:.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacecontroller/reloadrootcontrollers(withnames:contexts:)
+#deprecated("Apple SDK: watchOS 4.0. use reloadRootPageControllersWithNames:contexts:orientation:pageIndex:.")
 pub fn WKInterfaceController::reload_root_controllers_with_names(
   names : @Foundation.NSArrayOf[@Foundation.NSString],
   contexts? : @Foundation.NSArray,
@@ -9843,9 +9913,10 @@ pub fn WKInterfaceController::reload_root_controllers_with_names(
 }
 
 ///|
-/// Deprecated: watchOS 4.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 4.0. use WKExtensionDelegate's handleUserActivity:.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacecontroller/handleuseractivity(_:)
+#deprecated("Apple SDK: watchOS 4.0. use WKExtensionDelegate's handleUserActivity:.")
 pub fn WKInterfaceController::handle_user_activity(
   self : WKInterfaceController,
   user_info? : @Foundation.NSDictionary,
@@ -9872,9 +9943,10 @@ extern "C" fn wkinterfacecontroller_addMenuItemWithImage_title_action_(
 ) -> Unit = "objc2_WKInterfaceController_addMenuItemWithImage_title_action_"
 
 ///|
-/// Deprecated: watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacecontroller/addmenuitem(with:title:action:)-1q2zj
+#deprecated("Apple SDK: watchOS 7.0.")
 pub fn[S : @Foundation.ToNSString] WKInterfaceController::add_menu_item_with_image(
   self : WKInterfaceController,
   image : @UIKit.UIImage,
@@ -9900,9 +9972,10 @@ extern "C" fn wkinterfacecontroller_addMenuItemWithImageNamed_title_action_(
 ) -> Unit = "objc2_WKInterfaceController_addMenuItemWithImageNamed_title_action_"
 
 ///|
-/// Deprecated: watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacecontroller/addmenuitem(withimagenamed:title:action:)
+#deprecated("Apple SDK: watchOS 7.0.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] WKInterfaceController::add_menu_item_with_image_named(
   self : WKInterfaceController,
   image_name : S,
@@ -9929,9 +10002,10 @@ extern "C" fn wkinterfacecontroller_addMenuItemWithItemIcon_title_action_(
 ) -> Unit = "objc2_WKInterfaceController_addMenuItemWithItemIcon_title_action_"
 
 ///|
-/// Deprecated: watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacecontroller/addmenuitem(with:title:action:)-6pb4t
+#deprecated("Apple SDK: watchOS 7.0.")
 pub fn[S : @Foundation.ToNSString] WKInterfaceController::add_menu_item_with_item_icon(
   self : WKInterfaceController,
   item_icon : WKMenuItemIcon,
@@ -9948,9 +10022,10 @@ pub fn[S : @Foundation.ToNSString] WKInterfaceController::add_menu_item_with_ite
 }
 
 ///|
-/// Deprecated: watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacecontroller/clearallmenuitems()
+#deprecated("Apple SDK: watchOS 7.0.")
 pub fn WKInterfaceController::clear_all_menu_items(
   self : WKInterfaceController,
 ) -> Unit {
@@ -10452,9 +10527,10 @@ pub fn WKUserNotificationInterfaceController::perform_dismiss_action(
 }
 
 ///|
-/// Deprecated: watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 5.0. use performDismissAction.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkusernotificationinterfacecontroller/dismiss()
+#deprecated("Apple SDK: watchOS 5.0. use performDismissAction.")
 pub fn WKUserNotificationInterfaceController::dismiss_controller(
   self : WKUserNotificationInterfaceController,
 ) -> Unit {
@@ -10465,9 +10541,10 @@ pub fn WKUserNotificationInterfaceController::dismiss_controller(
 }
 
 ///|
-/// Deprecated: watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 5.0. use didReceiveNotification:.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkusernotificationinterfacecontroller/didreceive(_:withcompletion:)
+#deprecated("Apple SDK: watchOS 5.0. use didReceiveNotification:.")
 pub fn WKUserNotificationInterfaceController::did_receive_notification_with_completion(
   self : WKUserNotificationInterfaceController,
   notification : @UserNotifications.UNNotification,
@@ -10867,9 +10944,10 @@ pub fn WKUserNotificationInterfaceController::class_for_keyed_unarchiver() -> Cl
 }
 
 ///|
-/// Deprecated: watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 5.0. use didReceiveNotification:.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkusernotificationinterfacecontroller/didreceive(_:withcompletion:)
+#deprecated("Apple SDK: watchOS 5.0. use didReceiveNotification:.")
 pub async fn WKUserNotificationInterfaceController::did_receive_notification_async(
   self : WKUserNotificationInterfaceController,
   notification : @UserNotifications.UNNotification,
@@ -10885,9 +10963,10 @@ pub async fn WKUserNotificationInterfaceController::did_receive_notification_asy
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/shared()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::shared_extension() -> WKExtension {
   WKExtension::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10902,9 +10981,10 @@ pub fn WKExtension::shared_extension() -> WKExtension {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/opensystemurl(_:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::open_system_url(
   self : WKExtension,
   url : @Foundation.NSURL,
@@ -10917,9 +10997,10 @@ pub fn WKExtension::open_system_url(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/delegate
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::delegate(self : WKExtension) -> WKExtensionDelegate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -10933,9 +11014,10 @@ pub fn WKExtension::delegate(self : WKExtension) -> WKExtensionDelegate? {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/rootinterfacecontroller
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::root_interface_controller(
   self : WKExtension,
 ) -> WKInterfaceController? {
@@ -10951,7 +11033,10 @@ pub fn WKExtension::root_interface_controller(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/visibleinterfacecontroller
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::visible_interface_controller(
   self : WKExtension,
 ) -> WKInterfaceController? {
@@ -10967,7 +11052,10 @@ pub fn WKExtension::visible_interface_controller(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/applicationstate
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::application_state(self : WKExtension) -> WKApplicationState {
   (
     @Objc2Runtime.enum_from_i64(
@@ -10979,7 +11067,10 @@ pub fn WKExtension::application_state(self : WKExtension) -> WKApplicationState 
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/isapplicationrunningindock
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::is_application_running_in_dock(self : WKExtension) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -10988,7 +11079,10 @@ pub fn WKExtension::is_application_running_in_dock(self : WKExtension) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/isautorotating
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::is_autorotating(self : WKExtension) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -10997,7 +11091,10 @@ pub fn WKExtension::is_autorotating(self : WKExtension) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/isautorotating
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::set_autorotating(self : WKExtension, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -11007,7 +11104,10 @@ pub fn WKExtension::set_autorotating(self : WKExtension, value : Bool) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/isautorotated
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::is_autorotated(self : WKExtension) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -11016,9 +11116,10 @@ pub fn WKExtension::is_autorotated(self : WKExtension) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 7.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/isfrontmosttimeoutextended
+#deprecated("Apple SDK: watchOS 7.0. No longer supported.")
 pub fn WKExtension::is_frontmost_timeout_extended(self : WKExtension) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -11027,9 +11128,10 @@ pub fn WKExtension::is_frontmost_timeout_extended(self : WKExtension) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 7.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/isfrontmosttimeoutextended
+#deprecated("Apple SDK: watchOS 7.0. No longer supported.")
 pub fn WKExtension::set_frontmost_timeout_extended(
   self : WKExtension,
   value : Bool,
@@ -11042,9 +11144,10 @@ pub fn WKExtension::set_frontmost_timeout_extended(
 }
 
 ///|
-/// Deprecated: watchOS 6.1 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.1.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/enablewaterlock()
+#deprecated("Apple SDK: watchOS 6.1.")
 pub fn WKExtension::enable_water_lock(self : WKExtension) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -11053,7 +11156,10 @@ pub fn WKExtension::enable_water_lock(self : WKExtension) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/registerforremotenotifications()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::register_for_remote_notifications(
   self : WKExtension,
 ) -> Unit {
@@ -11064,7 +11170,10 @@ pub fn WKExtension::register_for_remote_notifications(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/unregisterforremotenotifications()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::unregister_for_remote_notifications(
   self : WKExtension,
 ) -> Unit {
@@ -11075,7 +11184,10 @@ pub fn WKExtension::unregister_for_remote_notifications(
 }
 
 ///|
+/// Deprecated (SDK): watchOS 9.2.
+///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/isregisteredforremotenotifications
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::is_registered_for_remote_notifications(
   self : WKExtension,
 ) -> Bool {
@@ -11086,9 +11198,10 @@ pub fn WKExtension::is_registered_for_remote_notifications(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/globaltintcolor
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::global_tint_color(self : WKExtension) -> @UIKit.UIColor {
   @UIKit.UIColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11103,9 +11216,10 @@ pub fn WKExtension::global_tint_color(self : WKExtension) -> @UIKit.UIColor {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/schedulebackgroundrefresh(withpreferreddate:userinfo:scheduledcompletion:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::schedule_background_refresh_with_preferred_date(
   self : WKExtension,
   preferred_fire_date : @Foundation.NSDate,
@@ -11148,9 +11262,10 @@ pub fn WKExtension::schedule_background_refresh_with_preferred_date_raw(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/schedulesnapshotrefresh(withpreferreddate:userinfo:scheduledcompletion:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::schedule_snapshot_refresh_with_preferred_date(
   self : WKExtension,
   preferred_fire_date : @Foundation.NSDate,
@@ -11193,9 +11308,10 @@ pub fn WKExtension::schedule_snapshot_refresh_with_preferred_date_raw(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11204,9 +11320,10 @@ pub fn WKExtension::load() -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11215,9 +11332,10 @@ pub fn WKExtension::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::alloc() -> WKExtension {
   WKExtension::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11232,9 +11350,10 @@ pub fn WKExtension::alloc() -> WKExtension {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11244,9 +11363,10 @@ pub fn WKExtension::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -11258,9 +11378,10 @@ pub fn WKExtension::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -11277,9 +11398,10 @@ pub fn WKExtension::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11289,9 +11411,10 @@ pub fn WKExtension::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11301,9 +11424,10 @@ pub fn WKExtension::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11313,9 +11437,10 @@ pub fn WKExtension::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11324,9 +11449,10 @@ pub fn WKExtension::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11335,9 +11461,10 @@ pub fn WKExtension::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11346,9 +11473,10 @@ pub fn WKExtension::class() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -11362,9 +11490,10 @@ pub fn WKExtension::description() -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -11378,9 +11507,10 @@ pub fn WKExtension::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11389,9 +11519,10 @@ pub fn WKExtension::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11401,9 +11532,10 @@ pub fn WKExtension::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -11427,9 +11559,10 @@ pub fn WKExtension::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -11441,9 +11574,10 @@ pub fn WKExtension::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11452,9 +11586,10 @@ pub fn WKExtension::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11463,9 +11598,10 @@ pub fn WKExtension::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn[S : @Foundation.ToNSString] WKExtension::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -11485,9 +11621,10 @@ pub fn[S : @Foundation.ToNSString] WKExtension::key_paths_for_values_affecting_v
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn[S : @Foundation.ToNSString] WKExtension::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -11500,9 +11637,10 @@ pub fn[S : @Foundation.ToNSString] WKExtension::automatically_notifies_observers
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -11520,9 +11658,10 @@ pub fn WKExtension::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayO
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: watchOS 9.2.")
 pub fn WKExtension::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKExtension"),
@@ -11531,9 +11670,10 @@ pub fn WKExtension::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/schedulebackgroundrefresh(withpreferreddate:userinfo:scheduledcompletion:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub async fn WKExtension::schedule_background_refresh_with_preferred_date_async(
   self : WKExtension,
   preferred_fire_date : @Foundation.NSDate,
@@ -11551,9 +11691,10 @@ pub async fn WKExtension::schedule_background_refresh_with_preferred_date_async(
 }
 
 ///|
-/// Deprecated: watchOS 9.2 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 9.2.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkextension/schedulesnapshotrefresh(withpreferreddate:userinfo:scheduledcompletion:)
+#deprecated("Apple SDK: watchOS 9.2.")
 pub async fn WKExtension::schedule_snapshot_refresh_with_preferred_date_async(
   self : WKExtension,
   preferred_fire_date : @Foundation.NSDate,
@@ -16994,9 +17135,10 @@ pub fn WKInterfaceTable::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 7.0. Use MapKit.MapView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacemap/init()
+#deprecated("Apple SDK: watchOS 7.0. Use MapKit.MapView instead.")
 pub fn WKInterfaceMap::init(self : WKInterfaceMap) -> WKInterfaceMap {
   WKInterfaceMap::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17872,9 +18014,10 @@ extern "C" fn wkinterfaceauthorizationappleidbutton_initWithTarget_action_(
 ) -> NullableObject = "objc2_WKInterfaceAuthorizationAppleIDButton_initWithTarget_action_"
 
 ///|
-/// Deprecated: watchOS 6.1 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.1. Use initWithStyle:target:action:.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfaceauthorizationappleidbutton/init(target:action:)
+#deprecated("Apple SDK: watchOS 6.1. Use initWithStyle:target:action:.")
 pub fn WKInterfaceAuthorizationAppleIDButton::init_with_target(
   self : WKInterfaceAuthorizationAppleIDButton,
   target : @Foundation.NSObject?,
@@ -20624,9 +20767,10 @@ pub fn WKAlertAction::class_for_keyed_unarchiver() -> Class {
 /// Returns a newly allocated instance of a subclass of WKAudioFileAsset initialized with the specified URL.
 ///                Title, ablumTitle, and artist properties are initialized to the values found in the common metadata of the media resource
 ///
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileasset/init(url:)-8ndda
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::asset_with_url(
   url : @Foundation.NSURL,
 ) -> WKAudioFileAsset {
@@ -20660,9 +20804,10 @@ pub fn WKAudioFileAsset::asset_with_url(
 ///
 /// Returns a newly allocated instance of a subclass of WKAudioFileAsset initialized with the specified URL.
 ///
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileasset/init(url:title:albumtitle:artist:)-447fg
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::asset_with_url_title(
   url : @Foundation.NSURL,
   title? : @Foundation.NSString,
@@ -20701,9 +20846,10 @@ pub fn WKAudioFileAsset::asset_with_url_title(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileasset/url
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::url(self : WKAudioFileAsset) -> @Foundation.NSURL {
   @Foundation.NSURL::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20718,9 +20864,10 @@ pub fn WKAudioFileAsset::url(self : WKAudioFileAsset) -> @Foundation.NSURL {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileasset/duration
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::duration(self : WKAudioFileAsset) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -20729,9 +20876,10 @@ pub fn WKAudioFileAsset::duration(self : WKAudioFileAsset) -> Double {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileasset/title
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::title(self : WKAudioFileAsset) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -20741,9 +20889,10 @@ pub fn WKAudioFileAsset::title(self : WKAudioFileAsset) -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileasset/albumtitle
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::album_title(self : WKAudioFileAsset) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -20753,9 +20902,10 @@ pub fn WKAudioFileAsset::album_title(self : WKAudioFileAsset) -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileasset/artist
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::artist(self : WKAudioFileAsset) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -20765,9 +20915,10 @@ pub fn WKAudioFileAsset::artist(self : WKAudioFileAsset) -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -20776,9 +20927,10 @@ pub fn WKAudioFileAsset::load() -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -20787,9 +20939,10 @@ pub fn WKAudioFileAsset::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::new() -> WKAudioFileAsset {
   WKAudioFileAsset::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20804,9 +20957,10 @@ pub fn WKAudioFileAsset::new() -> WKAudioFileAsset {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::alloc() -> WKAudioFileAsset {
   WKAudioFileAsset::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20821,9 +20975,10 @@ pub fn WKAudioFileAsset::alloc() -> WKAudioFileAsset {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -20835,9 +20990,10 @@ pub fn WKAudioFileAsset::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -20849,9 +21005,10 @@ pub fn WKAudioFileAsset::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -20868,9 +21025,10 @@ pub fn WKAudioFileAsset::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -20880,9 +21038,10 @@ pub fn WKAudioFileAsset::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -20892,9 +21051,10 @@ pub fn WKAudioFileAsset::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -20904,9 +21064,10 @@ pub fn WKAudioFileAsset::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -20915,9 +21076,10 @@ pub fn WKAudioFileAsset::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -20926,9 +21088,10 @@ pub fn WKAudioFileAsset::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -20937,9 +21100,10 @@ pub fn WKAudioFileAsset::class() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20953,9 +21117,10 @@ pub fn WKAudioFileAsset::description() -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20969,9 +21134,10 @@ pub fn WKAudioFileAsset::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -20980,9 +21146,10 @@ pub fn WKAudioFileAsset::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -20992,9 +21159,10 @@ pub fn WKAudioFileAsset::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -21018,9 +21186,10 @@ pub fn WKAudioFileAsset::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -21032,9 +21201,10 @@ pub fn WKAudioFileAsset::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -21043,9 +21213,10 @@ pub fn WKAudioFileAsset::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -21054,9 +21225,10 @@ pub fn WKAudioFileAsset::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn[S : @Foundation.ToNSString] WKAudioFileAsset::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -21076,9 +21248,10 @@ pub fn[S : @Foundation.ToNSString] WKAudioFileAsset::key_paths_for_values_affect
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn[S : @Foundation.ToNSString] WKAudioFileAsset::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -21091,9 +21264,10 @@ pub fn[S : @Foundation.ToNSString] WKAudioFileAsset::automatically_notifies_obse
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -21111,9 +21285,10 @@ pub fn WKAudioFileAsset::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileAsset::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFileAsset"),
@@ -21122,9 +21297,10 @@ pub fn WKAudioFileAsset::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer/init(playeritem:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::player_with_player_item(
   item : WKAudioFilePlayerItem,
 ) -> WKAudioFilePlayer {
@@ -21142,9 +21318,10 @@ pub fn WKAudioFilePlayer::player_with_player_item(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer/play()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::play(self : WKAudioFilePlayer) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -21153,9 +21330,10 @@ pub fn WKAudioFilePlayer::play(self : WKAudioFilePlayer) -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer/pause()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::pause(self : WKAudioFilePlayer) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -21164,9 +21342,10 @@ pub fn WKAudioFilePlayer::pause(self : WKAudioFilePlayer) -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer/replacecurrentitem(with:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::replace_current_item_with_player_item(
   self : WKAudioFilePlayer,
   item : WKAudioFilePlayerItem?,
@@ -21184,9 +21363,10 @@ pub fn WKAudioFilePlayer::replace_current_item_with_player_item(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer/currentitem
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::current_item(
   self : WKAudioFilePlayer,
 ) -> WKAudioFilePlayerItem? {
@@ -21202,9 +21382,10 @@ pub fn WKAudioFilePlayer::current_item(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer/status
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::status(
   self : WKAudioFilePlayer,
 ) -> WKAudioFilePlayerStatus {
@@ -21218,9 +21399,10 @@ pub fn WKAudioFilePlayer::status(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer/error
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::error(
   self : WKAudioFilePlayer,
 ) -> @Foundation.NSError? {
@@ -21236,9 +21418,10 @@ pub fn WKAudioFilePlayer::error(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer/rate
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::rate(self : WKAudioFilePlayer) -> Double {
   @Objc2Runtime.msg_send_f32(
     self.as_object(),
@@ -21247,9 +21430,10 @@ pub fn WKAudioFilePlayer::rate(self : WKAudioFilePlayer) -> Double {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer/rate
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::set_rate(
   self : WKAudioFilePlayer,
   value : Double,
@@ -21262,9 +21446,10 @@ pub fn WKAudioFilePlayer::set_rate(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer/currenttime
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::current_time(self : WKAudioFilePlayer) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -21273,9 +21458,10 @@ pub fn WKAudioFilePlayer::current_time(self : WKAudioFilePlayer) -> Double {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21284,9 +21470,10 @@ pub fn WKAudioFilePlayer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21295,9 +21482,10 @@ pub fn WKAudioFilePlayer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::new() -> WKAudioFilePlayer {
   WKAudioFilePlayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -21312,9 +21500,10 @@ pub fn WKAudioFilePlayer::new() -> WKAudioFilePlayer {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::alloc() -> WKAudioFilePlayer {
   WKAudioFilePlayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -21329,9 +21518,10 @@ pub fn WKAudioFilePlayer::alloc() -> WKAudioFilePlayer {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -21343,9 +21533,10 @@ pub fn WKAudioFilePlayer::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -21357,9 +21548,10 @@ pub fn WKAudioFilePlayer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -21376,9 +21568,10 @@ pub fn WKAudioFilePlayer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21388,9 +21581,10 @@ pub fn WKAudioFilePlayer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21400,9 +21594,10 @@ pub fn WKAudioFilePlayer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21412,9 +21607,10 @@ pub fn WKAudioFilePlayer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21423,9 +21619,10 @@ pub fn WKAudioFilePlayer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21434,9 +21631,10 @@ pub fn WKAudioFilePlayer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21445,9 +21643,10 @@ pub fn WKAudioFilePlayer::class() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -21461,9 +21660,10 @@ pub fn WKAudioFilePlayer::description() -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -21477,9 +21677,10 @@ pub fn WKAudioFilePlayer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21488,9 +21689,10 @@ pub fn WKAudioFilePlayer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21500,9 +21702,10 @@ pub fn WKAudioFilePlayer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -21526,9 +21729,10 @@ pub fn WKAudioFilePlayer::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -21540,9 +21744,10 @@ pub fn WKAudioFilePlayer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21551,9 +21756,10 @@ pub fn WKAudioFilePlayer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21562,9 +21768,10 @@ pub fn WKAudioFilePlayer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn[S : @Foundation.ToNSString] WKAudioFilePlayer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -21584,9 +21791,10 @@ pub fn[S : @Foundation.ToNSString] WKAudioFilePlayer::key_paths_for_values_affec
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn[S : @Foundation.ToNSString] WKAudioFilePlayer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -21599,9 +21807,10 @@ pub fn[S : @Foundation.ToNSString] WKAudioFilePlayer::automatically_notifies_obs
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -21619,9 +21828,10 @@ pub fn WKAudioFilePlayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayer"),
@@ -21630,9 +21840,10 @@ pub fn WKAudioFilePlayer::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofilequeueplayer/init(items:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::queue_player_with_items(
   items : @Foundation.NSArrayOf[WKAudioFilePlayerItem],
 ) -> WKAudioFileQueuePlayer {
@@ -21651,9 +21862,10 @@ pub fn WKAudioFileQueuePlayer::queue_player_with_items(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofilequeueplayer/advancetonextitem()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::advance_to_next_item(
   self : WKAudioFileQueuePlayer,
 ) -> Unit {
@@ -21664,9 +21876,10 @@ pub fn WKAudioFileQueuePlayer::advance_to_next_item(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofilequeueplayer/appenditem(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::append_item(
   self : WKAudioFileQueuePlayer,
   item : WKAudioFilePlayerItem,
@@ -21679,9 +21892,10 @@ pub fn WKAudioFileQueuePlayer::append_item(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofilequeueplayer/removeitem(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::remove_item(
   self : WKAudioFileQueuePlayer,
   item : WKAudioFilePlayerItem,
@@ -21694,9 +21908,10 @@ pub fn WKAudioFileQueuePlayer::remove_item(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofilequeueplayer/removeallitems()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::remove_all_items(
   self : WKAudioFileQueuePlayer,
 ) -> Unit {
@@ -21707,9 +21922,10 @@ pub fn WKAudioFileQueuePlayer::remove_all_items(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofilequeueplayer/items
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::items(
   self : WKAudioFileQueuePlayer,
 ) -> @Foundation.NSArrayOf[WKAudioFilePlayerItem] {
@@ -21727,9 +21943,10 @@ pub fn WKAudioFileQueuePlayer::items(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayer/init(playeritem:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::player_with_player_item(
   item : WKAudioFilePlayerItem,
 ) -> WKAudioFileQueuePlayer {
@@ -21747,9 +21964,10 @@ pub fn WKAudioFileQueuePlayer::player_with_player_item(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -21758,9 +21976,10 @@ pub fn WKAudioFileQueuePlayer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -21769,9 +21988,10 @@ pub fn WKAudioFileQueuePlayer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::init(
   self : WKAudioFileQueuePlayer,
 ) -> WKAudioFileQueuePlayer {
@@ -21788,9 +22008,10 @@ pub fn WKAudioFileQueuePlayer::init(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::new() -> WKAudioFileQueuePlayer {
   WKAudioFileQueuePlayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -21805,9 +22026,10 @@ pub fn WKAudioFileQueuePlayer::new() -> WKAudioFileQueuePlayer {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::alloc() -> WKAudioFileQueuePlayer {
   WKAudioFileQueuePlayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -21822,9 +22044,10 @@ pub fn WKAudioFileQueuePlayer::alloc() -> WKAudioFileQueuePlayer {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -21836,9 +22059,10 @@ pub fn WKAudioFileQueuePlayer::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -21850,9 +22074,10 @@ pub fn WKAudioFileQueuePlayer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -21869,9 +22094,10 @@ pub fn WKAudioFileQueuePlayer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -21881,9 +22107,10 @@ pub fn WKAudioFileQueuePlayer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -21893,9 +22120,10 @@ pub fn WKAudioFileQueuePlayer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -21905,9 +22133,10 @@ pub fn WKAudioFileQueuePlayer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -21916,9 +22145,10 @@ pub fn WKAudioFileQueuePlayer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -21927,9 +22157,10 @@ pub fn WKAudioFileQueuePlayer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -21938,9 +22169,10 @@ pub fn WKAudioFileQueuePlayer::class() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -21954,9 +22186,10 @@ pub fn WKAudioFileQueuePlayer::description() -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -21970,9 +22203,10 @@ pub fn WKAudioFileQueuePlayer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -21981,9 +22215,10 @@ pub fn WKAudioFileQueuePlayer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -21993,9 +22228,10 @@ pub fn WKAudioFileQueuePlayer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -22019,9 +22255,10 @@ pub fn WKAudioFileQueuePlayer::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -22033,9 +22270,10 @@ pub fn WKAudioFileQueuePlayer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -22044,9 +22282,10 @@ pub fn WKAudioFileQueuePlayer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -22055,9 +22294,10 @@ pub fn WKAudioFileQueuePlayer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn[S : @Foundation.ToNSString] WKAudioFileQueuePlayer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -22077,9 +22317,10 @@ pub fn[S : @Foundation.ToNSString] WKAudioFileQueuePlayer::key_paths_for_values_
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn[S : @Foundation.ToNSString] WKAudioFileQueuePlayer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -22092,9 +22333,10 @@ pub fn[S : @Foundation.ToNSString] WKAudioFileQueuePlayer::automatically_notifie
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -22112,9 +22354,10 @@ pub fn WKAudioFileQueuePlayer::class_fallbacks_for_keyed_archiver() -> @Foundati
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFileQueuePlayer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFileQueuePlayer"),
@@ -22123,9 +22366,10 @@ pub fn WKAudioFileQueuePlayer::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayeritem/init(asset:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::player_item_with_asset(
   asset : WKAudioFileAsset,
 ) -> WKAudioFilePlayerItem {
@@ -22143,9 +22387,10 @@ pub fn WKAudioFilePlayerItem::player_item_with_asset(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayeritem/asset
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::asset(
   self : WKAudioFilePlayerItem,
 ) -> WKAudioFileAsset {
@@ -22162,9 +22407,10 @@ pub fn WKAudioFilePlayerItem::asset(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayeritem/status
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::status(
   self : WKAudioFilePlayerItem,
 ) -> WKAudioFilePlayerItemStatus {
@@ -22178,9 +22424,10 @@ pub fn WKAudioFilePlayerItem::status(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayeritem/error
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::error(
   self : WKAudioFilePlayerItem,
 ) -> @Foundation.NSError? {
@@ -22196,9 +22443,10 @@ pub fn WKAudioFilePlayerItem::error(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayeritem/currenttime
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::current_time(
   self : WKAudioFilePlayerItem,
 ) -> Double {
@@ -22209,9 +22457,10 @@ pub fn WKAudioFilePlayerItem::current_time(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkaudiofileplayeritem/setcurrenttime(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::set_current_time(
   self : WKAudioFilePlayerItem,
   current_time : Double,
@@ -22224,9 +22473,10 @@ pub fn WKAudioFilePlayerItem::set_current_time(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22235,9 +22485,10 @@ pub fn WKAudioFilePlayerItem::load() -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22246,9 +22497,10 @@ pub fn WKAudioFilePlayerItem::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::new() -> WKAudioFilePlayerItem {
   WKAudioFilePlayerItem::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22263,9 +22515,10 @@ pub fn WKAudioFilePlayerItem::new() -> WKAudioFilePlayerItem {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::alloc() -> WKAudioFilePlayerItem {
   WKAudioFilePlayerItem::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22280,9 +22533,10 @@ pub fn WKAudioFilePlayerItem::alloc() -> WKAudioFilePlayerItem {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -22294,9 +22548,10 @@ pub fn WKAudioFilePlayerItem::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -22308,9 +22563,10 @@ pub fn WKAudioFilePlayerItem::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -22327,9 +22583,10 @@ pub fn WKAudioFilePlayerItem::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22339,9 +22596,10 @@ pub fn WKAudioFilePlayerItem::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22351,9 +22609,10 @@ pub fn WKAudioFilePlayerItem::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22363,9 +22622,10 @@ pub fn WKAudioFilePlayerItem::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22374,9 +22634,10 @@ pub fn WKAudioFilePlayerItem::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22385,9 +22646,10 @@ pub fn WKAudioFilePlayerItem::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22396,9 +22658,10 @@ pub fn WKAudioFilePlayerItem::class() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22412,9 +22675,10 @@ pub fn WKAudioFilePlayerItem::description() -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22428,9 +22692,10 @@ pub fn WKAudioFilePlayerItem::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22439,9 +22704,10 @@ pub fn WKAudioFilePlayerItem::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22451,9 +22717,10 @@ pub fn WKAudioFilePlayerItem::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -22477,9 +22744,10 @@ pub fn WKAudioFilePlayerItem::cancel_previous_perform_requests_with_target_selec
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -22491,9 +22759,10 @@ pub fn WKAudioFilePlayerItem::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22502,9 +22771,10 @@ pub fn WKAudioFilePlayerItem::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22513,9 +22783,10 @@ pub fn WKAudioFilePlayerItem::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn[S : @Foundation.ToNSString] WKAudioFilePlayerItem::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -22535,9 +22806,10 @@ pub fn[S : @Foundation.ToNSString] WKAudioFilePlayerItem::key_paths_for_values_a
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn[S : @Foundation.ToNSString] WKAudioFilePlayerItem::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -22550,9 +22822,10 @@ pub fn[S : @Foundation.ToNSString] WKAudioFilePlayerItem::automatically_notifies
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -22570,9 +22843,10 @@ pub fn WKAudioFilePlayerItem::class_fallbacks_for_keyed_archiver() -> @Foundatio
 }
 
 ///|
-/// Deprecated: watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: watchOS 6.0. Use AVFoundation's AVPlayer and AVQueuePlayer instead.")
 pub fn WKAudioFilePlayerItem::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"WKAudioFilePlayerItem"),
@@ -22925,9 +23199,10 @@ pub fn WKInterfaceActivityRing::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 7.0. Use AVKit.VideoPlayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacemovie/init()
+#deprecated("Apple SDK: watchOS 7.0. Use AVKit.VideoPlayer instead.")
 pub fn WKInterfaceMovie::init(self : WKInterfaceMovie) -> WKInterfaceMovie {
   WKInterfaceMovie::from_object(
     @Objc2Runtime.nonnull_result(
@@ -23729,9 +24004,10 @@ pub fn WKInterfaceInlineMovie::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 7.0. Use SpriteKit.SpriteView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfaceskscene/init()
+#deprecated("Apple SDK: watchOS 7.0. Use SpriteKit.SpriteView instead.")
 pub fn WKInterfaceSKScene::init(
   self : WKInterfaceSKScene,
 ) -> WKInterfaceSKScene {
@@ -24105,9 +24381,10 @@ pub fn WKInterfaceSKScene::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 7.0. Use SceneKit.SceneView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacescnscene/init()
+#deprecated("Apple SDK: watchOS 7.0. Use SceneKit.SceneView instead.")
 pub fn WKInterfaceSCNScene::init(
   self : WKInterfaceSCNScene,
 ) -> WKInterfaceSCNScene {
@@ -24555,9 +24832,10 @@ pub fn WKInterfaceSCNScene::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 7.0. Use HomeKit.CameraView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkinterfacehmcamera/init()
+#deprecated("Apple SDK: watchOS 7.0. Use HomeKit.CameraView instead.")
 pub fn WKInterfaceHMCamera::init(
   self : WKInterfaceHMCamera,
 ) -> WKInterfaceHMCamera {
@@ -28070,9 +28348,10 @@ pub fn WKRefreshBackgroundTask::set_expiration_handler_raw(
 }
 
 ///|
-/// Deprecated: watchOS 4.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 4.0. Use -setTaskCompletedWithSnapshot: instead, pass NO to duplicate existing behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wkrefreshbackgroundtask/settaskcompleted()
+#deprecated("Apple SDK: watchOS 4.0. Use -setTaskCompletedWithSnapshot: instead, pass NO to duplicate existing behavior.")
 pub fn WKRefreshBackgroundTask::set_task_completed(
   self : WKRefreshBackgroundTask,
 ) -> Unit {
@@ -28752,9 +29031,10 @@ pub fn WKApplicationRefreshBackgroundTask::class_for_keyed_unarchiver() -> Class
 }
 
 ///|
-/// Deprecated: watchOS 4.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 4.0. Use reasonForSnapshot instead, WKSnapshotReasonReturnToPrimaryUI is equivalent to returnToDefaultState=true.
 ///
 /// Docs: https://developer.apple.com/documentation/watchkit/wksnapshotrefreshbackgroundtask/returntodefaultstate
+#deprecated("Apple SDK: watchOS 4.0. Use reasonForSnapshot instead, WKSnapshotReasonReturnToPrimaryUI is equivalent to returnToDefaultState=true.")
 pub fn WKSnapshotRefreshBackgroundTask::return_to_default_state(
   self : WKSnapshotRefreshBackgroundTask,
 ) -> Bool {

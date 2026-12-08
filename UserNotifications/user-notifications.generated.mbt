@@ -5319,6 +5319,8 @@ pub fn UNNotificationContent::user_info(
 ///|
 /// The argument to be inserted in the summary for this notification.
 ///
+/// Deprecated on iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0; still current on the other platforms. summaryArgument is ignored.
+///
 /// Docs: https://developer.apple.com/documentation/usernotifications/unnotificationcontent/summaryargument
 pub fn UNNotificationContent::summary_argument(
   self : UNNotificationContent,
@@ -5336,6 +5338,8 @@ pub fn UNNotificationContent::summary_argument(
 /// For example if a podcast app sends one notification for 3 new episodes in a show,
 /// the argument should be the name of the show and the count should be 3.
 /// Default is 1 and cannot be 0.
+///
+/// Deprecated on iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0; still current on the other platforms. summaryArgumentCount is ignored.
 ///
 /// Docs: https://developer.apple.com/documentation/usernotifications/unnotificationcontent/summaryargumentcount
 pub fn UNNotificationContent::summary_argument_count(
@@ -6051,6 +6055,8 @@ pub fn UNMutableNotificationContent::set_user_info(
 ///|
 /// The argument to be inserted in the summary for this notification.
 ///
+/// Deprecated on iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0; still current on the other platforms. summaryArgument is ignored.
+///
 /// Docs: https://developer.apple.com/documentation/usernotifications/unmutablenotificationcontent/summaryargument
 pub fn UNMutableNotificationContent::summary_argument(
   self : UNMutableNotificationContent,
@@ -6065,6 +6071,8 @@ pub fn UNMutableNotificationContent::summary_argument(
 
 ///|
 /// The argument to be inserted in the summary for this notification.
+///
+/// Deprecated on iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0; still current on the other platforms. summaryArgument is ignored.
 ///
 /// Docs: https://developer.apple.com/documentation/usernotifications/unmutablenotificationcontent/summaryargument
 pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::set_summary_argument(
@@ -6085,6 +6093,8 @@ pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::set_summary_arg
 /// the argument should be the name of the show and the count should be 3.
 /// Default is 1 and cannot be 0.
 ///
+/// Deprecated on iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0; still current on the other platforms. summaryArgumentCount is ignored.
+///
 /// Docs: https://developer.apple.com/documentation/usernotifications/unmutablenotificationcontent/summaryargumentcount
 pub fn UNMutableNotificationContent::summary_argument_count(
   self : UNMutableNotificationContent,
@@ -6100,6 +6110,8 @@ pub fn UNMutableNotificationContent::summary_argument_count(
 /// For example if a podcast app sends one notification for 3 new episodes in a show,
 /// the argument should be the name of the show and the count should be 3.
 /// Default is 1 and cannot be 0.
+///
+/// Deprecated on iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0; still current on the other platforms. summaryArgumentCount is ignored.
 ///
 /// Docs: https://developer.apple.com/documentation/usernotifications/unmutablenotificationcontent/summaryargumentcount
 pub fn UNMutableNotificationContent::set_summary_argument_count(

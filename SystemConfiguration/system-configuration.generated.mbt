@@ -4792,7 +4792,7 @@ extern "C" fn objc2_ffi_sc_network_check_reachability_by_address(
 /// Returns: Returns TRUE if the network connection flags are valid;
 ///     FALSE if the status could not be determined.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkcheckreachabilitybyaddress
 pub fn sc_network_check_reachability_by_address(
@@ -4876,7 +4876,7 @@ extern "C" fn objc2_ffi_sc_network_check_reachability_by_name(
 /// Returns: Returns TRUE if the network connection flags are valid;
 ///     FALSE if the status could not be determined.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkcheckreachabilitybyname
 pub fn sc_network_check_reachability_by_name(
@@ -4913,7 +4913,7 @@ extern "C" fn objc2_cfp_sc_network_interface_refresh_configuration(
 ///
 /// Deprecated: in version 10.4. Replaced with SCNetworkInterfaceForceConfigurationRefresh.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkinterfacerefreshconfiguration
 pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_refresh_configuration(
@@ -4957,7 +4957,10 @@ extern "C" fn objc2_ffi_sc_network_reachability_create_with_address(
 ///
 ///    You must release the returned value.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitycreatewithaddress(_:_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.")
 pub fn sc_network_reachability_create_with_address(
   allocator? : @CoreFoundation.CFAllocator,
   address : (
@@ -5061,7 +5064,10 @@ extern "C" fn objc2_ffi_sc_network_reachability_create_with_address_pair(
 ///
 ///    You must release the returned value.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitycreatewithaddresspair(_:_:_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.")
 pub fn sc_network_reachability_create_with_address_pair(
   allocator? : @CoreFoundation.CFAllocator,
   local_address : (
@@ -5223,7 +5229,10 @@ extern "C" fn objc2_ffi_sc_network_reachability_create_with_name(
 ///
 ///   You must release the returned value.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitycreatewithname(_:_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.")
 pub fn sc_network_reachability_create_with_name(
   allocator? : @CoreFoundation.CFAllocator,
   nodename : String,
@@ -5247,7 +5256,10 @@ extern "C" fn objc2_ffi_sc_network_reachability_get_type_id() -> Int64 = "SCNetw
 /// Returns the type identifier of all SCNetworkReachability
 ///   instances.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitygettypeid()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.")
 pub fn sc_network_reachability_get_type_id() -> UInt64 {
   objc2_ffi_sc_network_reachability_get_type_id().reinterpret_as_uint64()
 }
@@ -5266,8 +5278,11 @@ pub fn sc_network_reachability_get_type_id() -> UInt64 {
 /// Returns: Returns TRUE if the network connection flags are valid;
 ///   FALSE if the status could not be determined.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitygetflags(_:_:)
 #borrow(target, flags)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.")
 pub extern "C" fn sc_network_reachability_get_flags(
   target : SCNetworkReachability,
   flags : Bytes,
@@ -5288,8 +5303,11 @@ pub extern "C" fn sc_network_reachability_get_flags(
 ///
 /// Returns: Returns TRUE if the notification client was successfully set.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitysetcallback(_:_:_:)
 #borrow(target, callout, context)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.")
 pub extern "C" fn sc_network_reachability_set_callback(
   target : SCNetworkReachability,
   callout : @Objc2Runtime.Ptr,
@@ -5318,7 +5336,10 @@ extern "C" fn objc2_cfp_sc_network_reachability_schedule_with_run_loop(
 /// Returns: Returns TRUE if the target is scheduled successfully;
 ///   FALSE otherwise.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityschedulewithrunloop(_:_:_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.")
 pub fn[S : @CoreFoundation.AsCFString] sc_network_reachability_schedule_with_run_loop(
   target : SCNetworkReachability,
   run_loop : @CoreFoundation.CFRunLoop,
@@ -5353,7 +5374,10 @@ extern "C" fn objc2_cfp_sc_network_reachability_unschedule_from_run_loop(
 /// Returns: Returns TRUE if the target is unscheduled successfully;
 ///   FALSE otherwise.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilityunschedulefromrunloop(_:_:_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.")
 pub fn[S : @CoreFoundation.AsCFString] sc_network_reachability_unschedule_from_run_loop(
   target : SCNetworkReachability,
   run_loop : @CoreFoundation.CFRunLoop,
@@ -5385,7 +5409,10 @@ extern "C" fn objc2_ffi_sc_network_reachability_set_dispatch_queue(
 /// Returns: Returns TRUE if the target is scheduled or unscheduled successfully;
 ///   FALSE otherwise.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitysetdispatchqueue(_:_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.")
 pub fn sc_network_reachability_set_dispatch_queue(
   target : SCNetworkReachability,
   queue : @Dispatch.DispatchQueue?,
@@ -11056,7 +11083,10 @@ pub fn[S : @CoreFoundation.AsCFString] SCNetworkReachability::unschedule_from_ru
 /// Returns: Returns TRUE if the target is scheduled or unscheduled successfully;
 ///   FALSE otherwise.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/systemconfiguration/scnetworkreachabilitysetdispatchqueue(_:_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, visionOS 1.0.")
 pub fn SCNetworkReachability::set_dispatch_queue(
   self : SCNetworkReachability,
   queue : @Dispatch.DispatchQueue?,

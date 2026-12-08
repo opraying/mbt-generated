@@ -2916,7 +2916,7 @@ pub fn ICDeviceDelegate::device_did_eject_with_error(
 /// Any Image Capture client application can choose to share the device over the network using the sharing or webSharing facility in Image Capture.
 /// Execution of the delegate callback will occur on the main thread.
 ///
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms. Device sharing is no longer available.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/icdevicedelegate/devicedidchangesharingstate(_:)
 pub fn ICDeviceDelegate::device_did_change_sharing_state(
@@ -3428,7 +3428,7 @@ pub fn ICCameraDeviceDelegate::camera_device_did_complete_delete_files_with_erro
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameradevicedelegate/cameradevice(_:didadd:)-9pnzo
 pub fn ICCameraDeviceDelegate::camera_device_did_add_item(
@@ -3445,7 +3445,7 @@ pub fn ICCameraDeviceDelegate::camera_device_did_add_item(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameradevicedelegate/cameradevice(_:didremove:)-9rz34
 pub fn ICCameraDeviceDelegate::camera_device_did_remove_item(
@@ -3462,7 +3462,7 @@ pub fn ICCameraDeviceDelegate::camera_device_did_remove_item(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameradevicedelegate/cameradevice(_:didreceivethumbnailfor:)
 pub fn ICCameraDeviceDelegate::camera_device_did_receive_thumbnail_for_item(
@@ -3479,7 +3479,7 @@ pub fn ICCameraDeviceDelegate::camera_device_did_receive_thumbnail_for_item(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameradevicedelegate/cameradevice(_:didreceivemetadatafor:)
 pub fn ICCameraDeviceDelegate::camera_device_did_receive_metadata_for_item(
@@ -4187,7 +4187,7 @@ pub fn ICDeviceBrowserDelegate::device_browser_device_did_change_name(
 /// This message is sent when the sharing state of a device has changes.
 /// Any Image Capture client application can choose to share the device over the network using the sharing or webSharing facility in Image Capture.
 ///
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated on macOS 10.13; still current on the other platforms. deviceDidChangeSharingState will no longer be called.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/icdevicebrowserdelegate/devicebrowser(_:devicedidchangesharingstate:)
 pub fn ICDeviceBrowserDelegate::device_browser_device_did_change_sharing_state(
@@ -4621,7 +4621,7 @@ pub fn ICScannerDeviceDelegate::scanner_device_did_select_functional_unit(
 /// This message is sent when the scanner device receives the requested scan. If selectedFunctionalUnit is a document feeder, then this message will be sent once for each scanned page.
 /// This method has been deprecated and superceded by the didScanToURL: method for file based transfer, along with the didScanToBandData: for memory based transfer.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated on macOS 10.7; still current on the other platforms. Use didScanToURL: for file URLs and didScanToBandData: for memory based transfers.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/icscannerdevicedelegate/scannerdevice:didscantourl:data:
 pub fn ICScannerDeviceDelegate::scanner_device_did_scan_to_url_data(
@@ -5466,7 +5466,7 @@ pub fn ICDevice::request_send_message(
 ///|
 /// Eject the media if permitted by the device, or disconnect from a remote device.
 ///
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/icdevice/requestejectordisconnect()
 pub fn ICDevice::request_eject_or_disconnect(self : ICDevice) -> Unit {
@@ -5481,7 +5481,7 @@ pub fn ICDevice::request_eject_or_disconnect(self : ICDevice) -> Unit {
 ///
 /// This message should be used only if the client is planning on communicating with the device directly. The device module may not yield control of the device if it has an open session.
 ///
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms. Requesting a device yield is no longer avaialble.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/icdevice/requestyield()
 pub fn ICDevice::request_yield(self : ICDevice) -> Unit {
@@ -5494,7 +5494,7 @@ pub fn ICDevice::request_yield(self : ICDevice) -> Unit {
 ///|
 /// Reports the device module servicing the requests executable architecture.
 ///
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms. Module executable architecture is no longer available.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/icdevice/moduleexecutablearchitecture
 pub fn ICDevice::module_executable_architecture(self : ICDevice) -> Int32 {
@@ -6158,6 +6158,8 @@ extern "C" fn iccameraitem_thumbnailIfAvailable(
 ) -> @CoreGraphics.CGImage = "objc2_ICCameraItem_thumbnailIfAvailable"
 
 ///|
+/// Deprecated on macOS 10.15; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameraitem/thumbnailifavailable
 pub fn ICCameraItem::thumbnail_if_available(
   self : ICCameraItem,
@@ -6172,6 +6174,8 @@ extern "C" fn iccameraitem_largeThumbnailIfAvailable(
 ) -> @CoreGraphics.CGImage = "objc2_ICCameraItem_largeThumbnailIfAvailable"
 
 ///|
+/// Deprecated on macOS 10.15; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameraitem/largethumbnailifavailable
 pub fn ICCameraItem::large_thumbnail_if_available(
   self : ICCameraItem,
@@ -6180,6 +6184,8 @@ pub fn ICCameraItem::large_thumbnail_if_available(
 }
 
 ///|
+/// Deprecated on macOS 10.15; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameraitem/metadataifavailable
 pub fn ICCameraItem::metadata_if_available(
   self : ICCameraItem,
@@ -8457,7 +8463,7 @@ pub fn ICCameraDevice::battery_level(self : ICCameraDevice) -> UInt64 {
 ///
 /// The uploadDelegate passed must not be nil. When this request is completed, the didUploadSelector of the uploadDelegate object is called. The didUploadSelector should have the same signature as: - (void)didUploadFile:(NSURL*)fileURL error:(NSError*)error contextInfo:(void*)contextInfo. The content of error returned should be examined to determine if the request completed successfully.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated on macOS 14.0; still current on the other platforms. Sandbox restrictions prohibit writing directly to device hardware.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameradevice/requestuploadfile(_:options:uploaddelegate:diduploadselector:contextinfo:)
 pub fn ICCameraDevice::request_upload_file(
@@ -8510,7 +8516,7 @@ pub fn ICCameraDevice::request_take_picture(self : ICCameraDevice) -> Unit {
 ///|
 /// Send this message to enable tethered capture on the camera device if the camera has the 'ICCameraDeviceCanTakePicture' capability.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated on macOS 14.0; still current on the other platforms. Third party cameras that support the standard take picture command will have the capability enabled by default. This call will have no effect.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameradevice/requestenabletethering()
 pub fn ICCameraDevice::request_enable_tethering(self : ICCameraDevice) -> Unit {
@@ -8523,7 +8529,7 @@ pub fn ICCameraDevice::request_enable_tethering(self : ICCameraDevice) -> Unit {
 ///|
 /// Send this message to disable tethered capture on the camera device if the camera has the 'ICCameraDeviceCanTakePicture' capability and if your process has already sent a 'requestEnableTethering' to it.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated on macOS 14.0; still current on the other platforms. Third party cameras that support the standard take picture command will have the capability enabled by default. This call will have no effect.
 ///
 /// Docs: https://developer.apple.com/documentation/imagecapturecore/iccameradevice/requestdisabletethering()
 pub fn ICCameraDevice::request_disable_tethering(self : ICCameraDevice) -> Unit {

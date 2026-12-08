@@ -19665,6 +19665,8 @@ pub fn ASWebAuthenticationSessionRequest::url(
 }
 
 ///|
+/// Deprecated on macOS 14.4; still current on the other platforms. Use `callback` to match all callback types.
+///
 /// Docs: https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsessionrequest/callbackurlscheme
 pub fn ASWebAuthenticationSessionRequest::callback_url_scheme(
   self : ASWebAuthenticationSessionRequest,
@@ -20716,9 +20718,10 @@ pub fn ASCredentialIdentityStore::get_credential_identities_for_service_raw(
 /// If some credential identities in credentialIdentities already exist in the store, they will be replaced by
 /// those from credentialIdentities.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/authenticationservices/ascredentialidentitystore/savecredentialidentities(_:completion:)-5vs4m
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, visionOS 1.0.")
 pub fn ASCredentialIdentityStore::save_credential_identities(
   self : ASCredentialIdentityStore,
   credential_identities : @Foundation.NSArrayOf[ASPasswordCredentialIdentity],
@@ -20809,9 +20812,10 @@ pub fn ASCredentialIdentityStore::save_credential_identity_entries_raw(
 /// Use this method only if the store supports incremental updates to remove previously added
 /// credentials to the store.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/authenticationservices/ascredentialidentitystore/removecredentialidentities(_:completion:)-2ygnf
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, visionOS 1.0.")
 pub fn ASCredentialIdentityStore::remove_credential_identities(
   self : ASCredentialIdentityStore,
   credential_identities : @Foundation.NSArrayOf[ASPasswordCredentialIdentity],
@@ -20934,9 +20938,10 @@ pub fn ASCredentialIdentityStore::remove_all_credential_identities_raw(
 /// error with domain ASCredentialIdentityStoreErrorDomain will be provided and none of the new credential
 /// identities will be saved.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/authenticationservices/ascredentialidentitystore/replacecredentialidentities(with:completion:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, visionOS 1.0.")
 pub fn ASCredentialIdentityStore::replace_credential_identities_with_identities(
   self : ASCredentialIdentityStore,
   new_credential_identities : @Foundation.NSArrayOf[
@@ -21421,9 +21426,10 @@ pub async fn ASCredentialIdentityStore::get_credential_identities_for_service_as
 /// If some credential identities in credentialIdentities already exist in the store, they will be replaced by
 /// those from credentialIdentities.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/authenticationservices/ascredentialidentitystore/savecredentialidentities(_:completion:)-5vs4m
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, visionOS 1.0.")
 pub async fn ASCredentialIdentityStore::save_credential_identities_async(
   self : ASCredentialIdentityStore,
   credential_identities : @Foundation.NSArrayOf[ASPasswordCredentialIdentity],
@@ -21480,9 +21486,10 @@ pub async fn ASCredentialIdentityStore::save_credential_identity_entries_async(
 /// Use this method only if the store supports incremental updates to remove previously added
 /// credentials to the store.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/authenticationservices/ascredentialidentitystore/removecredentialidentities(_:completion:)-2ygnf
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, visionOS 1.0.")
 pub async fn ASCredentialIdentityStore::remove_credential_identities_async(
   self : ASCredentialIdentityStore,
   credential_identities : @Foundation.NSArrayOf[ASPasswordCredentialIdentity],
@@ -21557,9 +21564,10 @@ pub async fn ASCredentialIdentityStore::remove_all_credential_identities_async(
 /// error with domain ASCredentialIdentityStoreErrorDomain will be provided and none of the new credential
 /// identities will be saved.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/authenticationservices/ascredentialidentitystore/replacecredentialidentities(with:completion:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, visionOS 1.0.")
 pub async fn ASCredentialIdentityStore::replace_credential_identities_with_identities_async(
   self : ASCredentialIdentityStore,
   new_credential_identities : @Foundation.NSArrayOf[
@@ -33332,9 +33340,10 @@ pub fn ASCredentialProviderViewController::prepare_one_time_code_credential_list
 /// When this method is called, your extension's view controller is not present on the screen. Do not attempt or expect to show any user
 /// interface in this method.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/authenticationservices/ascredentialproviderviewcontroller/providecredentialwithoutuserinteraction(for:)-7jlg0
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, visionOS 1.0.")
 pub fn ASCredentialProviderViewController::provide_credential_without_user_interaction_for_identity(
   self : ASCredentialProviderViewController,
   credential_identity : ASPasswordCredentialIdentity,
@@ -33414,9 +33423,10 @@ pub fn ASCredentialProviderViewController::provide_credential_without_user_inter
 /// ASExtensionErrorDomain and an appropriate error code from ASExtensionErrorCode. For example, if the credential identity cannot
 /// be found in the database, pass an error with code ASExtensionErrorCodeCredentialIdentityNotFound.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/authenticationservices/ascredentialproviderviewcontroller/prepareinterfacetoprovidecredential(for:)-18ukb
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, visionOS 1.0.")
 pub fn ASCredentialProviderViewController::prepare_interface_to_provide_credential_for_identity(
   self : ASCredentialProviderViewController,
   credential_identity : ASPasswordCredentialIdentity,
@@ -52319,9 +52329,10 @@ pub fn ASAuthorizationProviderExtensionLoginManager::extension_data(
 ///|
 /// The user name to use when authenticating with the identity provider.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0.
 ///
 /// Docs: https://developer.apple.com/documentation/authenticationservices/asauthorizationproviderextensionloginmanager/loginusername
+#deprecated("Apple SDK: macOS 14.0.")
 pub fn ASAuthorizationProviderExtensionLoginManager::login_user_name(
   self : ASAuthorizationProviderExtensionLoginManager,
 ) -> String? {
@@ -52335,9 +52346,10 @@ pub fn ASAuthorizationProviderExtensionLoginManager::login_user_name(
 ///|
 /// The user name to use when authenticating with the identity provider.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0.
 ///
 /// Docs: https://developer.apple.com/documentation/authenticationservices/asauthorizationproviderextensionloginmanager/loginusername
+#deprecated("Apple SDK: macOS 14.0.")
 pub fn ASAuthorizationProviderExtensionLoginManager::set_login_user_name(
   self : ASAuthorizationProviderExtensionLoginManager,
   value : @Foundation.NSString?,

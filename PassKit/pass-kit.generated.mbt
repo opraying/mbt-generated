@@ -11913,7 +11913,7 @@ pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationViewController:didAuthorizePayment:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationviewcontrollerdelegate/paymentauthorizationviewcontroller(_:didauthorizepayment:completion:)
 pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_authorize_payment(
@@ -11955,7 +11955,7 @@ pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationViewController:didSelectShippingMethod:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationviewcontrollerdelegate/paymentauthorizationviewcontroller(_:didselect:completion:)-9otrj
 pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_select_shipping_method(
@@ -11998,7 +11998,7 @@ pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationViewController:didSelectShippingContact:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationviewcontrollerdelegate/paymentauthorizationviewcontroller(_:didselectshippingcontact:completion:)
 pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_select_shipping_contact(
@@ -12046,7 +12046,7 @@ pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationViewController:didSelectPaymentMethod:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationviewcontrollerdelegate/paymentauthorizationviewcontroller(_:didselect:completion:)-30s85
 pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_select_payment_method(
@@ -12086,9 +12086,10 @@ pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. ABRecordRef has been deprecated. Please migrate away from this delegate callback as soon as possible.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationviewcontrollerdelegate/paymentauthorizationviewcontroller(_:didselectshippingaddress:completion:)
+#deprecated("Apple SDK: iOS 9.0. ABRecordRef has been deprecated. Please migrate away from this delegate callback as soon as possible.")
 pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_select_shipping_address(
   self : PKPaymentAuthorizationViewControllerDelegate,
   controller : PKPaymentAuthorizationViewController,
@@ -12246,7 +12247,7 @@ pub async fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationViewController:didAuthorizePayment:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationviewcontrollerdelegate/paymentauthorizationviewcontroller(_:didauthorizepayment:completion:)
 pub async fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_authorize_payment_async(
@@ -12266,7 +12267,7 @@ pub async fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationViewController:didSelectPaymentMethod:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationviewcontrollerdelegate/paymentauthorizationviewcontroller(_:didselect:completion:)-30s85
 pub async fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_select_payment_method_async(
@@ -12849,7 +12850,7 @@ pub fn PKPaymentAuthorizationControllerDelegate::payment_authorization_controlle
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationController:didAuthorizePayment:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationcontrollerdelegate/paymentauthorizationcontroller(_:didauthorizepayment:completion:)
 pub fn PKPaymentAuthorizationControllerDelegate::payment_authorization_controller_did_authorize_payment(
@@ -13108,7 +13109,7 @@ pub fn PKPaymentAuthorizationControllerDelegate::payment_authorization_controlle
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationController:didSelectShippingMethod:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationcontrollerdelegate/paymentauthorizationcontroller(_:didselectshippingmethod:completion:)
 pub fn PKPaymentAuthorizationControllerDelegate::payment_authorization_controller_did_select_shipping_method(
@@ -13151,7 +13152,7 @@ pub fn PKPaymentAuthorizationControllerDelegate::payment_authorization_controlle
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationController:didSelectShippingContact:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationcontrollerdelegate/paymentauthorizationcontroller(_:didselectshippingcontact:completion:)
 pub fn PKPaymentAuthorizationControllerDelegate::payment_authorization_controller_did_select_shipping_contact(
@@ -13199,7 +13200,7 @@ pub fn PKPaymentAuthorizationControllerDelegate::payment_authorization_controlle
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationController:didSelectPaymentMethod:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationcontrollerdelegate/paymentauthorizationcontroller(_:didselectpaymentmethod:completion:)
 pub fn PKPaymentAuthorizationControllerDelegate::payment_authorization_controller_did_select_payment_method(
@@ -13280,7 +13281,7 @@ pub async fn PKPaymentAuthorizationControllerDelegate::payment_authorization_con
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationController:didAuthorizePayment:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationcontrollerdelegate/paymentauthorizationcontroller(_:didauthorizepayment:completion:)
 pub async fn PKPaymentAuthorizationControllerDelegate::payment_authorization_controller_did_authorize_payment_async(
@@ -13385,7 +13386,7 @@ pub async fn PKPaymentAuthorizationControllerDelegate::payment_authorization_con
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms. Use paymentAuthorizationController:didSelectPaymentMethod:handler: instead to provide more granular errors.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentauthorizationcontrollerdelegate/paymentauthorizationcontroller(_:didselectpaymentmethod:completion:)
 pub async fn PKPaymentAuthorizationControllerDelegate::payment_authorization_controller_did_select_payment_method_async(
@@ -14852,9 +14853,10 @@ pub fn PKAddPaymentPassViewControllerDelegate::on_did_finish_adding_payment_pass
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use addSecureElementPassViewController:didFinishAddingSecureElementPasses:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkaddsecureelementpassviewcontrollerdelegate/addsecureelementpassviewcontroller(_:didfinishadding:error:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use addSecureElementPassViewController:didFinishAddingSecureElementPasses:error: instead.")
 pub fn PKAddSecureElementPassViewControllerDelegate::add_secure_element_pass_view_controller_did_finish_adding_secure_element_pass(
   self : PKAddSecureElementPassViewControllerDelegate,
   controller : PKAddSecureElementPassViewController,
@@ -15667,7 +15669,10 @@ pub fn PKPass::organization_name(self : PKPass) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use relevantDates.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpass/relevantdate
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use relevantDates.")
 pub fn PKPass::relevant_date(self : PKPass) -> @Foundation.NSDate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -17057,6 +17062,8 @@ pub fn PKPassLibrary::is_suppressing_automatic_pass_presentation() -> Bool raise
 }
 
 ///|
+/// Deprecated on iOS 9.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. Use -[PKPassLibrary isPaymentPassActivationAvailable] instead.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpasslibrary/ispaymentpassactivationavailable()-swift.type.method
 pub fn PKPassLibrary::is_payment_pass_activation_available_cls() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
@@ -17413,6 +17420,8 @@ pub fn PKPassLibrary::activate_payment_pass_with_activation_data_raw(
 }
 
 ///|
+/// Deprecated on iOS 9.0, visionOS 1.0; still current on the other platforms. Use activatePaymentPass:withActivationData:completion: instead.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpasslibrary/activate(_:withactivationcode:completion:)
 pub fn[S : @Foundation.ToNSString] PKPassLibrary::activate_payment_pass_with_activation_code(
   self : PKPassLibrary,
@@ -17496,6 +17505,8 @@ pub fn PKPassLibrary::activate_secure_element_pass_raw(
 }
 
 ///|
+/// Deprecated on iOS 26.0, watchOS 26.0, visionOS 26.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpasslibrary/sign(_:using:completion:)
 pub fn PKPassLibrary::sign_data(
   self : PKPassLibrary,
@@ -18176,6 +18187,8 @@ pub async fn PKPassLibrary::activate_payment_pass_with_activation_data_async(
 }
 
 ///|
+/// Deprecated on iOS 9.0, visionOS 1.0; still current on the other platforms. Use activatePaymentPass:withActivationData:completion: instead.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpasslibrary/activate(_:withactivationcode:completion:)
 pub async fn[S : @Foundation.ToNSString] PKPassLibrary::activate_payment_pass_with_activation_code_async(
   self : PKPassLibrary,
@@ -18214,6 +18227,8 @@ pub async fn PKPassLibrary::activate_secure_element_pass_async(
 }
 
 ///|
+/// Deprecated on iOS 26.0, watchOS 26.0, visionOS 26.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpasslibrary/sign(_:using:completion:)
 pub async fn PKPassLibrary::sign_data_async(
   self : PKPassLibrary,
@@ -18889,6 +18904,8 @@ pub fn PKContact::set_email_address(
 }
 
 ///|
+/// Deprecated on iOS 10.3, watchOS 3.2, visionOS 1.0; still current on the other platforms. Use subLocality and subAdministrativeArea on -postalAddress instead.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkcontact/supplementarysublocality
 pub fn PKContact::supplementary_sub_locality(self : PKContact) -> String? {
   @Objc2Runtime.msg_send_str(
@@ -18899,6 +18916,8 @@ pub fn PKContact::supplementary_sub_locality(self : PKContact) -> String? {
 }
 
 ///|
+/// Deprecated on iOS 10.3, watchOS 3.2, visionOS 1.0; still current on the other platforms. Use subLocality and subAdministrativeArea on -postalAddress instead.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkcontact/supplementarysublocality
 pub fn PKContact::set_supplementary_sub_locality(
   self : PKContact,
@@ -19270,9 +19289,10 @@ pub fn PKStoredValuePassProperties::pass_properties_for_pass(
 }
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkstoredvaluepassproperties/isblacklisted
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn PKStoredValuePassProperties::is_blacklisted(
   self : PKStoredValuePassProperties,
 ) -> Bool {
@@ -20053,9 +20073,10 @@ pub fn PKStoredValuePassBalance::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pktransitpassproperties/transitbalance
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn PKTransitPassProperties::transit_balance(
   self : PKTransitPassProperties,
 ) -> @Foundation.NSDecimalNumber {
@@ -20072,9 +20093,10 @@ pub fn PKTransitPassProperties::transit_balance(
 }
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pktransitpassproperties/transitbalancecurrencycode
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn PKTransitPassProperties::transit_balance_currency_code(
   self : PKTransitPassProperties,
 ) -> String {
@@ -20087,9 +20109,10 @@ pub fn PKTransitPassProperties::transit_balance_currency_code(
 }
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pktransitpassproperties/isblacklisted
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn PKTransitPassProperties::is_blacklisted(
   self : PKTransitPassProperties,
 ) -> Bool {
@@ -20603,7 +20626,7 @@ pub fn PKSuicaPassProperties::is_green_car_ticket_used(
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 15.0, watchOS 8.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pksuicapassproperties/isblacklisted
 pub fn PKSuicaPassProperties::is_blacklisted(
@@ -25444,6 +25467,8 @@ pub fn PKPaymentRequest::set_required_billing_contact_fields(
 }
 
 ///|
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentrequest/requiredbillingaddressfields
 pub fn PKPaymentRequest::required_billing_address_fields(
   self : PKPaymentRequest,
@@ -25457,6 +25482,8 @@ pub fn PKPaymentRequest::required_billing_address_fields(
 }
 
 ///|
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentrequest/requiredbillingaddressfields
 pub fn PKPaymentRequest::set_required_billing_address_fields(
   self : PKPaymentRequest,
@@ -25534,6 +25561,8 @@ pub fn PKPaymentRequest::set_required_shipping_contact_fields(
 }
 
 ///|
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentrequest/requiredshippingaddressfields
 pub fn PKPaymentRequest::required_shipping_address_fields(
   self : PKPaymentRequest,
@@ -25547,6 +25576,8 @@ pub fn PKPaymentRequest::required_shipping_address_fields(
 }
 
 ///|
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentrequest/requiredshippingaddressfields
 pub fn PKPaymentRequest::set_required_shipping_address_fields(
   self : PKPaymentRequest,
@@ -25977,7 +26008,10 @@ extern "C" fn pkpaymentrequest_shippingAddress(
 ) -> @Objc2Runtime.ABRecord = "objc2_PKPaymentRequest_shippingAddress"
 
 ///|
+/// Deprecated (SDK): iOS 9.0. ABRecordRef has been deprecated, and does not support all available address properties. You should migrate to shippingContact.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentrequest/shippingaddress
+#deprecated("Apple SDK: iOS 9.0. ABRecordRef has been deprecated, and does not support all available address properties. You should migrate to shippingContact.")
 pub fn PKPaymentRequest::shipping_address(
   self : PKPaymentRequest,
 ) -> @Objc2Runtime.ABRecord {
@@ -25992,7 +26026,10 @@ extern "C" fn pkpaymentrequest_setShippingAddress_(
 ) -> Unit = "objc2_PKPaymentRequest_setShippingAddress_"
 
 ///|
+/// Deprecated (SDK): iOS 9.0. ABRecordRef has been deprecated, and does not support all available address properties. You should migrate to shippingContact.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentrequest/shippingaddress
+#deprecated("Apple SDK: iOS 9.0. ABRecordRef has been deprecated, and does not support all available address properties. You should migrate to shippingContact.")
 pub fn PKPaymentRequest::set_shipping_address(
   self : PKPaymentRequest,
   value : @Objc2Runtime.ABRecord?,
@@ -26011,7 +26048,10 @@ extern "C" fn pkpaymentrequest_billingAddress(
 ) -> @Objc2Runtime.ABRecord = "objc2_PKPaymentRequest_billingAddress"
 
 ///|
+/// Deprecated (SDK): iOS 9.0. ABRecordRef has been deprecated, and does not support all available address properties. You should migrate to billingContact.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentrequest/billingaddress
+#deprecated("Apple SDK: iOS 9.0. ABRecordRef has been deprecated, and does not support all available address properties. You should migrate to billingContact.")
 pub fn PKPaymentRequest::billing_address(
   self : PKPaymentRequest,
 ) -> @Objc2Runtime.ABRecord {
@@ -26026,7 +26066,10 @@ extern "C" fn pkpaymentrequest_setBillingAddress_(
 ) -> Unit = "objc2_PKPaymentRequest_setBillingAddress_"
 
 ///|
+/// Deprecated (SDK): iOS 9.0. ABRecordRef has been deprecated, and does not support all available address properties. You should migrate to billingContact.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymentrequest/billingaddress
+#deprecated("Apple SDK: iOS 9.0. ABRecordRef has been deprecated, and does not support all available address properties. You should migrate to billingContact.")
 pub fn PKPaymentRequest::set_billing_address(
   self : PKPaymentRequest,
   value : @Objc2Runtime.ABRecord?,
@@ -31168,6 +31211,8 @@ pub fn PKPaymentToken::payment_method(self : PKPaymentToken) -> PKPaymentMethod 
 }
 
 ///|
+/// Deprecated on iOS 9.0, visionOS 1.0; still current on the other platforms. Use paymentMethod instead.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymenttoken/paymentinstrumentname
 pub fn PKPaymentToken::payment_instrument_name(self : PKPaymentToken) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
@@ -31179,6 +31224,8 @@ pub fn PKPaymentToken::payment_instrument_name(self : PKPaymentToken) -> String 
 }
 
 ///|
+/// Deprecated on iOS 9.0, visionOS 1.0; still current on the other platforms. Use paymentMethod instead.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpaymenttoken/paymentnetwork
 pub fn PKPaymentToken::payment_network(self : PKPaymentToken) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
@@ -31617,7 +31664,10 @@ pub fn PKPayment::shipping_method(self : PKPayment) -> PKShippingMethod? {
 extern "C" fn pkpayment_billingAddress(obj : Object) -> @Objc2Runtime.ABRecord = "objc2_PKPayment_billingAddress"
 
 ///|
+/// Deprecated (SDK): iOS 9.0. Use billingContact instead.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpayment/billingaddress
+#deprecated("Apple SDK: iOS 9.0. Use billingContact instead.")
 pub fn PKPayment::billing_address(self : PKPayment) -> @Objc2Runtime.ABRecord {
   pkpayment_billingAddress(self.as_object())
 }
@@ -31627,7 +31677,10 @@ pub fn PKPayment::billing_address(self : PKPayment) -> @Objc2Runtime.ABRecord {
 extern "C" fn pkpayment_shippingAddress(obj : Object) -> @Objc2Runtime.ABRecord = "objc2_PKPayment_shippingAddress"
 
 ///|
+/// Deprecated (SDK): iOS 9.0. Use shippingContact instead.
+///
 /// Docs: https://developer.apple.com/documentation/passkit/pkpayment/shippingaddress
+#deprecated("Apple SDK: iOS 9.0. Use shippingContact instead.")
 pub fn PKPayment::shipping_address(self : PKPayment) -> @Objc2Runtime.ABRecord {
   pkpayment_shippingAddress(self.as_object())
 }
@@ -42666,7 +42719,7 @@ extern "C" fn pkshareablepassmetadata_initWithProvisioningCredentialIdentifier_c
 ) -> NullableObject = "objc2_PKShareablePassMetadata_initWithProvisioningCredentialIdentifier_cardConfigurationIdentifier_sharingInstanceIdentifier_passThumbnailImage_ownerDisplayName_localizedDescription_"
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 16.0, watchOS 9.0, visionOS 1.0; still current on the other platforms. Use initWithProvisioningCredentialIdentifier:sharingInstanceIdentifier:cardConfigurationIdentifier:passPreviewMetadata:.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkshareablepassmetadata/init(provisioningcredentialidentifier:cardconfigurationidentifier:sharinginstanceidentifier:passthumbnailimage:ownerdisplayname:localizeddescription:)
 pub fn[
@@ -42718,7 +42771,7 @@ extern "C" fn pkshareablepassmetadata_initWithProvisioningCredentialIdentifier_s
 ) -> NullableObject = "objc2_PKShareablePassMetadata_initWithProvisioningCredentialIdentifier_sharingInstanceIdentifier_passThumbnailImage_ownerDisplayName_localizedDescription_accountHash_templateIdentifier_relyingPartyIdentifier_requiresUnifiedAccessCapableDevice_"
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 16.0, watchOS 9.0, visionOS 1.0; still current on the other platforms. Use initWithProvisioningCredentialIdentifier:sharingInstanceIdentifier:cardTemplateIdentifier:passPreviewMetadata:.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkshareablepassmetadata/init(provisioningcredentialidentifier:sharinginstanceidentifier:passthumbnailimage:ownerdisplayname:localizeddescription:accounthash:templateidentifier:relyingpartyidentifier:requiresunifiedaccesscapabledevice:)
 pub fn[
@@ -42862,7 +42915,7 @@ pub fn PKShareablePassMetadata::sharing_instance_identifier(
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 16.0, watchOS 9.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkshareablepassmetadata/templateidentifier
 pub fn PKShareablePassMetadata::template_identifier(
@@ -42977,7 +43030,7 @@ extern "C" fn pkshareablepassmetadata_passThumbnailImage(
 ) -> @CoreGraphics.CGImage = "objc2_PKShareablePassMetadata_passThumbnailImage"
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 16.0, watchOS 9.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkshareablepassmetadata/passthumbnailimage
 pub fn PKShareablePassMetadata::pass_thumbnail_image(
@@ -42987,7 +43040,7 @@ pub fn PKShareablePassMetadata::pass_thumbnail_image(
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 16.0, watchOS 9.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkshareablepassmetadata/localizeddescription
 pub fn PKShareablePassMetadata::localized_description(
@@ -43002,7 +43055,7 @@ pub fn PKShareablePassMetadata::localized_description(
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 16.0, watchOS 9.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkshareablepassmetadata/ownerdisplayname
 pub fn PKShareablePassMetadata::owner_display_name(
@@ -43543,7 +43596,7 @@ pub fn[
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 16.0, watchOS 9.0, visionOS 1.0; still current on the other platforms. Use configurationForPassMetadata:primaryAction:completion:.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkaddshareablepassconfiguration/forpassmetadata(_:provisioningpolicyidentifier:action:completion:)
 pub fn[S : @Foundation.ToNSString] PKAddShareablePassConfiguration::configuration_for_pass_metadata_provisioning_policy_identifier(
@@ -43674,7 +43727,7 @@ pub fn PKAddShareablePassConfiguration::credentials_metadata(
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 16.0, watchOS 9.0, visionOS 1.0; still current on the other platforms. provisioningPolicyIdentifier has been deprecated. You can stop setting this property in the init with no repercussions.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkaddshareablepassconfiguration/provisioningpolicyidentifier
 pub fn PKAddShareablePassConfiguration::provisioning_policy_identifier(
@@ -44035,7 +44088,7 @@ pub fn PKAddShareablePassConfiguration::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 16.0, watchOS 9.0, visionOS 1.0; still current on the other platforms. Use configurationForPassMetadata:primaryAction:completion:.
 ///
 /// Docs: https://developer.apple.com/documentation/passkit/pkaddshareablepassconfiguration/forpassmetadata(_:provisioningpolicyidentifier:action:completion:)
 pub async fn[S : @Foundation.ToNSString] PKAddShareablePassConfiguration::configuration_for_pass_metadata_provisioning_policy_identifier_async(

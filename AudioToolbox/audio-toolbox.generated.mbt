@@ -28766,9 +28766,10 @@ extern "C" fn objc2_ffi_audio_output_unit_publish(
 ///     to be redirected and repurposed as an audio unit effect, generator, music device or music
 ///     effect by another host application.
 ///
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiooutputunitpublish(_:_:_:_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn[S : @CoreFoundation.AsCFString] audio_output_unit_publish_status(
   in_desc : (UInt32, UInt32, UInt32, UInt32, UInt32),
   in_name : S,
@@ -28806,11 +28807,12 @@ pub fn[S : @CoreFoundation.AsCFString] audio_output_unit_publish_status(
 ///     to be redirected and repurposed as an audio unit effect, generator, music device or music
 ///     effect by another host application.
 ///
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiooutputunitpublish(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_output_unit_publish_status` returns the raw code.
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn[S : @CoreFoundation.AsCFString] audio_output_unit_publish(
   in_desc : (UInt32, UInt32, UInt32, UInt32, UInt32),
   in_name : S,
@@ -28838,10 +28840,11 @@ pub fn[S : @CoreFoundation.AsCFString] audio_output_unit_publish(
 ///
 /// Returns: The CFAbsoluteTime at which the node was last active (0 if never).
 ///
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiocomponentgetlastactivetime(_:)
 #borrow(comp)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub extern "C" fn audio_component_get_last_active_time(
   comp : AudioComponent,
 ) -> Double = "AudioComponentGetLastActiveTime"
@@ -29457,7 +29460,7 @@ extern "C" fn objc2_ffi_music_device_prepare_instrument(
 ) -> Int32 = "objc2_MusicDevicePrepareInstrument"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicdeviceprepareinstrument
 pub fn music_device_prepare_instrument_status(
@@ -29474,7 +29477,7 @@ pub fn music_device_prepare_instrument_status(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicdeviceprepareinstrument
 ///
@@ -29500,7 +29503,7 @@ extern "C" fn objc2_ffi_music_device_release_instrument(
 ) -> Int32 = "objc2_MusicDeviceReleaseInstrument"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicdevicereleaseinstrument
 pub fn music_device_release_instrument_status(
@@ -29517,7 +29520,7 @@ pub fn music_device_release_instrument_status(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicdevicereleaseinstrument
 ///
@@ -30845,9 +30848,10 @@ extern "C" fn objc2_ffi_au_graph_get_number_of_connections(
 ///|
 /// Deprecated: in 10.5, see AUGraphGetNumberOfInteractions
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphgetnumberofconnections
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn au_graph_get_number_of_connections_status(
   in_graph : AUGraph,
   out_num_connections : Ref[UInt32],
@@ -30869,11 +30873,12 @@ pub fn au_graph_get_number_of_connections_status(
 ///|
 /// Deprecated: in 10.5, see AUGraphGetNumberOfInteractions
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphgetnumberofconnections
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_get_number_of_connections_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn au_graph_get_number_of_connections(
   in_graph : AUGraph,
   out_num_connections : Ref[UInt32],
@@ -30897,9 +30902,10 @@ extern "C" fn objc2_ffi_au_graph_get_connection_info(
 ///|
 /// Deprecated: in 10.5, see AUGraphGetInteractionInfo
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphgetconnectioninfo
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn au_graph_get_connection_info_status(
   in_graph : AUGraph,
   in_connection_index : UInt32,
@@ -30923,11 +30929,12 @@ pub fn au_graph_get_connection_info_status(
 ///|
 /// Deprecated: in 10.5, see AUGraphGetInteractionInfo
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphgetconnectioninfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_get_connection_info_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn au_graph_get_connection_info(
   in_graph : AUGraph,
   in_connection_index : UInt32,
@@ -30953,9 +30960,10 @@ extern "C" fn objc2_ffi_au_graph_count_node_connections(
 ///|
 /// Deprecated: in 10.5, see AUGraphCountNodeInteractions
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphcountnodeconnections
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn au_graph_count_node_connections_status(
   in_graph : AUGraph,
   in_node : Int32,
@@ -30978,11 +30986,12 @@ pub fn au_graph_count_node_connections_status(
 ///|
 /// Deprecated: in 10.5, see AUGraphCountNodeInteractions
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphcountnodeconnections
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_count_node_connections_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn au_graph_count_node_connections(
   in_graph : AUGraph,
   in_node : Int32,
@@ -31011,9 +31020,10 @@ extern "C" fn objc2_ffi_au_graph_get_node_connections(
 ///|
 /// Deprecated: in 10.5, see AUGraphGetNodeInteractions
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphgetnodeconnections
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn au_graph_get_node_connections_status(
   in_graph : AUGraph,
   in_node : Int32,
@@ -31037,11 +31047,12 @@ pub fn au_graph_get_node_connections_status(
 ///|
 /// Deprecated: in 10.5, see AUGraphGetNodeInteractions
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphgetnodeconnections
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_get_node_connections_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn au_graph_get_node_connections(
   in_graph : AUGraph,
   in_node : Int32,
@@ -32525,9 +32536,10 @@ extern "C" fn objc2_ffi_audio_converter_fill_buffer(
 ) -> Int32 = "objc2_AudioConverterFillBuffer"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audioconverterfillbuffer
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn audio_converter_fill_buffer_status(
   in_audio_converter : AudioConverter,
   in_input_data_proc : @Objc2Runtime.Ptr,
@@ -32551,11 +32563,12 @@ pub fn audio_converter_fill_buffer_status(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audioconverterfillbuffer
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_converter_fill_buffer_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn audio_converter_fill_buffer(
   in_audio_converter : AudioConverter,
   in_input_data_proc : @Objc2Runtime.Ptr,
@@ -33413,9 +33426,10 @@ extern "C" fn objc2_ffi_audio_file_read_packets(
 ///
 /// Returns: returns noErr if successful.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiofilereadpackets(_:_:_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. no longer supported.")
 pub fn audio_file_read_packets_status(
   in_audio_file : AudioFileID,
   in_use_cache : Bool,
@@ -33464,11 +33478,12 @@ pub fn audio_file_read_packets_status(
 ///
 /// Returns: returns noErr if successful.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiofilereadpackets(_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_file_read_packets_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. no longer supported.")
 pub fn audio_file_read_packets(
   in_audio_file : AudioFileID,
   in_use_cache : Bool,
@@ -38924,9 +38939,10 @@ extern "C" fn objc2_ffi_audio_hardware_service_has_property(
 ///
 /// Returns: A Boolean indicating whether or not the AudioObject has the given property.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareservicehasproperty(_:_:)
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_has_property(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -38964,9 +38980,10 @@ extern "C" fn objc2_ffi_audio_hardware_service_is_property_settable(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareserviceispropertysettable(_:_:_:)
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_is_property_settable_status(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -38997,11 +39014,12 @@ pub fn audio_hardware_service_is_property_settable_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareserviceispropertysettable(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_service_is_property_settable_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_is_property_settable(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -39049,9 +39067,10 @@ extern "C" fn objc2_ffi_audio_hardware_service_get_property_data_size(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareservicegetpropertydatasize(_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_get_property_data_size_status(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -39096,11 +39115,12 @@ pub fn audio_hardware_service_get_property_data_size_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareservicegetpropertydatasize(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_service_get_property_data_size_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_get_property_data_size(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -39158,9 +39178,10 @@ extern "C" fn objc2_ffi_audio_hardware_service_get_property_data(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareservicegetpropertydata(_:_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_get_property_data_status(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -39212,11 +39233,12 @@ pub fn audio_hardware_service_get_property_data_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareservicegetpropertydata(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_service_get_property_data_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_get_property_data(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -39278,9 +39300,10 @@ extern "C" fn objc2_ffi_audio_hardware_service_set_property_data(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareservicesetpropertydata(_:_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_set_property_data_status(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -39332,11 +39355,12 @@ pub fn audio_hardware_service_set_property_data_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareservicesetpropertydata(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_service_set_property_data_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_set_property_data(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -39385,9 +39409,10 @@ extern "C" fn objc2_ffi_audio_hardware_service_add_property_listener(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareserviceaddpropertylistener(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_add_property_listener_status(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -39424,11 +39449,12 @@ pub fn audio_hardware_service_add_property_listener_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareserviceaddpropertylistener(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_service_add_property_listener_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_add_property_listener(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -39474,9 +39500,10 @@ extern "C" fn objc2_ffi_audio_hardware_service_remove_property_listener(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareserviceremovepropertylistener(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_remove_property_listener_status(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -39513,11 +39540,12 @@ pub fn audio_hardware_service_remove_property_listener_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiohardwareserviceremovepropertylistener(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_service_remove_property_listener_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.11. no longer supported.")
 pub fn audio_hardware_service_remove_property_listener(
   in_object_id : UInt32,
   in_address : (UInt32, UInt32, UInt32),
@@ -45354,7 +45382,7 @@ extern "C" fn objc2_ffi_music_sequence_load_smf_data_with_flags(
 ) -> Int32 = "objc2_MusicSequenceLoadSMFDataWithFlags"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicsequenceloadsmfdatawithflags
 pub fn[S : @CoreFoundation.AsCFData] music_sequence_load_smf_data_with_flags_status(
@@ -45374,7 +45402,7 @@ pub fn[S : @CoreFoundation.AsCFData] music_sequence_load_smf_data_with_flags_sta
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicsequenceloadsmfdatawithflags
 ///
@@ -45404,7 +45432,7 @@ extern "C" fn objc2_ffi_music_sequence_save_smf_data(
 ) -> @CoreFoundation.CFData = "objc2_MusicSequenceSaveSMFData"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicsequencesavesmfdata
 fn objc2_st_music_sequence_save_smf_data(
@@ -45430,7 +45458,7 @@ pub fn music_sequence_save_smf_data_status(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicsequencesavesmfdata
 ///
@@ -45450,7 +45478,7 @@ pub fn music_sequence_save_smf_data(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/newmusictrackfrom
 #borrow(in_source_track)
@@ -45492,10 +45520,11 @@ pub fn new_music_track_from(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musictracknewextendedcontrolevent
 #borrow(in_track)
+#deprecated("Apple SDK: macOS 10.7. no longer supported.")
 pub extern "C" fn music_track_new_extended_control_event_status(
   in_track : MusicTrack,
   in_time_stamp : Double,
@@ -47268,9 +47297,10 @@ extern "C" fn objc2_ffi_audio_file_component_file_is_this_format(
 ///
 /// Returns: returns noErr if successful.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiofilecomponentfileisthisformat
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn audio_file_component_file_is_this_format_status(
   in_component : @Objc2Runtime.Ptr,
   in_file_ref_num : Int32,
@@ -47294,11 +47324,12 @@ pub fn audio_file_component_file_is_this_format_status(
 ///
 /// Returns: returns noErr if successful.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiofilecomponentfileisthisformat
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_file_component_file_is_this_format_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn audio_file_component_file_is_this_format(
   in_component : @Objc2Runtime.Ptr,
   in_file_ref_num : Int32,
@@ -47338,9 +47369,10 @@ extern "C" fn objc2_ffi_audio_file_component_data_is_this_format(
 ///
 /// Returns: returns noErr if successful.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiofilecomponentdataisthisformat
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn audio_file_component_data_is_this_format_status(
   in_component : @Objc2Runtime.Ptr,
   in_client_data : Bytes,
@@ -47373,11 +47405,12 @@ pub fn audio_file_component_data_is_this_format_status(
 ///
 /// Returns: returns noErr if successful.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiofilecomponentdataisthisformat
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_file_component_data_is_this_format_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn audio_file_component_data_is_this_format(
   in_component : @Objc2Runtime.Ptr,
   in_client_data : Bytes,
@@ -48949,9 +48982,10 @@ extern "C" fn objc2_cfp_audio_session_initialize_status(
 /// - `inClientData`
 ///   The client user data to use when calling the interruption listener.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessioninitialize(_:_:_:_:)
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] audio_session_initialize_status(
   in_run_loop : @CoreFoundation.CFRunLoop,
   in_run_loop_mode : S,
@@ -48997,9 +49031,10 @@ pub fn[S : @CoreFoundation.AsCFString] audio_session_initialize(
 /// - `active`
 ///   A Boolean indicating if you want to make this AudioSession active or inactive.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionsetactive(_:)
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub extern "C" fn audio_session_set_active_status(active : Bool) -> Int32 = "objc2_AudioSessionSetActive"
 
 ///|
@@ -49015,11 +49050,12 @@ pub extern "C" fn audio_session_set_active_status(active : Bool) -> Int32 = "obj
 /// - `active`
 ///   A Boolean indicating if you want to make this AudioSession active or inactive.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionsetactive(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_session_set_active_status` returns the raw code.
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_set_active(active : Bool) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "audio_session_set_active", b"AudioSessionSetActive",
@@ -49054,9 +49090,10 @@ extern "C" fn objc2_ffi_audio_session_set_active_with_flags(
 /// - `inFlags`
 ///   A bitmap containing one or more flags from the AudioSessionActivationFlags enum.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionsetactivewithflags(_:_:)
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_set_active_with_flags_status(
   active : Bool,
   in_flags : UInt32,
@@ -49088,11 +49125,12 @@ pub fn audio_session_set_active_with_flags_status(
 /// - `inFlags`
 ///   A bitmap containing one or more flags from the AudioSessionActivationFlags enum.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionsetactivewithflags(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_session_set_active_with_flags_status` returns the raw code.
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_set_active_with_flags(
   active : Bool,
   in_flags : UInt32,
@@ -49135,9 +49173,10 @@ extern "C" fn objc2_ffi_audio_session_get_property(
 /// kAudioSessionUnsupportedPropertyError will be returned.  Other error codes
 /// listed under AudioSession Error Constants also apply to this function.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessiongetproperty(_:_:_:)
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_get_property_status(
   in_id : UInt32,
   io_data_size : Ref[UInt32],
@@ -49176,11 +49215,12 @@ pub fn audio_session_get_property_status(
 /// kAudioSessionUnsupportedPropertyError will be returned.  Other error codes
 /// listed under AudioSession Error Constants also apply to this function.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessiongetproperty(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_session_get_property_status` returns the raw code.
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_get_property(
   in_id : UInt32,
   io_data_size : Ref[UInt32],
@@ -49223,9 +49263,10 @@ extern "C" fn objc2_ffi_audio_session_set_property(
 /// listed under AudioSession Error Constants also apply to
 /// this function.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionsetproperty(_:_:_:)
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_set_property_status(
   in_id : UInt32,
   in_data_size : UInt32,
@@ -49261,11 +49302,12 @@ pub fn audio_session_set_property_status(
 /// listed under AudioSession Error Constants also apply to
 /// this function.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionsetproperty(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_session_set_property_status` returns the raw code.
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_set_property(
   in_id : UInt32,
   in_data_size : UInt32,
@@ -49299,9 +49341,10 @@ extern "C" fn objc2_ffi_audio_session_get_property_size(
 /// - `outDataSize`
 ///   The size of the data payload will be copied here.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessiongetpropertysize(_:_:)
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_get_property_size_status(
   in_id : UInt32,
   out_data_size : Ref[UInt32],
@@ -49329,11 +49372,12 @@ pub fn audio_session_get_property_size_status(
 /// - `outDataSize`
 ///   The size of the data payload will be copied here.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessiongetpropertysize(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_session_get_property_size_status` returns the raw code.
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_get_property_size(
   in_id : UInt32,
   out_data_size : Ref[UInt32],
@@ -49375,9 +49419,10 @@ extern "C" fn objc2_ffi_audio_session_add_property_listener(
 /// Other error codes listed under AudioSession Error Constants also apply to
 /// this function.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionaddpropertylistener(_:_:_:)
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_add_property_listener_status(
   in_id : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -49413,11 +49458,12 @@ pub fn audio_session_add_property_listener_status(
 /// Other error codes listed under AudioSession Error Constants also apply to
 /// this function.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionaddpropertylistener(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_session_add_property_listener_status` returns the raw code.
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_add_property_listener(
   in_id : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -49442,9 +49488,10 @@ extern "C" fn objc2_ffi_audio_session_remove_property_listener(
 ///
 /// see AudioSessionRemovePropertyListenerWithUserData
 ///
-/// Deprecated: iOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 2.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionremovepropertylistener(_:)
+#deprecated("Apple SDK: iOS 2.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_remove_property_listener_status(
   in_id : UInt32,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -49459,11 +49506,12 @@ pub fn audio_session_remove_property_listener_status(
 ///
 /// see AudioSessionRemovePropertyListenerWithUserData
 ///
-/// Deprecated: iOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 2.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionremovepropertylistener(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_session_remove_property_listener_status` returns the raw code.
+#deprecated("Apple SDK: iOS 2.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_remove_property_listener(in_id : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "audio_session_remove_property_listener", b"AudioSessionRemovePropertyListener",
@@ -49504,9 +49552,10 @@ extern "C" fn objc2_ffi_audio_session_remove_property_listener_with_user_data(
 /// Other error codes listed under AudioSession Error Constants also apply to
 /// this function.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionremovepropertylistenerwithuserdata(_:_:_:)
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_remove_property_listener_with_user_data_status(
   in_id : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -49544,11 +49593,12 @@ pub fn audio_session_remove_property_listener_with_user_data_status(
 /// Other error codes listed under AudioSession Error Constants also apply to
 /// this function.
 ///
-/// Deprecated: iOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, visionOS 1.0. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiosessionremovepropertylistenerwithuserdata(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_session_remove_property_listener_with_user_data_status` returns the raw code.
+#deprecated("Apple SDK: iOS 7.0, visionOS 1.0. no longer supported.")
 pub fn audio_session_remove_property_listener_with_user_data(
   in_id : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -51333,11 +51383,12 @@ pub fn AUGraph::remove_render_notify(
 /// Method form of `au_graph_get_number_of_connections`.
 /// Deprecated: in 10.5, see AUGraphGetNumberOfInteractions
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphgetnumberofconnections
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_get_number_of_connections_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn AUGraph::number_of_connections(
   self : AUGraph,
   out_num_connections : Ref[UInt32],
@@ -51349,11 +51400,12 @@ pub fn AUGraph::number_of_connections(
 /// Method form of `au_graph_get_connection_info`.
 /// Deprecated: in 10.5, see AUGraphGetInteractionInfo
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphgetconnectioninfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_get_connection_info_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn AUGraph::connection_info(
   self : AUGraph,
   in_connection_index : UInt32,
@@ -51365,11 +51417,12 @@ pub fn AUGraph::connection_info(
 /// Method form of `au_graph_count_node_connections`.
 /// Deprecated: in 10.5, see AUGraphCountNodeInteractions
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphcountnodeconnections
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_count_node_connections_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn AUGraph::count_node_connections(
   self : AUGraph,
   in_node : Int32,
@@ -51382,11 +51435,12 @@ pub fn AUGraph::count_node_connections(
 /// Method form of `au_graph_get_node_connections`.
 /// Deprecated: in 10.5, see AUGraphGetNodeInteractions
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/augraphgetnodeconnections
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `au_graph_get_node_connections_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn AUGraph::node_connections(
   self : AUGraph,
   in_node : Int32,
@@ -51726,11 +51780,12 @@ pub fn AudioConverter::convert_complex_buffer(
 
 ///|
 /// Method form of `audio_converter_fill_buffer`.
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audioconverterfillbuffer
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_converter_fill_buffer_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5. no longer supported.")
 pub fn AudioConverter::fill_buffer(
   self : AudioConverter,
   in_input_data_proc : @Objc2Runtime.Ptr,
@@ -54211,7 +54266,7 @@ pub fn MusicEventIterator::has_current_event(
 
 ///|
 /// Method form of `music_sequence_load_smf_data_with_flags`.
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicsequenceloadsmfdatawithflags
 ///
@@ -54227,7 +54282,7 @@ pub fn[S : @CoreFoundation.AsCFData] MusicSequence::load_smf_data_with_flags(
 
 ///|
 /// Method form of `music_sequence_save_smf_data`.
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/musicsequencesavesmfdata
 ///

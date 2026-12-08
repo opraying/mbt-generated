@@ -3171,6 +3171,8 @@ pub impl @Foundation.IsNSObject for CMRecordedRotationRateData with fn as_nsobje
 }
 
 ///|
+/// Deprecated in the SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.
+///
 /// Docs: https://developer.apple.com/documentation/coremotion/cmstepcounter
 pub struct CMStepCounter(Object)
 
@@ -16365,9 +16367,10 @@ pub fn CMRecordedRotationRateData::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coremotion/cmstepcounter/isstepcountingavailable()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::is_step_counting_available() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16376,9 +16379,10 @@ pub fn CMStepCounter::is_step_counting_available() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coremotion/cmstepcounter/querystepcountstarting(from:to:to:withhandler:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::query_step_count_starting_from(
   self : CMStepCounter,
   start : @Foundation.NSDate,
@@ -16426,9 +16430,10 @@ pub fn CMStepCounter::query_step_count_starting_from_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coremotion/cmstepcounter/startstepcountingupdates(to:updateon:withhandler:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::start_step_counting_updates_to_queue(
   self : CMStepCounter,
   queue : @Foundation.NSOperationQueue,
@@ -16474,9 +16479,10 @@ pub fn CMStepCounter::start_step_counting_updates_to_queue_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coremotion/cmstepcounter/stopstepcountingupdates()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::stop_step_counting_updates(self : CMStepCounter) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -16485,9 +16491,10 @@ pub fn CMStepCounter::stop_step_counting_updates(self : CMStepCounter) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16496,9 +16503,10 @@ pub fn CMStepCounter::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16507,9 +16515,10 @@ pub fn CMStepCounter::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::init(self : CMStepCounter) -> CMStepCounter {
   CMStepCounter::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16524,9 +16533,10 @@ pub fn CMStepCounter::init(self : CMStepCounter) -> CMStepCounter {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::new() -> CMStepCounter {
   CMStepCounter::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16541,9 +16551,10 @@ pub fn CMStepCounter::new() -> CMStepCounter {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::alloc() -> CMStepCounter {
   CMStepCounter::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16558,9 +16569,10 @@ pub fn CMStepCounter::alloc() -> CMStepCounter {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16570,9 +16582,10 @@ pub fn CMStepCounter::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -16584,9 +16597,10 @@ pub fn CMStepCounter::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -16603,9 +16617,10 @@ pub fn CMStepCounter::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16615,9 +16630,10 @@ pub fn CMStepCounter::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16627,9 +16643,10 @@ pub fn CMStepCounter::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16639,9 +16656,10 @@ pub fn CMStepCounter::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16650,9 +16668,10 @@ pub fn CMStepCounter::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16661,9 +16680,10 @@ pub fn CMStepCounter::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16672,9 +16692,10 @@ pub fn CMStepCounter::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -16688,9 +16709,10 @@ pub fn CMStepCounter::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -16704,9 +16726,10 @@ pub fn CMStepCounter::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16715,9 +16738,10 @@ pub fn CMStepCounter::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16727,9 +16751,10 @@ pub fn CMStepCounter::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -16753,9 +16778,10 @@ pub fn CMStepCounter::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -16767,9 +16793,10 @@ pub fn CMStepCounter::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16778,9 +16805,10 @@ pub fn CMStepCounter::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -16789,9 +16817,10 @@ pub fn CMStepCounter::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn[S : @Foundation.ToNSString] CMStepCounter::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -16811,9 +16840,10 @@ pub fn[S : @Foundation.ToNSString] CMStepCounter::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn[S : @Foundation.ToNSString] CMStepCounter::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -16826,9 +16856,10 @@ pub fn[S : @Foundation.ToNSString] CMStepCounter::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn[S : @Foundation.ToNSString] CMStepCounter::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -16846,9 +16877,10 @@ pub fn[S : @Foundation.ToNSString] CMStepCounter::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -16866,9 +16898,10 @@ pub fn CMStepCounter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Use CMPedometer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Use CMPedometer instead.")
 pub fn CMStepCounter::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CMStepCounter"),
@@ -17606,9 +17639,10 @@ pub fn CMSensorRecorder::is_accelerometer_recording_available() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coremotion/cmsensorrecorder/isauthorizedforrecording()
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0.")
 pub fn CMSensorRecorder::is_authorized_for_recording() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CMSensorRecorder"),

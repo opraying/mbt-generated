@@ -2415,6 +2415,8 @@ pub impl @Foundation.IsNSObject for SCNView with fn as_nsobject(self) {
 ///|
 /// A SCNLayer is a layer that can display a SCNScene.
 ///
+/// Deprecated in the SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnlayer
 pub struct SCNLayer(Object)
 
@@ -9823,9 +9825,10 @@ pub fn[S : @Foundation.ToNSString] SCNAnimatable::animation_player_for_key(
 /// - `key`: The identifier for the animation to remove.
 /// - `duration`: The fade out duration used to remove the animation.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnanimatable/removeanimation(forkey:fadeoutduration:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::remove_animation_for_key_fade_out_duration(
   self : SCNAnimatable,
   key : S,
@@ -9849,9 +9852,10 @@ pub fn[S : @Foundation.ToNSString] SCNAnimatable::remove_animation_for_key_fade_
 /// This will return nil if no such animation exists.
 /// Attempting to modify any properties of the returned object will result in undefined behavior.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnanimatable/animation(forkey:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::animation_for_key(
   self : SCNAnimatable,
   key : S,
@@ -9875,9 +9879,10 @@ pub fn[S : @Foundation.ToNSString] SCNAnimatable::animation_for_key(
 /// Parameters:
 /// - `key`: The identifier for the animation to pause.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNAnimationPlayer setPaused:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnanimatable/pauseanimation(forkey:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNAnimationPlayer setPaused:] instead.")
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::pause_animation_for_key(
   self : SCNAnimatable,
   key : S,
@@ -9896,9 +9901,10 @@ pub fn[S : @Foundation.ToNSString] SCNAnimatable::pause_animation_for_key(
 /// Parameters:
 /// - `key`: The identifier for the animation to resume.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNAnimationPlayer setPaused:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnanimatable/resumeanimation(forkey:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNAnimationPlayer setPaused:] instead.")
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::resume_animation_for_key(
   self : SCNAnimatable,
   key : S,
@@ -9918,9 +9924,10 @@ pub fn[S : @Foundation.ToNSString] SCNAnimatable::resume_animation_for_key(
 /// - `speed`: The new speed of the animation.
 /// - `key`: The identifier for the animation to update.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNAnimationPlayer setSpeed:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnanimatable/setanimationspeed(_:forkey:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNAnimationPlayer setSpeed:] instead.")
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::set_speed(
   self : SCNAnimatable,
   speed : Double,
@@ -9942,9 +9949,10 @@ pub fn[S : @Foundation.ToNSString] SCNAnimatable::set_speed(
 /// Parameters:
 /// - `key`: The identifier for the animation to query.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNAnimationPlayer paused] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnanimatable/isanimationpaused(forkey:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNAnimationPlayer paused] instead.")
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::is_animation_for_key_paused(
   self : SCNAnimatable,
   key : S,
@@ -11328,9 +11336,10 @@ pub fn SCNSceneRenderer::current_viewport(
 ///
 /// Deprecated, use "sceneTime" instead.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnscenerenderer/currenttime
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn SCNSceneRenderer::current_time(self : SCNSceneRenderer) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -11343,9 +11352,10 @@ pub fn SCNSceneRenderer::current_time(self : SCNSceneRenderer) -> Double {
 ///
 /// Deprecated, use "sceneTime" instead.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnscenerenderer/currenttime
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn SCNSceneRenderer::set_current_time(
   self : SCNSceneRenderer,
   value : Double,
@@ -13250,9 +13260,10 @@ extern "C" fn scnprogramdelegate_program_bindValueForSymbol_atLocation_programID
 /// - `programID`: The program object.
 /// - `renderer`: The renderer that is currently rendering the scene.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[SCNShadable handleBindingOfSymbol:usingBlock:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnprogramdelegate/program(_:bindvalueforsymbol:atlocation:programid:renderer:)
+#deprecated("Apple SDK: macOS 10.10. Use -[SCNShadable handleBindingOfSymbol:usingBlock:] instead.")
 pub fn[S : @Foundation.ToNSString] SCNProgramDelegate::program_bind_value_for_symbol(
   self : SCNProgramDelegate,
   program : SCNProgram,
@@ -13294,9 +13305,10 @@ extern "C" fn scnprogramdelegate_program_unbindValueForSymbol_atLocation_program
 /// - `programID`: The program object.
 /// - `renderer`: The renderer that is currently rendering the scene.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[SCNShadable handleUnbindingOfSymbol:usingBlock:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnprogramdelegate/program(_:unbindvalueforsymbol:atlocation:programid:renderer:)
+#deprecated("Apple SDK: macOS 10.10. Use -[SCNShadable handleUnbindingOfSymbol:usingBlock:] instead.")
 pub fn[S : @Foundation.ToNSString] SCNProgramDelegate::program_unbind_value_for_symbol(
   self : SCNProgramDelegate,
   program : SCNProgram,
@@ -13349,9 +13361,10 @@ pub fn SCNProgramDelegate::program(
 ///
 /// This is deprecated. Use SCNProgram's opaque property instead.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use SCNProgram.opaque instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnprogramdelegate/programisopaque(_:)
+#deprecated("Apple SDK: macOS 10.10. Use SCNProgram.opaque instead.")
 pub fn SCNProgramDelegate::program_is_opaque(
   self : SCNProgramDelegate,
   program : SCNProgram,
@@ -19663,9 +19676,10 @@ pub fn SCNView::set_drawable_resizes_asynchronously(
 ///
 /// This property returns nil and has no effect if the current API is Metal.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnview/openglcontext
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNView::open_gl_context(self : SCNView) -> @AppKit.NSOpenGLContext? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -19683,9 +19697,10 @@ pub fn SCNView::open_gl_context(self : SCNView) -> @AppKit.NSOpenGLContext? {
 ///
 /// This property returns nil and has no effect if the current API is Metal.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnview/openglcontext
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNView::set_open_gl_context(
   self : SCNView,
   value : @AppKit.NSOpenGLContext?,
@@ -19736,9 +19751,10 @@ pub fn SCNView::set_antialiasing_mode(
 ///
 /// This property returns nil and has no effect if the current API is Metal.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnview/pixelformat
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNView::pixel_format(self : SCNView) -> @AppKit.NSOpenGLPixelFormat? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -19756,9 +19772,10 @@ pub fn SCNView::pixel_format(self : SCNView) -> @AppKit.NSOpenGLPixelFormat? {
 ///
 /// This property returns nil and has no effect if the current API is Metal.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnview/pixelformat
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNView::set_pixel_format(
   self : SCNView,
   value : @AppKit.NSOpenGLPixelFormat?,
@@ -19780,10 +19797,11 @@ pub fn SCNView::set_pixel_format(
 ///
 /// This property returns nil and has no effect if the current API is Metal.
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnview/eaglcontext
-pub fn SCNView::eagl_context(self : SCNView) -> @OpenGLES.EAGLContext? {
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
+pub fn SCNView::eagl_context(self : SCNView) -> @Foundation.NSObject? {
   match
     @Objc2Runtime.msg_send_id_object(
       self.as_object(),
@@ -19791,7 +19809,7 @@ pub fn SCNView::eagl_context(self : SCNView) -> @OpenGLES.EAGLContext? {
       @Objc2Runtime.Other,
     ) {
     None => None
-    Some(o) => Some(@OpenGLES.EAGLContext::from_object(o))
+    Some(o) => Some(@Foundation.NSObject::from_object(o))
   }
 }
 
@@ -19800,12 +19818,13 @@ pub fn SCNView::eagl_context(self : SCNView) -> @OpenGLES.EAGLContext? {
 ///
 /// This property returns nil and has no effect if the current API is Metal.
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnview/eaglcontext
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNView::set_eagl_context(
   self : SCNView,
-  value : @OpenGLES.EAGLContext?,
+  value : @Foundation.NSObject?,
 ) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -20337,9 +20356,10 @@ pub fn SCNView::new_with_coder(coder : @Foundation.NSCoder) -> SCNView? {
 ///|
 /// Specifies the scene of the receiver
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnlayer/scene
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::scene(self : SCNLayer) -> SCNScene? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -20355,9 +20375,10 @@ pub fn SCNLayer::scene(self : SCNLayer) -> SCNScene? {
 ///|
 /// Specifies the scene of the receiver
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnlayer/scene
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::set_scene(self : SCNLayer, value : SCNScene?) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -20372,7 +20393,8 @@ pub fn SCNLayer::set_scene(self : SCNLayer, value : SCNScene?) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20381,9 +20403,10 @@ pub fn SCNLayer::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/layer
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::layer() -> SCNLayer {
   SCNLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20398,9 +20421,10 @@ pub fn SCNLayer::layer() -> SCNLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init()
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::init(self : SCNLayer) -> SCNLayer {
   SCNLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20415,9 +20439,10 @@ pub fn SCNLayer::init(self : SCNLayer) -> SCNLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init(layer:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::init_with_layer(
   self : SCNLayer,
   layer : @Foundation.NSObject,
@@ -20436,9 +20461,10 @@ pub fn SCNLayer::init_with_layer(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/defaultvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] SCNLayer::default_value_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -20456,9 +20482,10 @@ pub fn[S : @Foundation.ToNSString] SCNLayer::default_value_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/needsdisplay(forkey:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] SCNLayer::needs_display_for_key(
   key : S,
 ) -> Bool {
@@ -20471,9 +20498,10 @@ pub fn[S : @Foundation.ToNSString] SCNLayer::needs_display_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/cornercurveexpansionfactor(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] SCNLayer::corner_curve_expansion_factor(
   curve : S,
 ) -> Double {
@@ -20486,9 +20514,10 @@ pub fn[S : @Foundation.ToNSString] SCNLayer::corner_curve_expansion_factor(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/defaultaction(forkey:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] SCNLayer::default_action_for_key(
   event : S,
 ) -> @QuartzCore.CAAction? {
@@ -20506,9 +20535,10 @@ pub fn[S : @Foundation.ToNSString] SCNLayer::default_action_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init(remoteclientid:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::layer_with_remote_client_id(
   client_id : UInt32,
 ) -> @QuartzCore.CALayer {
@@ -20526,9 +20556,10 @@ pub fn SCNLayer::layer_with_remote_client_id(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20537,9 +20568,10 @@ pub fn SCNLayer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20548,9 +20580,10 @@ pub fn SCNLayer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::new() -> SCNLayer {
   SCNLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20565,9 +20598,10 @@ pub fn SCNLayer::new() -> SCNLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::alloc() -> SCNLayer {
   SCNLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20582,9 +20616,10 @@ pub fn SCNLayer::alloc() -> SCNLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20594,9 +20629,10 @@ pub fn SCNLayer::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20606,9 +20642,10 @@ pub fn SCNLayer::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -20625,9 +20662,10 @@ pub fn SCNLayer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20637,9 +20675,10 @@ pub fn SCNLayer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20649,9 +20688,10 @@ pub fn SCNLayer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20661,9 +20701,10 @@ pub fn SCNLayer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20672,9 +20713,10 @@ pub fn SCNLayer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20683,9 +20725,10 @@ pub fn SCNLayer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20694,9 +20737,10 @@ pub fn SCNLayer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20710,9 +20754,10 @@ pub fn SCNLayer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20726,9 +20771,10 @@ pub fn SCNLayer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20737,9 +20783,10 @@ pub fn SCNLayer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20749,9 +20796,10 @@ pub fn SCNLayer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -20775,9 +20823,10 @@ pub fn SCNLayer::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -20789,9 +20838,10 @@ pub fn SCNLayer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20800,9 +20850,10 @@ pub fn SCNLayer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20811,9 +20862,10 @@ pub fn SCNLayer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] SCNLayer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -20833,9 +20885,10 @@ pub fn[S : @Foundation.ToNSString] SCNLayer::key_paths_for_values_affecting_valu
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] SCNLayer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -20848,9 +20901,10 @@ pub fn[S : @Foundation.ToNSString] SCNLayer::automatically_notifies_observers_fo
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] SCNLayer::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -20868,9 +20922,10 @@ pub fn[S : @Foundation.ToNSString] SCNLayer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -20888,9 +20943,10 @@ pub fn SCNLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SCNLayer"),
@@ -20902,6 +20958,7 @@ pub fn SCNLayer::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `SCNLayer::alloc()` then `SCNLayer::init_with_layer`.
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated, please use Metal instead. (Define SCN_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn SCNLayer::new_with_layer(layer : @Foundation.NSObject) -> SCNLayer {
   SCNLayer::init_with_layer(SCNLayer::alloc(), layer)
 }
@@ -21152,9 +21209,10 @@ pub fn SCNRenderer::update_probes(
 ///
 /// This method only work if the receiver was allocated with an OpenGL context and it is deprecated (use renderAtTime: instead). Use renderAtTime:withEncoder:pass:commandQueue: to render with Metal.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnrenderer/render()
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0.")
 pub fn SCNRenderer::render(self : SCNRenderer) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -22764,9 +22822,10 @@ pub fn SCNMaterialProperty::precomputed_lighting_environment_data_for_contents(
 ///
 /// The border color is ignored on iOS and is always considered as clear color (0,0,0,0) when the texture has an alpha channel and opaque back (0,0,0,1) otherwise.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0. Deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnmaterialproperty/bordercolor
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0. Deprecated.")
 pub fn SCNMaterialProperty::border_color(
   self : SCNMaterialProperty,
 ) -> @Foundation.NSObject? {
@@ -22786,9 +22845,10 @@ pub fn SCNMaterialProperty::border_color(
 ///
 /// The border color is ignored on iOS and is always considered as clear color (0,0,0,0) when the texture has an alpha channel and opaque back (0,0,0,1) otherwise.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0. Deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnmaterialproperty/bordercolor
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0. Deprecated.")
 pub fn SCNMaterialProperty::set_border_color(
   self : SCNMaterialProperty,
   value : @Foundation.NSObject?,
@@ -30252,9 +30312,10 @@ pub fn SCNLight::set_category_bit_mask(self : SCNLight, value : UInt64) -> Unit 
 /// - `key`: The key for which to return the corresponding attribute.
 /// Returns the attribute for the specified key. The valid keys are described in the "Light Attributes" constants.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use SCNLight properties instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnlight/attribute(forkey:)
+#deprecated("Apple SDK: macOS 10.10. Use SCNLight properties instead.")
 pub fn[S : @Foundation.ToNSString] SCNLight::attribute_for_key(
   self : SCNLight,
   key : S,
@@ -30278,9 +30339,10 @@ pub fn[S : @Foundation.ToNSString] SCNLight::attribute_for_key(
 /// - `key`: The name of a property.
 /// Set the specified attribute for the specified key. The valid keys are described in the "Light Attributes" constants.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use SCNLight properties instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scnlight/setattribute(_:forkey:)
+#deprecated("Apple SDK: macOS 10.10. Use SCNLight properties instead.")
 pub fn[S : @Foundation.ToNSString] SCNLight::set_attribute(
   self : SCNLight,
   attribute : @Foundation.NSObject?,
@@ -32071,9 +32133,10 @@ pub fn SCNCamera::set_category_bit_mask(
 ///
 /// Determines the maximum amount of blur for objects out of focus. Defaults to 0.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use fStop instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/focalblurradius
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use fStop instead.")
 pub fn SCNCamera::focal_blur_radius(self : SCNCamera) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -32086,9 +32149,10 @@ pub fn SCNCamera::focal_blur_radius(self : SCNCamera) -> Double {
 ///
 /// Determines the maximum amount of blur for objects out of focus. Defaults to 0.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use fStop instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/focalblurradius
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use fStop instead.")
 pub fn SCNCamera::set_focal_blur_radius(
   self : SCNCamera,
   value : Double,
@@ -32105,9 +32169,10 @@ pub fn SCNCamera::set_focal_blur_radius(
 ///
 /// When both xFov and yFov are null an yFov of 60° is used. When both are set, the one that best fits the renderer's aspect ratio is used. When only one is set, it is used. Defaults to 0.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fieldOfView] or -[SCNCamera focalLength] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/xfov
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fieldOfView] or -[SCNCamera focalLength] instead.")
 pub fn SCNCamera::x_fov(self : SCNCamera) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -32120,9 +32185,10 @@ pub fn SCNCamera::x_fov(self : SCNCamera) -> Double {
 ///
 /// When both xFov and yFov are null an yFov of 60° is used. When both are set, the one that best fits the renderer's aspect ratio is used. When only one is set, it is used. Defaults to 0.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fieldOfView] or -[SCNCamera focalLength] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/xfov
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fieldOfView] or -[SCNCamera focalLength] instead.")
 pub fn SCNCamera::set_x_fov(self : SCNCamera, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
     self.as_object(),
@@ -32136,9 +32202,10 @@ pub fn SCNCamera::set_x_fov(self : SCNCamera, value : Double) -> Unit {
 ///
 /// When both xFov and yFov are null an yFov of 60° is used. When both are set, the one that best fits the renderer's aspect ratio is used. When only one is set, it is used. Defaults to 0.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fieldOfView] or -[SCNCamera focalLength] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/yfov
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fieldOfView] or -[SCNCamera focalLength] instead.")
 pub fn SCNCamera::y_fov(self : SCNCamera) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -32151,9 +32218,10 @@ pub fn SCNCamera::y_fov(self : SCNCamera) -> Double {
 ///
 /// When both xFov and yFov are null an yFov of 60° is used. When both are set, the one that best fits the renderer's aspect ratio is used. When only one is set, it is used. Defaults to 0.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fieldOfView] or -[SCNCamera focalLength] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/yfov
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fieldOfView] or -[SCNCamera focalLength] instead.")
 pub fn SCNCamera::set_y_fov(self : SCNCamera, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
     self.as_object(),
@@ -32167,9 +32235,10 @@ pub fn SCNCamera::set_y_fov(self : SCNCamera, value : Double) -> Unit {
 ///
 /// Defaults to 1/8.0.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fStop] instead with fStop = sensorHeight / aperture.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/aperture
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fStop] instead with fStop = sensorHeight / aperture.")
 pub fn SCNCamera::aperture(self : SCNCamera) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -32182,9 +32251,10 @@ pub fn SCNCamera::aperture(self : SCNCamera) -> Double {
 ///
 /// Defaults to 1/8.0.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fStop] instead with fStop = sensorHeight / aperture.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/aperture
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use -[SCNCamera fStop] instead with fStop = sensorHeight / aperture.")
 pub fn SCNCamera::set_aperture(self : SCNCamera, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
     self.as_object(),
@@ -32198,9 +32268,10 @@ pub fn SCNCamera::set_aperture(self : SCNCamera, value : Double) -> Unit {
 ///
 /// Determines the size of the area around focalDistance where the objects are in focus. Defaults to 0.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/focalsize
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
 pub fn SCNCamera::focal_size(self : SCNCamera) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -32213,9 +32284,10 @@ pub fn SCNCamera::focal_size(self : SCNCamera) -> Double {
 ///
 /// Determines the size of the area around focalDistance where the objects are in focus. Defaults to 0.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/focalsize
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
 pub fn SCNCamera::set_focal_size(self : SCNCamera, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
     self.as_object(),
@@ -32229,9 +32301,10 @@ pub fn SCNCamera::set_focal_size(self : SCNCamera, value : Double) -> Unit {
 ///
 /// When non zero, the focal distance determines how the camera focuses the objects in the 3d scene. Defaults to 10.0 prior to macOS 10.13, iOS 11, tvOS 11 and watchOS 4. Defaults to 2.5 otherwise.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/focaldistance
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
 pub fn SCNCamera::focal_distance(self : SCNCamera) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -32244,9 +32317,10 @@ pub fn SCNCamera::focal_distance(self : SCNCamera) -> Double {
 ///
 /// When non zero, the focal distance determines how the camera focuses the objects in the 3d scene. Defaults to 10.0 prior to macOS 10.13, iOS 11, tvOS 11 and watchOS 4. Defaults to 2.5 otherwise.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scncamera/focaldistance
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0.")
 pub fn SCNCamera::set_focal_distance(self : SCNCamera, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
     self.as_object(),
@@ -43013,9 +43087,10 @@ pub fn SCNText::set_chamfer_radius(self : SCNText, value : Double) -> Unit {
 ///
 /// If the value is less than 1, the behavior is undefined. The default value is 10.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use SCNText.chamferProfile instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scntext/chamfersegmentcount
+#deprecated("Apple SDK: macOS 10.9. Use SCNText.chamferProfile instead.")
 pub fn SCNText::chamfer_segment_count(self : SCNText) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -43028,9 +43103,10 @@ pub fn SCNText::chamfer_segment_count(self : SCNText) -> Int64 {
 ///
 /// If the value is less than 1, the behavior is undefined. The default value is 10.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use SCNText.chamferProfile instead.
 ///
 /// Docs: https://developer.apple.com/documentation/scenekit/scntext/chamfersegmentcount
+#deprecated("Apple SDK: macOS 10.9. Use SCNText.chamferProfile instead.")
 pub fn SCNText::set_chamfer_segment_count(
   self : SCNText,
   value : Int64,

@@ -366,6 +366,8 @@ pub extend FSVolumeCommonOperations with IsFSVolumeCommonOperations::{
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); absent on older systems (`static_class()` is `None`).
 ///
+/// Deprecated in the SDK: macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations
 pub struct FSVolumeOperations(Object)
 
@@ -593,6 +595,8 @@ pub extend FSVolumeHandler with IsFSVolumeHandler::{as_fsvolumehandler}
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); absent on older systems (`static_class()` is `None`).
 ///
+/// Deprecated in the SDK: macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/xattroperations
 pub struct FSVolumeXattrOperations(Object)
 
@@ -811,6 +815,8 @@ pub extend FSVolumeXattrHandler with IsFSVolumeXattrHandler::{
 /// > Deprecated: Use ``FSVolume/OpenCloseHandler`` instead.
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); absent on older systems (`static_class()` is `None`).
+///
+/// Deprecated in the SDK: macOS 27.0.
 ///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/opencloseoperations
 pub struct FSVolumeOpenCloseOperations(Object)
@@ -1046,6 +1052,8 @@ pub extend FSVolumeOpenCloseHandler with IsFSVolumeOpenCloseHandler::{
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); absent on older systems (`static_class()` is `None`).
 ///
+/// Deprecated in the SDK: macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/readwriteoperations
 pub struct FSVolumeReadWriteOperations(Object)
 
@@ -1274,6 +1282,8 @@ pub extend FSVolumeReadWriteHandler with IsFSVolumeReadWriteHandler::{
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); absent on older systems (`static_class()` is `None`).
 ///
+/// Deprecated in the SDK: macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/accesscheckoperations
 pub struct FSVolumeAccessCheckOperations(Object)
 
@@ -1499,6 +1509,8 @@ pub extend FSVolumeAccessCheckHandler with IsFSVolumeAccessCheckHandler::{
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); absent on older systems (`static_class()` is `None`).
 ///
+/// Deprecated in the SDK: macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/renameoperations
 pub struct FSVolumeRenameOperations(Object)
 
@@ -1723,6 +1735,8 @@ pub extend FSVolumeRenameHandler with IsFSVolumeRenameHandler::{
 /// > Deprecated: Use ``FSVolume/PreallocateHandler`` instead.
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); absent on older systems (`static_class()` is `None`).
+///
+/// Deprecated in the SDK: macOS 27.0.
 ///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/preallocateoperations
 pub struct FSVolumePreallocateOperations(Object)
@@ -1953,6 +1967,8 @@ pub extend FSVolumePreallocateHandler with IsFSVolumePreallocateHandler::{
 /// Methods and properties implemented by volumes that support deactivating items.
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); absent on older systems (`static_class()` is `None`).
+///
+/// Deprecated in the SDK: macOS 27.0.
 ///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/itemdeactivation
 pub struct FSVolumeItemDeactivation(Object)
@@ -2449,6 +2465,8 @@ pub extend FSVolumeDataCacheHandler with IsFSVolumeDataCacheHandler::{
 /// > Deprecated: Use ``FSVolume/KernelOffloadedIOHandler`` instead.
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); absent on older systems (`static_class()` is `None`).
+///
+/// Deprecated in the SDK: macOS 27.0.
 ///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolumekerneloffloadediooperations
 pub struct FSVolumeKernelOffloadedIOOperations(Object)
@@ -11341,7 +11359,10 @@ pub fn FSVolumeCommonOperations::on_reclaim_item(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/activate(options:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::activate_with_options(
   self : FSVolumeOperations,
   options : FSTaskOptions,
@@ -11396,7 +11417,10 @@ pub fn FSVolumeOperations::activate_with_options_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/deactivate(options:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::deactivate_with_options(
   self : FSVolumeOperations,
   options : @Objc2Runtime.Bitflags[FSDeactivateOptions],
@@ -11444,7 +11468,10 @@ pub fn FSVolumeOperations::deactivate_with_options_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/lookupitem(named:indirectory:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::lookup_item_named(
   self : FSVolumeOperations,
   name : FSFileName,
@@ -11508,7 +11535,10 @@ pub fn FSVolumeOperations::lookup_item_named_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/createitem(named:type:indirectory:attributes:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::create_item_named(
   self : FSVolumeOperations,
   name : FSFileName,
@@ -11593,7 +11623,10 @@ pub fn FSVolumeOperations::create_item_named_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/createsymboliclink(named:indirectory:attributes:linkcontents:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::create_symbolic_link_named(
   self : FSVolumeOperations,
   name : FSFileName,
@@ -11675,7 +11708,10 @@ pub fn FSVolumeOperations::create_symbolic_link_named_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/createlink(to:named:indirectory:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::create_link_to_item(
   self : FSVolumeOperations,
   item : FSItem,
@@ -11771,7 +11807,10 @@ pub fn FSVolumeOperations::create_link_to_item_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/renameitem(_:indirectory:named:to:indirectory:overitem:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::rename_item_in_directory(
   self : FSVolumeOperations,
   item : FSItem,
@@ -11868,7 +11907,10 @@ pub fn FSVolumeOperations::rename_item_in_directory_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/removeitem(_:named:fromdirectory:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::remove_item(
   self : FSVolumeOperations,
   item : FSItem,
@@ -11930,7 +11972,10 @@ pub fn FSVolumeOperations::remove_item_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/getattributes(_:of:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::get_attributes(
   self : FSVolumeOperations,
   desired_attributes : FSItemGetAttributesRequest,
@@ -11998,7 +12043,10 @@ pub fn FSVolumeOperations::get_attributes_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/setattributes(_:on:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::set_attributes(
   self : FSVolumeOperations,
   new_attributes : FSItemSetAttributesRequest,
@@ -12068,7 +12116,10 @@ pub fn FSVolumeOperations::set_attributes_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/enumeratedirectory(_:startingat:verifier:attributes:packer:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::enumerate_directory(
   self : FSVolumeOperations,
   directory : FSItem,
@@ -12155,7 +12206,10 @@ pub fn FSVolumeOperations::enumerate_directory_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/readsymboliclink(_:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOperations::read_symbolic_link(
   self : FSVolumeOperations,
   item : FSItem,
@@ -12207,7 +12261,10 @@ pub fn FSVolumeOperations::read_symbolic_link_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/activate(options:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::activate_with_options_async(
   self : FSVolumeOperations,
   options : FSTaskOptions,
@@ -12246,7 +12303,10 @@ pub async fn FSVolumeOperations::activate_with_options_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/deactivate(options:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::deactivate_with_options_async(
   self : FSVolumeOperations,
   options : @Objc2Runtime.Bitflags[FSDeactivateOptions],
@@ -12278,7 +12338,10 @@ pub async fn FSVolumeOperations::deactivate_with_options_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/lookupitem(named:indirectory:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::lookup_item_named_async(
   self : FSVolumeOperations,
   name : FSFileName,
@@ -12323,7 +12386,10 @@ pub async fn FSVolumeOperations::lookup_item_named_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/createitem(named:type:indirectory:attributes:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::create_item_named_async(
   self : FSVolumeOperations,
   name : FSFileName,
@@ -12373,7 +12439,10 @@ pub async fn FSVolumeOperations::create_item_named_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/createsymboliclink(named:indirectory:attributes:linkcontents:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::create_symbolic_link_named_async(
   self : FSVolumeOperations,
   name : FSFileName,
@@ -12427,7 +12496,10 @@ pub async fn FSVolumeOperations::create_symbolic_link_named_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/createlink(to:named:indirectory:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::create_link_to_item_async(
   self : FSVolumeOperations,
   item : FSItem,
@@ -12497,7 +12569,10 @@ pub async fn FSVolumeOperations::create_link_to_item_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/renameitem(_:indirectory:named:to:indirectory:overitem:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::rename_item_in_directory_async(
   self : FSVolumeOperations,
   item : FSItem,
@@ -12546,7 +12621,10 @@ pub async fn FSVolumeOperations::rename_item_in_directory_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/removeitem(_:named:fromdirectory:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::remove_item_async(
   self : FSVolumeOperations,
   item : FSItem,
@@ -12585,7 +12663,10 @@ pub async fn FSVolumeOperations::remove_item_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/getattributes(_:of:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::get_attributes_async(
   self : FSVolumeOperations,
   desired_attributes : FSItemGetAttributesRequest,
@@ -12632,7 +12713,10 @@ pub async fn FSVolumeOperations::get_attributes_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/setattributes(_:on:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::set_attributes_async(
   self : FSVolumeOperations,
   new_attributes : FSItemSetAttributesRequest,
@@ -12681,7 +12765,10 @@ pub async fn FSVolumeOperations::set_attributes_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/enumeratedirectory(_:startingat:verifier:attributes:packer:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::enumerate_directory_async(
   self : FSVolumeOperations,
   directory : FSItem,
@@ -12720,7 +12807,10 @@ pub async fn FSVolumeOperations::enumerate_directory_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/operations/readsymboliclink(_:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOperations::read_symbolic_link_async(
   self : FSVolumeOperations,
   item : FSItem,
@@ -15700,7 +15790,10 @@ pub fn FSVolumeHandler::on_read_symbolic_link(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/xattroperations/xattroperationsinhibited
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeXattrOperations::xattr_operations_inhibited(
   self : FSVolumeXattrOperations,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -15721,7 +15814,10 @@ pub fn FSVolumeXattrOperations::xattr_operations_inhibited(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/xattroperations/xattroperationsinhibited
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeXattrOperations::set_xattr_operations_inhibited(
   self : FSVolumeXattrOperations,
   value : Bool,
@@ -15751,7 +15847,10 @@ pub fn FSVolumeXattrOperations::set_xattr_operations_inhibited(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/xattroperations/supportedxattrnames(for:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeXattrOperations::supported_xattr_names_for_item(
   self : FSVolumeXattrOperations,
   item : FSItem,
@@ -15786,7 +15885,10 @@ pub fn FSVolumeXattrOperations::supported_xattr_names_for_item(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/xattroperations/getxattr(named:of:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeXattrOperations::get_xattr_named(
   self : FSVolumeXattrOperations,
   name : FSFileName,
@@ -15843,7 +15945,10 @@ pub fn FSVolumeXattrOperations::get_xattr_named_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/xattroperations/setxattr(named:to:on:policy:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeXattrOperations::set_xattr_named(
   self : FSVolumeXattrOperations,
   name : FSFileName,
@@ -15920,7 +16025,10 @@ pub fn FSVolumeXattrOperations::set_xattr_named_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/xattroperations/listxattrs(of:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeXattrOperations::list_xattrs_of_item(
   self : FSVolumeXattrOperations,
   item : FSItem,
@@ -15967,7 +16075,10 @@ pub fn FSVolumeXattrOperations::list_xattrs_of_item_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/xattroperations/getxattr(named:of:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeXattrOperations::get_xattr_named_async(
   self : FSVolumeXattrOperations,
   name : FSFileName,
@@ -16004,7 +16115,10 @@ pub async fn FSVolumeXattrOperations::get_xattr_named_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/xattroperations/setxattr(named:to:on:policy:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeXattrOperations::set_xattr_named_async(
   self : FSVolumeXattrOperations,
   name : FSFileName,
@@ -16040,7 +16154,10 @@ pub async fn FSVolumeXattrOperations::set_xattr_named_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/xattroperations/listxattrs(of:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeXattrOperations::list_xattrs_of_item_async(
   self : FSVolumeXattrOperations,
   item : FSItem,
@@ -16846,7 +16963,10 @@ pub fn FSVolumeXattrHandler::on_list_xattrs_of_item(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/opencloseoperations/isopencloseinhibited
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOpenCloseOperations::is_open_close_inhibited(
   self : FSVolumeOpenCloseOperations,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -16867,7 +16987,10 @@ pub fn FSVolumeOpenCloseOperations::is_open_close_inhibited(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/opencloseoperations/isopencloseinhibited
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOpenCloseOperations::set_open_close_inhibited(
   self : FSVolumeOpenCloseOperations,
   value : Bool,
@@ -16893,7 +17016,10 @@ pub fn FSVolumeOpenCloseOperations::set_open_close_inhibited(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/opencloseoperations/openitem(_:modes:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOpenCloseOperations::open_item(
   self : FSVolumeOpenCloseOperations,
   item : FSItem,
@@ -16945,7 +17071,10 @@ pub fn FSVolumeOpenCloseOperations::open_item_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/opencloseoperations/closeitem(_:modes:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeOpenCloseOperations::close_item(
   self : FSVolumeOpenCloseOperations,
   item : FSItem,
@@ -16998,7 +17127,10 @@ pub fn FSVolumeOpenCloseOperations::close_item_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/opencloseoperations/openitem(_:modes:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOpenCloseOperations::open_item_async(
   self : FSVolumeOpenCloseOperations,
   item : FSItem,
@@ -17030,7 +17162,10 @@ pub async fn FSVolumeOpenCloseOperations::open_item_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/opencloseoperations/closeitem(_:modes:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeOpenCloseOperations::close_item_async(
   self : FSVolumeOpenCloseOperations,
   item : FSItem,
@@ -17546,7 +17681,10 @@ pub fn FSVolumeOpenCloseHandler::on_close_item(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/readwriteoperations/read(from:at:length:into:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeReadWriteOperations::read_from_file(
   self : FSVolumeReadWriteOperations,
   item : FSItem,
@@ -17625,7 +17763,10 @@ pub fn FSVolumeReadWriteOperations::read_from_file_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/readwriteoperations/write(contents:to:at:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeReadWriteOperations::write_contents(
   self : FSVolumeReadWriteOperations,
   contents : @Foundation.NSData,
@@ -17701,7 +17842,10 @@ pub fn FSVolumeReadWriteOperations::write_contents_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/readwriteoperations/read(from:at:length:into:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeReadWriteOperations::read_from_file_async(
   self : FSVolumeReadWriteOperations,
   item : FSItem,
@@ -17742,7 +17886,10 @@ pub async fn FSVolumeReadWriteOperations::read_from_file_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/readwriteoperations/write(contents:to:at:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeReadWriteOperations::write_contents_async(
   self : FSVolumeReadWriteOperations,
   contents : @Foundation.NSData,
@@ -18242,7 +18389,10 @@ pub fn FSVolumeReadWriteHandler::on_write_contents(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/accesscheckoperations/isaccesscheckinhibited
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeAccessCheckOperations::is_access_check_inhibited(
   self : FSVolumeAccessCheckOperations,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -18264,7 +18414,10 @@ pub fn FSVolumeAccessCheckOperations::is_access_check_inhibited(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/accesscheckoperations/isaccesscheckinhibited
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeAccessCheckOperations::set_access_check_inhibited(
   self : FSVolumeAccessCheckOperations,
   value : Bool,
@@ -18290,7 +18443,10 @@ pub fn FSVolumeAccessCheckOperations::set_access_check_inhibited(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/accesscheckoperations/checkaccess(to:requestedaccess:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeAccessCheckOperations::check_access_to_item(
   self : FSVolumeAccessCheckOperations,
   the_item : FSItem,
@@ -18345,7 +18501,10 @@ pub fn FSVolumeAccessCheckOperations::check_access_to_item_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/accesscheckoperations/checkaccess(to:requestedaccess:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeAccessCheckOperations::check_access_to_item_async(
   self : FSVolumeAccessCheckOperations,
   the_item : FSItem,
@@ -18692,7 +18851,10 @@ pub fn FSVolumeAccessCheckHandler::on_check_access_to_item(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/renameoperations/isvolumerenameinhibited
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeRenameOperations::is_volume_rename_inhibited(
   self : FSVolumeRenameOperations,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -18713,7 +18875,10 @@ pub fn FSVolumeRenameOperations::is_volume_rename_inhibited(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/renameoperations/isvolumerenameinhibited
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeRenameOperations::set_volume_rename_inhibited(
   self : FSVolumeRenameOperations,
   value : Bool,
@@ -18738,7 +18903,10 @@ pub fn FSVolumeRenameOperations::set_volume_rename_inhibited(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/renameoperations/setvolumename(_:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeRenameOperations::set_volume_name(
   self : FSVolumeRenameOperations,
   name : FSFileName,
@@ -18784,7 +18952,10 @@ pub fn FSVolumeRenameOperations::set_volume_name_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/renameoperations/setvolumename(_:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeRenameOperations::set_volume_name_async(
   self : FSVolumeRenameOperations,
   name : FSFileName,
@@ -19087,7 +19258,10 @@ pub fn FSVolumeRenameHandler::on_set_volume_name(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/preallocateoperations/ispreallocateinhibited
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumePreallocateOperations::is_preallocate_inhibited(
   self : FSVolumePreallocateOperations,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -19109,7 +19283,10 @@ pub fn FSVolumePreallocateOperations::is_preallocate_inhibited(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/preallocateoperations/ispreallocateinhibited
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumePreallocateOperations::set_preallocate_inhibited(
   self : FSVolumePreallocateOperations,
   value : Bool,
@@ -19137,7 +19314,10 @@ pub fn FSVolumePreallocateOperations::set_preallocate_inhibited(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/preallocateoperations/preallocatespace(for:at:length:flags:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumePreallocateOperations::preallocate_space_for_item(
   self : FSVolumePreallocateOperations,
   item : FSItem,
@@ -19213,7 +19393,10 @@ pub fn FSVolumePreallocateOperations::preallocate_space_for_item_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/preallocateoperations/preallocatespace(for:at:length:flags:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumePreallocateOperations::preallocate_space_for_item_async(
   self : FSVolumePreallocateOperations,
   item : FSItem,
@@ -19589,7 +19772,10 @@ pub fn FSVolumePreallocateHandler::on_preallocate_space_for_item(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/itemdeactivation/itemdeactivationpolicy
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeItemDeactivation::item_deactivation_policy(
   self : FSVolumeItemDeactivation,
 ) -> @Objc2Runtime.Bitflags[FSItemDeactivationOptions] raise @Objc2Runtime.CocoaError {
@@ -19619,7 +19805,10 @@ pub fn FSVolumeItemDeactivation::item_deactivation_policy(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/itemdeactivation/deactivateitem(_:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeItemDeactivation::deactivate_item(
   self : FSVolumeItemDeactivation,
   item : FSItem,
@@ -19668,7 +19857,10 @@ pub fn FSVolumeItemDeactivation::deactivate_item_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolume/itemdeactivation/deactivateitem(_:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeItemDeactivation::deactivate_item_async(
   self : FSVolumeItemDeactivation,
   item : FSItem,
@@ -20723,7 +20915,10 @@ pub fn FSVolumeDataCacheHandler::on_upgrade_item(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolumekerneloffloadediooperations/blockmapfile(_:offset:length:flags:operationid:packer:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeKernelOffloadedIOOperations::blockmap_file(
   self : FSVolumeKernelOffloadedIOOperations,
   file : FSItem,
@@ -20811,7 +21006,10 @@ pub fn FSVolumeKernelOffloadedIOOperations::blockmap_file_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolumekerneloffloadediooperations/completeio(for:offset:length:status:flags:operationid:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeKernelOffloadedIOOperations::complete_io_for_file(
   self : FSVolumeKernelOffloadedIOOperations,
   file : FSItem,
@@ -20900,7 +21098,10 @@ pub fn FSVolumeKernelOffloadedIOOperations::complete_io_for_file_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolumekerneloffloadediooperations/createfile(name:in:attributes:packer:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeKernelOffloadedIOOperations::create_file_named(
   self : FSVolumeKernelOffloadedIOOperations,
   name : FSFileName,
@@ -20976,7 +21177,10 @@ pub fn FSVolumeKernelOffloadedIOOperations::create_file_named_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolumekerneloffloadediooperations/lookupitem(name:in:packer:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeKernelOffloadedIOOperations::lookup_item_named(
   self : FSVolumeKernelOffloadedIOOperations,
   name : FSFileName,
@@ -21050,7 +21254,10 @@ pub fn FSVolumeKernelOffloadedIOOperations::lookup_item_named_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolumekerneloffloadediooperations/preallocatespace(for:at:length:flags:packer:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSVolumeKernelOffloadedIOOperations::preallocate_space_for_file(
   self : FSVolumeKernelOffloadedIOOperations,
   file : FSItem,
@@ -21141,7 +21348,10 @@ pub fn FSVolumeKernelOffloadedIOOperations::preallocate_space_for_file_raw(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolumekerneloffloadediooperations/blockmapfile(_:offset:length:flags:operationid:packer:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeKernelOffloadedIOOperations::blockmap_file_async(
   self : FSVolumeKernelOffloadedIOOperations,
   file : FSItem,
@@ -21189,7 +21399,10 @@ pub async fn FSVolumeKernelOffloadedIOOperations::blockmap_file_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolumekerneloffloadediooperations/completeio(for:offset:length:status:flags:operationid:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeKernelOffloadedIOOperations::complete_io_for_file_async(
   self : FSVolumeKernelOffloadedIOOperations,
   file : FSItem,
@@ -21238,7 +21451,10 @@ pub async fn FSVolumeKernelOffloadedIOOperations::complete_io_for_file_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolumekerneloffloadediooperations/createfile(name:in:attributes:packer:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeKernelOffloadedIOOperations::create_file_named_async(
   self : FSVolumeKernelOffloadedIOOperations,
   name : FSFileName,
@@ -21288,7 +21504,10 @@ pub async fn FSVolumeKernelOffloadedIOOperations::create_file_named_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolumekerneloffloadediooperations/lookupitem(name:in:packer:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeKernelOffloadedIOOperations::lookup_item_named_async(
   self : FSVolumeKernelOffloadedIOOperations,
   name : FSFileName,
@@ -21338,7 +21557,10 @@ pub async fn FSVolumeKernelOffloadedIOOperations::lookup_item_named_async(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsvolumekerneloffloadediooperations/preallocatespace(for:at:length:flags:packer:replyhandler:)
+#deprecated("Apple SDK: macOS 27.0.")
 pub async fn FSVolumeKernelOffloadedIOOperations::preallocate_space_for_file_async(
   self : FSVolumeKernelOffloadedIOOperations,
   file : FSItem,
@@ -23892,7 +24114,10 @@ pub fn FSEntityIdentifier::init_with_uuid_qualifier(
 ///
 /// Since: macOS 15.4 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/fskit/fsentityidentifier/init(uuid:data:)-8dixs
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn FSEntityIdentifier::init_with_uuid_data(
   self : FSEntityIdentifier,
   uuid : @Foundation.NSUUID,

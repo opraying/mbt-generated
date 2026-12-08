@@ -2997,6 +2997,8 @@ pub impl @Foundation.IsNSObject for SFAddToHomeScreenInfo with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: iOS 12.0.
+///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfauthenticationsession
 pub struct SFAuthenticationSession(Object)
 
@@ -9622,9 +9624,10 @@ pub async fn SFSafariTab::activate_async(
 ///|
 /// Sets the enabled state and the badge text for the toolbar item. The badge text is visible even when the toolbar item is disabled.
 ///
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. use -setEnabled: and -setBadgeText:.
 ///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfsafaritoolbaritem/setenabled(_:withbadgetext:)
+#deprecated("Apple SDK: macOS 10.13. use -setEnabled: and -setBadgeText:.")
 pub fn SFSafariToolbarItem::set_enabled_with_badge_text(
   self : SFSafariToolbarItem,
   enabled : Bool,
@@ -11692,9 +11695,10 @@ pub fn SFSafariViewController::init_with_url_configuration(
 /// - `entersReaderIfAvailable`: indicates if the Safari Reader version of content should be shown automatically
 ///   when Safari Reader is available on a web page.
 ///
-/// Deprecated: iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/init(url:entersreaderifavailable:)-3aatz
+#deprecated("Apple SDK: iOS 11.0.")
 pub fn SFSafariViewController::init_with_url_enters_reader_if_available(
   self : SFSafariViewController,
   url : @Foundation.NSURL,
@@ -11801,7 +11805,10 @@ pub fn SFSafariViewController::configuration(
 /// Browsing mode or is displaying an anti-phishing warning page, this color will be ignored. Changes made after the view controller
 /// has been presented will not be reflected.
 ///
+/// Deprecated (SDK): iOS 26.0. Tinting the bars interferes with background effects that the system provides.
+///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/preferredbartintcolor
+#deprecated("Apple SDK: iOS 26.0. Tinting the bars interferes with background effects that the system provides.")
 pub fn SFSafariViewController::preferred_bar_tint_color(
   self : SFSafariViewController,
 ) -> @UIKit.UIColor? {
@@ -11821,7 +11828,10 @@ pub fn SFSafariViewController::preferred_bar_tint_color(
 /// Browsing mode or is displaying an anti-phishing warning page, this color will be ignored. Changes made after the view controller
 /// has been presented will not be reflected.
 ///
+/// Deprecated (SDK): iOS 26.0. Tinting the bars interferes with background effects that the system provides.
+///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/preferredbartintcolor
+#deprecated("Apple SDK: iOS 26.0. Tinting the bars interferes with background effects that the system provides.")
 pub fn SFSafariViewController::set_preferred_bar_tint_color(
   self : SFSafariViewController,
   value : @UIKit.UIColor?,
@@ -11843,7 +11853,10 @@ pub fn SFSafariViewController::set_preferred_bar_tint_color(
 /// Browsing mode or is displaying an anti-phishing warning page, this color will be ignored. Changes made after the view controller
 /// has been presented will not be reflected.
 ///
+/// Deprecated (SDK): iOS 26.0. Tinting the controls interferes with background effects that the system provides.
+///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/preferredcontroltintcolor
+#deprecated("Apple SDK: iOS 26.0. Tinting the controls interferes with background effects that the system provides.")
 pub fn SFSafariViewController::preferred_control_tint_color(
   self : SFSafariViewController,
 ) -> @UIKit.UIColor? {
@@ -11863,7 +11876,10 @@ pub fn SFSafariViewController::preferred_control_tint_color(
 /// Browsing mode or is displaying an anti-phishing warning page, this color will be ignored. Changes made after the view controller
 /// has been presented will not be reflected.
 ///
+/// Deprecated (SDK): iOS 26.0. Tinting the controls interferes with background effects that the system provides.
+///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller/preferredcontroltintcolor
+#deprecated("Apple SDK: iOS 26.0. Tinting the controls interferes with background effects that the system provides.")
 pub fn SFSafariViewController::set_preferred_control_tint_color(
   self : SFSafariViewController,
   value : @UIKit.UIColor?,
@@ -12319,6 +12335,7 @@ pub fn SFSafariViewController::new_with_url_configuration(
 
 ///|
 /// `SFSafariViewController::alloc()` then `SFSafariViewController::init_with_url_enters_reader_if_available`.
+#deprecated("Apple SDK: iOS 11.0.")
 pub fn SFSafariViewController::new_with_url_enters_reader_if_available(
   url : @Foundation.NSURL,
   enters_reader_if_available : Bool,
@@ -14959,9 +14976,10 @@ pub fn SFAddToHomeScreenInfo::class_for_keyed_unarchiver() -> Class raise @Objc2
 /// - `callbackURLScheme`: the custom URL scheme that the app expects in the callback URL.
 /// - `completionHandler`: the completion handler which is called when the session is completed successfully or canceled by user.
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfauthenticationsession/init(url:callbackurlscheme:completionhandler:)-55qgp
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::init_with_url(
   self : SFAuthenticationSession,
   url : @Foundation.NSURL,
@@ -15020,9 +15038,10 @@ pub fn SFAuthenticationSession::init_with_url_raw(
 ///
 /// Returns: Returns YES if the session starts successfully.
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfauthenticationsession/start()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::start(self : SFAuthenticationSession) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -15034,9 +15053,10 @@ pub fn SFAuthenticationSession::start(self : SFAuthenticationSession) -> Bool {
 /// Cancel an SFAuthenticationSession. If the view controller is already presented to load the webpage for authentication,
 /// it will be dismissed. Calling cancel on an already canceled session will have no effect.
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/safariservices/sfauthenticationsession/cancel()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::cancel(self : SFAuthenticationSession) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -15045,9 +15065,10 @@ pub fn SFAuthenticationSession::cancel(self : SFAuthenticationSession) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15056,9 +15077,10 @@ pub fn SFAuthenticationSession::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15067,9 +15089,10 @@ pub fn SFAuthenticationSession::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::new() -> SFAuthenticationSession {
   SFAuthenticationSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -15084,9 +15107,10 @@ pub fn SFAuthenticationSession::new() -> SFAuthenticationSession {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::alloc() -> SFAuthenticationSession {
   SFAuthenticationSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -15101,9 +15125,10 @@ pub fn SFAuthenticationSession::alloc() -> SFAuthenticationSession {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -15115,9 +15140,10 @@ pub fn SFAuthenticationSession::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -15129,9 +15155,10 @@ pub fn SFAuthenticationSession::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -15148,9 +15175,10 @@ pub fn SFAuthenticationSession::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15160,9 +15188,10 @@ pub fn SFAuthenticationSession::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15172,9 +15201,10 @@ pub fn SFAuthenticationSession::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15184,9 +15214,10 @@ pub fn SFAuthenticationSession::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15195,9 +15226,10 @@ pub fn SFAuthenticationSession::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15206,9 +15238,10 @@ pub fn SFAuthenticationSession::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15217,9 +15250,10 @@ pub fn SFAuthenticationSession::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -15233,9 +15267,10 @@ pub fn SFAuthenticationSession::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -15249,9 +15284,10 @@ pub fn SFAuthenticationSession::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15260,9 +15296,10 @@ pub fn SFAuthenticationSession::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15272,9 +15309,10 @@ pub fn SFAuthenticationSession::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -15298,9 +15336,10 @@ pub fn SFAuthenticationSession::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -15312,9 +15351,10 @@ pub fn SFAuthenticationSession::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15323,9 +15363,10 @@ pub fn SFAuthenticationSession::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),
@@ -15334,9 +15375,10 @@ pub fn SFAuthenticationSession::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -15356,9 +15398,10 @@ pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::key_paths_for_values
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -15371,9 +15414,10 @@ pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::automatically_notifi
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -15391,9 +15435,10 @@ pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -15411,9 +15456,10 @@ pub fn SFAuthenticationSession::class_fallbacks_for_keyed_archiver() -> @Foundat
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn SFAuthenticationSession::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SFAuthenticationSession"),

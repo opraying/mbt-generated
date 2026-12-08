@@ -8616,9 +8616,10 @@ pub fn NSPropertyDescription::set_user_info(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use NSEntityDescription.indexes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nspropertydescription/isindexed
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use NSEntityDescription.indexes instead.")
 pub fn NSPropertyDescription::is_indexed(self : NSPropertyDescription) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -8627,9 +8628,10 @@ pub fn NSPropertyDescription::is_indexed(self : NSPropertyDescription) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use NSEntityDescription.indexes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nspropertydescription/isindexed
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use NSEntityDescription.indexes instead.")
 pub fn NSPropertyDescription::set_indexed(
   self : NSPropertyDescription,
   value : Bool,
@@ -8713,9 +8715,10 @@ pub fn NSPropertyDescription::set_indexed_by_spotlight(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nspropertydescription/isstoredinexternalrecord
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Spotlight integration is deprecated. Use CoreSpotlight integration instead.")
 pub fn NSPropertyDescription::is_stored_in_external_record(
   self : NSPropertyDescription,
 ) -> Bool {
@@ -8726,9 +8729,10 @@ pub fn NSPropertyDescription::is_stored_in_external_record(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nspropertydescription/isstoredinexternalrecord
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Spotlight integration is deprecated. Use CoreSpotlight integration instead.")
 pub fn NSPropertyDescription::set_stored_in_external_record(
   self : NSPropertyDescription,
   value : Bool,
@@ -10919,9 +10923,10 @@ pub fn NSEntityDescription::set_uniqueness_constraints(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use NSEntityDescription.indexes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nsentitydescription/compoundindexes
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use NSEntityDescription.indexes instead.")
 pub fn NSEntityDescription::compound_indexes(
   self : NSEntityDescription,
 ) -> @Foundation.NSArray {
@@ -10938,9 +10943,10 @@ pub fn NSEntityDescription::compound_indexes(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use NSEntityDescription.indexes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nsentitydescription/compoundindexes
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use NSEntityDescription.indexes instead.")
 pub fn NSEntityDescription::set_compound_indexes(
   self : NSEntityDescription,
   value : @Foundation.NSArray,
@@ -18462,9 +18468,10 @@ pub fn NSManagedObjectModel::new_with_contents_of_url(
 }
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithConcurrencyType: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nsmanagedobjectcontext/new()
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithConcurrencyType: instead.")
 pub fn NSManagedObjectContext::new() -> NSManagedObjectContext {
   NSManagedObjectContext::from_object(
     @Objc2Runtime.nonnull_result(
@@ -18479,9 +18486,10 @@ pub fn NSManagedObjectContext::new() -> NSManagedObjectContext {
 }
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithConcurrencyType: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nsmanagedobjectcontext/init()
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithConcurrencyType: instead.")
 pub fn NSManagedObjectContext::init(
   self : NSManagedObjectContext,
 ) -> NSManagedObjectContext {
@@ -19097,7 +19105,10 @@ pub fn NSManagedObjectContext::refresh_all_objects(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use a queue style context and -performBlockAndWait: instead.
+///
 /// Docs: https://developer.apple.com/documentation/coredata/nsmanagedobjectcontext/lock()
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use a queue style context and -performBlockAndWait: instead.")
 pub fn NSManagedObjectContext::lock(self : NSManagedObjectContext) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -19106,7 +19117,10 @@ pub fn NSManagedObjectContext::lock(self : NSManagedObjectContext) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use a queue style context and -performBlockAndWait: instead.
+///
 /// Docs: https://developer.apple.com/documentation/coredata/nsmanagedobjectcontext/unlock()
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use a queue style context and -performBlockAndWait: instead.")
 pub fn NSManagedObjectContext::unlock(self : NSManagedObjectContext) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -19115,7 +19129,10 @@ pub fn NSManagedObjectContext::unlock(self : NSManagedObjectContext) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use a queue style context and -performBlock: instead.
+///
 /// Docs: https://developer.apple.com/documentation/coredata/nsmanagedobjectcontext/trylock()
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use a queue style context and -performBlock: instead.")
 pub fn NSManagedObjectContext::try_lock(self : NSManagedObjectContext) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -20208,7 +20225,10 @@ pub fn NSPersistentStoreCoordinator::cached_model_for_persistent_store_at_url(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+///
 /// Docs: https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/elementsderived(fromexternalrecordat:)
+#deprecated("Apple SDK: macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.")
 pub fn NSPersistentStoreCoordinator::elements_derived_from_external_record_url(
   file_url : @Foundation.NSURL,
 ) -> @Foundation.NSDictionary {
@@ -20237,7 +20257,10 @@ extern "C" fn nspersistentstorecoordinator_importStoreWithIdentifier_fromExterna
 ) -> NullableObject = "objc2_NSPersistentStoreCoordinator_importStoreWithIdentifier_fromExternalRecordsDirectory_toURL_options_withType_error_"
 
 ///|
+/// Deprecated (SDK): macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+///
 /// Docs: https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/importstore(withidentifier:fromexternalrecordsdirectoryat:to:options:oftype:)
+#deprecated("Apple SDK: macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.")
 pub fn[S : @Foundation.ToNSString] NSPersistentStoreCoordinator::import_store_with_identifier(
   self : NSPersistentStoreCoordinator,
   store_identifier : @Foundation.NSString?,
@@ -20521,7 +20544,10 @@ pub fn NSPersistentStoreCoordinator::managed_object_id_from_utf8_string(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.5. Use -metadataForPersistentStoreOfType:URL:options:error: and pass in an options dictionary matching addPersistentStoreWithType.
+///
 /// Docs: https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/metadataforpersistentstore(with:)
+#deprecated("Apple SDK: macOS 10.5. Use -metadataForPersistentStoreOfType:URL:options:error: and pass in an options dictionary matching addPersistentStoreWithType.")
 pub fn NSPersistentStoreCoordinator::metadata_for_persistent_store_with_url(
   url : @Foundation.NSURL,
 ) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
@@ -20540,7 +20566,10 @@ pub fn NSPersistentStoreCoordinator::metadata_for_persistent_store_with_url(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use -performBlockAndWait: instead.
+///
 /// Docs: https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/lock()
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use -performBlockAndWait: instead.")
 pub fn NSPersistentStoreCoordinator::lock(
   self : NSPersistentStoreCoordinator,
 ) -> Unit {
@@ -20551,7 +20580,10 @@ pub fn NSPersistentStoreCoordinator::lock(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use -performBlockAndWait: instead.
+///
 /// Docs: https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/unlock()
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use -performBlockAndWait: instead.")
 pub fn NSPersistentStoreCoordinator::unlock(
   self : NSPersistentStoreCoordinator,
 ) -> Unit {
@@ -20562,7 +20594,10 @@ pub fn NSPersistentStoreCoordinator::unlock(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, visionOS 1.0. Use -performBlock: instead.
+///
 /// Docs: https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/trylock()
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, visionOS 1.0. Use -performBlock: instead.")
 pub fn NSPersistentStoreCoordinator::try_lock(
   self : NSPersistentStoreCoordinator,
 ) -> Bool {
@@ -20573,9 +20608,10 @@ pub fn NSPersistentStoreCoordinator::try_lock(
 }
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -metadataForPersistentStoreOfType:URL:options:error: and pass in an options dictionary matching addPersistentStoreWithType.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/metadataforpersistentstore(oftype:at:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -metadataForPersistentStoreOfType:URL:options:error: and pass in an options dictionary matching addPersistentStoreWithType.")
 pub fn NSPersistentStoreCoordinator::metadata_for_persistent_store_of_type_url(
   store_type : @Foundation.NSString?,
   url : @Foundation.NSURL,
@@ -20616,9 +20652,10 @@ extern "C" fn nspersistentstorecoordinator_setMetadata_forPersistentStoreOfType_
 ) -> Bool = "objc2_NSPersistentStoreCoordinator_setMetadata_forPersistentStoreOfType_URL_error_"
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use  -setMetadata:forPersistentStoreOfType:URL:options:error: and pass in an options dictionary matching addPersistentStoreWithType.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/setmetadata(_:forpersistentstoreoftype:at:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use  -setMetadata:forPersistentStoreOfType:URL:options:error: and pass in an options dictionary matching addPersistentStoreWithType.")
 pub fn NSPersistentStoreCoordinator::set_metadata_for_persistent_store_of_type_url(
   metadata : @Foundation.NSDictionary?,
   store_type : @Foundation.NSString?,
@@ -20645,7 +20682,10 @@ pub fn NSPersistentStoreCoordinator::set_metadata_for_persistent_store_of_type_u
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, visionOS 1.0. Please see the release notes and Core Data documentation.
+///
 /// Docs: https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/removeubiquitouscontentandpersistentstore(at:options:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, visionOS 1.0. Please see the release notes and Core Data documentation.")
 pub fn NSPersistentStoreCoordinator::remove_ubiquitous_content_and_persistent_store_at_url(
   store_url : @Foundation.NSURL,
   options? : @Foundation.NSDictionary,
@@ -31516,9 +31556,10 @@ pub fn[S : @Foundation.ToNSString] NSBatchInsertRequest::batch_insert_request_wi
 }
 
 ///|
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nsbatchinsertrequest/init()
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
 pub fn NSBatchInsertRequest::init(
   self : NSBatchInsertRequest,
 ) -> NSBatchInsertRequest {
@@ -42145,9 +42186,10 @@ pub fn NSCoreDataCoreSpotlightDelegate::init_for_store_with_description_coordina
 }
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coredata/nscoredatacorespotlightdelegate/init(forstorewith:model:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
 pub fn NSCoreDataCoreSpotlightDelegate::init_for_store_with_description_model(
   self : NSCoreDataCoreSpotlightDelegate,
   description : NSPersistentStoreDescription,
@@ -42670,6 +42712,7 @@ pub fn NSCoreDataCoreSpotlightDelegate::new_for_store_with_description_coordinat
 
 ///|
 /// `NSCoreDataCoreSpotlightDelegate::alloc()` then `NSCoreDataCoreSpotlightDelegate::init_for_store_with_description_model`.
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0.")
 pub fn NSCoreDataCoreSpotlightDelegate::new_for_store_with_description_model(
   description : NSPersistentStoreDescription,
   model : NSManagedObjectModel,

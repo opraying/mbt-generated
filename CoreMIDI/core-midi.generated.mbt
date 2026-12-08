@@ -3,6 +3,8 @@
 // Create/Copy are +1; caller CFRelease.
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofileresponderdelegate
 pub struct MIDICIProfileResponderDelegate(Object)
 
@@ -1538,6 +1540,8 @@ pub impl @Foundation.IsNSObject for MIDICIDeviceManager with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo
 pub struct MIDICIDeviceInfo(Object)
 
@@ -1648,6 +1652,8 @@ pub impl @Foundation.IsNSObject for MIDICIDeviceInfo with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode
 pub struct MIDICIDiscoveredNode(Object)
 
@@ -1995,6 +2001,8 @@ pub impl @Foundation.IsNSObject for MIDICIProfileState with fn as_nsobject(self)
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession
 pub struct MIDICISession(Object)
 
@@ -2094,6 +2102,8 @@ pub impl @Foundation.IsNSObject for MIDICISession with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverymanager
 pub struct MIDICIDiscoveryManager(Object)
 
@@ -2211,6 +2221,8 @@ pub impl @Foundation.IsNSObject for MIDICIDiscoveryManager with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder
 pub struct MIDICIResponder(Object)
 
@@ -2312,7 +2324,10 @@ pub impl @Foundation.IsNSObject for MIDICIResponder with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofileresponderdelegate/connectinitiator(_:with:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIProfileResponderDelegate::connect_initiator(
   self : MIDICIProfileResponderDelegate,
   initiator_muid : @Foundation.NSNumber,
@@ -2328,7 +2343,10 @@ pub fn MIDICIProfileResponderDelegate::connect_initiator(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofileresponderdelegate/initiatordisconnected(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIProfileResponderDelegate::initiator_disconnected(
   self : MIDICIProfileResponderDelegate,
   initiator_muid : @Foundation.NSNumber,
@@ -2350,7 +2368,10 @@ extern "C" fn midiciprofileresponderdelegate_willSetProfile_onChannel_enabled_(
 ) -> Bool = "objc2_MIDICIProfileResponderDelegate_willSetProfile_onChannel_enabled_"
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofileresponderdelegate/willsetprofile(_:onchannel:enabled:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIProfileResponderDelegate::will_set_profile(
   self : MIDICIProfileResponderDelegate,
   a_profile : MIDICIProfile,
@@ -2377,7 +2398,10 @@ extern "C" fn midiciprofileresponderdelegate_handleDataForProfile_onChannel_data
 ) -> Unit = "objc2_MIDICIProfileResponderDelegate_handleDataForProfile_onChannel_data_"
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofileresponderdelegate/handledata(for:onchannel:data:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIProfileResponderDelegate::handle_data_for_profile(
   self : MIDICIProfileResponderDelegate,
   a_profile : MIDICIProfile,
@@ -9904,7 +9928,10 @@ pub fn MIDICIDeviceManager::class_for_keyed_unarchiver() -> Class raise @Objc2Ru
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/manufacturerid
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::manufacturer_id(
   self : MIDICIDeviceInfo,
 ) -> @Foundation.NSData {
@@ -9921,7 +9948,10 @@ pub fn MIDICIDeviceInfo::manufacturer_id(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/family
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::family(self : MIDICIDeviceInfo) -> @Foundation.NSData {
   @Foundation.NSData::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9936,7 +9966,10 @@ pub fn MIDICIDeviceInfo::family(self : MIDICIDeviceInfo) -> @Foundation.NSData {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/modelnumber
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::model_number(
   self : MIDICIDeviceInfo,
 ) -> @Foundation.NSData {
@@ -9953,7 +9986,10 @@ pub fn MIDICIDeviceInfo::model_number(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/revisionlevel
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::revision_level(
   self : MIDICIDeviceInfo,
 ) -> @Foundation.NSData {
@@ -9970,7 +10006,10 @@ pub fn MIDICIDeviceInfo::revision_level(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/mididestination
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::midi_destination(self : MIDICIDeviceInfo) -> UInt32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -9990,7 +10029,10 @@ extern "C" fn midicideviceinfo_initWithDestination_manufacturer_family_model_rev
 ) -> NullableObject = "objc2_MIDICIDeviceInfo_initWithDestination_manufacturer_family_model_revision_"
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/init(destination:manufacturer:family:model:revision:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::init_with_destination(
   self : MIDICIDeviceInfo,
   midi_destination : UInt32,
@@ -10017,6 +10059,8 @@ pub fn MIDICIDeviceInfo::init_with_destination(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10025,7 +10069,10 @@ pub fn MIDICIDeviceInfo::supports_secure_coding() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10034,7 +10081,10 @@ pub fn MIDICIDeviceInfo::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10043,7 +10093,10 @@ pub fn MIDICIDeviceInfo::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::new() -> MIDICIDeviceInfo {
   MIDICIDeviceInfo::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10058,7 +10111,10 @@ pub fn MIDICIDeviceInfo::new() -> MIDICIDeviceInfo {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::alloc() -> MIDICIDeviceInfo {
   MIDICIDeviceInfo::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10073,7 +10129,10 @@ pub fn MIDICIDeviceInfo::alloc() -> MIDICIDeviceInfo {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -10085,7 +10144,10 @@ pub fn MIDICIDeviceInfo::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -10097,7 +10159,10 @@ pub fn MIDICIDeviceInfo::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -10114,7 +10179,10 @@ pub fn MIDICIDeviceInfo::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10124,7 +10192,10 @@ pub fn MIDICIDeviceInfo::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10134,7 +10205,10 @@ pub fn MIDICIDeviceInfo::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10144,7 +10218,10 @@ pub fn MIDICIDeviceInfo::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10153,7 +10230,10 @@ pub fn MIDICIDeviceInfo::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10162,7 +10242,10 @@ pub fn MIDICIDeviceInfo::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10171,7 +10254,10 @@ pub fn MIDICIDeviceInfo::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -10185,7 +10271,10 @@ pub fn MIDICIDeviceInfo::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -10199,7 +10288,10 @@ pub fn MIDICIDeviceInfo::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10208,7 +10300,10 @@ pub fn MIDICIDeviceInfo::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10218,7 +10313,10 @@ pub fn MIDICIDeviceInfo::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -10242,7 +10340,10 @@ pub fn MIDICIDeviceInfo::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -10254,7 +10355,10 @@ pub fn MIDICIDeviceInfo::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10263,7 +10367,10 @@ pub fn MIDICIDeviceInfo::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10272,7 +10379,10 @@ pub fn MIDICIDeviceInfo::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -10292,7 +10402,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::key_paths_for_values_affect
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -10305,7 +10418,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::automatically_notifies_obse
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -10323,7 +10439,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -10341,7 +10460,10 @@ pub fn MIDICIDeviceInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDeviceInfo::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
@@ -10373,7 +10495,10 @@ pub fn MIDICIDeviceInfo::new_with_destination(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode/destination
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::destination(self : MIDICIDiscoveredNode) -> UInt32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -10382,7 +10507,10 @@ pub fn MIDICIDiscoveredNode::destination(self : MIDICIDiscoveredNode) -> UInt32 
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode/deviceinfo
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::device_info(
   self : MIDICIDiscoveredNode,
 ) -> MIDICIDeviceInfo {
@@ -10399,7 +10527,10 @@ pub fn MIDICIDiscoveredNode::device_info(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode/supportsprofiles
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::supports_profiles(
   self : MIDICIDiscoveredNode,
 ) -> Bool {
@@ -10410,7 +10541,10 @@ pub fn MIDICIDiscoveredNode::supports_profiles(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode/supportsproperties
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::supports_properties(
   self : MIDICIDiscoveredNode,
 ) -> Bool {
@@ -10421,7 +10555,10 @@ pub fn MIDICIDiscoveredNode::supports_properties(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode/maximumsysexsize
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::maximum_sys_ex_size(
   self : MIDICIDiscoveredNode,
 ) -> @Foundation.NSNumber {
@@ -10438,6 +10575,8 @@ pub fn MIDICIDiscoveredNode::maximum_sys_ex_size(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10446,7 +10585,10 @@ pub fn MIDICIDiscoveredNode::supports_secure_coding() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10455,7 +10597,10 @@ pub fn MIDICIDiscoveredNode::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10464,7 +10609,10 @@ pub fn MIDICIDiscoveredNode::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::new() -> MIDICIDiscoveredNode {
   MIDICIDiscoveredNode::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10479,7 +10627,10 @@ pub fn MIDICIDiscoveredNode::new() -> MIDICIDiscoveredNode {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::alloc() -> MIDICIDiscoveredNode {
   MIDICIDiscoveredNode::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10494,7 +10645,10 @@ pub fn MIDICIDiscoveredNode::alloc() -> MIDICIDiscoveredNode {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -10506,7 +10660,10 @@ pub fn MIDICIDiscoveredNode::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -10518,7 +10675,10 @@ pub fn MIDICIDiscoveredNode::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -10535,7 +10695,10 @@ pub fn MIDICIDiscoveredNode::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10545,7 +10708,10 @@ pub fn MIDICIDiscoveredNode::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10555,7 +10721,10 @@ pub fn MIDICIDiscoveredNode::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10565,7 +10734,10 @@ pub fn MIDICIDiscoveredNode::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10574,7 +10746,10 @@ pub fn MIDICIDiscoveredNode::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10583,7 +10758,10 @@ pub fn MIDICIDiscoveredNode::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10592,7 +10770,10 @@ pub fn MIDICIDiscoveredNode::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -10606,7 +10787,10 @@ pub fn MIDICIDiscoveredNode::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -10620,7 +10804,10 @@ pub fn MIDICIDiscoveredNode::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10629,7 +10816,10 @@ pub fn MIDICIDiscoveredNode::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10639,7 +10829,10 @@ pub fn MIDICIDiscoveredNode::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -10663,7 +10856,10 @@ pub fn MIDICIDiscoveredNode::cancel_previous_perform_requests_with_target_select
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -10675,7 +10871,10 @@ pub fn MIDICIDiscoveredNode::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10684,7 +10883,10 @@ pub fn MIDICIDiscoveredNode::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -10693,7 +10895,10 @@ pub fn MIDICIDiscoveredNode::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -10713,7 +10918,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::key_paths_for_values_af
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -10726,7 +10934,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::automatically_notifies_
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -10744,7 +10955,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -10762,7 +10976,10 @@ pub fn MIDICIDiscoveredNode::class_fallbacks_for_keyed_archiver() -> @Foundation
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveredNode::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
@@ -11247,7 +11464,10 @@ extern "C" fn midiciprofilestate_initWithChannel_enabledProfiles_disabledProfile
 ) -> NullableObject = "objc2_MIDICIProfileState_initWithChannel_enabledProfiles_disabledProfiles_"
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilestate/init(channel:enabledprofiles:disabledprofiles:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.")
 pub fn MIDICIProfileState::init_with_channel(
   self : MIDICIProfileState,
   midi_channel_num : Int32,
@@ -11664,7 +11884,10 @@ pub fn MIDICIProfileState::new_with_enabled_profiles(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/init(discoverednode:datareadyhandler:disconnecthandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::init_with_discovered_node(
   self : MIDICISession,
   discovered_node : MIDICIDiscoveredNode,
@@ -11713,7 +11936,10 @@ pub fn MIDICISession::init_with_discovered_node_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/mididestination
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::midi_destination(self : MIDICISession) -> UInt32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -11722,7 +11948,10 @@ pub fn MIDICISession::midi_destination(self : MIDICISession) -> UInt32 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/supportsprofilecapability
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::supports_profile_capability(self : MIDICISession) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -11731,7 +11960,10 @@ pub fn MIDICISession::supports_profile_capability(self : MIDICISession) -> Bool 
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/supportspropertycapability
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::supports_property_capability(
   self : MIDICISession,
 ) -> Bool {
@@ -11742,7 +11974,10 @@ pub fn MIDICISession::supports_property_capability(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/deviceinfo
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::device_info(self : MIDICISession) -> MIDICIDeviceInfo {
   MIDICIDeviceInfo::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11757,7 +11992,10 @@ pub fn MIDICISession::device_info(self : MIDICISession) -> MIDICIDeviceInfo {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/maxsysexsize
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::max_sys_ex_size(
   self : MIDICISession,
 ) -> @Foundation.NSNumber {
@@ -11774,7 +12012,10 @@ pub fn MIDICISession::max_sys_ex_size(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/maxpropertyrequests
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::max_property_requests(
   self : MIDICISession,
 ) -> @Foundation.NSNumber {
@@ -11791,7 +12032,10 @@ pub fn MIDICISession::max_property_requests(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/profilestate(forchannel:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::profile_state_for_channel(
   self : MIDICISession,
   channel : Int32,
@@ -11818,7 +12062,10 @@ extern "C" fn midicisession_enableProfile_onChannel_error_(
 ) -> Bool = "objc2_MIDICISession_enableProfile_onChannel_error_"
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/enable(_:onchannel:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::enable_profile(
   self : MIDICISession,
   profile : MIDICIProfile,
@@ -11844,7 +12091,10 @@ extern "C" fn midicisession_disableProfile_onChannel_error_(
 ) -> Bool = "objc2_MIDICISession_disableProfile_onChannel_error_"
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/disableprofile(_:onchannel:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::disable_profile(
   self : MIDICISession,
   profile : MIDICIProfile,
@@ -11871,7 +12121,10 @@ extern "C" fn midicisession_sendProfile_onChannel_profileData_(
 ) -> Bool = "objc2_MIDICISession_sendProfile_onChannel_profileData_"
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/send(_:onchannel:profiledata:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::send_profile(
   self : MIDICISession,
   profile : MIDICIProfile,
@@ -11889,7 +12142,10 @@ pub fn MIDICISession::send_profile(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/profilechangedcallback
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::profile_changed_callback(
   self : MIDICISession,
 ) -> @Objc2Runtime.Block? {
@@ -11900,7 +12156,10 @@ pub fn MIDICISession::profile_changed_callback(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/profilechangedcallback
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::set_profile_changed_callback(
   self : MIDICISession,
   value : (MIDICISession, Byte, MIDICIProfile, Bool) -> Unit,
@@ -11933,7 +12192,10 @@ pub fn MIDICISession::set_profile_changed_callback_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/profilespecificdatahandler
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::profile_specific_data_handler(
   self : MIDICISession,
 ) -> @Objc2Runtime.Block? {
@@ -11944,7 +12206,10 @@ pub fn MIDICISession::profile_specific_data_handler(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/profilespecificdatahandler
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::set_profile_specific_data_handler(
   self : MIDICISession,
   value : (MIDICISession, Byte, MIDICIProfile, @Foundation.NSData) -> Unit,
@@ -11977,7 +12242,10 @@ pub fn MIDICISession::set_profile_specific_data_handler_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -11986,7 +12254,10 @@ pub fn MIDICISession::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -11995,7 +12266,10 @@ pub fn MIDICISession::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::new() -> MIDICISession {
   MIDICISession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12010,7 +12284,10 @@ pub fn MIDICISession::new() -> MIDICISession {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::alloc() -> MIDICISession {
   MIDICISession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12025,7 +12302,10 @@ pub fn MIDICISession::alloc() -> MIDICISession {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12035,7 +12315,10 @@ pub fn MIDICISession::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -12047,7 +12330,10 @@ pub fn MIDICISession::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -12064,7 +12350,10 @@ pub fn MIDICISession::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12074,7 +12363,10 @@ pub fn MIDICISession::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12084,7 +12376,10 @@ pub fn MIDICISession::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12094,7 +12389,10 @@ pub fn MIDICISession::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12103,7 +12401,10 @@ pub fn MIDICISession::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12112,7 +12413,10 @@ pub fn MIDICISession::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12121,7 +12425,10 @@ pub fn MIDICISession::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12135,7 +12442,10 @@ pub fn MIDICISession::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12149,7 +12459,10 @@ pub fn MIDICISession::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12158,7 +12471,10 @@ pub fn MIDICISession::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12168,7 +12484,10 @@ pub fn MIDICISession::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -12192,7 +12511,10 @@ pub fn MIDICISession::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -12204,7 +12526,10 @@ pub fn MIDICISession::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12213,7 +12538,10 @@ pub fn MIDICISession::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12222,7 +12550,10 @@ pub fn MIDICISession::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICISession::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -12242,7 +12573,10 @@ pub fn[S : @Foundation.ToNSString] MIDICISession::key_paths_for_values_affecting
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICISession::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -12255,7 +12589,10 @@ pub fn[S : @Foundation.ToNSString] MIDICISession::automatically_notifies_observe
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICISession::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -12273,7 +12610,10 @@ pub fn[S : @Foundation.ToNSString] MIDICISession::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -12291,7 +12631,10 @@ pub fn MIDICISession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICISession::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICISession"),
@@ -12335,7 +12678,10 @@ pub fn MIDICISession::new_with_discovered_node_data_ready_handler_disconnect_han
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverymanager/sharedinstance()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::shared_instance() -> MIDICIDiscoveryManager {
   MIDICIDiscoveryManager::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12350,7 +12696,10 @@ pub fn MIDICIDiscoveryManager::shared_instance() -> MIDICIDiscoveryManager {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverymanager/discover(handler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::discover_with_handler(
   self : MIDICIDiscoveryManager,
   completed_handler : (@Foundation.NSArray) -> Unit,
@@ -12378,7 +12727,10 @@ pub fn MIDICIDiscoveryManager::discover_with_handler_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12387,7 +12739,10 @@ pub fn MIDICIDiscoveryManager::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12396,7 +12751,10 @@ pub fn MIDICIDiscoveryManager::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::init(
   self : MIDICIDiscoveryManager,
 ) -> MIDICIDiscoveryManager {
@@ -12413,7 +12771,10 @@ pub fn MIDICIDiscoveryManager::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::new() -> MIDICIDiscoveryManager {
   MIDICIDiscoveryManager::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12428,7 +12789,10 @@ pub fn MIDICIDiscoveryManager::new() -> MIDICIDiscoveryManager {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::alloc() -> MIDICIDiscoveryManager {
   MIDICIDiscoveryManager::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12443,7 +12807,10 @@ pub fn MIDICIDiscoveryManager::alloc() -> MIDICIDiscoveryManager {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -12455,7 +12822,10 @@ pub fn MIDICIDiscoveryManager::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -12467,7 +12837,10 @@ pub fn MIDICIDiscoveryManager::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -12484,7 +12857,10 @@ pub fn MIDICIDiscoveryManager::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12494,7 +12870,10 @@ pub fn MIDICIDiscoveryManager::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12504,7 +12883,10 @@ pub fn MIDICIDiscoveryManager::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12514,7 +12896,10 @@ pub fn MIDICIDiscoveryManager::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12523,7 +12908,10 @@ pub fn MIDICIDiscoveryManager::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12532,7 +12920,10 @@ pub fn MIDICIDiscoveryManager::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12541,7 +12932,10 @@ pub fn MIDICIDiscoveryManager::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12555,7 +12949,10 @@ pub fn MIDICIDiscoveryManager::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12569,7 +12966,10 @@ pub fn MIDICIDiscoveryManager::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12578,7 +12978,10 @@ pub fn MIDICIDiscoveryManager::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12588,7 +12991,10 @@ pub fn MIDICIDiscoveryManager::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -12612,7 +13018,10 @@ pub fn MIDICIDiscoveryManager::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -12624,7 +13033,10 @@ pub fn MIDICIDiscoveryManager::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12633,7 +13045,10 @@ pub fn MIDICIDiscoveryManager::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12642,7 +13057,10 @@ pub fn MIDICIDiscoveryManager::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -12662,7 +13080,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::key_paths_for_values_
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -12675,7 +13096,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::automatically_notifie
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -12693,7 +13117,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -12711,7 +13138,10 @@ pub fn MIDICIDiscoveryManager::class_fallbacks_for_keyed_archiver() -> @Foundati
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIDiscoveryManager::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
@@ -12720,7 +13150,10 @@ pub fn MIDICIDiscoveryManager::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/initiators
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::initiators(
   self : MIDICIResponder,
 ) -> @Foundation.NSArrayOf[@Foundation.NSNumber] {
@@ -12738,7 +13171,10 @@ pub fn MIDICIResponder::initiators(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/profiledelegate
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::profile_delegate(
   self : MIDICIResponder,
 ) -> MIDICIProfileResponderDelegate {
@@ -12755,7 +13191,10 @@ pub fn MIDICIResponder::profile_delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/deviceinfo
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::device_info(self : MIDICIResponder) -> MIDICIDeviceInfo {
   MIDICIDeviceInfo::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12780,7 +13219,10 @@ extern "C" fn midiciresponder_initWithDeviceInfo_profileDelegate_profileStates_s
 ) -> NullableObject = "objc2_MIDICIResponder_initWithDeviceInfo_profileDelegate_profileStates_supportProperties_"
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/init(deviceinfo:profiledelegate:profilestates:supportproperties:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::init_with_device_info(
   self : MIDICIResponder,
   device_info : MIDICIDeviceInfo,
@@ -12815,7 +13257,10 @@ extern "C" fn midiciresponder_notifyProfile_onChannel_isEnabled_(
 ) -> Bool = "objc2_MIDICIResponder_notifyProfile_onChannel_isEnabled_"
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/notify(_:onchannel:isenabled:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::notify_profile(
   self : MIDICIResponder,
   a_profile : MIDICIProfile,
@@ -12842,7 +13287,10 @@ extern "C" fn midiciresponder_sendProfile_onChannel_profileData_(
 ) -> Bool = "objc2_MIDICIResponder_sendProfile_onChannel_profileData_"
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/send(_:onchannel:profiledata:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::send_profile(
   self : MIDICIResponder,
   a_profile : MIDICIProfile,
@@ -12860,7 +13308,10 @@ pub fn MIDICIResponder::send_profile(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/start()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::start(self : MIDICIResponder) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -12869,7 +13320,10 @@ pub fn MIDICIResponder::start(self : MIDICIResponder) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/stop()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::stop(self : MIDICIResponder) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -12878,7 +13332,10 @@ pub fn MIDICIResponder::stop(self : MIDICIResponder) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -12887,7 +13344,10 @@ pub fn MIDICIResponder::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -12896,7 +13356,10 @@ pub fn MIDICIResponder::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::new() -> MIDICIResponder {
   MIDICIResponder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12911,7 +13374,10 @@ pub fn MIDICIResponder::new() -> MIDICIResponder {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::alloc() -> MIDICIResponder {
   MIDICIResponder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12926,7 +13392,10 @@ pub fn MIDICIResponder::alloc() -> MIDICIResponder {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -12936,7 +13405,10 @@ pub fn MIDICIResponder::instances_respond_to_selector(a_selector : Sel) -> Bool 
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -12948,7 +13420,10 @@ pub fn MIDICIResponder::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -12965,7 +13440,10 @@ pub fn MIDICIResponder::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -12975,7 +13453,10 @@ pub fn MIDICIResponder::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -12985,7 +13466,10 @@ pub fn MIDICIResponder::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -12995,7 +13479,10 @@ pub fn MIDICIResponder::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -13004,7 +13491,10 @@ pub fn MIDICIResponder::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -13013,7 +13503,10 @@ pub fn MIDICIResponder::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -13022,7 +13515,10 @@ pub fn MIDICIResponder::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -13036,7 +13532,10 @@ pub fn MIDICIResponder::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -13050,7 +13549,10 @@ pub fn MIDICIResponder::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -13059,7 +13561,10 @@ pub fn MIDICIResponder::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -13069,7 +13574,10 @@ pub fn MIDICIResponder::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -13093,7 +13601,10 @@ pub fn MIDICIResponder::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -13105,7 +13616,10 @@ pub fn MIDICIResponder::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -13114,7 +13628,10 @@ pub fn MIDICIResponder::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -13123,7 +13640,10 @@ pub fn MIDICIResponder::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIResponder::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -13143,7 +13663,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIResponder::key_paths_for_values_affecti
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIResponder::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -13156,7 +13679,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIResponder::automatically_notifies_obser
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn[S : @Foundation.ToNSString] MIDICIResponder::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -13174,7 +13700,10 @@ pub fn[S : @Foundation.ToNSString] MIDICIResponder::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -13192,7 +13721,10 @@ pub fn MIDICIResponder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. No longer supported for CoreMIDI.")
 pub fn MIDICIResponder::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MIDICIResponder"),
@@ -18499,7 +19031,7 @@ extern "C" fn objc2_ffi_midi_setup_create() -> Int32 = "objc2_MIDISetupCreate"
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupcreate
 pub fn midi_setup_create_status() -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
@@ -18524,7 +19056,7 @@ pub fn midi_setup_create_status() -> (Int32, UInt32) raise @Objc2Runtime.CocoaEr
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupcreate
 ///
@@ -18552,7 +19084,7 @@ extern "C" fn objc2_ffi_midi_setup_dispose(setup : Int32) -> Int32 = "objc2_MIDI
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupdispose
 pub fn midi_setup_dispose_status(
@@ -18575,7 +19107,7 @@ pub fn midi_setup_dispose_status(
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupdispose
 ///
@@ -18611,7 +19143,7 @@ extern "C" fn objc2_ffi_midi_setup_install(setup : Int32) -> Int32 = "objc2_MIDI
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupinstall
 pub fn midi_setup_install_status(
@@ -18641,7 +19173,7 @@ pub fn midi_setup_install_status(
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupinstall
 ///
@@ -18673,7 +19205,7 @@ extern "C" fn objc2_ffi_midi_setup_get_current() -> Int32 = "objc2_MIDISetupGetC
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupgetcurrent
 pub fn midi_setup_get_current_status() -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
@@ -18700,7 +19232,7 @@ pub fn midi_setup_get_current_status() -> (Int32, UInt32) raise @Objc2Runtime.Co
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupgetcurrent
 ///
@@ -18735,7 +19267,7 @@ extern "C" fn objc2_ffi_midi_setup_to_data(
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetuptodata
 fn objc2_st_midi_setup_to_data(setup : UInt32) -> @CoreFoundation.CFData {
@@ -18770,7 +19302,7 @@ pub fn midi_setup_to_data_status(
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetuptodata
 ///
@@ -18806,7 +19338,7 @@ extern "C" fn objc2_ffi_midi_setup_from_data(
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupfromdata
 pub fn[S : @CoreFoundation.AsCFData] midi_setup_from_data_status(
@@ -18838,7 +19370,7 @@ pub fn[S : @CoreFoundation.AsCFData] midi_setup_from_data_status(
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupfromdata
 ///
@@ -19440,7 +19972,7 @@ pub fn midi_setup_remove_external_device(device : UInt32) -> Unit raise {
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetserialportowner
 #borrow(port_name)
@@ -19499,7 +20031,7 @@ extern "C" fn objc2_cfp_midi_set_serial_port_owner_status(
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetserialportowner
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_set_serial_port_owner_status(
@@ -19545,7 +20077,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_set
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetserialportdrivers
 extern "C" fn objc2_st_midi_get_serial_port_drivers() -> @CoreFoundation.CFArray = "objc2_MIDIGetSerialPortDrivers"
@@ -19577,7 +20109,7 @@ pub fn midi_get_serial_port_drivers_status() -> (Int32, @CoreFoundation.CFArray)
 ///
 /// Returns: An OSStatus result code.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetserialportdrivers
 ///

@@ -2109,6 +2109,8 @@ pub impl @Foundation.IsNSObject for PDFView with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget
 pub struct PDFAnnotationButtonWidget(Object)
 
@@ -2249,6 +2251,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationButtonWidget with fn as_nsobjec
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget
 pub struct PDFAnnotationChoiceWidget(Object)
 
@@ -2389,6 +2393,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationChoiceWidget with fn as_nsobjec
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationcircle
 pub struct PDFAnnotationCircle(Object)
 
@@ -2519,6 +2525,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationCircle with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationfreetext
 pub struct PDFAnnotationFreeText(Object)
 
@@ -2655,6 +2663,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationFreeText with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationink
 pub struct PDFAnnotationInk(Object)
 
@@ -2777,6 +2787,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationInk with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationline
 pub struct PDFAnnotationLine(Object)
 
@@ -2899,6 +2911,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationLine with fn as_nsobject(self) 
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationlink
 pub struct PDFAnnotationLink(Object)
 
@@ -3021,6 +3035,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationLink with fn as_nsobject(self) 
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationmarkup
 pub struct PDFAnnotationMarkup(Object)
 
@@ -3151,6 +3167,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationMarkup with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationpopup
 pub struct PDFAnnotationPopup(Object)
 
@@ -3275,6 +3293,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationPopup with fn as_nsobject(self)
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationsquare
 pub struct PDFAnnotationSquare(Object)
 
@@ -3405,6 +3425,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationSquare with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationstamp
 pub struct PDFAnnotationStamp(Object)
 
@@ -3529,6 +3551,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationStamp with fn as_nsobject(self)
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtext
 pub struct PDFAnnotationText(Object)
 
@@ -3651,6 +3675,8 @@ pub impl @Foundation.IsNSObject for PDFAnnotationText with fn as_nsobject(self) 
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget
 pub struct PDFAnnotationTextWidget(Object)
 
@@ -3916,9 +3942,10 @@ extern "C" fn pdfdocumentdelegate_classForAnnotationClass_(
 ) -> Class = "objc2_PDFDocumentDelegate_classForAnnotationClass_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfdocumentdelegate/class(forannotationclass:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFDocumentDelegate::class_for_annotation_class(
   self : PDFDocumentDelegate,
   annotation_class : Class,
@@ -7542,7 +7569,10 @@ pub fn PDFPage::data_representation(self : PDFPage) -> @Foundation.NSData? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfpage/draw(with:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFPage::draw_with_box(self : PDFPage, box : PDFDisplayBox) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -7552,7 +7582,10 @@ pub fn PDFPage::draw_with_box(self : PDFPage, box : PDFDisplayBox) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfpage/transformcontext(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFPage::transform_context_for_box_2(
   self : PDFPage,
   box : PDFDisplayBox,
@@ -8467,7 +8500,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotation::remove_value_for_annotation_ke
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.13.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn PDFAnnotation::init_with_dictionary(
   self : PDFAnnotation,
   dictionary : @Foundation.NSDictionary,
@@ -8494,7 +8530,10 @@ pub fn PDFAnnotation::init_with_dictionary(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotation::init_with_bounds(
   self : PDFAnnotation,
   bounds : @CoreFoundation.CGRect,
@@ -8516,7 +8555,10 @@ pub fn PDFAnnotation::init_with_bounds(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/tooltip
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotation::tool_tip(self : PDFAnnotation) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -8526,7 +8568,10 @@ pub fn PDFAnnotation::tool_tip(self : PDFAnnotation) -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.13.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/mouseupaction
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn PDFAnnotation::mouse_up_action(self : PDFAnnotation) -> PDFAction? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -8540,7 +8585,10 @@ pub fn PDFAnnotation::mouse_up_action(self : PDFAnnotation) -> PDFAction? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.13.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/mouseupaction
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn PDFAnnotation::set_mouse_up_action(
   self : PDFAnnotation,
   value : PDFAction?,
@@ -8558,7 +8606,10 @@ pub fn PDFAnnotation::set_mouse_up_action(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/removeallappearancestreams()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotation::remove_all_appearance_streams(
   self : PDFAnnotation,
 ) -> Unit {
@@ -8569,7 +8620,10 @@ pub fn PDFAnnotation::remove_all_appearance_streams(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/draw(with:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotation::draw_with_box(
   self : PDFAnnotation,
   box : PDFDisplayBox,
@@ -9948,6 +10002,7 @@ pub fn PDFAnnotation::new_with_dictionary(
 
 ///|
 /// `PDFAnnotation::alloc()` then `PDFAnnotation::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotation::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotation {
@@ -15739,7 +15794,10 @@ pub fn PDFView::visible_pages(self : PDFView) -> @Foundation.NSArrayOf[PDFPage] 
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/enabledatadetectors
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn PDFView::enable_data_detectors(self : PDFView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -15748,7 +15806,10 @@ pub fn PDFView::enable_data_detectors(self : PDFView) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/enabledatadetectors
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn PDFView::set_enable_data_detectors(self : PDFView, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -15777,7 +15838,10 @@ pub fn PDFView::set_in_markup_mode(self : PDFView, value : Bool) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/takepasswordfrom(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFView::take_password_from(
   self : PDFView,
   sender : @Foundation.NSObject,
@@ -15790,7 +15854,10 @@ pub fn PDFView::take_password_from(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/draw(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFView::draw_page(self : PDFView, page : PDFPage) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -15800,7 +15867,10 @@ pub fn PDFView::draw_page(self : PDFView, page : PDFPage) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/drawpagepost(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFView::draw_page_post(self : PDFView, page : PDFPage) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -15810,7 +15880,10 @@ pub fn PDFView::draw_page_post(self : PDFView, page : PDFPage) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/shouldantialias
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFView::should_anti_alias(self : PDFView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -15819,7 +15892,10 @@ pub fn PDFView::should_anti_alias(self : PDFView) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/shouldantialias
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFView::set_should_anti_alias(self : PDFView, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -15829,7 +15905,10 @@ pub fn PDFView::set_should_anti_alias(self : PDFView, value : Bool) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/greekingthreshold
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFView::greeking_threshold(self : PDFView) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -15838,7 +15917,10 @@ pub fn PDFView::greeking_threshold(self : PDFView) -> Double {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/greekingthreshold
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFView::set_greeking_threshold(self : PDFView, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
     self.as_object(),
@@ -15848,7 +15930,10 @@ pub fn PDFView::set_greeking_threshold(self : PDFView, value : Double) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.12.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/takebackgroundcolorfrom(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFView::take_background_color_from(
   self : PDFView,
   sender : @Foundation.NSObject,
@@ -15861,7 +15946,10 @@ pub fn PDFView::take_background_color_from(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.13.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/allowsdragging
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn PDFView::allows_dragging(self : PDFView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -15870,7 +15958,10 @@ pub fn PDFView::allows_dragging(self : PDFView) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.13.
+///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfview/allowsdragging
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn PDFView::set_allows_dragging(self : PDFView, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -16457,9 +16548,10 @@ pub fn PDFView::new_with_coder(coder : @Foundation.NSCoder) -> PDFView? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/controltype()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::control_type(
   self : PDFAnnotationButtonWidget,
 ) -> PDFWidgetControlType {
@@ -16473,9 +16565,10 @@ pub fn PDFAnnotationButtonWidget::control_type(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/setcontroltype(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::set_control_type(
   self : PDFAnnotationButtonWidget,
   type_ : PDFWidgetControlType,
@@ -16488,9 +16581,10 @@ pub fn PDFAnnotationButtonWidget::set_control_type(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/state()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::state(
   self : PDFAnnotationButtonWidget,
 ) -> Int64 {
@@ -16501,9 +16595,10 @@ pub fn PDFAnnotationButtonWidget::state(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/setstate(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::set_state(
   self : PDFAnnotationButtonWidget,
   value : Int64,
@@ -16516,9 +16611,10 @@ pub fn PDFAnnotationButtonWidget::set_state(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/backgroundcolor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::background_color(
   self : PDFAnnotationButtonWidget,
 ) -> @AppKit.NSColor? {
@@ -16534,9 +16630,10 @@ pub fn PDFAnnotationButtonWidget::background_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/setbackgroundcolor(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::set_background_color(
   self : PDFAnnotationButtonWidget,
   color : @AppKit.NSColor,
@@ -16549,9 +16646,10 @@ pub fn PDFAnnotationButtonWidget::set_background_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/allowstoggletooff()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::allows_toggle_to_off(
   self : PDFAnnotationButtonWidget,
 ) -> Bool {
@@ -16562,9 +16660,10 @@ pub fn PDFAnnotationButtonWidget::allows_toggle_to_off(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/setallowstoggletooff(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::set_allows_toggle_to_off(
   self : PDFAnnotationButtonWidget,
   allow_off : Bool,
@@ -16577,9 +16676,10 @@ pub fn PDFAnnotationButtonWidget::set_allows_toggle_to_off(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/font()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::font(
   self : PDFAnnotationButtonWidget,
 ) -> @AppKit.NSFont? {
@@ -16595,9 +16695,10 @@ pub fn PDFAnnotationButtonWidget::font(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/setfont(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::set_font(
   self : PDFAnnotationButtonWidget,
   font : @AppKit.NSFont,
@@ -16610,9 +16711,10 @@ pub fn PDFAnnotationButtonWidget::set_font(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/fontcolor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::font_color(
   self : PDFAnnotationButtonWidget,
 ) -> @AppKit.NSColor? {
@@ -16628,9 +16730,10 @@ pub fn PDFAnnotationButtonWidget::font_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/setfontcolor(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::set_font_color(
   self : PDFAnnotationButtonWidget,
   color : @AppKit.NSColor,
@@ -16643,9 +16746,10 @@ pub fn PDFAnnotationButtonWidget::set_font_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/caption()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::caption(
   self : PDFAnnotationButtonWidget,
 ) -> String? {
@@ -16657,9 +16761,10 @@ pub fn PDFAnnotationButtonWidget::caption(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/setcaption(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_caption(
   self : PDFAnnotationButtonWidget,
   name : S,
@@ -16673,9 +16778,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_caption(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/fieldname()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::field_name(
   self : PDFAnnotationButtonWidget,
 ) -> String? {
@@ -16687,9 +16793,10 @@ pub fn PDFAnnotationButtonWidget::field_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/setfieldname(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_field_name(
   self : PDFAnnotationButtonWidget,
   name : S,
@@ -16703,9 +16810,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_field_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/onstatevalue()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::on_state_value(
   self : PDFAnnotationButtonWidget,
 ) -> String? {
@@ -16717,9 +16825,10 @@ pub fn PDFAnnotationButtonWidget::on_state_value(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationbuttonwidget/setonstatevalue(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_on_state_value(
   self : PDFAnnotationButtonWidget,
   name : S,
@@ -16745,9 +16854,10 @@ extern "C" fn pdfannotationbuttonwidget_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationButtonWidget_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::init_with_bounds_for_type(
   self : PDFAnnotationButtonWidget,
   bounds : @CoreFoundation.CGRect,
@@ -16778,9 +16888,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::init_with_bounds_f
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::init_with_dictionary(
   self : PDFAnnotationButtonWidget,
   dictionary : @Foundation.NSDictionary,
@@ -16807,9 +16918,10 @@ pub fn PDFAnnotationButtonWidget::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::init_with_bounds(
   self : PDFAnnotationButtonWidget,
   bounds : @CoreFoundation.CGRect,
@@ -16831,9 +16943,10 @@ pub fn PDFAnnotationButtonWidget::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -16849,9 +16962,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::line_style_from_na
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::name_for_line_style(
   style : PDFLineStyle,
 ) -> String {
@@ -16871,9 +16985,10 @@ pub fn PDFAnnotationButtonWidget::name_for_line_style(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -16882,9 +16997,10 @@ pub fn PDFAnnotationButtonWidget::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -16893,9 +17009,10 @@ pub fn PDFAnnotationButtonWidget::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::init(
   self : PDFAnnotationButtonWidget,
 ) -> PDFAnnotationButtonWidget {
@@ -16912,9 +17029,10 @@ pub fn PDFAnnotationButtonWidget::init(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::new() -> PDFAnnotationButtonWidget {
   PDFAnnotationButtonWidget::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16929,9 +17047,10 @@ pub fn PDFAnnotationButtonWidget::new() -> PDFAnnotationButtonWidget {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::alloc() -> PDFAnnotationButtonWidget {
   PDFAnnotationButtonWidget::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16946,9 +17065,10 @@ pub fn PDFAnnotationButtonWidget::alloc() -> PDFAnnotationButtonWidget {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -16960,9 +17080,10 @@ pub fn PDFAnnotationButtonWidget::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -16974,9 +17095,10 @@ pub fn PDFAnnotationButtonWidget::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -16993,9 +17115,10 @@ pub fn PDFAnnotationButtonWidget::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -17005,9 +17128,10 @@ pub fn PDFAnnotationButtonWidget::is_subclass_of_class(a_class : Class) -> Bool 
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -17017,9 +17141,10 @@ pub fn PDFAnnotationButtonWidget::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -17029,9 +17154,10 @@ pub fn PDFAnnotationButtonWidget::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -17040,9 +17166,10 @@ pub fn PDFAnnotationButtonWidget::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -17051,9 +17178,10 @@ pub fn PDFAnnotationButtonWidget::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -17062,9 +17190,10 @@ pub fn PDFAnnotationButtonWidget::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -17078,9 +17207,10 @@ pub fn PDFAnnotationButtonWidget::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -17094,9 +17224,10 @@ pub fn PDFAnnotationButtonWidget::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -17105,9 +17236,10 @@ pub fn PDFAnnotationButtonWidget::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -17117,9 +17249,10 @@ pub fn PDFAnnotationButtonWidget::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -17143,9 +17276,10 @@ pub fn PDFAnnotationButtonWidget::cancel_previous_perform_requests_with_target_s
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -17157,9 +17291,10 @@ pub fn PDFAnnotationButtonWidget::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -17168,9 +17303,10 @@ pub fn PDFAnnotationButtonWidget::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -17179,9 +17315,10 @@ pub fn PDFAnnotationButtonWidget::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -17201,9 +17338,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::key_paths_for_valu
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -17216,9 +17354,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::automatically_noti
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -17236,9 +17375,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -17256,9 +17396,10 @@ pub fn PDFAnnotationButtonWidget::class_fallbacks_for_keyed_archiver() -> @Found
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationButtonWidget"),
@@ -17305,6 +17446,7 @@ pub fn PDFAnnotationButtonWidget::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationButtonWidget::alloc()` then `PDFAnnotationButtonWidget::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationButtonWidget::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationButtonWidget {
@@ -17315,9 +17457,10 @@ pub fn PDFAnnotationButtonWidget::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/stringvalue()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::string_value(
   self : PDFAnnotationChoiceWidget,
 ) -> String? {
@@ -17329,9 +17472,10 @@ pub fn PDFAnnotationChoiceWidget::string_value(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/setstringvalue(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_string_value(
   self : PDFAnnotationChoiceWidget,
   value : S,
@@ -17345,9 +17489,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_string_value(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/backgroundcolor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::background_color(
   self : PDFAnnotationChoiceWidget,
 ) -> @AppKit.NSColor? {
@@ -17363,9 +17508,10 @@ pub fn PDFAnnotationChoiceWidget::background_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/setbackgroundcolor(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::set_background_color(
   self : PDFAnnotationChoiceWidget,
   color : @AppKit.NSColor,
@@ -17378,9 +17524,10 @@ pub fn PDFAnnotationChoiceWidget::set_background_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/font()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::font(
   self : PDFAnnotationChoiceWidget,
 ) -> @AppKit.NSFont? {
@@ -17396,9 +17543,10 @@ pub fn PDFAnnotationChoiceWidget::font(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/setfont(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::set_font(
   self : PDFAnnotationChoiceWidget,
   font : @AppKit.NSFont,
@@ -17411,9 +17559,10 @@ pub fn PDFAnnotationChoiceWidget::set_font(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/fontcolor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::font_color(
   self : PDFAnnotationChoiceWidget,
 ) -> @AppKit.NSColor? {
@@ -17429,9 +17578,10 @@ pub fn PDFAnnotationChoiceWidget::font_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/setfontcolor(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::set_font_color(
   self : PDFAnnotationChoiceWidget,
   color : @AppKit.NSColor,
@@ -17444,9 +17594,10 @@ pub fn PDFAnnotationChoiceWidget::set_font_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/fieldname()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::field_name(
   self : PDFAnnotationChoiceWidget,
 ) -> String? {
@@ -17458,9 +17609,10 @@ pub fn PDFAnnotationChoiceWidget::field_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/setfieldname(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_field_name(
   self : PDFAnnotationChoiceWidget,
   name : S,
@@ -17474,9 +17626,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_field_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/islistchoice()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::is_list_choice(
   self : PDFAnnotationChoiceWidget,
 ) -> Bool {
@@ -17487,9 +17640,10 @@ pub fn PDFAnnotationChoiceWidget::is_list_choice(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/setislistchoice(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::set_is_list_choice(
   self : PDFAnnotationChoiceWidget,
   is_list : Bool,
@@ -17502,9 +17656,10 @@ pub fn PDFAnnotationChoiceWidget::set_is_list_choice(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/choices()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::choices(
   self : PDFAnnotationChoiceWidget,
 ) -> @Foundation.NSArray? {
@@ -17520,9 +17675,10 @@ pub fn PDFAnnotationChoiceWidget::choices(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationchoicewidget/setchoices(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::set_choices(
   self : PDFAnnotationChoiceWidget,
   options : @Foundation.NSArray,
@@ -17547,9 +17703,10 @@ extern "C" fn pdfannotationchoicewidget_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationChoiceWidget_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::init_with_bounds_for_type(
   self : PDFAnnotationChoiceWidget,
   bounds : @CoreFoundation.CGRect,
@@ -17580,9 +17737,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::init_with_bounds_f
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::init_with_dictionary(
   self : PDFAnnotationChoiceWidget,
   dictionary : @Foundation.NSDictionary,
@@ -17609,9 +17767,10 @@ pub fn PDFAnnotationChoiceWidget::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::init_with_bounds(
   self : PDFAnnotationChoiceWidget,
   bounds : @CoreFoundation.CGRect,
@@ -17633,9 +17792,10 @@ pub fn PDFAnnotationChoiceWidget::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -17651,9 +17811,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::line_style_from_na
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::name_for_line_style(
   style : PDFLineStyle,
 ) -> String {
@@ -17673,9 +17834,10 @@ pub fn PDFAnnotationChoiceWidget::name_for_line_style(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17684,9 +17846,10 @@ pub fn PDFAnnotationChoiceWidget::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17695,9 +17858,10 @@ pub fn PDFAnnotationChoiceWidget::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::init(
   self : PDFAnnotationChoiceWidget,
 ) -> PDFAnnotationChoiceWidget {
@@ -17714,9 +17878,10 @@ pub fn PDFAnnotationChoiceWidget::init(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::new() -> PDFAnnotationChoiceWidget {
   PDFAnnotationChoiceWidget::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17731,9 +17896,10 @@ pub fn PDFAnnotationChoiceWidget::new() -> PDFAnnotationChoiceWidget {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::alloc() -> PDFAnnotationChoiceWidget {
   PDFAnnotationChoiceWidget::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17748,9 +17914,10 @@ pub fn PDFAnnotationChoiceWidget::alloc() -> PDFAnnotationChoiceWidget {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -17762,9 +17929,10 @@ pub fn PDFAnnotationChoiceWidget::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -17776,9 +17944,10 @@ pub fn PDFAnnotationChoiceWidget::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -17795,9 +17964,10 @@ pub fn PDFAnnotationChoiceWidget::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17807,9 +17977,10 @@ pub fn PDFAnnotationChoiceWidget::is_subclass_of_class(a_class : Class) -> Bool 
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17819,9 +17990,10 @@ pub fn PDFAnnotationChoiceWidget::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17831,9 +18003,10 @@ pub fn PDFAnnotationChoiceWidget::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17842,9 +18015,10 @@ pub fn PDFAnnotationChoiceWidget::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17853,9 +18027,10 @@ pub fn PDFAnnotationChoiceWidget::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17864,9 +18039,10 @@ pub fn PDFAnnotationChoiceWidget::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -17880,9 +18056,10 @@ pub fn PDFAnnotationChoiceWidget::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -17896,9 +18073,10 @@ pub fn PDFAnnotationChoiceWidget::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17907,9 +18085,10 @@ pub fn PDFAnnotationChoiceWidget::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17919,9 +18098,10 @@ pub fn PDFAnnotationChoiceWidget::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -17945,9 +18125,10 @@ pub fn PDFAnnotationChoiceWidget::cancel_previous_perform_requests_with_target_s
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -17959,9 +18140,10 @@ pub fn PDFAnnotationChoiceWidget::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17970,9 +18152,10 @@ pub fn PDFAnnotationChoiceWidget::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -17981,9 +18164,10 @@ pub fn PDFAnnotationChoiceWidget::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -18003,9 +18187,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::key_paths_for_valu
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -18018,9 +18203,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::automatically_noti
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -18038,9 +18224,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -18058,9 +18245,10 @@ pub fn PDFAnnotationChoiceWidget::class_fallbacks_for_keyed_archiver() -> @Found
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationChoiceWidget"),
@@ -18107,6 +18295,7 @@ pub fn PDFAnnotationChoiceWidget::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationChoiceWidget::alloc()` then `PDFAnnotationChoiceWidget::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationChoiceWidget::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationChoiceWidget {
@@ -18117,9 +18306,10 @@ pub fn PDFAnnotationChoiceWidget::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationcircle/interiorcolor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::interior_color(
   self : PDFAnnotationCircle,
 ) -> @AppKit.NSColor? {
@@ -18135,9 +18325,10 @@ pub fn PDFAnnotationCircle::interior_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationcircle/setinteriorcolor(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::set_interior_color(
   self : PDFAnnotationCircle,
   color : @AppKit.NSColor,
@@ -18162,9 +18353,10 @@ extern "C" fn pdfannotationcircle_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationCircle_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::init_with_bounds_for_type(
   self : PDFAnnotationCircle,
   bounds : @CoreFoundation.CGRect,
@@ -18195,9 +18387,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::init_with_bounds_for_typ
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::init_with_dictionary(
   self : PDFAnnotationCircle,
   dictionary : @Foundation.NSDictionary,
@@ -18224,9 +18417,10 @@ pub fn PDFAnnotationCircle::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::init_with_bounds(
   self : PDFAnnotationCircle,
   bounds : @CoreFoundation.CGRect,
@@ -18248,9 +18442,10 @@ pub fn PDFAnnotationCircle::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -18266,9 +18461,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::line_style_from_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::name_for_line_style(style : PDFLineStyle) -> String {
   @Objc2Runtime.nsstring_to_string(
     @Foundation.NSString::from_object(
@@ -18286,9 +18482,10 @@ pub fn PDFAnnotationCircle::name_for_line_style(style : PDFLineStyle) -> String 
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18297,9 +18494,10 @@ pub fn PDFAnnotationCircle::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18308,9 +18506,10 @@ pub fn PDFAnnotationCircle::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::init(
   self : PDFAnnotationCircle,
 ) -> PDFAnnotationCircle {
@@ -18327,9 +18526,10 @@ pub fn PDFAnnotationCircle::init(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::new() -> PDFAnnotationCircle {
   PDFAnnotationCircle::from_object(
     @Objc2Runtime.nonnull_result(
@@ -18344,9 +18544,10 @@ pub fn PDFAnnotationCircle::new() -> PDFAnnotationCircle {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::alloc() -> PDFAnnotationCircle {
   PDFAnnotationCircle::from_object(
     @Objc2Runtime.nonnull_result(
@@ -18361,9 +18562,10 @@ pub fn PDFAnnotationCircle::alloc() -> PDFAnnotationCircle {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -18375,9 +18577,10 @@ pub fn PDFAnnotationCircle::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -18389,9 +18592,10 @@ pub fn PDFAnnotationCircle::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -18408,9 +18612,10 @@ pub fn PDFAnnotationCircle::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18420,9 +18625,10 @@ pub fn PDFAnnotationCircle::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18432,9 +18638,10 @@ pub fn PDFAnnotationCircle::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18444,9 +18651,10 @@ pub fn PDFAnnotationCircle::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18455,9 +18663,10 @@ pub fn PDFAnnotationCircle::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18466,9 +18675,10 @@ pub fn PDFAnnotationCircle::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18477,9 +18687,10 @@ pub fn PDFAnnotationCircle::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -18493,9 +18704,10 @@ pub fn PDFAnnotationCircle::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -18509,9 +18721,10 @@ pub fn PDFAnnotationCircle::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18520,9 +18733,10 @@ pub fn PDFAnnotationCircle::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18532,9 +18746,10 @@ pub fn PDFAnnotationCircle::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -18558,9 +18773,10 @@ pub fn PDFAnnotationCircle::cancel_previous_perform_requests_with_target_selecto
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -18572,9 +18788,10 @@ pub fn PDFAnnotationCircle::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18583,9 +18800,10 @@ pub fn PDFAnnotationCircle::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18594,9 +18812,10 @@ pub fn PDFAnnotationCircle::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -18616,9 +18835,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::key_paths_for_values_aff
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -18631,9 +18851,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::automatically_notifies_o
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -18651,9 +18872,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -18671,9 +18893,10 @@ pub fn PDFAnnotationCircle::class_fallbacks_for_keyed_archiver() -> @Foundation.
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationCircle"),
@@ -18720,6 +18943,7 @@ pub fn PDFAnnotationCircle::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationCircle::alloc()` then `PDFAnnotationCircle::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationCircle::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationCircle {
@@ -18727,9 +18951,10 @@ pub fn PDFAnnotationCircle::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationfreetext/font()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::font(
   self : PDFAnnotationFreeText,
 ) -> @AppKit.NSFont? {
@@ -18745,9 +18970,10 @@ pub fn PDFAnnotationFreeText::font(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationfreetext/setfont(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::set_font(
   self : PDFAnnotationFreeText,
   font : @AppKit.NSFont,
@@ -18760,9 +18986,10 @@ pub fn PDFAnnotationFreeText::set_font(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationfreetext/fontcolor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::font_color(
   self : PDFAnnotationFreeText,
 ) -> @AppKit.NSColor? {
@@ -18778,9 +19005,10 @@ pub fn PDFAnnotationFreeText::font_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationfreetext/setfontcolor(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::set_font_color(
   self : PDFAnnotationFreeText,
   color : @AppKit.NSColor,
@@ -18793,9 +19021,10 @@ pub fn PDFAnnotationFreeText::set_font_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationfreetext/alignment()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::alignment(
   self : PDFAnnotationFreeText,
 ) -> @AppKit.NSTextAlignment {
@@ -18809,9 +19038,10 @@ pub fn PDFAnnotationFreeText::alignment(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationfreetext/setalignment(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::set_alignment(
   self : PDFAnnotationFreeText,
   alignment : @AppKit.NSTextAlignment,
@@ -18836,9 +19066,10 @@ extern "C" fn pdfannotationfreetext_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationFreeText_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::init_with_bounds_for_type(
   self : PDFAnnotationFreeText,
   bounds : @CoreFoundation.CGRect,
@@ -18869,9 +19100,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::init_with_bounds_for_t
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::init_with_dictionary(
   self : PDFAnnotationFreeText,
   dictionary : @Foundation.NSDictionary,
@@ -18898,9 +19130,10 @@ pub fn PDFAnnotationFreeText::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::init_with_bounds(
   self : PDFAnnotationFreeText,
   bounds : @CoreFoundation.CGRect,
@@ -18922,9 +19155,10 @@ pub fn PDFAnnotationFreeText::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -18940,9 +19174,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::line_style_from_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::name_for_line_style(
   style : PDFLineStyle,
 ) -> String {
@@ -18962,9 +19197,10 @@ pub fn PDFAnnotationFreeText::name_for_line_style(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -18973,9 +19209,10 @@ pub fn PDFAnnotationFreeText::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -18984,9 +19221,10 @@ pub fn PDFAnnotationFreeText::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::init(
   self : PDFAnnotationFreeText,
 ) -> PDFAnnotationFreeText {
@@ -19003,9 +19241,10 @@ pub fn PDFAnnotationFreeText::init(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::new() -> PDFAnnotationFreeText {
   PDFAnnotationFreeText::from_object(
     @Objc2Runtime.nonnull_result(
@@ -19020,9 +19259,10 @@ pub fn PDFAnnotationFreeText::new() -> PDFAnnotationFreeText {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::alloc() -> PDFAnnotationFreeText {
   PDFAnnotationFreeText::from_object(
     @Objc2Runtime.nonnull_result(
@@ -19037,9 +19277,10 @@ pub fn PDFAnnotationFreeText::alloc() -> PDFAnnotationFreeText {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -19051,9 +19292,10 @@ pub fn PDFAnnotationFreeText::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -19065,9 +19307,10 @@ pub fn PDFAnnotationFreeText::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -19084,9 +19327,10 @@ pub fn PDFAnnotationFreeText::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -19096,9 +19340,10 @@ pub fn PDFAnnotationFreeText::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -19108,9 +19353,10 @@ pub fn PDFAnnotationFreeText::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -19120,9 +19366,10 @@ pub fn PDFAnnotationFreeText::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -19131,9 +19378,10 @@ pub fn PDFAnnotationFreeText::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -19142,9 +19390,10 @@ pub fn PDFAnnotationFreeText::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -19153,9 +19402,10 @@ pub fn PDFAnnotationFreeText::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -19169,9 +19419,10 @@ pub fn PDFAnnotationFreeText::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -19185,9 +19436,10 @@ pub fn PDFAnnotationFreeText::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -19196,9 +19448,10 @@ pub fn PDFAnnotationFreeText::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -19208,9 +19461,10 @@ pub fn PDFAnnotationFreeText::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -19234,9 +19488,10 @@ pub fn PDFAnnotationFreeText::cancel_previous_perform_requests_with_target_selec
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -19248,9 +19503,10 @@ pub fn PDFAnnotationFreeText::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -19259,9 +19515,10 @@ pub fn PDFAnnotationFreeText::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -19270,9 +19527,10 @@ pub fn PDFAnnotationFreeText::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -19292,9 +19550,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::key_paths_for_values_a
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -19307,9 +19566,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::automatically_notifies
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -19327,9 +19587,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -19347,9 +19608,10 @@ pub fn PDFAnnotationFreeText::class_fallbacks_for_keyed_archiver() -> @Foundatio
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationFreeText"),
@@ -19396,6 +19658,7 @@ pub fn PDFAnnotationFreeText::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationFreeText::alloc()` then `PDFAnnotationFreeText::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationFreeText::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationFreeText {
@@ -19406,9 +19669,10 @@ pub fn PDFAnnotationFreeText::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationink/paths()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::paths(self : PDFAnnotationInk) -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -19422,9 +19686,10 @@ pub fn PDFAnnotationInk::paths(self : PDFAnnotationInk) -> @Foundation.NSArray? 
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationink/add(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::add_bezier_path(
   self : PDFAnnotationInk,
   path : @AppKit.NSBezierPath,
@@ -19437,9 +19702,10 @@ pub fn PDFAnnotationInk::add_bezier_path(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationink/remove(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::remove_bezier_path(
   self : PDFAnnotationInk,
   path : @AppKit.NSBezierPath,
@@ -19464,9 +19730,10 @@ extern "C" fn pdfannotationink_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationInk_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::init_with_bounds_for_type(
   self : PDFAnnotationInk,
   bounds : @CoreFoundation.CGRect,
@@ -19497,9 +19764,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::init_with_bounds_for_type(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::init_with_dictionary(
   self : PDFAnnotationInk,
   dictionary : @Foundation.NSDictionary,
@@ -19526,9 +19794,10 @@ pub fn PDFAnnotationInk::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::init_with_bounds(
   self : PDFAnnotationInk,
   bounds : @CoreFoundation.CGRect,
@@ -19550,9 +19819,10 @@ pub fn PDFAnnotationInk::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -19568,9 +19838,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::line_style_from_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::name_for_line_style(style : PDFLineStyle) -> String {
   @Objc2Runtime.nsstring_to_string(
     @Foundation.NSString::from_object(
@@ -19588,9 +19859,10 @@ pub fn PDFAnnotationInk::name_for_line_style(style : PDFLineStyle) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19599,9 +19871,10 @@ pub fn PDFAnnotationInk::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19610,9 +19883,10 @@ pub fn PDFAnnotationInk::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::init(self : PDFAnnotationInk) -> PDFAnnotationInk {
   PDFAnnotationInk::from_object(
     @Objc2Runtime.nonnull_result(
@@ -19627,9 +19901,10 @@ pub fn PDFAnnotationInk::init(self : PDFAnnotationInk) -> PDFAnnotationInk {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::new() -> PDFAnnotationInk {
   PDFAnnotationInk::from_object(
     @Objc2Runtime.nonnull_result(
@@ -19644,9 +19919,10 @@ pub fn PDFAnnotationInk::new() -> PDFAnnotationInk {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::alloc() -> PDFAnnotationInk {
   PDFAnnotationInk::from_object(
     @Objc2Runtime.nonnull_result(
@@ -19661,9 +19937,10 @@ pub fn PDFAnnotationInk::alloc() -> PDFAnnotationInk {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -19675,9 +19952,10 @@ pub fn PDFAnnotationInk::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -19689,9 +19967,10 @@ pub fn PDFAnnotationInk::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -19708,9 +19987,10 @@ pub fn PDFAnnotationInk::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19720,9 +20000,10 @@ pub fn PDFAnnotationInk::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19732,9 +20013,10 @@ pub fn PDFAnnotationInk::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19744,9 +20026,10 @@ pub fn PDFAnnotationInk::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19755,9 +20038,10 @@ pub fn PDFAnnotationInk::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19766,9 +20050,10 @@ pub fn PDFAnnotationInk::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19777,9 +20062,10 @@ pub fn PDFAnnotationInk::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -19793,9 +20079,10 @@ pub fn PDFAnnotationInk::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -19809,9 +20096,10 @@ pub fn PDFAnnotationInk::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19820,9 +20108,10 @@ pub fn PDFAnnotationInk::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19832,9 +20121,10 @@ pub fn PDFAnnotationInk::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -19858,9 +20148,10 @@ pub fn PDFAnnotationInk::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -19872,9 +20163,10 @@ pub fn PDFAnnotationInk::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19883,9 +20175,10 @@ pub fn PDFAnnotationInk::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -19894,9 +20187,10 @@ pub fn PDFAnnotationInk::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -19916,9 +20210,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::key_paths_for_values_affect
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -19931,9 +20226,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::automatically_notifies_obse
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -19951,9 +20247,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -19971,9 +20268,10 @@ pub fn PDFAnnotationInk::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationInk"),
@@ -20020,6 +20318,7 @@ pub fn PDFAnnotationInk::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationInk::alloc()` then `PDFAnnotationInk::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationInk::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationInk {
@@ -20027,9 +20326,10 @@ pub fn PDFAnnotationInk::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationline/startpoint()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::start_point(
   self : PDFAnnotationLine,
 ) -> @CoreFoundation.CGPoint {
@@ -20041,9 +20341,10 @@ pub fn PDFAnnotationLine::start_point(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationline/setstart(_:)-86is0
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::set_start_point(
   self : PDFAnnotationLine,
   point : @CoreFoundation.CGPoint,
@@ -20057,9 +20358,10 @@ pub fn PDFAnnotationLine::set_start_point(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationline/endpoint()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::end_point(
   self : PDFAnnotationLine,
 ) -> @CoreFoundation.CGPoint {
@@ -20071,9 +20373,10 @@ pub fn PDFAnnotationLine::end_point(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationline/setend(_:)-2qn58
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::set_end_point(
   self : PDFAnnotationLine,
   point : @CoreFoundation.CGPoint,
@@ -20087,9 +20390,10 @@ pub fn PDFAnnotationLine::set_end_point(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationline/startlinestyle()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::start_line_style(
   self : PDFAnnotationLine,
 ) -> PDFLineStyle {
@@ -20103,9 +20407,10 @@ pub fn PDFAnnotationLine::start_line_style(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationline/setstart(_:)-57pe0
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::set_start_line_style(
   self : PDFAnnotationLine,
   style : PDFLineStyle,
@@ -20118,9 +20423,10 @@ pub fn PDFAnnotationLine::set_start_line_style(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationline/endlinestyle()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::end_line_style(
   self : PDFAnnotationLine,
 ) -> PDFLineStyle {
@@ -20134,9 +20440,10 @@ pub fn PDFAnnotationLine::end_line_style(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationline/setend(_:)-9cp0t
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::set_end_line_style(
   self : PDFAnnotationLine,
   style : PDFLineStyle,
@@ -20149,9 +20456,10 @@ pub fn PDFAnnotationLine::set_end_line_style(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationline/interiorcolor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::interior_color(
   self : PDFAnnotationLine,
 ) -> @AppKit.NSColor? {
@@ -20167,9 +20475,10 @@ pub fn PDFAnnotationLine::interior_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationline/setinteriorcolor(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::set_interior_color(
   self : PDFAnnotationLine,
   color : @AppKit.NSColor,
@@ -20194,9 +20503,10 @@ extern "C" fn pdfannotationline_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationLine_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::init_with_bounds_for_type(
   self : PDFAnnotationLine,
   bounds : @CoreFoundation.CGRect,
@@ -20227,9 +20537,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::init_with_bounds_for_type(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::init_with_dictionary(
   self : PDFAnnotationLine,
   dictionary : @Foundation.NSDictionary,
@@ -20256,9 +20567,10 @@ pub fn PDFAnnotationLine::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::init_with_bounds(
   self : PDFAnnotationLine,
   bounds : @CoreFoundation.CGRect,
@@ -20280,9 +20592,10 @@ pub fn PDFAnnotationLine::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -20298,9 +20611,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::line_style_from_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::name_for_line_style(style : PDFLineStyle) -> String {
   @Objc2Runtime.nsstring_to_string(
     @Foundation.NSString::from_object(
@@ -20318,9 +20632,10 @@ pub fn PDFAnnotationLine::name_for_line_style(style : PDFLineStyle) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20329,9 +20644,10 @@ pub fn PDFAnnotationLine::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20340,9 +20656,10 @@ pub fn PDFAnnotationLine::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::init(self : PDFAnnotationLine) -> PDFAnnotationLine {
   PDFAnnotationLine::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20357,9 +20674,10 @@ pub fn PDFAnnotationLine::init(self : PDFAnnotationLine) -> PDFAnnotationLine {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::new() -> PDFAnnotationLine {
   PDFAnnotationLine::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20374,9 +20692,10 @@ pub fn PDFAnnotationLine::new() -> PDFAnnotationLine {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::alloc() -> PDFAnnotationLine {
   PDFAnnotationLine::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20391,9 +20710,10 @@ pub fn PDFAnnotationLine::alloc() -> PDFAnnotationLine {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -20405,9 +20725,10 @@ pub fn PDFAnnotationLine::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -20419,9 +20740,10 @@ pub fn PDFAnnotationLine::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -20438,9 +20760,10 @@ pub fn PDFAnnotationLine::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20450,9 +20773,10 @@ pub fn PDFAnnotationLine::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20462,9 +20786,10 @@ pub fn PDFAnnotationLine::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20474,9 +20799,10 @@ pub fn PDFAnnotationLine::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20485,9 +20811,10 @@ pub fn PDFAnnotationLine::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20496,9 +20823,10 @@ pub fn PDFAnnotationLine::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20507,9 +20835,10 @@ pub fn PDFAnnotationLine::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20523,9 +20852,10 @@ pub fn PDFAnnotationLine::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20539,9 +20869,10 @@ pub fn PDFAnnotationLine::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20550,9 +20881,10 @@ pub fn PDFAnnotationLine::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20562,9 +20894,10 @@ pub fn PDFAnnotationLine::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -20588,9 +20921,10 @@ pub fn PDFAnnotationLine::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -20602,9 +20936,10 @@ pub fn PDFAnnotationLine::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20613,9 +20948,10 @@ pub fn PDFAnnotationLine::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20624,9 +20960,10 @@ pub fn PDFAnnotationLine::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -20646,9 +20983,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::key_paths_for_values_affec
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -20661,9 +20999,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::automatically_notifies_obs
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -20681,9 +21020,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -20701,9 +21041,10 @@ pub fn PDFAnnotationLine::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLine"),
@@ -20750,6 +21091,7 @@ pub fn PDFAnnotationLine::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationLine::alloc()` then `PDFAnnotationLine::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLine::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationLine {
@@ -20757,9 +21099,10 @@ pub fn PDFAnnotationLine::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationlink/destination()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::destination(
   self : PDFAnnotationLink,
 ) -> PDFDestination? {
@@ -20775,9 +21118,10 @@ pub fn PDFAnnotationLink::destination(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationlink/setdestination(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::set_destination(
   self : PDFAnnotationLink,
   destination : PDFDestination,
@@ -20790,9 +21134,10 @@ pub fn PDFAnnotationLink::set_destination(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationlink/url()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::url(self : PDFAnnotationLink) -> @Foundation.NSURL? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -20806,9 +21151,10 @@ pub fn PDFAnnotationLink::url(self : PDFAnnotationLink) -> @Foundation.NSURL? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationlink/seturl(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::set_url(
   self : PDFAnnotationLink,
   url : @Foundation.NSURL,
@@ -20833,9 +21179,10 @@ extern "C" fn pdfannotationlink_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationLink_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::init_with_bounds_for_type(
   self : PDFAnnotationLink,
   bounds : @CoreFoundation.CGRect,
@@ -20866,9 +21213,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::init_with_bounds_for_type(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::init_with_dictionary(
   self : PDFAnnotationLink,
   dictionary : @Foundation.NSDictionary,
@@ -20895,9 +21243,10 @@ pub fn PDFAnnotationLink::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::init_with_bounds(
   self : PDFAnnotationLink,
   bounds : @CoreFoundation.CGRect,
@@ -20919,9 +21268,10 @@ pub fn PDFAnnotationLink::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -20937,9 +21287,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::line_style_from_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::name_for_line_style(style : PDFLineStyle) -> String {
   @Objc2Runtime.nsstring_to_string(
     @Foundation.NSString::from_object(
@@ -20957,9 +21308,10 @@ pub fn PDFAnnotationLink::name_for_line_style(style : PDFLineStyle) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -20968,9 +21320,10 @@ pub fn PDFAnnotationLink::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -20979,9 +21332,10 @@ pub fn PDFAnnotationLink::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::init(self : PDFAnnotationLink) -> PDFAnnotationLink {
   PDFAnnotationLink::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20996,9 +21350,10 @@ pub fn PDFAnnotationLink::init(self : PDFAnnotationLink) -> PDFAnnotationLink {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::new() -> PDFAnnotationLink {
   PDFAnnotationLink::from_object(
     @Objc2Runtime.nonnull_result(
@@ -21013,9 +21368,10 @@ pub fn PDFAnnotationLink::new() -> PDFAnnotationLink {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::alloc() -> PDFAnnotationLink {
   PDFAnnotationLink::from_object(
     @Objc2Runtime.nonnull_result(
@@ -21030,9 +21386,10 @@ pub fn PDFAnnotationLink::alloc() -> PDFAnnotationLink {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -21044,9 +21401,10 @@ pub fn PDFAnnotationLink::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -21058,9 +21416,10 @@ pub fn PDFAnnotationLink::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -21077,9 +21436,10 @@ pub fn PDFAnnotationLink::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -21089,9 +21449,10 @@ pub fn PDFAnnotationLink::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -21101,9 +21462,10 @@ pub fn PDFAnnotationLink::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -21113,9 +21475,10 @@ pub fn PDFAnnotationLink::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -21124,9 +21487,10 @@ pub fn PDFAnnotationLink::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -21135,9 +21499,10 @@ pub fn PDFAnnotationLink::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -21146,9 +21511,10 @@ pub fn PDFAnnotationLink::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -21162,9 +21528,10 @@ pub fn PDFAnnotationLink::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -21178,9 +21545,10 @@ pub fn PDFAnnotationLink::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -21189,9 +21557,10 @@ pub fn PDFAnnotationLink::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -21201,9 +21570,10 @@ pub fn PDFAnnotationLink::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -21227,9 +21597,10 @@ pub fn PDFAnnotationLink::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -21241,9 +21612,10 @@ pub fn PDFAnnotationLink::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -21252,9 +21624,10 @@ pub fn PDFAnnotationLink::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -21263,9 +21636,10 @@ pub fn PDFAnnotationLink::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -21285,9 +21659,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::key_paths_for_values_affec
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -21300,9 +21675,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::automatically_notifies_obs
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -21320,9 +21696,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -21340,9 +21717,10 @@ pub fn PDFAnnotationLink::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationLink"),
@@ -21389,6 +21767,7 @@ pub fn PDFAnnotationLink::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationLink::alloc()` then `PDFAnnotationLink::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationLink::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationLink {
@@ -21396,9 +21775,10 @@ pub fn PDFAnnotationLink::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationmarkup/quadrilateralpoints()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::quadrilateral_points(
   self : PDFAnnotationMarkup,
 ) -> @Foundation.NSArray? {
@@ -21414,9 +21794,10 @@ pub fn PDFAnnotationMarkup::quadrilateral_points(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationmarkup/setquadrilateralpoints(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::set_quadrilateral_points(
   self : PDFAnnotationMarkup,
   points : @Foundation.NSArray,
@@ -21429,9 +21810,10 @@ pub fn PDFAnnotationMarkup::set_quadrilateral_points(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationmarkup/markuptype()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::markup_type(
   self : PDFAnnotationMarkup,
 ) -> PDFMarkupType {
@@ -21445,9 +21827,10 @@ pub fn PDFAnnotationMarkup::markup_type(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationmarkup/setmarkuptype(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::set_markup_type(
   self : PDFAnnotationMarkup,
   type_ : PDFMarkupType,
@@ -21472,9 +21855,10 @@ extern "C" fn pdfannotationmarkup_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationMarkup_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::init_with_bounds_for_type(
   self : PDFAnnotationMarkup,
   bounds : @CoreFoundation.CGRect,
@@ -21505,9 +21889,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::init_with_bounds_for_typ
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::init_with_dictionary(
   self : PDFAnnotationMarkup,
   dictionary : @Foundation.NSDictionary,
@@ -21534,9 +21919,10 @@ pub fn PDFAnnotationMarkup::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::init_with_bounds(
   self : PDFAnnotationMarkup,
   bounds : @CoreFoundation.CGRect,
@@ -21558,9 +21944,10 @@ pub fn PDFAnnotationMarkup::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -21576,9 +21963,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::line_style_from_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::name_for_line_style(style : PDFLineStyle) -> String {
   @Objc2Runtime.nsstring_to_string(
     @Foundation.NSString::from_object(
@@ -21596,9 +21984,10 @@ pub fn PDFAnnotationMarkup::name_for_line_style(style : PDFLineStyle) -> String 
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21607,9 +21996,10 @@ pub fn PDFAnnotationMarkup::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21618,9 +22008,10 @@ pub fn PDFAnnotationMarkup::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::init(
   self : PDFAnnotationMarkup,
 ) -> PDFAnnotationMarkup {
@@ -21637,9 +22028,10 @@ pub fn PDFAnnotationMarkup::init(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::new() -> PDFAnnotationMarkup {
   PDFAnnotationMarkup::from_object(
     @Objc2Runtime.nonnull_result(
@@ -21654,9 +22046,10 @@ pub fn PDFAnnotationMarkup::new() -> PDFAnnotationMarkup {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::alloc() -> PDFAnnotationMarkup {
   PDFAnnotationMarkup::from_object(
     @Objc2Runtime.nonnull_result(
@@ -21671,9 +22064,10 @@ pub fn PDFAnnotationMarkup::alloc() -> PDFAnnotationMarkup {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -21685,9 +22079,10 @@ pub fn PDFAnnotationMarkup::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -21699,9 +22094,10 @@ pub fn PDFAnnotationMarkup::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -21718,9 +22114,10 @@ pub fn PDFAnnotationMarkup::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21730,9 +22127,10 @@ pub fn PDFAnnotationMarkup::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21742,9 +22140,10 @@ pub fn PDFAnnotationMarkup::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21754,9 +22153,10 @@ pub fn PDFAnnotationMarkup::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21765,9 +22165,10 @@ pub fn PDFAnnotationMarkup::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21776,9 +22177,10 @@ pub fn PDFAnnotationMarkup::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21787,9 +22189,10 @@ pub fn PDFAnnotationMarkup::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -21803,9 +22206,10 @@ pub fn PDFAnnotationMarkup::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -21819,9 +22223,10 @@ pub fn PDFAnnotationMarkup::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21830,9 +22235,10 @@ pub fn PDFAnnotationMarkup::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21842,9 +22248,10 @@ pub fn PDFAnnotationMarkup::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -21868,9 +22275,10 @@ pub fn PDFAnnotationMarkup::cancel_previous_perform_requests_with_target_selecto
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -21882,9 +22290,10 @@ pub fn PDFAnnotationMarkup::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21893,9 +22302,10 @@ pub fn PDFAnnotationMarkup::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -21904,9 +22314,10 @@ pub fn PDFAnnotationMarkup::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -21926,9 +22337,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::key_paths_for_values_aff
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -21941,9 +22353,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::automatically_notifies_o
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -21961,9 +22374,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -21981,9 +22395,10 @@ pub fn PDFAnnotationMarkup::class_fallbacks_for_keyed_archiver() -> @Foundation.
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationMarkup"),
@@ -22030,6 +22445,7 @@ pub fn PDFAnnotationMarkup::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationMarkup::alloc()` then `PDFAnnotationMarkup::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationMarkup::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationMarkup {
@@ -22037,9 +22453,10 @@ pub fn PDFAnnotationMarkup::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationpopup/isopen()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::is_open(self : PDFAnnotationPopup) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -22048,9 +22465,10 @@ pub fn PDFAnnotationPopup::is_open(self : PDFAnnotationPopup) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationpopup/setisopen(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::set_is_open(
   self : PDFAnnotationPopup,
   is_open : Bool,
@@ -22075,9 +22493,10 @@ extern "C" fn pdfannotationpopup_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationPopup_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::init_with_bounds_for_type(
   self : PDFAnnotationPopup,
   bounds : @CoreFoundation.CGRect,
@@ -22108,9 +22527,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::init_with_bounds_for_type
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::init_with_dictionary(
   self : PDFAnnotationPopup,
   dictionary : @Foundation.NSDictionary,
@@ -22137,9 +22557,10 @@ pub fn PDFAnnotationPopup::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::init_with_bounds(
   self : PDFAnnotationPopup,
   bounds : @CoreFoundation.CGRect,
@@ -22161,9 +22582,10 @@ pub fn PDFAnnotationPopup::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -22179,9 +22601,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::line_style_from_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::name_for_line_style(style : PDFLineStyle) -> String {
   @Objc2Runtime.nsstring_to_string(
     @Foundation.NSString::from_object(
@@ -22199,9 +22622,10 @@ pub fn PDFAnnotationPopup::name_for_line_style(style : PDFLineStyle) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22210,9 +22634,10 @@ pub fn PDFAnnotationPopup::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22221,9 +22646,10 @@ pub fn PDFAnnotationPopup::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::init(
   self : PDFAnnotationPopup,
 ) -> PDFAnnotationPopup {
@@ -22240,9 +22666,10 @@ pub fn PDFAnnotationPopup::init(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::new() -> PDFAnnotationPopup {
   PDFAnnotationPopup::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22257,9 +22684,10 @@ pub fn PDFAnnotationPopup::new() -> PDFAnnotationPopup {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::alloc() -> PDFAnnotationPopup {
   PDFAnnotationPopup::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22274,9 +22702,10 @@ pub fn PDFAnnotationPopup::alloc() -> PDFAnnotationPopup {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -22288,9 +22717,10 @@ pub fn PDFAnnotationPopup::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -22302,9 +22732,10 @@ pub fn PDFAnnotationPopup::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -22321,9 +22752,10 @@ pub fn PDFAnnotationPopup::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22333,9 +22765,10 @@ pub fn PDFAnnotationPopup::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22345,9 +22778,10 @@ pub fn PDFAnnotationPopup::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22357,9 +22791,10 @@ pub fn PDFAnnotationPopup::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22368,9 +22803,10 @@ pub fn PDFAnnotationPopup::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22379,9 +22815,10 @@ pub fn PDFAnnotationPopup::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22390,9 +22827,10 @@ pub fn PDFAnnotationPopup::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22406,9 +22844,10 @@ pub fn PDFAnnotationPopup::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22422,9 +22861,10 @@ pub fn PDFAnnotationPopup::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22433,9 +22873,10 @@ pub fn PDFAnnotationPopup::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22445,9 +22886,10 @@ pub fn PDFAnnotationPopup::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -22471,9 +22913,10 @@ pub fn PDFAnnotationPopup::cancel_previous_perform_requests_with_target_selector
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -22485,9 +22928,10 @@ pub fn PDFAnnotationPopup::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22496,9 +22940,10 @@ pub fn PDFAnnotationPopup::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22507,9 +22952,10 @@ pub fn PDFAnnotationPopup::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -22529,9 +22975,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::key_paths_for_values_affe
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -22544,9 +22991,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::automatically_notifies_ob
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -22564,9 +23012,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -22584,9 +23033,10 @@ pub fn PDFAnnotationPopup::class_fallbacks_for_keyed_archiver() -> @Foundation.N
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationPopup"),
@@ -22633,6 +23083,7 @@ pub fn PDFAnnotationPopup::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationPopup::alloc()` then `PDFAnnotationPopup::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationPopup::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationPopup {
@@ -22640,9 +23091,10 @@ pub fn PDFAnnotationPopup::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationsquare/interiorcolor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::interior_color(
   self : PDFAnnotationSquare,
 ) -> @AppKit.NSColor? {
@@ -22658,9 +23110,10 @@ pub fn PDFAnnotationSquare::interior_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationsquare/setinteriorcolor(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::set_interior_color(
   self : PDFAnnotationSquare,
   color : @AppKit.NSColor,
@@ -22685,9 +23138,10 @@ extern "C" fn pdfannotationsquare_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationSquare_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::init_with_bounds_for_type(
   self : PDFAnnotationSquare,
   bounds : @CoreFoundation.CGRect,
@@ -22718,9 +23172,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::init_with_bounds_for_typ
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::init_with_dictionary(
   self : PDFAnnotationSquare,
   dictionary : @Foundation.NSDictionary,
@@ -22747,9 +23202,10 @@ pub fn PDFAnnotationSquare::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::init_with_bounds(
   self : PDFAnnotationSquare,
   bounds : @CoreFoundation.CGRect,
@@ -22771,9 +23227,10 @@ pub fn PDFAnnotationSquare::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -22789,9 +23246,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::line_style_from_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::name_for_line_style(style : PDFLineStyle) -> String {
   @Objc2Runtime.nsstring_to_string(
     @Foundation.NSString::from_object(
@@ -22809,9 +23267,10 @@ pub fn PDFAnnotationSquare::name_for_line_style(style : PDFLineStyle) -> String 
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -22820,9 +23279,10 @@ pub fn PDFAnnotationSquare::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -22831,9 +23291,10 @@ pub fn PDFAnnotationSquare::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::init(
   self : PDFAnnotationSquare,
 ) -> PDFAnnotationSquare {
@@ -22850,9 +23311,10 @@ pub fn PDFAnnotationSquare::init(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::new() -> PDFAnnotationSquare {
   PDFAnnotationSquare::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22867,9 +23329,10 @@ pub fn PDFAnnotationSquare::new() -> PDFAnnotationSquare {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::alloc() -> PDFAnnotationSquare {
   PDFAnnotationSquare::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22884,9 +23347,10 @@ pub fn PDFAnnotationSquare::alloc() -> PDFAnnotationSquare {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -22898,9 +23362,10 @@ pub fn PDFAnnotationSquare::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -22912,9 +23377,10 @@ pub fn PDFAnnotationSquare::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -22931,9 +23397,10 @@ pub fn PDFAnnotationSquare::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -22943,9 +23410,10 @@ pub fn PDFAnnotationSquare::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -22955,9 +23423,10 @@ pub fn PDFAnnotationSquare::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -22967,9 +23436,10 @@ pub fn PDFAnnotationSquare::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -22978,9 +23448,10 @@ pub fn PDFAnnotationSquare::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -22989,9 +23460,10 @@ pub fn PDFAnnotationSquare::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -23000,9 +23472,10 @@ pub fn PDFAnnotationSquare::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23016,9 +23489,10 @@ pub fn PDFAnnotationSquare::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23032,9 +23506,10 @@ pub fn PDFAnnotationSquare::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -23043,9 +23518,10 @@ pub fn PDFAnnotationSquare::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -23055,9 +23531,10 @@ pub fn PDFAnnotationSquare::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -23081,9 +23558,10 @@ pub fn PDFAnnotationSquare::cancel_previous_perform_requests_with_target_selecto
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -23095,9 +23573,10 @@ pub fn PDFAnnotationSquare::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -23106,9 +23585,10 @@ pub fn PDFAnnotationSquare::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -23117,9 +23597,10 @@ pub fn PDFAnnotationSquare::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -23139,9 +23620,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::key_paths_for_values_aff
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -23154,9 +23636,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::automatically_notifies_o
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -23174,9 +23657,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -23194,9 +23678,10 @@ pub fn PDFAnnotationSquare::class_fallbacks_for_keyed_archiver() -> @Foundation.
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationSquare"),
@@ -23243,6 +23728,7 @@ pub fn PDFAnnotationSquare::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationSquare::alloc()` then `PDFAnnotationSquare::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationSquare::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationSquare {
@@ -23250,9 +23736,10 @@ pub fn PDFAnnotationSquare::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationstamp/name()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::name(self : PDFAnnotationStamp) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -23262,9 +23749,10 @@ pub fn PDFAnnotationStamp::name(self : PDFAnnotationStamp) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationstamp/setname(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::set_name(
   self : PDFAnnotationStamp,
   name : S,
@@ -23290,9 +23778,10 @@ extern "C" fn pdfannotationstamp_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationStamp_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::init_with_bounds_for_type(
   self : PDFAnnotationStamp,
   bounds : @CoreFoundation.CGRect,
@@ -23323,9 +23812,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::init_with_bounds_for_type
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::init_with_dictionary(
   self : PDFAnnotationStamp,
   dictionary : @Foundation.NSDictionary,
@@ -23352,9 +23842,10 @@ pub fn PDFAnnotationStamp::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::init_with_bounds(
   self : PDFAnnotationStamp,
   bounds : @CoreFoundation.CGRect,
@@ -23376,9 +23867,10 @@ pub fn PDFAnnotationStamp::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -23394,9 +23886,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::line_style_from_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::name_for_line_style(style : PDFLineStyle) -> String {
   @Objc2Runtime.nsstring_to_string(
     @Foundation.NSString::from_object(
@@ -23414,9 +23907,10 @@ pub fn PDFAnnotationStamp::name_for_line_style(style : PDFLineStyle) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23425,9 +23919,10 @@ pub fn PDFAnnotationStamp::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23436,9 +23931,10 @@ pub fn PDFAnnotationStamp::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::init(
   self : PDFAnnotationStamp,
 ) -> PDFAnnotationStamp {
@@ -23455,9 +23951,10 @@ pub fn PDFAnnotationStamp::init(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::new() -> PDFAnnotationStamp {
   PDFAnnotationStamp::from_object(
     @Objc2Runtime.nonnull_result(
@@ -23472,9 +23969,10 @@ pub fn PDFAnnotationStamp::new() -> PDFAnnotationStamp {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::alloc() -> PDFAnnotationStamp {
   PDFAnnotationStamp::from_object(
     @Objc2Runtime.nonnull_result(
@@ -23489,9 +23987,10 @@ pub fn PDFAnnotationStamp::alloc() -> PDFAnnotationStamp {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -23503,9 +24002,10 @@ pub fn PDFAnnotationStamp::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -23517,9 +24017,10 @@ pub fn PDFAnnotationStamp::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -23536,9 +24037,10 @@ pub fn PDFAnnotationStamp::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23548,9 +24050,10 @@ pub fn PDFAnnotationStamp::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23560,9 +24063,10 @@ pub fn PDFAnnotationStamp::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23572,9 +24076,10 @@ pub fn PDFAnnotationStamp::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23583,9 +24088,10 @@ pub fn PDFAnnotationStamp::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23594,9 +24100,10 @@ pub fn PDFAnnotationStamp::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23605,9 +24112,10 @@ pub fn PDFAnnotationStamp::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23621,9 +24129,10 @@ pub fn PDFAnnotationStamp::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23637,9 +24146,10 @@ pub fn PDFAnnotationStamp::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23648,9 +24158,10 @@ pub fn PDFAnnotationStamp::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23660,9 +24171,10 @@ pub fn PDFAnnotationStamp::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -23686,9 +24198,10 @@ pub fn PDFAnnotationStamp::cancel_previous_perform_requests_with_target_selector
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -23700,9 +24213,10 @@ pub fn PDFAnnotationStamp::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23711,9 +24225,10 @@ pub fn PDFAnnotationStamp::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23722,9 +24237,10 @@ pub fn PDFAnnotationStamp::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -23744,9 +24260,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::key_paths_for_values_affe
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -23759,9 +24276,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::automatically_notifies_ob
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -23779,9 +24297,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -23799,9 +24318,10 @@ pub fn PDFAnnotationStamp::class_fallbacks_for_keyed_archiver() -> @Foundation.N
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationStamp"),
@@ -23848,6 +24368,7 @@ pub fn PDFAnnotationStamp::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationStamp::alloc()` then `PDFAnnotationStamp::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationStamp::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationStamp {
@@ -23855,9 +24376,10 @@ pub fn PDFAnnotationStamp::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtext/icontype()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::icon_type(
   self : PDFAnnotationText,
 ) -> PDFTextAnnotationIconType {
@@ -23871,9 +24393,10 @@ pub fn PDFAnnotationText::icon_type(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtext/seticontype(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::set_icon_type(
   self : PDFAnnotationText,
   type_ : PDFTextAnnotationIconType,
@@ -23898,9 +24421,10 @@ extern "C" fn pdfannotationtext_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationText_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationText::init_with_bounds_for_type(
   self : PDFAnnotationText,
   bounds : @CoreFoundation.CGRect,
@@ -23931,9 +24455,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationText::init_with_bounds_for_type(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::init_with_dictionary(
   self : PDFAnnotationText,
   dictionary : @Foundation.NSDictionary,
@@ -23960,9 +24485,10 @@ pub fn PDFAnnotationText::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::init_with_bounds(
   self : PDFAnnotationText,
   bounds : @CoreFoundation.CGRect,
@@ -23984,9 +24510,10 @@ pub fn PDFAnnotationText::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationText::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -24002,9 +24529,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationText::line_style_from_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::name_for_line_style(style : PDFLineStyle) -> String {
   @Objc2Runtime.nsstring_to_string(
     @Foundation.NSString::from_object(
@@ -24022,9 +24550,10 @@ pub fn PDFAnnotationText::name_for_line_style(style : PDFLineStyle) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24033,9 +24562,10 @@ pub fn PDFAnnotationText::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24044,9 +24574,10 @@ pub fn PDFAnnotationText::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::init(self : PDFAnnotationText) -> PDFAnnotationText {
   PDFAnnotationText::from_object(
     @Objc2Runtime.nonnull_result(
@@ -24061,9 +24592,10 @@ pub fn PDFAnnotationText::init(self : PDFAnnotationText) -> PDFAnnotationText {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::new() -> PDFAnnotationText {
   PDFAnnotationText::from_object(
     @Objc2Runtime.nonnull_result(
@@ -24078,9 +24610,10 @@ pub fn PDFAnnotationText::new() -> PDFAnnotationText {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::alloc() -> PDFAnnotationText {
   PDFAnnotationText::from_object(
     @Objc2Runtime.nonnull_result(
@@ -24095,9 +24628,10 @@ pub fn PDFAnnotationText::alloc() -> PDFAnnotationText {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -24109,9 +24643,10 @@ pub fn PDFAnnotationText::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -24123,9 +24658,10 @@ pub fn PDFAnnotationText::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -24142,9 +24678,10 @@ pub fn PDFAnnotationText::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24154,9 +24691,10 @@ pub fn PDFAnnotationText::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24166,9 +24704,10 @@ pub fn PDFAnnotationText::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24178,9 +24717,10 @@ pub fn PDFAnnotationText::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24189,9 +24729,10 @@ pub fn PDFAnnotationText::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24200,9 +24741,10 @@ pub fn PDFAnnotationText::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24211,9 +24753,10 @@ pub fn PDFAnnotationText::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -24227,9 +24770,10 @@ pub fn PDFAnnotationText::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -24243,9 +24787,10 @@ pub fn PDFAnnotationText::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24254,9 +24799,10 @@ pub fn PDFAnnotationText::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24266,9 +24812,10 @@ pub fn PDFAnnotationText::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -24292,9 +24839,10 @@ pub fn PDFAnnotationText::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -24306,9 +24854,10 @@ pub fn PDFAnnotationText::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24317,9 +24866,10 @@ pub fn PDFAnnotationText::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24328,9 +24878,10 @@ pub fn PDFAnnotationText::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationText::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -24350,9 +24901,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationText::key_paths_for_values_affec
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationText::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -24365,9 +24917,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationText::automatically_notifies_obs
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationText::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -24385,9 +24938,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationText::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -24405,9 +24959,10 @@ pub fn PDFAnnotationText::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationText"),
@@ -24454,6 +25009,7 @@ pub fn PDFAnnotationText::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationText::alloc()` then `PDFAnnotationText::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationText::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationText {
@@ -24461,9 +25017,10 @@ pub fn PDFAnnotationText::new_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/stringvalue()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::string_value(
   self : PDFAnnotationTextWidget,
 ) -> String? {
@@ -24475,9 +25032,10 @@ pub fn PDFAnnotationTextWidget::string_value(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/setstringvalue(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_string_value(
   self : PDFAnnotationTextWidget,
   value : S,
@@ -24491,9 +25049,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_string_value(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/attributedstringvalue()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::attributed_string_value(
   self : PDFAnnotationTextWidget,
 ) -> @Foundation.NSAttributedString? {
@@ -24509,9 +25068,10 @@ pub fn PDFAnnotationTextWidget::attributed_string_value(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/setattributedstringvalue(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::set_attributed_string_value(
   self : PDFAnnotationTextWidget,
   value : @Foundation.NSAttributedString,
@@ -24524,9 +25084,10 @@ pub fn PDFAnnotationTextWidget::set_attributed_string_value(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/backgroundcolor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::background_color(
   self : PDFAnnotationTextWidget,
 ) -> @AppKit.NSColor? {
@@ -24542,9 +25103,10 @@ pub fn PDFAnnotationTextWidget::background_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/setbackgroundcolor(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::set_background_color(
   self : PDFAnnotationTextWidget,
   color : @AppKit.NSColor,
@@ -24557,9 +25119,10 @@ pub fn PDFAnnotationTextWidget::set_background_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/rotation()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::rotation(
   self : PDFAnnotationTextWidget,
 ) -> Int64 {
@@ -24570,9 +25133,10 @@ pub fn PDFAnnotationTextWidget::rotation(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/setrotation(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::set_rotation(
   self : PDFAnnotationTextWidget,
   rotation : Int32,
@@ -24585,9 +25149,10 @@ pub fn PDFAnnotationTextWidget::set_rotation(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/font()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::font(
   self : PDFAnnotationTextWidget,
 ) -> @AppKit.NSFont? {
@@ -24603,9 +25168,10 @@ pub fn PDFAnnotationTextWidget::font(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/setfont(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::set_font(
   self : PDFAnnotationTextWidget,
   font : @AppKit.NSFont,
@@ -24618,9 +25184,10 @@ pub fn PDFAnnotationTextWidget::set_font(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/fontcolor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::font_color(
   self : PDFAnnotationTextWidget,
 ) -> @AppKit.NSColor? {
@@ -24636,9 +25203,10 @@ pub fn PDFAnnotationTextWidget::font_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/setfontcolor(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::set_font_color(
   self : PDFAnnotationTextWidget,
   color : @AppKit.NSColor,
@@ -24651,9 +25219,10 @@ pub fn PDFAnnotationTextWidget::set_font_color(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/alignment()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::alignment(
   self : PDFAnnotationTextWidget,
 ) -> @AppKit.NSTextAlignment {
@@ -24667,9 +25236,10 @@ pub fn PDFAnnotationTextWidget::alignment(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/setalignment(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::set_alignment(
   self : PDFAnnotationTextWidget,
   alignment : @AppKit.NSTextAlignment,
@@ -24682,9 +25252,10 @@ pub fn PDFAnnotationTextWidget::set_alignment(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/maximumlength()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::maximum_length(
   self : PDFAnnotationTextWidget,
 ) -> UInt64 {
@@ -24695,9 +25266,10 @@ pub fn PDFAnnotationTextWidget::maximum_length(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/setmaximumlength(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::set_maximum_length(
   self : PDFAnnotationTextWidget,
   max_len : UInt64,
@@ -24710,9 +25282,10 @@ pub fn PDFAnnotationTextWidget::set_maximum_length(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/fieldname()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::field_name(
   self : PDFAnnotationTextWidget,
 ) -> String? {
@@ -24724,9 +25297,10 @@ pub fn PDFAnnotationTextWidget::field_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/setfieldname(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_field_name(
   self : PDFAnnotationTextWidget,
   name : S,
@@ -24740,9 +25314,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_field_name(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/ismultiline()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::is_multiline(
   self : PDFAnnotationTextWidget,
 ) -> Bool {
@@ -24753,9 +25328,10 @@ pub fn PDFAnnotationTextWidget::is_multiline(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotationtextwidget/setismultiline(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::set_is_multiline(
   self : PDFAnnotationTextWidget,
   multiline : Bool,
@@ -24780,9 +25356,10 @@ extern "C" fn pdfannotationtextwidget_initWithBounds_forType_withProperties_(
 ) -> NullableObject = "objc2_PDFAnnotationTextWidget_initWithBounds_forType_withProperties_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:fortype:withproperties:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::init_with_bounds_for_type(
   self : PDFAnnotationTextWidget,
   bounds : @CoreFoundation.CGRect,
@@ -24813,9 +25390,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::init_with_bounds_for
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(dictionary:for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::init_with_dictionary(
   self : PDFAnnotationTextWidget,
   dictionary : @Foundation.NSDictionary,
@@ -24842,9 +25420,10 @@ pub fn PDFAnnotationTextWidget::init_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/init(bounds:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::init_with_bounds(
   self : PDFAnnotationTextWidget,
   bounds : @CoreFoundation.CGRect,
@@ -24866,9 +25445,10 @@ pub fn PDFAnnotationTextWidget::init_with_bounds(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/linestyle(fromname:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::line_style_from_name(
   name : S,
 ) -> PDFLineStyle {
@@ -24884,9 +25464,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::line_style_from_name
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/pdfkit/pdfannotation/name(for:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::name_for_line_style(
   style : PDFLineStyle,
 ) -> String {
@@ -24906,9 +25487,10 @@ pub fn PDFAnnotationTextWidget::name_for_line_style(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -24917,9 +25499,10 @@ pub fn PDFAnnotationTextWidget::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -24928,9 +25511,10 @@ pub fn PDFAnnotationTextWidget::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::init(
   self : PDFAnnotationTextWidget,
 ) -> PDFAnnotationTextWidget {
@@ -24947,9 +25531,10 @@ pub fn PDFAnnotationTextWidget::init(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::new() -> PDFAnnotationTextWidget {
   PDFAnnotationTextWidget::from_object(
     @Objc2Runtime.nonnull_result(
@@ -24964,9 +25549,10 @@ pub fn PDFAnnotationTextWidget::new() -> PDFAnnotationTextWidget {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::alloc() -> PDFAnnotationTextWidget {
   PDFAnnotationTextWidget::from_object(
     @Objc2Runtime.nonnull_result(
@@ -24981,9 +25567,10 @@ pub fn PDFAnnotationTextWidget::alloc() -> PDFAnnotationTextWidget {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -24995,9 +25582,10 @@ pub fn PDFAnnotationTextWidget::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -25009,9 +25597,10 @@ pub fn PDFAnnotationTextWidget::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -25028,9 +25617,10 @@ pub fn PDFAnnotationTextWidget::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -25040,9 +25630,10 @@ pub fn PDFAnnotationTextWidget::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -25052,9 +25643,10 @@ pub fn PDFAnnotationTextWidget::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -25064,9 +25656,10 @@ pub fn PDFAnnotationTextWidget::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -25075,9 +25668,10 @@ pub fn PDFAnnotationTextWidget::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -25086,9 +25680,10 @@ pub fn PDFAnnotationTextWidget::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -25097,9 +25692,10 @@ pub fn PDFAnnotationTextWidget::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -25113,9 +25709,10 @@ pub fn PDFAnnotationTextWidget::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -25129,9 +25726,10 @@ pub fn PDFAnnotationTextWidget::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -25140,9 +25738,10 @@ pub fn PDFAnnotationTextWidget::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -25152,9 +25751,10 @@ pub fn PDFAnnotationTextWidget::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -25178,9 +25778,10 @@ pub fn PDFAnnotationTextWidget::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -25192,9 +25793,10 @@ pub fn PDFAnnotationTextWidget::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -25203,9 +25805,10 @@ pub fn PDFAnnotationTextWidget::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -25214,9 +25817,10 @@ pub fn PDFAnnotationTextWidget::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -25236,9 +25840,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::key_paths_for_values
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -25251,9 +25856,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::automatically_notifi
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -25271,9 +25877,10 @@ pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -25291,9 +25898,10 @@ pub fn PDFAnnotationTextWidget::class_fallbacks_for_keyed_archiver() -> @Foundat
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"PDFAnnotationTextWidget"),
@@ -25340,6 +25948,7 @@ pub fn PDFAnnotationTextWidget::new_with_dictionary(
 
 ///|
 /// `PDFAnnotationTextWidget::alloc()` then `PDFAnnotationTextWidget::init_with_bounds`.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn PDFAnnotationTextWidget::new_with_bounds(
   bounds : @CoreFoundation.CGRect,
 ) -> PDFAnnotationTextWidget {

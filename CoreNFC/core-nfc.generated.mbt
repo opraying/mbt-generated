@@ -1992,6 +1992,8 @@ pub impl @Foundation.IsNSObject for NFCISO15693ReadMultipleBlocksConfiguration w
 /// Only one NFCReaderSession can be active at any time in the system. Subsequent opened sessions will get queued up and processed by the system in FIFO order.
 /// The NFCISO15693 tag object returned by this session will only respond to the legacy APIs that are introduced in iOS11.
 ///
+/// Deprecated in the SDK: iOS 17.0.
+///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfciso15693readersession
 pub struct NFCISO15693ReaderSession(Object)
 
@@ -4483,9 +4485,10 @@ pub fn NFCISO15693Tag::write_dsfid_with_request_flag_raw(
 ///
 /// Use the replacement -lockDSFIDWithRequestFlag:completionHandler:.
 ///
-/// Deprecated: iOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfciso15693tag/lockdfsid(requestflags:completionhandler:)
+#deprecated("Apple SDK: iOS 14.0.")
 pub fn NFCISO15693Tag::lock_dfsid_with_request_flag(
   self : NFCISO15693Tag,
   flags : @Objc2Runtime.Bitflags[NFCISO15693RequestFlag],
@@ -4571,9 +4574,10 @@ pub fn NFCISO15693Tag::lock_dsfid_with_request_flag_raw(
 ///
 /// Use the replacement -getSystemInfoAndUIDWithRequestFlag:completionHandler:.
 ///
-/// Deprecated: iOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfciso15693tag/getsysteminfo(requestflags:completionhandler:)
+#deprecated("Apple SDK: iOS 14.0.")
 pub fn NFCISO15693Tag::get_system_info_with_request_flag(
   self : NFCISO15693Tag,
   flags : @Objc2Runtime.Bitflags[NFCISO15693RequestFlag],
@@ -6007,9 +6011,10 @@ pub async fn NFCISO15693Tag::write_dsfid_with_request_flag_async(
 ///
 /// Use the replacement -lockDSFIDWithRequestFlag:completionHandler:.
 ///
-/// Deprecated: iOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfciso15693tag/lockdfsid(requestflags:completionhandler:)
+#deprecated("Apple SDK: iOS 14.0.")
 pub async fn NFCISO15693Tag::lock_dfsid_with_request_flag_async(
   self : NFCISO15693Tag,
   flags : @Objc2Runtime.Bitflags[NFCISO15693RequestFlag],
@@ -13456,9 +13461,10 @@ pub fn NFCISO15693ReadMultipleBlocksConfiguration::new_with_range_chunk_size_max
 ///
 /// Returns: A new NFCISO15693ReaderSession instance.
 ///
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfciso15693readersession/initwithdelegate:queue:
+#deprecated("Apple SDK: iOS 17.0. No longer supported.")
 pub fn NFCISO15693ReaderSession::init_with_delegate(
   self : NFCISO15693ReaderSession,
   delegate : NFCReaderSessionDelegate,
@@ -13488,9 +13494,10 @@ pub fn NFCISO15693ReaderSession::init_with_delegate(
 ///             @link/ will become invalid, and all references to these tags shall be removed to properly release the resources.  Calling this method on an invalidated session
 ///             will have no effect; a new reader session is required to restart the reader.
 ///
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfciso15693readersession/restartpolling
+#deprecated("Apple SDK: iOS 17.0. No longer supported.")
 pub fn NFCISO15693ReaderSession::restart_polling(
   self : NFCISO15693ReaderSession,
 ) -> Unit {
@@ -13501,9 +13508,10 @@ pub fn NFCISO15693ReaderSession::restart_polling(
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfcreadersession-swift.class/readingavailable
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::reading_available() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13512,9 +13520,10 @@ pub fn NFCISO15693ReaderSession::reading_available() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13523,9 +13532,10 @@ pub fn NFCISO15693ReaderSession::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13534,9 +13544,10 @@ pub fn NFCISO15693ReaderSession::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::new() -> NFCISO15693ReaderSession {
   NFCISO15693ReaderSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13551,9 +13562,10 @@ pub fn NFCISO15693ReaderSession::new() -> NFCISO15693ReaderSession {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::alloc() -> NFCISO15693ReaderSession {
   NFCISO15693ReaderSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13568,9 +13580,10 @@ pub fn NFCISO15693ReaderSession::alloc() -> NFCISO15693ReaderSession {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -13582,9 +13595,10 @@ pub fn NFCISO15693ReaderSession::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -13596,9 +13610,10 @@ pub fn NFCISO15693ReaderSession::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -13615,9 +13630,10 @@ pub fn NFCISO15693ReaderSession::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13627,9 +13643,10 @@ pub fn NFCISO15693ReaderSession::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13639,9 +13656,10 @@ pub fn NFCISO15693ReaderSession::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13651,9 +13669,10 @@ pub fn NFCISO15693ReaderSession::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13662,9 +13681,10 @@ pub fn NFCISO15693ReaderSession::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13673,9 +13693,10 @@ pub fn NFCISO15693ReaderSession::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13684,9 +13705,10 @@ pub fn NFCISO15693ReaderSession::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -13700,9 +13722,10 @@ pub fn NFCISO15693ReaderSession::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -13716,9 +13739,10 @@ pub fn NFCISO15693ReaderSession::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13727,9 +13751,10 @@ pub fn NFCISO15693ReaderSession::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13739,9 +13764,10 @@ pub fn NFCISO15693ReaderSession::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -13765,9 +13791,10 @@ pub fn NFCISO15693ReaderSession::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -13779,9 +13806,10 @@ pub fn NFCISO15693ReaderSession::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13790,9 +13818,10 @@ pub fn NFCISO15693ReaderSession::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -13801,9 +13830,10 @@ pub fn NFCISO15693ReaderSession::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn[S : @Foundation.ToNSString] NFCISO15693ReaderSession::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -13823,9 +13853,10 @@ pub fn[S : @Foundation.ToNSString] NFCISO15693ReaderSession::key_paths_for_value
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn[S : @Foundation.ToNSString] NFCISO15693ReaderSession::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -13838,9 +13869,10 @@ pub fn[S : @Foundation.ToNSString] NFCISO15693ReaderSession::automatically_notif
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -13858,9 +13890,10 @@ pub fn NFCISO15693ReaderSession::class_fallbacks_for_keyed_archiver() -> @Founda
 }
 
 ///|
-/// Deprecated: iOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 17.0.")
 pub fn NFCISO15693ReaderSession::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NFCISO15693ReaderSession"),
@@ -14617,9 +14650,10 @@ pub fn[S : @Foundation.ToNSString] NFCNDEFPayload::well_known_type_text_payload_
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corenfc/nfcndefpayload/wellknowtypetextpayload(string:locale:)
+#deprecated("Apple SDK: iOS 13.0.")
 pub fn[S : @Foundation.ToNSString] NFCNDEFPayload::well_know_type_text_payload_with_string(
   text : S,
   locale~ : @Foundation.NSLocale,

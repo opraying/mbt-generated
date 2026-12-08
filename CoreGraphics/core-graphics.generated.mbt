@@ -8497,9 +8497,10 @@ extern "C" fn objc2_ffi_cg_color_space_create_with_icc_profile(
 ) -> CGColorSpace = "CGColorSpaceCreateWithICCProfile"
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcolorspace/init(iccprofiledata:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. No longer supported.")
 pub fn cg_color_space_create_with_icc_profile(
   data : @CoreFoundation.CFData?,
 ) -> @Objc2Runtime.CFRetained[CGColorSpace]? {
@@ -8519,9 +8520,10 @@ extern "C" fn objc2_ffi_cg_color_space_copy_icc_profile(
 ) -> @CoreFoundation.CFData = "CGColorSpaceCopyICCProfile"
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcolorspace/iccdata
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. No longer supported.")
 pub fn cg_color_space_copy_icc_profile(
   space : CGColorSpace?,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
@@ -8541,9 +8543,10 @@ extern "C" fn objc2_ffi_cg_color_space_create_with_platform_color_space(
 ) -> CGColorSpace = "CGColorSpaceCreateWithPlatformColorSpace"
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcolorspace/init(platformcolorspaceref:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. No longer supported.")
 pub fn cg_color_space_create_with_platform_color_space(
   ref_ : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[CGColorSpace]? {
@@ -9162,7 +9165,7 @@ extern "C" fn objc2_ffi_cg_font_create_with_platform_font(
 ) -> CGFont = "objc2_CGFontCreateWithPlatformFont"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated on macOS 10.6; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgfontcreatewithplatformfont
 pub fn cg_font_create_with_platform_font(
@@ -13976,7 +13979,7 @@ extern "C" fn objc2_pack_cgpdf_document_get_media_box(
 ) -> Double = "objc2_CGPDFDocumentGetMediaBox_pack"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgetmediabox
 pub fn cgpdf_document_get_media_box(
@@ -14011,7 +14014,7 @@ extern "C" fn objc2_pack_cgpdf_document_get_crop_box(
 ) -> Double = "objc2_CGPDFDocumentGetCropBox_pack"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgetcropbox
 pub fn cgpdf_document_get_crop_box(
@@ -14046,7 +14049,7 @@ extern "C" fn objc2_pack_cgpdf_document_get_bleed_box(
 ) -> Double = "objc2_CGPDFDocumentGetBleedBox_pack"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgetbleedbox
 pub fn cgpdf_document_get_bleed_box(
@@ -14081,7 +14084,7 @@ extern "C" fn objc2_pack_cgpdf_document_get_trim_box(
 ) -> Double = "objc2_CGPDFDocumentGetTrimBox_pack"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgettrimbox
 pub fn cgpdf_document_get_trim_box(
@@ -14116,7 +14119,7 @@ extern "C" fn objc2_pack_cgpdf_document_get_art_box(
 ) -> Double = "objc2_CGPDFDocumentGetArtBox_pack"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgetartbox
 pub fn cgpdf_document_get_art_box(
@@ -14149,7 +14152,7 @@ extern "C" fn objc2_ffi_cgpdf_document_get_rotation_angle(
 ) -> Int32 = "objc2_CGPDFDocumentGetRotationAngle"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgetrotationangle
 pub fn cgpdf_document_get_rotation_angle(
@@ -17797,6 +17800,8 @@ extern "C" fn objc2_ffi_cg_context_select_font(
 ) -> Unit = "CGContextSelectFont"
 
 ///|
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/selectfont(name:size:textencoding:)
 pub fn cg_context_select_font(
   c : CGContext?,
@@ -17825,6 +17830,8 @@ extern "C" fn objc2_ffi_cg_context_show_text(
 ) -> Unit = "CGContextShowText"
 
 ///|
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/showtext(string:length:)
 pub fn cg_context_show_text(
   c : CGContext?,
@@ -17853,6 +17860,8 @@ extern "C" fn objc2_ffi_cg_context_show_text_at_point(
 ) -> Unit = "CGContextShowTextAtPoint"
 
 ///|
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/showtextatpoint(x:y:string:length:)
 pub fn cg_context_show_text_at_point(
   c : CGContext?,
@@ -17885,6 +17894,8 @@ extern "C" fn objc2_ffi_cg_context_show_glyphs(
 ) -> Unit = "objc2_CGContextShowGlyphs"
 
 ///|
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/showglyphs(g:count:)
 pub fn cg_context_show_glyphs(c : CGContext?, g : ArrayView[Int32]) -> Unit {
   let objc2_c_raw = match c {
@@ -17923,6 +17934,8 @@ extern "C" fn objc2_ffi_cg_context_show_glyphs_at_point(
 ) -> Unit = "objc2_CGContextShowGlyphsAtPoint"
 
 ///|
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/showglyphsatpoint(x:y:glyphs:count:)
 pub fn cg_context_show_glyphs_at_point(
   c : CGContext?,
@@ -17975,6 +17988,8 @@ extern "C" fn objc2_ffi_cg_context_show_glyphs_with_advances(
 ) -> Unit = "objc2_CGContextShowGlyphsWithAdvances"
 
 ///|
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/showglyphswithadvances(glyphs:advances:count:)
 pub fn cg_context_show_glyphs_with_advances(
   c : CGContext?,
@@ -18059,7 +18074,7 @@ extern "C" fn objc2_ffi_cg_context_draw_pdf_document(
 ) -> Unit = "objc2_CGContextDrawPDFDocument"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontextdrawpdfdocument
 pub fn cg_context_draw_pdf_document(
@@ -20479,9 +20494,10 @@ extern "C" fn objc2_ffi_cg_window_list_create_image(
 ) -> CGImage = "objc2_CGWindowListCreateImage"
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgwindowlistcreateimage
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_window_list_create_image(
   screen_bounds : @CoreFoundation.CGRect,
   list_option : @Objc2Runtime.Bitflags[CGWindowListOption],
@@ -20516,9 +20532,10 @@ extern "C" fn objc2_ffi_cg_window_list_create_image_from_array(
 ) -> CGImage = "objc2_CGWindowListCreateImageFromArray"
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgwindowlistcreateimagefromarray
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn[S : @CoreFoundation.AsCFArray] cg_window_list_create_image_from_array(
   screen_bounds : @CoreFoundation.CGRect,
   window_array : S,
@@ -21091,9 +21108,10 @@ extern "C" fn objc2_ffi_cg_display_mode_copy_pixel_encoding(
 ) -> @CoreFoundation.CFString = "objc2_CGDisplayModeCopyPixelEncoding"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaymode/pixelencoding
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn cg_display_mode_copy_pixel_encoding(
   mode : CGDisplayMode?,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
@@ -21673,9 +21691,10 @@ pub extern "C" fn cg_display_restore_color_sync_settings() -> Unit = "objc2_CGDi
 extern "C" fn objc2_ffi_cg_display_is_captured(display : Int32) -> Int32 = "objc2_CGDisplayIsCaptured"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplayiscaptured(_:)
+#deprecated("Apple SDK: macOS 10.9. No longer supported.")
 pub fn cg_display_is_captured(
   display : UInt32,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -21885,7 +21904,10 @@ pub extern "C" fn cg_shielding_window_level() -> Int32 = "objc2_CGShieldingWindo
 extern "C" fn objc2_ffi_cg_display_create_image(display_id : Int32) -> CGImage = "objc2_CGDisplayCreateImage"
 
 ///|
+/// Deprecated (SDK): macOS 14.4. Please use ScreenCaptureKit instead.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaycreateimage
+#deprecated("Apple SDK: macOS 14.4. Please use ScreenCaptureKit instead.")
 pub fn cg_display_create_image(
   display_id : UInt32,
 ) -> @Objc2Runtime.CFRetained[CGImage]? raise @Objc2Runtime.CocoaError {
@@ -21907,7 +21929,10 @@ extern "C" fn objc2_ffi_cg_display_create_image_for_rect(
 ) -> CGImage = "objc2_CGDisplayCreateImageForRect"
 
 ///|
+/// Deprecated (SDK): macOS 14.4. Please use ScreenCaptureKit instead.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaycreateimageforrect
+#deprecated("Apple SDK: macOS 14.4. Please use ScreenCaptureKit instead.")
 pub fn cg_display_create_image_for_rect(
   display : UInt32,
   rect : @CoreFoundation.CGRect,
@@ -22062,9 +22087,10 @@ extern "C" fn objc2_ffi_cg_display_available_modes(
 ) -> @CoreFoundation.CFArray = "objc2_CGDisplayAvailableModes"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplayavailablemodes(_:)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_display_available_modes(
   dsp : UInt32,
 ) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError {
@@ -22090,9 +22116,10 @@ extern "C" fn objc2_ffi_cg_display_best_mode_for_parameters(
 ) -> @CoreFoundation.CFDictionary = "objc2_CGDisplayBestModeForParameters"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaybestmodeforparameters(_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_display_best_mode_for_parameters(
   display : UInt32,
   bits_per_pixel : UInt64,
@@ -22131,9 +22158,10 @@ extern "C" fn objc2_ffi_cg_display_best_mode_for_parameters_and_refresh_rate(
 ) -> @CoreFoundation.CFDictionary = "objc2_CGDisplayBestModeForParametersAndRefreshRate"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaybestmodeforparametersandrefreshrate(_:_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_display_best_mode_for_parameters_and_refresh_rate(
   display : UInt32,
   bits_per_pixel : UInt64,
@@ -22168,9 +22196,10 @@ extern "C" fn objc2_ffi_cg_display_current_mode(
 ) -> @CoreFoundation.CFDictionary = "objc2_CGDisplayCurrentMode"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaycurrentmode(_:)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_display_current_mode(
   display : UInt32,
 ) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
@@ -22193,9 +22222,10 @@ extern "C" fn objc2_ffi_cg_display_switch_to_mode(
 ) -> Int32 = "objc2_CGDisplaySwitchToMode"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplayswitchtomode(_:_:)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_display_switch_to_mode_status(
   display : UInt32,
   mode : @CoreFoundation.CFDictionary?,
@@ -22217,11 +22247,12 @@ pub fn cg_display_switch_to_mode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplayswitchtomode(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_display_switch_to_mode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_display_switch_to_mode(
   display : UInt32,
   mode : @CoreFoundation.CFDictionary?,
@@ -22975,9 +23006,10 @@ extern "C" fn objc2_ffi_cg_configure_display_mode(
 ) -> Int32 = "objc2_CGConfigureDisplayMode"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgconfiguredisplaymode(_:_:_:)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_configure_display_mode_status(
   config : CGDisplayConfig?,
   display : UInt32,
@@ -23005,11 +23037,12 @@ pub fn cg_configure_display_mode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgconfiguredisplaymode(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_configure_display_mode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_configure_display_mode(
   config : CGDisplayConfig?,
   display : UInt32,
@@ -23223,9 +23256,10 @@ pub fn cg_display_fade(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplayfadeoperationinprogress()
+#deprecated("Apple SDK: macOS 10.9. No longer supported.")
 pub extern "C" fn cg_display_fade_operation_in_progress() -> Int32 = "objc2_CGDisplayFadeOperationInProgress"
 
 ///|
@@ -23236,9 +23270,10 @@ extern "C" fn objc2_ffi_cg_display_stream_update_get_type_id() -> Int64 = "objc2
 ///
 /// Returns: The CFTypeID of the CGDisplayStreamUpdate class.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamupdategettypeid
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_update_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cg_display_stream_update_get_type_id", b"CGDisplayStreamUpdateGetTypeID",
@@ -23264,9 +23299,10 @@ extern "C" fn objc2_ffi_cg_display_stream_update_get_rects(
 ///
 /// Returns: A pointer to the array of CGRectangles.  This array should not be freed by the caller.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamupdategetrects
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_update_get_rects(
   update_ref : CGDisplayStreamUpdate?,
   rect_type : CGDisplayStreamUpdateRectType,
@@ -23309,9 +23345,10 @@ extern "C" fn objc2_ffi_cg_display_stream_update_create_merged_update(
 ///
 /// Returns: The new CGDisplayStreamUpdateRef
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamupdatecreatemergedupdate
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_update_create_merged_update(
   first_update : CGDisplayStreamUpdate?,
   second_update : CGDisplayStreamUpdate?,
@@ -23350,9 +23387,10 @@ extern "C" fn objc2_ffi_cg_display_stream_update_get_moved_rects_delta(
 ///
 /// The delta values describe the offset from the moved rectangles back to the source location.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamupdategetmovedrectsdelta
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_update_get_moved_rects_delta(
   update_ref : CGDisplayStreamUpdate?,
 ) -> (Double, Double) raise @Objc2Runtime.CocoaError {
@@ -23384,9 +23422,10 @@ extern "C" fn objc2_ffi_cg_display_stream_update_get_drop_count(
 /// This call is primarily useful for performance measurement to determine if the client is keeping up with
 /// all WindowServer updates.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamupdategetdropcount
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_update_get_drop_count(
   update_ref : CGDisplayStreamUpdate?,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
@@ -23408,9 +23447,10 @@ extern "C" fn objc2_ffi_cg_display_stream_get_type_id() -> Int64 = "objc2_CGDisp
 ///
 /// Returns: The CFTypeID of the CGDisplayStream class.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamgettypeid
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cg_display_stream_get_type_id", b"CGDisplayStreamGetTypeID",
@@ -23442,9 +23482,10 @@ pub fn cg_display_stream_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError 
 ///
 /// Returns: The new CGDisplayStream object.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamcreate
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_create(
   display : UInt32,
   output_width : UInt64,
@@ -23543,9 +23584,10 @@ pub fn cg_display_stream_create_raw(
 ///
 /// Returns: The new CGDisplayStream object.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamcreatewithdispatchqueue
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_create_with_dispatch_queue(
   display : UInt32,
   output_width : UInt64,
@@ -23646,9 +23688,10 @@ extern "C" fn objc2_ffi_cg_display_stream_start(
 ///
 /// Returns: kCGErrorSuccess If the display stream was started, otherwise an error.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamstart
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_start_status(
   display_stream : CGDisplayStream?,
 ) -> CGError raise @Objc2Runtime.CocoaError {
@@ -23673,11 +23716,12 @@ pub fn cg_display_stream_start_status(
 ///
 /// Returns: kCGErrorSuccess If the display stream was started, otherwise an error.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamstart
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_display_stream_start_status` returns the raw code.
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_start(display_stream : CGDisplayStream?) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "cg_display_stream_start", b"CGDisplayStreamStart",
@@ -23706,9 +23750,10 @@ extern "C" fn objc2_ffi_cg_display_stream_stop(
 /// status of kCGDisplayStreamFrameStatusStopped.  After that point it is safe to release the CGDisplayStream.
 /// It is safe to call this function from within the handler block, but the previous caveat still applies.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamstop
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_stop_status(
   display_stream : CGDisplayStream?,
 ) -> CGError raise @Objc2Runtime.CocoaError {
@@ -23737,11 +23782,12 @@ pub fn cg_display_stream_stop_status(
 /// status of kCGDisplayStreamFrameStatusStopped.  After that point it is safe to release the CGDisplayStream.
 /// It is safe to call this function from within the handler block, but the previous caveat still applies.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamstop
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_display_stream_stop_status` returns the raw code.
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_stop(display_stream : CGDisplayStream?) -> Unit raise {
   @Objc2Runtime.require_symbol("cg_display_stream_stop", b"CGDisplayStreamStop")
   @Objc2Runtime.check_status(
@@ -23765,9 +23811,10 @@ extern "C" fn objc2_ffi_cg_display_stream_get_run_loop_source(
 /// Returns: The CFRunLoopSource for this displayStream.  Note: This function will return NULL if the
 /// display stream was created via  CGDisplayStreamCreateWithDispatchQueue().
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamgetrunloopsource
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn cg_display_stream_get_run_loop_source(
   display_stream : CGDisplayStream?,
 ) -> @CoreFoundation.CFRunLoopSource? raise @Objc2Runtime.CocoaError {
@@ -23796,9 +23843,10 @@ extern "C" fn objc2_ffi_cg_register_screen_refresh_callback(
 ) -> Int32 = "objc2_CGRegisterScreenRefreshCallback"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgregisterscreenrefreshcallback(_:_:)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn cg_register_screen_refresh_callback_status(
   callback : @Objc2Runtime.Ptr,
   user_info : @Objc2Runtime.Ptr,
@@ -23813,11 +23861,12 @@ pub fn cg_register_screen_refresh_callback_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgregisterscreenrefreshcallback(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_register_screen_refresh_callback_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn cg_register_screen_refresh_callback(
   callback : @Objc2Runtime.Ptr,
   user_info : @Objc2Runtime.Ptr,
@@ -23832,10 +23881,11 @@ pub fn cg_register_screen_refresh_callback(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgunregisterscreenrefreshcallback(_:_:)
 #borrow(callback, user_info)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn cg_unregister_screen_refresh_callback(
   callback : @Objc2Runtime.Ptr,
   user_info : @Objc2Runtime.Ptr,
@@ -23848,7 +23898,7 @@ extern "C" fn objc2_ffi_cg_wait_for_screen_refresh_rects(
 ) -> CFType = "objc2_CGWaitForScreenRefreshRects"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgwaitforscreenrefreshrects(_:_:)
 fn objc2_st_cg_wait_for_screen_refresh_rects(count : Ref[UInt32]?) -> CFType {
@@ -23870,11 +23920,12 @@ pub fn cg_wait_for_screen_refresh_rects_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgwaitforscreenrefreshrects(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_wait_for_screen_refresh_rects_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn cg_wait_for_screen_refresh_rects(count : Ref[UInt32]?) -> CFType raise {
   @Objc2Runtime.require_symbol(
     "cg_wait_for_screen_refresh_rects", b"CGWaitForScreenRefreshRects",
@@ -23892,9 +23943,10 @@ extern "C" fn objc2_ffi_cg_screen_register_move_callback(
 ) -> Int32 = "objc2_CGScreenRegisterMoveCallback"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgscreenregistermovecallback(_:_:)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn cg_screen_register_move_callback_status(
   callback : @Objc2Runtime.Ptr,
   user_info : @Objc2Runtime.Ptr,
@@ -23909,11 +23961,12 @@ pub fn cg_screen_register_move_callback_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgscreenregistermovecallback(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_screen_register_move_callback_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn cg_screen_register_move_callback(
   callback : @Objc2Runtime.Ptr,
   user_info : @Objc2Runtime.Ptr,
@@ -23928,10 +23981,11 @@ pub fn cg_screen_register_move_callback(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgscreenunregistermovecallback(_:_:)
 #borrow(callback, user_info)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn cg_screen_unregister_move_callback(
   callback : @Objc2Runtime.Ptr,
   user_info : @Objc2Runtime.Ptr,
@@ -23946,7 +24000,7 @@ extern "C" fn objc2_ffi_cg_wait_for_screen_update_rects(
 ) -> CFType = "objc2_CGWaitForScreenUpdateRects"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgwaitforscreenupdaterects(_:_:_:_:_:)
 fn objc2_st_cg_wait_for_screen_update_rects(
@@ -23997,11 +24051,12 @@ pub fn cg_wait_for_screen_update_rects_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgwaitforscreenupdaterects(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_wait_for_screen_update_rects_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn cg_wait_for_screen_update_rects(
   requested_operations : @Objc2Runtime.Bitflags[CGScreenUpdateOperation],
   current_operation : Ref[@Objc2Runtime.Bitflags[CGScreenUpdateOperation]]?,
@@ -24018,24 +24073,27 @@ pub fn cg_wait_for_screen_update_rects(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgreleasescreenrefreshrects(_:)
 #borrow(rects)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn cg_release_screen_refresh_rects(
   rects : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_CGReleaseScreenRefreshRects"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcursorisvisible()
+#deprecated("Apple SDK: macOS 10.9. No longer supported.")
 pub extern "C" fn cg_cursor_is_visible() -> Int32 = "objc2_CGCursorIsVisible"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcursorisdrawninframebuffer()
+#deprecated("Apple SDK: macOS 10.9. No longer supported.")
 pub extern "C" fn cg_cursor_is_drawn_in_framebuffer() -> Int32 = "objc2_CGCursorIsDrawnInFramebuffer"
 
 ///|
@@ -24134,9 +24192,10 @@ extern "C" fn objc2_ffi_cg_enable_event_state_combining(
 ) -> Int32 = "objc2_CGEnableEventStateCombining"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgenableeventstatecombining(_:)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_enable_event_state_combining_status(
   combine_state : Int32,
 ) -> CGError raise @Objc2Runtime.CocoaError {
@@ -24150,11 +24209,12 @@ pub fn cg_enable_event_state_combining_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgenableeventstatecombining(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_enable_event_state_combining_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_enable_event_state_combining(combine_state : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "cg_enable_event_state_combining", b"CGEnableEventStateCombining",
@@ -24169,9 +24229,10 @@ pub fn cg_enable_event_state_combining(combine_state : Int32) -> Unit raise {
 extern "C" fn objc2_ffi_cg_inhibit_local_events(inhibit : Int32) -> Int32 = "objc2_CGInhibitLocalEvents"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cginhibitlocalevents(_:)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_inhibit_local_events_status(
   inhibit : Int32,
 ) -> CGError raise @Objc2Runtime.CocoaError {
@@ -24184,11 +24245,12 @@ pub fn cg_inhibit_local_events_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cginhibitlocalevents(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_inhibit_local_events_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_inhibit_local_events(inhibit : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "cg_inhibit_local_events", b"CGInhibitLocalEvents",
@@ -24207,9 +24269,10 @@ extern "C" fn objc2_ffi_cg_post_keyboard_event(
 ) -> Int32 = "objc2_CGPostKeyboardEvent"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpostkeyboardevent(_:_:_:)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_post_keyboard_event_status(
   key_char : UInt16,
   virtual_key : UInt16,
@@ -24229,11 +24292,12 @@ pub fn cg_post_keyboard_event_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpostkeyboardevent(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_post_keyboard_event_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_post_keyboard_event(
   key_char : UInt16,
   virtual_key : UInt16,
@@ -24253,9 +24317,10 @@ extern "C" fn objc2_ffi_cg_set_local_events_filter_during_suppression_state(
 ) -> Int32 = "objc2_CGSetLocalEventsFilterDuringSuppressionState"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgsetlocaleventsfilterduringsuppressionstate(_:_:)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_set_local_events_filter_during_suppression_state_status(
   filter : @Objc2Runtime.Bitflags[CGEventFilterMask],
   state : CGEventSuppressionState,
@@ -24273,11 +24338,12 @@ pub fn cg_set_local_events_filter_during_suppression_state_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgsetlocaleventsfilterduringsuppressionstate(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_set_local_events_filter_during_suppression_state_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_set_local_events_filter_during_suppression_state(
   filter : @Objc2Runtime.Bitflags[CGEventFilterMask],
   state : CGEventSuppressionState,
@@ -24297,9 +24363,10 @@ extern "C" fn objc2_ffi_cg_set_local_events_suppression_interval(
 ) -> Int32 = "objc2_CGSetLocalEventsSuppressionInterval"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgsetlocaleventssuppressioninterval(_:)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_set_local_events_suppression_interval_status(
   seconds : Double,
 ) -> CGError raise @Objc2Runtime.CocoaError {
@@ -24313,11 +24380,12 @@ pub fn cg_set_local_events_suppression_interval_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgsetlocaleventssuppressioninterval(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_set_local_events_suppression_interval_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn cg_set_local_events_suppression_interval(seconds : Double) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "cg_set_local_events_suppression_interval", b"CGSetLocalEventsSuppressionInterval",
@@ -24332,9 +24400,10 @@ pub fn cg_set_local_events_suppression_interval(seconds : Double) -> Unit raise 
 extern "C" fn objc2_ffi_cg_window_server_cf_mach_port() -> @CoreFoundation.CFMachPort = "objc2_CGWindowServerCFMachPort"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgwindowservercfmachport()
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn cg_window_server_cf_mach_port() -> @Objc2Runtime.CFRetained[
   @CoreFoundation.CFMachPort,
 ]? raise @Objc2Runtime.CocoaError {
@@ -27430,9 +27499,10 @@ pub fn CGColorSpace::create_copy_with_standard_range(
 
 ///|
 /// Method form of `cg_color_space_copy_icc_profile`.
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcolorspace/iccdata
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. No longer supported.")
 pub fn CGColorSpace::copy_icc_profile(
   self : CGColorSpace,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
@@ -28753,7 +28823,7 @@ pub fn CGPDFDocument::access_permissions(self : CGPDFDocument) -> UInt32 {
 
 ///|
 /// Method form of `cgpdf_document_get_media_box`.
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgetmediabox
 pub fn CGPDFDocument::media_box(
@@ -28765,7 +28835,7 @@ pub fn CGPDFDocument::media_box(
 
 ///|
 /// Method form of `cgpdf_document_get_crop_box`.
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgetcropbox
 pub fn CGPDFDocument::crop_box(
@@ -28777,7 +28847,7 @@ pub fn CGPDFDocument::crop_box(
 
 ///|
 /// Method form of `cgpdf_document_get_bleed_box`.
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgetbleedbox
 pub fn CGPDFDocument::bleed_box(
@@ -28789,7 +28859,7 @@ pub fn CGPDFDocument::bleed_box(
 
 ///|
 /// Method form of `cgpdf_document_get_trim_box`.
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgettrimbox
 pub fn CGPDFDocument::trim_box(
@@ -28801,7 +28871,7 @@ pub fn CGPDFDocument::trim_box(
 
 ///|
 /// Method form of `cgpdf_document_get_art_box`.
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgetartbox
 pub fn CGPDFDocument::art_box(
@@ -28813,7 +28883,7 @@ pub fn CGPDFDocument::art_box(
 
 ///|
 /// Method form of `cgpdf_document_get_rotation_angle`.
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgpdfdocumentgetrotationangle
 pub fn CGPDFDocument::rotation_angle(
@@ -30060,6 +30130,8 @@ pub fn CGContext::convert_rect_to_user_space(
 
 ///|
 /// Method form of `cg_context_select_font`.
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/selectfont(name:size:textencoding:)
 pub fn CGContext::select_font(
   self : CGContext,
@@ -30072,6 +30144,8 @@ pub fn CGContext::select_font(
 
 ///|
 /// Method form of `cg_context_show_text`.
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/showtext(string:length:)
 pub fn CGContext::show_text(
   self : CGContext,
@@ -30083,6 +30157,8 @@ pub fn CGContext::show_text(
 
 ///|
 /// Method form of `cg_context_show_text_at_point`.
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/showtextatpoint(x:y:string:length:)
 pub fn CGContext::show_text_at_point(
   self : CGContext,
@@ -30096,6 +30172,8 @@ pub fn CGContext::show_text_at_point(
 
 ///|
 /// Method form of `cg_context_show_glyphs`.
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/showglyphs(g:count:)
 pub fn CGContext::show_glyphs(self : CGContext, g : ArrayView[Int32]) -> Unit {
   cg_context_show_glyphs(Some(self), g)
@@ -30103,6 +30181,8 @@ pub fn CGContext::show_glyphs(self : CGContext, g : ArrayView[Int32]) -> Unit {
 
 ///|
 /// Method form of `cg_context_show_glyphs_at_point`.
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/showglyphsatpoint(x:y:glyphs:count:)
 pub fn CGContext::show_glyphs_at_point(
   self : CGContext,
@@ -30115,6 +30195,8 @@ pub fn CGContext::show_glyphs_at_point(
 
 ///|
 /// Method form of `cg_context_show_glyphs_with_advances`.
+/// Deprecated on macOS 10.9, iOS 7.0, watchOS 2.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontext/showglyphswithadvances(glyphs:advances:count:)
 pub fn CGContext::show_glyphs_with_advances(
   self : CGContext,
@@ -30127,7 +30209,7 @@ pub fn CGContext::show_glyphs_with_advances(
 
 ///|
 /// Method form of `cg_context_draw_pdf_document`.
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated on macOS 10.5; still current on the other platforms. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgcontextdrawpdfdocument
 pub fn CGContext::draw_pdf_document(
@@ -30442,9 +30524,10 @@ pub fn CGDisplayMode::height(
 
 ///|
 /// Method form of `cg_display_mode_copy_pixel_encoding`.
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaymode/pixelencoding
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn CGDisplayMode::copy_pixel_encoding(
   self : CGDisplayMode,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
@@ -30516,9 +30599,10 @@ pub fn CGDisplayMode::pixel_height(
 ///
 /// Returns: A pointer to the array of CGRectangles.  This array should not be freed by the caller.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamupdategetrects
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn CGDisplayStreamUpdate::rects(
   self : CGDisplayStreamUpdate,
   rect_type : CGDisplayStreamUpdateRectType,
@@ -30542,9 +30626,10 @@ pub fn CGDisplayStreamUpdate::rects(
 ///
 /// Returns: The new CGDisplayStreamUpdateRef
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamupdatecreatemergedupdate
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn CGDisplayStreamUpdate::create_merged_update(
   self : CGDisplayStreamUpdate,
   second_update : CGDisplayStreamUpdate?,
@@ -30563,9 +30648,10 @@ pub fn CGDisplayStreamUpdate::create_merged_update(
 ///
 /// The delta values describe the offset from the moved rectangles back to the source location.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamupdategetmovedrectsdelta
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn CGDisplayStreamUpdate::moved_rects_delta(
   self : CGDisplayStreamUpdate,
 ) -> (Double, Double) raise @Objc2Runtime.CocoaError {
@@ -30584,9 +30670,10 @@ pub fn CGDisplayStreamUpdate::moved_rects_delta(
 /// This call is primarily useful for performance measurement to determine if the client is keeping up with
 /// all WindowServer updates.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamupdategetdropcount
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn CGDisplayStreamUpdate::drop_count(
   self : CGDisplayStreamUpdate,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
@@ -30602,11 +30689,12 @@ pub fn CGDisplayStreamUpdate::drop_count(
 ///
 /// Returns: kCGErrorSuccess If the display stream was started, otherwise an error.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamstart
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_display_stream_start_status` returns the raw code.
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn CGDisplayStream::start(self : CGDisplayStream) -> Unit raise {
   cg_display_stream_start(Some(self))
 }
@@ -30624,11 +30712,12 @@ pub fn CGDisplayStream::start(self : CGDisplayStream) -> Unit raise {
 /// status of kCGDisplayStreamFrameStatusStopped.  After that point it is safe to release the CGDisplayStream.
 /// It is safe to call this function from within the handler block, but the previous caveat still applies.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamstop
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_display_stream_stop_status` returns the raw code.
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn CGDisplayStream::stop(self : CGDisplayStream) -> Unit raise {
   cg_display_stream_stop(Some(self))
 }
@@ -30643,9 +30732,10 @@ pub fn CGDisplayStream::stop(self : CGDisplayStream) -> Unit raise {
 /// Returns: The CFRunLoopSource for this displayStream.  Note: This function will return NULL if the
 /// display stream was created via  CGDisplayStreamCreateWithDispatchQueue().
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Please use ScreenCaptureKit instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgdisplaystreamgetrunloopsource
+#deprecated("Apple SDK: macOS 14.0. Please use ScreenCaptureKit instead.")
 pub fn CGDisplayStream::run_loop_source(
   self : CGDisplayStream,
 ) -> @CoreFoundation.CFRunLoopSource? raise @Objc2Runtime.CocoaError {

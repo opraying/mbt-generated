@@ -1783,6 +1783,8 @@ pub extend UIItemProviderReadingAugmentationDesignating with IsUIItemProviderRea
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0. UIAcceleration has been replaced by the CoreMotion framework.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiaccelerometerdelegate
 pub struct UIAccelerometerDelegate(Object)
 
@@ -12170,6 +12172,8 @@ pub extend UIDocumentPickerDelegate with IsUIDocumentPickerDelegate::{
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0. UIDocumentMenuDelegate is deprecated. Use UIDocumentPickerViewController directly.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentmenudelegate
 pub struct UIDocumentMenuDelegate(Object)
 
@@ -26387,6 +26391,8 @@ pub impl @Foundation.IsNSObject for NSDataAsset with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification
 pub struct UILocalNotification(Object)
 
@@ -26505,6 +26511,8 @@ pub impl @Foundation.IsNSObject for UILocalNotification with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiacceleration
 pub struct UIAcceleration(Object)
 
@@ -26606,6 +26614,8 @@ pub impl @Foundation.IsNSObject for UIAcceleration with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiaccelerometer
 pub struct UIAccelerometer(Object)
 
@@ -37983,6 +37993,8 @@ pub impl @Foundation.IsNSObject for UITextField with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet
 pub struct UIActionSheet(Object)
 
@@ -38221,6 +38233,8 @@ pub impl @Foundation.IsNSObject for UIActionSheet with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview
 pub struct UIAlertView(Object)
 
@@ -39086,6 +39100,8 @@ pub impl @Foundation.IsNSObject for UIViewController with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uipreviewaction
 pub struct UIPreviewAction(Object)
 
@@ -39194,6 +39210,8 @@ pub impl @Foundation.IsNSObject for UIPreviewAction with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uipreviewactiongroup
 pub struct UIPreviewActionGroup(Object)
 
@@ -50076,6 +50094,8 @@ pub impl @Foundation.IsNSObject for UITableViewCell with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0. Use UIContextualAction and related APIs instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewrowaction
 pub struct UITableViewRowAction(Object)
 
@@ -54699,6 +54719,8 @@ pub impl @Foundation.IsNSObject for UIDocumentPickerViewController with fn as_ns
 }
 
 ///|
+/// Deprecated in the SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentmenuviewcontroller
 pub struct UIDocumentMenuViewController(Object)
 
@@ -54956,6 +54978,8 @@ pub impl @Foundation.IsNSObject for UIDocumentMenuViewController with fn as_nsob
 }
 
 ///|
+/// Deprecated in the SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerextensionviewcontroller
 pub struct UIDocumentPickerExtensionViewController(Object)
 
@@ -60584,6 +60608,8 @@ pub impl @Foundation.IsNSObject for UIMutableApplicationShortcutItem with fn as_
 }
 
 ///|
+/// Deprecated in the SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationsettings
 pub struct UIUserNotificationSettings(Object)
 
@@ -60703,6 +60729,8 @@ pub impl @Foundation.IsNSObject for UIUserNotificationSettings with fn as_nsobje
 }
 
 ///|
+/// Deprecated in the SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationcategory
 pub struct UIUserNotificationCategory(Object)
 
@@ -60829,6 +60857,8 @@ pub impl @Foundation.IsNSObject for UIUserNotificationCategory with fn as_nsobje
 }
 
 ///|
+/// Deprecated in the SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationcategory
 pub struct UIMutableUserNotificationCategory(Object)
 
@@ -60974,6 +61004,8 @@ pub impl @Foundation.IsNSObject for UIMutableUserNotificationCategory with fn as
 }
 
 ///|
+/// Deprecated in the SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction
 pub struct UIUserNotificationAction(Object)
 
@@ -61100,6 +61132,8 @@ pub impl @Foundation.IsNSObject for UIUserNotificationAction with fn as_nsobject
 }
 
 ///|
+/// Deprecated in the SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction
 pub struct UIMutableUserNotificationAction(Object)
 
@@ -64365,6 +64399,8 @@ pub impl @Foundation.IsNSObject for UIManagedDocument with fn as_nsobject(self) 
 }
 
 ///|
+/// Deprecated in the SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller
 pub struct UIMenuController(Object)
 
@@ -64468,6 +64504,8 @@ pub impl @Foundation.IsNSObject for UIMenuController with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenuitem
 pub struct UIMenuItem(Object)
 
@@ -65692,6 +65730,8 @@ pub impl @Foundation.IsNSObject for UINavigationBar with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uinib
 pub struct UINib(Object)
 
@@ -67145,6 +67185,8 @@ pub impl @Foundation.IsNSObject for UIPinchGestureRecognizer with fn as_nsobject
 }
 
 ///|
+/// Deprecated in the SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller
 pub struct UIPopoverController(Object)
 
@@ -70198,6 +70240,8 @@ pub impl @Foundation.IsNSObject for UISearchController with fn as_nsobject(self)
 }
 
 ///|
+/// Deprecated in the SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller
 pub struct UISearchDisplayController(Object)
 
@@ -71808,6 +71852,8 @@ pub impl @Foundation.IsNSObject for UIStepper with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboard
 pub struct UIStoryboard(Object)
 
@@ -71905,6 +71951,8 @@ pub impl @Foundation.IsNSObject for UIStoryboard with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboardsegue
 pub struct UIStoryboardSegue(Object)
 
@@ -72133,6 +72181,8 @@ pub impl @Foundation.IsNSObject for UIStoryboardUnwindSegueSource with fn as_nso
 }
 
 ///|
+/// Deprecated in the SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboardpopoversegue
 pub struct UIStoryboardPopoverSegue(Object)
 
@@ -75554,6 +75604,8 @@ pub impl @Foundation.IsNSObject for UIVideoEditorController with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: iOS 12.0. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview
 pub struct UIWebView(Object)
 
@@ -86161,6 +86213,8 @@ pub impl @Foundation.IsNSObject for UIWindowSceneProminentPlacement with fn as_n
 /// replaced scene. There is no impact on the sizing of either scene.
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); absent on older systems (`static_class()` is `None`).
+///
+/// Deprecated in the SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscenereplaceplacement-c.class
 pub struct UIWindowSceneReplacePlacement(Object)
@@ -104622,9 +104676,10 @@ pub fn UIItemProviderReadingAugmentationDesignating::implement(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiaccelerometerdelegate/accelerometer:didaccelerate:
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometerDelegate::accelerometer(
   self : UIAccelerometerDelegate,
   accelerometer : UIAccelerometer,
@@ -109712,9 +109767,10 @@ pub fn UITraitEnvironment::trait_collection(
 ///|
 /// To be overridden as needed to provide custom behavior when the environment's traits change.
 ///
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Use the trait change registration APIs declared in the UITraitChangeObservable protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitraitenvironment/traitcollectiondidchange(_:)
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Use the trait change registration APIs declared in the UITraitChangeObservable protocol.")
 pub fn UITraitEnvironment::trait_collection_did_change(
   self : UITraitEnvironment,
   previous_trait_collection? : UITraitCollection,
@@ -110066,9 +110122,10 @@ pub fn UIFocusEnvironment::did_update_focus_in_context(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uifocusenvironment/preferredfocusedview
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0.")
 pub fn UIFocusEnvironment::preferred_focused_view(
   self : UIFocusEnvironment,
 ) -> UIView? {
@@ -111935,9 +111992,10 @@ pub fn UIContextMenuInteractionDelegate::context_menu_interaction_will_end_for_c
 /// - `interaction`: The UIContextMenuInteraction requesting a highlighting preview.
 /// - `configuration`: The configuration of the menu about to be displayed by this interaction.
 ///
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, watchOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicontextmenuinteractiondelegate/contextmenuinteraction(_:previewforhighlightingmenuwithconfiguration:)
+#deprecated("Apple SDK: iOS 16.0, watchOS 9.0, visionOS 1.0.")
 pub fn UIContextMenuInteractionDelegate::context_menu_interaction_preview_for_highlighting_menu_with_configuration(
   self : UIContextMenuInteractionDelegate,
   interaction : UIContextMenuInteraction,
@@ -111969,9 +112027,10 @@ pub fn UIContextMenuInteractionDelegate::context_menu_interaction_preview_for_hi
 /// Returns: Return a UITargetedPreview describing the desired dismissal target. Return nil to cause the menu to
 ///         animate away without morphing into a specific view.
 ///
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, watchOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicontextmenuinteractiondelegate/contextmenuinteraction(_:previewfordismissingmenuwithconfiguration:)
+#deprecated("Apple SDK: iOS 16.0, watchOS 9.0, visionOS 1.0.")
 pub fn UIContextMenuInteractionDelegate::context_menu_interaction_preview_for_dismissing_menu_with_configuration(
   self : UIContextMenuInteractionDelegate,
   interaction : UIContextMenuInteraction,
@@ -123253,9 +123312,10 @@ pub fn UITextFieldDelegate::on_insert_input_suggestion(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheetdelegate/actionsheet(_:clickedbuttonat:)
+#deprecated("Apple SDK: iOS 8.3. Use UIAlertController instead.")
 pub fn UIActionSheetDelegate::action_sheet_clicked_button_at_index(
   self : UIActionSheetDelegate,
   action_sheet : UIActionSheet,
@@ -123270,9 +123330,10 @@ pub fn UIActionSheetDelegate::action_sheet_clicked_button_at_index(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheetdelegate/actionsheetcancel(_:)
+#deprecated("Apple SDK: iOS 8.3. Use UIAlertController instead.")
 pub fn UIActionSheetDelegate::action_sheet_cancel(
   self : UIActionSheetDelegate,
   action_sheet : UIActionSheet,
@@ -123285,9 +123346,10 @@ pub fn UIActionSheetDelegate::action_sheet_cancel(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheetdelegate/willpresent(_:)
+#deprecated("Apple SDK: iOS 8.3. Use UIAlertController instead.")
 pub fn UIActionSheetDelegate::will_present_action_sheet(
   self : UIActionSheetDelegate,
   action_sheet : UIActionSheet,
@@ -123300,9 +123362,10 @@ pub fn UIActionSheetDelegate::will_present_action_sheet(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheetdelegate/didpresent(_:)
+#deprecated("Apple SDK: iOS 8.3. Use UIAlertController instead.")
 pub fn UIActionSheetDelegate::did_present_action_sheet(
   self : UIActionSheetDelegate,
   action_sheet : UIActionSheet,
@@ -123315,9 +123378,10 @@ pub fn UIActionSheetDelegate::did_present_action_sheet(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheetdelegate/actionsheet(_:willdismisswithbuttonindex:)
+#deprecated("Apple SDK: iOS 8.3. Use UIAlertController instead.")
 pub fn UIActionSheetDelegate::action_sheet_will_dismiss_with_button_index(
   self : UIActionSheetDelegate,
   action_sheet : UIActionSheet,
@@ -123332,9 +123396,10 @@ pub fn UIActionSheetDelegate::action_sheet_will_dismiss_with_button_index(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheetdelegate/actionsheet(_:diddismisswithbuttonindex:)
+#deprecated("Apple SDK: iOS 8.3. Use UIAlertController instead.")
 pub fn UIActionSheetDelegate::action_sheet_did_dismiss_with_button_index(
   self : UIActionSheetDelegate,
   action_sheet : UIActionSheet,
@@ -123505,9 +123570,10 @@ pub fn UIActionSheetDelegate::on_did_dismiss_with_button_index(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertviewdelegate/alertview(_:clickedbuttonat:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use UIAlertController instead.")
 pub fn UIAlertViewDelegate::alert_view_clicked_button_at_index(
   self : UIAlertViewDelegate,
   alert_view : UIAlertView,
@@ -123522,9 +123588,10 @@ pub fn UIAlertViewDelegate::alert_view_clicked_button_at_index(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertviewdelegate/alertviewcancel(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use UIAlertController instead.")
 pub fn UIAlertViewDelegate::alert_view_cancel(
   self : UIAlertViewDelegate,
   alert_view : UIAlertView,
@@ -123537,9 +123604,10 @@ pub fn UIAlertViewDelegate::alert_view_cancel(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertviewdelegate/willpresent(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use UIAlertController instead.")
 pub fn UIAlertViewDelegate::will_present_alert_view(
   self : UIAlertViewDelegate,
   alert_view : UIAlertView,
@@ -123552,9 +123620,10 @@ pub fn UIAlertViewDelegate::will_present_alert_view(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertviewdelegate/didpresent(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use UIAlertController instead.")
 pub fn UIAlertViewDelegate::did_present_alert_view(
   self : UIAlertViewDelegate,
   alert_view : UIAlertView,
@@ -123567,9 +123636,10 @@ pub fn UIAlertViewDelegate::did_present_alert_view(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertviewdelegate/alertview(_:willdismisswithbuttonindex:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use UIAlertController instead.")
 pub fn UIAlertViewDelegate::alert_view_will_dismiss_with_button_index(
   self : UIAlertViewDelegate,
   alert_view : UIAlertView,
@@ -123584,9 +123654,10 @@ pub fn UIAlertViewDelegate::alert_view_will_dismiss_with_button_index(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertviewdelegate/alertview(_:diddismisswithbuttonindex:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use UIAlertController instead.")
 pub fn UIAlertViewDelegate::alert_view_did_dismiss_with_button_index(
   self : UIAlertViewDelegate,
   alert_view : UIAlertView,
@@ -123601,9 +123672,10 @@ pub fn UIAlertViewDelegate::alert_view_did_dismiss_with_button_index(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use UIAlertController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertviewdelegate/alertviewshouldenablefirstotherbutton(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use UIAlertController instead.")
 pub fn UIAlertViewDelegate::alert_view_should_enable_first_other_button(
   self : UIAlertViewDelegate,
   alert_view : UIAlertView,
@@ -123832,7 +123904,10 @@ pub fn UIApplicationDelegate::application_did_finish_launching_with_options(
 /// Tells the delegate that the application has become active
 /// - Note: This method is not called if `UIScene` lifecycle has been adopted.
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneDidBecomeActive(_:) from UISceneDelegate or the UIApplication.didBecomeActiveNotification instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/applicationdidbecomeactive(_:)
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneDidBecomeActive(_:) from UISceneDelegate or the UIApplication.didBecomeActiveNotification instead.")
 pub fn UIApplicationDelegate::application_did_become_active(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -123848,7 +123923,10 @@ pub fn UIApplicationDelegate::application_did_become_active(
 /// Tells the delegate that the application is about to become inactive
 /// - Note: This method is not called if `UIScene` lifecycle has been adopted.
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneWillResignActive(_:) from UISceneDelegate or the UIApplication.willResignActiveNotification instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/applicationwillresignactive(_:)
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneWillResignActive(_:) from UISceneDelegate or the UIApplication.willResignActiveNotification instead.")
 pub fn UIApplicationDelegate::application_will_resign_active(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -123863,6 +123941,8 @@ pub fn UIApplicationDelegate::application_will_resign_active(
 ///|
 /// Tells the delegate that the application is now in the background
 /// - Note: This method is not called if `UIScene` lifecycle has been adopted.
+///
+/// Deprecated on tvOS 26.0, visionOS 26.0; still current on the other platforms. Use UIScene lifecycle and sceneDidEnterBackground(_:) from UISceneDelegate or the UIApplication.didEnterBackgroundNotification instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/applicationdidenterbackground(_:)
 pub fn UIApplicationDelegate::application_did_enter_background(
@@ -123880,7 +123960,10 @@ pub fn UIApplicationDelegate::application_did_enter_background(
 /// Tells the delegate that the application is about to enter the foreground
 /// - Note: This method is not called if `UIScene` lifecycle has been adopted.
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneWillEnterForeground(_:) from UISceneDelegate or the UIApplication.willEnterForegroundNotification instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/applicationwillenterforeground(_:)
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and sceneWillEnterForeground(_:) from UISceneDelegate or the UIApplication.willEnterForegroundNotification instead.")
 pub fn UIApplicationDelegate::application_will_enter_foreground(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -123893,9 +123976,10 @@ pub fn UIApplicationDelegate::application_will_enter_foreground(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleopen:)
+#deprecated("Apple SDK: iOS 9.0.")
 pub fn UIApplicationDelegate::application_handle_open_url(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -123910,9 +123994,10 @@ pub fn UIApplicationDelegate::application_handle_open_url(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:open:sourceapplication:annotation:)
+#deprecated("Apple SDK: iOS 9.0.")
 pub fn UIApplicationDelegate::application_open_url_source_application(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -123940,7 +124025,10 @@ pub fn UIApplicationDelegate::application_open_url_source_application(
 ///|
 /// Return NO if the application can't open the `url` for some reason
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:openURLContexts:) from UISceneDelegate instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:open:options:)
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:openURLContexts:) from UISceneDelegate instead.")
 pub fn UIApplicationDelegate::application_open_url(
   self : UIApplicationDelegate,
   app : UIApplication,
@@ -124005,9 +124093,10 @@ extern "C" fn uiapplicationdelegate_application_willChangeStatusBarOrientation_d
 ) -> Unit = "objc2_UIApplicationDelegate_application_willChangeStatusBarOrientation_duration_"
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use viewWillTransitionToSize:withTransitionCoordinator: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:willchangestatusbarorientation:duration:)
+#deprecated("Apple SDK: iOS 13.0. Use viewWillTransitionToSize:withTransitionCoordinator: instead.")
 pub fn UIApplicationDelegate::application_will_change_status_bar_orientation(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124023,9 +124112,10 @@ pub fn UIApplicationDelegate::application_will_change_status_bar_orientation(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use viewWillTransitionToSize:withTransitionCoordinator: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didchangestatusbarorientation:)
+#deprecated("Apple SDK: iOS 13.0. Use viewWillTransitionToSize:withTransitionCoordinator: instead.")
 pub fn UIApplicationDelegate::application_did_change_status_bar_orientation(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124040,9 +124130,10 @@ pub fn UIApplicationDelegate::application_did_change_status_bar_orientation(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use viewWillTransitionToSize:withTransitionCoordinator: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:willchangestatusbarframe:)
+#deprecated("Apple SDK: iOS 13.0. Use viewWillTransitionToSize:withTransitionCoordinator: instead.")
 pub fn UIApplicationDelegate::application_will_change_status_bar_frame(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124060,9 +124151,10 @@ pub fn UIApplicationDelegate::application_will_change_status_bar_frame(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use viewWillTransitionToSize:withTransitionCoordinator: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didchangestatusbarframe:)
+#deprecated("Apple SDK: iOS 13.0. Use viewWillTransitionToSize:withTransitionCoordinator: instead.")
 pub fn UIApplicationDelegate::application_did_change_status_bar_frame(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124080,9 +124172,10 @@ pub fn UIApplicationDelegate::application_did_change_status_bar_frame(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter requestAuthorizationWithOptions:completionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didregister:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter requestAuthorizationWithOptions:completionHandler:].")
 pub fn UIApplicationDelegate::application_did_register_user_notification_settings(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124133,9 +124226,10 @@ pub fn UIApplicationDelegate::application_did_fail_to_register_for_remote_notifi
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate willPresentNotification:withCompletionHandler:] or -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:] for user visible notifications and -[UIApplicationDelegate application:didReceiveRemoteNotification:fetchCompletionHandler:] for silent remote notifications.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didreceiveremotenotification:)
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate willPresentNotification:withCompletionHandler:] or -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:] for user visible notifications and -[UIApplicationDelegate application:didReceiveRemoteNotification:fetchCompletionHandler:] for silent remote notifications.")
 pub fn UIApplicationDelegate::application_did_receive_remote_notification(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124150,9 +124244,10 @@ pub fn UIApplicationDelegate::application_did_receive_remote_notification(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate willPresentNotification:withCompletionHandler:] or -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didreceive:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate willPresentNotification:withCompletionHandler:] or -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].")
 pub fn UIApplicationDelegate::application_did_receive_local_notification(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124167,9 +124262,10 @@ pub fn UIApplicationDelegate::application_did_receive_local_notification(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:for:completionhandler:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].")
 pub fn UIApplicationDelegate::application_handle_action_with_identifier_for_local_notification(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124214,9 +124310,10 @@ pub fn UIApplicationDelegate::application_handle_action_with_identifier_for_loca
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:forremotenotification:withresponseinfo:completionhandler:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].")
 pub fn UIApplicationDelegate::application_handle_action_with_identifier_for_remote_notification_with_response_info(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124265,9 +124362,10 @@ pub fn UIApplicationDelegate::application_handle_action_with_identifier_for_remo
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:forremotenotification:completionhandler:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].")
 pub fn UIApplicationDelegate::application_handle_action_with_identifier_for_remote_notification(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124312,9 +124410,10 @@ pub fn UIApplicationDelegate::application_handle_action_with_identifier_for_remo
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:for:withresponseinfo:completionhandler:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].")
 pub fn UIApplicationDelegate::application_handle_action_with_identifier_for_local_notification_with_response_info(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124409,9 +124508,10 @@ pub fn UIApplicationDelegate::application_did_receive_remote_notification_fetch_
 ///|
 /// Applications with the "fetch" background mode may be given opportunities to fetch updated content in the background or when it is convenient for the system. This method will be called in these situations. You should call the fetchCompletionHandler as soon as you're finished performing that operation, so the system can accurately estimate its power and data cost.
 ///
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use a BGAppRefreshTask in the BackgroundTasks framework instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:performfetchwithcompletionhandler:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use a BGAppRefreshTask in the BackgroundTasks framework instead.")
 pub fn UIApplicationDelegate::application_perform_fetch(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124450,7 +124550,10 @@ pub fn UIApplicationDelegate::application_perform_fetch_raw(
 /// Called when the user activates your application by selecting a shortcut on the home screen, except when `application(_:willFinishLaunchingWithOptions:)`
 /// or `application(_:didFinishLaunchingWithOptions:)` returns `false`.
 ///
+/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:performActionFor:completionHandler:) from UIWindowSceneDelegate instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:performactionfor:completionhandler:)
+#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:performActionFor:completionHandler:) from UIWindowSceneDelegate instead.")
 pub fn UIApplicationDelegate::application_perform_action_for_shortcut_item(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124640,7 +124743,10 @@ pub fn UIApplicationDelegate::set_window(
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use UIWindowSceneDelegate.supportedInterfaceOrientations(for:) instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:supportedinterfaceorientationsfor:)
+#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use UIWindowSceneDelegate.supportedInterfaceOrientations(for:) instead.")
 pub fn UIApplicationDelegate::application_supported_interface_orientations_for_window(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124773,9 +124879,10 @@ pub fn UIApplicationDelegate::application_did_decode_restorable_state_with_coder
 }
 
 ///|
-/// Deprecated: iOS 13.2, tvOS 13.2 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.2, tvOS 13.2. Use application:shouldSaveSecureApplicationState: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:shouldsaveapplicationstate:)
+#deprecated("Apple SDK: iOS 13.2, tvOS 13.2. Use application:shouldSaveSecureApplicationState: instead.")
 pub fn UIApplicationDelegate::application_should_save_application_state(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124790,9 +124897,10 @@ pub fn UIApplicationDelegate::application_should_save_application_state(
 }
 
 ///|
-/// Deprecated: iOS 13.2, tvOS 13.2 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.2, tvOS 13.2. Use application:shouldRestoreSecureApplicationState: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:shouldrestoreapplicationstate:)
+#deprecated("Apple SDK: iOS 13.2, tvOS 13.2. Use application:shouldRestoreSecureApplicationState: instead.")
 pub fn UIApplicationDelegate::application_should_restore_application_state(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124813,7 +124921,10 @@ pub fn UIApplicationDelegate::application_should_restore_application_state(
 /// For each `application(_:willContinueUserActivityWithType:)` invocation, you are guaranteed to get exactly one invocation of `application(_:continue:restorationHandler:)`
 /// on success, or `application(_:didFailToContinueUserActivityWithType:error:)` if an error was encountered.
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:willContinueUserActivityWithType:) from UISceneDelegate instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:willcontinueuseractivitywithtype:)
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:willContinueUserActivityWithType:) from UISceneDelegate instead.")
 pub fn[S : @Foundation.ToNSString] UIApplicationDelegate::application_will_continue_user_activity_with_type(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124834,7 +124945,10 @@ pub fn[S : @Foundation.ToNSString] UIApplicationDelegate::application_will_conti
 /// `UIResponder` `restoreUserActivityState:` method invoked with the user activity. Invoking the `restorationHandler` is optional. It may be copied and
 /// invoked later, and it will bounce to the main thread to complete its work and call `restoreUserActivityState` on all objects.
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:continue:) from UISceneDelegate instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:continue:restorationhandler:)
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:continue:) from UISceneDelegate instead.")
 pub fn UIApplicationDelegate::application_continue_user_activity(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124876,7 +124990,10 @@ pub fn UIApplicationDelegate::application_continue_user_activity_raw(
 ///|
 /// If the user activity cannot be fetched after `application(_:willContinueUserActivityWithType:)` is called, this will be called on the main thread when implemented.
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:didFailToContinueUserActivityWithType:error:) from UISceneDelegate instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didfailtocontinueuseractivitywithtype:error:)
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:didFailToContinueUserActivityWithType:error:) from UISceneDelegate instead.")
 pub fn[S : @Foundation.ToNSString] UIApplicationDelegate::application_did_fail_to_continue_user_activity_with_type(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124898,7 +125015,10 @@ pub fn[S : @Foundation.ToNSString] UIApplicationDelegate::application_did_fail_t
 ///|
 /// This is called on the main thread when a user activity managed by UIKit has been updated. You can use this as a last chance to add additional data to the userActivity.
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:didUpdate) from UISceneDelegate instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didupdate:)
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and scene(_:didUpdate) from UISceneDelegate instead.")
 pub fn UIApplicationDelegate::application_did_update_user_activity(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124917,7 +125037,10 @@ pub fn UIApplicationDelegate::application_did_update_user_activity(
 /// You should use the `CKShareMetadata` object's `shareURL` and `containerIdentifier` to schedule a `CKAcceptSharesOperation`, then start using
 /// the resulting `CKShare` and its associated record(s), which will appear in the `CKContainer`'s shared database in a zone matching that of the record's owner.
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:userDidAcceptCloudKitShareWith:) from UIWindowSceneDelegate instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:userdidacceptcloudkitsharewith:)
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:userDidAcceptCloudKitShareWith:) from UIWindowSceneDelegate instead.")
 pub fn UIApplicationDelegate::application_user_did_accept_cloud_kit_share_with_metadata(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -124990,9 +125113,10 @@ pub fn UIApplicationDelegate::application_should_automatically_localize_key_comm
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:for:completionhandler:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].")
 pub async fn UIApplicationDelegate::application_handle_action_with_identifier_for_local_notification_async(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -125012,9 +125136,10 @@ pub async fn UIApplicationDelegate::application_handle_action_with_identifier_fo
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:forremotenotification:withresponseinfo:completionhandler:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].")
 pub async fn UIApplicationDelegate::application_handle_action_with_identifier_for_remote_notification_with_response_info_async(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -125036,9 +125161,10 @@ pub async fn UIApplicationDelegate::application_handle_action_with_identifier_fo
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:forremotenotification:completionhandler:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].")
 pub async fn UIApplicationDelegate::application_handle_action_with_identifier_for_remote_notification_async(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -125058,9 +125184,10 @@ pub async fn UIApplicationDelegate::application_handle_action_with_identifier_fo
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:handleactionwithidentifier:for:withresponseinfo:completionhandler:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenterDelegate didReceiveNotificationResponse:withCompletionHandler:].")
 pub async fn UIApplicationDelegate::application_handle_action_with_identifier_for_local_notification_with_response_info_async(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -125106,9 +125233,10 @@ pub async fn UIApplicationDelegate::application_did_receive_remote_notification_
 ///|
 /// Applications with the "fetch" background mode may be given opportunities to fetch updated content in the background or when it is convenient for the system. This method will be called in these situations. You should call the fetchCompletionHandler as soon as you're finished performing that operation, so the system can accurately estimate its power and data cost.
 ///
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use a BGAppRefreshTask in the BackgroundTasks framework instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:performfetchwithcompletionhandler:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use a BGAppRefreshTask in the BackgroundTasks framework instead.")
 pub async fn UIApplicationDelegate::application_perform_fetch_async(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -125127,7 +125255,10 @@ pub async fn UIApplicationDelegate::application_perform_fetch_async(
 /// Called when the user activates your application by selecting a shortcut on the home screen, except when `application(_:willFinishLaunchingWithOptions:)`
 /// or `application(_:didFinishLaunchingWithOptions:)` returns `false`.
 ///
+/// Deprecated (SDK): iOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:performActionFor:completionHandler:) from UIWindowSceneDelegate instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:performactionfor:completionhandler:)
+#deprecated("Apple SDK: iOS 26.0, visionOS 26.0. Use UIScene lifecycle and windowScene(_:performActionFor:completionHandler:) from UIWindowSceneDelegate instead.")
 pub async fn UIApplicationDelegate::application_perform_action_for_shortcut_item_async(
   self : UIApplicationDelegate,
   application : UIApplication,
@@ -127908,9 +128039,10 @@ pub fn UIContentContainer::on_will_transition_to_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontrollerpreviewing/previewinggesturerecognizerforfailurerelationship
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.")
 pub fn UIViewControllerPreviewing::previewing_gesture_recognizer_for_failure_relationship(
   self : UIViewControllerPreviewing,
 ) -> UIGestureRecognizer {
@@ -127929,9 +128061,10 @@ pub fn UIViewControllerPreviewing::previewing_gesture_recognizer_for_failure_rel
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontrollerpreviewing/delegate
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.")
 pub fn UIViewControllerPreviewing::delegate(
   self : UIViewControllerPreviewing,
 ) -> UIViewControllerPreviewingDelegate {
@@ -127948,9 +128081,10 @@ pub fn UIViewControllerPreviewing::delegate(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontrollerpreviewing/sourceview
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.")
 pub fn UIViewControllerPreviewing::source_view(
   self : UIViewControllerPreviewing,
 ) -> UIView {
@@ -127967,9 +128101,10 @@ pub fn UIViewControllerPreviewing::source_view(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontrollerpreviewing/sourcerect
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.")
 pub fn UIViewControllerPreviewing::source_rect(
   self : UIViewControllerPreviewing,
 ) -> @CoreFoundation.CGRect {
@@ -127985,9 +128120,10 @@ pub fn UIViewControllerPreviewing::source_rect(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontrollerpreviewing/sourcerect
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.")
 pub fn UIViewControllerPreviewing::set_source_rect(
   self : UIViewControllerPreviewing,
   value : @CoreFoundation.CGRect,
@@ -128139,9 +128275,10 @@ extern "C" fn uiviewcontrollerpreviewingdelegate_previewingContext_viewControlle
 ) -> NullableObject = "objc2_UIViewControllerPreviewingDelegate_previewingContext_viewControllerForLocation_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontrollerpreviewingdelegate/previewingcontext(_:viewcontrollerforlocation:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.")
 pub fn UIViewControllerPreviewingDelegate::previewing_context_view_controller_for_location(
   self : UIViewControllerPreviewingDelegate,
   previewing_context : UIViewControllerPreviewing,
@@ -128158,9 +128295,10 @@ pub fn UIViewControllerPreviewingDelegate::previewing_context_view_controller_fo
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontrollerpreviewingdelegate/previewingcontext(_:commit:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.")
 pub fn UIViewControllerPreviewingDelegate::previewing_context_commit_view_controller(
   self : UIViewControllerPreviewingDelegate,
   previewing_context : UIViewControllerPreviewing,
@@ -130218,9 +130356,10 @@ pub fn[S : @Foundation.ToNSString] UICollectionViewDelegate::collection_view_did
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:shouldshowmenuforitemat:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UICollectionViewDelegate::collection_view_should_show_menu_for_item_at_index_path(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -130247,9 +130386,10 @@ extern "C" fn uicollectionviewdelegate_collectionView_canPerformAction_forItemAt
 ) -> Bool = "objc2_UICollectionViewDelegate_collectionView_canPerformAction_forItemAtIndexPath_withSender_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:canperformaction:foritemat:withsender:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UICollectionViewDelegate::collection_view_can_perform_action(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -130284,9 +130424,10 @@ extern "C" fn uicollectionviewdelegate_collectionView_performAction_forItemAtInd
 ) -> Unit = "objc2_UICollectionViewDelegate_collectionView_performAction_forItemAtIndexPath_withSender_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:performaction:foritemat:withsender:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UICollectionViewDelegate::collection_view_perform_action(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -130456,9 +130597,10 @@ pub fn UICollectionViewDelegate::collection_view_target_index_path_for_move_of_i
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:targetindexpathformovefromitemat:toproposedindexpath:)
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0.")
 pub fn UICollectionViewDelegate::collection_view_target_index_path_for_move_from_item_at_index_path(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -130848,9 +130990,10 @@ extern "C" fn uicollectionviewdelegate_collectionView_contextMenuConfigurationFo
 ///         to indicate to users that it's possible for a menu to be presented from this element, but that there are no actions to
 ///         present at this particular time. If the non-deprecated replacement for the configuration, highlight preview, or dismissal preview methods is implemented this method is not called.
 ///
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:contextmenuconfigurationforitemat:point:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0.")
 pub fn UICollectionViewDelegate::collection_view_context_menu_configuration_for_item_at_index_path(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -130876,9 +131019,10 @@ pub fn UICollectionViewDelegate::collection_view_context_menu_configuration_for_
 /// - `collectionView`: The @c UICollectionView.
 /// - `configuration`: The configuration of the menu about to be displayed by this interaction.
 ///
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:previewforhighlightingcontextmenuwithconfiguration:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0.")
 pub fn UICollectionViewDelegate::collection_view_preview_for_highlighting_context_menu_with_configuration(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -130908,9 +131052,10 @@ pub fn UICollectionViewDelegate::collection_view_preview_for_highlighting_contex
 /// - `collectionView`: The @c UICollectionView.
 /// - `configuration`: The configuration of the menu displayed by this interaction.
 ///
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewdelegate/collectionview(_:previewfordismissingcontextmenuwithconfiguration:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0.")
 pub fn UICollectionViewDelegate::collection_view_preview_for_dismissing_context_menu_with_configuration(
   self : UICollectionViewDelegate,
   collection_view : UICollectionView,
@@ -135513,9 +135658,10 @@ pub fn UITableViewDelegate::table_view_view_for_footer_in_section(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview:accessorytypeforrowwithindexpath:
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewDelegate::table_view_accessory_type_for_row_with_index_path(
   self : UITableViewDelegate,
   table_view : UITableView,
@@ -135765,9 +135911,10 @@ pub fn UITableViewDelegate::table_view_title_for_delete_confirmation_button_for_
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:editactionsforrowat:)
+#deprecated("Apple SDK: iOS 13.0.")
 pub fn UITableViewDelegate::table_view_edit_actions_for_row_at_index_path(
   self : UITableViewDelegate,
   table_view : UITableView,
@@ -135925,9 +136072,10 @@ pub fn UITableViewDelegate::table_view_indentation_level_for_row_at_index_path(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:shouldshowmenuforrowat:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UITableViewDelegate::table_view_should_show_menu_for_row_at_index_path(
   self : UITableViewDelegate,
   table_view : UITableView,
@@ -135952,9 +136100,10 @@ extern "C" fn uitableviewdelegate_tableView_canPerformAction_forRowAtIndexPath_w
 ) -> Bool = "objc2_UITableViewDelegate_tableView_canPerformAction_forRowAtIndexPath_withSender_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:canperformaction:forrowat:withsender:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UITableViewDelegate::table_view_can_perform_action(
   self : UITableViewDelegate,
   table_view : UITableView,
@@ -135989,9 +136138,10 @@ extern "C" fn uitableviewdelegate_tableView_performAction_forRowAtIndexPath_with
 ) -> Unit = "objc2_UITableViewDelegate_tableView_performAction_forRowAtIndexPath_withSender_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewdelegate/tableview(_:performaction:forrowat:withsender:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UITableViewDelegate::table_view_perform_action(
   self : UITableViewDelegate,
   table_view : UITableView,
@@ -140703,9 +140853,10 @@ pub fn UIDocumentPickerDelegate::document_picker_was_cancelled(
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerdelegate/documentpicker(_:didpickdocumentat:)
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0.")
 pub fn UIDocumentPickerDelegate::document_picker_did_pick_document_at_url(
   self : UIDocumentPickerDelegate,
   controller : UIDocumentPickerViewController,
@@ -140821,9 +140972,10 @@ pub fn UIDocumentPickerDelegate::on_document_picker_did_pick_document_at_url(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. UIDocumentMenuDelegate is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentmenudelegate/documentmenu(_:didpickdocumentpicker:)
+#deprecated("Apple SDK: iOS 13.0. UIDocumentMenuDelegate is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuDelegate::document_menu(
   self : UIDocumentMenuDelegate,
   document_menu : UIDocumentMenuViewController,
@@ -140839,9 +140991,10 @@ pub fn UIDocumentMenuDelegate::document_menu(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. UIDocumentMenuDelegate is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentmenudelegate/documentmenuwascancelled(_:)
+#deprecated("Apple SDK: iOS 13.0. UIDocumentMenuDelegate is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuDelegate::document_menu_was_cancelled(
   self : UIDocumentMenuDelegate,
   document_menu : UIDocumentMenuViewController,
@@ -141645,6 +141798,8 @@ pub fn UINavigationControllerDelegate::on_animation_controller_for_operation(
 }
 
 ///|
+/// Deprecated on iOS 3.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiimagepickercontrollerdelegate/imagepickercontroller:didfinishpickingimage:editinginfo:
 pub fn UIImagePickerControllerDelegate::image_picker_controller_did_finish_picking_image(
   self : UIImagePickerControllerDelegate,
@@ -142539,7 +142694,10 @@ extern "C" fn uiwindowscenedelegate_windowScene_didUpdateCoordinateSpace_interfa
 ///
 /// Always called when a UIWindowScene moves between screens.
 ///
+/// Deprecated (SDK): iOS 26.0, watchOS 26.0, visionOS 26.0. Use windowScene(_: didUpdateEffectiveGeometry:) to be notified of the scene's geometry changes, or use traits whose values are inherited from the scene via the traitCollection of views and view controllers instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscenedelegate/windowscene(_:didupdate:interfaceorientation:traitcollection:)
+#deprecated("Apple SDK: iOS 26.0, watchOS 26.0, visionOS 26.0. Use windowScene(_: didUpdateEffectiveGeometry:) to be notified of the scene's geometry changes, or use traits whose values are inherited from the scene via the traitCollection of views and view controllers instead.")
 pub fn UIWindowSceneDelegate::window_scene_did_update_coordinate_space(
   self : UIWindowSceneDelegate,
   window_scene : UIWindowScene,
@@ -143946,9 +144104,10 @@ pub fn UIPageViewControllerDataSource::on_presentation_index_for_page_view_contr
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontrollerdelegate/popovercontrollershoulddismisspopover(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0.")
 pub fn UIPopoverControllerDelegate::popover_controller_should_dismiss_popover(
   self : UIPopoverControllerDelegate,
   popover_controller : UIPopoverController,
@@ -143961,9 +144120,10 @@ pub fn UIPopoverControllerDelegate::popover_controller_should_dismiss_popover(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontrollerdelegate/popovercontrollerdiddismisspopover(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0.")
 pub fn UIPopoverControllerDelegate::popover_controller_did_dismiss_popover(
   self : UIPopoverControllerDelegate,
   popover_controller : UIPopoverController,
@@ -143984,9 +144144,10 @@ extern "C" fn uipopovercontrollerdelegate_popoverController_willRepositionPopove
 ) -> Unit = "objc2_UIPopoverControllerDelegate_popoverController_willRepositionPopoverToRect_inView_"
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontrollerdelegate/popovercontroller(_:willrepositionpopoverto:in:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0.")
 pub fn UIPopoverControllerDelegate::popover_controller_will_reposition_popover_to_rect_in_view(
   self : UIPopoverControllerDelegate,
   popover_controller : UIPopoverController,
@@ -145349,9 +145510,10 @@ pub fn UIViewControllerTransitionCoordinator::animate_alongside_transition_in_vi
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioncoordinator/notifywheninteractionends(_:)
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0.")
 pub fn UIViewControllerTransitionCoordinator::notify_when_interaction_ends_using_block(
   self : UIViewControllerTransitionCoordinator,
   handler : (UIViewControllerTransitionCoordinatorContext) -> Unit,
@@ -147732,6 +147894,8 @@ pub fn UISearchResultsUpdating::on_update_search_results_for_search_controller_s
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontrollerwillbeginsearch(_:)
 pub fn UISearchDisplayDelegate::search_display_controller_will_begin_search(
   self : UISearchDisplayDelegate,
@@ -147745,6 +147909,8 @@ pub fn UISearchDisplayDelegate::search_display_controller_will_begin_search(
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontrollerdidbeginsearch(_:)
 pub fn UISearchDisplayDelegate::search_display_controller_did_begin_search(
   self : UISearchDisplayDelegate,
@@ -147758,6 +147924,8 @@ pub fn UISearchDisplayDelegate::search_display_controller_did_begin_search(
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontrollerwillendsearch(_:)
 pub fn UISearchDisplayDelegate::search_display_controller_will_end_search(
   self : UISearchDisplayDelegate,
@@ -147771,6 +147939,8 @@ pub fn UISearchDisplayDelegate::search_display_controller_will_end_search(
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontrollerdidendsearch(_:)
 pub fn UISearchDisplayDelegate::search_display_controller_did_end_search(
   self : UISearchDisplayDelegate,
@@ -147784,6 +147954,8 @@ pub fn UISearchDisplayDelegate::search_display_controller_did_end_search(
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontroller(_:didloadsearchresultstableview:)
 pub fn UISearchDisplayDelegate::search_display_controller_did_load_search_results_table_view(
   self : UISearchDisplayDelegate,
@@ -147801,6 +147973,8 @@ pub fn UISearchDisplayDelegate::search_display_controller_did_load_search_result
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontroller(_:willunloadsearchresultstableview:)
 pub fn UISearchDisplayDelegate::search_display_controller_will_unload_search_results_table_view(
   self : UISearchDisplayDelegate,
@@ -147818,6 +147992,8 @@ pub fn UISearchDisplayDelegate::search_display_controller_will_unload_search_res
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontroller(_:willshowsearchresultstableview:)
 pub fn UISearchDisplayDelegate::search_display_controller_will_show_search_results_table_view(
   self : UISearchDisplayDelegate,
@@ -147835,6 +148011,8 @@ pub fn UISearchDisplayDelegate::search_display_controller_will_show_search_resul
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontroller(_:didshowsearchresultstableview:)
 pub fn UISearchDisplayDelegate::search_display_controller_did_show_search_results_table_view(
   self : UISearchDisplayDelegate,
@@ -147852,6 +148030,8 @@ pub fn UISearchDisplayDelegate::search_display_controller_did_show_search_result
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontroller(_:willhidesearchresultstableview:)
 pub fn UISearchDisplayDelegate::search_display_controller_will_hide_search_results_table_view(
   self : UISearchDisplayDelegate,
@@ -147869,6 +148049,8 @@ pub fn UISearchDisplayDelegate::search_display_controller_will_hide_search_resul
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontroller(_:didhidesearchresultstableview:)
 pub fn UISearchDisplayDelegate::search_display_controller_did_hide_search_results_table_view(
   self : UISearchDisplayDelegate,
@@ -147886,6 +148068,8 @@ pub fn UISearchDisplayDelegate::search_display_controller_did_hide_search_result
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontroller(_:shouldreloadtableforsearch:)
 pub fn UISearchDisplayDelegate::search_display_controller_should_reload_table_for_search_string(
   self : UISearchDisplayDelegate,
@@ -147908,6 +148092,8 @@ pub fn UISearchDisplayDelegate::search_display_controller_should_reload_table_fo
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaydelegate/searchdisplaycontroller(_:shouldreloadtableforsearchscope:)
 pub fn UISearchDisplayDelegate::search_display_controller_should_reload_table_for_search_scope(
   self : UISearchDisplayDelegate,
@@ -148641,9 +148827,10 @@ pub fn UISplitViewControllerDelegate::split_view_controller_preferred_interface_
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. Use splitViewController:willChangeToDisplayMode: and displayModeButtonItem instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisplitviewcontrollerdelegate/splitviewcontroller(_:willhide:with:for:)
+#deprecated("Apple SDK: iOS 8.0. Use splitViewController:willChangeToDisplayMode: and displayModeButtonItem instead.")
 pub fn UISplitViewControllerDelegate::split_view_controller_will_hide_view_controller(
   self : UISplitViewControllerDelegate,
   svc : UISplitViewController,
@@ -148666,9 +148853,10 @@ pub fn UISplitViewControllerDelegate::split_view_controller_will_hide_view_contr
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. Use splitViewController:willChangeToDisplayMode: and displayModeButtonItem instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisplitviewcontrollerdelegate/splitviewcontroller(_:willshow:invalidating:)
+#deprecated("Apple SDK: iOS 8.0. Use splitViewController:willChangeToDisplayMode: and displayModeButtonItem instead.")
 pub fn UISplitViewControllerDelegate::split_view_controller_will_show_view_controller(
   self : UISplitViewControllerDelegate,
   svc : UISplitViewController,
@@ -148688,9 +148876,10 @@ pub fn UISplitViewControllerDelegate::split_view_controller_will_show_view_contr
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisplitviewcontrollerdelegate/splitviewcontroller(_:popovercontroller:willpresent:)
+#deprecated("Apple SDK: iOS 8.0.")
 pub fn UISplitViewControllerDelegate::split_view_controller_popover_controller(
   self : UISplitViewControllerDelegate,
   svc : UISplitViewController,
@@ -148710,9 +148899,10 @@ pub fn UISplitViewControllerDelegate::split_view_controller_popover_controller(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisplitviewcontrollerdelegate/splitviewcontroller(_:shouldhide:in:)
+#deprecated("Apple SDK: iOS 8.0.")
 pub fn UISplitViewControllerDelegate::split_view_controller_should_hide_view_controller(
   self : UISplitViewControllerDelegate,
   svc : UISplitViewController,
@@ -153045,9 +153235,10 @@ extern "C" fn uitextviewdelegate_textView_shouldInteractWithURL_inRange_interact
 ) -> Bool = "objc2_UITextViewDelegate_textView_shouldInteractWithURL_inRange_interaction_"
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Replaced by primaryActionForTextItem: and menuConfigurationForTextItem: for additional customization options.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitextviewdelegate/textview(_:shouldinteractwith:in:interaction:)-622ub
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Replaced by primaryActionForTextItem: and menuConfigurationForTextItem: for additional customization options.")
 pub fn UITextViewDelegate::text_view_should_interact_with_url_in_range_interaction(
   self : UITextViewDelegate,
   text_view : UITextView,
@@ -153077,9 +153268,10 @@ extern "C" fn uitextviewdelegate_textView_shouldInteractWithTextAttachment_inRan
 ) -> Bool = "objc2_UITextViewDelegate_textView_shouldInteractWithTextAttachment_inRange_interaction_"
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Replaced by primaryActionForTextItem: and menuConfigurationForTextItem: for additional customization options.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitextviewdelegate/textview(_:shouldinteractwith:in:interaction:)-5qha9
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Replaced by primaryActionForTextItem: and menuConfigurationForTextItem: for additional customization options.")
 pub fn UITextViewDelegate::text_view_should_interact_with_text_attachment_in_range_interaction(
   self : UITextViewDelegate,
   text_view : UITextView,
@@ -153108,9 +153300,10 @@ extern "C" fn uitextviewdelegate_textView_shouldInteractWithURL_inRange_(
 ) -> Bool = "objc2_UITextViewDelegate_textView_shouldInteractWithURL_inRange_"
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitextviewdelegate/textview(_:shouldinteractwith:in:)-98tho
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0.")
 pub fn UITextViewDelegate::text_view_should_interact_with_url(
   self : UITextViewDelegate,
   text_view : UITextView,
@@ -153138,9 +153331,10 @@ extern "C" fn uitextviewdelegate_textView_shouldInteractWithTextAttachment_inRan
 ) -> Bool = "objc2_UITextViewDelegate_textView_shouldInteractWithTextAttachment_inRange_"
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitextviewdelegate/textview(_:shouldinteractwith:in:)-97zx6
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0.")
 pub fn UITextViewDelegate::text_view_should_interact_with_text_attachment(
   self : UITextViewDelegate,
   text_view : UITextView,
@@ -154308,9 +154502,10 @@ pub fn UIVideoEditorControllerDelegate::on_video_editor_controller_did_cancel(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebviewdelegate/webview(_:shouldstartloadwith:navigationtype:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. No longer supported.")
 pub fn UIWebViewDelegate::web_view_should_start_load_with_request(
   self : UIWebViewDelegate,
   web_view : UIWebView,
@@ -154329,9 +154524,10 @@ pub fn UIWebViewDelegate::web_view_should_start_load_with_request(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebviewdelegate/webviewdidstartload(_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. No longer supported.")
 pub fn UIWebViewDelegate::web_view_did_start_load(
   self : UIWebViewDelegate,
   web_view : UIWebView,
@@ -154344,9 +154540,10 @@ pub fn UIWebViewDelegate::web_view_did_start_load(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebviewdelegate/webviewdidfinishload(_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. No longer supported.")
 pub fn UIWebViewDelegate::web_view_did_finish_load(
   self : UIWebViewDelegate,
   web_view : UIWebView,
@@ -154359,9 +154556,10 @@ pub fn UIWebViewDelegate::web_view_did_finish_load(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebviewdelegate/webview(_:didfailloadwitherror:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. No longer supported.")
 pub fn UIWebViewDelegate::web_view(
   self : UIWebViewDelegate,
   web_view : UIWebView,
@@ -157402,9 +157600,10 @@ pub fn UIPopoverPresentationControllerDelegate::prepare_for_popover_presentation
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopoverpresentationcontrollerdelegate/popoverpresentationcontrollershoulddismisspopover(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UIPopoverPresentationControllerDelegate::popover_presentation_controller_should_dismiss_popover(
   self : UIPopoverPresentationControllerDelegate,
   popover_presentation_controller : UIPopoverPresentationController,
@@ -157419,9 +157618,10 @@ pub fn UIPopoverPresentationControllerDelegate::popover_presentation_controller_
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopoverpresentationcontrollerdelegate/popoverpresentationcontrollerdiddismisspopover(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UIPopoverPresentationControllerDelegate::popover_presentation_controller_did_dismiss_popover(
   self : UIPopoverPresentationControllerDelegate,
   popover_presentation_controller : UIPopoverPresentationController,
@@ -158140,7 +158340,10 @@ pub fn UITextInteractionDelegate::on_interaction_did_end(
 ///
 /// Since: visionOS 26.2 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): iOS 17.5, tvOS 17.5, watchOS 10.5, visionOS 1.2. Use pencilInteraction(_:didReceiveTap:) instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uipencilinteractiondelegate/pencilinteractiondidtap(_:)
+#deprecated("Apple SDK: iOS 17.5, tvOS 17.5, watchOS 10.5, visionOS 1.2. Use pencilInteraction(_:didReceiveTap:) instead.")
 pub fn UIPencilInteractionDelegate::pencil_interaction_did_tap(
   self : UIPencilInteractionDelegate,
   interaction : UIPencilInteraction,
@@ -160263,9 +160466,10 @@ pub fn UIPointerInteractionAnimating::on_add(
 ///|
 /// Called when the `selectedColor` changes.
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicolorpickerviewcontrollerdelegate/colorpickerviewcontrollerdidselectcolor(_:)
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn UIColorPickerViewControllerDelegate::color_picker_view_controller_did_select_color(
   self : UIColorPickerViewControllerDelegate,
   view_controller : UIColorPickerViewController,
@@ -164182,7 +164386,10 @@ pub fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator(
 ///
 /// Since: iOS 18.2, tvOS 18.2, watchOS 11.2 (floor iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): iOS 18.4, tvOS 18.4, watchOS 11.4. In iOS 18.4 and later and visionOS 2.4 and later, UIWritingToolsCoordinator automatically determines the location of the character at the specified point in your view's coordinate system and no longer calls this method.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwritingtoolscoordinator/delegate-swift.protocol/writingtoolscoordinator(_:requestsrangeincontextwithidentifierfor:completion:)
+#deprecated("Apple SDK: iOS 18.4, tvOS 18.4, watchOS 11.4. In iOS 18.4 and later and visionOS 2.4 and later, UIWritingToolsCoordinator automatically determines the location of the character at the specified point in your view's coordinate system and no longer calls this method.")
 pub fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_range_in_context_with_identifier_for_point(
   self : UIWritingToolsCoordinatorDelegate,
   writing_tools_coordinator : UIWritingToolsCoordinator,
@@ -165708,9 +165915,10 @@ pub fn UIWritingToolsCoordinatorDelegate::on_requests_range_in_context_with_iden
 /// Called when the user validates a selection of items to open or pick.
 /// If you have created this document manager to open files, you should then open the document, potentially using a @c UIDocumentBrowserTransitionController for the transition.
 ///
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentbrowserviewcontrollerdelegate/documentbrowser(_:didpickdocumenturls:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn UIDocumentBrowserViewControllerDelegate::document_browser_did_pick_document_urls(
   self : UIDocumentBrowserViewControllerDelegate,
   controller : UIDocumentBrowserViewController,
@@ -166643,6 +166851,8 @@ extern "C" fn uidocumentinteractioncontrollerdelegate_documentInteractionControl
 ) -> Bool = "objc2_UIDocumentInteractionControllerDelegate_documentInteractionController_canPerformAction_"
 
 ///|
+/// Deprecated on iOS 6.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentinteractioncontrollerdelegate/documentinteractioncontroller(_:canperformaction:)
 pub fn UIDocumentInteractionControllerDelegate::document_interaction_controller_can_perform_action(
   self : UIDocumentInteractionControllerDelegate,
@@ -166665,6 +166875,8 @@ extern "C" fn uidocumentinteractioncontrollerdelegate_documentInteractionControl
 ) -> Bool = "objc2_UIDocumentInteractionControllerDelegate_documentInteractionController_performAction_"
 
 ///|
+/// Deprecated on iOS 6.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentinteractioncontrollerdelegate/documentinteractioncontroller(_:performaction:)
 pub fn UIDocumentInteractionControllerDelegate::document_interaction_controller_perform_action(
   self : UIDocumentInteractionControllerDelegate,
@@ -181179,7 +181391,10 @@ pub fn NSStringDrawingContext::total_bounds(
 }
 
 ///|
+/// Deprecated (SDK): iOS 7.0, watchOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/nsstringdrawingcontext/minimumtrackingadjustment
+#deprecated("Apple SDK: iOS 7.0, watchOS 2.0.")
 pub fn NSStringDrawingContext::minimum_tracking_adjustment(
   self : NSStringDrawingContext,
 ) -> Double {
@@ -181190,7 +181405,10 @@ pub fn NSStringDrawingContext::minimum_tracking_adjustment(
 }
 
 ///|
+/// Deprecated (SDK): iOS 7.0, watchOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/nsstringdrawingcontext/minimumtrackingadjustment
+#deprecated("Apple SDK: iOS 7.0, watchOS 2.0.")
 pub fn NSStringDrawingContext::set_minimum_tracking_adjustment(
   self : NSStringDrawingContext,
   value : Double,
@@ -181203,7 +181421,10 @@ pub fn NSStringDrawingContext::set_minimum_tracking_adjustment(
 }
 
 ///|
+/// Deprecated (SDK): iOS 7.0, watchOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/nsstringdrawingcontext/actualtrackingadjustment
+#deprecated("Apple SDK: iOS 7.0, watchOS 2.0.")
 pub fn NSStringDrawingContext::actual_tracking_adjustment(
   self : NSStringDrawingContext,
 ) -> Double {
@@ -186300,9 +186521,10 @@ pub fn NSLayoutManager::glyph_at_index(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use usesDefaultHyphenation or -[NSParagraphStyle hyphenationFactor] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/hyphenationfactor
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use usesDefaultHyphenation or -[NSParagraphStyle hyphenationFactor] instead.")
 pub fn NSLayoutManager::hyphenation_factor(self : NSLayoutManager) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -186311,9 +186533,10 @@ pub fn NSLayoutManager::hyphenation_factor(self : NSLayoutManager) -> Double {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use usesDefaultHyphenation or -[NSParagraphStyle hyphenationFactor] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/hyphenationfactor
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use usesDefaultHyphenation or -[NSParagraphStyle hyphenationFactor] instead.")
 pub fn NSLayoutManager::set_hyphenation_factor(
   self : NSLayoutManager,
   value : Double,
@@ -186348,9 +186571,10 @@ extern "C" fn nslayoutmanager_showCGGlyphs_positions_count_font_matrix_attribute
 ) -> Unit = "objc2_NSLayoutManager_showCGGlyphs_positions_count_font_matrix_attributes_inContext_"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/showcgglyphs(_:positions:count:font:matrix:attributes:in:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn NSLayoutManager::show_cg_glyphs_positions_count_font_matrix_attributes_in_context(
   self : NSLayoutManager,
   glyphs : ArrayView[Int32],
@@ -192386,9 +192610,10 @@ pub fn UIColor::dark_text_color() -> UIColor {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicolor/grouptableviewbackground
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UIColor::group_table_view_background_color() -> UIColor {
   UIColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -192403,9 +192628,10 @@ pub fn UIColor::group_table_view_background_color() -> UIColor {
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicolor/viewflipsidebackgroundcolor
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UIColor::view_flipside_background_color() -> UIColor {
   UIColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -192420,9 +192646,10 @@ pub fn UIColor::view_flipside_background_color() -> UIColor {
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicolor/scrollviewtexturedbackgroundcolor
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UIColor::scroll_view_textured_background_color() -> UIColor {
   UIColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -192437,9 +192664,10 @@ pub fn UIColor::scroll_view_textured_background_color() -> UIColor {
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicolor/underpagebackgroundcolor
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UIColor::under_page_background_color() -> UIColor {
   UIColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -198127,9 +198355,10 @@ pub fn[S : @Foundation.ToNSString] NSDataAsset::new_with_name_bundle(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/init()
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::init(
   self : UILocalNotification,
 ) -> UILocalNotification {
@@ -198146,9 +198375,10 @@ pub fn UILocalNotification::init(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/init(coder:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::init_with_coder(
   self : UILocalNotification,
   coder : @Foundation.NSCoder,
@@ -198166,9 +198396,10 @@ pub fn UILocalNotification::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/firedate
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::fire_date(
   self : UILocalNotification,
 ) -> @Foundation.NSDate? {
@@ -198184,9 +198415,10 @@ pub fn UILocalNotification::fire_date(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/firedate
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_fire_date(
   self : UILocalNotification,
   value : @Foundation.NSDate?,
@@ -198204,9 +198436,10 @@ pub fn UILocalNotification::set_fire_date(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/timezone
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::time_zone(
   self : UILocalNotification,
 ) -> @Foundation.NSTimeZone? {
@@ -198222,9 +198455,10 @@ pub fn UILocalNotification::time_zone(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/timezone
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_time_zone(
   self : UILocalNotification,
   value : @Foundation.NSTimeZone?,
@@ -198242,9 +198476,10 @@ pub fn UILocalNotification::set_time_zone(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/repeatinterval
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::repeat_interval(
   self : UILocalNotification,
 ) -> @Objc2Runtime.Bitflags[@Foundation.NSCalendarUnit] {
@@ -198257,9 +198492,10 @@ pub fn UILocalNotification::repeat_interval(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/repeatinterval
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_repeat_interval(
   self : UILocalNotification,
   value : @Objc2Runtime.Bitflags[@Foundation.NSCalendarUnit],
@@ -198272,9 +198508,10 @@ pub fn UILocalNotification::set_repeat_interval(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/repeatcalendar
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::repeat_calendar(
   self : UILocalNotification,
 ) -> @Foundation.NSCalendar? {
@@ -198290,9 +198527,10 @@ pub fn UILocalNotification::repeat_calendar(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/repeatcalendar
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_repeat_calendar(
   self : UILocalNotification,
   value : @Foundation.NSCalendar?,
@@ -198310,6 +198548,8 @@ pub fn UILocalNotification::set_repeat_calendar(
 }
 
 ///|
+/// Deprecated on iOS 10.0, watchOS 3.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationRequest.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/region
 pub fn UILocalNotification::region(
   self : UILocalNotification,
@@ -198326,6 +198566,8 @@ pub fn UILocalNotification::region(
 }
 
 ///|
+/// Deprecated on iOS 10.0, watchOS 3.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationRequest.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/region
 pub fn UILocalNotification::set_region(
   self : UILocalNotification,
@@ -198344,6 +198586,8 @@ pub fn UILocalNotification::set_region(
 }
 
 ///|
+/// Deprecated on iOS 10.0, watchOS 3.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationRequest.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/regiontriggersonce
 pub fn UILocalNotification::region_triggers_once(
   self : UILocalNotification,
@@ -198355,6 +198599,8 @@ pub fn UILocalNotification::region_triggers_once(
 }
 
 ///|
+/// Deprecated on iOS 10.0, watchOS 3.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationRequest.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/regiontriggersonce
 pub fn UILocalNotification::set_region_triggers_once(
   self : UILocalNotification,
@@ -198368,9 +198614,10 @@ pub fn UILocalNotification::set_region_triggers_once(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/alertbody
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::alert_body(self : UILocalNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -198380,9 +198627,10 @@ pub fn UILocalNotification::alert_body(self : UILocalNotification) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/alertbody
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_alert_body(
   self : UILocalNotification,
   value : @Foundation.NSString?,
@@ -198400,9 +198648,10 @@ pub fn UILocalNotification::set_alert_body(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/hasaction
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::has_action(self : UILocalNotification) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -198411,9 +198660,10 @@ pub fn UILocalNotification::has_action(self : UILocalNotification) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/hasaction
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_has_action(
   self : UILocalNotification,
   value : Bool,
@@ -198426,9 +198676,10 @@ pub fn UILocalNotification::set_has_action(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/alertaction
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::alert_action(self : UILocalNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -198438,9 +198689,10 @@ pub fn UILocalNotification::alert_action(self : UILocalNotification) -> String? 
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/alertaction
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_alert_action(
   self : UILocalNotification,
   value : @Foundation.NSString?,
@@ -198458,9 +198710,10 @@ pub fn UILocalNotification::set_alert_action(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/alertlaunchimage
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::alert_launch_image(
   self : UILocalNotification,
 ) -> String? {
@@ -198472,9 +198725,10 @@ pub fn UILocalNotification::alert_launch_image(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/alertlaunchimage
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_alert_launch_image(
   self : UILocalNotification,
   value : @Foundation.NSString?,
@@ -198492,6 +198746,8 @@ pub fn UILocalNotification::set_alert_launch_image(
 }
 
 ///|
+/// Deprecated on iOS 10.0, watchOS 3.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationRequest.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/alerttitle
 pub fn UILocalNotification::alert_title(self : UILocalNotification) -> String? {
   @Objc2Runtime.msg_send_str(
@@ -198502,6 +198758,8 @@ pub fn UILocalNotification::alert_title(self : UILocalNotification) -> String? {
 }
 
 ///|
+/// Deprecated on iOS 10.0, watchOS 3.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationRequest.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/alerttitle
 pub fn UILocalNotification::set_alert_title(
   self : UILocalNotification,
@@ -198520,9 +198778,10 @@ pub fn UILocalNotification::set_alert_title(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/soundname
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::sound_name(self : UILocalNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -198532,9 +198791,10 @@ pub fn UILocalNotification::sound_name(self : UILocalNotification) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/soundname
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_sound_name(
   self : UILocalNotification,
   value : @Foundation.NSString?,
@@ -198552,9 +198812,10 @@ pub fn UILocalNotification::set_sound_name(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/applicationiconbadgenumber
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::application_icon_badge_number(
   self : UILocalNotification,
 ) -> Int64 {
@@ -198565,9 +198826,10 @@ pub fn UILocalNotification::application_icon_badge_number(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/applicationiconbadgenumber
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_application_icon_badge_number(
   self : UILocalNotification,
   value : Int64,
@@ -198580,9 +198842,10 @@ pub fn UILocalNotification::set_application_icon_badge_number(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/userinfo
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::user_info(
   self : UILocalNotification,
 ) -> @Foundation.NSDictionary? {
@@ -198598,9 +198861,10 @@ pub fn UILocalNotification::user_info(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/userinfo
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_user_info(
   self : UILocalNotification,
   value : @Foundation.NSDictionary?,
@@ -198618,6 +198882,8 @@ pub fn UILocalNotification::set_user_info(
 }
 
 ///|
+/// Deprecated on iOS 10.0, watchOS 3.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationRequest.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/category
 pub fn UILocalNotification::category(self : UILocalNotification) -> String? {
   @Objc2Runtime.msg_send_str(
@@ -198628,6 +198894,8 @@ pub fn UILocalNotification::category(self : UILocalNotification) -> String? {
 }
 
 ///|
+/// Deprecated on iOS 10.0, watchOS 3.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationRequest.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilocalnotification/category
 pub fn UILocalNotification::set_category(
   self : UILocalNotification,
@@ -198646,9 +198914,10 @@ pub fn UILocalNotification::set_category(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198657,9 +198926,10 @@ pub fn UILocalNotification::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198668,9 +198938,10 @@ pub fn UILocalNotification::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::new() -> UILocalNotification {
   UILocalNotification::from_object(
     @Objc2Runtime.nonnull_result(
@@ -198685,9 +198956,10 @@ pub fn UILocalNotification::new() -> UILocalNotification {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::alloc() -> UILocalNotification {
   UILocalNotification::from_object(
     @Objc2Runtime.nonnull_result(
@@ -198702,9 +198974,10 @@ pub fn UILocalNotification::alloc() -> UILocalNotification {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -198716,9 +198989,10 @@ pub fn UILocalNotification::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -198730,9 +199004,10 @@ pub fn UILocalNotification::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -198749,9 +199024,10 @@ pub fn UILocalNotification::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198761,9 +199037,10 @@ pub fn UILocalNotification::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198773,9 +199050,10 @@ pub fn UILocalNotification::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198785,9 +199063,10 @@ pub fn UILocalNotification::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198796,9 +199075,10 @@ pub fn UILocalNotification::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198807,9 +199087,10 @@ pub fn UILocalNotification::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198818,9 +199099,10 @@ pub fn UILocalNotification::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -198834,9 +199116,10 @@ pub fn UILocalNotification::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -198850,9 +199133,10 @@ pub fn UILocalNotification::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198861,9 +199145,10 @@ pub fn UILocalNotification::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198873,9 +199158,10 @@ pub fn UILocalNotification::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -198899,9 +199185,10 @@ pub fn UILocalNotification::cancel_previous_perform_requests_with_target_selecto
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -198913,9 +199200,10 @@ pub fn UILocalNotification::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198924,9 +199212,10 @@ pub fn UILocalNotification::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -198935,9 +199224,10 @@ pub fn UILocalNotification::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn[S : @Foundation.ToNSString] UILocalNotification::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -198957,9 +199247,10 @@ pub fn[S : @Foundation.ToNSString] UILocalNotification::key_paths_for_values_aff
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn[S : @Foundation.ToNSString] UILocalNotification::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -198972,9 +199263,10 @@ pub fn[S : @Foundation.ToNSString] UILocalNotification::automatically_notifies_o
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -198992,9 +199284,10 @@ pub fn UILocalNotification::class_fallbacks_for_keyed_archiver() -> @Foundation.
 }
 
 ///|
-/// Deprecated: iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UILocalNotification"),
@@ -199006,6 +199299,7 @@ pub fn UILocalNotification::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `UILocalNotification::alloc()` then `UILocalNotification::init_with_coder`.
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0. Use UserNotifications Framework's UNNotificationRequest.")
 pub fn UILocalNotification::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> UILocalNotification? {
@@ -199013,9 +199307,10 @@ pub fn UILocalNotification::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiacceleration/timestamp
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::timestamp(self : UIAcceleration) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -199024,33 +199319,37 @@ pub fn UIAcceleration::timestamp(self : UIAcceleration) -> Double {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiacceleration/x
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::x(self : UIAcceleration) -> Double {
   @Objc2Runtime.msg_send_f64(self.as_object(), @Objc2Runtime.sel_register(b"x"))
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiacceleration/y
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::y(self : UIAcceleration) -> Double {
   @Objc2Runtime.msg_send_f64(self.as_object(), @Objc2Runtime.sel_register(b"y"))
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiacceleration/z
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::z(self : UIAcceleration) -> Double {
   @Objc2Runtime.msg_send_f64(self.as_object(), @Objc2Runtime.sel_register(b"z"))
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199059,9 +199358,10 @@ pub fn UIAcceleration::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199070,9 +199370,10 @@ pub fn UIAcceleration::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::init(self : UIAcceleration) -> UIAcceleration {
   UIAcceleration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -199087,9 +199388,10 @@ pub fn UIAcceleration::init(self : UIAcceleration) -> UIAcceleration {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::new() -> UIAcceleration {
   UIAcceleration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -199104,9 +199406,10 @@ pub fn UIAcceleration::new() -> UIAcceleration {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::alloc() -> UIAcceleration {
   UIAcceleration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -199121,9 +199424,10 @@ pub fn UIAcceleration::alloc() -> UIAcceleration {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199133,9 +199437,10 @@ pub fn UIAcceleration::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -199147,9 +199452,10 @@ pub fn UIAcceleration::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -199166,9 +199472,10 @@ pub fn UIAcceleration::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199178,9 +199485,10 @@ pub fn UIAcceleration::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199190,9 +199498,10 @@ pub fn UIAcceleration::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199202,9 +199511,10 @@ pub fn UIAcceleration::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199213,9 +199523,10 @@ pub fn UIAcceleration::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199224,9 +199535,10 @@ pub fn UIAcceleration::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199235,9 +199547,10 @@ pub fn UIAcceleration::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -199251,9 +199564,10 @@ pub fn UIAcceleration::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -199267,9 +199581,10 @@ pub fn UIAcceleration::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199278,9 +199593,10 @@ pub fn UIAcceleration::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199290,9 +199606,10 @@ pub fn UIAcceleration::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -199316,9 +199633,10 @@ pub fn UIAcceleration::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -199330,9 +199648,10 @@ pub fn UIAcceleration::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199341,9 +199660,10 @@ pub fn UIAcceleration::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199352,9 +199672,10 @@ pub fn UIAcceleration::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn[S : @Foundation.ToNSString] UIAcceleration::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -199374,9 +199695,10 @@ pub fn[S : @Foundation.ToNSString] UIAcceleration::key_paths_for_values_affectin
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn[S : @Foundation.ToNSString] UIAcceleration::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -199389,9 +199711,10 @@ pub fn[S : @Foundation.ToNSString] UIAcceleration::automatically_notifies_observ
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -199409,9 +199732,10 @@ pub fn UIAcceleration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArr
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAcceleration::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIAcceleration"),
@@ -199420,9 +199744,10 @@ pub fn UIAcceleration::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiaccelerometer/sharedaccelerometer
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::shared_accelerometer() -> UIAccelerometer {
   UIAccelerometer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -199437,9 +199762,10 @@ pub fn UIAccelerometer::shared_accelerometer() -> UIAccelerometer {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiaccelerometer/updateinterval
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::update_interval(self : UIAccelerometer) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -199448,9 +199774,10 @@ pub fn UIAccelerometer::update_interval(self : UIAccelerometer) -> Double {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiaccelerometer/updateinterval
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::set_update_interval(
   self : UIAccelerometer,
   value : Double,
@@ -199463,9 +199790,10 @@ pub fn UIAccelerometer::set_update_interval(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiaccelerometer/delegate
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::delegate(
   self : UIAccelerometer,
 ) -> UIAccelerometerDelegate? {
@@ -199481,9 +199809,10 @@ pub fn UIAccelerometer::delegate(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiaccelerometer/delegate
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::set_delegate(
   self : UIAccelerometer,
   value : UIAccelerometerDelegate?,
@@ -199501,9 +199830,10 @@ pub fn UIAccelerometer::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199512,9 +199842,10 @@ pub fn UIAccelerometer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199523,9 +199854,10 @@ pub fn UIAccelerometer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::init(self : UIAccelerometer) -> UIAccelerometer {
   UIAccelerometer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -199540,9 +199872,10 @@ pub fn UIAccelerometer::init(self : UIAccelerometer) -> UIAccelerometer {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::new() -> UIAccelerometer {
   UIAccelerometer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -199557,9 +199890,10 @@ pub fn UIAccelerometer::new() -> UIAccelerometer {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::alloc() -> UIAccelerometer {
   UIAccelerometer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -199574,9 +199908,10 @@ pub fn UIAccelerometer::alloc() -> UIAccelerometer {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199586,9 +199921,10 @@ pub fn UIAccelerometer::instances_respond_to_selector(a_selector : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -199600,9 +199936,10 @@ pub fn UIAccelerometer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -199619,9 +199956,10 @@ pub fn UIAccelerometer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199631,9 +199969,10 @@ pub fn UIAccelerometer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199643,9 +199982,10 @@ pub fn UIAccelerometer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199655,9 +199995,10 @@ pub fn UIAccelerometer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199666,9 +200007,10 @@ pub fn UIAccelerometer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199677,9 +200019,10 @@ pub fn UIAccelerometer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199688,9 +200031,10 @@ pub fn UIAccelerometer::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -199704,9 +200048,10 @@ pub fn UIAccelerometer::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -199720,9 +200065,10 @@ pub fn UIAccelerometer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199731,9 +200077,10 @@ pub fn UIAccelerometer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199743,9 +200090,10 @@ pub fn UIAccelerometer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -199769,9 +200117,10 @@ pub fn UIAccelerometer::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -199783,9 +200132,10 @@ pub fn UIAccelerometer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199794,9 +200144,10 @@ pub fn UIAccelerometer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -199805,9 +200156,10 @@ pub fn UIAccelerometer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn[S : @Foundation.ToNSString] UIAccelerometer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -199827,9 +200179,10 @@ pub fn[S : @Foundation.ToNSString] UIAccelerometer::key_paths_for_values_affecti
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn[S : @Foundation.ToNSString] UIAccelerometer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -199842,9 +200195,10 @@ pub fn[S : @Foundation.ToNSString] UIAccelerometer::automatically_notifies_obser
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -199862,9 +200216,10 @@ pub fn UIAccelerometer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 5.0. UIAcceleration has been replaced by the CoreMotion framework.")
 pub fn UIAccelerometer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIAccelerometer"),
@@ -203522,9 +203877,10 @@ extern "C" fn uikeycommand_keyCommandWithInput_modifierFlags_action_discoverabil
 ) -> NullableObject = "objc2_UIKeyCommand_keyCommandWithInput_modifierFlags_action_discoverabilityTitle_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uikeycommand/init(input:modifierflags:action:discoverabilitytitle:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UIKeyCommand::key_command_with_input_modifier_flags(
   input : S,
   modifier_flags : @Objc2Runtime.Bitflags[UIKeyModifierFlags],
@@ -218717,9 +219073,10 @@ pub fn UITraitCollection::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Compare values for specific traits in the trait collections instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitraitcollection/containstraits(in:)
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Compare values for specific traits in the trait collections instead.")
 pub fn UITraitCollection::contains_traits_in_collection(
   self : UITraitCollection,
   trait_? : UITraitCollection,
@@ -218737,9 +219094,10 @@ pub fn UITraitCollection::contains_traits_in_collection(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Use +[UITraitCollection traitCollectionWithTraits:] and -[UITraitCollection traitCollectionByModifyingTraits:] to create and modify trait collections.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitraitcollection/init(traitsfrom:)
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Use +[UITraitCollection traitCollectionWithTraits:] and -[UITraitCollection traitCollectionByModifyingTraits:] to create and modify trait collections.")
 pub fn UITraitCollection::trait_collection_with_traits_from_collections(
   trait_collections : @Foundation.NSArrayOf[UITraitCollection],
 ) -> UITraitCollection {
@@ -221002,9 +221360,10 @@ pub fn UIFocusGuide::set_preferred_focus_environments(
 ///|
 /// Setting a preferred focused view marks this guide's layoutFrame as focusable, and if focused, redirects focus to its preferred focused view. If nil, this guide is effectively disabled.
 ///
-/// Deprecated: iOS 10.0, tvOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uifocusguide/preferredfocusedview
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0.")
 pub fn UIFocusGuide::preferred_focused_view(self : UIFocusGuide) -> UIView? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -221020,9 +221379,10 @@ pub fn UIFocusGuide::preferred_focused_view(self : UIFocusGuide) -> UIView? {
 ///|
 /// Setting a preferred focused view marks this guide's layoutFrame as focusable, and if focused, redirects focus to its preferred focused view. If nil, this guide is effectively disabled.
 ///
-/// Deprecated: iOS 10.0, tvOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uifocusguide/preferredfocusedview
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0.")
 pub fn UIFocusGuide::set_preferred_focused_view(
   self : UIFocusGuide,
   value : UIView?,
@@ -228094,9 +228454,10 @@ pub fn UIView::set_content_mode(
 }
 
 ///|
-/// Deprecated: iOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/contentstretch
+#deprecated("Apple SDK: iOS 6.0.")
 pub fn UIView::content_stretch(self : UIView) -> @CoreFoundation.CGRect {
   let (objc2_v0, objc2_v1, objc2_v2, objc2_v3) = @Objc2Runtime.msg_send_d4_tuple(
     self.as_object(),
@@ -228110,9 +228471,10 @@ pub fn UIView::content_stretch(self : UIView) -> @CoreFoundation.CGRect {
 }
 
 ///|
-/// Deprecated: iOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/contentstretch
+#deprecated("Apple SDK: iOS 6.0.")
 pub fn UIView::set_content_stretch(
   self : UIView,
   value : @CoreFoundation.CGRect,
@@ -229121,9 +229483,10 @@ pub fn UIView::alignment_rect_insets(self : UIView) -> UIEdgeInsets {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Override -viewForFirstBaselineLayout or -viewForLastBaselineLayout as appropriate, instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/forbaselinelayout()
+#deprecated("Apple SDK: iOS 9.0. Override -viewForFirstBaselineLayout or -viewForLastBaselineLayout as appropriate, instead.")
 pub fn UIView::view_for_baseline_layout(self : UIView) -> UIView {
   UIView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -229736,9 +230099,10 @@ extern "C" fn uiview_beginAnimations_context_(
 ) -> Unit = "objc2_UIView_beginAnimations_context_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -229755,9 +230119,10 @@ pub fn UIView::begin_animations(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIView"),
@@ -229766,9 +230131,10 @@ pub fn UIView::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::set_animation_delegate(delegate : @Foundation.NSObject?) -> Unit {
   @Objc2Runtime.msg_send_void_id_class(
     @Objc2Runtime.class_get(b"UIView"),
@@ -229787,9 +230153,10 @@ pub fn UIView::set_animation_delegate(delegate : @Foundation.NSObject?) -> Unit 
 extern "C" fn uiview_setAnimationWillStartSelector_(selector : Sel) -> Unit = "objc2_UIView_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::set_animation_will_start_selector(selector : Sel?) -> Unit {
   uiview_setAnimationWillStartSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -229801,9 +230168,10 @@ pub fn UIView::set_animation_will_start_selector(selector : Sel?) -> Unit {
 extern "C" fn uiview_setAnimationDidStopSelector_(selector : Sel) -> Unit = "objc2_UIView_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
   uiview_setAnimationDidStopSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -229814,9 +230182,10 @@ pub fn UIView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
 extern "C" fn uiview_setAnimationDuration_(duration : Double) -> Unit = "objc2_UIView_setAnimationDuration_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::set_animation_duration(duration : Double) -> Unit {
   uiview_setAnimationDuration_(duration)
 }
@@ -229825,17 +230194,19 @@ pub fn UIView::set_animation_duration(duration : Double) -> Unit {
 extern "C" fn uiview_setAnimationDelay_(delay : Double) -> Unit = "objc2_UIView_setAnimationDelay_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::set_animation_delay(delay : Double) -> Unit {
   uiview_setAnimationDelay_(delay)
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -229847,9 +230218,10 @@ pub fn UIView::set_animation_start_date(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::set_animation_curve(curve : UIViewAnimationCurve) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIView"),
@@ -229862,17 +230234,19 @@ pub fn UIView::set_animation_curve(curve : UIViewAnimationCurve) -> Unit {
 extern "C" fn uiview_setAnimationRepeatCount_(repeat_count : Double) -> Unit = "objc2_UIView_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::set_animation_repeat_count(repeat_count : Double) -> Unit {
   uiview_setAnimationRepeatCount_(repeat_count)
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -229884,9 +230258,10 @@ pub fn UIView::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -229906,9 +230281,10 @@ extern "C" fn uiview_setAnimationTransition_forView_cache_(
 ) -> Unit = "objc2_UIView_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use the block-based animation API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use the block-based animation API instead.")
 pub fn UIView::set_animation_transition(
   transition : UIViewAnimationTransition,
   for_view~ : UIView,
@@ -234832,9 +235208,10 @@ pub fn UIPickerView::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. This property has no effect on iOS 7 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipickerview/showsselectionindicator
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. This property has no effect on iOS 7 and later.")
 pub fn UIPickerView::shows_selection_indicator(self : UIPickerView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -234843,9 +235220,10 @@ pub fn UIPickerView::shows_selection_indicator(self : UIPickerView) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. This property has no effect on iOS 7 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipickerview/showsselectionindicator
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. This property has no effect on iOS 7 and later.")
 pub fn UIPickerView::set_shows_selection_indicator(
   self : UIPickerView,
   value : Bool,
@@ -245108,6 +245486,8 @@ pub fn UIScrollView::pinch_gesture_recognizer(
 }
 
 ///|
+/// Deprecated on tvOS 11.0; still current on the other platforms. Configuring the panGestureRecognizer for indirect scrolling automatically supports directional presses now, so this property is no longer useful.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiscrollview/directionalpressgesturerecognizer
 pub fn UIScrollView::directional_press_gesture_recognizer(
   self : UIScrollView,
@@ -254037,9 +254417,10 @@ pub fn UITextInputMode::primary_language(self : UITextInputMode) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitextinputmode/currentinputmode
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UITextInputMode::current_input_mode() -> UITextInputMode? {
   match
     @Objc2Runtime.msg_send_id(
@@ -260076,9 +260457,10 @@ pub fn UITextField::right_view_rect_for_bounds(
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This method is no longer called.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitextfield/drawtext(in:)
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This method is no longer called.")
 pub fn UITextField::draw_text_in_rect(
   self : UITextField,
   rect : @CoreFoundation.CGRect,
@@ -262879,9 +263261,10 @@ pub fn UITextField::on_set_interaction_state(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/delegate
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::delegate(self : UIActionSheet) -> UIActionSheetDelegate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -262895,9 +263278,10 @@ pub fn UIActionSheet::delegate(self : UIActionSheet) -> UIActionSheetDelegate? {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/delegate
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_delegate(
   self : UIActionSheet,
   value : UIActionSheetDelegate?,
@@ -262915,9 +263299,10 @@ pub fn UIActionSheet::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/title
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::title(self : UIActionSheet) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -262928,9 +263313,10 @@ pub fn UIActionSheet::title(self : UIActionSheet) -> String {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/title
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn[S : @Foundation.ToNSString] UIActionSheet::set_title(
   self : UIActionSheet,
   value : S,
@@ -262944,9 +263330,10 @@ pub fn[S : @Foundation.ToNSString] UIActionSheet::set_title(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/actionsheetstyle
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::action_sheet_style(
   self : UIActionSheet,
 ) -> UIActionSheetStyle {
@@ -262960,9 +263347,10 @@ pub fn UIActionSheet::action_sheet_style(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/actionsheetstyle
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_action_sheet_style(
   self : UIActionSheet,
   value : UIActionSheetStyle,
@@ -262975,9 +263363,10 @@ pub fn UIActionSheet::set_action_sheet_style(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/addbutton(withtitle:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::add_button_with_title(
   self : UIActionSheet,
   title : @Foundation.NSString?,
@@ -262995,9 +263384,10 @@ pub fn UIActionSheet::add_button_with_title(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/buttontitle(at:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::button_title_at_index(
   self : UIActionSheet,
   button_index : Int64,
@@ -263015,9 +263405,10 @@ pub fn UIActionSheet::button_title_at_index(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/numberofbuttons
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::number_of_buttons(self : UIActionSheet) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -263026,9 +263417,10 @@ pub fn UIActionSheet::number_of_buttons(self : UIActionSheet) -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/cancelbuttonindex
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::cancel_button_index(self : UIActionSheet) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -263037,9 +263429,10 @@ pub fn UIActionSheet::cancel_button_index(self : UIActionSheet) -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/cancelbuttonindex
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_cancel_button_index(
   self : UIActionSheet,
   value : Int64,
@@ -263052,9 +263445,10 @@ pub fn UIActionSheet::set_cancel_button_index(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/destructivebuttonindex
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::destructive_button_index(self : UIActionSheet) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -263063,9 +263457,10 @@ pub fn UIActionSheet::destructive_button_index(self : UIActionSheet) -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/destructivebuttonindex
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_destructive_button_index(
   self : UIActionSheet,
   value : Int64,
@@ -263078,9 +263473,10 @@ pub fn UIActionSheet::set_destructive_button_index(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/firstotherbuttonindex
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::first_other_button_index(self : UIActionSheet) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -263089,9 +263485,10 @@ pub fn UIActionSheet::first_other_button_index(self : UIActionSheet) -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/isvisible
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::is_visible(self : UIActionSheet) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -263100,9 +263497,10 @@ pub fn UIActionSheet::is_visible(self : UIActionSheet) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/show(from:)-1p4ap
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::show_from_toolbar(
   self : UIActionSheet,
   view : UIToolbar,
@@ -263115,9 +263513,10 @@ pub fn UIActionSheet::show_from_toolbar(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/show(from:)-9i3tw
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::show_from_tab_bar(
   self : UIActionSheet,
   view : UITabBar,
@@ -263130,6 +263529,8 @@ pub fn UIActionSheet::show_from_tab_bar(
 }
 
 ///|
+/// Deprecated on iOS 8.3; still current on the other platforms. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/show(from:animated:)
 pub fn UIActionSheet::show_from_bar_button_item(
   self : UIActionSheet,
@@ -263157,6 +263558,8 @@ extern "C" fn uiactionsheet_showFromRect_inView_animated_(
 ) -> Unit = "objc2_UIActionSheet_showFromRect_inView_animated_"
 
 ///|
+/// Deprecated on iOS 8.3; still current on the other platforms. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/show(from:in:animated:)
 pub fn UIActionSheet::show_from_rect(
   self : UIActionSheet,
@@ -263177,9 +263580,10 @@ pub fn UIActionSheet::show_from_rect(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/show(in:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::show_in_view(self : UIActionSheet, view : UIView) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -263189,9 +263593,10 @@ pub fn UIActionSheet::show_in_view(self : UIActionSheet, view : UIView) -> Unit 
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactionsheet/dismiss(withclickedbuttonindex:animated:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::dismiss_with_clicked_button_index(
   self : UIActionSheet,
   button_index : Int64,
@@ -263206,7 +263611,8 @@ pub fn UIActionSheet::dismiss_with_clicked_button_index(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::appearance() -> UIActionSheet {
   UIActionSheet::from_object(
     @Objc2Runtime.nonnull_result(
@@ -263221,7 +263627,8 @@ pub fn UIActionSheet::appearance() -> UIActionSheet {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::appearance_when_contained_in_instances_of_classes(
   container_types : @Foundation.NSArray,
 ) -> UIActionSheet {
@@ -263241,7 +263648,8 @@ pub fn UIActionSheet::appearance_when_contained_in_instances_of_classes(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::appearance_for_trait_collection(
   trait_ : UITraitCollection,
 ) -> UIActionSheet {
@@ -263259,7 +263667,8 @@ pub fn UIActionSheet::appearance_for_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::appearance_for_trait_collection_when_contained_in_instances_of_classes(
   trait_ : UITraitCollection,
   container_types : @Foundation.NSArray,
@@ -263281,9 +263690,10 @@ pub fn UIActionSheet::appearance_for_trait_collection_when_contained_in_instance
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::layer_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -263292,9 +263702,10 @@ pub fn UIActionSheet::layer_class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::init_with_frame(
   self : UIActionSheet,
   frame : @CoreFoundation.CGRect,
@@ -263316,9 +263727,10 @@ pub fn UIActionSheet::init_with_frame(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(coder:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::init_with_coder(
   self : UIActionSheet,
   coder : @Foundation.NSCoder,
@@ -263336,9 +263748,10 @@ pub fn UIActionSheet::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::init(self : UIActionSheet) -> UIActionSheet {
   UIActionSheet::from_object(
     @Objc2Runtime.nonnull_result(
@@ -263358,9 +263771,10 @@ extern "C" fn uiactionsheet_userInterfaceLayoutDirectionForSemanticContentAttrib
 ) -> Int64 = "objc2_UIActionSheet_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::user_interface_layout_direction_for_semantic_content_attribute(
   attribute : UISemanticContentAttribute,
 ) -> UIUserInterfaceLayoutDirection {
@@ -263379,9 +263793,10 @@ extern "C" fn uiactionsheet_userInterfaceLayoutDirectionForSemanticContentAttrib
 ) -> Int64 = "objc2_UIActionSheet_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
   semantic_content_attribute : UISemanticContentAttribute,
   layout_direction : UIUserInterfaceLayoutDirection,
@@ -263396,9 +263811,10 @@ pub fn UIActionSheet::user_interface_layout_direction_for_semantic_content_attri
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animations_enabled(enabled : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -263408,9 +263824,10 @@ pub fn UIActionSheet::set_animations_enabled(enabled : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::are_animations_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -263419,9 +263836,10 @@ pub fn UIActionSheet::are_animations_enabled() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::perform_without_animation(
   actions_without_animation : () -> Unit,
 ) -> Unit {
@@ -263444,9 +263862,10 @@ pub fn UIActionSheet::perform_without_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::inherited_animation_duration() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -263455,9 +263874,10 @@ pub fn UIActionSheet::inherited_animation_duration() -> Double {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::animate_with_duration_delay(
   duration : Double,
   delay : Double,
@@ -263504,9 +263924,10 @@ pub fn UIActionSheet::animate_with_duration_delay_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::animate_with_duration_animations_completion(
   duration : Double,
   animations : () -> Unit,
@@ -263541,9 +263962,10 @@ pub fn UIActionSheet::animate_with_duration_animations_completion_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::animate_with_duration(
   duration : Double,
   animations~ : () -> Unit,
@@ -263572,9 +263994,10 @@ pub fn UIActionSheet::animate_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::animate_with_spring_duration(
   duration : Double,
   bounce~ : Double,
@@ -263633,9 +264056,10 @@ pub fn UIActionSheet::animate_with_spring_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::animate_with_duration_delay_using_spring_with_damping(
   duration : Double,
   delay : Double,
@@ -263694,9 +264118,10 @@ pub fn UIActionSheet::animate_with_duration_delay_using_spring_with_damping_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::transition_with_view(
   view : UIView,
   duration~ : Double,
@@ -263743,9 +264168,10 @@ pub fn UIActionSheet::transition_with_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::transition_from_view(
   from_view : UIView,
   to_view~ : UIView,
@@ -263792,9 +264218,10 @@ pub fn UIActionSheet::transition_from_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::perform_system_animation(
   animation : UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[UIView],
@@ -263846,9 +264273,10 @@ pub fn UIActionSheet::perform_system_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::modify_animations_with_repeat_count(
   count : Double,
   autoreverses~ : Bool,
@@ -263883,9 +264311,10 @@ pub fn UIActionSheet::modify_animations_with_repeat_count_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::animate_keyframes_with_duration(
   duration : Double,
   delay~ : Double,
@@ -263932,9 +264361,10 @@ pub fn UIActionSheet::animate_keyframes_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::add_keyframe_with_relative_start_time(
   frame_start_time : Double,
   relative_duration~ : Double,
@@ -263971,9 +264401,10 @@ pub fn UIActionSheet::add_keyframe_with_relative_start_time_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -263989,9 +264420,10 @@ extern "C" fn uiactionsheet_beginAnimations_context_(
 ) -> Unit = "objc2_UIActionSheet_beginAnimations_context_"
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -264008,9 +264440,10 @@ pub fn UIActionSheet::begin_animations(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264019,9 +264452,10 @@ pub fn UIActionSheet::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animation_delegate(
   delegate : @Foundation.NSObject?,
 ) -> Unit {
@@ -264044,9 +264478,10 @@ extern "C" fn uiactionsheet_setAnimationWillStartSelector_(
 ) -> Unit = "objc2_UIActionSheet_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animation_will_start_selector(
   selector : Sel?,
 ) -> Unit {
@@ -264062,9 +264497,10 @@ extern "C" fn uiactionsheet_setAnimationDidStopSelector_(
 ) -> Unit = "objc2_UIActionSheet_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animation_did_stop_selector(selector : Sel?) -> Unit {
   uiactionsheet_setAnimationDidStopSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -264075,9 +264511,10 @@ pub fn UIActionSheet::set_animation_did_stop_selector(selector : Sel?) -> Unit {
 extern "C" fn uiactionsheet_setAnimationDuration_(duration : Double) -> Unit = "objc2_UIActionSheet_setAnimationDuration_"
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animation_duration(duration : Double) -> Unit {
   uiactionsheet_setAnimationDuration_(duration)
 }
@@ -264086,17 +264523,19 @@ pub fn UIActionSheet::set_animation_duration(duration : Double) -> Unit {
 extern "C" fn uiactionsheet_setAnimationDelay_(delay : Double) -> Unit = "objc2_UIActionSheet_setAnimationDelay_"
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animation_delay(delay : Double) -> Unit {
   uiactionsheet_setAnimationDelay_(delay)
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -264108,9 +264547,10 @@ pub fn UIActionSheet::set_animation_start_date(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animation_curve(curve : UIViewAnimationCurve) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264125,17 +264565,19 @@ extern "C" fn uiactionsheet_setAnimationRepeatCount_(
 ) -> Unit = "objc2_UIActionSheet_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animation_repeat_count(repeat_count : Double) -> Unit {
   uiactionsheet_setAnimationRepeatCount_(repeat_count)
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -264147,9 +264589,10 @@ pub fn UIActionSheet::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -264169,9 +264612,10 @@ extern "C" fn uiactionsheet_setAnimationTransition_forView_cache_(
 ) -> Unit = "objc2_UIActionSheet_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_animation_transition(
   transition : UIViewAnimationTransition,
   for_view~ : UIView,
@@ -264186,9 +264630,10 @@ pub fn UIActionSheet::set_animation_transition(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn[S : @Foundation.ToNSString] UIActionSheet::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -264201,9 +264646,10 @@ pub fn[S : @Foundation.ToNSString] UIActionSheet::clear_text_input_context_ident
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264212,9 +264658,10 @@ pub fn UIActionSheet::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264223,9 +264670,10 @@ pub fn UIActionSheet::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::new() -> UIActionSheet {
   UIActionSheet::from_object(
     @Objc2Runtime.nonnull_result(
@@ -264240,9 +264688,10 @@ pub fn UIActionSheet::new() -> UIActionSheet {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::alloc() -> UIActionSheet {
   UIActionSheet::from_object(
     @Objc2Runtime.nonnull_result(
@@ -264257,9 +264706,10 @@ pub fn UIActionSheet::alloc() -> UIActionSheet {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264269,9 +264719,10 @@ pub fn UIActionSheet::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -264283,9 +264734,10 @@ pub fn UIActionSheet::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -264302,9 +264754,10 @@ pub fn UIActionSheet::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264314,9 +264767,10 @@ pub fn UIActionSheet::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264326,9 +264780,10 @@ pub fn UIActionSheet::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264338,9 +264793,10 @@ pub fn UIActionSheet::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264349,9 +264805,10 @@ pub fn UIActionSheet::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264360,9 +264817,10 @@ pub fn UIActionSheet::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264371,9 +264829,10 @@ pub fn UIActionSheet::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -264387,9 +264846,10 @@ pub fn UIActionSheet::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -264403,9 +264863,10 @@ pub fn UIActionSheet::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264414,9 +264875,10 @@ pub fn UIActionSheet::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264426,9 +264888,10 @@ pub fn UIActionSheet::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -264452,9 +264915,10 @@ pub fn UIActionSheet::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -264466,9 +264930,10 @@ pub fn UIActionSheet::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264477,9 +264942,10 @@ pub fn UIActionSheet::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264488,9 +264954,10 @@ pub fn UIActionSheet::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn[S : @Foundation.ToNSString] UIActionSheet::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -264510,9 +264977,10 @@ pub fn[S : @Foundation.ToNSString] UIActionSheet::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn[S : @Foundation.ToNSString] UIActionSheet::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -264525,9 +264993,10 @@ pub fn[S : @Foundation.ToNSString] UIActionSheet::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -264545,9 +265014,10 @@ pub fn UIActionSheet::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIActionSheet"),
@@ -264556,9 +265026,10 @@ pub fn UIActionSheet::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub async fn UIActionSheet::animate_with_duration_delay_options_animations_async(
   duration : Double,
   delay : Double,
@@ -264578,9 +265049,10 @@ pub async fn UIActionSheet::animate_with_duration_delay_options_animations_async
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub async fn UIActionSheet::animate_with_duration_animations_async(
   duration : Double,
   animations : () -> Unit,
@@ -264596,9 +265068,10 @@ pub async fn UIActionSheet::animate_with_duration_animations_async(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub async fn UIActionSheet::animate_with_spring_duration_async(
   duration : Double,
   bounce~ : Double,
@@ -264623,9 +265096,10 @@ pub async fn UIActionSheet::animate_with_spring_duration_async(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub async fn UIActionSheet::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
   duration : Double,
   delay : Double,
@@ -264649,9 +265123,10 @@ pub async fn UIActionSheet::animate_with_duration_delay_using_spring_with_dampin
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub async fn UIActionSheet::transition_with_view_async(
   view : UIView,
   duration~ : Double,
@@ -264671,9 +265146,10 @@ pub async fn UIActionSheet::transition_with_view_async(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub async fn UIActionSheet::transition_from_view_async(
   from_view : UIView,
   to_view~ : UIView,
@@ -264693,9 +265169,10 @@ pub async fn UIActionSheet::transition_from_view_async(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub async fn UIActionSheet::perform_system_animation_async(
   animation : UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[UIView],
@@ -264717,9 +265194,10 @@ pub async fn UIActionSheet::perform_system_animation_async(
 }
 
 ///|
-/// Deprecated: iOS 8.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub async fn UIActionSheet::animate_keyframes_with_duration_async(
   duration : Double,
   delay~ : Double,
@@ -264742,6 +265220,7 @@ pub async fn UIActionSheet::animate_keyframes_with_duration_async(
 
 ///|
 /// `UIActionSheet::alloc()` then `UIActionSheet::init_with_frame`.
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::new_with_frame(
   frame : @CoreFoundation.CGRect,
 ) -> UIActionSheet {
@@ -264752,6 +265231,7 @@ pub fn UIActionSheet::new_with_frame(
 
 ///|
 /// `UIActionSheet::alloc()` then `UIActionSheet::init_with_coder`.
+#deprecated("Apple SDK: iOS 8.3. UIActionSheet is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleActionSheet instead.")
 pub fn UIActionSheet::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> UIActionSheet? {
@@ -264759,9 +265239,10 @@ pub fn UIActionSheet::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/init(frame:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::init_with_frame(
   self : UIAlertView,
   frame : @CoreFoundation.CGRect,
@@ -264783,9 +265264,10 @@ pub fn UIAlertView::init_with_frame(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/init(coder:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::init_with_coder(
   self : UIAlertView,
   coder : @Foundation.NSCoder,
@@ -264803,9 +265285,10 @@ pub fn UIAlertView::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/delegate
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::delegate(self : UIAlertView) -> @Foundation.NSObject? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -264819,9 +265302,10 @@ pub fn UIAlertView::delegate(self : UIAlertView) -> @Foundation.NSObject? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/delegate
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_delegate(
   self : UIAlertView,
   value : @Foundation.NSObject?,
@@ -264839,9 +265323,10 @@ pub fn UIAlertView::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/title
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::title(self : UIAlertView) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -264852,9 +265337,10 @@ pub fn UIAlertView::title(self : UIAlertView) -> String {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/title
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn[S : @Foundation.ToNSString] UIAlertView::set_title(
   self : UIAlertView,
   value : S,
@@ -264868,9 +265354,10 @@ pub fn[S : @Foundation.ToNSString] UIAlertView::set_title(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/message
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::message(self : UIAlertView) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -264880,9 +265367,10 @@ pub fn UIAlertView::message(self : UIAlertView) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/message
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_message(
   self : UIAlertView,
   value : @Foundation.NSString?,
@@ -264900,9 +265388,10 @@ pub fn UIAlertView::set_message(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/addbutton(withtitle:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::add_button_with_title(
   self : UIAlertView,
   title : @Foundation.NSString?,
@@ -264920,9 +265409,10 @@ pub fn UIAlertView::add_button_with_title(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/buttontitle(at:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::button_title_at_index(
   self : UIAlertView,
   button_index : Int64,
@@ -264940,9 +265430,10 @@ pub fn UIAlertView::button_title_at_index(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/numberofbuttons
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::number_of_buttons(self : UIAlertView) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -264951,9 +265442,10 @@ pub fn UIAlertView::number_of_buttons(self : UIAlertView) -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/cancelbuttonindex
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::cancel_button_index(self : UIAlertView) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -264962,9 +265454,10 @@ pub fn UIAlertView::cancel_button_index(self : UIAlertView) -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/cancelbuttonindex
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_cancel_button_index(
   self : UIAlertView,
   value : Int64,
@@ -264977,9 +265470,10 @@ pub fn UIAlertView::set_cancel_button_index(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/firstotherbuttonindex
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::first_other_button_index(self : UIAlertView) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -264988,9 +265482,10 @@ pub fn UIAlertView::first_other_button_index(self : UIAlertView) -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/isvisible
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::is_visible(self : UIAlertView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -264999,9 +265494,10 @@ pub fn UIAlertView::is_visible(self : UIAlertView) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/show()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::show(self : UIAlertView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -265010,9 +265506,10 @@ pub fn UIAlertView::show(self : UIAlertView) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/dismiss(withclickedbuttonindex:animated:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::dismiss_with_clicked_button_index(
   self : UIAlertView,
   button_index : Int64,
@@ -265027,6 +265524,8 @@ pub fn UIAlertView::dismiss_with_clicked_button_index(
 }
 
 ///|
+/// Deprecated on iOS 9.0; still current on the other platforms. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/alertviewstyle
 pub fn UIAlertView::alert_view_style(self : UIAlertView) -> UIAlertViewStyle {
   (
@@ -265039,6 +265538,8 @@ pub fn UIAlertView::alert_view_style(self : UIAlertView) -> UIAlertViewStyle {
 }
 
 ///|
+/// Deprecated on iOS 9.0; still current on the other platforms. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/alertviewstyle
 pub fn UIAlertView::set_alert_view_style(
   self : UIAlertView,
@@ -265052,6 +265553,8 @@ pub fn UIAlertView::set_alert_view_style(
 }
 
 ///|
+/// Deprecated on iOS 9.0; still current on the other platforms. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uialertview/textfield(at:)
 pub fn UIAlertView::text_field_at_index(
   self : UIAlertView,
@@ -265070,7 +265573,8 @@ pub fn UIAlertView::text_field_at_index(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::appearance() -> UIAlertView {
   UIAlertView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -265085,7 +265589,8 @@ pub fn UIAlertView::appearance() -> UIAlertView {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::appearance_when_contained_in_instances_of_classes(
   container_types : @Foundation.NSArray,
 ) -> UIAlertView {
@@ -265105,7 +265610,8 @@ pub fn UIAlertView::appearance_when_contained_in_instances_of_classes(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::appearance_for_trait_collection(
   trait_ : UITraitCollection,
 ) -> UIAlertView {
@@ -265123,7 +265629,8 @@ pub fn UIAlertView::appearance_for_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::appearance_for_trait_collection_when_contained_in_instances_of_classes(
   trait_ : UITraitCollection,
   container_types : @Foundation.NSArray,
@@ -265145,9 +265652,10 @@ pub fn UIAlertView::appearance_for_trait_collection_when_contained_in_instances_
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::layer_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -265156,9 +265664,10 @@ pub fn UIAlertView::layer_class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::init(self : UIAlertView) -> UIAlertView {
   UIAlertView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -265178,9 +265687,10 @@ extern "C" fn uialertview_userInterfaceLayoutDirectionForSemanticContentAttribut
 ) -> Int64 = "objc2_UIAlertView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::user_interface_layout_direction_for_semantic_content_attribute(
   attribute : UISemanticContentAttribute,
 ) -> UIUserInterfaceLayoutDirection {
@@ -265199,9 +265709,10 @@ extern "C" fn uialertview_userInterfaceLayoutDirectionForSemanticContentAttribut
 ) -> Int64 = "objc2_UIAlertView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
   semantic_content_attribute : UISemanticContentAttribute,
   layout_direction : UIUserInterfaceLayoutDirection,
@@ -265216,9 +265727,10 @@ pub fn UIAlertView::user_interface_layout_direction_for_semantic_content_attribu
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animations_enabled(enabled : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -265228,9 +265740,10 @@ pub fn UIAlertView::set_animations_enabled(enabled : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::are_animations_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -265239,9 +265752,10 @@ pub fn UIAlertView::are_animations_enabled() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::perform_without_animation(
   actions_without_animation : () -> Unit,
 ) -> Unit {
@@ -265264,9 +265778,10 @@ pub fn UIAlertView::perform_without_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::inherited_animation_duration() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -265275,9 +265790,10 @@ pub fn UIAlertView::inherited_animation_duration() -> Double {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::animate_with_duration_delay(
   duration : Double,
   delay : Double,
@@ -265324,9 +265840,10 @@ pub fn UIAlertView::animate_with_duration_delay_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::animate_with_duration_animations_completion(
   duration : Double,
   animations : () -> Unit,
@@ -265361,9 +265878,10 @@ pub fn UIAlertView::animate_with_duration_animations_completion_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::animate_with_duration(
   duration : Double,
   animations~ : () -> Unit,
@@ -265392,9 +265910,10 @@ pub fn UIAlertView::animate_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::animate_with_spring_duration(
   duration : Double,
   bounce~ : Double,
@@ -265453,9 +265972,10 @@ pub fn UIAlertView::animate_with_spring_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::animate_with_duration_delay_using_spring_with_damping(
   duration : Double,
   delay : Double,
@@ -265514,9 +266034,10 @@ pub fn UIAlertView::animate_with_duration_delay_using_spring_with_damping_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::transition_with_view(
   view : UIView,
   duration~ : Double,
@@ -265563,9 +266084,10 @@ pub fn UIAlertView::transition_with_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::transition_from_view(
   from_view : UIView,
   to_view~ : UIView,
@@ -265612,9 +266134,10 @@ pub fn UIAlertView::transition_from_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::perform_system_animation(
   animation : UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[UIView],
@@ -265666,9 +266189,10 @@ pub fn UIAlertView::perform_system_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::modify_animations_with_repeat_count(
   count : Double,
   autoreverses~ : Bool,
@@ -265703,9 +266227,10 @@ pub fn UIAlertView::modify_animations_with_repeat_count_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::animate_keyframes_with_duration(
   duration : Double,
   delay~ : Double,
@@ -265752,9 +266277,10 @@ pub fn UIAlertView::animate_keyframes_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::add_keyframe_with_relative_start_time(
   frame_start_time : Double,
   relative_duration~ : Double,
@@ -265791,9 +266317,10 @@ pub fn UIAlertView::add_keyframe_with_relative_start_time_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -265809,9 +266336,10 @@ extern "C" fn uialertview_beginAnimations_context_(
 ) -> Unit = "objc2_UIAlertView_beginAnimations_context_"
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -265828,9 +266356,10 @@ pub fn UIAlertView::begin_animations(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -265839,9 +266368,10 @@ pub fn UIAlertView::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animation_delegate(
   delegate : @Foundation.NSObject?,
 ) -> Unit {
@@ -265864,9 +266394,10 @@ extern "C" fn uialertview_setAnimationWillStartSelector_(
 ) -> Unit = "objc2_UIAlertView_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animation_will_start_selector(selector : Sel?) -> Unit {
   uialertview_setAnimationWillStartSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -265878,9 +266409,10 @@ pub fn UIAlertView::set_animation_will_start_selector(selector : Sel?) -> Unit {
 extern "C" fn uialertview_setAnimationDidStopSelector_(selector : Sel) -> Unit = "objc2_UIAlertView_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
   uialertview_setAnimationDidStopSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -265891,9 +266423,10 @@ pub fn UIAlertView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
 extern "C" fn uialertview_setAnimationDuration_(duration : Double) -> Unit = "objc2_UIAlertView_setAnimationDuration_"
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animation_duration(duration : Double) -> Unit {
   uialertview_setAnimationDuration_(duration)
 }
@@ -265902,17 +266435,19 @@ pub fn UIAlertView::set_animation_duration(duration : Double) -> Unit {
 extern "C" fn uialertview_setAnimationDelay_(delay : Double) -> Unit = "objc2_UIAlertView_setAnimationDelay_"
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animation_delay(delay : Double) -> Unit {
   uialertview_setAnimationDelay_(delay)
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -265924,9 +266459,10 @@ pub fn UIAlertView::set_animation_start_date(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animation_curve(curve : UIViewAnimationCurve) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -265941,17 +266477,19 @@ extern "C" fn uialertview_setAnimationRepeatCount_(
 ) -> Unit = "objc2_UIAlertView_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animation_repeat_count(repeat_count : Double) -> Unit {
   uialertview_setAnimationRepeatCount_(repeat_count)
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -265963,9 +266501,10 @@ pub fn UIAlertView::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -265985,9 +266524,10 @@ extern "C" fn uialertview_setAnimationTransition_forView_cache_(
 ) -> Unit = "objc2_UIAlertView_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_animation_transition(
   transition : UIViewAnimationTransition,
   for_view~ : UIView,
@@ -266002,9 +266542,10 @@ pub fn UIAlertView::set_animation_transition(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn[S : @Foundation.ToNSString] UIAlertView::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -266017,9 +266558,10 @@ pub fn[S : @Foundation.ToNSString] UIAlertView::clear_text_input_context_identif
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266028,9 +266570,10 @@ pub fn UIAlertView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266039,9 +266582,10 @@ pub fn UIAlertView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::new() -> UIAlertView {
   UIAlertView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -266056,9 +266600,10 @@ pub fn UIAlertView::new() -> UIAlertView {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::alloc() -> UIAlertView {
   UIAlertView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -266073,9 +266618,10 @@ pub fn UIAlertView::alloc() -> UIAlertView {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266085,9 +266631,10 @@ pub fn UIAlertView::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -266099,9 +266646,10 @@ pub fn UIAlertView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -266118,9 +266666,10 @@ pub fn UIAlertView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266130,9 +266679,10 @@ pub fn UIAlertView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266142,9 +266692,10 @@ pub fn UIAlertView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266154,9 +266705,10 @@ pub fn UIAlertView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266165,9 +266717,10 @@ pub fn UIAlertView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266176,9 +266729,10 @@ pub fn UIAlertView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266187,9 +266741,10 @@ pub fn UIAlertView::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -266203,9 +266758,10 @@ pub fn UIAlertView::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -266219,9 +266775,10 @@ pub fn UIAlertView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266230,9 +266787,10 @@ pub fn UIAlertView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266242,9 +266800,10 @@ pub fn UIAlertView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -266268,9 +266827,10 @@ pub fn UIAlertView::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -266282,9 +266842,10 @@ pub fn UIAlertView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266293,9 +266854,10 @@ pub fn UIAlertView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266304,9 +266866,10 @@ pub fn UIAlertView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn[S : @Foundation.ToNSString] UIAlertView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -266326,9 +266889,10 @@ pub fn[S : @Foundation.ToNSString] UIAlertView::key_paths_for_values_affecting_v
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn[S : @Foundation.ToNSString] UIAlertView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -266341,9 +266905,10 @@ pub fn[S : @Foundation.ToNSString] UIAlertView::automatically_notifies_observers
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -266361,9 +266926,10 @@ pub fn UIAlertView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayO
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIAlertView"),
@@ -266372,9 +266938,10 @@ pub fn UIAlertView::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub async fn UIAlertView::animate_with_duration_delay_options_animations_async(
   duration : Double,
   delay : Double,
@@ -266394,9 +266961,10 @@ pub async fn UIAlertView::animate_with_duration_delay_options_animations_async(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub async fn UIAlertView::animate_with_duration_animations_async(
   duration : Double,
   animations : () -> Unit,
@@ -266412,9 +266980,10 @@ pub async fn UIAlertView::animate_with_duration_animations_async(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub async fn UIAlertView::animate_with_spring_duration_async(
   duration : Double,
   bounce~ : Double,
@@ -266439,9 +267008,10 @@ pub async fn UIAlertView::animate_with_spring_duration_async(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub async fn UIAlertView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
   duration : Double,
   delay : Double,
@@ -266465,9 +267035,10 @@ pub async fn UIAlertView::animate_with_duration_delay_using_spring_with_damping_
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub async fn UIAlertView::transition_with_view_async(
   view : UIView,
   duration~ : Double,
@@ -266487,9 +267058,10 @@ pub async fn UIAlertView::transition_with_view_async(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub async fn UIAlertView::transition_from_view_async(
   from_view : UIView,
   to_view~ : UIView,
@@ -266509,9 +267081,10 @@ pub async fn UIAlertView::transition_from_view_async(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub async fn UIAlertView::perform_system_animation_async(
   animation : UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[UIView],
@@ -266533,9 +267106,10 @@ pub async fn UIAlertView::perform_system_animation_async(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub async fn UIAlertView::animate_keyframes_with_duration_async(
   duration : Double,
   delay~ : Double,
@@ -266558,6 +267132,7 @@ pub async fn UIAlertView::animate_keyframes_with_duration_async(
 
 ///|
 /// `UIAlertView::alloc()` then `UIAlertView::init_with_frame`.
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::new_with_frame(
   frame : @CoreFoundation.CGRect,
 ) -> UIAlertView {
@@ -266568,6 +267143,7 @@ pub fn UIAlertView::new_with_frame(
 
 ///|
 /// `UIAlertView::alloc()` then `UIAlertView::init_with_coder`.
+#deprecated("Apple SDK: iOS 9.0. UIAlertView is deprecated. Use UIAlertController with a preferredStyle of UIAlertControllerStyleAlert instead.")
 pub fn UIAlertView::new_with_coder(coder : @Foundation.NSCoder) -> UIAlertView? {
   UIAlertView::init_with_coder(UIAlertView::alloc(), coder)
 }
@@ -266619,9 +267195,10 @@ pub fn UIApplication::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use UIView's userInteractionEnabled property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/beginignoringinteractionevents()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use UIView's userInteractionEnabled property instead.")
 pub fn UIApplication::begin_ignoring_interaction_events(
   self : UIApplication,
 ) -> Unit {
@@ -266632,9 +267209,10 @@ pub fn UIApplication::begin_ignoring_interaction_events(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0, visionOS 1.0. Use UIView's userInteractionEnabled property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/endignoringinteractionevents()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0, visionOS 1.0. Use UIView's userInteractionEnabled property instead.")
 pub fn UIApplication::end_ignoring_interaction_events(
   self : UIApplication,
 ) -> Unit {
@@ -266645,9 +267223,10 @@ pub fn UIApplication::end_ignoring_interaction_events(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use UIView's userInteractionEnabled property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/isignoringinteractionevents
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use UIView's userInteractionEnabled property instead.")
 pub fn UIApplication::is_ignoring_interaction_events(
   self : UIApplication,
 ) -> Bool {
@@ -266680,9 +267259,10 @@ pub fn UIApplication::set_idle_timer_disabled(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/openurl(_:)
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0.")
 pub fn UIApplication::open_url(
   self : UIApplication,
   url : @Foundation.NSURL,
@@ -266695,7 +267275,10 @@ pub fn UIApplication::open_url(
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. Prefer attempting to open URLs and handling any failures.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. Prefer attempting to open URLs and handling any failures.")
 pub fn UIApplication::can_open_url(
   self : UIApplication,
   url : @Foundation.NSURL,
@@ -266752,9 +267335,10 @@ pub fn UIApplication::send_event(self : UIApplication, event : UIEvent) -> Unit 
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Should not be used for applications that support multiple scenes as it returns a key window across all connected scenes.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/keywindow
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Should not be used for applications that support multiple scenes as it returns a key window across all connected scenes.")
 pub fn UIApplication::key_window(self : UIApplication) -> UIWindow? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -266768,9 +267352,10 @@ pub fn UIApplication::key_window(self : UIApplication) -> UIWindow? {
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. Use UIWindowScene.windows on a relevant window scene instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/windows
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. Use UIWindowScene.windows on a relevant window scene instead.")
 pub fn UIApplication::windows(
   self : UIApplication,
 ) -> @Foundation.NSArrayOf[UIWindow] {
@@ -266834,9 +267419,10 @@ pub fn UIApplication::send_action(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Provide a custom network activity UI in your app if desired.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/isnetworkactivityindicatorvisible
+#deprecated("Apple SDK: iOS 13.0. Provide a custom network activity UI in your app if desired.")
 pub fn UIApplication::is_network_activity_indicator_visible(
   self : UIApplication,
 ) -> Bool {
@@ -266847,9 +267433,10 @@ pub fn UIApplication::is_network_activity_indicator_visible(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Provide a custom network activity UI in your app if desired.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/isnetworkactivityindicatorvisible
+#deprecated("Apple SDK: iOS 13.0. Provide a custom network activity UI in your app if desired.")
 pub fn UIApplication::set_network_activity_indicator_visible(
   self : UIApplication,
   value : Bool,
@@ -266862,7 +267449,10 @@ pub fn UIApplication::set_network_activity_indicator_visible(
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Use UIWindowSceneDelegate.supportedInterfaceOrientations(for:) instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/supportedinterfaceorientations(for:)
+#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Use UIWindowSceneDelegate.supportedInterfaceOrientations(for:) instead.")
 pub fn UIApplication::supported_interface_orientations_for_window(
   self : UIApplication,
   window : UIWindow?,
@@ -266882,9 +267472,10 @@ pub fn UIApplication::supported_interface_orientations_for_window(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use viewWillTransitionToSize:withTransitionCoordinator: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/statusbarorientationanimationduration
+#deprecated("Apple SDK: iOS 13.0. Use viewWillTransitionToSize:withTransitionCoordinator: instead.")
 pub fn UIApplication::status_bar_orientation_animation_duration(
   self : UIApplication,
 ) -> Double {
@@ -266895,9 +267486,10 @@ pub fn UIApplication::status_bar_orientation_animation_duration(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use the statusBarManager property of the window scene instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/statusbarframe
+#deprecated("Apple SDK: iOS 13.0. Use the statusBarManager property of the window scene instead.")
 pub fn UIApplication::status_bar_frame(
   self : UIApplication,
 ) -> @CoreFoundation.CGRect {
@@ -266913,9 +267505,10 @@ pub fn UIApplication::status_bar_frame(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Use -[UNUserNotificationCenter setBadgeCount:withCompletionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/applicationiconbadgenumber
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Use -[UNUserNotificationCenter setBadgeCount:withCompletionHandler:] instead.")
 pub fn UIApplication::application_icon_badge_number(
   self : UIApplication,
 ) -> Int64 {
@@ -266926,9 +267519,10 @@ pub fn UIApplication::application_icon_badge_number(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Use -[UNUserNotificationCenter setBadgeCount:withCompletionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/applicationiconbadgenumber
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Use -[UNUserNotificationCenter setBadgeCount:withCompletionHandler:] instead.")
 pub fn UIApplication::set_application_icon_badge_number(
   self : UIApplication,
   value : Int64,
@@ -267075,9 +267669,10 @@ pub fn UIApplication::end_background_task(
 ///     UIBackgroundMode. See the UIApplicationDelegate method
 /// `application:performFetchWithCompletionHandler:` for more.
 ///
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use a BGAppRefreshTask in the BackgroundTasks framework instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/setminimumbackgroundfetchinterval(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use a BGAppRefreshTask in the BackgroundTasks framework instead.")
 pub fn UIApplication::set_minimum_background_fetch_interval(
   self : UIApplication,
   minimum_background_fetch_interval : Double,
@@ -267407,9 +268002,10 @@ pub fn UIApplication::is_registered_for_remote_notifications(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. Use -[UIApplication registerForRemoteNotifications] and UserNotifications Framework's -[UNUserNotificationCenter requestAuthorizationWithOptions:completionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/registerforremotenotifications(matching:)
+#deprecated("Apple SDK: iOS 8.0. Use -[UIApplication registerForRemoteNotifications] and UserNotifications Framework's -[UNUserNotificationCenter requestAuthorizationWithOptions:completionHandler:].")
 pub fn UIApplication::register_for_remote_notification_types(
   self : UIApplication,
   types : @Objc2Runtime.Bitflags[UIRemoteNotificationType],
@@ -267422,9 +268018,10 @@ pub fn UIApplication::register_for_remote_notification_types(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. Use -[UIApplication isRegisteredForRemoteNotifications] and UserNotifications Framework's -[UNUserNotificationCenter getNotificationSettingsWithCompletionHandler:] to retrieve user-enabled remote notification and user notification settings.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/enabledremotenotificationtypes()
+#deprecated("Apple SDK: iOS 8.0. Use -[UIApplication isRegisteredForRemoteNotifications] and UserNotifications Framework's -[UNUserNotificationCenter getNotificationSettingsWithCompletionHandler:] to retrieve user-enabled remote notification and user notification settings.")
 pub fn UIApplication::enabled_remote_notification_types(
   self : UIApplication,
 ) -> @Objc2Runtime.Bitflags[UIRemoteNotificationType] {
@@ -267437,9 +268034,10 @@ pub fn UIApplication::enabled_remote_notification_types(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter addNotificationRequest:withCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/presentlocalnotificationnow(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter addNotificationRequest:withCompletionHandler:].")
 pub fn UIApplication::present_local_notification_now(
   self : UIApplication,
   notification : UILocalNotification,
@@ -267452,9 +268050,10 @@ pub fn UIApplication::present_local_notification_now(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter addNotificationRequest:withCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/schedulelocalnotification(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter addNotificationRequest:withCompletionHandler:].")
 pub fn UIApplication::schedule_local_notification(
   self : UIApplication,
   notification : UILocalNotification,
@@ -267467,9 +268066,10 @@ pub fn UIApplication::schedule_local_notification(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter removePendingNotificationRequestsWithIdentifiers:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/cancellocalnotification(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter removePendingNotificationRequestsWithIdentifiers:].")
 pub fn UIApplication::cancel_local_notification(
   self : UIApplication,
   notification : UILocalNotification,
@@ -267482,9 +268082,10 @@ pub fn UIApplication::cancel_local_notification(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter removeAllPendingNotificationRequests].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/cancelalllocalnotifications()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter removeAllPendingNotificationRequests].")
 pub fn UIApplication::cancel_all_local_notifications(
   self : UIApplication,
 ) -> Unit {
@@ -267495,9 +268096,10 @@ pub fn UIApplication::cancel_all_local_notifications(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter getPendingNotificationRequestsWithCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/scheduledlocalnotifications
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter getPendingNotificationRequestsWithCompletionHandler:].")
 pub fn UIApplication::scheduled_local_notifications(
   self : UIApplication,
 ) -> @Foundation.NSArrayOf[UILocalNotification]? {
@@ -267514,9 +268116,10 @@ pub fn UIApplication::scheduled_local_notifications(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter getPendingNotificationRequestsWithCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/scheduledlocalnotifications
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter getPendingNotificationRequestsWithCompletionHandler:].")
 pub fn UIApplication::set_scheduled_local_notifications(
   self : UIApplication,
   value : @Foundation.NSArrayOf[UILocalNotification]?,
@@ -267535,9 +268138,10 @@ pub fn UIApplication::set_scheduled_local_notifications(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter requestAuthorizationWithOptions:completionHandler:] and -[UNUserNotificationCenter setNotificationCategories:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/registerusernotificationsettings(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter requestAuthorizationWithOptions:completionHandler:] and -[UNUserNotificationCenter setNotificationCategories:].")
 pub fn UIApplication::register_user_notification_settings(
   self : UIApplication,
   notification_settings : UIUserNotificationSettings,
@@ -267550,9 +268154,10 @@ pub fn UIApplication::register_user_notification_settings(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter getNotificationSettingsWithCompletionHandler:] and -[UNUserNotificationCenter getNotificationCategoriesWithCompletionHandler:].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/currentusernotificationsettings
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's -[UNUserNotificationCenter getNotificationSettingsWithCompletionHandler:] and -[UNUserNotificationCenter getNotificationCategoriesWithCompletionHandler:].")
 pub fn UIApplication::current_user_notification_settings(
   self : UIApplication,
 ) -> UIUserNotificationSettings? {
@@ -267590,9 +268195,10 @@ pub fn UIApplication::end_receiving_remote_control_events(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Newsstand apps now behave like normal apps on SpringBoard.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/setnewsstandiconimage(_:)
+#deprecated("Apple SDK: iOS 9.0. Newsstand apps now behave like normal apps on SpringBoard.")
 pub fn UIApplication::set_newsstand_icon_image(
   self : UIApplication,
   image : UIImage?,
@@ -267748,9 +268354,10 @@ pub fn[S : @Foundation.ToNSString] UIApplication::register_object_for_state_rest
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/proximitysensingenabled
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UIApplication::is_proximity_sensing_enabled(
   self : UIApplication,
 ) -> Bool {
@@ -267761,9 +268368,10 @@ pub fn UIApplication::is_proximity_sensing_enabled(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/proximitysensingenabled
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UIApplication::set_proximity_sensing_enabled(
   self : UIApplication,
   value : Bool,
@@ -267784,9 +268392,10 @@ extern "C" fn uiapplication_setStatusBarHidden_animated_(
 ) -> Unit = "objc2_UIApplication_setStatusBarHidden_animated_"
 
 ///|
-/// Deprecated: iOS 3.2 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.2. Use -[UIViewController prefersStatusBarHidden].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/setstatusbarhidden:animated:
+#deprecated("Apple SDK: iOS 3.2. Use -[UIViewController prefersStatusBarHidden].")
 pub fn UIApplication::set_status_bar_hidden_animated(
   self : UIApplication,
   hidden : Bool,
@@ -267796,9 +268405,10 @@ pub fn UIApplication::set_status_bar_hidden_animated(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Explicit setting of the status bar orientation is more limited in iOS 6.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/statusbarorientation
+#deprecated("Apple SDK: iOS 9.0. Explicit setting of the status bar orientation is more limited in iOS 6.0 and later.")
 pub fn UIApplication::set_status_bar_orientation(
   self : UIApplication,
   value : UIInterfaceOrientation,
@@ -267811,9 +268421,10 @@ pub fn UIApplication::set_status_bar_orientation(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Explicit setting of the status bar orientation is more limited in iOS 6.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/setstatusbarorientation(_:animated:)
+#deprecated("Apple SDK: iOS 9.0. Explicit setting of the status bar orientation is more limited in iOS 6.0 and later.")
 pub fn UIApplication::set_status_bar_orientation_animated(
   self : UIApplication,
   interface_orientation : UIInterfaceOrientation,
@@ -267828,9 +268439,10 @@ pub fn UIApplication::set_status_bar_orientation_animated(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use -[UIViewController preferredStatusBarStyle].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/statusbarstyle
+#deprecated("Apple SDK: iOS 9.0. Use -[UIViewController preferredStatusBarStyle].")
 pub fn UIApplication::set_status_bar_style(
   self : UIApplication,
   value : UIStatusBarStyle,
@@ -267843,9 +268455,10 @@ pub fn UIApplication::set_status_bar_style(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use -[UIViewController preferredStatusBarStyle].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/setstatusbarstyle(_:animated:)
+#deprecated("Apple SDK: iOS 9.0. Use -[UIViewController preferredStatusBarStyle].")
 pub fn UIApplication::set_status_bar_style_animated(
   self : UIApplication,
   status_bar_style : UIStatusBarStyle,
@@ -267860,9 +268473,10 @@ pub fn UIApplication::set_status_bar_style_animated(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use -[UIViewController prefersStatusBarHidden].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/isstatusbarhidden
+#deprecated("Apple SDK: iOS 9.0. Use -[UIViewController prefersStatusBarHidden].")
 pub fn UIApplication::set_status_bar_hidden(
   self : UIApplication,
   value : Bool,
@@ -267875,9 +268489,10 @@ pub fn UIApplication::set_status_bar_hidden(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use -[UIViewController prefersStatusBarHidden].
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/setstatusbarhidden(_:with:)
+#deprecated("Apple SDK: iOS 9.0. Use -[UIViewController prefersStatusBarHidden].")
 pub fn UIApplication::set_status_bar_hidden_with_animation(
   self : UIApplication,
   hidden : Bool,
@@ -267892,9 +268507,10 @@ pub fn UIApplication::set_status_bar_hidden_with_animation(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Please use PushKit for VoIP applications instead of calling this method.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/setkeepalivetimeout(_:handler:)
+#deprecated("Apple SDK: iOS 9.0. Please use PushKit for VoIP applications instead of calling this method.")
 pub fn UIApplication::set_keep_alive_timeout(
   self : UIApplication,
   timeout : Double,
@@ -267933,9 +268549,10 @@ pub fn UIApplication::set_keep_alive_timeout_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Please use PushKit for VoIP applications instead of calling this method.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiapplication/clearkeepalivetimeout()
+#deprecated("Apple SDK: iOS 9.0. Please use PushKit for VoIP applications instead of calling this method.")
 pub fn UIApplication::clear_keep_alive_timeout(self : UIApplication) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -269354,9 +269971,10 @@ pub fn UIViewController::view_if_loaded(self : UIViewController) -> UIView? {
 }
 
 ///|
-/// Deprecated: iOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/viewwillunload
+#deprecated("Apple SDK: iOS 6.0.")
 pub fn UIViewController::view_will_unload(self : UIViewController) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -269365,9 +269983,10 @@ pub fn UIViewController::view_will_unload(self : UIViewController) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/viewdidunload
+#deprecated("Apple SDK: iOS 6.0.")
 pub fn UIViewController::view_did_unload(self : UIViewController) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -269394,6 +270013,8 @@ pub fn UIViewController::is_view_loaded(self : UIViewController) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/nibname
 pub fn UIViewController::nib_name(self : UIViewController) -> String? {
   @Objc2Runtime.msg_send_str(
@@ -269404,6 +270025,8 @@ pub fn UIViewController::nib_name(self : UIViewController) -> String? {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/nibbundle
 pub fn UIViewController::nib_bundle(
   self : UIViewController,
@@ -269420,6 +270043,8 @@ pub fn UIViewController::nib_bundle(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/storyboard
 pub fn UIViewController::storyboard(self : UIViewController) -> UIStoryboard? {
   match
@@ -269434,6 +270059,8 @@ pub fn UIViewController::storyboard(self : UIViewController) -> UIStoryboard? {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/performsegue(withidentifier:sender:)
 pub fn[S : @Foundation.ToNSString] UIViewController::perform_segue_with_identifier(
   self : UIViewController,
@@ -269455,6 +270082,8 @@ pub fn[S : @Foundation.ToNSString] UIViewController::perform_segue_with_identifi
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/shouldperformsegue(withidentifier:sender:)
 pub fn[S : @Foundation.ToNSString] UIViewController::should_perform_segue_with_identifier(
   self : UIViewController,
@@ -269476,6 +270105,8 @@ pub fn[S : @Foundation.ToNSString] UIViewController::should_perform_segue_with_i
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/prepare(for:sender:)
 pub fn UIViewController::prepare_for_segue(
   self : UIViewController,
@@ -269505,6 +270136,8 @@ extern "C" fn uiviewcontroller_canPerformUnwindSegueAction_fromViewController_se
 ) -> Bool = "objc2_UIViewController_canPerformUnwindSegueAction_fromViewController_sender_"
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/canperformunwindsegueaction(_:from:sender:)
 pub fn UIViewController::can_perform_unwind_segue_action_from_view_controller_sender(
   self : UIViewController,
@@ -269535,9 +270168,10 @@ extern "C" fn uiviewcontroller_canPerformUnwindSegueAction_fromViewController_wi
 ) -> Bool = "objc2_UIViewController_canPerformUnwindSegueAction_fromViewController_withSender_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/canperformunwindsegueaction(_:from:withsender:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UIViewController::can_perform_unwind_segue_action_from_view_controller_with_sender(
   self : UIViewController,
   action : Sel,
@@ -269553,6 +270187,8 @@ pub fn UIViewController::can_perform_unwind_segue_action_from_view_controller_wi
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/allowedchildrenforunwinding(from:)
 pub fn UIViewController::allowed_child_view_controllers_for_unwinding_from_source(
   self : UIViewController,
@@ -269575,6 +270211,8 @@ pub fn UIViewController::allowed_child_view_controllers_for_unwinding_from_sourc
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/childcontaining(_:)
 pub fn UIViewController::child_view_controller_containing_segue_source(
   self : UIViewController,
@@ -269593,9 +270231,10 @@ pub fn UIViewController::child_view_controller_containing_segue_source(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/forunwindsegueaction(_:from:withsender:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0.")
 pub fn UIViewController::view_controller_for_unwind_segue_action(
   self : UIViewController,
   action : Sel,
@@ -269625,6 +270264,8 @@ pub fn UIViewController::view_controller_for_unwind_segue_action(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/unwind(for:towards:)
 pub fn UIViewController::unwind_for_segue(
   self : UIViewController,
@@ -269641,9 +270282,10 @@ pub fn UIViewController::unwind_for_segue(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/segueforunwinding(to:from:identifier:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0.")
 pub fn UIViewController::segue_for_unwinding_to_view_controller(
   self : UIViewController,
   to_view_controller : UIViewController,
@@ -269900,9 +270542,10 @@ pub fn UIViewController::parent_view_controller(
 }
 
 ///|
-/// Deprecated: iOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/modalviewcontroller
+#deprecated("Apple SDK: iOS 6.0.")
 pub fn UIViewController::modal_view_controller(
   self : UIViewController,
 ) -> UIViewController? {
@@ -270206,9 +270849,10 @@ pub fn UIViewController::dismiss_view_controller_animated_raw(
 }
 
 ///|
-/// Deprecated: iOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/presentmodalviewcontroller:animated:
+#deprecated("Apple SDK: iOS 6.0.")
 pub fn UIViewController::present_modal_view_controller(
   self : UIViewController,
   modal_view_controller : UIViewController,
@@ -270223,9 +270867,10 @@ pub fn UIViewController::present_modal_view_controller(
 }
 
 ///|
-/// Deprecated: iOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/dismissmodalviewcontrolleranimated:
+#deprecated("Apple SDK: iOS 6.0.")
 pub fn UIViewController::dismiss_modal_view_controller_animated(
   self : UIViewController,
   animated : Bool,
@@ -270386,9 +271031,10 @@ pub fn UIViewController::disables_automatic_keyboard_dismissal(
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/wantsfullscreenlayout
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UIViewController::wants_full_screen_layout(
   self : UIViewController,
 ) -> Bool {
@@ -270399,9 +271045,10 @@ pub fn UIViewController::wants_full_screen_layout(
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/wantsfullscreenlayout
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UIViewController::set_wants_full_screen_layout(
   self : UIViewController,
   value : Bool,
@@ -270462,9 +271109,10 @@ pub fn UIViewController::set_extended_layout_includes_opaque_bars(
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0. Use UIScrollView's contentInsetAdjustmentBehavior instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/automaticallyadjustsscrollviewinsets
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0. Use UIScrollView's contentInsetAdjustmentBehavior instead.")
 pub fn UIViewController::automatically_adjusts_scroll_view_insets(
   self : UIViewController,
 ) -> Bool {
@@ -270475,9 +271123,10 @@ pub fn UIViewController::automatically_adjusts_scroll_view_insets(
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0. Use UIScrollView's contentInsetAdjustmentBehavior instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/automaticallyadjustsscrollviewinsets
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0. Use UIScrollView's contentInsetAdjustmentBehavior instead.")
 pub fn UIViewController::set_automatically_adjusts_scroll_view_insets(
   self : UIViewController,
   value : Bool,
@@ -270559,6 +271208,8 @@ pub fn UIViewController::set_preferred_content_size(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Has no effect on visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredstatusbarstyle
 pub fn UIViewController::preferred_status_bar_style(
   self : UIViewController,
@@ -270573,6 +271224,8 @@ pub fn UIViewController::preferred_status_bar_style(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Has no effect on visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/prefersstatusbarhidden
 pub fn UIViewController::prefers_status_bar_hidden(
   self : UIViewController,
@@ -270584,6 +271237,8 @@ pub fn UIViewController::prefers_status_bar_hidden(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Has no effect on visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredstatusbarupdateanimation
 pub fn UIViewController::preferred_status_bar_update_animation(
   self : UIViewController,
@@ -270754,9 +271409,10 @@ pub fn UIViewController::unregister_scene_accessory(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. Please use instance method `setNeedsUpdateOfSupportedInterfaceOrientations`.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/attemptrotationtodeviceorientation()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. Please use instance method `setNeedsUpdateOfSupportedInterfaceOrientations`.")
 pub fn UIViewController::attempt_rotation_to_device_orientation() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIViewController"),
@@ -270765,9 +271421,10 @@ pub fn UIViewController::attempt_rotation_to_device_orientation() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/shouldautorotatetointerfaceorientation:
+#deprecated("Apple SDK: iOS 6.0.")
 pub fn UIViewController::should_autorotate_to_interface_orientation(
   self : UIViewController,
   to_interface_orientation : UIInterfaceOrientation,
@@ -270780,9 +271437,10 @@ pub fn UIViewController::should_autorotate_to_interface_orientation(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. Update supported interface orientations and call setNeedsUpdateOfSupportedInterfaceOrientations to indicate a change.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/shouldautorotate
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. Update supported interface orientations and call setNeedsUpdateOfSupportedInterfaceOrientations to indicate a change.")
 pub fn UIViewController::should_autorotate(self : UIViewController) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -270836,9 +271494,10 @@ pub fn UIViewController::set_needs_update_of_supported_interface_orientations(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. Header views are animated along with the rest of the view hierarchy.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/rotatingheaderview()
+#deprecated("Apple SDK: iOS 8.0. Header views are animated along with the rest of the view hierarchy.")
 pub fn UIViewController::rotating_header_view(
   self : UIViewController,
 ) -> UIView? {
@@ -270854,9 +271513,10 @@ pub fn UIViewController::rotating_header_view(
 }
 
 ///|
-/// Deprecated: iOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, visionOS 1.0. Footer views are animated along with the rest of the view hierarchy.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/rotatingfooterview()
+#deprecated("Apple SDK: iOS 8.0, visionOS 1.0. Footer views are animated along with the rest of the view hierarchy.")
 pub fn UIViewController::rotating_footer_view(
   self : UIViewController,
 ) -> UIView? {
@@ -270872,9 +271532,10 @@ pub fn UIViewController::rotating_footer_view(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/interfaceorientation
+#deprecated("Apple SDK: iOS 8.0.")
 pub fn UIViewController::interface_orientation(
   self : UIViewController,
 ) -> UIInterfaceOrientation {
@@ -270896,9 +271557,10 @@ extern "C" fn uiviewcontroller_willRotateToInterfaceOrientation_duration_(
 ) -> Unit = "objc2_UIViewController_willRotateToInterfaceOrientation_duration_"
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. Implement viewWillTransitionToSize:withTransitionCoordinator: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/willrotate(to:duration:)
+#deprecated("Apple SDK: iOS 8.0. Implement viewWillTransitionToSize:withTransitionCoordinator: instead.")
 pub fn UIViewController::will_rotate_to_interface_orientation(
   self : UIViewController,
   to_interface_orientation : UIInterfaceOrientation,
@@ -270912,9 +271574,10 @@ pub fn UIViewController::will_rotate_to_interface_orientation(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/didrotate(from:)
+#deprecated("Apple SDK: iOS 8.0.")
 pub fn UIViewController::did_rotate_from_interface_orientation(
   self : UIViewController,
   from_interface_orientation : UIInterfaceOrientation,
@@ -270935,9 +271598,10 @@ extern "C" fn uiviewcontroller_willAnimateRotationToInterfaceOrientation_duratio
 ) -> Unit = "objc2_UIViewController_willAnimateRotationToInterfaceOrientation_duration_"
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. Implement viewWillTransitionToSize:withTransitionCoordinator: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/willanimaterotation(to:duration:)
+#deprecated("Apple SDK: iOS 8.0. Implement viewWillTransitionToSize:withTransitionCoordinator: instead.")
 pub fn UIViewController::will_animate_rotation_to_interface_orientation(
   self : UIViewController,
   to_interface_orientation : UIInterfaceOrientation,
@@ -270959,9 +271623,10 @@ extern "C" fn uiviewcontroller_willAnimateFirstHalfOfRotationToInterfaceOrientat
 ) -> Unit = "objc2_UIViewController_willAnimateFirstHalfOfRotationToInterfaceOrientation_duration_"
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/willanimatefirsthalfofrotationtointerfaceorientation:duration:
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn UIViewController::will_animate_first_half_of_rotation_to_interface_orientation(
   self : UIViewController,
   to_interface_orientation : UIInterfaceOrientation,
@@ -270975,9 +271640,10 @@ pub fn UIViewController::will_animate_first_half_of_rotation_to_interface_orient
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/didanimatefirsthalfofrotationtointerfaceorientation:
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn UIViewController::did_animate_first_half_of_rotation_to_interface_orientation(
   self : UIViewController,
   to_interface_orientation : UIInterfaceOrientation,
@@ -271000,9 +271666,10 @@ extern "C" fn uiviewcontroller_willAnimateSecondHalfOfRotationFromInterfaceOrien
 ) -> Unit = "objc2_UIViewController_willAnimateSecondHalfOfRotationFromInterfaceOrientation_duration_"
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/willanimatesecondhalfofrotationfrominterfaceorientation:duration:
+#deprecated("Apple SDK: iOS 5.0.")
 pub fn UIViewController::will_animate_second_half_of_rotation_from_interface_orientation(
   self : UIViewController,
   from_interface_orientation : UIInterfaceOrientation,
@@ -271073,9 +271740,10 @@ pub fn UIViewController::edit_button_item(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/searchdisplaycontroller
+#deprecated("Apple SDK: iOS 8.0.")
 pub fn UIViewController::search_display_controller(
   self : UIViewController,
 ) -> UISearchDisplayController? {
@@ -271223,6 +271891,8 @@ pub fn UIViewController::end_appearance_transition(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Has no effect on visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/childforstatusbarstyle
 pub fn UIViewController::child_view_controller_for_status_bar_style(
   self : UIViewController,
@@ -271239,6 +271909,8 @@ pub fn UIViewController::child_view_controller_for_status_bar_style(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Has no effect on visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/childforstatusbarhidden
 pub fn UIViewController::child_view_controller_for_status_bar_hidden(
   self : UIViewController,
@@ -271255,9 +271927,10 @@ pub fn UIViewController::child_view_controller_for_status_bar_hidden(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Use the traitOverrides property on the child view controller instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/setoverridetraitcollection(_:forchild:)
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Use the traitOverrides property on the child view controller instead.")
 pub fn UIViewController::set_override_trait_collection(
   self : UIViewController,
   collection : UITraitCollection?,
@@ -271280,9 +271953,10 @@ pub fn UIViewController::set_override_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Use the traitOverrides property on the child view controller instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/overridetraitcollection(forchild:)
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Use the traitOverrides property on the child view controller instead.")
 pub fn UIViewController::override_trait_collection_for_child_view_controller(
   self : UIViewController,
   child_view_controller : UIViewController,
@@ -271302,9 +271976,10 @@ pub fn UIViewController::override_trait_collection_for_child_view_controller(
 }
 
 ///|
-/// Deprecated: iOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/automaticallyforwardappearanceandrotationmethodstochildviewcontrollers
+#deprecated("Apple SDK: iOS 6.0.")
 pub fn UIViewController::automatically_forward_appearance_and_rotation_methods_to_child_view_controllers(
   self : UIViewController,
 ) -> Bool {
@@ -271317,9 +271992,10 @@ pub fn UIViewController::automatically_forward_appearance_and_rotation_methods_t
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. Manually forward viewWillTransitionToSize:withTransitionCoordinator: if necessary.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/shouldautomaticallyforwardrotationmethods()
+#deprecated("Apple SDK: iOS 8.0. Manually forward viewWillTransitionToSize:withTransitionCoordinator: if necessary.")
 pub fn UIViewController::should_automatically_forward_rotation_methods(
   self : UIViewController,
 ) -> Bool {
@@ -271511,9 +272187,10 @@ pub fn UIViewController::set_transitioning_delegate(
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0. Use view.safeAreaLayoutGuide.topAnchor instead of topLayoutGuide.bottomAnchor.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/toplayoutguide
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0. Use view.safeAreaLayoutGuide.topAnchor instead of topLayoutGuide.bottomAnchor.")
 pub fn UIViewController::top_layout_guide(
   self : UIViewController,
 ) -> UILayoutSupport {
@@ -271530,9 +272207,10 @@ pub fn UIViewController::top_layout_guide(
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0. Use view.safeAreaLayoutGuide.bottomAnchor instead of bottomLayoutGuide.topAnchor.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/bottomlayoutguide
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0. Use view.safeAreaLayoutGuide.bottomAnchor instead of bottomLayoutGuide.topAnchor.")
 pub fn UIViewController::bottom_layout_guide(
   self : UIViewController,
 ) -> UILayoutSupport {
@@ -271784,9 +272462,10 @@ pub fn UIViewController::set_modal_in_presentation(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/registerforpreviewing(with:sourceview:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.")
 pub fn UIViewController::register_for_previewing_with_delegate(
   self : UIViewController,
   delegate : UIViewControllerPreviewingDelegate,
@@ -271809,9 +272488,10 @@ pub fn UIViewController::register_for_previewing_with_delegate(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/unregisterforpreviewing(withcontext:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.")
 pub fn UIViewController::unregister_for_previewing_with_context(
   self : UIViewController,
   previewing : UIViewControllerPreviewing,
@@ -272220,9 +272900,10 @@ pub fn UIViewController::set_needs_update_of_vertical_bar_configuration(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/previewactionitems
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. UIViewControllerPreviewing is deprecated. Please use UIContextMenuInteraction.")
 pub fn UIViewController::preview_action_items(
   self : UIViewController,
 ) -> @Foundation.NSArrayOf[UIPreviewActionItem] {
@@ -272411,9 +273092,10 @@ pub fn UIViewController::set_toolbar_items_animated(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/ismodalinpopover
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UIViewController::is_modal_in_popover(self : UIViewController) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -272422,9 +273104,10 @@ pub fn UIViewController::is_modal_in_popover(self : UIViewController) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/ismodalinpopover
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0.")
 pub fn UIViewController::set_modal_in_popover(
   self : UIViewController,
   value : Bool,
@@ -272437,9 +273120,10 @@ pub fn UIViewController::set_modal_in_popover(
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/contentsizeforviewinpopover
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UIViewController::content_size_for_view_in_popover(
   self : UIViewController,
 ) -> @CoreFoundation.CGSize {
@@ -272451,9 +273135,10 @@ pub fn UIViewController::content_size_for_view_in_popover(
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/contentsizeforviewinpopover
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UIViewController::set_content_size_for_view_in_popover(
   self : UIViewController,
   value : @CoreFoundation.CGSize,
@@ -276932,9 +277617,10 @@ pub fn UIViewController::on_set_needs_update_of_preferred_container_background_s
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipreviewaction/handler
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::handler(self : UIPreviewAction) -> @Objc2Runtime.Block? {
   @Objc2Runtime.msg_send_block(
     self.as_object(),
@@ -276943,9 +277629,10 @@ pub fn UIPreviewAction::handler(self : UIPreviewAction) -> @Objc2Runtime.Block? 
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipreviewaction/init(title:style:handler:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn[S : @Foundation.ToNSString] UIPreviewAction::action_with_title(
   title : S,
   style~ : UIPreviewActionStyle,
@@ -276989,9 +277676,10 @@ pub fn[S : @Foundation.ToNSString] UIPreviewAction::action_with_title_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277000,9 +277688,10 @@ pub fn UIPreviewAction::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277011,9 +277700,10 @@ pub fn UIPreviewAction::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::init(self : UIPreviewAction) -> UIPreviewAction {
   UIPreviewAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -277028,9 +277718,10 @@ pub fn UIPreviewAction::init(self : UIPreviewAction) -> UIPreviewAction {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::new() -> UIPreviewAction {
   UIPreviewAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -277045,9 +277736,10 @@ pub fn UIPreviewAction::new() -> UIPreviewAction {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::alloc() -> UIPreviewAction {
   UIPreviewAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -277062,9 +277754,10 @@ pub fn UIPreviewAction::alloc() -> UIPreviewAction {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277074,9 +277767,10 @@ pub fn UIPreviewAction::instances_respond_to_selector(a_selector : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -277088,9 +277782,10 @@ pub fn UIPreviewAction::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -277107,9 +277802,10 @@ pub fn UIPreviewAction::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277119,9 +277815,10 @@ pub fn UIPreviewAction::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277131,9 +277828,10 @@ pub fn UIPreviewAction::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277143,9 +277841,10 @@ pub fn UIPreviewAction::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277154,9 +277853,10 @@ pub fn UIPreviewAction::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277165,9 +277865,10 @@ pub fn UIPreviewAction::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277176,9 +277877,10 @@ pub fn UIPreviewAction::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -277192,9 +277894,10 @@ pub fn UIPreviewAction::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -277208,9 +277911,10 @@ pub fn UIPreviewAction::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277219,9 +277923,10 @@ pub fn UIPreviewAction::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277231,9 +277936,10 @@ pub fn UIPreviewAction::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -277257,9 +277963,10 @@ pub fn UIPreviewAction::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -277271,9 +277978,10 @@ pub fn UIPreviewAction::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277282,9 +277990,10 @@ pub fn UIPreviewAction::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277293,9 +278002,10 @@ pub fn UIPreviewAction::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn[S : @Foundation.ToNSString] UIPreviewAction::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -277315,9 +278025,10 @@ pub fn[S : @Foundation.ToNSString] UIPreviewAction::key_paths_for_values_affecti
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn[S : @Foundation.ToNSString] UIPreviewAction::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -277330,9 +278041,10 @@ pub fn[S : @Foundation.ToNSString] UIPreviewAction::automatically_notifies_obser
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -277350,9 +278062,10 @@ pub fn UIPreviewAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewAction::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIPreviewAction"),
@@ -277361,9 +278074,10 @@ pub fn UIPreviewAction::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipreviewactiongroup/init(title:style:actions:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn[S : @Foundation.ToNSString] UIPreviewActionGroup::action_group_with_title(
   title : S,
   style~ : UIPreviewActionStyle,
@@ -277387,9 +278101,10 @@ pub fn[S : @Foundation.ToNSString] UIPreviewActionGroup::action_group_with_title
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277398,9 +278113,10 @@ pub fn UIPreviewActionGroup::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277409,9 +278125,10 @@ pub fn UIPreviewActionGroup::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::init(
   self : UIPreviewActionGroup,
 ) -> UIPreviewActionGroup {
@@ -277428,9 +278145,10 @@ pub fn UIPreviewActionGroup::init(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::new() -> UIPreviewActionGroup {
   UIPreviewActionGroup::from_object(
     @Objc2Runtime.nonnull_result(
@@ -277445,9 +278163,10 @@ pub fn UIPreviewActionGroup::new() -> UIPreviewActionGroup {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::alloc() -> UIPreviewActionGroup {
   UIPreviewActionGroup::from_object(
     @Objc2Runtime.nonnull_result(
@@ -277462,9 +278181,10 @@ pub fn UIPreviewActionGroup::alloc() -> UIPreviewActionGroup {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -277476,9 +278196,10 @@ pub fn UIPreviewActionGroup::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -277490,9 +278211,10 @@ pub fn UIPreviewActionGroup::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -277509,9 +278231,10 @@ pub fn UIPreviewActionGroup::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277521,9 +278244,10 @@ pub fn UIPreviewActionGroup::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277533,9 +278257,10 @@ pub fn UIPreviewActionGroup::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277545,9 +278270,10 @@ pub fn UIPreviewActionGroup::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277556,9 +278282,10 @@ pub fn UIPreviewActionGroup::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277567,9 +278294,10 @@ pub fn UIPreviewActionGroup::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277578,9 +278306,10 @@ pub fn UIPreviewActionGroup::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -277594,9 +278323,10 @@ pub fn UIPreviewActionGroup::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -277610,9 +278340,10 @@ pub fn UIPreviewActionGroup::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277621,9 +278352,10 @@ pub fn UIPreviewActionGroup::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277633,9 +278365,10 @@ pub fn UIPreviewActionGroup::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -277659,9 +278392,10 @@ pub fn UIPreviewActionGroup::cancel_previous_perform_requests_with_target_select
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -277673,9 +278407,10 @@ pub fn UIPreviewActionGroup::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277684,9 +278419,10 @@ pub fn UIPreviewActionGroup::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -277695,9 +278431,10 @@ pub fn UIPreviewActionGroup::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn[S : @Foundation.ToNSString] UIPreviewActionGroup::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -277717,9 +278454,10 @@ pub fn[S : @Foundation.ToNSString] UIPreviewActionGroup::key_paths_for_values_af
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn[S : @Foundation.ToNSString] UIPreviewActionGroup::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -277732,9 +278470,10 @@ pub fn[S : @Foundation.ToNSString] UIPreviewActionGroup::automatically_notifies_
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -277752,9 +278491,10 @@ pub fn UIPreviewActionGroup::class_fallbacks_for_keyed_archiver() -> @Foundation
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Please use UIContextMenuInteraction.")
 pub fn UIPreviewActionGroup::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIPreviewActionGroup"),
@@ -283269,7 +284009,10 @@ pub fn UIBackgroundConfiguration::shadow_properties(
 ///|
 /// Returns the default configuration for a plain list cell.
 ///
+/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listplaincellconfiguration
+#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIBackgroundConfiguration::list_plain_cell_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -283286,7 +284029,10 @@ pub fn UIBackgroundConfiguration::list_plain_cell_configuration() -> UIBackgroun
 ///|
 /// Returns the default configuration for a grouped list cell.
 ///
+/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listgroupedcellconfiguration
+#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIBackgroundConfiguration::list_grouped_cell_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -283303,7 +284049,10 @@ pub fn UIBackgroundConfiguration::list_grouped_cell_configuration() -> UIBackgro
 ///|
 /// Returns the default configuration for a sidebar list cell.
 ///
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listsidebarcellconfiguration
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0.")
 pub fn UIBackgroundConfiguration::list_sidebar_cell_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -283320,7 +284069,10 @@ pub fn UIBackgroundConfiguration::list_sidebar_cell_configuration() -> UIBackgro
 ///|
 /// Returns the default configuration for a plain list header or footer.
 ///
+/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listplainheaderfooterconfiguration
+#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.")
 pub fn UIBackgroundConfiguration::list_plain_header_footer_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -283337,7 +284089,10 @@ pub fn UIBackgroundConfiguration::list_plain_header_footer_configuration() -> UI
 ///|
 /// Returns the default configuration for a grouped list header or footer.
 ///
+/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listgroupedheaderfooterconfiguration
+#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.")
 pub fn UIBackgroundConfiguration::list_grouped_header_footer_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -283354,7 +284109,10 @@ pub fn UIBackgroundConfiguration::list_grouped_header_footer_configuration() -> 
 ///|
 /// Returns the default configuration for a sidebar list header.
 ///
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uibackgroundconfiguration-c.class/listsidebarheaderconfiguration
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use +listHeaderConfiguration or +listFooterConfiguration.")
 pub fn UIBackgroundConfiguration::list_sidebar_header_configuration() -> UIBackgroundConfiguration {
   UIBackgroundConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -286140,9 +286898,10 @@ pub fn UIButton::subtitle_label(self : UIButton) -> UILabel? {
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0. Specify an attributed title with a custom font.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/font
+#deprecated("Apple SDK: iOS 3.0. Specify an attributed title with a custom font.")
 pub fn UIButton::font(self : UIButton) -> UIFont {
   UIFont::from_object(
     @Objc2Runtime.nonnull_result(
@@ -286157,9 +286916,10 @@ pub fn UIButton::font(self : UIButton) -> UIFont {
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0. Specify an attributed title with a custom font.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/font
+#deprecated("Apple SDK: iOS 3.0. Specify an attributed title with a custom font.")
 pub fn UIButton::set_font(self : UIButton, value : UIFont) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -286169,9 +286929,10 @@ pub fn UIButton::set_font(self : UIButton, value : UIFont) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0. Specify an attributed title with a customized paragraph style.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/linebreakmode
+#deprecated("Apple SDK: iOS 3.0. Specify an attributed title with a customized paragraph style.")
 pub fn UIButton::line_break_mode(self : UIButton) -> NSLineBreakMode {
   (
     @Objc2Runtime.enum_from_i64(
@@ -286183,9 +286944,10 @@ pub fn UIButton::line_break_mode(self : UIButton) -> NSLineBreakMode {
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0. Specify an attributed title with a customized paragraph style.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/linebreakmode
+#deprecated("Apple SDK: iOS 3.0. Specify an attributed title with a customized paragraph style.")
 pub fn UIButton::set_line_break_mode(
   self : UIButton,
   value : NSLineBreakMode,
@@ -286198,9 +286960,10 @@ pub fn UIButton::set_line_break_mode(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0. Specify an attributed title with a customized shadow style.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/titleshadowoffset
+#deprecated("Apple SDK: iOS 3.0. Specify an attributed title with a customized shadow style.")
 pub fn UIButton::title_shadow_offset(self : UIButton) -> @CoreFoundation.CGSize {
   let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(
     self.as_object(),
@@ -286210,9 +286973,10 @@ pub fn UIButton::title_shadow_offset(self : UIButton) -> @CoreFoundation.CGSize 
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0. Specify an attributed title with a customized shadow style.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/titleshadowoffset
+#deprecated("Apple SDK: iOS 3.0. Specify an attributed title with a customized shadow style.")
 pub fn UIButton::set_title_shadow_offset(
   self : UIButton,
   value : @CoreFoundation.CGSize,
@@ -286226,9 +286990,10 @@ pub fn UIButton::set_title_shadow_offset(
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/contentedgeinsets
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.")
 pub fn UIButton::content_edge_insets(self : UIButton) -> UIEdgeInsets {
   let (objc2_v0, objc2_v1, objc2_v2, objc2_v3) = @Objc2Runtime.msg_send_d4_tuple(
     self.as_object(),
@@ -286240,9 +287005,10 @@ pub fn UIButton::content_edge_insets(self : UIButton) -> UIEdgeInsets {
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/contentedgeinsets
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.")
 pub fn UIButton::set_content_edge_insets(
   self : UIButton,
   value : UIEdgeInsets,
@@ -286258,9 +287024,10 @@ pub fn UIButton::set_content_edge_insets(
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/titleedgeinsets
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.")
 pub fn UIButton::title_edge_insets(self : UIButton) -> UIEdgeInsets {
   let (objc2_v0, objc2_v1, objc2_v2, objc2_v3) = @Objc2Runtime.msg_send_d4_tuple(
     self.as_object(),
@@ -286272,9 +287039,10 @@ pub fn UIButton::title_edge_insets(self : UIButton) -> UIEdgeInsets {
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/titleedgeinsets
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.")
 pub fn UIButton::set_title_edge_insets(
   self : UIButton,
   value : UIEdgeInsets,
@@ -286290,9 +287058,10 @@ pub fn UIButton::set_title_edge_insets(
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/imageedgeinsets
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.")
 pub fn UIButton::image_edge_insets(self : UIButton) -> UIEdgeInsets {
   let (objc2_v0, objc2_v1, objc2_v2, objc2_v3) = @Objc2Runtime.msg_send_d4_tuple(
     self.as_object(),
@@ -286304,9 +287073,10 @@ pub fn UIButton::image_edge_insets(self : UIButton) -> UIEdgeInsets {
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/imageedgeinsets
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.")
 pub fn UIButton::set_image_edge_insets(
   self : UIButton,
   value : UIEdgeInsets,
@@ -286322,9 +287092,10 @@ pub fn UIButton::set_image_edge_insets(
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/reversestitleshadowwhenhighlighted
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.")
 pub fn UIButton::reverses_title_shadow_when_highlighted(
   self : UIButton,
 ) -> Bool {
@@ -286335,9 +287106,10 @@ pub fn UIButton::reverses_title_shadow_when_highlighted(
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/reversestitleshadowwhenhighlighted
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.")
 pub fn UIButton::set_reverses_title_shadow_when_highlighted(
   self : UIButton,
   value : Bool,
@@ -286350,9 +287122,10 @@ pub fn UIButton::set_reverses_title_shadow_when_highlighted(
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/adjustsimagewhenhighlighted
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.")
 pub fn UIButton::adjusts_image_when_highlighted(self : UIButton) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -286361,9 +287134,10 @@ pub fn UIButton::adjusts_image_when_highlighted(self : UIButton) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/adjustsimagewhenhighlighted
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.")
 pub fn UIButton::set_adjusts_image_when_highlighted(
   self : UIButton,
   value : Bool,
@@ -286376,9 +287150,10 @@ pub fn UIButton::set_adjusts_image_when_highlighted(
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/adjustsimagewhendisabled
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.")
 pub fn UIButton::adjusts_image_when_disabled(self : UIButton) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -286387,9 +287162,10 @@ pub fn UIButton::adjusts_image_when_disabled(self : UIButton) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/adjustsimagewhendisabled
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration, you may customize to replicate this behavior via a configurationUpdateHandler.")
 pub fn UIButton::set_adjusts_image_when_disabled(
   self : UIButton,
   value : Bool,
@@ -286402,9 +287178,10 @@ pub fn UIButton::set_adjusts_image_when_disabled(
 }
 
 ///|
-/// Deprecated: iOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/showstouchwhenhighlighted
+#deprecated("Apple SDK: iOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.")
 pub fn UIButton::shows_touch_when_highlighted(self : UIButton) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -286413,9 +287190,10 @@ pub fn UIButton::shows_touch_when_highlighted(self : UIButton) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/showstouchwhenhighlighted
+#deprecated("Apple SDK: iOS 15.0, visionOS 1.0. This property is ignored when using UIButtonConfiguration.")
 pub fn UIButton::set_shows_touch_when_highlighted(
   self : UIButton,
   value : Bool,
@@ -286438,9 +287216,10 @@ extern "C" fn uibutton_backgroundRectForBounds__pack(
 ) -> Double = "objc2_UIButton_backgroundRectForBounds__pack"
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. Override layoutSubviews, call super, and position views as you desire.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/backgroundrect(forbounds:)
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. Override layoutSubviews, call super, and position views as you desire.")
 pub fn UIButton::background_rect_for_bounds(
   self : UIButton,
   bounds : @CoreFoundation.CGRect,
@@ -286473,9 +287252,10 @@ extern "C" fn uibutton_contentRectForBounds__pack(
 ) -> Double = "objc2_UIButton_contentRectForBounds__pack"
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. Override layoutSubviews, call super, and position views as you desire.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/contentrect(forbounds:)
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. Override layoutSubviews, call super, and position views as you desire.")
 pub fn UIButton::content_rect_for_bounds(
   self : UIButton,
   bounds : @CoreFoundation.CGRect,
@@ -286508,9 +287288,10 @@ extern "C" fn uibutton_titleRectForContentRect__pack(
 ) -> Double = "objc2_UIButton_titleRectForContentRect__pack"
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. Override layoutSubviews, call super, and position views as you desire.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/titlerect(forcontentrect:)
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. Override layoutSubviews, call super, and position views as you desire.")
 pub fn UIButton::title_rect_for_content_rect(
   self : UIButton,
   content_rect : @CoreFoundation.CGRect,
@@ -286543,9 +287324,10 @@ extern "C" fn uibutton_imageRectForContentRect__pack(
 ) -> Double = "objc2_UIButton_imageRectForContentRect__pack"
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. Override layoutSubviews, call super, and position views as you desire.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uibutton/imagerect(forcontentrect:)
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. Override layoutSubviews, call super, and position views as you desire.")
 pub fn UIButton::image_rect_for_content_rect(
   self : UIButton,
   content_rect : @CoreFoundation.CGRect,
@@ -300204,6 +300986,8 @@ pub fn[S : @Foundation.ToNSString] UICollectionView::register_class(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionview/register(_:forcellwithreuseidentifier:)-6z6t4
 pub fn[S : @Foundation.ToNSString] UICollectionView::register_nib(
   self : UICollectionView,
@@ -300254,6 +301038,8 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UICollectionView
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionview/register(_:forsupplementaryviewofkind:withreuseidentifier:)-9hn73
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UICollectionView::register_nib_for_supplementary_view_of_kind(
   self : UICollectionView,
@@ -309674,6 +310460,8 @@ pub fn[S : @Foundation.ToNSString] UICollectionViewLayout::register_class(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewlayout/register(_:fordecorationviewofkind:)-35jf9
 pub fn[S : @Foundation.ToNSString] UICollectionViewLayout::register_nib(
   self : UICollectionViewLayout,
@@ -314072,9 +314860,10 @@ pub fn NSCollectionLayoutSection::set_decoration_items(
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionlayoutsection/supplementariesfollowcontentinsets
+#deprecated("Apple SDK: iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn NSCollectionLayoutSection::supplementaries_follow_content_insets(
   self : NSCollectionLayoutSection,
 ) -> Bool {
@@ -314085,9 +314874,10 @@ pub fn NSCollectionLayoutSection::supplementaries_follow_content_insets(
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionlayoutsection/supplementariesfollowcontentinsets
+#deprecated("Apple SDK: iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn NSCollectionLayoutSection::set_supplementaries_follow_content_insets(
   self : NSCollectionLayoutSection,
   value : Bool,
@@ -315465,9 +316255,10 @@ pub fn NSCollectionLayoutGroup::visual_description(
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionlayoutgroup/horizontal(layoutsize:subitem:count:)
+#deprecated("Apple SDK: iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn NSCollectionLayoutGroup::horizontal_group_with_layout_size_subitem(
   layout_size : NSCollectionLayoutSize,
   subitem : NSCollectionLayoutItem,
@@ -315491,9 +316282,10 @@ pub fn NSCollectionLayoutGroup::horizontal_group_with_layout_size_subitem(
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionlayoutgroup/vertical(layoutsize:subitem:count:)
+#deprecated("Apple SDK: iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn NSCollectionLayoutGroup::vertical_group_with_layout_size_subitem(
   layout_size : NSCollectionLayoutSize,
   subitem : NSCollectionLayoutItem,
@@ -330161,9 +330953,10 @@ pub fn UITableViewCell::set_user_interaction_enabled_while_dragging(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/initwithframe:reuseidentifier:
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::init_with_frame_reuse_identifier(
   self : UITableViewCell,
   frame : @CoreFoundation.CGRect,
@@ -330192,9 +330985,10 @@ pub fn UITableViewCell::init_with_frame_reuse_identifier(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/text
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::text(self : UITableViewCell) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -330204,9 +330998,10 @@ pub fn UITableViewCell::text(self : UITableViewCell) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/text
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_text(
   self : UITableViewCell,
   value : @Foundation.NSString?,
@@ -330224,9 +331019,10 @@ pub fn UITableViewCell::set_text(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/font
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::font(self : UITableViewCell) -> UIFont? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -330240,9 +331036,10 @@ pub fn UITableViewCell::font(self : UITableViewCell) -> UIFont? {
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/font
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_font(
   self : UITableViewCell,
   value : UIFont?,
@@ -330260,9 +331057,10 @@ pub fn UITableViewCell::set_font(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/textalignment
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::text_alignment(
   self : UITableViewCell,
 ) -> NSTextAlignment {
@@ -330276,9 +331074,10 @@ pub fn UITableViewCell::text_alignment(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/textalignment
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_text_alignment(
   self : UITableViewCell,
   value : NSTextAlignment,
@@ -330291,9 +331090,10 @@ pub fn UITableViewCell::set_text_alignment(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/linebreakmode
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::line_break_mode(
   self : UITableViewCell,
 ) -> NSLineBreakMode {
@@ -330307,9 +331107,10 @@ pub fn UITableViewCell::line_break_mode(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/linebreakmode
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_line_break_mode(
   self : UITableViewCell,
   value : NSLineBreakMode,
@@ -330322,9 +331123,10 @@ pub fn UITableViewCell::set_line_break_mode(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/textcolor
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::text_color(self : UITableViewCell) -> UIColor? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -330338,9 +331140,10 @@ pub fn UITableViewCell::text_color(self : UITableViewCell) -> UIColor? {
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/textcolor
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_text_color(
   self : UITableViewCell,
   value : UIColor?,
@@ -330358,9 +331161,10 @@ pub fn UITableViewCell::set_text_color(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/selectedtextcolor
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::selected_text_color(self : UITableViewCell) -> UIColor? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -330374,9 +331178,10 @@ pub fn UITableViewCell::selected_text_color(self : UITableViewCell) -> UIColor? 
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/selectedtextcolor
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_selected_text_color(
   self : UITableViewCell,
   value : UIColor?,
@@ -330394,9 +331199,10 @@ pub fn UITableViewCell::set_selected_text_color(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/image
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::image(self : UITableViewCell) -> UIImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -330410,9 +331216,10 @@ pub fn UITableViewCell::image(self : UITableViewCell) -> UIImage? {
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/image
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_image(
   self : UITableViewCell,
   value : UIImage?,
@@ -330430,9 +331237,10 @@ pub fn UITableViewCell::set_image(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/selectedimage
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::selected_image(self : UITableViewCell) -> UIImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -330446,9 +331254,10 @@ pub fn UITableViewCell::selected_image(self : UITableViewCell) -> UIImage? {
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/selectedimage
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_selected_image(
   self : UITableViewCell,
   value : UIImage?,
@@ -330466,9 +331275,10 @@ pub fn UITableViewCell::set_selected_image(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/hidesaccessorywhenediting
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::hides_accessory_when_editing(
   self : UITableViewCell,
 ) -> Bool {
@@ -330479,9 +331289,10 @@ pub fn UITableViewCell::hides_accessory_when_editing(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/hidesaccessorywhenediting
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_hides_accessory_when_editing(
   self : UITableViewCell,
   value : Bool,
@@ -330494,9 +331305,10 @@ pub fn UITableViewCell::set_hides_accessory_when_editing(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/target
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::target(self : UITableViewCell) -> @Foundation.NSObject? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -330510,9 +331322,10 @@ pub fn UITableViewCell::target(self : UITableViewCell) -> @Foundation.NSObject? 
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/target
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_target(
   self : UITableViewCell,
   value : @Foundation.NSObject?,
@@ -330530,9 +331343,10 @@ pub fn UITableViewCell::set_target(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/editaction
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::edit_action(self : UITableViewCell) -> Sel {
   @Objc2Runtime.msg_send_sel(
     self.as_object(),
@@ -330541,9 +331355,10 @@ pub fn UITableViewCell::edit_action(self : UITableViewCell) -> Sel {
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/editaction
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_edit_action(
   self : UITableViewCell,
   value : Sel?,
@@ -330556,9 +331371,10 @@ pub fn UITableViewCell::set_edit_action(
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/accessoryaction
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::accessory_action(self : UITableViewCell) -> Sel {
   @Objc2Runtime.msg_send_sel(
     self.as_object(),
@@ -330567,9 +331383,10 @@ pub fn UITableViewCell::accessory_action(self : UITableViewCell) -> Sel {
 }
 
 ///|
-/// Deprecated: iOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewcell/accessoryaction
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::set_accessory_action(
   self : UITableViewCell,
   value : Sel?,
@@ -331989,6 +332806,7 @@ pub fn UITableViewCell::new_with_coder(
 
 ///|
 /// `UITableViewCell::alloc()` then `UITableViewCell::init_with_frame_reuse_identifier`.
+#deprecated("Apple SDK: iOS 3.0.")
 pub fn UITableViewCell::new_with_frame_reuse_identifier(
   frame : @CoreFoundation.CGRect,
   reuse_identifier? : @Foundation.NSString,
@@ -332011,9 +332829,10 @@ pub fn UITableViewCell::new_with_frame(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewrowaction/init(style:title:handler:)
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::row_action_with_style(
   style : UITableViewRowActionStyle,
   title~ : @Foundation.NSString?,
@@ -332060,9 +332879,10 @@ pub fn UITableViewRowAction::row_action_with_style_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewrowaction/style-swift.property
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::style(
   self : UITableViewRowAction,
 ) -> UITableViewRowActionStyle {
@@ -332076,9 +332896,10 @@ pub fn UITableViewRowAction::style(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewrowaction/title
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::title(self : UITableViewRowAction) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -332088,9 +332909,10 @@ pub fn UITableViewRowAction::title(self : UITableViewRowAction) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewrowaction/title
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::set_title(
   self : UITableViewRowAction,
   value : @Foundation.NSString?,
@@ -332108,9 +332930,10 @@ pub fn UITableViewRowAction::set_title(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewrowaction/backgroundcolor
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::background_color(
   self : UITableViewRowAction,
 ) -> UIColor? {
@@ -332126,9 +332949,10 @@ pub fn UITableViewRowAction::background_color(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewrowaction/backgroundcolor
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::set_background_color(
   self : UITableViewRowAction,
   value : UIColor?,
@@ -332146,9 +332970,10 @@ pub fn UITableViewRowAction::set_background_color(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewrowaction/backgroundeffect
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::background_effect(
   self : UITableViewRowAction,
 ) -> UIVisualEffect? {
@@ -332164,9 +332989,10 @@ pub fn UITableViewRowAction::background_effect(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableviewrowaction/backgroundeffect
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::set_background_effect(
   self : UITableViewRowAction,
   value : UIVisualEffect?,
@@ -332184,9 +333010,10 @@ pub fn UITableViewRowAction::set_background_effect(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332195,9 +333022,10 @@ pub fn UITableViewRowAction::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332206,9 +333034,10 @@ pub fn UITableViewRowAction::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::init(
   self : UITableViewRowAction,
 ) -> UITableViewRowAction {
@@ -332225,9 +333054,10 @@ pub fn UITableViewRowAction::init(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::new() -> UITableViewRowAction {
   UITableViewRowAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -332242,9 +333072,10 @@ pub fn UITableViewRowAction::new() -> UITableViewRowAction {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::alloc() -> UITableViewRowAction {
   UITableViewRowAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -332259,9 +333090,10 @@ pub fn UITableViewRowAction::alloc() -> UITableViewRowAction {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -332273,9 +333105,10 @@ pub fn UITableViewRowAction::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -332287,9 +333120,10 @@ pub fn UITableViewRowAction::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -332306,9 +333140,10 @@ pub fn UITableViewRowAction::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332318,9 +333153,10 @@ pub fn UITableViewRowAction::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332330,9 +333166,10 @@ pub fn UITableViewRowAction::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332342,9 +333179,10 @@ pub fn UITableViewRowAction::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332353,9 +333191,10 @@ pub fn UITableViewRowAction::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332364,9 +333203,10 @@ pub fn UITableViewRowAction::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332375,9 +333215,10 @@ pub fn UITableViewRowAction::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -332391,9 +333232,10 @@ pub fn UITableViewRowAction::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -332407,9 +333249,10 @@ pub fn UITableViewRowAction::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332418,9 +333261,10 @@ pub fn UITableViewRowAction::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332430,9 +333274,10 @@ pub fn UITableViewRowAction::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -332456,9 +333301,10 @@ pub fn UITableViewRowAction::cancel_previous_perform_requests_with_target_select
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -332470,9 +333316,10 @@ pub fn UITableViewRowAction::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332481,9 +333328,10 @@ pub fn UITableViewRowAction::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -332492,9 +333340,10 @@ pub fn UITableViewRowAction::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn[S : @Foundation.ToNSString] UITableViewRowAction::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -332514,9 +333363,10 @@ pub fn[S : @Foundation.ToNSString] UITableViewRowAction::key_paths_for_values_af
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn[S : @Foundation.ToNSString] UITableViewRowAction::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -332529,9 +333379,10 @@ pub fn[S : @Foundation.ToNSString] UITableViewRowAction::automatically_notifies_
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -332549,9 +333400,10 @@ pub fn UITableViewRowAction::class_fallbacks_for_keyed_archiver() -> @Foundation
 }
 
 ///|
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0. Use UIContextualAction and related APIs instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 13.0. Use UIContextualAction and related APIs instead.")
 pub fn UITableViewRowAction::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UITableViewRowAction"),
@@ -334622,6 +335474,8 @@ pub fn[S : @Foundation.ToNSString] UITableView::dequeue_reusable_header_footer_v
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableview/register(_:forcellreuseidentifier:)-5q6bo
 pub fn[S : @Foundation.ToNSString] UITableView::register_nib_for_cell_reuse_identifier(
   self : UITableView,
@@ -334666,6 +335520,8 @@ pub fn[S : @Foundation.ToNSString] UITableView::register_class_for_cell_reuse_id
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uitableview/register(_:forheaderfooterviewreuseidentifier:)-1rgvc
 pub fn[S : @Foundation.ToNSString] UITableView::register_nib_for_header_footer_view_reuse_identifier(
   self : UITableView,
@@ -342308,6 +343164,8 @@ pub fn UICollectionViewCellRegistration::registration_with_cell_class_raw(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewcellregistration/registrationwithcellnib:configurationhandler:
 pub fn UICollectionViewCellRegistration::registration_with_cell_nib(
   cell_nib : UINib,
@@ -342783,6 +343641,8 @@ pub fn[S : @Foundation.ToNSString] UICollectionViewSupplementaryRegistration::re
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uicollectionviewsupplementaryregistration/registrationwithsupplementarynib:elementkind:configurationhandler:
 pub fn[S : @Foundation.ToNSString] UICollectionViewSupplementaryRegistration::registration_with_supplementary_nib(
   supplementary_nib : UINib,
@@ -347752,7 +348612,10 @@ pub fn UIListContentConfiguration::set_alpha(
 ///|
 /// Returns the default configuration for a sidebar list cell.
 ///
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/sidebarcellconfiguration
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::sidebar_cell_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -347769,7 +348632,10 @@ pub fn UIListContentConfiguration::sidebar_cell_configuration() -> UIListContent
 ///|
 /// Returns the default configuration for a sidebar list cell with subtitle text.
 ///
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/sidebarsubtitlecellconfiguration
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::sidebar_subtitle_cell_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -347786,7 +348652,10 @@ pub fn UIListContentConfiguration::sidebar_subtitle_cell_configuration() -> UILi
 ///|
 /// Returns the default configuration for a plain list header.
 ///
+/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/plainheaderconfiguration
+#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::plain_header_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -347803,7 +348672,10 @@ pub fn UIListContentConfiguration::plain_header_configuration() -> UIListContent
 ///|
 /// Returns the default configuration for a plain list footer.
 ///
+/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/plainfooterconfiguration
+#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::plain_footer_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -347820,7 +348692,10 @@ pub fn UIListContentConfiguration::plain_footer_configuration() -> UIListContent
 ///|
 /// Returns the default configuration for a grouped list header.
 ///
+/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/groupedheaderconfiguration
+#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::grouped_header_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -347837,7 +348712,10 @@ pub fn UIListContentConfiguration::grouped_header_configuration() -> UIListConte
 ///|
 /// Returns the default configuration for a grouped list footer.
 ///
+/// Deprecated (SDK): iOS 18.0, tvOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/groupedfooterconfiguration
+#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::grouped_footer_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -347854,7 +348732,10 @@ pub fn UIListContentConfiguration::grouped_footer_configuration() -> UIListConte
 ///|
 /// Returns the default configuration for a sidebar list header.
 ///
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uilistcontentconfiguration-c.class/sidebarheaderconfiguration
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0.")
 pub fn UIListContentConfiguration::sidebar_header_configuration() -> UIListContentConfiguration {
   UIListContentConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -356802,9 +357683,10 @@ pub fn UIDocumentViewControllerLaunchOptions::class_for_keyed_unarchiver() -> Cl
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller/init(documenttypes:in:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0.")
 pub fn UIDocumentPickerViewController::init_with_document_types(
   self : UIDocumentPickerViewController,
   allowed_ut_is : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -356894,9 +357776,10 @@ pub fn UIDocumentPickerViewController::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller/init(url:in:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0.")
 pub fn UIDocumentPickerViewController::init_with_url(
   self : UIDocumentPickerViewController,
   url : @Foundation.NSURL,
@@ -356918,9 +357801,10 @@ pub fn UIDocumentPickerViewController::init_with_url(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller/init(urls:in:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0.")
 pub fn UIDocumentPickerViewController::init_with_urls(
   self : UIDocumentPickerViewController,
   urls : @Foundation.NSArrayOf[@Foundation.NSURL],
@@ -357026,9 +357910,10 @@ pub fn UIDocumentPickerViewController::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, tvOS 14.0, visionOS 1.0. Use appropriate initializers instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller/documentpickermode
+#deprecated("Apple SDK: iOS 14.0, tvOS 14.0, visionOS 1.0. Use appropriate initializers instead.")
 pub fn UIDocumentPickerViewController::document_picker_mode(
   self : UIDocumentPickerViewController,
 ) -> UIDocumentPickerMode {
@@ -357647,9 +358532,10 @@ pub fn UIDocumentPickerViewController::new_with_nib_name(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentmenuviewcontroller/init(documenttypes:in:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::init_with_document_types(
   self : UIDocumentMenuViewController,
   allowed_ut_is : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -357672,9 +358558,10 @@ pub fn UIDocumentMenuViewController::init_with_document_types(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentmenuviewcontroller/init(url:in:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::init_with_url(
   self : UIDocumentMenuViewController,
   url : @Foundation.NSURL,
@@ -357696,9 +358583,10 @@ pub fn UIDocumentMenuViewController::init_with_url(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentmenuviewcontroller/init(coder:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::init_with_coder(
   self : UIDocumentMenuViewController,
   coder : @Foundation.NSCoder,
@@ -357716,9 +358604,10 @@ pub fn UIDocumentMenuViewController::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentmenuviewcontroller/addoption(withtitle:image:order:handler:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn[S : @Foundation.ToNSString] UIDocumentMenuViewController::add_option_with_title(
   self : UIDocumentMenuViewController,
   title : S,
@@ -357772,9 +358661,10 @@ pub fn[S : @Foundation.ToNSString] UIDocumentMenuViewController::add_option_with
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentmenuviewcontroller/delegate
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::delegate(
   self : UIDocumentMenuViewController,
 ) -> UIDocumentMenuDelegate? {
@@ -357790,9 +358680,10 @@ pub fn UIDocumentMenuViewController::delegate(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentmenuviewcontroller/delegate
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::set_delegate(
   self : UIDocumentMenuViewController,
   value : UIDocumentMenuDelegate?,
@@ -357810,9 +358701,10 @@ pub fn UIDocumentMenuViewController::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::init_with_nib_name(
   self : UIDocumentMenuViewController,
   nib_name_or_nil? : @Foundation.NSString,
@@ -357844,9 +358736,10 @@ pub fn UIDocumentMenuViewController::init_with_nib_name(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/attemptrotationtodeviceorientation()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::attempt_rotation_to_device_orientation() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -357855,9 +358748,10 @@ pub fn UIDocumentMenuViewController::attempt_rotation_to_device_orientation() ->
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn[S : @Foundation.ToNSString] UIDocumentMenuViewController::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -357870,9 +358764,10 @@ pub fn[S : @Foundation.ToNSString] UIDocumentMenuViewController::clear_text_inpu
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -357881,9 +358776,10 @@ pub fn UIDocumentMenuViewController::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -357892,9 +358788,10 @@ pub fn UIDocumentMenuViewController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::init(
   self : UIDocumentMenuViewController,
 ) -> UIDocumentMenuViewController {
@@ -357911,9 +358808,10 @@ pub fn UIDocumentMenuViewController::init(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::new() -> UIDocumentMenuViewController {
   UIDocumentMenuViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -357928,9 +358826,10 @@ pub fn UIDocumentMenuViewController::new() -> UIDocumentMenuViewController {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::alloc() -> UIDocumentMenuViewController {
   UIDocumentMenuViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -357945,9 +358844,10 @@ pub fn UIDocumentMenuViewController::alloc() -> UIDocumentMenuViewController {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -357959,9 +358859,10 @@ pub fn UIDocumentMenuViewController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -357973,9 +358874,10 @@ pub fn UIDocumentMenuViewController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -357992,9 +358894,10 @@ pub fn UIDocumentMenuViewController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -358006,9 +358909,10 @@ pub fn UIDocumentMenuViewController::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -358018,9 +358922,10 @@ pub fn UIDocumentMenuViewController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -358030,9 +358935,10 @@ pub fn UIDocumentMenuViewController::resolve_instance_method(sel : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -358041,9 +358947,10 @@ pub fn UIDocumentMenuViewController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -358052,9 +358959,10 @@ pub fn UIDocumentMenuViewController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -358063,9 +358971,10 @@ pub fn UIDocumentMenuViewController::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -358079,9 +358988,10 @@ pub fn UIDocumentMenuViewController::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -358095,9 +359005,10 @@ pub fn UIDocumentMenuViewController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -358106,9 +359017,10 @@ pub fn UIDocumentMenuViewController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -358118,9 +359030,10 @@ pub fn UIDocumentMenuViewController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -358144,9 +359057,10 @@ pub fn UIDocumentMenuViewController::cancel_previous_perform_requests_with_targe
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -358158,9 +359072,10 @@ pub fn UIDocumentMenuViewController::cancel_previous_perform_requests_with_targe
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -358169,9 +359084,10 @@ pub fn UIDocumentMenuViewController::access_instance_variables_directly() -> Boo
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -358180,9 +359096,10 @@ pub fn UIDocumentMenuViewController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn[S : @Foundation.ToNSString] UIDocumentMenuViewController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -358202,9 +359119,10 @@ pub fn[S : @Foundation.ToNSString] UIDocumentMenuViewController::key_paths_for_v
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn[S : @Foundation.ToNSString] UIDocumentMenuViewController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -358217,9 +359135,10 @@ pub fn[S : @Foundation.ToNSString] UIDocumentMenuViewController::automatically_n
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -358237,9 +359156,10 @@ pub fn UIDocumentMenuViewController::class_fallbacks_for_keyed_archiver() -> @Fo
 }
 
 ///|
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIDocumentMenuViewController"),
@@ -358283,6 +359203,7 @@ pub fn UIDocumentMenuViewController::new_with_url(
 
 ///|
 /// `UIDocumentMenuViewController::alloc()` then `UIDocumentMenuViewController::init_with_coder`.
+#deprecated("Apple SDK: iOS 11.0. UIDocumentMenuViewController is deprecated. Use UIDocumentPickerViewController directly.")
 pub fn UIDocumentMenuViewController::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> UIDocumentMenuViewController? {
@@ -358309,9 +359230,10 @@ pub fn UIDocumentMenuViewController::new_with_nib_name(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerextensionviewcontroller/dismissgrantingaccess(to:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::dismiss_granting_access_to_url(
   self : UIDocumentPickerExtensionViewController,
   url : @Foundation.NSURL?,
@@ -358329,9 +359251,10 @@ pub fn UIDocumentPickerExtensionViewController::dismiss_granting_access_to_url(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerextensionviewcontroller/prepareforpresentation(in:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::prepare_for_presentation_in_mode(
   self : UIDocumentPickerExtensionViewController,
   mode : UIDocumentPickerMode,
@@ -358344,9 +359267,10 @@ pub fn UIDocumentPickerExtensionViewController::prepare_for_presentation_in_mode
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerextensionviewcontroller/documentpickermode
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::document_picker_mode(
   self : UIDocumentPickerExtensionViewController,
 ) -> UIDocumentPickerMode {
@@ -358360,9 +359284,10 @@ pub fn UIDocumentPickerExtensionViewController::document_picker_mode(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerextensionviewcontroller/originalurl
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::original_url(
   self : UIDocumentPickerExtensionViewController,
 ) -> @Foundation.NSURL? {
@@ -358378,9 +359303,10 @@ pub fn UIDocumentPickerExtensionViewController::original_url(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerextensionviewcontroller/validtypes
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::valid_types(
   self : UIDocumentPickerExtensionViewController,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString]? {
@@ -358397,9 +359323,10 @@ pub fn UIDocumentPickerExtensionViewController::valid_types(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerextensionviewcontroller/provideridentifier
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::provider_identifier(
   self : UIDocumentPickerExtensionViewController,
 ) -> String {
@@ -358412,9 +359339,10 @@ pub fn UIDocumentPickerExtensionViewController::provider_identifier(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentpickerextensionviewcontroller/documentstorageurl
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::document_storage_url(
   self : UIDocumentPickerExtensionViewController,
 ) -> @Foundation.NSURL? {
@@ -358430,9 +359358,10 @@ pub fn UIDocumentPickerExtensionViewController::document_storage_url(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::init_with_nib_name(
   self : UIDocumentPickerExtensionViewController,
   nib_name_or_nil? : @Foundation.NSString,
@@ -358464,9 +359393,10 @@ pub fn UIDocumentPickerExtensionViewController::init_with_nib_name(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(coder:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::init_with_coder(
   self : UIDocumentPickerExtensionViewController,
   coder : @Foundation.NSCoder,
@@ -358484,9 +359414,10 @@ pub fn UIDocumentPickerExtensionViewController::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/attemptrotationtodeviceorientation()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::attempt_rotation_to_device_orientation() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIDocumentPickerExtensionViewController"),
@@ -358495,9 +359426,10 @@ pub fn UIDocumentPickerExtensionViewController::attempt_rotation_to_device_orien
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn[S : @Foundation.ToNSString] UIDocumentPickerExtensionViewController::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -358510,9 +359442,10 @@ pub fn[S : @Foundation.ToNSString] UIDocumentPickerExtensionViewController::clea
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIDocumentPickerExtensionViewController"),
@@ -358521,9 +359454,10 @@ pub fn UIDocumentPickerExtensionViewController::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIDocumentPickerExtensionViewController"),
@@ -358532,9 +359466,10 @@ pub fn UIDocumentPickerExtensionViewController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::init(
   self : UIDocumentPickerExtensionViewController,
 ) -> UIDocumentPickerExtensionViewController {
@@ -358551,9 +359486,10 @@ pub fn UIDocumentPickerExtensionViewController::init(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::new() -> UIDocumentPickerExtensionViewController {
   UIDocumentPickerExtensionViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -358568,9 +359504,10 @@ pub fn UIDocumentPickerExtensionViewController::new() -> UIDocumentPickerExtensi
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::alloc() -> UIDocumentPickerExtensionViewController {
   UIDocumentPickerExtensionViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -358585,9 +359522,10 @@ pub fn UIDocumentPickerExtensionViewController::alloc() -> UIDocumentPickerExten
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -358599,9 +359537,10 @@ pub fn UIDocumentPickerExtensionViewController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -358613,9 +359552,10 @@ pub fn UIDocumentPickerExtensionViewController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -358632,9 +359572,10 @@ pub fn UIDocumentPickerExtensionViewController::instance_method_signature_for_se
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -358646,9 +359587,10 @@ pub fn UIDocumentPickerExtensionViewController::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -358660,9 +359602,10 @@ pub fn UIDocumentPickerExtensionViewController::resolve_class_method(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -358674,9 +359617,10 @@ pub fn UIDocumentPickerExtensionViewController::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIDocumentPickerExtensionViewController"),
@@ -358685,9 +359629,10 @@ pub fn UIDocumentPickerExtensionViewController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIDocumentPickerExtensionViewController"),
@@ -358696,9 +359641,10 @@ pub fn UIDocumentPickerExtensionViewController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIDocumentPickerExtensionViewController"),
@@ -358707,9 +359653,10 @@ pub fn UIDocumentPickerExtensionViewController::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -358723,9 +359670,10 @@ pub fn UIDocumentPickerExtensionViewController::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -358739,9 +359687,10 @@ pub fn UIDocumentPickerExtensionViewController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIDocumentPickerExtensionViewController"),
@@ -358750,9 +359699,10 @@ pub fn UIDocumentPickerExtensionViewController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -358764,9 +359714,10 @@ pub fn UIDocumentPickerExtensionViewController::set_version(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -358790,9 +359741,10 @@ pub fn UIDocumentPickerExtensionViewController::cancel_previous_perform_requests
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -358804,9 +359756,10 @@ pub fn UIDocumentPickerExtensionViewController::cancel_previous_perform_requests
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIDocumentPickerExtensionViewController"),
@@ -358815,9 +359768,10 @@ pub fn UIDocumentPickerExtensionViewController::access_instance_variables_direct
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIDocumentPickerExtensionViewController"),
@@ -358826,9 +359780,10 @@ pub fn UIDocumentPickerExtensionViewController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn[S : @Foundation.ToNSString] UIDocumentPickerExtensionViewController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -358848,9 +359803,10 @@ pub fn[S : @Foundation.ToNSString] UIDocumentPickerExtensionViewController::key_
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn[S : @Foundation.ToNSString] UIDocumentPickerExtensionViewController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -358863,9 +359819,10 @@ pub fn[S : @Foundation.ToNSString] UIDocumentPickerExtensionViewController::auto
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -358883,9 +359840,10 @@ pub fn UIDocumentPickerExtensionViewController::class_fallbacks_for_keyed_archiv
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIDocumentPickerExtensionViewController"),
@@ -358913,6 +359871,7 @@ pub fn UIDocumentPickerExtensionViewController::new_with_nib_name(
 
 ///|
 /// `UIDocumentPickerExtensionViewController::alloc()` then `UIDocumentPickerExtensionViewController::init_with_coder`.
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use enumeration based NSFileProviderExtension instead.")
 pub fn UIDocumentPickerExtensionViewController::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> UIDocumentPickerExtensionViewController? {
@@ -358923,9 +359882,10 @@ pub fn UIDocumentPickerExtensionViewController::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use -[UIActivityViewController initWithActivityItemsConfiguration:] and pass it a UIActivityItemsConfigurationReading-conforming object with an NSItemProvider and registered preparation handler.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uicloudsharingcontroller/init(preparationhandler:)
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use -[UIActivityViewController initWithActivityItemsConfiguration:] and pass it a UIActivityItemsConfigurationReading-conforming object with an NSItemProvider and registered preparation handler.")
 pub fn UICloudSharingController::init_with_preparation_handler(
   self : UICloudSharingController,
   preparation_handler : @Objc2Runtime.Block,
@@ -359407,6 +360367,7 @@ pub fn UICloudSharingController::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `UICloudSharingController::alloc()` then `UICloudSharingController::init_with_preparation_handler`.
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use -[UIActivityViewController initWithActivityItemsConfiguration:] and pass it a UIActivityItemsConfigurationReading-conforming object with an NSItemProvider and registered preparation handler.")
 pub fn UICloudSharingController::new_with_preparation_handler(
   preparation_handler : @Objc2Runtime.Block,
 ) -> UICloudSharingController {
@@ -365509,7 +366470,10 @@ pub fn UIFontPickerViewControllerConfiguration::set_filtered_traits(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uifontpickerviewcontroller/configuration-swift.class/filteredlanguagespredicate
+#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.")
 pub fn UIFontPickerViewControllerConfiguration::filtered_languages_predicate(
   self : UIFontPickerViewControllerConfiguration,
 ) -> @Foundation.NSPredicate? {
@@ -365525,7 +366489,10 @@ pub fn UIFontPickerViewControllerConfiguration::filtered_languages_predicate(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uifontpickerviewcontroller/configuration-swift.class/filteredlanguagespredicate
+#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.")
 pub fn UIFontPickerViewControllerConfiguration::set_filtered_languages_predicate(
   self : UIFontPickerViewControllerConfiguration,
   value : @Foundation.NSPredicate?,
@@ -365543,7 +366510,10 @@ pub fn UIFontPickerViewControllerConfiguration::set_filtered_languages_predicate
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uifontpickerviewcontroller/configuration-swift.class/filterpredicate(forfilteredlanguages:)
+#deprecated("Apple SDK: iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use languageFilter.")
 pub fn UIFontPickerViewControllerConfiguration::filter_predicate_for_filtered_languages(
   filtered_languages : @Foundation.NSArrayOf[@Foundation.NSString],
 ) -> @Foundation.NSPredicate? {
@@ -366389,6 +367359,8 @@ pub fn UIFontPickerViewController::new_with_coder(
 }
 
 ///|
+/// Deprecated on tvOS 11.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uigraphicsrendererformat/default()
 pub fn UIGraphicsRendererFormat::default_format() -> UIGraphicsRendererFormat {
   UIGraphicsRendererFormat::from_object(
@@ -367771,9 +368743,10 @@ pub fn UIGraphicsImageRendererFormat::set_opaque(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. Use the preferredRange property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/prefersextendedrange
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. Use the preferredRange property instead.")
 pub fn UIGraphicsImageRendererFormat::prefers_extended_range(
   self : UIGraphicsImageRendererFormat,
 ) -> Bool {
@@ -367784,9 +368757,10 @@ pub fn UIGraphicsImageRendererFormat::prefers_extended_range(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. Use the preferredRange property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/prefersextendedrange
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. Use the preferredRange property instead.")
 pub fn UIGraphicsImageRendererFormat::set_prefers_extended_range(
   self : UIGraphicsImageRendererFormat,
   value : Bool,
@@ -373853,6 +374827,8 @@ pub fn UIImagePickerController::set_allows_editing(
 }
 
 ///|
+/// Deprecated on iOS 3.1; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiimagepickercontroller/allowsimageediting
 pub fn UIImagePickerController::allows_image_editing(
   self : UIImagePickerController,
@@ -373864,6 +374840,8 @@ pub fn UIImagePickerController::allows_image_editing(
 }
 
 ///|
+/// Deprecated on iOS 3.1; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiimagepickercontroller/allowsimageediting
 pub fn UIImagePickerController::set_allows_image_editing(
   self : UIImagePickerController,
@@ -377376,9 +378354,10 @@ pub fn UILabel::set_shows_expansion_text_when_truncated(
 }
 
 ///|
-/// Deprecated: iOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilabel/minimumfontsize
+#deprecated("Apple SDK: iOS 6.0.")
 pub fn UILabel::minimum_font_size(self : UILabel) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -377387,9 +378366,10 @@ pub fn UILabel::minimum_font_size(self : UILabel) -> Double {
 }
 
 ///|
-/// Deprecated: iOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilabel/minimumfontsize
+#deprecated("Apple SDK: iOS 6.0.")
 pub fn UILabel::set_minimum_font_size(self : UILabel, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
     self.as_object(),
@@ -377399,9 +378379,10 @@ pub fn UILabel::set_minimum_font_size(self : UILabel, value : Double) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilabel/adjustsletterspacingtofitwidth
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UILabel::adjusts_letter_spacing_to_fit_width(self : UILabel) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -377410,9 +378391,10 @@ pub fn UILabel::adjusts_letter_spacing_to_fit_width(self : UILabel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uilabel/adjustsletterspacingtofitwidth
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UILabel::set_adjusts_letter_spacing_to_fit_width(
   self : UILabel,
   value : Bool,
@@ -381446,9 +382428,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UIMutableApplica
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationsettings/init(types:categories:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::settings_for_types(
   types~ : @Objc2Runtime.Bitflags[UIUserNotificationType] = @Objc2Runtime.Bitflags::empty(),
   categories? : @Foundation.NSSetOf[UIUserNotificationCategory],
@@ -381474,9 +382457,10 @@ pub fn UIUserNotificationSettings::settings_for_types(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationsettings/types
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::types(
   self : UIUserNotificationSettings,
 ) -> @Objc2Runtime.Bitflags[UIUserNotificationType] {
@@ -381489,9 +382473,10 @@ pub fn UIUserNotificationSettings::types(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationsettings/categories
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::categories(
   self : UIUserNotificationSettings,
 ) -> @Foundation.NSSetOf[UIUserNotificationCategory]? {
@@ -381508,9 +382493,10 @@ pub fn UIUserNotificationSettings::categories(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381519,9 +382505,10 @@ pub fn UIUserNotificationSettings::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381530,9 +382517,10 @@ pub fn UIUserNotificationSettings::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::init(
   self : UIUserNotificationSettings,
 ) -> UIUserNotificationSettings {
@@ -381549,9 +382537,10 @@ pub fn UIUserNotificationSettings::init(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::new() -> UIUserNotificationSettings {
   UIUserNotificationSettings::from_object(
     @Objc2Runtime.nonnull_result(
@@ -381566,9 +382555,10 @@ pub fn UIUserNotificationSettings::new() -> UIUserNotificationSettings {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::alloc() -> UIUserNotificationSettings {
   UIUserNotificationSettings::from_object(
     @Objc2Runtime.nonnull_result(
@@ -381583,9 +382573,10 @@ pub fn UIUserNotificationSettings::alloc() -> UIUserNotificationSettings {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -381597,9 +382588,10 @@ pub fn UIUserNotificationSettings::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -381611,9 +382603,10 @@ pub fn UIUserNotificationSettings::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -381630,9 +382623,10 @@ pub fn UIUserNotificationSettings::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -381644,9 +382638,10 @@ pub fn UIUserNotificationSettings::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381656,9 +382651,10 @@ pub fn UIUserNotificationSettings::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381668,9 +382664,10 @@ pub fn UIUserNotificationSettings::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381679,9 +382676,10 @@ pub fn UIUserNotificationSettings::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381690,9 +382688,10 @@ pub fn UIUserNotificationSettings::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381701,9 +382700,10 @@ pub fn UIUserNotificationSettings::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -381717,9 +382717,10 @@ pub fn UIUserNotificationSettings::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -381733,9 +382734,10 @@ pub fn UIUserNotificationSettings::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381744,9 +382746,10 @@ pub fn UIUserNotificationSettings::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381756,9 +382759,10 @@ pub fn UIUserNotificationSettings::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -381782,9 +382786,10 @@ pub fn UIUserNotificationSettings::cancel_previous_perform_requests_with_target_
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -381796,9 +382801,10 @@ pub fn UIUserNotificationSettings::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381807,9 +382813,10 @@ pub fn UIUserNotificationSettings::access_instance_variables_directly() -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381818,9 +382825,10 @@ pub fn UIUserNotificationSettings::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn[S : @Foundation.ToNSString] UIUserNotificationSettings::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -381840,9 +382848,10 @@ pub fn[S : @Foundation.ToNSString] UIUserNotificationSettings::key_paths_for_val
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn[S : @Foundation.ToNSString] UIUserNotificationSettings::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -381855,9 +382864,10 @@ pub fn[S : @Foundation.ToNSString] UIUserNotificationSettings::automatically_not
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -381875,9 +382885,10 @@ pub fn UIUserNotificationSettings::class_fallbacks_for_keyed_archiver() -> @Foun
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationSettings.")
 pub fn UIUserNotificationSettings::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIUserNotificationSettings"),
@@ -381886,9 +382897,10 @@ pub fn UIUserNotificationSettings::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationcategory/init()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::init(
   self : UIUserNotificationCategory,
 ) -> UIUserNotificationCategory {
@@ -381905,9 +382917,10 @@ pub fn UIUserNotificationCategory::init(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationcategory/init(coder:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::init_with_coder(
   self : UIUserNotificationCategory,
   coder : @Foundation.NSCoder,
@@ -381925,9 +382938,10 @@ pub fn UIUserNotificationCategory::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationcategory/identifier
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::identifier(
   self : UIUserNotificationCategory,
 ) -> String? {
@@ -381939,9 +382953,10 @@ pub fn UIUserNotificationCategory::identifier(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationcategory/actions(for:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::actions_for_context(
   self : UIUserNotificationCategory,
   context : UIUserNotificationActionContext,
@@ -381960,7 +382975,8 @@ pub fn UIUserNotificationCategory::actions_for_context(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -381969,9 +382985,10 @@ pub fn UIUserNotificationCategory::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -381980,9 +382997,10 @@ pub fn UIUserNotificationCategory::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -381991,9 +383009,10 @@ pub fn UIUserNotificationCategory::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::new() -> UIUserNotificationCategory {
   UIUserNotificationCategory::from_object(
     @Objc2Runtime.nonnull_result(
@@ -382008,9 +383027,10 @@ pub fn UIUserNotificationCategory::new() -> UIUserNotificationCategory {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::alloc() -> UIUserNotificationCategory {
   UIUserNotificationCategory::from_object(
     @Objc2Runtime.nonnull_result(
@@ -382025,9 +383045,10 @@ pub fn UIUserNotificationCategory::alloc() -> UIUserNotificationCategory {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -382039,9 +383060,10 @@ pub fn UIUserNotificationCategory::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -382053,9 +383075,10 @@ pub fn UIUserNotificationCategory::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -382072,9 +383095,10 @@ pub fn UIUserNotificationCategory::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -382086,9 +383110,10 @@ pub fn UIUserNotificationCategory::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -382098,9 +383123,10 @@ pub fn UIUserNotificationCategory::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -382110,9 +383136,10 @@ pub fn UIUserNotificationCategory::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -382121,9 +383148,10 @@ pub fn UIUserNotificationCategory::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -382132,9 +383160,10 @@ pub fn UIUserNotificationCategory::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -382143,9 +383172,10 @@ pub fn UIUserNotificationCategory::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -382159,9 +383189,10 @@ pub fn UIUserNotificationCategory::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -382175,9 +383206,10 @@ pub fn UIUserNotificationCategory::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -382186,9 +383218,10 @@ pub fn UIUserNotificationCategory::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -382198,9 +383231,10 @@ pub fn UIUserNotificationCategory::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -382224,9 +383258,10 @@ pub fn UIUserNotificationCategory::cancel_previous_perform_requests_with_target_
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -382238,9 +383273,10 @@ pub fn UIUserNotificationCategory::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -382249,9 +383285,10 @@ pub fn UIUserNotificationCategory::access_instance_variables_directly() -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -382260,9 +383297,10 @@ pub fn UIUserNotificationCategory::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn[S : @Foundation.ToNSString] UIUserNotificationCategory::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -382282,9 +383320,10 @@ pub fn[S : @Foundation.ToNSString] UIUserNotificationCategory::key_paths_for_val
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn[S : @Foundation.ToNSString] UIUserNotificationCategory::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -382297,9 +383336,10 @@ pub fn[S : @Foundation.ToNSString] UIUserNotificationCategory::automatically_not
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -382317,9 +383357,10 @@ pub fn UIUserNotificationCategory::class_fallbacks_for_keyed_archiver() -> @Foun
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIUserNotificationCategory"),
@@ -382331,6 +383372,7 @@ pub fn UIUserNotificationCategory::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `UIUserNotificationCategory::alloc()` then `UIUserNotificationCategory::init_with_coder`.
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIUserNotificationCategory::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> UIUserNotificationCategory? {
@@ -382341,9 +383383,10 @@ pub fn UIUserNotificationCategory::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationcategory/identifier
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::identifier(
   self : UIMutableUserNotificationCategory,
 ) -> String? {
@@ -382355,9 +383398,10 @@ pub fn UIMutableUserNotificationCategory::identifier(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationcategory/identifier
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::set_identifier(
   self : UIMutableUserNotificationCategory,
   value : @Foundation.NSString?,
@@ -382375,9 +383419,10 @@ pub fn UIMutableUserNotificationCategory::set_identifier(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationcategory/setactions(_:for:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::set_actions(
   self : UIMutableUserNotificationCategory,
   actions : @Foundation.NSArrayOf[UIUserNotificationAction]?,
@@ -382399,7 +383444,8 @@ pub fn UIMutableUserNotificationCategory::set_actions(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationCategory"),
@@ -382408,9 +383454,10 @@ pub fn UIMutableUserNotificationCategory::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationcategory/init()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::init(
   self : UIMutableUserNotificationCategory,
 ) -> UIMutableUserNotificationCategory {
@@ -382427,9 +383474,10 @@ pub fn UIMutableUserNotificationCategory::init(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationcategory/init(coder:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::init_with_coder(
   self : UIMutableUserNotificationCategory,
   coder : @Foundation.NSCoder,
@@ -382447,9 +383495,10 @@ pub fn UIMutableUserNotificationCategory::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationCategory"),
@@ -382458,9 +383507,10 @@ pub fn UIMutableUserNotificationCategory::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationCategory"),
@@ -382469,9 +383519,10 @@ pub fn UIMutableUserNotificationCategory::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::new() -> UIMutableUserNotificationCategory {
   UIMutableUserNotificationCategory::from_object(
     @Objc2Runtime.nonnull_result(
@@ -382486,9 +383537,10 @@ pub fn UIMutableUserNotificationCategory::new() -> UIMutableUserNotificationCate
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::alloc() -> UIMutableUserNotificationCategory {
   UIMutableUserNotificationCategory::from_object(
     @Objc2Runtime.nonnull_result(
@@ -382503,9 +383555,10 @@ pub fn UIMutableUserNotificationCategory::alloc() -> UIMutableUserNotificationCa
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -382517,9 +383570,10 @@ pub fn UIMutableUserNotificationCategory::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -382531,9 +383585,10 @@ pub fn UIMutableUserNotificationCategory::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -382550,9 +383605,10 @@ pub fn UIMutableUserNotificationCategory::instance_method_signature_for_selector
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -382564,9 +383620,10 @@ pub fn UIMutableUserNotificationCategory::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -382578,9 +383635,10 @@ pub fn UIMutableUserNotificationCategory::resolve_class_method(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -382592,9 +383650,10 @@ pub fn UIMutableUserNotificationCategory::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationCategory"),
@@ -382603,9 +383662,10 @@ pub fn UIMutableUserNotificationCategory::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationCategory"),
@@ -382614,9 +383674,10 @@ pub fn UIMutableUserNotificationCategory::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationCategory"),
@@ -382625,9 +383686,10 @@ pub fn UIMutableUserNotificationCategory::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -382641,9 +383703,10 @@ pub fn UIMutableUserNotificationCategory::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -382657,9 +383720,10 @@ pub fn UIMutableUserNotificationCategory::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationCategory"),
@@ -382668,9 +383732,10 @@ pub fn UIMutableUserNotificationCategory::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -382682,9 +383747,10 @@ pub fn UIMutableUserNotificationCategory::set_version(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -382708,9 +383774,10 @@ pub fn UIMutableUserNotificationCategory::cancel_previous_perform_requests_with_
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -382722,9 +383789,10 @@ pub fn UIMutableUserNotificationCategory::cancel_previous_perform_requests_with_
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationCategory"),
@@ -382733,9 +383801,10 @@ pub fn UIMutableUserNotificationCategory::access_instance_variables_directly() -
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationCategory"),
@@ -382744,9 +383813,10 @@ pub fn UIMutableUserNotificationCategory::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn[S : @Foundation.ToNSString] UIMutableUserNotificationCategory::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -382766,9 +383836,10 @@ pub fn[S : @Foundation.ToNSString] UIMutableUserNotificationCategory::key_paths_
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn[S : @Foundation.ToNSString] UIMutableUserNotificationCategory::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -382781,9 +383852,10 @@ pub fn[S : @Foundation.ToNSString] UIMutableUserNotificationCategory::automatica
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -382801,9 +383873,10 @@ pub fn UIMutableUserNotificationCategory::class_fallbacks_for_keyed_archiver() -
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationCategory"),
@@ -382815,6 +383888,7 @@ pub fn UIMutableUserNotificationCategory::class_for_keyed_unarchiver() -> Class 
 
 ///|
 /// `UIMutableUserNotificationCategory::alloc()` then `UIMutableUserNotificationCategory::init_with_coder`.
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationCategory.")
 pub fn UIMutableUserNotificationCategory::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> UIMutableUserNotificationCategory? {
@@ -382825,9 +383899,10 @@ pub fn UIMutableUserNotificationCategory::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction/init()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::init(
   self : UIUserNotificationAction,
 ) -> UIUserNotificationAction {
@@ -382844,9 +383919,10 @@ pub fn UIUserNotificationAction::init(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction/init(coder:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::init_with_coder(
   self : UIUserNotificationAction,
   coder : @Foundation.NSCoder,
@@ -382864,9 +383940,10 @@ pub fn UIUserNotificationAction::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction/identifier
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::identifier(
   self : UIUserNotificationAction,
 ) -> String? {
@@ -382878,9 +383955,10 @@ pub fn UIUserNotificationAction::identifier(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction/title
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::title(
   self : UIUserNotificationAction,
 ) -> String? {
@@ -382892,6 +383970,8 @@ pub fn UIUserNotificationAction::title(
 }
 
 ///|
+/// Deprecated on iOS 10.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationAction.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction/behavior
 pub fn UIUserNotificationAction::behavior(
   self : UIUserNotificationAction,
@@ -382906,6 +383986,8 @@ pub fn UIUserNotificationAction::behavior(
 }
 
 ///|
+/// Deprecated on iOS 10.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationAction.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction/parameters
 pub fn UIUserNotificationAction::parameters(
   self : UIUserNotificationAction,
@@ -382923,9 +384005,10 @@ pub fn UIUserNotificationAction::parameters(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction/activationmode
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::activation_mode(
   self : UIUserNotificationAction,
 ) -> UIUserNotificationActivationMode {
@@ -382939,9 +384022,10 @@ pub fn UIUserNotificationAction::activation_mode(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction/isauthenticationrequired
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::is_authentication_required(
   self : UIUserNotificationAction,
 ) -> Bool {
@@ -382952,9 +384036,10 @@ pub fn UIUserNotificationAction::is_authentication_required(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction/isdestructive
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::is_destructive(
   self : UIUserNotificationAction,
 ) -> Bool {
@@ -382965,7 +384050,8 @@ pub fn UIUserNotificationAction::is_destructive(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -382974,9 +384060,10 @@ pub fn UIUserNotificationAction::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -382985,9 +384072,10 @@ pub fn UIUserNotificationAction::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -382996,9 +384084,10 @@ pub fn UIUserNotificationAction::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::new() -> UIUserNotificationAction {
   UIUserNotificationAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -383013,9 +384102,10 @@ pub fn UIUserNotificationAction::new() -> UIUserNotificationAction {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::alloc() -> UIUserNotificationAction {
   UIUserNotificationAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -383030,9 +384120,10 @@ pub fn UIUserNotificationAction::alloc() -> UIUserNotificationAction {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -383044,9 +384135,10 @@ pub fn UIUserNotificationAction::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -383058,9 +384150,10 @@ pub fn UIUserNotificationAction::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -383077,9 +384170,10 @@ pub fn UIUserNotificationAction::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -383089,9 +384183,10 @@ pub fn UIUserNotificationAction::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -383101,9 +384196,10 @@ pub fn UIUserNotificationAction::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -383113,9 +384209,10 @@ pub fn UIUserNotificationAction::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -383124,9 +384221,10 @@ pub fn UIUserNotificationAction::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -383135,9 +384233,10 @@ pub fn UIUserNotificationAction::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -383146,9 +384245,10 @@ pub fn UIUserNotificationAction::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -383162,9 +384262,10 @@ pub fn UIUserNotificationAction::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -383178,9 +384279,10 @@ pub fn UIUserNotificationAction::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -383189,9 +384291,10 @@ pub fn UIUserNotificationAction::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -383201,9 +384304,10 @@ pub fn UIUserNotificationAction::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -383227,9 +384331,10 @@ pub fn UIUserNotificationAction::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -383241,9 +384346,10 @@ pub fn UIUserNotificationAction::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -383252,9 +384358,10 @@ pub fn UIUserNotificationAction::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -383263,9 +384370,10 @@ pub fn UIUserNotificationAction::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn[S : @Foundation.ToNSString] UIUserNotificationAction::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -383285,9 +384393,10 @@ pub fn[S : @Foundation.ToNSString] UIUserNotificationAction::key_paths_for_value
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn[S : @Foundation.ToNSString] UIUserNotificationAction::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -383300,9 +384409,10 @@ pub fn[S : @Foundation.ToNSString] UIUserNotificationAction::automatically_notif
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -383320,9 +384430,10 @@ pub fn UIUserNotificationAction::class_fallbacks_for_keyed_archiver() -> @Founda
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIUserNotificationAction"),
@@ -383334,6 +384445,7 @@ pub fn UIUserNotificationAction::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `UIUserNotificationAction::alloc()` then `UIUserNotificationAction::init_with_coder`.
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIUserNotificationAction::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> UIUserNotificationAction? {
@@ -383344,9 +384456,10 @@ pub fn UIUserNotificationAction::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/identifier
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::identifier(
   self : UIMutableUserNotificationAction,
 ) -> String? {
@@ -383358,9 +384471,10 @@ pub fn UIMutableUserNotificationAction::identifier(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/identifier
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::set_identifier(
   self : UIMutableUserNotificationAction,
   value : @Foundation.NSString?,
@@ -383378,9 +384492,10 @@ pub fn UIMutableUserNotificationAction::set_identifier(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/title
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::title(
   self : UIMutableUserNotificationAction,
 ) -> String? {
@@ -383392,9 +384507,10 @@ pub fn UIMutableUserNotificationAction::title(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/title
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::set_title(
   self : UIMutableUserNotificationAction,
   value : @Foundation.NSString?,
@@ -383412,6 +384528,8 @@ pub fn UIMutableUserNotificationAction::set_title(
 }
 
 ///|
+/// Deprecated on iOS 10.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationAction.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/behavior
 pub fn UIMutableUserNotificationAction::behavior(
   self : UIMutableUserNotificationAction,
@@ -383426,6 +384544,8 @@ pub fn UIMutableUserNotificationAction::behavior(
 }
 
 ///|
+/// Deprecated on iOS 10.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationAction.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/behavior
 pub fn UIMutableUserNotificationAction::set_behavior(
   self : UIMutableUserNotificationAction,
@@ -383439,6 +384559,8 @@ pub fn UIMutableUserNotificationAction::set_behavior(
 }
 
 ///|
+/// Deprecated on iOS 10.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationAction.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/parameters
 pub fn UIMutableUserNotificationAction::parameters(
   self : UIMutableUserNotificationAction,
@@ -383456,6 +384578,8 @@ pub fn UIMutableUserNotificationAction::parameters(
 }
 
 ///|
+/// Deprecated on iOS 10.0; still current on the other platforms. Use UserNotifications Framework's UNNotificationAction.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/parameters
 pub fn UIMutableUserNotificationAction::set_parameters(
   self : UIMutableUserNotificationAction,
@@ -383469,9 +384593,10 @@ pub fn UIMutableUserNotificationAction::set_parameters(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/activationmode
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::activation_mode(
   self : UIMutableUserNotificationAction,
 ) -> UIUserNotificationActivationMode {
@@ -383485,9 +384610,10 @@ pub fn UIMutableUserNotificationAction::activation_mode(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/activationmode
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::set_activation_mode(
   self : UIMutableUserNotificationAction,
   value : UIUserNotificationActivationMode,
@@ -383500,9 +384626,10 @@ pub fn UIMutableUserNotificationAction::set_activation_mode(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/isauthenticationrequired
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::is_authentication_required(
   self : UIMutableUserNotificationAction,
 ) -> Bool {
@@ -383513,9 +384640,10 @@ pub fn UIMutableUserNotificationAction::is_authentication_required(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/isauthenticationrequired
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::set_authentication_required(
   self : UIMutableUserNotificationAction,
   value : Bool,
@@ -383528,9 +384656,10 @@ pub fn UIMutableUserNotificationAction::set_authentication_required(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/isdestructive
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::is_destructive(
   self : UIMutableUserNotificationAction,
 ) -> Bool {
@@ -383541,9 +384670,10 @@ pub fn UIMutableUserNotificationAction::is_destructive(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimutableusernotificationaction/isdestructive
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::set_destructive(
   self : UIMutableUserNotificationAction,
   value : Bool,
@@ -383556,7 +384686,8 @@ pub fn UIMutableUserNotificationAction::set_destructive(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383565,9 +384696,10 @@ pub fn UIMutableUserNotificationAction::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction/init()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::init(
   self : UIMutableUserNotificationAction,
 ) -> UIMutableUserNotificationAction {
@@ -383584,9 +384716,10 @@ pub fn UIMutableUserNotificationAction::init(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiusernotificationaction/init(coder:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::init_with_coder(
   self : UIMutableUserNotificationAction,
   coder : @Foundation.NSCoder,
@@ -383604,9 +384737,10 @@ pub fn UIMutableUserNotificationAction::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383615,9 +384749,10 @@ pub fn UIMutableUserNotificationAction::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383626,9 +384761,10 @@ pub fn UIMutableUserNotificationAction::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::new() -> UIMutableUserNotificationAction {
   UIMutableUserNotificationAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -383643,9 +384779,10 @@ pub fn UIMutableUserNotificationAction::new() -> UIMutableUserNotificationAction
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::alloc() -> UIMutableUserNotificationAction {
   UIMutableUserNotificationAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -383660,9 +384797,10 @@ pub fn UIMutableUserNotificationAction::alloc() -> UIMutableUserNotificationActi
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -383674,9 +384812,10 @@ pub fn UIMutableUserNotificationAction::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -383688,9 +384827,10 @@ pub fn UIMutableUserNotificationAction::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -383707,9 +384847,10 @@ pub fn UIMutableUserNotificationAction::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -383721,9 +384862,10 @@ pub fn UIMutableUserNotificationAction::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383733,9 +384875,10 @@ pub fn UIMutableUserNotificationAction::resolve_class_method(sel : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -383747,9 +384890,10 @@ pub fn UIMutableUserNotificationAction::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383758,9 +384902,10 @@ pub fn UIMutableUserNotificationAction::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383769,9 +384914,10 @@ pub fn UIMutableUserNotificationAction::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383780,9 +384926,10 @@ pub fn UIMutableUserNotificationAction::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -383796,9 +384943,10 @@ pub fn UIMutableUserNotificationAction::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -383812,9 +384960,10 @@ pub fn UIMutableUserNotificationAction::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383823,9 +384972,10 @@ pub fn UIMutableUserNotificationAction::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383835,9 +384985,10 @@ pub fn UIMutableUserNotificationAction::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -383861,9 +385012,10 @@ pub fn UIMutableUserNotificationAction::cancel_previous_perform_requests_with_ta
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -383875,9 +385027,10 @@ pub fn UIMutableUserNotificationAction::cancel_previous_perform_requests_with_ta
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383886,9 +385039,10 @@ pub fn UIMutableUserNotificationAction::access_instance_variables_directly() -> 
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383897,9 +385051,10 @@ pub fn UIMutableUserNotificationAction::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn[S : @Foundation.ToNSString] UIMutableUserNotificationAction::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -383919,9 +385074,10 @@ pub fn[S : @Foundation.ToNSString] UIMutableUserNotificationAction::key_paths_fo
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn[S : @Foundation.ToNSString] UIMutableUserNotificationAction::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -383934,9 +385090,10 @@ pub fn[S : @Foundation.ToNSString] UIMutableUserNotificationAction::automaticall
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -383954,9 +385111,10 @@ pub fn UIMutableUserNotificationAction::class_fallbacks_for_keyed_archiver() -> 
 }
 
 ///|
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use UserNotifications Framework's UNNotificationAction.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMutableUserNotificationAction"),
@@ -383968,6 +385126,7 @@ pub fn UIMutableUserNotificationAction::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `UIMutableUserNotificationAction::alloc()` then `UIMutableUserNotificationAction::init_with_coder`.
+#deprecated("Apple SDK: iOS 10.0. Use UserNotifications Framework's UNNotificationAction.")
 pub fn UIMutableUserNotificationAction::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> UIMutableUserNotificationAction? {
@@ -387641,7 +388800,10 @@ pub fn UIWindowScene::screen(self : UIWindowScene) -> UIScreen {
 }
 
 ///|
+/// Deprecated (SDK): iOS 26.0, watchOS 26.0, visionOS 26.0. Use effectiveGeometry.interfaceOrientation instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscene/interfaceorientation
+#deprecated("Apple SDK: iOS 26.0, watchOS 26.0, visionOS 26.0. Use effectiveGeometry.interfaceOrientation instead.")
 pub fn UIWindowScene::interface_orientation(
   self : UIWindowScene,
 ) -> UIInterfaceOrientation {
@@ -387655,7 +388817,10 @@ pub fn UIWindowScene::interface_orientation(
 }
 
 ///|
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use effectiveGeometry.coordinateSpace instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscene/coordinatespace
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Use effectiveGeometry.coordinateSpace instead.")
 pub fn UIWindowScene::coordinate_space(
   self : UIWindowScene,
 ) -> @Foundation.NSObject {
@@ -394952,9 +396117,10 @@ pub fn UIManagedDocument::new_with_file_url(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/shared
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::shared_menu_controller() -> UIMenuController {
   UIMenuController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -394969,9 +396135,10 @@ pub fn UIMenuController::shared_menu_controller() -> UIMenuController {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/ismenuvisible
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::is_menu_visible(self : UIMenuController) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -394980,9 +396147,10 @@ pub fn UIMenuController::is_menu_visible(self : UIMenuController) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/ismenuvisible
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::set_menu_visible(
   self : UIMenuController,
   value : Bool,
@@ -395003,9 +396171,10 @@ extern "C" fn uimenucontroller_setMenuVisible_animated_(
 ) -> Unit = "objc2_UIMenuController_setMenuVisible_animated_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use showMenuFromView:rect: or hideMenuFromView: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/setmenuvisible(_:animated:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use showMenuFromView:rect: or hideMenuFromView: instead.")
 pub fn UIMenuController::set_menu_visible_animated(
   self : UIMenuController,
   menu_visible : Bool,
@@ -395030,9 +396199,10 @@ extern "C" fn uimenucontroller_setTargetRect_inView_(
 ) -> Unit = "objc2_UIMenuController_setTargetRect_inView_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use showMenuFromView:rect: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/settargetrect(_:in:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use showMenuFromView:rect: instead.")
 pub fn UIMenuController::set_target_rect(
   self : UIMenuController,
   target_rect : @CoreFoundation.CGRect,
@@ -395050,6 +396220,8 @@ pub fn UIMenuController::set_target_rect(
 }
 
 ///|
+/// Deprecated on iOS 16.0, visionOS 1.0; still current on the other platforms. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/showmenu(from:rect:)
 pub fn UIMenuController::show_menu_from_view(
   self : UIMenuController,
@@ -395069,6 +396241,8 @@ pub fn UIMenuController::show_menu_from_view(
 }
 
 ///|
+/// Deprecated on iOS 16.0, visionOS 1.0; still current on the other platforms. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/hidemenu(from:)
 pub fn UIMenuController::hide_menu_from_view(
   self : UIMenuController,
@@ -395082,6 +396256,8 @@ pub fn UIMenuController::hide_menu_from_view(
 }
 
 ///|
+/// Deprecated on iOS 16.0, visionOS 1.0; still current on the other platforms. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/hidemenu()
 pub fn UIMenuController::hide_menu(self : UIMenuController) -> Unit {
   @Objc2Runtime.msg_send_void(
@@ -395091,6 +396267,8 @@ pub fn UIMenuController::hide_menu(self : UIMenuController) -> Unit {
 }
 
 ///|
+/// Deprecated on iOS 16.0, visionOS 1.0; still current on the other platforms. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/arrowdirection-swift.property
 pub fn UIMenuController::arrow_direction(
   self : UIMenuController,
@@ -395105,6 +396283,8 @@ pub fn UIMenuController::arrow_direction(
 }
 
 ///|
+/// Deprecated on iOS 16.0, visionOS 1.0; still current on the other platforms. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/arrowdirection-swift.property
 pub fn UIMenuController::set_arrow_direction(
   self : UIMenuController,
@@ -395118,6 +396298,8 @@ pub fn UIMenuController::set_arrow_direction(
 }
 
 ///|
+/// Deprecated on iOS 16.0, visionOS 1.0; still current on the other platforms. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/menuitems
 pub fn UIMenuController::menu_items(
   self : UIMenuController,
@@ -395135,6 +396317,8 @@ pub fn UIMenuController::menu_items(
 }
 
 ///|
+/// Deprecated on iOS 16.0, visionOS 1.0; still current on the other platforms. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/menuitems
 pub fn UIMenuController::set_menu_items(
   self : UIMenuController,
@@ -395154,9 +396338,10 @@ pub fn UIMenuController::set_menu_items(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/update()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::update(self : UIMenuController) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -395165,9 +396350,10 @@ pub fn UIMenuController::update(self : UIMenuController) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenucontroller/menuframe
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::menu_frame(
   self : UIMenuController,
 ) -> @CoreFoundation.CGRect {
@@ -395183,9 +396369,10 @@ pub fn UIMenuController::menu_frame(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395194,9 +396381,10 @@ pub fn UIMenuController::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395205,9 +396393,10 @@ pub fn UIMenuController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::init(self : UIMenuController) -> UIMenuController {
   UIMenuController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -395222,9 +396411,10 @@ pub fn UIMenuController::init(self : UIMenuController) -> UIMenuController {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::new() -> UIMenuController {
   UIMenuController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -395239,9 +396429,10 @@ pub fn UIMenuController::new() -> UIMenuController {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::alloc() -> UIMenuController {
   UIMenuController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -395256,9 +396447,10 @@ pub fn UIMenuController::alloc() -> UIMenuController {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -395270,9 +396462,10 @@ pub fn UIMenuController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -395284,9 +396477,10 @@ pub fn UIMenuController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -395303,9 +396497,10 @@ pub fn UIMenuController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395315,9 +396510,10 @@ pub fn UIMenuController::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395327,9 +396523,10 @@ pub fn UIMenuController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395339,9 +396536,10 @@ pub fn UIMenuController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395350,9 +396548,10 @@ pub fn UIMenuController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395361,9 +396560,10 @@ pub fn UIMenuController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395372,9 +396572,10 @@ pub fn UIMenuController::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -395388,9 +396589,10 @@ pub fn UIMenuController::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -395404,9 +396606,10 @@ pub fn UIMenuController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395415,9 +396618,10 @@ pub fn UIMenuController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395427,9 +396631,10 @@ pub fn UIMenuController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -395453,9 +396658,10 @@ pub fn UIMenuController::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -395467,9 +396673,10 @@ pub fn UIMenuController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395478,9 +396685,10 @@ pub fn UIMenuController::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395489,9 +396697,10 @@ pub fn UIMenuController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn[S : @Foundation.ToNSString] UIMenuController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -395511,9 +396720,10 @@ pub fn[S : @Foundation.ToNSString] UIMenuController::key_paths_for_values_affect
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn[S : @Foundation.ToNSString] UIMenuController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -395526,9 +396736,10 @@ pub fn[S : @Foundation.ToNSString] UIMenuController::automatically_notifies_obse
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -395546,9 +396757,10 @@ pub fn UIMenuController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuController is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMenuController"),
@@ -395565,9 +396777,10 @@ extern "C" fn uimenuitem_initWithTitle_action_(
 ) -> NullableObject = "objc2_UIMenuItem_initWithTitle_action_"
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenuitem/init(title:action:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn[S : @Foundation.ToNSString] UIMenuItem::init_with_title(
   self : UIMenuItem,
   title : S,
@@ -395587,9 +396800,10 @@ pub fn[S : @Foundation.ToNSString] UIMenuItem::init_with_title(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenuitem/title
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::title(self : UIMenuItem) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -395600,9 +396814,10 @@ pub fn UIMenuItem::title(self : UIMenuItem) -> String {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenuitem/title
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn[S : @Foundation.ToNSString] UIMenuItem::set_title(
   self : UIMenuItem,
   value : S,
@@ -395616,9 +396831,10 @@ pub fn[S : @Foundation.ToNSString] UIMenuItem::set_title(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenuitem/action
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::action(self : UIMenuItem) -> Sel {
   @Objc2Runtime.msg_send_sel(
     self.as_object(),
@@ -395627,9 +396843,10 @@ pub fn UIMenuItem::action(self : UIMenuItem) -> Sel {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uimenuitem/action
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::set_action(self : UIMenuItem, value : Sel) -> Unit {
   @Objc2Runtime.msg_send_void_sel(
     self.as_object(),
@@ -395639,9 +396856,10 @@ pub fn UIMenuItem::set_action(self : UIMenuItem, value : Sel) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395650,9 +396868,10 @@ pub fn UIMenuItem::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395661,9 +396880,10 @@ pub fn UIMenuItem::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::init(self : UIMenuItem) -> UIMenuItem {
   UIMenuItem::from_object(
     @Objc2Runtime.nonnull_result(
@@ -395678,9 +396898,10 @@ pub fn UIMenuItem::init(self : UIMenuItem) -> UIMenuItem {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::new() -> UIMenuItem {
   UIMenuItem::from_object(
     @Objc2Runtime.nonnull_result(
@@ -395695,9 +396916,10 @@ pub fn UIMenuItem::new() -> UIMenuItem {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::alloc() -> UIMenuItem {
   UIMenuItem::from_object(
     @Objc2Runtime.nonnull_result(
@@ -395712,9 +396934,10 @@ pub fn UIMenuItem::alloc() -> UIMenuItem {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395724,9 +396947,10 @@ pub fn UIMenuItem::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -395738,9 +396962,10 @@ pub fn UIMenuItem::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -395757,9 +396982,10 @@ pub fn UIMenuItem::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395769,9 +396995,10 @@ pub fn UIMenuItem::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395781,9 +397008,10 @@ pub fn UIMenuItem::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395793,9 +397021,10 @@ pub fn UIMenuItem::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395804,9 +397033,10 @@ pub fn UIMenuItem::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395815,9 +397045,10 @@ pub fn UIMenuItem::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395826,9 +397057,10 @@ pub fn UIMenuItem::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -395842,9 +397074,10 @@ pub fn UIMenuItem::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -395858,9 +397091,10 @@ pub fn UIMenuItem::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395869,9 +397103,10 @@ pub fn UIMenuItem::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395881,9 +397116,10 @@ pub fn UIMenuItem::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -395907,9 +397143,10 @@ pub fn UIMenuItem::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -395921,9 +397158,10 @@ pub fn UIMenuItem::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395932,9 +397170,10 @@ pub fn UIMenuItem::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -395943,9 +397182,10 @@ pub fn UIMenuItem::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn[S : @Foundation.ToNSString] UIMenuItem::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -395965,9 +397205,10 @@ pub fn[S : @Foundation.ToNSString] UIMenuItem::key_paths_for_values_affecting_va
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn[S : @Foundation.ToNSString] UIMenuItem::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -395980,9 +397221,10 @@ pub fn[S : @Foundation.ToNSString] UIMenuItem::automatically_notifies_observers_
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -396000,9 +397242,10 @@ pub fn UIMenuItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf
 }
 
 ///|
-/// Deprecated: iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 16.0, visionOS 1.0. UIMenuItem is deprecated. Use UIEditMenuInteraction instead.")
 pub fn UIMenuItem::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIMenuItem"),
@@ -402839,6 +404082,8 @@ pub fn UINavigationBar::new_with_coder(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uinib/init(nibname:bundle:)
 pub fn[S : @Foundation.ToNSString] UINib::nib_with_nib_name(
   name : S,
@@ -402866,6 +404111,8 @@ pub fn[S : @Foundation.ToNSString] UINib::nib_with_nib_name(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uinib/init(data:bundle:)
 pub fn UINib::nib_with_data(
   data : @Foundation.NSData,
@@ -402892,6 +404139,8 @@ pub fn UINib::nib_with_data(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uinib/instantiate(withowner:options:)
 pub fn UINib::instantiate_with_owner(
   self : UINib,
@@ -402924,6 +404173,8 @@ pub fn UINib::instantiate_with_owner(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn UINib::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
@@ -402933,6 +404184,8 @@ pub fn UINib::load() -> Unit {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn UINib::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
@@ -402942,6 +404195,8 @@ pub fn UINib::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn UINib::init(self : UINib) -> UINib {
   UINib::from_object(
@@ -402957,6 +404212,8 @@ pub fn UINib::init(self : UINib) -> UINib {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn UINib::new() -> UINib {
   UINib::from_object(
@@ -402972,6 +404229,8 @@ pub fn UINib::new() -> UINib {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn UINib::alloc() -> UINib {
   UINib::from_object(
@@ -402987,6 +404246,8 @@ pub fn UINib::alloc() -> UINib {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn UINib::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
@@ -402997,6 +404258,8 @@ pub fn UINib::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn UINib::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
@@ -403007,6 +404270,8 @@ pub fn UINib::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
 pub fn UINib::instance_method_signature_for_selector(
   a_selector : Sel,
@@ -403024,6 +404289,8 @@ pub fn UINib::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn UINib::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
@@ -403034,6 +404301,8 @@ pub fn UINib::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn UINib::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
@@ -403044,6 +404313,8 @@ pub fn UINib::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn UINib::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
@@ -403054,6 +404325,8 @@ pub fn UINib::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn UINib::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
@@ -403063,6 +404336,8 @@ pub fn UINib::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn UINib::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
@@ -403072,6 +404347,8 @@ pub fn UINib::superclass() -> Class {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn UINib::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
@@ -403081,6 +404358,8 @@ pub fn UINib::class() -> Class {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn UINib::description() -> String? {
   (match
@@ -403095,6 +404374,8 @@ pub fn UINib::description() -> String? {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn UINib::debug_description() -> String? {
   (match
@@ -403109,6 +404390,8 @@ pub fn UINib::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn UINib::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
@@ -403118,6 +404401,8 @@ pub fn UINib::version() -> Int64 {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn UINib::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
@@ -403128,6 +404413,8 @@ pub fn UINib::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
 pub fn UINib::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
@@ -403152,6 +404439,8 @@ pub fn UINib::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
 pub fn UINib::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
@@ -403164,6 +404453,8 @@ pub fn UINib::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn UINib::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
@@ -403173,6 +404464,8 @@ pub fn UINib::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn UINib::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
@@ -403182,6 +404475,8 @@ pub fn UINib::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
 pub fn[S : @Foundation.ToNSString] UINib::key_paths_for_values_affecting_value_for_key(
   key : S,
@@ -403202,6 +404497,8 @@ pub fn[S : @Foundation.ToNSString] UINib::key_paths_for_values_affecting_value_f
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
 pub fn[S : @Foundation.ToNSString] UINib::automatically_notifies_observers_for_key(
   key : S,
@@ -403215,6 +404512,8 @@ pub fn[S : @Foundation.ToNSString] UINib::automatically_notifies_observers_for_k
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
 pub fn UINib::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
@@ -403233,6 +404532,8 @@ pub fn UINib::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn UINib::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
@@ -404645,9 +405946,10 @@ pub fn UIPageControl::size_for_number_of_pages(
 ///|
 /// if set, tapping to a new page won't update the currently displayed page until -updateCurrentPageDisplay is called. default is NO
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, tvOS 14.0, visionOS 1.0. defersCurrentPageDisplay no longer does anything reasonable with the new interaction mode.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipagecontrol/deferscurrentpagedisplay
+#deprecated("Apple SDK: iOS 14.0, tvOS 14.0, visionOS 1.0. defersCurrentPageDisplay no longer does anything reasonable with the new interaction mode.")
 pub fn UIPageControl::defers_current_page_display(self : UIPageControl) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -404658,9 +405960,10 @@ pub fn UIPageControl::defers_current_page_display(self : UIPageControl) -> Bool 
 ///|
 /// if set, tapping to a new page won't update the currently displayed page until -updateCurrentPageDisplay is called. default is NO
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, tvOS 14.0, visionOS 1.0. defersCurrentPageDisplay no longer does anything reasonable with the new interaction mode.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipagecontrol/deferscurrentpagedisplay
+#deprecated("Apple SDK: iOS 14.0, tvOS 14.0, visionOS 1.0. defersCurrentPageDisplay no longer does anything reasonable with the new interaction mode.")
 pub fn UIPageControl::set_defers_current_page_display(
   self : UIPageControl,
   value : Bool,
@@ -404675,9 +405978,10 @@ pub fn UIPageControl::set_defers_current_page_display(
 ///|
 /// update page display to match the currentPage. ignored if defersCurrentPageDisplay is NO. setting the page value directly will update immediately
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, tvOS 14.0, visionOS 1.0. updateCurrentPageDisplay no longer does anything reasonable with the new interaction mode.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipagecontrol/updatecurrentpagedisplay()
+#deprecated("Apple SDK: iOS 14.0, tvOS 14.0, visionOS 1.0. updateCurrentPageDisplay no longer does anything reasonable with the new interaction mode.")
 pub fn UIPageControl::update_current_page_display(self : UIPageControl) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -406942,9 +408246,10 @@ pub fn UIPasteboard::is_persistent(self : UIPasteboard) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, watchOS 3.0. Do not set persistence on pasteboards. This property is set automatically.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipasteboard/setpersistent(_:)
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, watchOS 3.0. Do not set persistence on pasteboards. This property is set automatically.")
 pub fn UIPasteboard::set_persistent(
   self : UIPasteboard,
   persistent : Bool,
@@ -410761,9 +412066,10 @@ pub fn UIPinchGestureRecognizer::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/init(contentviewcontroller:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::init_with_content_view_controller(
   self : UIPopoverController,
   view_controller : UIViewController,
@@ -410782,9 +412088,10 @@ pub fn UIPopoverController::init_with_content_view_controller(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/delegate
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::delegate(
   self : UIPopoverController,
 ) -> UIPopoverControllerDelegate? {
@@ -410800,9 +412107,10 @@ pub fn UIPopoverController::delegate(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/delegate
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::set_delegate(
   self : UIPopoverController,
   value : UIPopoverControllerDelegate?,
@@ -410820,9 +412128,10 @@ pub fn UIPopoverController::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/contentviewcontroller
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::content_view_controller(
   self : UIPopoverController,
 ) -> UIViewController {
@@ -410839,9 +412148,10 @@ pub fn UIPopoverController::content_view_controller(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/contentviewcontroller
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::set_content_view_controller(
   self : UIPopoverController,
   value : UIViewController,
@@ -410854,9 +412164,10 @@ pub fn UIPopoverController::set_content_view_controller(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/setcontentview(_:animated:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::set_content_view_controller_animated(
   self : UIPopoverController,
   view_controller : UIViewController,
@@ -410871,9 +412182,10 @@ pub fn UIPopoverController::set_content_view_controller_animated(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/contentsize
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::popover_content_size(
   self : UIPopoverController,
 ) -> @CoreFoundation.CGSize {
@@ -410885,9 +412197,10 @@ pub fn UIPopoverController::popover_content_size(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/contentsize
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::set_popover_content_size(
   self : UIPopoverController,
   value : @CoreFoundation.CGSize,
@@ -410910,9 +412223,10 @@ extern "C" fn uipopovercontroller_setPopoverContentSize_animated_(
 ) -> Unit = "objc2_UIPopoverController_setPopoverContentSize_animated_"
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/setcontentsize(_:animated:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::set_popover_content_size_animated(
   self : UIPopoverController,
   size : @CoreFoundation.CGSize,
@@ -410927,9 +412241,10 @@ pub fn UIPopoverController::set_popover_content_size_animated(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/ispopovervisible
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::is_popover_visible(
   self : UIPopoverController,
 ) -> Bool {
@@ -410940,9 +412255,10 @@ pub fn UIPopoverController::is_popover_visible(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/arrowdirection
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::popover_arrow_direction(
   self : UIPopoverController,
 ) -> @Objc2Runtime.Bitflags[UIPopoverArrowDirection] {
@@ -410955,9 +412271,10 @@ pub fn UIPopoverController::popover_arrow_direction(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/passthroughviews
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::passthrough_views(
   self : UIPopoverController,
 ) -> @Foundation.NSArrayOf[UIView]? {
@@ -410974,9 +412291,10 @@ pub fn UIPopoverController::passthrough_views(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/passthroughviews
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::set_passthrough_views(
   self : UIPopoverController,
   value : @Foundation.NSArrayOf[UIView]?,
@@ -411008,9 +412326,10 @@ extern "C" fn uipopovercontroller_presentPopoverFromRect_inView_permittedArrowDi
 ) -> Unit = "objc2_UIPopoverController_presentPopoverFromRect_inView_permittedArrowDirections_animated_"
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/present(from:in:permittedarrowdirections:animated:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::present_popover_from_rect(
   self : UIPopoverController,
   rect : @CoreFoundation.CGRect,
@@ -411042,9 +412361,10 @@ extern "C" fn uipopovercontroller_presentPopoverFromBarButtonItem_permittedArrow
 ) -> Unit = "objc2_UIPopoverController_presentPopoverFromBarButtonItem_permittedArrowDirections_animated_"
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/present(from:permittedarrowdirections:animated:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::present_popover_from_bar_button_item(
   self : UIPopoverController,
   item : UIBarButtonItem,
@@ -411061,9 +412381,10 @@ pub fn UIPopoverController::present_popover_from_bar_button_item(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/dismiss(animated:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::dismiss_popover_animated(
   self : UIPopoverController,
   animated : Bool,
@@ -411076,6 +412397,8 @@ pub fn UIPopoverController::dismiss_popover_animated(
 }
 
 ///|
+/// Deprecated on iOS 9.0, tvOS 9.0; still current on the other platforms. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/backgroundcolor
 pub fn UIPopoverController::background_color(
   self : UIPopoverController,
@@ -411092,6 +412415,8 @@ pub fn UIPopoverController::background_color(
 }
 
 ///|
+/// Deprecated on iOS 9.0, tvOS 9.0; still current on the other platforms. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/backgroundcolor
 pub fn UIPopoverController::set_background_color(
   self : UIPopoverController,
@@ -411110,6 +412435,8 @@ pub fn UIPopoverController::set_background_color(
 }
 
 ///|
+/// Deprecated on iOS 9.0, tvOS 9.0; still current on the other platforms. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/layoutmargins
 pub fn UIPopoverController::popover_layout_margins(
   self : UIPopoverController,
@@ -411124,6 +412451,8 @@ pub fn UIPopoverController::popover_layout_margins(
 }
 
 ///|
+/// Deprecated on iOS 9.0, tvOS 9.0; still current on the other platforms. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/layoutmargins
 pub fn UIPopoverController::set_popover_layout_margins(
   self : UIPopoverController,
@@ -411140,6 +412469,8 @@ pub fn UIPopoverController::set_popover_layout_margins(
 }
 
 ///|
+/// Deprecated on iOS 9.0, tvOS 9.0; still current on the other platforms. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/backgroundviewclass
 pub fn UIPopoverController::popover_background_view_class(
   self : UIPopoverController,
@@ -411151,6 +412482,8 @@ pub fn UIPopoverController::popover_background_view_class(
 }
 
 ///|
+/// Deprecated on iOS 9.0, tvOS 9.0; still current on the other platforms. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopovercontroller/backgroundviewclass
 pub fn UIPopoverController::set_popover_background_view_class(
   self : UIPopoverController,
@@ -411164,9 +412497,10 @@ pub fn UIPopoverController::set_popover_background_view_class(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411175,9 +412509,10 @@ pub fn UIPopoverController::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411186,9 +412521,10 @@ pub fn UIPopoverController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::init(
   self : UIPopoverController,
 ) -> UIPopoverController {
@@ -411205,9 +412541,10 @@ pub fn UIPopoverController::init(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::new() -> UIPopoverController {
   UIPopoverController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -411222,9 +412559,10 @@ pub fn UIPopoverController::new() -> UIPopoverController {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::alloc() -> UIPopoverController {
   UIPopoverController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -411239,9 +412577,10 @@ pub fn UIPopoverController::alloc() -> UIPopoverController {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -411253,9 +412592,10 @@ pub fn UIPopoverController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -411267,9 +412607,10 @@ pub fn UIPopoverController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -411286,9 +412627,10 @@ pub fn UIPopoverController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411298,9 +412640,10 @@ pub fn UIPopoverController::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411310,9 +412653,10 @@ pub fn UIPopoverController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411322,9 +412666,10 @@ pub fn UIPopoverController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411333,9 +412678,10 @@ pub fn UIPopoverController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411344,9 +412690,10 @@ pub fn UIPopoverController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411355,9 +412702,10 @@ pub fn UIPopoverController::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -411371,9 +412719,10 @@ pub fn UIPopoverController::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -411387,9 +412736,10 @@ pub fn UIPopoverController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411398,9 +412748,10 @@ pub fn UIPopoverController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411410,9 +412761,10 @@ pub fn UIPopoverController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -411436,9 +412788,10 @@ pub fn UIPopoverController::cancel_previous_perform_requests_with_target_selecto
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -411450,9 +412803,10 @@ pub fn UIPopoverController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411461,9 +412815,10 @@ pub fn UIPopoverController::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411472,9 +412827,10 @@ pub fn UIPopoverController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn[S : @Foundation.ToNSString] UIPopoverController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -411494,9 +412850,10 @@ pub fn[S : @Foundation.ToNSString] UIPopoverController::key_paths_for_values_aff
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn[S : @Foundation.ToNSString] UIPopoverController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -411509,9 +412866,10 @@ pub fn[S : @Foundation.ToNSString] UIPopoverController::automatically_notifies_o
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -411529,9 +412887,10 @@ pub fn UIPopoverController::class_fallbacks_for_keyed_archiver() -> @Foundation.
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIPopoverController"),
@@ -411543,6 +412902,7 @@ pub fn UIPopoverController::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `UIPopoverController::alloc()` then `UIPopoverController::init_with_content_view_controller`.
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. UIPopoverController is deprecated. Popovers are now implemented as UIViewController presentations. Use a modal presentation style of UIModalPresentationPopover and UIPopoverPresentationController.")
 pub fn UIPopoverController::new_with_content_view_controller(
   view_controller : UIViewController,
 ) -> UIPopoverController {
@@ -411603,9 +412963,10 @@ pub fn UIPopoverBackgroundView::set_arrow_direction(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipopoverbackgroundview/wantsdefaultcontentappearance
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. No longer supported.")
 pub fn UIPopoverBackgroundView::wants_default_content_appearance() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIPopoverBackgroundView"),
@@ -416388,9 +417749,10 @@ pub fn UIRotationGestureRecognizer::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, tvOS 16.0, visionOS 1.0. Use UIApplication.shared.openSessions to find open sessions with scenes from other screens.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiscreen/screens
+#deprecated("Apple SDK: iOS 16.0, tvOS 16.0, visionOS 1.0. Use UIApplication.shared.openSessions to find open sessions with scenes from other screens.")
 pub fn UIScreen::screens() -> @Foundation.NSArrayOf[UIScreen] {
   let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -416406,7 +417768,10 @@ pub fn UIScreen::screens() -> @Foundation.NSArrayOf[UIScreen] {
 }
 
 ///|
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiscreen/main
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context.")
 pub fn UIScreen::main_screen() -> UIScreen {
   UIScreen::from_object(
     @Objc2Runtime.nonnull_result(
@@ -416674,7 +418039,10 @@ extern "C" fn uiscreen_displayLinkWithTarget_selector_(
 ) -> NullableObject = "objc2_UIScreen_displayLinkWithTarget_selector_"
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, visionOS 27.0. Use the equivalent display link API on UIWindowScene.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiscreen/displaylink(withtarget:selector:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, visionOS 27.0. Use the equivalent display link API on UIWindowScene.")
 pub fn UIScreen::display_link_with_target(
   self : UIScreen,
   target : @Foundation.NSObject,
@@ -416741,9 +418109,10 @@ pub fn UIScreen::potential_edr_headroom(self : UIScreen) -> Double {
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. Use -[UIWindowScene focusSystem].focusedItem instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiscreen/focuseditem
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. Use -[UIWindowScene focusSystem].focusedItem instead.")
 pub fn UIScreen::focused_item(self : UIScreen) -> UIFocusItem? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -416757,9 +418126,10 @@ pub fn UIScreen::focused_item(self : UIScreen) -> UIFocusItem? {
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. Use -[UIWindowScene focusSystem].focusedItem instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiscreen/focusedview
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. Use -[UIWindowScene focusSystem].focusedItem instead.")
 pub fn UIScreen::focused_view(self : UIScreen) -> UIView? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -416773,9 +418143,10 @@ pub fn UIScreen::focused_view(self : UIScreen) -> UIView? {
 }
 
 ///|
-/// Deprecated: iOS 15.0, tvOS 15.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, visionOS 1.0. Use -[UIWindowScene focusSystem] != nil instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiscreen/supportsfocus
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, visionOS 1.0. Use -[UIWindowScene focusSystem] != nil instead.")
 pub fn UIScreen::supports_focus(self : UIScreen) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -416784,9 +418155,10 @@ pub fn UIScreen::supports_focus(self : UIScreen) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiscreen/applicationframe
+#deprecated("Apple SDK: iOS 9.0.")
 pub fn UIScreen::application_frame(self : UIScreen) -> @CoreFoundation.CGRect {
   let (objc2_v0, objc2_v1, objc2_v2, objc2_v3) = @Objc2Runtime.msg_send_d4_tuple(
     self.as_object(),
@@ -421647,9 +423019,10 @@ pub fn UIPresentationController::dismissal_transition_did_end(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Use the traitOverrides property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipresentationcontroller/overridetraitcollection
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Use the traitOverrides property instead.")
 pub fn UIPresentationController::override_trait_collection(
   self : UIPresentationController,
 ) -> UITraitCollection? {
@@ -421665,9 +423038,10 @@ pub fn UIPresentationController::override_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Use the traitOverrides property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uipresentationcontroller/overridetraitcollection
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Use the traitOverrides property instead.")
 pub fn UIPresentationController::set_override_trait_collection(
   self : UIPresentationController,
   value : UITraitCollection?,
@@ -423845,9 +425219,10 @@ pub fn UISearchController::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchcontroller/dimsbackgroundduringpresentation
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn UISearchController::dims_background_during_presentation(
   self : UISearchController,
 ) -> Bool {
@@ -423858,9 +425233,10 @@ pub fn UISearchController::dims_background_during_presentation(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchcontroller/dimsbackgroundduringpresentation
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn UISearchController::set_dims_background_during_presentation(
   self : UISearchController,
   value : Bool,
@@ -424620,9 +425996,10 @@ pub fn UISearchController::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/init(searchbar:contentscontroller:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::init_with_search_bar(
   self : UISearchDisplayController,
   search_bar : UISearchBar,
@@ -424644,9 +426021,10 @@ pub fn UISearchDisplayController::init_with_search_bar(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/delegate
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::delegate(
   self : UISearchDisplayController,
 ) -> UISearchDisplayDelegate? {
@@ -424662,9 +426040,10 @@ pub fn UISearchDisplayController::delegate(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/delegate
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::set_delegate(
   self : UISearchDisplayController,
   value : UISearchDisplayDelegate?,
@@ -424682,9 +426061,10 @@ pub fn UISearchDisplayController::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/isactive
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::is_active(
   self : UISearchDisplayController,
 ) -> Bool {
@@ -424695,9 +426075,10 @@ pub fn UISearchDisplayController::is_active(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/isactive
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::set_active(
   self : UISearchDisplayController,
   value : Bool,
@@ -424718,9 +426099,10 @@ extern "C" fn uisearchdisplaycontroller_setActive_animated_(
 ) -> Unit = "objc2_UISearchDisplayController_setActive_animated_"
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/setactive(_:animated:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::set_active_animated(
   self : UISearchDisplayController,
   visible : Bool,
@@ -424734,9 +426116,10 @@ pub fn UISearchDisplayController::set_active_animated(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/searchbar
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::search_bar(
   self : UISearchDisplayController,
 ) -> UISearchBar {
@@ -424753,9 +426136,10 @@ pub fn UISearchDisplayController::search_bar(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/searchcontentscontroller
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::search_contents_controller(
   self : UISearchDisplayController,
 ) -> UIViewController {
@@ -424772,9 +426156,10 @@ pub fn UISearchDisplayController::search_contents_controller(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/searchresultstableview
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::search_results_table_view(
   self : UISearchDisplayController,
 ) -> UITableView {
@@ -424791,9 +426176,10 @@ pub fn UISearchDisplayController::search_results_table_view(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/searchresultsdatasource
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::search_results_data_source(
   self : UISearchDisplayController,
 ) -> UITableViewDataSource? {
@@ -424809,9 +426195,10 @@ pub fn UISearchDisplayController::search_results_data_source(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/searchresultsdatasource
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::set_search_results_data_source(
   self : UISearchDisplayController,
   value : UITableViewDataSource?,
@@ -424829,9 +426216,10 @@ pub fn UISearchDisplayController::set_search_results_data_source(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/searchresultsdelegate
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::search_results_delegate(
   self : UISearchDisplayController,
 ) -> UITableViewDelegate? {
@@ -424847,9 +426235,10 @@ pub fn UISearchDisplayController::search_results_delegate(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/searchresultsdelegate
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::set_search_results_delegate(
   self : UISearchDisplayController,
   value : UITableViewDelegate?,
@@ -424867,6 +426256,8 @@ pub fn UISearchDisplayController::set_search_results_delegate(
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms. UISearchDisplayController has been replaced with UISearchController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/searchresultstitle
 pub fn UISearchDisplayController::search_results_title(
   self : UISearchDisplayController,
@@ -424879,6 +426270,8 @@ pub fn UISearchDisplayController::search_results_title(
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms. UISearchDisplayController has been replaced with UISearchController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/searchresultstitle
 pub fn UISearchDisplayController::set_search_results_title(
   self : UISearchDisplayController,
@@ -424897,6 +426290,8 @@ pub fn UISearchDisplayController::set_search_results_title(
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms. UISearchDisplayController has been replaced with UISearchController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/displayssearchbarinnavigationbar
 pub fn UISearchDisplayController::displays_search_bar_in_navigation_bar(
   self : UISearchDisplayController,
@@ -424908,6 +426303,8 @@ pub fn UISearchDisplayController::displays_search_bar_in_navigation_bar(
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms. UISearchDisplayController has been replaced with UISearchController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/displayssearchbarinnavigationbar
 pub fn UISearchDisplayController::set_displays_search_bar_in_navigation_bar(
   self : UISearchDisplayController,
@@ -424921,6 +426318,8 @@ pub fn UISearchDisplayController::set_displays_search_bar_in_navigation_bar(
 }
 
 ///|
+/// Deprecated on iOS 8.0; still current on the other platforms. UISearchDisplayController has been replaced with UISearchController.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uisearchdisplaycontroller/navigationitem
 pub fn UISearchDisplayController::navigation_item(
   self : UISearchDisplayController,
@@ -424937,9 +426336,10 @@ pub fn UISearchDisplayController::navigation_item(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -424948,9 +426348,10 @@ pub fn UISearchDisplayController::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -424959,9 +426360,10 @@ pub fn UISearchDisplayController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::init(
   self : UISearchDisplayController,
 ) -> UISearchDisplayController {
@@ -424978,9 +426380,10 @@ pub fn UISearchDisplayController::init(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::new() -> UISearchDisplayController {
   UISearchDisplayController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -424995,9 +426398,10 @@ pub fn UISearchDisplayController::new() -> UISearchDisplayController {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::alloc() -> UISearchDisplayController {
   UISearchDisplayController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -425012,9 +426416,10 @@ pub fn UISearchDisplayController::alloc() -> UISearchDisplayController {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -425026,9 +426431,10 @@ pub fn UISearchDisplayController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -425040,9 +426446,10 @@ pub fn UISearchDisplayController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -425059,9 +426466,10 @@ pub fn UISearchDisplayController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -425071,9 +426479,10 @@ pub fn UISearchDisplayController::is_subclass_of_class(a_class : Class) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -425083,9 +426492,10 @@ pub fn UISearchDisplayController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -425095,9 +426505,10 @@ pub fn UISearchDisplayController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -425106,9 +426517,10 @@ pub fn UISearchDisplayController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -425117,9 +426529,10 @@ pub fn UISearchDisplayController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -425128,9 +426541,10 @@ pub fn UISearchDisplayController::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -425144,9 +426558,10 @@ pub fn UISearchDisplayController::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -425160,9 +426575,10 @@ pub fn UISearchDisplayController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -425171,9 +426587,10 @@ pub fn UISearchDisplayController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -425183,9 +426600,10 @@ pub fn UISearchDisplayController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -425209,9 +426627,10 @@ pub fn UISearchDisplayController::cancel_previous_perform_requests_with_target_s
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -425223,9 +426642,10 @@ pub fn UISearchDisplayController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -425234,9 +426654,10 @@ pub fn UISearchDisplayController::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -425245,9 +426666,10 @@ pub fn UISearchDisplayController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn[S : @Foundation.ToNSString] UISearchDisplayController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -425267,9 +426689,10 @@ pub fn[S : @Foundation.ToNSString] UISearchDisplayController::key_paths_for_valu
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn[S : @Foundation.ToNSString] UISearchDisplayController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -425282,9 +426705,10 @@ pub fn[S : @Foundation.ToNSString] UISearchDisplayController::automatically_noti
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -425302,9 +426726,10 @@ pub fn UISearchDisplayController::class_fallbacks_for_keyed_archiver() -> @Found
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0. UISearchDisplayController has been replaced with UISearchController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 8.0. UISearchDisplayController has been replaced with UISearchController.")
 pub fn UISearchDisplayController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UISearchDisplayController"),
@@ -427632,9 +429057,10 @@ pub fn[S : @Foundation.ToNSString] UISegmentedControl::segment_index_for_action_
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0. The segmentedControlStyle property no longer has any effect.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisegmentedcontrol/segmentedcontrolstyle
+#deprecated("Apple SDK: iOS 7.0. The segmentedControlStyle property no longer has any effect.")
 pub fn UISegmentedControl::segmented_control_style(
   self : UISegmentedControl,
 ) -> UISegmentedControlStyle {
@@ -427648,9 +429074,10 @@ pub fn UISegmentedControl::segmented_control_style(
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0. The segmentedControlStyle property no longer has any effect.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uisegmentedcontrol/segmentedcontrolstyle
+#deprecated("Apple SDK: iOS 7.0. The segmentedControlStyle property no longer has any effect.")
 pub fn UISegmentedControl::set_segmented_control_style(
   self : UISegmentedControl,
   value : UISegmentedControlStyle,
@@ -434609,6 +436036,8 @@ pub fn UIStepper::new_with_frame_primary_action(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboard/init(name:bundle:)
 pub fn[S : @Foundation.ToNSString] UIStoryboard::storyboard_with_name(
   name : S,
@@ -434636,6 +436065,8 @@ pub fn[S : @Foundation.ToNSString] UIStoryboard::storyboard_with_name(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboard/instantiateinitialviewcontroller()
 pub fn UIStoryboard::instantiate_initial_view_controller(
   self : UIStoryboard,
@@ -434652,6 +436083,8 @@ pub fn UIStoryboard::instantiate_initial_view_controller(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboard/instantiateinitialviewcontrollerwithcreator:
 pub fn UIStoryboard::instantiate_initial_view_controller_with_creator(
   self : UIStoryboard,
@@ -434689,6 +436122,8 @@ pub fn UIStoryboard::instantiate_initial_view_controller_with_creator_raw(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboard/instantiateviewcontroller(withidentifier:)
 pub fn[S : @Foundation.ToNSString] UIStoryboard::instantiate_view_controller_with_identifier(
   self : UIStoryboard,
@@ -434709,6 +436144,8 @@ pub fn[S : @Foundation.ToNSString] UIStoryboard::instantiate_view_controller_wit
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboard/instantiateviewcontrollerwithidentifier:creator:
 pub fn[S : @Foundation.ToNSString] UIStoryboard::instantiate_view_controller_with_identifier_creator(
   self : UIStoryboard,
@@ -434753,6 +436190,8 @@ pub fn[S : @Foundation.ToNSString] UIStoryboard::instantiate_view_controller_wit
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn UIStoryboard::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
@@ -434762,6 +436201,8 @@ pub fn UIStoryboard::load() -> Unit {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn UIStoryboard::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
@@ -434771,6 +436212,8 @@ pub fn UIStoryboard::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn UIStoryboard::init(self : UIStoryboard) -> UIStoryboard {
   UIStoryboard::from_object(
@@ -434786,6 +436229,8 @@ pub fn UIStoryboard::init(self : UIStoryboard) -> UIStoryboard {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn UIStoryboard::new() -> UIStoryboard {
   UIStoryboard::from_object(
@@ -434801,6 +436246,8 @@ pub fn UIStoryboard::new() -> UIStoryboard {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn UIStoryboard::alloc() -> UIStoryboard {
   UIStoryboard::from_object(
@@ -434816,6 +436263,8 @@ pub fn UIStoryboard::alloc() -> UIStoryboard {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn UIStoryboard::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
@@ -434826,6 +436275,8 @@ pub fn UIStoryboard::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn UIStoryboard::conforms_to_protocol(
   protocol : @Foundation.NSObject,
@@ -434838,6 +436289,8 @@ pub fn UIStoryboard::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
 pub fn UIStoryboard::instance_method_signature_for_selector(
   a_selector : Sel,
@@ -434855,6 +436308,8 @@ pub fn UIStoryboard::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn UIStoryboard::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
@@ -434865,6 +436320,8 @@ pub fn UIStoryboard::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn UIStoryboard::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
@@ -434875,6 +436332,8 @@ pub fn UIStoryboard::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn UIStoryboard::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
@@ -434885,6 +436344,8 @@ pub fn UIStoryboard::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn UIStoryboard::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
@@ -434894,6 +436355,8 @@ pub fn UIStoryboard::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn UIStoryboard::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
@@ -434903,6 +436366,8 @@ pub fn UIStoryboard::superclass() -> Class {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn UIStoryboard::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
@@ -434912,6 +436377,8 @@ pub fn UIStoryboard::class() -> Class {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn UIStoryboard::description() -> String? {
   (match
@@ -434926,6 +436393,8 @@ pub fn UIStoryboard::description() -> String? {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn UIStoryboard::debug_description() -> String? {
   (match
@@ -434940,6 +436409,8 @@ pub fn UIStoryboard::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn UIStoryboard::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
@@ -434949,6 +436420,8 @@ pub fn UIStoryboard::version() -> Int64 {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn UIStoryboard::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
@@ -434959,6 +436432,8 @@ pub fn UIStoryboard::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
 pub fn UIStoryboard::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
@@ -434983,6 +436458,8 @@ pub fn UIStoryboard::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
 pub fn UIStoryboard::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
@@ -434995,6 +436472,8 @@ pub fn UIStoryboard::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn UIStoryboard::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
@@ -435004,6 +436483,8 @@ pub fn UIStoryboard::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn UIStoryboard::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
@@ -435013,6 +436494,8 @@ pub fn UIStoryboard::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
 pub fn[S : @Foundation.ToNSString] UIStoryboard::key_paths_for_values_affecting_value_for_key(
   key : S,
@@ -435033,6 +436516,8 @@ pub fn[S : @Foundation.ToNSString] UIStoryboard::key_paths_for_values_affecting_
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
 pub fn[S : @Foundation.ToNSString] UIStoryboard::automatically_notifies_observers_for_key(
   key : S,
@@ -435046,6 +436531,8 @@ pub fn[S : @Foundation.ToNSString] UIStoryboard::automatically_notifies_observer
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
 pub fn UIStoryboard::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
@@ -435064,6 +436551,8 @@ pub fn UIStoryboard::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArray
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn UIStoryboard::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
@@ -435073,6 +436562,8 @@ pub fn UIStoryboard::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboardsegue/init(identifier:source:destination:performhandler:)
 pub fn UIStoryboardSegue::segue_with_identifier(
   identifier : @Foundation.NSString?,
@@ -435121,6 +436612,8 @@ pub fn UIStoryboardSegue::segue_with_identifier_raw(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboardsegue/init(identifier:source:destination:)
 pub fn UIStoryboardSegue::init_with_identifier(
   self : UIStoryboardSegue,
@@ -435149,6 +436642,8 @@ pub fn UIStoryboardSegue::init_with_identifier(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboardsegue/identifier
 pub fn UIStoryboardSegue::identifier(self : UIStoryboardSegue) -> String? {
   @Objc2Runtime.msg_send_str(
@@ -435159,6 +436654,8 @@ pub fn UIStoryboardSegue::identifier(self : UIStoryboardSegue) -> String? {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboardsegue/source
 pub fn UIStoryboardSegue::source_view_controller(
   self : UIStoryboardSegue,
@@ -435176,6 +436673,8 @@ pub fn UIStoryboardSegue::source_view_controller(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboardsegue/destination
 pub fn UIStoryboardSegue::destination_view_controller(
   self : UIStoryboardSegue,
@@ -435196,6 +436695,8 @@ pub fn UIStoryboardSegue::destination_view_controller(
 /// Subclasses can override this method to augment or replace the effect of this segue. For example, to animate alongside the effect of a Modal Presentation segue, an override of this method can call super, then send -animateAlongsideTransition:completion: to the transitionCoordinator of the destinationViewController.
 /// The segue runtime will call +[UIView setAnimationsAreEnabled:] prior to invoking this method, based on the value of the Animates checkbox in the Properties Inspector for the segue.
 ///
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboardsegue/perform()
 pub fn UIStoryboardSegue::perform(self : UIStoryboardSegue) -> Unit {
   @Objc2Runtime.msg_send_void(
@@ -435205,6 +436706,8 @@ pub fn UIStoryboardSegue::perform(self : UIStoryboardSegue) -> Unit {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn UIStoryboardSegue::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
@@ -435214,6 +436717,8 @@ pub fn UIStoryboardSegue::load() -> Unit {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn UIStoryboardSegue::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
@@ -435223,6 +436728,8 @@ pub fn UIStoryboardSegue::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn UIStoryboardSegue::new() -> UIStoryboardSegue {
   UIStoryboardSegue::from_object(
@@ -435238,6 +436745,8 @@ pub fn UIStoryboardSegue::new() -> UIStoryboardSegue {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn UIStoryboardSegue::alloc() -> UIStoryboardSegue {
   UIStoryboardSegue::from_object(
@@ -435253,6 +436762,8 @@ pub fn UIStoryboardSegue::alloc() -> UIStoryboardSegue {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn UIStoryboardSegue::instances_respond_to_selector(
   a_selector : Sel,
@@ -435265,6 +436776,8 @@ pub fn UIStoryboardSegue::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn UIStoryboardSegue::conforms_to_protocol(
   protocol : @Foundation.NSObject,
@@ -435277,6 +436790,8 @@ pub fn UIStoryboardSegue::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
 pub fn UIStoryboardSegue::instance_method_signature_for_selector(
   a_selector : Sel,
@@ -435294,6 +436809,8 @@ pub fn UIStoryboardSegue::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn UIStoryboardSegue::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
@@ -435304,6 +436821,8 @@ pub fn UIStoryboardSegue::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn UIStoryboardSegue::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
@@ -435314,6 +436833,8 @@ pub fn UIStoryboardSegue::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn UIStoryboardSegue::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
@@ -435324,6 +436845,8 @@ pub fn UIStoryboardSegue::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn UIStoryboardSegue::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
@@ -435333,6 +436856,8 @@ pub fn UIStoryboardSegue::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn UIStoryboardSegue::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
@@ -435342,6 +436867,8 @@ pub fn UIStoryboardSegue::superclass() -> Class {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn UIStoryboardSegue::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
@@ -435351,6 +436878,8 @@ pub fn UIStoryboardSegue::class() -> Class {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn UIStoryboardSegue::description() -> String? {
   (match
@@ -435365,6 +436894,8 @@ pub fn UIStoryboardSegue::description() -> String? {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn UIStoryboardSegue::debug_description() -> String? {
   (match
@@ -435379,6 +436910,8 @@ pub fn UIStoryboardSegue::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn UIStoryboardSegue::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
@@ -435388,6 +436921,8 @@ pub fn UIStoryboardSegue::version() -> Int64 {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn UIStoryboardSegue::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
@@ -435398,6 +436933,8 @@ pub fn UIStoryboardSegue::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
 pub fn UIStoryboardSegue::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
@@ -435422,6 +436959,8 @@ pub fn UIStoryboardSegue::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
 pub fn UIStoryboardSegue::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
@@ -435434,6 +436973,8 @@ pub fn UIStoryboardSegue::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn UIStoryboardSegue::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
@@ -435443,6 +436984,8 @@ pub fn UIStoryboardSegue::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn UIStoryboardSegue::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
@@ -435452,6 +436995,8 @@ pub fn UIStoryboardSegue::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
 pub fn[S : @Foundation.ToNSString] UIStoryboardSegue::key_paths_for_values_affecting_value_for_key(
   key : S,
@@ -435472,6 +437017,8 @@ pub fn[S : @Foundation.ToNSString] UIStoryboardSegue::key_paths_for_values_affec
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
 pub fn[S : @Foundation.ToNSString] UIStoryboardSegue::automatically_notifies_observers_for_key(
   key : S,
@@ -435485,6 +437032,8 @@ pub fn[S : @Foundation.ToNSString] UIStoryboardSegue::automatically_notifies_obs
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
 pub fn UIStoryboardSegue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
@@ -435503,6 +437052,8 @@ pub fn UIStoryboardSegue::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn UIStoryboardSegue::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
@@ -435884,9 +437435,10 @@ pub fn UIStoryboardUnwindSegueSource::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboardpopoversegue/popovercontroller
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::popover_controller(
   self : UIStoryboardPopoverSegue,
 ) -> UIPopoverController {
@@ -435903,9 +437455,10 @@ pub fn UIStoryboardPopoverSegue::popover_controller(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboardsegue/init(identifier:source:destination:performhandler:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::segue_with_identifier(
   identifier : @Foundation.NSString?,
   source~ : UIViewController,
@@ -435953,9 +437506,10 @@ pub fn UIStoryboardPopoverSegue::segue_with_identifier_raw(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uistoryboardsegue/init(identifier:source:destination:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::init_with_identifier(
   self : UIStoryboardPopoverSegue,
   identifier : @Foundation.NSString?,
@@ -435983,9 +437537,10 @@ pub fn UIStoryboardPopoverSegue::init_with_identifier(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -435994,9 +437549,10 @@ pub fn UIStoryboardPopoverSegue::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -436005,9 +437561,10 @@ pub fn UIStoryboardPopoverSegue::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::init(
   self : UIStoryboardPopoverSegue,
 ) -> UIStoryboardPopoverSegue {
@@ -436024,9 +437581,10 @@ pub fn UIStoryboardPopoverSegue::init(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::new() -> UIStoryboardPopoverSegue {
   UIStoryboardPopoverSegue::from_object(
     @Objc2Runtime.nonnull_result(
@@ -436041,9 +437599,10 @@ pub fn UIStoryboardPopoverSegue::new() -> UIStoryboardPopoverSegue {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::alloc() -> UIStoryboardPopoverSegue {
   UIStoryboardPopoverSegue::from_object(
     @Objc2Runtime.nonnull_result(
@@ -436058,9 +437617,10 @@ pub fn UIStoryboardPopoverSegue::alloc() -> UIStoryboardPopoverSegue {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -436072,9 +437632,10 @@ pub fn UIStoryboardPopoverSegue::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -436086,9 +437647,10 @@ pub fn UIStoryboardPopoverSegue::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -436105,9 +437667,10 @@ pub fn UIStoryboardPopoverSegue::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -436117,9 +437680,10 @@ pub fn UIStoryboardPopoverSegue::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -436129,9 +437693,10 @@ pub fn UIStoryboardPopoverSegue::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -436141,9 +437706,10 @@ pub fn UIStoryboardPopoverSegue::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -436152,9 +437718,10 @@ pub fn UIStoryboardPopoverSegue::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -436163,9 +437730,10 @@ pub fn UIStoryboardPopoverSegue::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -436174,9 +437742,10 @@ pub fn UIStoryboardPopoverSegue::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -436190,9 +437759,10 @@ pub fn UIStoryboardPopoverSegue::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -436206,9 +437776,10 @@ pub fn UIStoryboardPopoverSegue::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -436217,9 +437788,10 @@ pub fn UIStoryboardPopoverSegue::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -436229,9 +437801,10 @@ pub fn UIStoryboardPopoverSegue::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -436255,9 +437828,10 @@ pub fn UIStoryboardPopoverSegue::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -436269,9 +437843,10 @@ pub fn UIStoryboardPopoverSegue::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -436280,9 +437855,10 @@ pub fn UIStoryboardPopoverSegue::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -436291,9 +437867,10 @@ pub fn UIStoryboardPopoverSegue::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn[S : @Foundation.ToNSString] UIStoryboardPopoverSegue::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -436313,9 +437890,10 @@ pub fn[S : @Foundation.ToNSString] UIStoryboardPopoverSegue::key_paths_for_value
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn[S : @Foundation.ToNSString] UIStoryboardPopoverSegue::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -436328,9 +437906,10 @@ pub fn[S : @Foundation.ToNSString] UIStoryboardPopoverSegue::automatically_notif
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -436348,9 +437927,10 @@ pub fn UIStoryboardPopoverSegue::class_fallbacks_for_keyed_archiver() -> @Founda
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Access destinationViewController.popoverPresentationController from your segue's performHandler or override of -perform.")
 pub fn UIStoryboardPopoverSegue::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIStoryboardPopoverSegue"),
@@ -438856,9 +440436,10 @@ pub fn UITabBar::set_unselected_item_tint_color(
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitabbar/selectedimagetintcolor
+#deprecated("Apple SDK: iOS 8.0.")
 pub fn UITabBar::selected_image_tint_color(self : UITabBar) -> UIColor? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -438872,9 +440453,10 @@ pub fn UITabBar::selected_image_tint_color(self : UITabBar) -> UIColor? {
 }
 
 ///|
-/// Deprecated: iOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitabbar/selectedimagetintcolor
+#deprecated("Apple SDK: iOS 8.0.")
 pub fn UITabBar::set_selected_image_tint_color(
   self : UITabBar,
   value : UIColor?,
@@ -442848,9 +444430,10 @@ pub fn UITabBarItem::set_badge_value(
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0. Use initWithTitle:image:selectedImage: or the image and selectedImage properties along with UIImageRenderingModeAlwaysOriginal.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitabbaritem/setfinishedselectedimage:withfinishedunselectedimage:
+#deprecated("Apple SDK: iOS 7.0. Use initWithTitle:image:selectedImage: or the image and selectedImage properties along with UIImageRenderingModeAlwaysOriginal.")
 pub fn UITabBarItem::set_finished_selected_image(
   self : UITabBarItem,
   selected_image? : UIImage,
@@ -442878,9 +444461,10 @@ pub fn UITabBarItem::set_finished_selected_image(
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitabbaritem/finishedselectedimage
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UITabBarItem::finished_selected_image(self : UITabBarItem) -> UIImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -442894,9 +444478,10 @@ pub fn UITabBarItem::finished_selected_image(self : UITabBarItem) -> UIImage? {
 }
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uitabbaritem/finishedunselectedimage
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn UITabBarItem::finished_unselected_image(self : UITabBarItem) -> UIImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -448703,9 +450288,10 @@ pub fn UIFindSession::invalidate_found_results(self : UIFindSession) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uifindsession/allowsreplacement
+#deprecated("Apple SDK: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0.")
 pub fn UIFindSession::allows_replacement(self : UIFindSession) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -456143,9 +457729,10 @@ pub fn UIVideoEditorController::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/delegate
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::delegate(self : UIWebView) -> UIWebViewDelegate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -456159,9 +457746,10 @@ pub fn UIWebView::delegate(self : UIWebView) -> UIWebViewDelegate? {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/delegate
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_delegate(
   self : UIWebView,
   value : UIWebViewDelegate?,
@@ -456179,6 +457767,8 @@ pub fn UIWebView::set_delegate(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/scrollview
 pub fn UIWebView::scroll_view(self : UIWebView) -> UIScrollView {
   UIScrollView::from_object(
@@ -456194,9 +457784,10 @@ pub fn UIWebView::scroll_view(self : UIWebView) -> UIScrollView {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/loadrequest(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::load_request(
   self : UIWebView,
   request : @Foundation.NSURLRequest,
@@ -456209,9 +457800,10 @@ pub fn UIWebView::load_request(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/loadhtmlstring(_:baseurl:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn[S : @Foundation.ToNSString] UIWebView::load_html_string(
   self : UIWebView,
   string : S,
@@ -456232,9 +457824,10 @@ pub fn[S : @Foundation.ToNSString] UIWebView::load_html_string(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/load(_:mimetype:textencodingname:baseurl:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UIWebView::load_data(
   self : UIWebView,
   data : @Foundation.NSData,
@@ -456255,9 +457848,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UIWebView::load_
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/request
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::request(self : UIWebView) -> @Foundation.NSURLRequest? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -456271,9 +457865,10 @@ pub fn UIWebView::request(self : UIWebView) -> @Foundation.NSURLRequest? {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/reload()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::reload(self : UIWebView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -456282,9 +457877,10 @@ pub fn UIWebView::reload(self : UIWebView) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/stoploading()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::stop_loading(self : UIWebView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -456293,9 +457889,10 @@ pub fn UIWebView::stop_loading(self : UIWebView) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/goback()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::go_back(self : UIWebView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -456304,9 +457901,10 @@ pub fn UIWebView::go_back(self : UIWebView) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/goforward()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::go_forward(self : UIWebView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -456315,9 +457913,10 @@ pub fn UIWebView::go_forward(self : UIWebView) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/cangoback
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::can_go_back(self : UIWebView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -456326,9 +457925,10 @@ pub fn UIWebView::can_go_back(self : UIWebView) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/cangoforward
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::can_go_forward(self : UIWebView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -456337,9 +457937,10 @@ pub fn UIWebView::can_go_forward(self : UIWebView) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/isloading
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::is_loading(self : UIWebView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -456348,9 +457949,10 @@ pub fn UIWebView::is_loading(self : UIWebView) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/stringbyevaluatingjavascript(from:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn[S : @Foundation.ToNSString] UIWebView::string_by_evaluating_java_script_from_string(
   self : UIWebView,
   script : S,
@@ -456369,9 +457971,10 @@ pub fn[S : @Foundation.ToNSString] UIWebView::string_by_evaluating_java_script_f
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/scalespagetofit
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::scales_page_to_fit(self : UIWebView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -456380,9 +457983,10 @@ pub fn UIWebView::scales_page_to_fit(self : UIWebView) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/scalespagetofit
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_scales_page_to_fit(
   self : UIWebView,
   value : Bool,
@@ -456395,6 +457999,8 @@ pub fn UIWebView::set_scales_page_to_fit(
 }
 
 ///|
+/// Deprecated on iOS 3.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/detectsphonenumbers
 pub fn UIWebView::detects_phone_numbers(self : UIWebView) -> Bool {
   @Objc2Runtime.msg_send_bool(
@@ -456404,6 +458010,8 @@ pub fn UIWebView::detects_phone_numbers(self : UIWebView) -> Bool {
 }
 
 ///|
+/// Deprecated on iOS 3.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/detectsphonenumbers
 pub fn UIWebView::set_detects_phone_numbers(
   self : UIWebView,
@@ -456417,6 +458025,8 @@ pub fn UIWebView::set_detects_phone_numbers(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/datadetectortypes
 pub fn UIWebView::data_detector_types(
   self : UIWebView,
@@ -456430,6 +458040,8 @@ pub fn UIWebView::data_detector_types(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/datadetectortypes
 pub fn UIWebView::set_data_detector_types(
   self : UIWebView,
@@ -456443,6 +458055,8 @@ pub fn UIWebView::set_data_detector_types(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/allowsinlinemediaplayback
 pub fn UIWebView::allows_inline_media_playback(self : UIWebView) -> Bool {
   @Objc2Runtime.msg_send_bool(
@@ -456452,6 +458066,8 @@ pub fn UIWebView::allows_inline_media_playback(self : UIWebView) -> Bool {
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/allowsinlinemediaplayback
 pub fn UIWebView::set_allows_inline_media_playback(
   self : UIWebView,
@@ -456465,6 +458081,8 @@ pub fn UIWebView::set_allows_inline_media_playback(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/mediaplaybackrequiresuseraction
 pub fn UIWebView::media_playback_requires_user_action(self : UIWebView) -> Bool {
   @Objc2Runtime.msg_send_bool(
@@ -456474,6 +458092,8 @@ pub fn UIWebView::media_playback_requires_user_action(self : UIWebView) -> Bool 
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/mediaplaybackrequiresuseraction
 pub fn UIWebView::set_media_playback_requires_user_action(
   self : UIWebView,
@@ -456487,6 +458107,8 @@ pub fn UIWebView::set_media_playback_requires_user_action(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/mediaplaybackallowsairplay
 pub fn UIWebView::media_playback_allows_air_play(self : UIWebView) -> Bool {
   @Objc2Runtime.msg_send_bool(
@@ -456496,6 +458118,8 @@ pub fn UIWebView::media_playback_allows_air_play(self : UIWebView) -> Bool {
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/mediaplaybackallowsairplay
 pub fn UIWebView::set_media_playback_allows_air_play(
   self : UIWebView,
@@ -456509,6 +458133,8 @@ pub fn UIWebView::set_media_playback_allows_air_play(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/suppressesincrementalrendering
 pub fn UIWebView::suppresses_incremental_rendering(self : UIWebView) -> Bool {
   @Objc2Runtime.msg_send_bool(
@@ -456518,6 +458144,8 @@ pub fn UIWebView::suppresses_incremental_rendering(self : UIWebView) -> Bool {
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/suppressesincrementalrendering
 pub fn UIWebView::set_suppresses_incremental_rendering(
   self : UIWebView,
@@ -456531,6 +458159,8 @@ pub fn UIWebView::set_suppresses_incremental_rendering(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/keyboarddisplayrequiresuseraction
 pub fn UIWebView::keyboard_display_requires_user_action(
   self : UIWebView,
@@ -456542,6 +458172,8 @@ pub fn UIWebView::keyboard_display_requires_user_action(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/keyboarddisplayrequiresuseraction
 pub fn UIWebView::set_keyboard_display_requires_user_action(
   self : UIWebView,
@@ -456555,6 +458187,8 @@ pub fn UIWebView::set_keyboard_display_requires_user_action(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/paginationmode-swift.property
 pub fn UIWebView::pagination_mode(self : UIWebView) -> UIWebPaginationMode {
   (
@@ -456567,6 +458201,8 @@ pub fn UIWebView::pagination_mode(self : UIWebView) -> UIWebPaginationMode {
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/paginationmode-swift.property
 pub fn UIWebView::set_pagination_mode(
   self : UIWebView,
@@ -456580,6 +458216,8 @@ pub fn UIWebView::set_pagination_mode(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/paginationbreakingmode-swift.property
 pub fn UIWebView::pagination_breaking_mode(
   self : UIWebView,
@@ -456594,6 +458232,8 @@ pub fn UIWebView::pagination_breaking_mode(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/paginationbreakingmode-swift.property
 pub fn UIWebView::set_pagination_breaking_mode(
   self : UIWebView,
@@ -456607,6 +458247,8 @@ pub fn UIWebView::set_pagination_breaking_mode(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/pagelength
 pub fn UIWebView::page_length(self : UIWebView) -> Double {
   @Objc2Runtime.msg_send_f64(
@@ -456616,6 +458258,8 @@ pub fn UIWebView::page_length(self : UIWebView) -> Double {
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/pagelength
 pub fn UIWebView::set_page_length(self : UIWebView, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
@@ -456626,6 +458270,8 @@ pub fn UIWebView::set_page_length(self : UIWebView, value : Double) -> Unit {
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/gapbetweenpages
 pub fn UIWebView::gap_between_pages(self : UIWebView) -> Double {
   @Objc2Runtime.msg_send_f64(
@@ -456635,6 +458281,8 @@ pub fn UIWebView::gap_between_pages(self : UIWebView) -> Double {
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/gapbetweenpages
 pub fn UIWebView::set_gap_between_pages(
   self : UIWebView,
@@ -456648,6 +458296,8 @@ pub fn UIWebView::set_gap_between_pages(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/pagecount
 pub fn UIWebView::page_count(self : UIWebView) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
@@ -456657,6 +458307,8 @@ pub fn UIWebView::page_count(self : UIWebView) -> UInt64 {
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/allowspictureinpicturemediaplayback
 pub fn UIWebView::allows_picture_in_picture_media_playback(
   self : UIWebView,
@@ -456668,6 +458320,8 @@ pub fn UIWebView::allows_picture_in_picture_media_playback(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/allowspictureinpicturemediaplayback
 pub fn UIWebView::set_allows_picture_in_picture_media_playback(
   self : UIWebView,
@@ -456681,6 +458335,8 @@ pub fn UIWebView::set_allows_picture_in_picture_media_playback(
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/allowslinkpreview
 pub fn UIWebView::allows_link_preview(self : UIWebView) -> Bool {
   @Objc2Runtime.msg_send_bool(
@@ -456690,6 +458346,8 @@ pub fn UIWebView::allows_link_preview(self : UIWebView) -> Bool {
 }
 
 ///|
+/// Deprecated on iOS 12.0; still current on the other platforms. No longer supported; please adopt WKWebView.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwebview/allowslinkpreview
 pub fn UIWebView::set_allows_link_preview(
   self : UIWebView,
@@ -456703,7 +458361,8 @@ pub fn UIWebView::set_allows_link_preview(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::appearance() -> UIWebView {
   UIWebView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -456718,7 +458377,8 @@ pub fn UIWebView::appearance() -> UIWebView {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::appearance_when_contained_in_instances_of_classes(
   container_types : @Foundation.NSArray,
 ) -> UIWebView {
@@ -456738,7 +458398,8 @@ pub fn UIWebView::appearance_when_contained_in_instances_of_classes(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::appearance_for_trait_collection(
   trait_ : UITraitCollection,
 ) -> UIWebView {
@@ -456756,7 +458417,8 @@ pub fn UIWebView::appearance_for_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::appearance_for_trait_collection_when_contained_in_instances_of_classes(
   trait_ : UITraitCollection,
   container_types : @Foundation.NSArray,
@@ -456778,9 +458440,10 @@ pub fn UIWebView::appearance_for_trait_collection_when_contained_in_instances_of
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::layer_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -456789,9 +458452,10 @@ pub fn UIWebView::layer_class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::init_with_frame(
   self : UIWebView,
   frame : @CoreFoundation.CGRect,
@@ -456813,9 +458477,10 @@ pub fn UIWebView::init_with_frame(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(coder:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::init_with_coder(
   self : UIWebView,
   coder : @Foundation.NSCoder,
@@ -456833,9 +458498,10 @@ pub fn UIWebView::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::init(self : UIWebView) -> UIWebView {
   UIWebView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -456855,9 +458521,10 @@ extern "C" fn uiwebview_userInterfaceLayoutDirectionForSemanticContentAttribute_
 ) -> Int64 = "objc2_UIWebView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::user_interface_layout_direction_for_semantic_content_attribute(
   attribute : UISemanticContentAttribute,
 ) -> UIUserInterfaceLayoutDirection {
@@ -456876,9 +458543,10 @@ extern "C" fn uiwebview_userInterfaceLayoutDirectionForSemanticContentAttribute_
 ) -> Int64 = "objc2_UIWebView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
   semantic_content_attribute : UISemanticContentAttribute,
   layout_direction : UIUserInterfaceLayoutDirection,
@@ -456893,9 +458561,10 @@ pub fn UIWebView::user_interface_layout_direction_for_semantic_content_attribute
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animations_enabled(enabled : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -456905,9 +458574,10 @@ pub fn UIWebView::set_animations_enabled(enabled : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::are_animations_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -456916,9 +458586,10 @@ pub fn UIWebView::are_animations_enabled() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::perform_without_animation(
   actions_without_animation : () -> Unit,
 ) -> Unit {
@@ -456941,9 +458612,10 @@ pub fn UIWebView::perform_without_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::inherited_animation_duration() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -456952,9 +458624,10 @@ pub fn UIWebView::inherited_animation_duration() -> Double {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::animate_with_duration_delay(
   duration : Double,
   delay : Double,
@@ -457001,9 +458674,10 @@ pub fn UIWebView::animate_with_duration_delay_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::animate_with_duration_animations_completion(
   duration : Double,
   animations : () -> Unit,
@@ -457038,9 +458712,10 @@ pub fn UIWebView::animate_with_duration_animations_completion_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::animate_with_duration(
   duration : Double,
   animations~ : () -> Unit,
@@ -457069,9 +458744,10 @@ pub fn UIWebView::animate_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::animate_with_spring_duration(
   duration : Double,
   bounce~ : Double,
@@ -457130,9 +458806,10 @@ pub fn UIWebView::animate_with_spring_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::animate_with_duration_delay_using_spring_with_damping(
   duration : Double,
   delay : Double,
@@ -457191,9 +458868,10 @@ pub fn UIWebView::animate_with_duration_delay_using_spring_with_damping_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::transition_with_view(
   view : UIView,
   duration~ : Double,
@@ -457240,9 +458918,10 @@ pub fn UIWebView::transition_with_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::transition_from_view(
   from_view : UIView,
   to_view~ : UIView,
@@ -457289,9 +458968,10 @@ pub fn UIWebView::transition_from_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::perform_system_animation(
   animation : UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[UIView],
@@ -457343,9 +459023,10 @@ pub fn UIWebView::perform_system_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::modify_animations_with_repeat_count(
   count : Double,
   autoreverses~ : Bool,
@@ -457380,9 +459061,10 @@ pub fn UIWebView::modify_animations_with_repeat_count_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::animate_keyframes_with_duration(
   duration : Double,
   delay~ : Double,
@@ -457429,9 +459111,10 @@ pub fn UIWebView::animate_keyframes_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::add_keyframe_with_relative_start_time(
   frame_start_time : Double,
   relative_duration~ : Double,
@@ -457468,9 +459151,10 @@ pub fn UIWebView::add_keyframe_with_relative_start_time_raw(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457486,9 +459170,10 @@ extern "C" fn uiwebview_beginAnimations_context_(
 ) -> Unit = "objc2_UIWebView_beginAnimations_context_"
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -457505,9 +459190,10 @@ pub fn UIWebView::begin_animations(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457516,9 +459202,10 @@ pub fn UIWebView::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animation_delegate(
   delegate : @Foundation.NSObject?,
 ) -> Unit {
@@ -457539,9 +459226,10 @@ pub fn UIWebView::set_animation_delegate(
 extern "C" fn uiwebview_setAnimationWillStartSelector_(selector : Sel) -> Unit = "objc2_UIWebView_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animation_will_start_selector(selector : Sel?) -> Unit {
   uiwebview_setAnimationWillStartSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -457553,9 +459241,10 @@ pub fn UIWebView::set_animation_will_start_selector(selector : Sel?) -> Unit {
 extern "C" fn uiwebview_setAnimationDidStopSelector_(selector : Sel) -> Unit = "objc2_UIWebView_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
   uiwebview_setAnimationDidStopSelector_(
     selector.unwrap_or(@Objc2Runtime.Sel::null()),
@@ -457566,9 +459255,10 @@ pub fn UIWebView::set_animation_did_stop_selector(selector : Sel?) -> Unit {
 extern "C" fn uiwebview_setAnimationDuration_(duration : Double) -> Unit = "objc2_UIWebView_setAnimationDuration_"
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animation_duration(duration : Double) -> Unit {
   uiwebview_setAnimationDuration_(duration)
 }
@@ -457577,17 +459267,19 @@ pub fn UIWebView::set_animation_duration(duration : Double) -> Unit {
 extern "C" fn uiwebview_setAnimationDelay_(delay : Double) -> Unit = "objc2_UIWebView_setAnimationDelay_"
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animation_delay(delay : Double) -> Unit {
   uiwebview_setAnimationDelay_(delay)
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -457599,9 +459291,10 @@ pub fn UIWebView::set_animation_start_date(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animation_curve(curve : UIViewAnimationCurve) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457614,17 +459307,19 @@ pub fn UIWebView::set_animation_curve(curve : UIViewAnimationCurve) -> Unit {
 extern "C" fn uiwebview_setAnimationRepeatCount_(repeat_count : Double) -> Unit = "objc2_UIWebView_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animation_repeat_count(repeat_count : Double) -> Unit {
   uiwebview_setAnimationRepeatCount_(repeat_count)
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -457636,9 +459331,10 @@ pub fn UIWebView::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -457658,9 +459354,10 @@ extern "C" fn uiwebview_setAnimationTransition_forView_cache_(
 ) -> Unit = "objc2_UIWebView_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_animation_transition(
   transition : UIViewAnimationTransition,
   for_view~ : UIView,
@@ -457675,9 +459372,10 @@ pub fn UIWebView::set_animation_transition(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn[S : @Foundation.ToNSString] UIWebView::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -457690,9 +459388,10 @@ pub fn[S : @Foundation.ToNSString] UIWebView::clear_text_input_context_identifie
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457701,9 +459400,10 @@ pub fn UIWebView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457712,9 +459412,10 @@ pub fn UIWebView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::new() -> UIWebView {
   UIWebView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -457729,9 +459430,10 @@ pub fn UIWebView::new() -> UIWebView {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::alloc() -> UIWebView {
   UIWebView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -457746,9 +459448,10 @@ pub fn UIWebView::alloc() -> UIWebView {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457758,9 +459461,10 @@ pub fn UIWebView::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457770,9 +459474,10 @@ pub fn UIWebView::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -457789,9 +459494,10 @@ pub fn UIWebView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457801,9 +459507,10 @@ pub fn UIWebView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457813,9 +459520,10 @@ pub fn UIWebView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457825,9 +459533,10 @@ pub fn UIWebView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457836,9 +459545,10 @@ pub fn UIWebView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457847,9 +459557,10 @@ pub fn UIWebView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457858,9 +459569,10 @@ pub fn UIWebView::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -457874,9 +459586,10 @@ pub fn UIWebView::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -457890,9 +459603,10 @@ pub fn UIWebView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457901,9 +459615,10 @@ pub fn UIWebView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457913,9 +459628,10 @@ pub fn UIWebView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -457939,9 +459655,10 @@ pub fn UIWebView::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -457953,9 +459670,10 @@ pub fn UIWebView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457964,9 +459682,10 @@ pub fn UIWebView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -457975,9 +459694,10 @@ pub fn UIWebView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn[S : @Foundation.ToNSString] UIWebView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -457997,9 +459717,10 @@ pub fn[S : @Foundation.ToNSString] UIWebView::key_paths_for_values_affecting_val
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn[S : @Foundation.ToNSString] UIWebView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -458012,9 +459733,10 @@ pub fn[S : @Foundation.ToNSString] UIWebView::automatically_notifies_observers_f
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -458032,9 +459754,10 @@ pub fn UIWebView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"UIWebView"),
@@ -458043,9 +459766,10 @@ pub fn UIWebView::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub async fn UIWebView::animate_with_duration_delay_options_animations_async(
   duration : Double,
   delay : Double,
@@ -458065,9 +459789,10 @@ pub async fn UIWebView::animate_with_duration_delay_options_animations_async(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub async fn UIWebView::animate_with_duration_animations_async(
   duration : Double,
   animations : () -> Unit,
@@ -458083,9 +459808,10 @@ pub async fn UIWebView::animate_with_duration_animations_async(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub async fn UIWebView::animate_with_spring_duration_async(
   duration : Double,
   bounce~ : Double,
@@ -458110,9 +459836,10 @@ pub async fn UIWebView::animate_with_spring_duration_async(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub async fn UIWebView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
   duration : Double,
   delay : Double,
@@ -458136,9 +459863,10 @@ pub async fn UIWebView::animate_with_duration_delay_using_spring_with_damping_in
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub async fn UIWebView::transition_with_view_async(
   view : UIView,
   duration~ : Double,
@@ -458158,9 +459886,10 @@ pub async fn UIWebView::transition_with_view_async(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub async fn UIWebView::transition_from_view_async(
   from_view : UIView,
   to_view~ : UIView,
@@ -458180,9 +459909,10 @@ pub async fn UIWebView::transition_from_view_async(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub async fn UIWebView::perform_system_animation_async(
   animation : UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[UIView],
@@ -458204,9 +459934,10 @@ pub async fn UIWebView::perform_system_animation_async(
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0. No longer supported; please adopt WKWebView.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub async fn UIWebView::animate_keyframes_with_duration_async(
   duration : Double,
   delay~ : Double,
@@ -458229,6 +459960,7 @@ pub async fn UIWebView::animate_keyframes_with_duration_async(
 
 ///|
 /// `UIWebView::alloc()` then `UIWebView::init_with_frame`.
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::new_with_frame(frame : @CoreFoundation.CGRect) -> UIWebView {
   UIWebView::init_with_frame(UIWebView::alloc(), frame)
 }
@@ -458237,6 +459969,7 @@ pub fn UIWebView::new_with_frame(frame : @CoreFoundation.CGRect) -> UIWebView {
 
 ///|
 /// `UIWebView::alloc()` then `UIWebView::init_with_coder`.
+#deprecated("Apple SDK: iOS 12.0. No longer supported; please adopt WKWebView.")
 pub fn UIWebView::new_with_coder(coder : @Foundation.NSCoder) -> UIWebView? {
   UIWebView::init_with_coder(UIWebView::alloc(), coder)
 }
@@ -458261,7 +459994,10 @@ pub fn UIWindow::init_with_window_scene(
 }
 
 ///|
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use init(windowScene:) instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindow/init(frame:)
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use init(windowScene:) instead.")
 pub fn UIWindow::init_with_frame(
   self : UIWindow,
   frame : @CoreFoundation.CGRect,
@@ -458283,7 +460019,10 @@ pub fn UIWindow::init_with_frame(
 }
 
 ///|
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use init(windowScene:) instead.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindow/init()
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use init(windowScene:) instead.")
 pub fn UIWindow::init(self : UIWindow) -> UIWindow {
   UIWindow::from_object(
     @Objc2Runtime.nonnull_result(
@@ -460021,6 +461760,7 @@ pub fn UIWindow::new_with_window_scene(
 
 ///|
 /// `UIWindow::alloc()` then `UIWindow::init_with_frame`.
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use init(windowScene:) instead.")
 pub fn UIWindow::new_with_frame(frame : @CoreFoundation.CGRect) -> UIWindow {
   UIWindow::init_with_frame(UIWindow::alloc(), frame)
 }
@@ -466563,7 +468303,10 @@ pub fn UINavigationBarAppearance::set_back_indicator_image(
 ///|
 /// The appearance for done-style bar button items
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uinavigationbarappearance/donebuttonappearance
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn UINavigationBarAppearance::done_button_appearance(
   self : UINavigationBarAppearance,
 ) -> UIBarButtonItemAppearance {
@@ -466582,7 +468325,10 @@ pub fn UINavigationBarAppearance::done_button_appearance(
 ///|
 /// The appearance for done-style bar button items
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uinavigationbarappearance/donebuttonappearance
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn UINavigationBarAppearance::set_done_button_appearance(
   self : UINavigationBarAppearance,
   value : UIBarButtonItemAppearance,
@@ -467111,7 +468857,10 @@ pub fn UIToolbarAppearance::set_prominent_button_appearance(
 ///|
 /// The appearance for done-style bar button items
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uitoolbarappearance/donebuttonappearance
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn UIToolbarAppearance::done_button_appearance(
   self : UIToolbarAppearance,
 ) -> UIBarButtonItemAppearance {
@@ -467130,7 +468879,10 @@ pub fn UIToolbarAppearance::done_button_appearance(
 ///|
 /// The appearance for done-style bar button items
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uitoolbarappearance/donebuttonappearance
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0.")
 pub fn UIToolbarAppearance::set_done_button_appearance(
   self : UIToolbarAppearance,
   value : UIBarButtonItemAppearance,
@@ -501801,7 +503553,10 @@ pub fn UIWindowSceneProminentPlacement::class_for_keyed_unarchiver() -> Class {
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscenereplaceplacement-c.class/placementtoreplacescenesession:
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::placement_to_replace_scene_session(
   scene_session : UISceneSession,
 ) -> UIWindowSceneReplacePlacement raise @Objc2Runtime.CocoaError {
@@ -501825,7 +503580,10 @@ pub fn UIWindowSceneReplacePlacement::placement_to_replace_scene_session(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::load() -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::load", 0, 0, 0, 0, 20000, 0,
@@ -501839,7 +503597,10 @@ pub fn UIWindowSceneReplacePlacement::load() -> Unit raise @Objc2Runtime.CocoaEr
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::initialize() -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::initialize", 0, 0, 0, 0, 20000, 0,
@@ -501853,7 +503614,10 @@ pub fn UIWindowSceneReplacePlacement::initialize() -> Unit raise @Objc2Runtime.C
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::init(
   self : UIWindowSceneReplacePlacement,
 ) -> UIWindowSceneReplacePlacement raise @Objc2Runtime.CocoaError {
@@ -501875,7 +503639,10 @@ pub fn UIWindowSceneReplacePlacement::init(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::new() -> UIWindowSceneReplacePlacement raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::new", 0, 0, 0, 0, 20000, 0,
@@ -501895,7 +503662,10 @@ pub fn UIWindowSceneReplacePlacement::new() -> UIWindowSceneReplacePlacement rai
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::alloc() -> UIWindowSceneReplacePlacement raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::alloc", 0, 0, 0, 0, 20000, 0,
@@ -501915,7 +503685,10 @@ pub fn UIWindowSceneReplacePlacement::alloc() -> UIWindowSceneReplacePlacement r
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -501933,7 +503706,10 @@ pub fn UIWindowSceneReplacePlacement::instances_respond_to_selector(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -501950,7 +503726,10 @@ pub fn UIWindowSceneReplacePlacement::conforms_to_protocol(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
@@ -501973,7 +503752,10 @@ pub fn UIWindowSceneReplacePlacement::instance_method_signature_for_selector(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::is_subclass_of_class(
   a_class : Class,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -501990,7 +503772,10 @@ pub fn UIWindowSceneReplacePlacement::is_subclass_of_class(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::resolve_class_method(
   sel : Sel,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -502007,7 +503792,10 @@ pub fn UIWindowSceneReplacePlacement::resolve_class_method(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::resolve_instance_method(
   sel : Sel,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -502025,7 +503813,10 @@ pub fn UIWindowSceneReplacePlacement::resolve_instance_method(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::hash", 0, 0, 0, 0, 20000, 0,
@@ -502039,7 +503830,10 @@ pub fn UIWindowSceneReplacePlacement::hash() -> UInt64 raise @Objc2Runtime.Cocoa
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::superclass() -> Class raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::superclass", 0, 0, 0, 0, 20000, 0,
@@ -502053,7 +503847,10 @@ pub fn UIWindowSceneReplacePlacement::superclass() -> Class raise @Objc2Runtime.
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::class() -> Class raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::class", 0, 0, 0, 0, 20000, 0,
@@ -502067,7 +503864,10 @@ pub fn UIWindowSceneReplacePlacement::class() -> Class raise @Objc2Runtime.Cocoa
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
     @Objc2Runtime.require_os(
@@ -502088,7 +503888,10 @@ pub fn UIWindowSceneReplacePlacement::description() -> String? raise @Objc2Runti
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
     @Objc2Runtime.require_os(
@@ -502109,7 +503912,10 @@ pub fn UIWindowSceneReplacePlacement::debug_description() -> String? raise @Objc
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::version() -> Int64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::version", 0, 0, 0, 0, 20000, 0,
@@ -502123,7 +503929,10 @@ pub fn UIWindowSceneReplacePlacement::version() -> Int64 raise @Objc2Runtime.Coc
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::set_version(
   a_version : Int64,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -502140,7 +503949,10 @@ pub fn UIWindowSceneReplacePlacement::set_version(
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -502170,7 +503982,10 @@ pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_targ
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -502188,7 +504003,10 @@ pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_targ
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::access_instance_variables_directly", 0, 0, 0,
@@ -502203,7 +504021,10 @@ pub fn UIWindowSceneReplacePlacement::access_instance_variables_directly() -> Bo
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::use_stored_accessor", 0, 0, 0, 0, 20000, 0,
@@ -502217,7 +504038,10 @@ pub fn UIWindowSceneReplacePlacement::use_stored_accessor() -> Bool raise @Objc2
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn[S : @Foundation.ToNSString] UIWindowSceneReplacePlacement::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
@@ -502245,7 +504069,10 @@ pub fn[S : @Foundation.ToNSString] UIWindowSceneReplacePlacement::key_paths_for_
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn[S : @Foundation.ToNSString] UIWindowSceneReplacePlacement::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -502264,7 +504091,10 @@ pub fn[S : @Foundation.ToNSString] UIWindowSceneReplacePlacement::automatically_
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] raise @Objc2Runtime.CocoaError {
@@ -502290,7 +504120,10 @@ pub fn UIWindowSceneReplacePlacement::class_fallbacks_for_keyed_archiver() -> @F
 ///|
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: visionOS 2.0. UIWindowSceneReplacePlacement has been replaced with UIWindowScenePushPlacement.")
 pub fn UIWindowSceneReplacePlacement::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "UIWindowSceneReplacePlacement::class_for_keyed_unarchiver", 0, 0, 0, 0, 20000,
@@ -516330,9 +518163,10 @@ pub fn UIEventAttributionView::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Place use .placement with an appropriate UIWindowScenePlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscene/activationrequestoptions/preferredpresentationstyle
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Place use .placement with an appropriate UIWindowScenePlacement.")
 pub fn UIWindowSceneActivationRequestOptions::preferred_presentation_style(
   self : UIWindowSceneActivationRequestOptions,
 ) -> UIWindowScenePresentationStyle {
@@ -516346,9 +518180,10 @@ pub fn UIWindowSceneActivationRequestOptions::preferred_presentation_style(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, visionOS 1.0. Place use .placement with an appropriate UIWindowScenePlacement.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiwindowscene/activationrequestoptions/preferredpresentationstyle
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, visionOS 1.0. Place use .placement with an appropriate UIWindowScenePlacement.")
 pub fn UIWindowSceneActivationRequestOptions::set_preferred_presentation_style(
   self : UIWindowSceneActivationRequestOptions,
   value : UIWindowScenePresentationStyle,
@@ -550657,9 +552492,10 @@ pub fn UIMessageConversationContext::class_for_keyed_unarchiver() -> Class raise
 /// Parameters:
 /// - `allowedContentTypes`: The document types that the user should be able to open. If nil, the types specified via the CFBundleDocumentTypes key in the application plist will be used instead.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentbrowserviewcontroller/init(foropeningfileswithcontenttypes:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0.")
 pub fn UIDocumentBrowserViewController::init_for_opening_files_with_content_types(
   self : UIDocumentBrowserViewController,
   allowed_content_types? : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -550828,9 +552664,10 @@ pub fn UIDocumentBrowserViewController::set_allows_picking_multiple_items(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. allowedContentTypes is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentbrowserviewcontroller/allowedcontenttypes
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. allowedContentTypes is no longer supported.")
 pub fn UIDocumentBrowserViewController::allowed_content_types(
   self : UIDocumentBrowserViewController,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -550853,9 +552690,10 @@ pub fn UIDocumentBrowserViewController::allowed_content_types(
 /// Can be defined via the 'UIDocumentBrowserRecentDocumentContentTypes' key in the app Info.plist.
 /// Note that the recentDocumentsContentTypes must be a subset conforming to the types declared in allowedContentTypes.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentbrowserviewcontroller/recentdocumentscontenttypes
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0.")
 pub fn UIDocumentBrowserViewController::recent_documents_content_types(
   self : UIDocumentBrowserViewController,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -551178,9 +553016,10 @@ pub fn UIDocumentBrowserViewController::transition_controller_for_document_at_ur
 }
 
 ///|
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uidocumentbrowserviewcontroller/transitioncontroller(fordocumenturl:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn UIDocumentBrowserViewController::transition_controller_for_document_url(
   self : UIDocumentBrowserViewController,
   document_url : @Foundation.NSURL,
@@ -551773,6 +553612,7 @@ pub async fn[S : @Foundation.ToNSString] UIDocumentBrowserViewController::rename
 
 ///|
 /// `UIDocumentBrowserViewController::alloc()` then `UIDocumentBrowserViewController::init_for_opening_files_with_content_types`.
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0.")
 pub fn UIDocumentBrowserViewController::new_for_opening_files_with_content_types(
   allowed_content_types? : @Foundation.NSArrayOf[@Foundation.NSString],
 ) -> UIDocumentBrowserViewController {
@@ -554354,6 +556194,8 @@ pub fn UIActivityViewController::init_with_activity_items(
 }
 
 ///|
+/// Deprecated on iOS 8.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactivityviewcontroller/completionhandler-swift.property
 pub fn UIActivityViewController::completion_handler(
   self : UIActivityViewController,
@@ -554365,6 +556207,8 @@ pub fn UIActivityViewController::completion_handler(
 }
 
 ///|
+/// Deprecated on iOS 8.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiactivityviewcontroller/completionhandler-swift.property
 pub fn UIActivityViewController::set(
   self : UIActivityViewController,
@@ -556783,9 +558627,10 @@ pub fn UIPrintFormatter::set_maximum_content_width(
 }
 
 ///|
-/// Deprecated: iOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiprintformatter/contentinsets
+#deprecated("Apple SDK: iOS 10.0, visionOS 1.0.")
 pub fn UIPrintFormatter::content_insets(
   self : UIPrintFormatter,
 ) -> UIEdgeInsets {
@@ -556799,9 +558644,10 @@ pub fn UIPrintFormatter::content_insets(
 }
 
 ///|
-/// Deprecated: iOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiprintformatter/contentinsets
+#deprecated("Apple SDK: iOS 10.0, visionOS 1.0.")
 pub fn UIPrintFormatter::set_content_insets(
   self : UIPrintFormatter,
   value : UIEdgeInsets,
@@ -559208,9 +561054,10 @@ pub fn UIPrintInteractionController::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, visionOS 1.0. Pages can be removed from the print preview, so page range is always shown.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiprintinteractioncontroller/showspagerange
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, visionOS 1.0. Pages can be removed from the print preview, so page range is always shown.")
 pub fn UIPrintInteractionController::shows_page_range(
   self : UIPrintInteractionController,
 ) -> Bool {
@@ -559221,9 +561068,10 @@ pub fn UIPrintInteractionController::shows_page_range(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, visionOS 1.0. Pages can be removed from the print preview, so page range is always shown.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiprintinteractioncontroller/showspagerange
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, visionOS 1.0. Pages can be removed from the print preview, so page range is always shown.")
 pub fn UIPrintInteractionController::set_shows_page_range(
   self : UIPrintInteractionController,
   value : Bool,
@@ -562084,6 +563932,8 @@ extern "C" fn nsattributedstring_initWithFileURL_options_documentAttributes_erro
 ) -> NullableObject = "objc2_NSAttributedString_UIKit_initWithFileURL_options_documentAttributes_error_"
 
 ///|
+/// Deprecated (SDK): iOS 9.0, watchOS 2.0.
+#deprecated("Apple SDK: iOS 9.0, watchOS 2.0.")
 pub fn ns_attributed_string_init_with_file_url_options_document_attributes_error(
   objc2_self : @Foundation.NSAttributedString,
   url : @Foundation.NSURL,
@@ -562307,6 +564157,8 @@ extern "C" fn nsmutableattributedstring_readFromFileURL_options_documentAttribut
 ) -> Bool = "objc2_NSMutableAttributedString_UIKit_readFromFileURL_options_documentAttributes_error_"
 
 ///|
+/// Deprecated (SDK): iOS 9.0, watchOS 2.0.
+#deprecated("Apple SDK: iOS 9.0, watchOS 2.0.")
 pub fn ns_mutable_attributed_string_read_from_file_url_options_document_attributes_error(
   objc2_self : @Foundation.NSMutableAttributedString,
   url : @Foundation.NSURL,
@@ -562510,7 +564362,8 @@ extern "C" fn nsstring_sizeWithFont__pack(
 ) -> Double = "objc2_NSString_UIKit_sizeWithFont__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_size_with_font(
   objc2_self : S,
   font : UIFont,
@@ -562535,7 +564388,8 @@ extern "C" fn nsstring_sizeWithFont_forWidth_lineBreakMode__pack(
 ) -> Double = "objc2_NSString_UIKit_sizeWithFont_forWidth_lineBreakMode__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_size_with_font_for_width_line_break_mode(
   objc2_self : S,
   font : UIFont,
@@ -562564,7 +564418,8 @@ extern "C" fn nsstring_drawAtPoint_withFont__pack(
 ) -> Double = "objc2_NSString_UIKit_drawAtPoint_withFont__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_at_point_with_font(
   objc2_self : S,
   point : @CoreFoundation.CGPoint,
@@ -562594,7 +564449,8 @@ extern "C" fn nsstring_drawAtPoint_forWidth_withFont_lineBreakMode__pack(
 ) -> Double = "objc2_NSString_UIKit_drawAtPoint_forWidth_withFont_lineBreakMode__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_at_point_for_width_with_font_line_break_mode(
   objc2_self : S,
   point : @CoreFoundation.CGPoint,
@@ -562626,7 +564482,8 @@ extern "C" fn nsstring_sizeWithFont_constrainedToSize__pack(
 ) -> Double = "objc2_NSString_UIKit_sizeWithFont_constrainedToSize__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_size_with_font_constrained_to_size(
   objc2_self : S,
   font : UIFont,
@@ -562655,7 +564512,8 @@ extern "C" fn nsstring_sizeWithFont_constrainedToSize_lineBreakMode__pack(
 ) -> Double = "objc2_NSString_UIKit_sizeWithFont_constrainedToSize_lineBreakMode__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_size_with_font_constrained_to_size_line_break_mode(
   objc2_self : S,
   font : UIFont,
@@ -562687,7 +564545,8 @@ extern "C" fn nsstring_drawInRect_withFont__pack(
 ) -> Double = "objc2_NSString_UIKit_drawInRect_withFont__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_in_rect_with_font(
   objc2_self : S,
   rect : @CoreFoundation.CGRect,
@@ -562720,7 +564579,8 @@ extern "C" fn nsstring_drawInRect_withFont_lineBreakMode__pack(
 ) -> Double = "objc2_NSString_UIKit_drawInRect_withFont_lineBreakMode__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_in_rect_with_font_line_break_mode(
   objc2_self : S,
   rect : @CoreFoundation.CGRect,
@@ -562756,7 +564616,8 @@ extern "C" fn nsstring_drawInRect_withFont_lineBreakMode_alignment__pack(
 ) -> Double = "objc2_NSString_UIKit_drawInRect_withFont_lineBreakMode_alignment__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_in_rect_with_font_line_break_mode_alignment(
   objc2_self : S,
   rect : @CoreFoundation.CGRect,
@@ -562792,7 +564653,8 @@ extern "C" fn nsstring_sizeWithFont_minFontSize_actualFontSize_forWidth_lineBrea
 ) -> Double = "objc2_NSString_UIKit_sizeWithFont_minFontSize_actualFontSize_forWidth_lineBreakMode__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_size_with_font_min_font_size_actual_font_size_for_width_line_break_mode(
   objc2_self : S,
   font : UIFont,
@@ -562829,7 +564691,8 @@ extern "C" fn nsstring_drawAtPoint_forWidth_withFont_fontSize_lineBreakMode_base
 ) -> Double = "objc2_NSString_UIKit_drawAtPoint_forWidth_withFont_fontSize_lineBreakMode_baselineAdjustment__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_at_point_for_width_with_font_font_size_line_break_mode_baseline_adjustment(
   objc2_self : S,
   point : @CoreFoundation.CGPoint,
@@ -562870,7 +564733,8 @@ extern "C" fn nsstring_drawAtPoint_forWidth_withFont_minFontSize_actualFontSize_
 ) -> Double = "objc2_NSString_UIKit_drawAtPoint_forWidth_withFont_minFontSize_actualFontSize_lineBreakMode_baselineAdjustment__pack"
 
 ///|
-/// Deprecated: iOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0.
+#deprecated("Apple SDK: iOS 7.0.")
 pub fn[S : @Foundation.ToNSString] ns_string_draw_at_point_for_width_with_font_min_font_size_actual_font_size_line_break_mode_baseline_adjustment(
   objc2_self : S,
   point : @CoreFoundation.CGPoint,
@@ -566306,6 +568170,8 @@ pub fn ns_object_set_accessibility_text_input_responder_block_raw(
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/awakefromnib()
 pub fn ns_object_awake_from_nib(objc2_self : @Foundation.NSObject) -> Unit {
   @Objc2Runtime.msg_send_void(
@@ -566315,6 +568181,8 @@ pub fn ns_object_awake_from_nib(objc2_self : @Foundation.NSObject) -> Unit {
 }
 
 ///|
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/prepareforinterfacebuilder()
 pub fn ns_object_prepare_for_interface_builder(
   objc2_self : @Foundation.NSObject,
@@ -566422,7 +568290,7 @@ pub fn ns_index_path_item(objc2_self : @Foundation.NSIndexPath) -> Int64 {
 }
 
 ///|
-/// Deprecated: visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on visionOS 1.0; still current on the other platforms. Loading Interface Builder products will not be supported in a future version of visionOS.
 pub fn[S : @Foundation.ToNSString] ns_bundle_load_nib_named_owner_options(
   objc2_self : @Foundation.NSBundle,
   name : S,
@@ -606723,7 +608591,10 @@ pub fn ui_accessibility_bold_text_status_did_change_notification() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): iOS 26.1, tvOS 26.1, visionOS 26.1.
+///
 /// Docs: https://developer.apple.com/documentation/uikit/uiaccessibility/buttonshapesenabled
+#deprecated("Apple SDK: iOS 26.1, tvOS 26.1, visionOS 26.1.")
 pub extern "C" fn ui_accessibility_button_shapes_enabled() -> Bool = "objc2_UIAccessibilityButtonShapesEnabled"
 
 ///|

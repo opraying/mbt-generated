@@ -3370,9 +3370,10 @@ extern "C" fn iobluetoothservicebrowsercontroller_browseDevices_options_(
 /// This method allocates and runs the browser window as a modal window waiting for the user to either select a
 ///                        service, or cancel the browser window.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/browsedevices:options:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn IOBluetoothServiceBrowserController::browse_devices(
   out_record : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord],
   options~ : IOBluetoothServiceBrowserControllerOptions,
@@ -3414,9 +3415,10 @@ extern "C" fn iobluetoothservicebrowsercontroller_browseDevicesAsSheetForWindow_
 ///
 /// This method will allocate and run the IOBluetoothServiceBrowserController browser window as a sheet for a window.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/browsedevicesassheetforwindow:options:window:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn IOBluetoothServiceBrowserController::browse_devices_as_sheet_for_window(
   out_record : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord],
   options~ : IOBluetoothServiceBrowserControllerOptions,
@@ -3505,9 +3507,10 @@ extern "C" fn iobluetoothservicebrowsercontroller_discover_(
 ///
 /// This method will run the IOBluetoothServiceBrowserController browser window modally.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/discover:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn IOBluetoothServiceBrowserController::discover(
   self : IOBluetoothServiceBrowserController,
   out_record : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord],
@@ -3549,9 +3552,10 @@ extern "C" fn iobluetoothservicebrowsercontroller_discoverAsSheetForWindow_withR
 ///
 /// This method will run the IOBluetoothServiceBrowserController browser window as a sheet for the window passed to it in sheetWindow.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/discoverassheetforwindow:withrecord:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn IOBluetoothServiceBrowserController::discover_as_sheet_for_window(
   self : IOBluetoothServiceBrowserController,
   sheet_window : @AppKit.NSWindow,
@@ -3601,9 +3605,10 @@ extern "C" fn iobluetoothservicebrowsercontroller_discoverWithDeviceAttributes_s
 ///
 /// This method will run the IOBluetoothServiceBrowserController browser window as a sheet for the window passed to it in sheetWindow.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothservicebrowsercontroller/discoverwithdeviceattributes:servicelist:servicerecord:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn IOBluetoothServiceBrowserController::discover_with_device_attributes(
   self : IOBluetoothServiceBrowserController,
   device_attributes : @Objc2Runtime.Ptr,
@@ -5660,9 +5665,10 @@ pub fn IOBluetoothPasskeyDisplay::reset_passkey_indicator(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/setupuifordevice:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn IOBluetoothPasskeyDisplay::setup_ui_for_device(
   self : IOBluetoothPasskeyDisplay,
   device : @IOBluetooth.IOBluetoothDevice,
@@ -5675,9 +5681,10 @@ pub fn IOBluetoothPasskeyDisplay::setup_ui_for_device(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/setupuiforsspdevice:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn IOBluetoothPasskeyDisplay::setup_ui_for_ssp_device(
   self : IOBluetoothPasskeyDisplay,
   device : @IOBluetooth.IOBluetoothDevice,
@@ -5690,9 +5697,10 @@ pub fn IOBluetoothPasskeyDisplay::setup_ui_for_ssp_device(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/setpasskeystring:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey_string(
   self : IOBluetoothPasskeyDisplay,
   in_string : S,
@@ -5706,9 +5714,10 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey_string
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/setpasskeyindicatorenabled:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn IOBluetoothPasskeyDisplay::set_passkey_indicator_enabled(
   self : IOBluetoothPasskeyDisplay,
   in_enabled : Bool,
@@ -5721,9 +5730,10 @@ pub fn IOBluetoothPasskeyDisplay::set_passkey_indicator_enabled(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetoothui/iobluetoothpasskeydisplay/resetall
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn IOBluetoothPasskeyDisplay::reset_all(
   self : IOBluetoothPasskeyDisplay,
 ) -> Unit {

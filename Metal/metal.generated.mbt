@@ -9594,6 +9594,8 @@ pub impl @Foundation.IsNSObject for MTLTensorReferenceType with fn as_nsobject(
 ///|
 /// MTLArgument
 ///
+/// Deprecated in the SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument
 pub struct MTLArgument(Object)
 
@@ -29491,6 +29493,8 @@ pub fn MTLBuffer::contents(self : MTLBuffer) -> @Objc2Runtime.Ptr {
 /// Parameters:
 /// - `range`: The range of bytes that have been modified.
 ///
+/// Deprecated on macOS 27.0; still current on the other platforms. Managed storage has no effect on Apple Silicon, use Shared storage instead.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlbuffer/didmodifyrange:
 pub fn MTLBuffer::did_modify_range(
   self : MTLBuffer,
@@ -29616,7 +29620,10 @@ pub fn MTLBuffer::remove_all_debug_markers(self : MTLBuffer) -> Unit {
 ///|
 /// For Metal buffer objects that are remote views, this returns the buffer associated with the storage on the originating device.
 ///
+/// Deprecated (SDK): macOS 27.0. Not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlbuffer/remotestoragebuffer
+#deprecated("Apple SDK: macOS 27.0. Not applicable on Apple Silicon.")
 pub fn MTLBuffer::remote_storage_buffer(self : MTLBuffer) -> MTLBuffer? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -29633,7 +29640,10 @@ pub fn MTLBuffer::remote_storage_buffer(self : MTLBuffer) -> MTLBuffer? {
 /// On Metal devices that support peer to peer transfers, this method is used to create a remote buffer view on another device
 /// within the peer group.  The receiver must use MTLStorageModePrivate or be backed by an IOSurface.
 ///
+/// Deprecated (SDK): macOS 27.0. Not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlbuffer/makeremotebufferview(_:)
+#deprecated("Apple SDK: macOS 27.0. Not applicable on Apple Silicon.")
 pub fn MTLBuffer::new_remote_buffer_view_for_device(
   self : MTLBuffer,
   device : MTLDevice,
@@ -29873,9 +29883,10 @@ pub fn MTLBuffer::on_sparse_buffer_tier(
 ///|
 /// The resource this texture was created from. It may be a texture or a buffer. If this texture is not reusing storage of another MTLResource, then nil is returned.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0. Use parentTexture or buffer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtltexture/rootresource
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0. Use parentTexture or buffer instead.")
 pub fn MTLTexture::root_resource(self : MTLTexture) -> MTLResource? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -30488,7 +30499,10 @@ pub fn MTLTexture::new_texture_view_with_descriptor(
 ///|
 /// For Metal texture objects that are remote views, this returns the texture associated with the storage on the originating device.
 ///
+/// Deprecated (SDK): macOS 27.0. Not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtltexture/remotestoragetexture
+#deprecated("Apple SDK: macOS 27.0. Not applicable on Apple Silicon.")
 pub fn MTLTexture::remote_storage_texture(self : MTLTexture) -> MTLTexture? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -30505,7 +30519,10 @@ pub fn MTLTexture::remote_storage_texture(self : MTLTexture) -> MTLTexture? {
 /// On Metal devices that support peer to peer transfers, this method is used to create a remote texture view on another device
 /// within the peer group.  The receiver must use MTLStorageModePrivate or be backed by an IOSurface.
 ///
+/// Deprecated (SDK): macOS 27.0. Not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtltexture/makeremotetextureview(_:)
+#deprecated("Apple SDK: macOS 27.0. Not applicable on Apple Silicon.")
 pub fn MTLTexture::new_remote_texture_view_for_device(
   self : MTLTexture,
   device : MTLDevice,
@@ -32238,9 +32255,10 @@ extern "C" fn mtlfunction_newArgumentEncoderWithBufferIndex_reflection_(
 ///|
 /// Creates an argument encoder which will encode arguments matching the layout of the argument buffer at the given bind point index.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use MTLDevice's newArgumentEncoderWithBufferBinding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlfunction/makeargumentencoder(bufferindex:reflection:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use MTLDevice's newArgumentEncoderWithBufferBinding: instead.")
 pub fn MTLFunction::new_argument_encoder_with_buffer_index_reflection(
   self : MTLFunction,
   buffer_index : UInt64,
@@ -35169,6 +35187,8 @@ pub fn MTLDevice::max_threads_per_threadgroup(self : MTLDevice) -> MTLSize {
 ///|
 /// On systems that support automatic graphics switching, this will return YES for the the low power device.
 ///
+/// Deprecated on macOS 27.0; still current on the other platforms. Not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/islowpower
 pub fn MTLDevice::is_low_power(self : MTLDevice) -> Bool {
   @Objc2Runtime.msg_send_bool(
@@ -35179,6 +35199,8 @@ pub fn MTLDevice::is_low_power(self : MTLDevice) -> Bool {
 
 ///|
 /// On systems that include more that one GPU, this will return YES for any device that does not support any displays.  Only available on Mac OS X.
+///
+/// Deprecated on macOS 27.0; still current on the other platforms. Not applicable on Apple Silicon.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/isheadless
 pub fn MTLDevice::is_headless(self : MTLDevice) -> Bool {
@@ -35193,6 +35215,8 @@ pub fn MTLDevice::is_headless(self : MTLDevice) -> Bool {
 ///
 /// If a GPU is is removed without warning, APIs may fail even with good input, even before a notification can get posted informing
 /// the application that the device has been removed.
+///
+/// Deprecated on macOS 27.0; still current on the other platforms. Not applicable on Apple Silicon.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/isremovable
 pub fn MTLDevice::is_removable(self : MTLDevice) -> Bool {
@@ -35237,7 +35261,10 @@ pub fn MTLDevice::recommended_max_working_set_size(self : MTLDevice) -> UInt64 {
 /// The returned value indicates if the GPU is built into the computer, inserted into
 /// a slot internal to the computer, or external to the computer. Otherwise it is Unspecified
 ///
+/// Deprecated (SDK): macOS 27.0. Not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/location
+#deprecated("Apple SDK: macOS 27.0. Not applicable on Apple Silicon.")
 pub fn MTLDevice::location(self : MTLDevice) -> MTLDeviceLocation {
   (
     @Objc2Runtime.enum_from_i64(
@@ -35256,7 +35283,10 @@ pub fn MTLDevice::location(self : MTLDevice) -> MTLDeviceLocation {
 ///  the same location and locationNumber; e.g.: A PCI card with multiple GPUs, or an eGPU
 /// daisy-chained off of another eGPU attached to a host Thunderbolt port.
 ///
+/// Deprecated (SDK): macOS 27.0. Not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/locationnumber
+#deprecated("Apple SDK: macOS 27.0. Not applicable on Apple Silicon.")
 pub fn MTLDevice::location_number(self : MTLDevice) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -35271,7 +35301,10 @@ pub fn MTLDevice::location_number(self : MTLDevice) -> UInt64 {
 ///  from host memory to the GPU's VRAM. This is derived from the raw data clock rate and as
 /// such may not be reachable under real-world conditions. For Built-in GPUs this value is 0.
 ///
+/// Deprecated (SDK): macOS 27.0. Not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/maxtransferrate
+#deprecated("Apple SDK: macOS 27.0. Not applicable on Apple Silicon.")
 pub fn MTLDevice::max_transfer_rate(self : MTLDevice) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -35281,6 +35314,8 @@ pub fn MTLDevice::max_transfer_rate(self : MTLDevice) -> UInt64 {
 
 ///|
 /// If YES, device supports MTLPixelFormatDepth24Unorm_Stencil8.
+///
+/// Deprecated on macOS 27.0; still current on the other platforms. Never supported on Apple Silicon.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/isdepth24stencil8pixelformatsupported
 pub fn MTLDevice::is_depth24_stencil8_pixel_format_supported(
@@ -35409,7 +35444,8 @@ pub fn MTLDevice::supports_pull_model_interpolation(self : MTLDevice) -> Bool {
 ///
 /// Returns: BOOL value. If YES, the device barycentric coordinates
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, visionOS 1.0.")
 pub fn MTLDevice::are_barycentric_coords_supported(self : MTLDevice) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -35913,9 +35949,10 @@ pub fn MTLDevice::new_default_library_with_bundle(
 ///|
 /// Load a MTLLibrary from a metallib file.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use -newLibraryWithURL:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/makelibrary(filepath:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use -newLibraryWithURL:error: instead.")
 pub fn[S : @Foundation.ToNSString] MTLDevice::new_library_with_file(
   self : MTLDevice,
   filepath : S,
@@ -36517,9 +36554,10 @@ pub fn MTLDevice::new_fence(self : MTLDevice) -> MTLFence? {
 ///|
 /// Returns TRUE if the feature set is supported by this MTLDevice.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use supportsFamily instead.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/supportsfeatureset(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use supportsFamily instead.")
 pub fn MTLDevice::supports_feature_set(
   self : MTLDevice,
   feature_set : MTLFeatureSet,
@@ -36981,7 +37019,10 @@ pub fn MTLDevice::new_shared_event_with_handle(
 /// If a device supports peer to peer transfers with another device (or devices), this property will return
 /// a unique 64-bit identifier associated with all devices in the same peer group.
 ///
+/// Deprecated (SDK): macOS 27.0. Not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/peergroupid
+#deprecated("Apple SDK: macOS 27.0. Not applicable on Apple Silicon.")
 pub fn MTLDevice::peer_group_id(self : MTLDevice) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -36993,7 +37034,10 @@ pub fn MTLDevice::peer_group_id(self : MTLDevice) -> UInt64 {
 /// All Metal devices that are part of the same peer group will have a unique index value within the group in
 /// the range from 0 to peerCount - 1.
 ///
+/// Deprecated (SDK): macOS 27.0. Not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/peerindex
+#deprecated("Apple SDK: macOS 27.0. Not applicable on Apple Silicon.")
 pub fn MTLDevice::peer_index(self : MTLDevice) -> UInt32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -37004,7 +37048,10 @@ pub fn MTLDevice::peer_index(self : MTLDevice) -> UInt32 {
 ///|
 /// For Metal devices that are part of a peer group, this property returns the total number of devices in that group.
 ///
+/// Deprecated (SDK): macOS 27.0. Not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/peercount
+#deprecated("Apple SDK: macOS 27.0. Not applicable on Apple Silicon.")
 pub fn MTLDevice::peer_count(self : MTLDevice) -> UInt32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -37018,7 +37065,10 @@ pub fn MTLDevice::peer_count(self : MTLDevice) -> UInt32 {
 /// of the handle fails the return value will be nil and the optional error if passed in will be non-nil
 /// with details of the error.
 ///
+/// Deprecated (SDK): macOS 14.0.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/makeiohandle(url:)
+#deprecated("Apple SDK: macOS 14.0.")
 pub fn MTLDevice::new_io_handle_with_url(
   self : MTLDevice,
   url : @Foundation.NSURL,
@@ -37068,7 +37118,10 @@ pub fn MTLDevice::new_io_command_queue_with_descriptor(
 /// of the handle fails the return value will be nil and the optional error if passed in will be non-nil
 /// with details of the error.
 ///
+/// Deprecated (SDK): macOS 14.0.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtldevice/makeiohandle(url:compressionmethod:)
+#deprecated("Apple SDK: macOS 14.0.")
 pub fn MTLDevice::new_io_handle_with_url_compression_method(
   self : MTLDevice,
   url : @Foundation.NSURL,
@@ -40430,6 +40483,8 @@ pub fn MTLResourceStateCommandEncoder::on_wait_for_fence(
 /// making any CPU access (either MTLBuffer.contents or -[MTLTexture getBytes:...] and -[MTLTexture replaceRegion:]) produce undefined results.  To allow the CPU to see what the device
 /// has written, a CommandBuffer containing this synchronization must be executed.  After completion of the CommandBuffer, the CPU can access the contents of the resource safely.
 ///
+/// Deprecated on macOS 27.0; still current on the other platforms. Managed storage has no effect on Apple Silicon, use Shared storage instead.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlblitcommandencoder/synchronize(resource:)
 pub fn MTLBlitCommandEncoder::synchronize_resource(
   self : MTLBlitCommandEncoder,
@@ -40451,6 +40506,8 @@ pub fn MTLBlitCommandEncoder::synchronize_resource(
 /// - `level`: The mipmap level of the texture to flush.
 ///
 /// See the discussion of -synchronizeResource.   -synchronizeTexture:slice:mipmapLevel performs the same role, except it may flush only a subset of the texture storage, rather than the entire texture.
+///
+/// Deprecated on macOS 27.0; still current on the other platforms. Managed storage has no effect on Apple Silicon, use Shared storage instead.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlblitcommandencoder/synchronize(texture:slice:level:)
 pub fn MTLBlitCommandEncoder::synchronize_texture(
@@ -40959,7 +41016,10 @@ extern "C" fn mtlblitcommandencoder_getTextureAccessCounters_region_mipLevel_sli
 ///|
 /// Copies tile access counters within specified region into provided buffer
 ///
+/// Deprecated (SDK): macOS 26.4, iOS 26.4, tvOS 26.4, visionOS 26.4. Access counters are no longer supported in Metal.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlblitcommandencoder/gettextureaccesscounters(_:region:miplevel:slice:resetcounters:countersbuffer:countersbufferoffset:)
+#deprecated("Apple SDK: macOS 26.4, iOS 26.4, tvOS 26.4, visionOS 26.4. Access counters are no longer supported in Metal.")
 pub fn MTLBlitCommandEncoder::get_texture_access_counters(
   self : MTLBlitCommandEncoder,
   texture : MTLTexture,
@@ -41005,7 +41065,10 @@ extern "C" fn mtlblitcommandencoder_resetTextureAccessCounters_region_mipLevel_s
 ///|
 /// Resets tile access counters within specified region
 ///
+/// Deprecated (SDK): macOS 26.4, iOS 26.4, tvOS 26.4, visionOS 26.4. Access counters are no longer supported in Metal.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlblitcommandencoder/resettextureaccesscounters(_:region:miplevel:slice:)
+#deprecated("Apple SDK: macOS 26.4, iOS 26.4, tvOS 26.4, visionOS 26.4. Access counters are no longer supported in Metal.")
 pub fn MTLBlitCommandEncoder::reset_texture_access_counters(
   self : MTLBlitCommandEncoder,
   texture : MTLTexture,
@@ -45546,9 +45609,10 @@ pub fn MTLCommandQueue::command_buffer_with_unretained_references(
 ///|
 /// Inform Xcode about when debug capture should start and stop.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0. Use MTLCaptureScope instead.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlcommandqueue/insertdebugcaptureboundary()
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0. Use MTLCaptureScope instead.")
 pub fn MTLCommandQueue::insert_debug_capture_boundary(
   self : MTLCommandQueue,
 ) -> Unit {
@@ -48475,7 +48539,10 @@ pub fn MTLRenderCommandEncoder::set_stencil_store_action(
 /// - `storeActionOptions`: The desired store action options for the given color attachment.
 /// - `colorAttachmentIndex`: The index of the color attachment
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setcolorstoreactionoptions(_:index:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.")
 pub fn MTLRenderCommandEncoder::set_color_store_action_options(
   self : MTLRenderCommandEncoder,
   store_action_options : @Objc2Runtime.Bitflags[MTLStoreActionOptions],
@@ -48494,7 +48561,10 @@ pub fn MTLRenderCommandEncoder::set_color_store_action_options(
 /// If the the store action for the depth attachment was set to MTLStoreActionUnknown when the render command encoder was created,
 /// setDepthStoreActionOptions: may be used to finalize the store action options before endEncoding is called.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setdepthstoreactionoptions(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.")
 pub fn MTLRenderCommandEncoder::set_depth_store_action_options(
   self : MTLRenderCommandEncoder,
   store_action_options : @Objc2Runtime.Bitflags[MTLStoreActionOptions],
@@ -48510,7 +48580,10 @@ pub fn MTLRenderCommandEncoder::set_depth_store_action_options(
 /// If the the store action for the stencil attachment was set to MTLStoreActionUnknown when the render command encoder was created,
 /// setStencilStoreActionOptions: may be used to finalize the store action options before endEncoding is called.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setstencilstoreactionoptions(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.")
 pub fn MTLRenderCommandEncoder::set_stencil_store_action_options(
   self : MTLRenderCommandEncoder,
   store_action_options : @Objc2Runtime.Bitflags[MTLStoreActionOptions],
@@ -49623,6 +49696,8 @@ pub fn MTLRenderCommandEncoder::draw_indexed_primitives_index_type(
 ///|
 /// Ensure that following fragment shaders can read textures written by previous draw calls (in particular the framebuffer)
 ///
+/// Deprecated on macOS 10.14; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrendercommandencoder/texturebarrier()
 pub fn MTLRenderCommandEncoder::texture_barrier(
   self : MTLRenderCommandEncoder,
@@ -50403,9 +50478,10 @@ pub fn MTLRenderCommandEncoder::set_threadgroup_memory_length(
 ///     Note that calling useResource does not retain the resource. It is the responsiblity of the user to retain the resource until
 ///     the command buffer has been executed.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrendercommandencoder/useresource(_:usage:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLRenderCommandEncoder::use_resource_usage(
   self : MTLRenderCommandEncoder,
   resource : MTLResource,
@@ -50437,9 +50513,10 @@ extern "C" fn mtlrendercommandencoder_useResources_count_usage_(
 ///   Note that calling useResources does not retain the resources. It is the responsiblity of the user to retain the resources until
 ///   the command buffer has been executed.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrendercommandencoder/useresources:count:usage:
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLRenderCommandEncoder::use_resources_count_usage(
   self : MTLRenderCommandEncoder,
   resources : ArrayView[MTLResource],
@@ -50525,9 +50602,10 @@ pub fn MTLRenderCommandEncoder::use_resources_count_usage_stages(
 ///
 /// This method does not protect against data hazards; these hazards must be addressed using an MTLFence. This method must be called before encoding any draw commands which may access the resources allocated from the heap through an argument buffer. This method may cause all of the color attachments allocated from the heap to become decompressed. Therefore, it is recommended that the useResource:usage: or useResources:count:usage: methods be used for color attachments instead, with a minimal (i.e. read-only) usage.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrendercommandencoder/useheap(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLRenderCommandEncoder::use_heap(
   self : MTLRenderCommandEncoder,
   heap : MTLHeap,
@@ -50553,9 +50631,10 @@ extern "C" fn mtlrendercommandencoder_useHeaps_count_(
 ///
 /// This method does not protect against data hazards; these hazards must be addressed using an MTLFence. This method must be called before encoding any draw commands which may access the resources allocated from the heaps through an argument buffer. This method may cause all of the color attachments allocated from the heaps to become decompressed. Therefore, it is recommended that the useResource:usage: or useResources:count:usage: methods be used for color attachments instead, with a minimal (i.e. read-only) usage.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrendercommandencoder/useheaps:count:
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLRenderCommandEncoder::use_heaps_count(
   self : MTLRenderCommandEncoder,
   heaps : ArrayView[MTLHeap],
@@ -55678,7 +55757,10 @@ pub fn MTLParallelRenderCommandEncoder::set_stencil_store_action(
 /// - `storeActionOptions`: The desired store action options for the given color attachment.
 /// - `colorAttachmentIndex`: The index of the color attachment
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlparallelrendercommandencoder/setcolorstoreactionoptions(_:index:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.")
 pub fn MTLParallelRenderCommandEncoder::set_color_store_action_options(
   self : MTLParallelRenderCommandEncoder,
   store_action_options : @Objc2Runtime.Bitflags[MTLStoreActionOptions],
@@ -55697,7 +55779,10 @@ pub fn MTLParallelRenderCommandEncoder::set_color_store_action_options(
 /// If the the store action for the depth attachment was set to MTLStoreActionUnknown when the render command encoder was created,
 /// setDepthStoreActionOptions: may be used to finalize the store action options before endEncoding is called.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlparallelrendercommandencoder/setdepthstoreactionoptions(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.")
 pub fn MTLParallelRenderCommandEncoder::set_depth_store_action_options(
   self : MTLParallelRenderCommandEncoder,
   store_action_options : @Objc2Runtime.Bitflags[MTLStoreActionOptions],
@@ -55713,7 +55798,10 @@ pub fn MTLParallelRenderCommandEncoder::set_depth_store_action_options(
 /// If the the store action for the stencil attachment was set to MTLStoreActionUnknown when the render command encoder was created,
 /// setStencilStoreActionOptions: may be used to finalize the store action options before endEncoding is called.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlparallelrendercommandencoder/setstencilstoreactionoptions(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.")
 pub fn MTLParallelRenderCommandEncoder::set_stencil_store_action_options(
   self : MTLParallelRenderCommandEncoder,
   store_action_options : @Objc2Runtime.Bitflags[MTLStoreActionOptions],
@@ -83842,9 +83930,10 @@ pub fn MTLTensorReferenceType::class_for_keyed_unarchiver() -> Class raise @Objc
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/name
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::name(self : MTLArgument) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -83855,9 +83944,10 @@ pub fn MTLArgument::name(self : MTLArgument) -> String {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/type
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::type_(self : MTLArgument) -> MTLArgumentType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -83869,9 +83959,10 @@ pub fn MTLArgument::type_(self : MTLArgument) -> MTLArgumentType {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/access
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::access(self : MTLArgument) -> MTLBindingAccess {
   (
     @Objc2Runtime.enum_from_i64(
@@ -83883,9 +83974,10 @@ pub fn MTLArgument::access(self : MTLArgument) -> MTLBindingAccess {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/index
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::index(self : MTLArgument) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -83894,9 +83986,10 @@ pub fn MTLArgument::index(self : MTLArgument) -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/isactive
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::is_active(self : MTLArgument) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -83905,9 +83998,10 @@ pub fn MTLArgument::is_active(self : MTLArgument) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/bufferalignment
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::buffer_alignment(self : MTLArgument) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -83916,9 +84010,10 @@ pub fn MTLArgument::buffer_alignment(self : MTLArgument) -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/bufferdatasize
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::buffer_data_size(self : MTLArgument) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -83927,9 +84022,10 @@ pub fn MTLArgument::buffer_data_size(self : MTLArgument) -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/bufferdatatype
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::buffer_data_type(self : MTLArgument) -> MTLDataType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -83941,9 +84037,10 @@ pub fn MTLArgument::buffer_data_type(self : MTLArgument) -> MTLDataType {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/bufferstructtype
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::buffer_struct_type(self : MTLArgument) -> MTLStructType? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -83957,7 +84054,10 @@ pub fn MTLArgument::buffer_struct_type(self : MTLArgument) -> MTLStructType? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/bufferpointertype
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::buffer_pointer_type(self : MTLArgument) -> MTLPointerType? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -83971,9 +84071,10 @@ pub fn MTLArgument::buffer_pointer_type(self : MTLArgument) -> MTLPointerType? {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/threadgroupmemoryalignment
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::threadgroup_memory_alignment(self : MTLArgument) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -83982,9 +84083,10 @@ pub fn MTLArgument::threadgroup_memory_alignment(self : MTLArgument) -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/threadgroupmemorydatasize
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::threadgroup_memory_data_size(self : MTLArgument) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -83993,9 +84095,10 @@ pub fn MTLArgument::threadgroup_memory_data_size(self : MTLArgument) -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/texturetype
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::texture_type(self : MTLArgument) -> MTLTextureType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -84007,9 +84110,10 @@ pub fn MTLArgument::texture_type(self : MTLArgument) -> MTLTextureType {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/texturedatatype
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::texture_data_type(self : MTLArgument) -> MTLDataType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -84021,7 +84125,10 @@ pub fn MTLArgument::texture_data_type(self : MTLArgument) -> MTLDataType {
 }
 
 ///|
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/isdepthtexture
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::is_depth_texture(self : MTLArgument) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -84030,7 +84137,10 @@ pub fn MTLArgument::is_depth_texture(self : MTLArgument) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlargument/arraylength
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::array_length(self : MTLArgument) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -84039,9 +84149,10 @@ pub fn MTLArgument::array_length(self : MTLArgument) -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84050,9 +84161,10 @@ pub fn MTLArgument::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84061,9 +84173,10 @@ pub fn MTLArgument::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::init(self : MTLArgument) -> MTLArgument {
   MTLArgument::from_object(
     @Objc2Runtime.nonnull_result(
@@ -84078,9 +84191,10 @@ pub fn MTLArgument::init(self : MTLArgument) -> MTLArgument {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::new() -> MTLArgument {
   MTLArgument::from_object(
     @Objc2Runtime.nonnull_result(
@@ -84095,9 +84209,10 @@ pub fn MTLArgument::new() -> MTLArgument {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::alloc() -> MTLArgument {
   MTLArgument::from_object(
     @Objc2Runtime.nonnull_result(
@@ -84112,9 +84227,10 @@ pub fn MTLArgument::alloc() -> MTLArgument {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84124,9 +84240,10 @@ pub fn MTLArgument::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -84138,9 +84255,10 @@ pub fn MTLArgument::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -84157,9 +84275,10 @@ pub fn MTLArgument::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84169,9 +84288,10 @@ pub fn MTLArgument::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84181,9 +84301,10 @@ pub fn MTLArgument::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84193,9 +84314,10 @@ pub fn MTLArgument::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84204,9 +84326,10 @@ pub fn MTLArgument::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84215,9 +84338,10 @@ pub fn MTLArgument::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84226,9 +84350,10 @@ pub fn MTLArgument::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -84242,9 +84367,10 @@ pub fn MTLArgument::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -84258,9 +84384,10 @@ pub fn MTLArgument::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84269,9 +84396,10 @@ pub fn MTLArgument::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84281,9 +84409,10 @@ pub fn MTLArgument::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -84307,9 +84436,10 @@ pub fn MTLArgument::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -84321,9 +84451,10 @@ pub fn MTLArgument::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84332,9 +84463,10 @@ pub fn MTLArgument::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -84343,9 +84475,10 @@ pub fn MTLArgument::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MTLArgument::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -84365,9 +84498,10 @@ pub fn[S : @Foundation.ToNSString] MTLArgument::key_paths_for_values_affecting_v
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MTLArgument::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -84380,9 +84514,10 @@ pub fn[S : @Foundation.ToNSString] MTLArgument::automatically_notifies_observers
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MTLArgument::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -84400,9 +84535,10 @@ pub fn[S : @Foundation.ToNSString] MTLArgument::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -84420,9 +84556,10 @@ pub fn MTLArgument::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayO
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLArgument::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MTLArgument"),
@@ -86990,7 +87127,10 @@ pub fn MTLCompileOptions::set_preprocessor_macros(
 ///|
 /// If YES, enables the compiler to perform optimizations for floating-point arithmetic that may violate the IEEE 754 standard. It also enables the high precision variant of math functions for single precision floating-point scalar and vector types. fastMathEnabled defaults to YES.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use mathMode instead.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlcompileoptions/fastmathenabled
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use mathMode instead.")
 pub fn MTLCompileOptions::fast_math_enabled(self : MTLCompileOptions) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -87001,7 +87141,10 @@ pub fn MTLCompileOptions::fast_math_enabled(self : MTLCompileOptions) -> Bool {
 ///|
 /// If YES, enables the compiler to perform optimizations for floating-point arithmetic that may violate the IEEE 754 standard. It also enables the high precision variant of math functions for single precision floating-point scalar and vector types. fastMathEnabled defaults to YES.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use mathMode instead.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlcompileoptions/fastmathenabled
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use mathMode instead.")
 pub fn MTLCompileOptions::set_fast_math_enabled(
   self : MTLCompileOptions,
   value : Bool,
@@ -93263,7 +93406,10 @@ pub fn MTLRenderPassAttachmentDescriptor::set_store_action(
 /// Optional configuration for the store action performed with this attachment at the end of a render pass.  Default is
 /// MTLStoreActionOptionNone.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrenderpassattachmentdescriptor/storeactionoptions
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.")
 pub fn MTLRenderPassAttachmentDescriptor::store_action_options(
   self : MTLRenderPassAttachmentDescriptor,
 ) -> @Objc2Runtime.Bitflags[MTLStoreActionOptions] {
@@ -93279,7 +93425,10 @@ pub fn MTLRenderPassAttachmentDescriptor::store_action_options(
 /// Optional configuration for the store action performed with this attachment at the end of a render pass.  Default is
 /// MTLStoreActionOptionNone.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrenderpassattachmentdescriptor/storeactionoptions
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Store action options have no effect on Apple Silicon.")
 pub fn MTLRenderPassAttachmentDescriptor::set_store_action_options(
   self : MTLRenderPassAttachmentDescriptor,
   value : @Objc2Runtime.Bitflags[MTLStoreActionOptions],
@@ -107179,9 +107328,10 @@ pub fn MTLComputePipelineReflection::bindings(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlcomputepipelinereflection/arguments
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLComputePipelineReflection::arguments(
   self : MTLComputePipelineReflection,
 ) -> @Foundation.NSArrayOf[MTLArgument] {
@@ -107767,9 +107917,10 @@ pub fn MTLComputePipelineDescriptor::set_support_indirect_command_buffers(
 /// It can also be used to provide dynamic libraries that are dynamically created (for example, from source) that have no stable installName that can be used to automatically load from the file system.
 /// MTLDynamicLibrary
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlcomputepipelinedescriptor/insertlibraries
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.")
 pub fn MTLComputePipelineDescriptor::insert_libraries(
   self : MTLComputePipelineDescriptor,
 ) -> @Foundation.NSArrayOf[MTLDynamicLibrary]? {
@@ -107793,9 +107944,10 @@ pub fn MTLComputePipelineDescriptor::insert_libraries(
 /// It can also be used to provide dynamic libraries that are dynamically created (for example, from source) that have no stable installName that can be used to automatically load from the file system.
 /// MTLDynamicLibrary
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlcomputepipelinedescriptor/insertlibraries
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.")
 pub fn MTLComputePipelineDescriptor::set_insert_libraries(
   self : MTLComputePipelineDescriptor,
   value : @Foundation.NSArrayOf[MTLDynamicLibrary]?,
@@ -110266,9 +110418,10 @@ pub fn MTLRenderPipelineReflection::mesh_bindings(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrenderpipelinereflection/vertexarguments
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLRenderPipelineReflection::vertex_arguments(
   self : MTLRenderPipelineReflection,
 ) -> @Foundation.NSArrayOf[MTLArgument]? {
@@ -110285,9 +110438,10 @@ pub fn MTLRenderPipelineReflection::vertex_arguments(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrenderpipelinereflection/fragmentarguments
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLRenderPipelineReflection::fragment_arguments(
   self : MTLRenderPipelineReflection,
 ) -> @Foundation.NSArrayOf[MTLArgument]? {
@@ -110304,9 +110458,10 @@ pub fn MTLRenderPipelineReflection::fragment_arguments(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrenderpipelinereflection/tilearguments
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLRenderPipelineReflection::tile_arguments(
   self : MTLRenderPipelineReflection,
 ) -> @Foundation.NSArrayOf[MTLArgument]? {
@@ -110799,9 +110954,10 @@ pub fn MTLRenderPipelineDescriptor::set_vertex_descriptor(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrenderpipelinedescriptor/samplecount
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLRenderPipelineDescriptor::sample_count(
   self : MTLRenderPipelineDescriptor,
 ) -> UInt64 {
@@ -110812,9 +110968,10 @@ pub fn MTLRenderPipelineDescriptor::sample_count(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlrenderpipelinedescriptor/samplecount
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn MTLRenderPipelineDescriptor::set_sample_count(
   self : MTLRenderPipelineDescriptor,
   value : UInt64,
@@ -128763,9 +128920,10 @@ pub fn MTLCaptureManager::start_capture_with_descriptor(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use startCaptureWithDescriptor:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlcapturemanager/startcapture(device:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use startCaptureWithDescriptor:error: instead.")
 pub fn MTLCaptureManager::start_capture_with_device(
   self : MTLCaptureManager,
   device : MTLDevice,
@@ -128778,9 +128936,10 @@ pub fn MTLCaptureManager::start_capture_with_device(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use startCaptureWithDescriptor:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlcapturemanager/startcapture(commandqueue:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use startCaptureWithDescriptor:error: instead.")
 pub fn MTLCaptureManager::start_capture_with_command_queue(
   self : MTLCaptureManager,
   command_queue : MTLCommandQueue,
@@ -128793,9 +128952,10 @@ pub fn MTLCaptureManager::start_capture_with_command_queue(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use startCaptureWithDescriptor:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/metal/mtlcapturemanager/startcapture(scope:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use startCaptureWithDescriptor:error: instead.")
 pub fn MTLCaptureManager::start_capture_with_scope(
   self : MTLCaptureManager,
   capture_scope : MTLCaptureScope,
@@ -183733,7 +183893,10 @@ pub fn mtl_device_was_removed_notification() -> String? {
 /// passed to MTLRemoveDeviceObserver() if the application no longer wishes to receive notifications.
 /// The observer out parameter is returned with a +1 retain count in addition to the retain mentioned above.
 ///
+/// Deprecated (SDK): macOS 27.0. Device notifications are not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlcopyalldeviceswithobserver
+#deprecated("Apple SDK: macOS 27.0. Device notifications are not applicable on Apple Silicon.")
 pub fn mtl_copy_all_devices_with_observer(
   observer : @Objc2Runtime.Ptr,
   handler : (MTLDevice, Object) -> Unit,
@@ -183778,8 +183941,11 @@ pub fn mtl_copy_all_devices_with_observer_raw(
 ///|
 /// Removes a previously installed observer for device change notifications.
 ///
+/// Deprecated (SDK): macOS 27.0. Device notifications are not applicable on Apple Silicon.
+///
 /// Docs: https://developer.apple.com/documentation/metal/mtlremovedeviceobserver(_:)
 #borrow(observer)
+#deprecated("Apple SDK: macOS 27.0. Device notifications are not applicable on Apple Silicon.")
 pub extern "C" fn mtl_remove_device_observer(observer : Object) -> Unit = "objc2_MTLRemoveDeviceObserver"
 
 ///|

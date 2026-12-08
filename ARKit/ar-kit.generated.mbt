@@ -3617,6 +3617,8 @@ pub impl @Foundation.IsNSObject for ARFaceGeometry with fn as_nsobject(self) {
 ///|
 /// A result of an intersection found during a hit-test.
 ///
+/// Deprecated in the SDK: iOS 14.0. Use raycasting.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arhittestresult
 pub struct ARHitTestResult(Object)
 
@@ -11772,7 +11774,10 @@ extern "C" fn arcamera_projectionMatrixForOrientation_viewportSize_zNear_zFar__p
 ///
 /// - Returns: The projection matrix for the given parameters.
 ///
+/// Deprecated (SDK): iOS 27.0. Use projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arcamera/projectionmatrixfororientation:viewportsize:znear:zfar:
+#deprecated("Apple SDK: iOS 27.0. Use projectionMatrixForViewRotationAngle:viewportSize:zNear:zFar:.")
 pub fn ARCamera::projection_matrix_for_orientation(
   self : ARCamera,
   orientation : @UIKit.UIInterfaceOrientation,
@@ -11935,7 +11940,10 @@ extern "C" fn arcamera_projectPoint_orientation_viewportSize__pack(
 ///
 /// - Returns: 2D point in viewport coordinate system with origin at top-left.
 ///
+/// Deprecated (SDK): iOS 27.0. Use projectPoint:viewRotationAngle:viewportSize:.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arcamera/projectpoint:orientation:viewportsize:
+#deprecated("Apple SDK: iOS 27.0. Use projectPoint:viewRotationAngle:viewportSize:.")
 pub fn ARCamera::project_point_orientation(
   self : ARCamera,
   point : (Double, Double, Double),
@@ -12045,7 +12053,10 @@ extern "C" fn arcamera_unprojectPoint_ontoPlaneWithTransform_orientation_viewpor
 ///
 /// - Returns: 3D position in world coordinates or `NAN` values if unprojection is not possible.
 ///
+/// Deprecated (SDK): iOS 27.0. Use unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arcamera/unprojectpoint:ontoplanewithtransform:orientation:viewportsize:
+#deprecated("Apple SDK: iOS 27.0. Use unprojectPoint:ontoPlaneWithTransform:viewRotationAngle:viewportSize:.")
 pub fn ARCamera::unproject_point_onto_plane_with_transform_orientation(
   self : ARCamera,
   point : @CoreFoundation.CGPoint,
@@ -12217,7 +12228,10 @@ extern "C" fn arcamera_viewMatrixForOrientation__pack(
 ///
 /// - Returns: The view matrix for the given orientation.
 ///
+/// Deprecated (SDK): iOS 27.0. Use viewMatrixForViewRotationAngle:.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arcamera/viewmatrixfororientation:
+#deprecated("Apple SDK: iOS 27.0. Use viewMatrixForViewRotationAngle:.")
 pub fn ARCamera::view_matrix_for_orientation(
   self : ARCamera,
   orientation : @UIKit.UIInterfaceOrientation,
@@ -19410,7 +19424,10 @@ pub fn ARSession::get_current_world_map_raw(
 ///     referenceObject - The reference object created or `nil` if unavailable.
 ///     error - An error that indicates why creation failed, or `nil` if a reference object was provided.
 ///
+/// Deprecated (SDK): iOS 27.0. Please consider migrating to the new reference object format.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arsession/createreferenceobject(transform:center:extent:completionhandler:)
+#deprecated("Apple SDK: iOS 27.0. Please consider migrating to the new reference object format.")
 pub fn ARSession::create_reference_object_with_transform(
   self : ARSession,
   transform : (
@@ -20243,7 +20260,10 @@ pub async fn ARSession::get_current_world_map_async(
 ///     referenceObject - The reference object created or `nil` if unavailable.
 ///     error - An error that indicates why creation failed, or `nil` if a reference object was provided.
 ///
+/// Deprecated (SDK): iOS 27.0. Please consider migrating to the new reference object format.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arsession/createreferenceobject(transform:center:extent:completionhandler:)
+#deprecated("Apple SDK: iOS 27.0. Please consider migrating to the new reference object format.")
 pub async fn ARSession::create_reference_object_with_transform_async(
   self : ARSession,
   transform : (
@@ -22448,9 +22468,10 @@ pub fn ARFaceGeometry::new_with_blend_shapes(
 ///|
 /// The type of the hit-test result.
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arhittestresult/type
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::type_(
   self : ARHitTestResult,
 ) -> @Objc2Runtime.Bitflags[ARHitTestResultType] {
@@ -22465,9 +22486,10 @@ pub fn ARHitTestResult::type_(
 ///|
 /// The distance from the camera to the intersection in meters.
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arhittestresult/distance
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::distance(self : ARHitTestResult) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -22483,9 +22505,10 @@ extern "C" fn arhittestresult_localTransform_pack(obj : Object) -> Double = "obj
 /// The transformation matrix that defines the intersection’s rotation, translation and scale
 /// relative to the anchor or nearest feature point.
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arhittestresult/localtransform
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::local_transform(
   self : ARHitTestResult,
 ) -> (
@@ -22535,9 +22558,10 @@ extern "C" fn arhittestresult_worldTransform_pack(obj : Object) -> Double = "obj
 /// The transformation matrix that defines the intersection’s rotation, translation and scale
 /// relative to the world.
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arhittestresult/worldtransform
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::world_transform(
   self : ARHitTestResult,
 ) -> (
@@ -22584,9 +22608,10 @@ pub fn ARHitTestResult::world_transform(
 ///
 /// An anchor will only be provided for existing plane result types.
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arhittestresult/anchor
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::anchor(self : ARHitTestResult) -> ARAnchor? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -22600,9 +22625,10 @@ pub fn ARHitTestResult::anchor(self : ARHitTestResult) -> ARAnchor? {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22611,9 +22637,10 @@ pub fn ARHitTestResult::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22622,9 +22649,10 @@ pub fn ARHitTestResult::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::alloc() -> ARHitTestResult {
   ARHitTestResult::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22639,9 +22667,10 @@ pub fn ARHitTestResult::alloc() -> ARHitTestResult {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22651,9 +22680,10 @@ pub fn ARHitTestResult::instances_respond_to_selector(a_selector : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -22665,9 +22695,10 @@ pub fn ARHitTestResult::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -22684,9 +22715,10 @@ pub fn ARHitTestResult::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22696,9 +22728,10 @@ pub fn ARHitTestResult::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22708,9 +22741,10 @@ pub fn ARHitTestResult::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22720,9 +22754,10 @@ pub fn ARHitTestResult::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22731,9 +22766,10 @@ pub fn ARHitTestResult::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22742,9 +22778,10 @@ pub fn ARHitTestResult::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22753,9 +22790,10 @@ pub fn ARHitTestResult::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22769,9 +22807,10 @@ pub fn ARHitTestResult::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22785,9 +22824,10 @@ pub fn ARHitTestResult::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22796,9 +22836,10 @@ pub fn ARHitTestResult::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22808,9 +22849,10 @@ pub fn ARHitTestResult::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -22834,9 +22876,10 @@ pub fn ARHitTestResult::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -22848,9 +22891,10 @@ pub fn ARHitTestResult::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22859,9 +22903,10 @@ pub fn ARHitTestResult::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -22870,9 +22915,10 @@ pub fn ARHitTestResult::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn[S : @Foundation.ToNSString] ARHitTestResult::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -22892,9 +22938,10 @@ pub fn[S : @Foundation.ToNSString] ARHitTestResult::key_paths_for_values_affecti
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn[S : @Foundation.ToNSString] ARHitTestResult::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -22907,9 +22954,10 @@ pub fn[S : @Foundation.ToNSString] ARHitTestResult::automatically_notifies_obser
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn[S : @Foundation.ToNSString] ARHitTestResult::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -22927,9 +22975,10 @@ pub fn[S : @Foundation.ToNSString] ARHitTestResult::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -22947,9 +22996,10 @@ pub fn ARHitTestResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use raycasting.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 14.0. Use raycasting.")
 pub fn ARHitTestResult::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"ARHitTestResult"),
@@ -23765,9 +23815,10 @@ extern "C" fn arframe_hitTest_types_(
 ///
 /// - Returns: An array of all hit-test results sorted from nearest to farthest.
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0. Use [ARSession raycast:].
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arframe/hittest(_:types:)
+#deprecated("Apple SDK: iOS 14.0. Use [ARSession raycast:].")
 pub fn ARFrame::hit_test(
   self : ARFrame,
   point : @CoreFoundation.CGPoint,
@@ -23850,7 +23901,10 @@ extern "C" fn arframe_displayTransformForOrientation_viewportSize__pack(
 ///
 /// - Returns: The display transform matrix.
 ///
+/// Deprecated (SDK): iOS 27.0. Use displayTransformForViewRotationAngle:viewportSize:.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arframe/displaytransformfororientation:viewportsize:
+#deprecated("Apple SDK: iOS 27.0. Use displayTransformForViewRotationAngle:viewportSize:.")
 pub fn ARFrame::display_transform_for_orientation(
   self : ARFrame,
   orientation : @UIKit.UIInterfaceOrientation,
@@ -29056,9 +29110,10 @@ extern "C" fn arplaneanchor_extent_pack(obj : Object) -> Double = "objc2_ARPlane
 ///|
 /// The extent of the plane in the anchor’s coordinate space.
 ///
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/arplaneanchor/extent
+#deprecated("Apple SDK: iOS 16.0.")
 pub fn ARPlaneAnchor::extent(self : ARPlaneAnchor) -> (Double, Double, Double) {
   let objc2_v0 = arplaneanchor_extent_pack(self.as_object())
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2))
@@ -31302,7 +31357,10 @@ pub fn ARReferenceObject::scale(
 /// If this object was loaded via an AR resource group in the Xcode asset catalogue this property will have the name of the resource group,
 /// else be set to `nil`.
 ///
+/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/resourcegroupname
+#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn ARReferenceObject::resource_group_name(
   self : ARReferenceObject,
 ) -> String? {
@@ -31318,7 +31376,10 @@ pub fn ARReferenceObject::resource_group_name(
 ///
 /// For reference objects loaded from a `.referenceobject` file, this property returns an empty point cloud.
 ///
+/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/rawfeaturepoints
+#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn ARReferenceObject::raw_feature_points(
   self : ARReferenceObject,
 ) -> ARPointCloud {
@@ -31366,7 +31427,10 @@ pub fn ARReferenceObject::usdz_file(
 ///
 /// - Returns: The set of reference objects or `nil` on error.
 ///
+/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/referenceobjects(ingroupnamed:bundle:)
+#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn[S : @Foundation.ToNSString] ARReferenceObject::reference_objects_in_group_named(
   name : S,
   bundle? : @Foundation.NSBundle,
@@ -31434,7 +31498,10 @@ pub fn ARReferenceObject::init_with_archive_url(
 ///
 /// - Returns: `YES` if the location is written successfully, otherwise `NO`.
 ///
+/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/export(to:previewimage:)
+#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn ARReferenceObject::export_object_to_url(
   self : ARReferenceObject,
   url : @Foundation.NSURL,
@@ -31490,7 +31557,10 @@ extern "C" fn arreferenceobject_referenceObjectByApplyingTransform_(
 ///
 /// - Returns: A reference object with updated origin.
 ///
+/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/applyingtransform(_:)
+#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn ARReferenceObject::reference_object_by_applying_transform(
   self : ARReferenceObject,
   transform : (
@@ -31552,7 +31622,10 @@ pub fn ARReferenceObject::reference_object_by_applying_transform(
 ///
 /// - Returns: A new reference object combining features of both scans or `nil` if the merge was not successful.
 ///
+/// Deprecated (SDK): iOS 27.0. Only supported for legacy reference objects.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/arreferenceobject/merging(_:)
+#deprecated("Apple SDK: iOS 27.0. Only supported for legacy reference objects.")
 pub fn ARReferenceObject::reference_object_by_merging_object(
   self : ARReferenceObject,
   object : ARReferenceObject,
@@ -50289,7 +50362,10 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_get_detection_rate(
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 27.0. Use ar_reference_object_configuration_enable_high_frame_rate_tracking.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_set_stationary_object_tracking_rate
+#deprecated("Apple SDK: visionOS 27.0. Use ar_reference_object_configuration_enable_high_frame_rate_tracking.")
 pub fn ar_object_tracking_configuration_set_stationary_object_tracking_rate(
   object_tracking_configuration : Object,
   stationary_object_tracking_rate : Double,
@@ -50322,7 +50398,10 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_set_stationary_obje
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 27.0. Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_get_stationary_object_tracking_rate
+#deprecated("Apple SDK: visionOS 27.0. Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.")
 pub fn ar_object_tracking_configuration_get_stationary_object_tracking_rate(
   object_tracking_configuration : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
@@ -50357,7 +50436,10 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_get_stationary_obje
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 27.0. Use ar_reference_object_configuration_enable_high_frame_rate_tracking.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_set_moving_object_tracking_rate
+#deprecated("Apple SDK: visionOS 27.0. Use ar_reference_object_configuration_enable_high_frame_rate_tracking.")
 pub fn ar_object_tracking_configuration_set_moving_object_tracking_rate(
   object_tracking_configuration : Object,
   moving_object_tracking_rate : Double,
@@ -50390,7 +50472,10 @@ extern "C" fn objc2_guarded_ar_object_tracking_configuration_set_moving_object_t
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 27.0. Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_configuration_get_moving_object_tracking_rate
+#deprecated("Apple SDK: visionOS 27.0. Use ar_reference_object_configuration_is_high_frame_rate_tracking_enabled.")
 pub fn ar_object_tracking_configuration_get_moving_object_tracking_rate(
   object_tracking_configuration : Object,
 ) -> Double raise @Objc2Runtime.CocoaError {
@@ -51940,8 +52025,11 @@ pub fn ar_plane_anchor_get_geometry(
 ///
 /// - Returns: The plane anchor's classification.
 ///
+/// Deprecated (SDK): visionOS 26.0.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_plane_classification
 #borrow(plane_anchor)
+#deprecated("Apple SDK: visionOS 26.0.")
 pub extern "C" fn ar_plane_anchor_get_plane_classification(
   plane_anchor : Object,
 ) -> Int64 = "objc2_ar_plane_anchor_get_plane_classification"
@@ -52780,7 +52868,10 @@ extern "C" fn objc2_ffi_ar_room_anchor_get_mesh_geometries_for_classification(
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 26.0.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_mesh_geometries_for_classification
+#deprecated("Apple SDK: visionOS 26.0.")
 pub fn ar_room_anchor_get_mesh_geometries_for_classification(
   room_anchor : Object,
   classification : Int64,
@@ -53557,7 +53648,10 @@ extern "C" fn objc2_ffi_ar_coordinate_space_data_copy_recipient_identifers(
 ///
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_coordinate_space_data_copy_recipient_identifers
+#deprecated("Apple SDK: visionOS 27.0.")
 pub fn ar_coordinate_space_data_copy_recipient_identifers(
   shared_coordinate_space_data : Object,
 ) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {

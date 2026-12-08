@@ -1531,9 +1531,10 @@ extern "C" fn amaction_runWithInput_fromAction_error_(
 ) -> NullableObject = "objc2_AMAction_runWithInput_fromAction_error_"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/automator/amaction/runwithinput:fromaction:error:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn AMAction::run_with_input_from_action(
   self : AMAction,
   input : @Foundation.NSObject?,
@@ -1620,9 +1621,10 @@ pub fn AMAction::will_finish_running(self : AMAction) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/automator/amaction/didfinishrunningwitherror:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn AMAction::did_finish_running_with_error(
   self : AMAction,
   error_info? : @Foundation.NSDictionary,
@@ -5647,9 +5649,10 @@ pub fn AMWorkspace::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use AMWorkflowControllerDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/workflowcontrollerwillrun(_:)
+#deprecated("Apple SDK: macOS 10.13. Use AMWorkflowControllerDelegate protocol.")
 pub fn ns_object_workflow_controller_will_run(
   objc2_self : @Foundation.NSObject,
   controller : AMWorkflowController,
@@ -5662,9 +5665,10 @@ pub fn ns_object_workflow_controller_will_run(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use AMWorkflowControllerDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/workflowcontrollerwillstop(_:)
+#deprecated("Apple SDK: macOS 10.13. Use AMWorkflowControllerDelegate protocol.")
 pub fn ns_object_workflow_controller_will_stop(
   objc2_self : @Foundation.NSObject,
   controller : AMWorkflowController,
@@ -5677,9 +5681,10 @@ pub fn ns_object_workflow_controller_will_stop(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use AMWorkflowControllerDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/workflowcontrollerdidrun(_:)
+#deprecated("Apple SDK: macOS 10.13. Use AMWorkflowControllerDelegate protocol.")
 pub fn ns_object_workflow_controller_did_run(
   objc2_self : @Foundation.NSObject,
   controller : AMWorkflowController,
@@ -5692,9 +5697,10 @@ pub fn ns_object_workflow_controller_did_run(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use AMWorkflowControllerDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/workflowcontrollerdidstop(_:)
+#deprecated("Apple SDK: macOS 10.13. Use AMWorkflowControllerDelegate protocol.")
 pub fn ns_object_workflow_controller_did_stop(
   objc2_self : @Foundation.NSObject,
   controller : AMWorkflowController,
@@ -5707,9 +5713,10 @@ pub fn ns_object_workflow_controller_did_stop(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use AMWorkflowControllerDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/workflowcontroller(_:willrun:)
+#deprecated("Apple SDK: macOS 10.13. Use AMWorkflowControllerDelegate protocol.")
 pub fn ns_object_workflow_controller_will_run_action(
   objc2_self : @Foundation.NSObject,
   controller : AMWorkflowController,
@@ -5724,9 +5731,10 @@ pub fn ns_object_workflow_controller_will_run_action(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use AMWorkflowControllerDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/workflowcontroller(_:didrun:)
+#deprecated("Apple SDK: macOS 10.13. Use AMWorkflowControllerDelegate protocol.")
 pub fn ns_object_workflow_controller_did_run_action(
   objc2_self : @Foundation.NSObject,
   controller : AMWorkflowController,
@@ -5741,9 +5749,10 @@ pub fn ns_object_workflow_controller_did_run_action(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use AMWorkflowControllerDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/workflowcontroller(_:diderror:)
+#deprecated("Apple SDK: macOS 10.13. Use AMWorkflowControllerDelegate protocol.")
 pub fn ns_object_workflow_controller_did_error(
   objc2_self : @Foundation.NSObject,
   controller : AMWorkflowController,

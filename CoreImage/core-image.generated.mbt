@@ -7336,6 +7336,8 @@ extern "C" fn ciimage_imageWithCGLayer_(
 ) -> NullableObject = "objc2_CIImage_imageWithCGLayer_"
 
 ///|
+/// Deprecated on macOS 10.11; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciimage/imagewithcglayer:
 pub fn CIImage::image_with_cg_layer(layer : @CoreGraphics.CGLayer) -> CIImage {
   CIImage::from_object(
@@ -7354,6 +7356,8 @@ extern "C" fn ciimage_imageWithCGLayer_options_(
 ) -> NullableObject = "objc2_CIImage_imageWithCGLayer_options_"
 
 ///|
+/// Deprecated on macOS 10.11; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciimage/imagewithcglayer:options:
 pub fn CIImage::image_with_cg_layer_options(
   layer : @CoreGraphics.CGLayer,
@@ -7425,9 +7429,10 @@ extern "C" fn ciimage_imageWithTexture_size_flipped_colorSpace_(
 ) -> NullableObject = "objc2_CIImage_imageWithTexture_size_flipped_colorSpace_"
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciimage/imagewithtexture:size:flipped:colorspace:
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CIImage::image_with_texture_size_flipped_color_space(
   name : UInt32,
   size : @CoreFoundation.CGSize,
@@ -7463,6 +7468,8 @@ extern "C" fn ciimage_imageWithTexture_size_flipped_options_(
 ) -> NullableObject = "objc2_CIImage_imageWithTexture_size_flipped_options_"
 
 ///|
+/// Deprecated on macOS 10.14; still current on the other platforms. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciimage/imagewithtexture:size:flipped:options:
 pub fn CIImage::image_with_texture_size_flipped_options(
   name : UInt32,
@@ -8013,6 +8020,8 @@ extern "C" fn ciimage_initWithCGLayer_(
 ) -> NullableObject = "objc2_CIImage_initWithCGLayer_"
 
 ///|
+/// Deprecated on macOS 10.11; still current on the other platforms. Use initWithCGImage: instead.
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciimage/init(cglayer:)-2lgo6
 pub fn CIImage::init_with_cg_layer(
   self : CIImage,
@@ -8035,6 +8044,8 @@ extern "C" fn ciimage_initWithCGLayer_options_(
 ) -> NullableObject = "objc2_CIImage_initWithCGLayer_options_"
 
 ///|
+/// Deprecated on macOS 10.11; still current on the other platforms. Use initWithCGImage:options instead.
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciimage/init(cglayer:options:)-3p3l3
 pub fn CIImage::init_with_cg_layer_options(
   self : CIImage,
@@ -8155,9 +8166,10 @@ extern "C" fn ciimage_initWithTexture_size_flipped_colorSpace_(
 ) -> NullableObject = "objc2_CIImage_initWithTexture_size_flipped_colorSpace_"
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciimage/init(texture:size:flipped:colorspace:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CIImage::init_with_texture_size_flipped_color_space(
   self : CIImage,
   name : UInt32,
@@ -8196,6 +8208,8 @@ extern "C" fn ciimage_initWithTexture_size_flipped_options_(
 ) -> NullableObject = "objc2_CIImage_initWithTexture_size_flipped_options_"
 
 ///|
+/// Deprecated on macOS 10.14; still current on the other platforms. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciimage/init(texture:size:flipped:options:)
 pub fn CIImage::init_with_texture_size_flipped_options(
   self : CIImage,
@@ -8356,7 +8370,10 @@ extern "C" fn ciimage_initWithIOSurface_plane_format_options_(
 ) -> NullableObject = "objc2_CIImage_initWithIOSurface_plane_format_options_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11.
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciimage/init(iosurface:plane:format:options:)-93isn
+#deprecated("Apple SDK: macOS 10.11.")
 pub fn CIImage::init_with_io_surface_plane(
   self : CIImage,
   surface : @IOSurface.IOSurface,
@@ -10412,6 +10429,7 @@ pub fn CIImage::new_with_bitmap_data(
 
 ///|
 /// `CIImage::alloc()` then `CIImage::init_with_texture_size_flipped_color_space`.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CIImage::new_with_texture_size_flipped_color_space(
   name : UInt32,
   size : @CoreFoundation.CGSize,
@@ -10667,23 +10685,26 @@ pub fn CIImage::new_with_image_provider_size__format_color_space_options(
 ///|
 #borrow(cglctx, pixel_format, color_space, options)
 extern "C" fn cicontext_contextWithCGLContext_pixelFormat_colorSpace_options_(
-  cglctx : @OpenGL.CGLContextObj,
-  pixel_format : @OpenGL.CGLPixelFormatObj,
+  cglctx : @Objc2Runtime.CGLContextObj,
+  pixel_format : @Objc2Runtime.CGLPixelFormatObj,
   color_space : @CoreGraphics.CGColorSpace,
   options : Object,
 ) -> NullableObject = "objc2_CIContext_contextWithCGLContext_pixelFormat_colorSpace_options_"
 
 ///|
+/// Deprecated (SDK): macOS 10.14. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/cicontext/init(cglcontext:pixelformat:colorspace:options:)-6rp6d
+#deprecated("Apple SDK: macOS 10.14. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CIContext::context_with_cgl_context_pixel_format(
-  cglctx : @OpenGL.CGLContextObj,
-  pixel_format? : @OpenGL.CGLPixelFormatObj,
+  cglctx : @Objc2Runtime.CGLContextObj,
+  pixel_format? : @Objc2Runtime.CGLPixelFormatObj,
   color_space? : @CoreGraphics.CGColorSpace,
   options? : @Foundation.NSDictionary,
 ) -> CIContext {
   let objc2_pixel_format_raw = match pixel_format {
     Some(v) => v
-    None => @OpenGL.null_cglpixelformatobj()
+    None => @Objc2Runtime.null_cglpixelformatobj()
   }
   let objc2_color_space_raw = match color_space {
     Some(v) => v
@@ -10710,21 +10731,24 @@ pub fn CIContext::context_with_cgl_context_pixel_format(
 ///|
 #borrow(cglctx, pixel_format, options)
 extern "C" fn cicontext_contextWithCGLContext_pixelFormat_options_(
-  cglctx : @OpenGL.CGLContextObj,
-  pixel_format : @OpenGL.CGLPixelFormatObj,
+  cglctx : @Objc2Runtime.CGLContextObj,
+  pixel_format : @Objc2Runtime.CGLPixelFormatObj,
   options : Object,
 ) -> NullableObject = "objc2_CIContext_contextWithCGLContext_pixelFormat_options_"
 
 ///|
+/// Deprecated (SDK): macOS 10.6. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/cicontext/contextwithcglcontext:pixelformat:options:
+#deprecated("Apple SDK: macOS 10.6. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CIContext::context_with_cgl_context(
-  cglctx : @OpenGL.CGLContextObj,
-  pixel_format? : @OpenGL.CGLPixelFormatObj,
+  cglctx : @Objc2Runtime.CGLContextObj,
+  pixel_format? : @Objc2Runtime.CGLPixelFormatObj,
   options? : @Foundation.NSDictionary,
 ) -> CIContext {
   let objc2_pixel_format_raw = match pixel_format {
     Some(v) => v
-    None => @OpenGL.null_cglpixelformatobj()
+    None => @Objc2Runtime.null_cglpixelformatobj()
   }
   CIContext::from_object(
     @Objc2Runtime.nonnull_object(
@@ -10986,6 +11010,8 @@ extern "C" fn cicontext_drawImage_atPoint_fromRect_(
 ) -> Unit = "objc2_CIContext_drawImage_atPoint_fromRect_"
 
 ///|
+/// Deprecated on macOS 10.8, iOS 6.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/cicontext/draw(_:at:from:)
 pub fn CIContext::draw_image_at_point(
   self : CIContext,
@@ -11052,6 +11078,8 @@ extern "C" fn cicontext_createCGLayerWithSize_info_(
 ) -> @CoreGraphics.CGLayer = "objc2_CIContext_createCGLayerWithSize_info_"
 
 ///|
+/// Deprecated on macOS 10.11; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/cicontext/createcglayer(with:info:)
 pub fn CIContext::create_cg_layer_with_size(
   self : CIContext,
@@ -11655,7 +11683,10 @@ pub fn CIContext::offline_gpu_count() -> UInt32 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.14. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/cicontext/init(forofflinegpuat:)
+#deprecated("Apple SDK: macOS 10.14. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CIContext::context_for_offline_gpu_at_index(
   index : UInt32,
 ) -> CIContext? {
@@ -11677,16 +11708,19 @@ extern "C" fn cicontext_contextForOfflineGPUAtIndex_colorSpace_options_sharedCon
   index : Int32,
   color_space : @CoreGraphics.CGColorSpace,
   options : Object,
-  shared_context : @OpenGL.CGLContextObj,
+  shared_context : @Objc2Runtime.CGLContextObj,
 ) -> NullableObject = "objc2_CIContext_contextForOfflineGPUAtIndex_colorSpace_options_sharedContext_"
 
 ///|
+/// Deprecated (SDK): macOS 10.14. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/cicontext/init(forofflinegpuat:colorspace:options:sharedcontext:)
+#deprecated("Apple SDK: macOS 10.14. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CIContext::context_for_offline_gpu_at_index_color_space(
   index : UInt32,
   color_space? : @CoreGraphics.CGColorSpace,
   options? : @Foundation.NSDictionary,
-  shared_context? : @OpenGL.CGLContextObj,
+  shared_context? : @Objc2Runtime.CGLContextObj,
 ) -> CIContext? {
   let objc2_color_space_raw = match color_space {
     Some(v) => v
@@ -11694,7 +11728,7 @@ pub fn CIContext::context_for_offline_gpu_at_index_color_space(
   }
   let objc2_shared_context_raw = match shared_context {
     Some(v) => v
-    None => @OpenGL.null_cglcontextobj()
+    None => @Objc2Runtime.null_cglcontextobj()
   }
   CIContext::adopt(
     cicontext_contextForOfflineGPUAtIndex_colorSpace_options_sharedContext_(
@@ -12474,9 +12508,12 @@ pub fn CIContext::start_task_to_clear(
 }
 
 ///|
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. Core Image OpenGLES API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/cicontext/init(eaglcontext:)-8ajef
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. Core Image OpenGLES API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CIContext::context_with_eagl_context(
-  eagl_context : @OpenGLES.EAGLContext,
+  eagl_context : @Foundation.NSObject,
 ) -> CIContext {
   CIContext::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12492,9 +12529,12 @@ pub fn CIContext::context_with_eagl_context(
 }
 
 ///|
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. Core Image OpenGLES API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/coreimage/cicontext/init(eaglcontext:options:)-6uyqj
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. Core Image OpenGLES API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CIContext::context_with_eagl_context_options(
-  eagl_context : @OpenGLES.EAGLContext,
+  eagl_context : @Foundation.NSObject,
   options? : @Foundation.NSDictionary,
 ) -> CIContext {
   CIContext::from_object(
@@ -13300,9 +13340,10 @@ extern "C" fn cifilter_serializedXMPFromFilters_inputImageExtent_(
 ) -> NullableObject = "objc2_CIFilter_serializedXMPFromFilters_inputImageExtent_"
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/cifilter-swift.class/serializedxmp(from:inputimageextent:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn CIFilter::serialized_xmp_from_filters(
   filters : @Foundation.NSArrayOf[CIFilter],
   input_image_extent~ : @CoreFoundation.CGRect,
@@ -13331,9 +13372,10 @@ extern "C" fn cifilter_filterArrayFromSerializedXMP_inputImageExtent_error_(
 ) -> NullableObject = "objc2_CIFilter_filterArrayFromSerializedXMP_inputImageExtent_error_"
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/cifilter-swift.class/filterarray(fromserializedxmp:inputimageextent:error:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn CIFilter::filter_array_from_serialized_xmp(
   xmp_data : @Foundation.NSData,
   input_image_extent~ : @CoreFoundation.CGRect,
@@ -13796,9 +13838,10 @@ pub fn CIFilter::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0. Core Image Kernel Language API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/cikernel/makekernels(source:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0. Core Image Kernel Language API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CIKernel::kernels_with_string(
   string : S,
 ) -> @Foundation.NSArrayOf[CIKernel]? {
@@ -13842,9 +13885,10 @@ pub fn[S : @Foundation.ToNSString] CIKernel::kernels_with_metal_string(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0. Core Image Kernel Language API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/cikernel/init(source:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0. Core Image Kernel Language API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CIKernel::kernel_with_string(
   string : S,
 ) -> CIKernel? {
@@ -14349,9 +14393,10 @@ pub fn CIKernel::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0. Core Image Kernel Language API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/cicolorkernel/init(source:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0. Core Image Kernel Language API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CIColorKernel::kernel_with_string(
   string : S,
 ) -> CIColorKernel? {
@@ -14851,9 +14896,10 @@ pub fn CIColorKernel::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0. Core Image Kernel Language API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciwarpkernel/init(source:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0. Core Image Kernel Language API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CIWarpKernel::kernel_with_string(
   string : S,
 ) -> CIWarpKernel? {
@@ -15390,9 +15436,10 @@ pub fn CIWarpKernel::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0. Core Image Kernel Language API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciblendkernel/init(source:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0. Core Image Kernel Language API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CIBlendKernel::kernel_with_string(
   string : S,
 ) -> CIBlendKernel? {
@@ -28383,9 +28430,10 @@ pub fn CIFilterGenerator::new_with_contents_of_url(
 ///         ~Library/Graphics/Image Units
 /// If called more than once, newly added plug-ins will be loaded but you cannot remove a plug-in and its filters.
 ///
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15.
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciplugin/loadallplugins()
+#deprecated("Apple SDK: macOS 10.15.")
 pub fn CIPlugIn::load_all_plug_ins() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CIPlugIn"),
@@ -28414,9 +28462,10 @@ extern "C" fn ciplugin_loadPlugIn_allowNonExecutable_(
 ///|
 /// Loads a plug-in specified by its URL.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciplugin/loadplugin:allownonexecutable:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn CIPlugIn::load_plug_in_allow_non_executable(
   url : @Foundation.NSURL,
   allow_non_executable : Bool,
@@ -28435,9 +28484,10 @@ extern "C" fn ciplugin_loadPlugIn_allowExecutableCode_(
 /// Loads a plug-in specified by its URL.
 /// If allowExecutableCode is NO, filters containing executable code will not be loaded. If YES, any kind of filter will be loaded.
 ///
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15.
 ///
 /// Docs: https://developer.apple.com/documentation/coreimage/ciplugin/load(_:allowexecutablecode:)
+#deprecated("Apple SDK: macOS 10.15.")
 pub fn CIPlugIn::load_plug_in_allow_executable_code(
   url : @Foundation.NSURL,
   allow_executable_code : Bool,

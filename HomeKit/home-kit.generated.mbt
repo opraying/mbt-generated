@@ -10143,9 +10143,10 @@ pub fn HMAccessory::name(self : HMAccessory) -> String {
 ///
 /// Use uniqueIdentifier to obtain the identifier for this object.
 ///
-/// Deprecated: iOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmaccessory/identifier
+#deprecated("Apple SDK: iOS 9.0, visionOS 1.0. No longer supported.")
 pub fn HMAccessory::identifier(self : HMAccessory) -> @Foundation.NSUUID {
   @Foundation.NSUUID::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10244,9 +10245,10 @@ pub fn HMAccessory::is_bridged(self : HMAccessory) -> Bool {
 /// Use uniqueIdentifiersForBridgedAccessories to obtain the identifiers for the
 ///             bridged accessories.
 ///
-/// Deprecated: iOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmaccessory/identifiersforbridgedaccessories
+#deprecated("Apple SDK: iOS 9.0, visionOS 1.0. No longer supported.")
 pub fn HMAccessory::identifiers_for_bridged_accessories(
   self : HMAccessory,
 ) -> @Foundation.NSArrayOf[@Foundation.NSUUID]? {
@@ -10542,9 +10544,10 @@ pub fn HMAccessory::identify_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.0, tvOS 10.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, tvOS 10.0, watchOS 2.0, visionOS 1.0. HMAccessory objects are created by their parent container objects. Directly creating them is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmaccessory/init()
+#deprecated("Apple SDK: iOS 8.0, tvOS 10.0, watchOS 2.0, visionOS 1.0. HMAccessory objects are created by their parent container objects. Directly creating them is not supported.")
 pub fn HMAccessory::init(self : HMAccessory) -> HMAccessory {
   HMAccessory::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11734,9 +11737,10 @@ pub fn HMAccessoryCategory::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 13.3, iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. HMAction is abstract.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmaction/init()
+#deprecated("Apple SDK: iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. HMAction is abstract.")
 pub fn HMAction::init(self : HMAction) -> HMAction {
   HMAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11751,9 +11755,10 @@ pub fn HMAction::init(self : HMAction) -> HMAction {
 }
 
 ///|
-/// Deprecated: macOS 13.3, iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. HMAction is abstract.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmaction/new()
+#deprecated("Apple SDK: iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. HMAction is abstract.")
 pub fn HMAction::new() -> HMAction {
   HMAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12975,9 +12980,10 @@ pub fn HMCharacteristic::update_authorization_data_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.0, tvOS 10.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, tvOS 10.0, watchOS 2.0, visionOS 1.0. HMCharacteristic objects are created by their parent container objects. Directly creating them is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmcharacteristic/init()
+#deprecated("Apple SDK: iOS 8.0, tvOS 10.0, watchOS 2.0, visionOS 1.0. HMCharacteristic objects are created by their parent container objects. Directly creating them is not supported.")
 pub fn HMCharacteristic::init(self : HMCharacteristic) -> HMCharacteristic {
   HMCharacteristic::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14661,9 +14667,10 @@ pub fn HMHome::unblock_accessory_raw(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 15.4 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.4. Use -[HMAccessorySetupManager performAccessorySetupUsingRequest:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/addandsetupaccessories(completionhandler:)
+#deprecated("Apple SDK: iOS 15.4. Use -[HMAccessorySetupManager performAccessorySetupUsingRequest:completionHandler:] instead.")
 pub fn HMHome::add_and_setup_accessories(
   self : HMHome,
   completion : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -14700,9 +14707,10 @@ pub fn HMHome::add_and_setup_accessories_raw(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 15.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0. Use -[HMAccessorySetupManager performAccessorySetupUsingRequest:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/addandsetupaccessories(with:completionhandler:)
+#deprecated("Apple SDK: iOS 15.0. Use -[HMAccessorySetupManager performAccessorySetupUsingRequest:completionHandler:] instead.")
 pub fn HMHome::add_and_setup_accessories_with_payload(
   self : HMHome,
   payload : HMAccessorySetupPayload,
@@ -14769,9 +14777,10 @@ pub fn HMHome::current_user(self : HMHome) -> HMUser {
 ///|
 /// Array of HMUser objects that represent all users associated with the home.
 ///
-/// Deprecated: iOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/users
+#deprecated("Apple SDK: iOS 9.0, visionOS 1.0. No longer supported.")
 pub fn HMHome::users(self : HMHome) -> @Foundation.NSArrayOf[HMUser] {
   let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14834,9 +14843,10 @@ pub fn HMHome::manage_users_raw(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/adduser(completionhandler:)
+#deprecated("Apple SDK: iOS 9.0, visionOS 1.0.")
 pub fn HMHome::add_user(
   self : HMHome,
   completion : (HMUser?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -14876,9 +14886,10 @@ pub fn HMHome::add_user_raw(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/removeuser(_:completionhandler:)
+#deprecated("Apple SDK: iOS 9.0, visionOS 1.0.")
 pub fn HMHome::remove_user(
   self : HMHome,
   user : HMUser,
@@ -16039,9 +16050,10 @@ pub async fn HMHome::unblock_accessory_async(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 15.4 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.4. Use -[HMAccessorySetupManager performAccessorySetupUsingRequest:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/addandsetupaccessories(completionhandler:)
+#deprecated("Apple SDK: iOS 15.4. Use -[HMAccessorySetupManager performAccessorySetupUsingRequest:completionHandler:] instead.")
 pub async fn HMHome::add_and_setup_accessories_async(
   self : HMHome,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -16061,9 +16073,10 @@ pub async fn HMHome::add_and_setup_accessories_async(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 15.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0. Use -[HMAccessorySetupManager performAccessorySetupUsingRequest:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/addandsetupaccessories(with:completionhandler:)
+#deprecated("Apple SDK: iOS 15.0. Use -[HMAccessorySetupManager performAccessorySetupUsingRequest:completionHandler:] instead.")
 pub async fn HMHome::add_and_setup_accessories_with_payload_async(
   self : HMHome,
   payload : HMAccessorySetupPayload,
@@ -16112,9 +16125,10 @@ pub async fn HMHome::manage_users_async(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/adduser(completionhandler:)
+#deprecated("Apple SDK: iOS 9.0, visionOS 1.0.")
 pub async fn HMHome::add_user_async(
   self : HMHome,
 ) -> HMUser? raise @Objc2Runtime.CocoaError {
@@ -16137,9 +16151,10 @@ pub async fn HMHome::add_user_async(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhome/removeuser(_:completionhandler:)
+#deprecated("Apple SDK: iOS 9.0, visionOS 1.0.")
 pub async fn HMHome::remove_user_async(
   self : HMHome,
   user : HMUser,
@@ -17116,9 +17131,10 @@ pub fn HMHomeManager::authorization_status(
 ///|
 /// The primary home for this collection.
 ///
-/// Deprecated: macOS 13.0, iOS 16.1, tvOS 16.1, watchOS 9.1, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.1, tvOS 16.1, watchOS 9.1, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhomemanager/primaryhome
+#deprecated("Apple SDK: iOS 16.1, tvOS 16.1, watchOS 9.1, visionOS 1.0. No longer supported.")
 pub fn HMHomeManager::primary_home(self : HMHomeManager) -> HMHome? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -17165,9 +17181,10 @@ pub fn HMHomeManager::homes(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: macOS 13.0, iOS 16.1, tvOS 16.1, watchOS 9.1, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.1, tvOS 16.1, watchOS 9.1, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhomemanager/updateprimaryhome(_:completionhandler:)
+#deprecated("Apple SDK: iOS 16.1, tvOS 16.1, watchOS 9.1, visionOS 1.0. No longer supported.")
 pub fn HMHomeManager::update_primary_home(
   self : HMHomeManager,
   home : HMHome,
@@ -17657,9 +17674,10 @@ pub fn HMHomeManager::class_for_keyed_unarchiver() -> Class {
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: macOS 13.0, iOS 16.1, tvOS 16.1, watchOS 9.1, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.1, tvOS 16.1, watchOS 9.1, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmhomemanager/updateprimaryhome(_:completionhandler:)
+#deprecated("Apple SDK: iOS 16.1, tvOS 16.1, watchOS 9.1, visionOS 1.0. No longer supported.")
 pub async fn HMHomeManager::update_primary_home_async(
   self : HMHomeManager,
   home : HMHome,
@@ -18467,9 +18485,10 @@ pub fn HMService::update_associated_service_type_raw(
 }
 
 ///|
-/// Deprecated: iOS 8.0, tvOS 10.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, tvOS 10.0, watchOS 2.0, visionOS 1.0. HMService objects are created by their parent container objects. Directly creating them is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmservice/init()
+#deprecated("Apple SDK: iOS 8.0, tvOS 10.0, watchOS 2.0, visionOS 1.0. HMService objects are created by their parent container objects. Directly creating them is not supported.")
 pub fn HMService::init(self : HMService) -> HMService {
   HMService::from_object(
     @Objc2Runtime.nonnull_result(
@@ -19447,9 +19466,10 @@ pub fn HMTrigger::action_sets(
 ///|
 /// The date that this trigger was most recently fired.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmtrigger/lastfiredate
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported.")
 pub fn HMTrigger::last_fire_date(self : HMTrigger) -> @Foundation.NSDate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -20096,9 +20116,10 @@ pub fn[S : @Foundation.ToNSString] HMTimerTrigger::init_with_name(
 }
 
 ///|
-/// Deprecated: macOS 13.3, iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmtimertrigger/init(name:firedate:timezone:recurrence:recurrencecalendar:)
+#deprecated("Apple SDK: iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] HMTimerTrigger::init_with_name_fire_date(
   self : HMTimerTrigger,
   name : S,
@@ -20166,9 +20187,10 @@ pub fn HMTimerTrigger::fire_date(self : HMTimerTrigger) -> @Foundation.NSDate {
 }
 
 ///|
-/// Deprecated: macOS 13.3, iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. Use HMEventTrigger with HMCalendarEvent for triggers based on a time-zone-relative time of day.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmtimertrigger/timezone
+#deprecated("Apple SDK: iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. Use HMEventTrigger with HMCalendarEvent for triggers based on a time-zone-relative time of day.")
 pub fn HMTimerTrigger::time_zone(
   self : HMTimerTrigger,
 ) -> @Foundation.NSTimeZone? {
@@ -20211,9 +20233,10 @@ pub fn HMTimerTrigger::recurrence(
 }
 
 ///|
-/// Deprecated: macOS 13.3, iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmtimertrigger/recurrencecalendar
+#deprecated("Apple SDK: iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. No longer supported.")
 pub fn HMTimerTrigger::recurrence_calendar(
   self : HMTimerTrigger,
 ) -> @Foundation.NSCalendar? {
@@ -20271,9 +20294,10 @@ pub fn HMTimerTrigger::update_fire_date_raw(
 }
 
 ///|
-/// Deprecated: macOS 13.3, iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. Use HMEventTrigger with HMCalendarEvent for triggers based on a time-zone-relative time of day.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmtimertrigger/updatetimezone(_:completionhandler:)
+#deprecated("Apple SDK: iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. Use HMEventTrigger with HMCalendarEvent for triggers based on a time-zone-relative time of day.")
 pub fn HMTimerTrigger::update_time_zone(
   self : HMTimerTrigger,
   time_zone : @Foundation.NSTimeZone?,
@@ -20691,9 +20715,10 @@ pub async fn HMTimerTrigger::update_fire_date_async(
 }
 
 ///|
-/// Deprecated: macOS 13.3, iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. Use HMEventTrigger with HMCalendarEvent for triggers based on a time-zone-relative time of day.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmtimertrigger/updatetimezone(_:completionhandler:)
+#deprecated("Apple SDK: iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. Use HMEventTrigger with HMCalendarEvent for triggers based on a time-zone-relative time of day.")
 pub async fn HMTimerTrigger::update_time_zone_async(
   self : HMTimerTrigger,
   time_zone : @Foundation.NSTimeZone?,
@@ -21657,9 +21682,10 @@ pub async fn HMZone::remove_room_async(
 }
 
 ///|
-/// Deprecated: macOS 13.3, iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. HMEvent is abstract.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmevent/init()
+#deprecated("Apple SDK: iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. HMEvent is abstract.")
 pub fn HMEvent::init(self : HMEvent) -> HMEvent {
   HMEvent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -21674,9 +21700,10 @@ pub fn HMEvent::init(self : HMEvent) -> HMEvent {
 }
 
 ///|
-/// Deprecated: macOS 13.3, iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. HMEvent is abstract.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmevent/new()
+#deprecated("Apple SDK: iOS 16.4, tvOS 16.4, watchOS 9.4, visionOS 1.0. HMEvent is abstract.")
 pub fn HMEvent::new() -> HMEvent {
   HMEvent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -23189,9 +23216,10 @@ pub fn HMCharacteristicEvent::trigger_value(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 11.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmcharacteristicevent/updatetriggervalue(_:completionhandler:)
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. No longer supported.")
 pub fn HMCharacteristicEvent::update_trigger_value(
   self : HMCharacteristicEvent,
   trigger_value : @Foundation.NSObject?,
@@ -23556,9 +23584,10 @@ pub fn HMCharacteristicEvent::class_for_keyed_unarchiver() -> Class {
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 11.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmcharacteristicevent/updatetriggervalue(_:completionhandler:)
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. No longer supported.")
 pub async fn HMCharacteristicEvent::update_trigger_value_async(
   self : HMCharacteristicEvent,
   trigger_value : @Foundation.NSObject?,
@@ -24079,9 +24108,10 @@ pub fn HMLocationEvent::region(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmlocationevent/updateregion(_:completionhandler:)
+#deprecated("Apple SDK: iOS 11.0. No longer supported.")
 pub fn HMLocationEvent::update_region(
   self : HMLocationEvent,
   region : @CoreLocation.CLRegion,
@@ -24437,9 +24467,10 @@ pub fn HMLocationEvent::class_for_keyed_unarchiver() -> Class {
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmlocationevent/updateregion(_:completionhandler:)
+#deprecated("Apple SDK: iOS 11.0. No longer supported.")
 pub async fn HMLocationEvent::update_region_async(
   self : HMLocationEvent,
   region : @CoreLocation.CLRegion,
@@ -25279,9 +25310,10 @@ pub fn HMAddAccessoryRequest::requires_setup_payload_url(
 ///|
 /// Indication if the ownership token needs to be updated for this request.
 ///
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmaddaccessoryrequest/requiresownershiptoken
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. No longer supported.")
 pub fn HMAddAccessoryRequest::requires_ownership_token(
   self : HMAddAccessoryRequest,
 ) -> Bool {
@@ -25350,9 +25382,10 @@ pub fn HMAddAccessoryRequest::payload_with_url(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. HMAddAccessoryRequest objects are created by their associated objects. Directly creating them is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmaddaccessoryrequest/init()
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. HMAddAccessoryRequest objects are created by their associated objects. Directly creating them is not supported.")
 pub fn HMAddAccessoryRequest::init(
   self : HMAddAccessoryRequest,
 ) -> HMAddAccessoryRequest {
@@ -28341,9 +28374,10 @@ pub fn HMEventTrigger::trigger_activation_state(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 11.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use updateEvents:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmeventtrigger/addevent(_:completionhandler:)
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use updateEvents:completionHandler: instead.")
 pub fn HMEventTrigger::add_event(
   self : HMEventTrigger,
   event : HMEvent,
@@ -28384,9 +28418,10 @@ pub fn HMEventTrigger::add_event_raw(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 11.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use updateEvents:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmeventtrigger/removeevent(_:completionhandler:)
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use updateEvents:completionHandler: instead.")
 pub fn HMEventTrigger::remove_event(
   self : HMEventTrigger,
   event : HMEvent,
@@ -28650,7 +28685,10 @@ pub fn HMEventTrigger::update_execute_once_raw(
 ///
 /// Returns: Predicate object representing a condition to evaluate before executing the action set.
 ///
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use predicateForEvaluatingTriggerOccurringBeforeSignificantEvent: instead.
+///
 /// Docs: https://developer.apple.com/documentation/homekit/hmeventtrigger/predicateforevaluatingtrigger(occurringbefore:applyingoffset:)
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use predicateForEvaluatingTriggerOccurringBeforeSignificantEvent: instead.")
 pub fn[S : @Foundation.ToNSString] HMEventTrigger::predicate_for_evaluating_trigger_occurring_before_significant_event_applying_offset(
   significant_event : S,
   offset? : @Foundation.NSDateComponents,
@@ -28717,7 +28755,10 @@ pub fn HMEventTrigger::predicate_for_evaluating_trigger_occurring_before_signifi
 ///
 /// Returns: Predicate object representing a condition to evaluate before executing the action set.
 ///
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use predicateForEvaluatingTriggerOccurringAfterSignificantEvent: instead.
+///
 /// Docs: https://developer.apple.com/documentation/homekit/hmeventtrigger/predicateforevaluatingtrigger(occurringafter:applyingoffset:)
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use predicateForEvaluatingTriggerOccurringAfterSignificantEvent: instead.")
 pub fn[S : @Foundation.ToNSString] HMEventTrigger::predicate_for_evaluating_trigger_occurring_after_significant_event_applying_offset(
   significant_event : S,
   offset? : @Foundation.NSDateComponents,
@@ -29295,9 +29336,10 @@ pub fn HMEventTrigger::class_for_keyed_unarchiver() -> Class {
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 11.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use updateEvents:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmeventtrigger/addevent(_:completionhandler:)
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use updateEvents:completionHandler: instead.")
 pub async fn HMEventTrigger::add_event_async(
   self : HMEventTrigger,
   event : HMEvent,
@@ -29318,9 +29360,10 @@ pub async fn HMEventTrigger::add_event_async(
 ///   The NSError provides more information on the status of the request, error
 ///   will be nil on success.
 ///
-/// Deprecated: iOS 11.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0. Use updateEvents:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmeventtrigger/removeevent(_:completionhandler:)
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0. Use updateEvents:completionHandler: instead.")
 pub async fn HMEventTrigger::remove_event_async(
   self : HMEventTrigger,
   event : HMEvent,
@@ -32517,9 +32560,10 @@ pub fn HMCameraView::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraControl is a base class for other types. Directly creating one is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmcameracontrol/init()
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraControl is a base class for other types. Directly creating one is not supported.")
 pub fn HMCameraControl::init(self : HMCameraControl) -> HMCameraControl {
   HMCameraControl::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33245,9 +33289,10 @@ pub fn HMCameraSource::aspect_ratio(self : HMCameraSource) -> Double {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraSource is a base class for other types. Directly creating them is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmcamerasource/init()
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraSource is a base class for other types. Directly creating them is not supported.")
 pub fn HMCameraSource::init(self : HMCameraSource) -> HMCameraSource {
   HMCameraSource::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33588,9 +33633,10 @@ pub fn HMCameraStream::audio_stream_setting(
 /// Parameters:
 /// - `audioStreamSetting`: New audio stream setting.
 ///
-/// Deprecated: iOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmcamerastream/setaudiostreamsetting(_:)
+#deprecated("Apple SDK: iOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn HMCameraStream::set_audio_stream_setting(
   self : HMCameraStream,
   audio_stream_setting : HMCameraAudioStreamSetting,
@@ -33644,9 +33690,10 @@ pub fn HMCameraStream::update_audio_stream_setting_raw(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraStream objects are created by their parent container objects. Directly creating them is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmcamerastream/init()
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraStream objects are created by their parent container objects. Directly creating them is not supported.")
 pub fn HMCameraStream::init(self : HMCameraStream) -> HMCameraStream {
   HMCameraStream::from_object(
     @Objc2Runtime.nonnull_result(
@@ -34088,9 +34135,10 @@ pub fn HMCameraStreamControl::stop_stream(self : HMCameraStreamControl) -> Unit 
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraStreamControl objects are created by their parent container objects. Directly creating them is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmcamerastreamcontrol/init()
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraStreamControl objects are created by their parent container objects. Directly creating them is not supported.")
 pub fn HMCameraStreamControl::init(
   self : HMCameraStreamControl,
 ) -> HMCameraStreamControl {
@@ -34433,9 +34481,10 @@ pub fn HMCameraSnapshot::capture_date(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraSnapshot objects are created by their parent container objects. Directly creating them is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmcamerasnapshot/init()
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraSnapshot objects are created by their parent container objects. Directly creating them is not supported.")
 pub fn HMCameraSnapshot::init(self : HMCameraSnapshot) -> HMCameraSnapshot {
   HMCameraSnapshot::from_object(
     @Objc2Runtime.nonnull_result(
@@ -34826,9 +34875,10 @@ pub fn HMCameraSnapshotControl::take_snapshot(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraSnapshotControl objects are created by their parent container objects. Directly creating them is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/homekit/hmcamerasnapshotcontrol/init()
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. HMCameraSnapshotControl objects are created by their parent container objects. Directly creating them is not supported.")
 pub fn HMCameraSnapshotControl::init(
   self : HMCameraSnapshotControl,
 ) -> HMCameraSnapshotControl {

@@ -323,6 +323,8 @@ pub impl IsAVAudio3DMixing for AVAudio3DMixing with fn as_avaudio3dmixing(self) 
 pub extend AVAudio3DMixing with IsAVAudio3DMixing::{as_avaudio3dmixing}
 
 ///|
+/// Deprecated in the SDK: iOS 6.0, visionOS 1.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosessiondelegate
 pub struct AVAudioSessionDelegate(Object)
 
@@ -11356,9 +11358,10 @@ pub fn AVAudio3DMixing::on_set_occlusion(
 }
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosessiondelegate/begininterruption()
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0. No longer supported.")
 pub fn AVAudioSessionDelegate::begin_interruption(
   self : AVAudioSessionDelegate,
 ) -> Unit {
@@ -11369,6 +11372,8 @@ pub fn AVAudioSessionDelegate::begin_interruption(
 }
 
 ///|
+/// Deprecated on iOS 6.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosessiondelegate/endinterruption(withflags:)
 pub fn AVAudioSessionDelegate::end_interruption_with_flags(
   self : AVAudioSessionDelegate,
@@ -11382,9 +11387,10 @@ pub fn AVAudioSessionDelegate::end_interruption_with_flags(
 }
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosessiondelegate/endinterruption()
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0. No longer supported.")
 pub fn AVAudioSessionDelegate::end_interruption(
   self : AVAudioSessionDelegate,
 ) -> Unit {
@@ -11395,9 +11401,10 @@ pub fn AVAudioSessionDelegate::end_interruption(
 }
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosessiondelegate/inputisavailablechanged(_:)
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0. No longer supported.")
 pub fn AVAudioSessionDelegate::input_is_available_changed(
   self : AVAudioSessionDelegate,
   is_input_available : Bool,
@@ -11542,6 +11549,8 @@ pub fn AVAudioPlayerDelegate::audio_player_decode_error_did_occur(
 }
 
 ///|
+/// Deprecated on iOS 8.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerbegininterruption(_:)
 pub fn AVAudioPlayerDelegate::audio_player_begin_interruption(
   self : AVAudioPlayerDelegate,
@@ -11555,6 +11564,8 @@ pub fn AVAudioPlayerDelegate::audio_player_begin_interruption(
 }
 
 ///|
+/// Deprecated on iOS 8.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerendinterruption(_:withoptions:)
 pub fn AVAudioPlayerDelegate::audio_player_end_interruption_with_options(
   self : AVAudioPlayerDelegate,
@@ -11570,6 +11581,8 @@ pub fn AVAudioPlayerDelegate::audio_player_end_interruption_with_options(
 }
 
 ///|
+/// Deprecated on iOS 6.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerendinterruption(_:withflags:)
 pub fn AVAudioPlayerDelegate::audio_player_end_interruption_with_flags(
   self : AVAudioPlayerDelegate,
@@ -11585,6 +11598,8 @@ pub fn AVAudioPlayerDelegate::audio_player_end_interruption_with_flags(
 }
 
 ///|
+/// Deprecated on iOS 6.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerendinterruption(_:)
 pub fn AVAudioPlayerDelegate::audio_player_end_interruption(
   self : AVAudioPlayerDelegate,
@@ -11806,7 +11821,10 @@ pub fn AVAudioRecorderDelegate::audio_recorder_encode_error_did_occur(
 ///
 /// Deprecated - use AVAudioSession instead.
 ///
+/// Deprecated (SDK): iOS 8.0, watchOS 2.0, visionOS 1.0. Deprecated - use AVAudioSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiorecorderdelegate/audiorecorderbegininterruption(_:)
+#deprecated("Apple SDK: iOS 8.0, watchOS 2.0, visionOS 1.0. Deprecated - use AVAudioSession instead.")
 pub fn AVAudioRecorderDelegate::audio_recorder_begin_interruption(
   self : AVAudioRecorderDelegate,
   recorder : AVAudioRecorder,
@@ -11823,7 +11841,10 @@ pub fn AVAudioRecorderDelegate::audio_recorder_begin_interruption(
 ///
 /// Currently the only flag is AVAudioSessionInterruptionFlags_ShouldResume.  Deprecated - use AVAudioSession instead.
 ///
+/// Deprecated (SDK): iOS 8.0, watchOS 2.0, visionOS 1.0. Deprecated - use AVAudioSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiorecorderdelegate/audiorecorderendinterruption(_:withoptions:)
+#deprecated("Apple SDK: iOS 8.0, watchOS 2.0, visionOS 1.0. Deprecated - use AVAudioSession instead.")
 pub fn AVAudioRecorderDelegate::audio_recorder_end_interruption_with_options(
   self : AVAudioRecorderDelegate,
   recorder : AVAudioRecorder,
@@ -11842,7 +11863,10 @@ pub fn AVAudioRecorderDelegate::audio_recorder_end_interruption_with_options(
 ///
 /// Deprecated - use AVAudioSession instead.
 ///
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0, visionOS 1.0. Deprecated - use AVAudioSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiorecorderdelegate/audiorecorderendinterruption(_:withflags:)
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0, visionOS 1.0. Deprecated - use AVAudioSession instead.")
 pub fn AVAudioRecorderDelegate::audio_recorder_end_interruption_with_flags(
   self : AVAudioRecorderDelegate,
   recorder : AVAudioRecorder,
@@ -11861,7 +11885,10 @@ pub fn AVAudioRecorderDelegate::audio_recorder_end_interruption_with_flags(
 ///
 /// Deprecated - use AVAudioSession instead.
 ///
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0, visionOS 1.0. Deprecated - use AVAudioSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiorecorderdelegate/audiorecorderendinterruption(_:)
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0, visionOS 1.0. Deprecated - use AVAudioSession instead.")
 pub fn AVAudioRecorderDelegate::audio_recorder_end_interruption(
   self : AVAudioRecorderDelegate,
   recorder : AVAudioRecorder,
@@ -14919,7 +14946,10 @@ extern "C" fn avaudioformat_initWithCMAudioFormatDescription_(
 ///
 ///   If formatDescription is invalid, this method fails (returns nil).
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioformat/init(cmaudioformatdescription:)-8rdfj
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioFormat::init_with_cm_audio_format_description(
   self : AVAudioFormat,
   format_description : @CoreMedia.CMAudioFormatDescription,
@@ -15646,6 +15676,7 @@ pub fn AVAudioFormat::new_with_settings(
 
 ///|
 /// `AVAudioFormat::alloc()` then `AVAudioFormat::init_with_cm_audio_format_description`.
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioFormat::new_with_cm_audio_format_description(
   format_description : @CoreMedia.CMAudioFormatDescription,
 ) -> AVAudioFormat {
@@ -18187,7 +18218,10 @@ pub fn AVAudioNode::name_for_output_bus(
 ///  start engine
 /// </pre>
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudionode/installtap(onbus:buffersize:format:block:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioNode::install_tap_on_bus(
   self : AVAudioNode,
   bus : UInt64,
@@ -20646,7 +20680,10 @@ extern "C" fn avaudioengine_connect_to_fromBus_toBus_format_(
 /// Note that any pre-existing connection(s) involving the source's output bus or the
 /// destination's input bus will be broken.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioengine/connect(_:to:frombus:tobus:format:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioEngine::connect_to_from_bus(
   self : AVAudioEngine,
   node1 : AVAudioNode,
@@ -20751,7 +20788,10 @@ pub fn AVAudioEngine::connect_to_from_bus_to_bus_format_error(
 /// and bus 0 on the destination node, except in the case of a destination which is a mixer,
 /// in which case the destination is the mixer's nextAvailableInputBus.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioengine/connect(_:to:format:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioEngine::connect_to_format(
   self : AVAudioEngine,
   node1 : AVAudioNode,
@@ -20862,7 +20902,10 @@ extern "C" fn avaudioengine_connect_toConnectionPoints_fromBus_format_(
 ///   - any AVAudioUnitTimeEffect
 ///   - any sample rate conversion
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioengine/connect(_:to:frombus:format:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioEngine::connect_to_connection_points(
   self : AVAudioEngine,
   source_node : AVAudioNode,
@@ -21694,9 +21737,10 @@ pub fn AVAudioEngine::manual_rendering_sample_time(
 /// Any client installed block on the source node's audio unit `AUMIDIOutputEventBlock`
 /// will be overwritten when making the MIDI connection.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioengine/connectmidi(_:to:format:block:)-3bc13
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn AVAudioEngine::connect_midi_to_format_block(
   self : AVAudioEngine,
   source_node : AVAudioNode,
@@ -21856,9 +21900,10 @@ pub fn AVAudioEngine::connect_midi_to_format_event_list_provider_raw(
 /// Any client installed block on the source node's audio unit `AUMIDIOutputEventBlock`
 /// will be overwritten when making the MIDI connection.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioengine/connectmidi(_:to:format:block:)-666bc
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0.")
 pub fn AVAudioEngine::connect_midi_to_nodes_format_block(
   self : AVAudioEngine,
   source_node : AVAudioNode,
@@ -26701,7 +26746,10 @@ pub fn AVAudioEnvironmentNode::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Deprecated - use initForReading or initForWriting.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiofile/init()
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0. Deprecated - use initForReading or initForWriting.")
 pub fn AVAudioFile::init(self : AVAudioFile) -> AVAudioFile {
   AVAudioFile::from_object(
     @Objc2Runtime.nonnull_result(
@@ -31166,9 +31214,10 @@ pub fn AVAudioSession::allow_haptics_and_system_sounds_during_recording(
 /// Returns an enum indicating whether the user has granted or denied permission to record, or has
 /// not been asked
 ///
-/// Deprecated: iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, watchOS 10.0, visionOS 1.0. Please use AVAudioApplication recordPermission.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/recordpermission-swift.property
+#deprecated("Apple SDK: iOS 17.0, watchOS 10.0, visionOS 1.0. Please use AVAudioApplication recordPermission.")
 pub fn AVAudioSession::record_permission(
   self : AVAudioSession,
 ) -> AVAudioSessionRecordPermission {
@@ -31189,9 +31238,10 @@ pub fn AVAudioSession::record_permission(
 /// the block once the UI has been dismissed.  'granted' indicates whether permission has been
 /// granted. Note that the block may be called in a different thread context.
 ///
-/// Deprecated: iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, watchOS 10.0, visionOS 1.0. Please use AVAudioApplication requestRecordPermissionWithCompletionHandler.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/requestrecordpermission(_:)
+#deprecated("Apple SDK: iOS 17.0, watchOS 10.0, visionOS 1.0. Please use AVAudioApplication requestRecordPermissionWithCompletionHandler.")
 pub fn AVAudioSession::request_record_permission(
   self : AVAudioSession,
   response : (Bool) -> Unit,
@@ -32421,9 +32471,10 @@ pub fn AVAudioSession::is_microphone_injection_available(
 }
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/delegate
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0. No longer supported.")
 pub fn AVAudioSession::delegate(
   self : AVAudioSession,
 ) -> AVAudioSessionDelegate? {
@@ -32439,9 +32490,10 @@ pub fn AVAudioSession::delegate(
 }
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/delegate
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0. No longer supported.")
 pub fn AVAudioSession::set_delegate(
   self : AVAudioSession,
   value : AVAudioSessionDelegate?,
@@ -32467,9 +32519,10 @@ extern "C" fn avaudiosession_setActive_withFlags_error_(
 ) -> Bool = "objc2_AVAudioSession_setActive_withFlags_error_"
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/setactive(_:withflags:)
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0.")
 pub fn AVAudioSession::set_active_with_flags(
   self : AVAudioSession,
   active : Bool,
@@ -32482,9 +32535,10 @@ pub fn AVAudioSession::set_active_with_flags(
 }
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/inputisavailable
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0.")
 pub fn AVAudioSession::input_is_available(self : AVAudioSession) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -32493,9 +32547,10 @@ pub fn AVAudioSession::input_is_available(self : AVAudioSession) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/currenthardwaresamplerate
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0.")
 pub fn AVAudioSession::current_hardware_sample_rate(
   self : AVAudioSession,
 ) -> Double {
@@ -32506,9 +32561,10 @@ pub fn AVAudioSession::current_hardware_sample_rate(
 }
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/currenthardwareinputnumberofchannels
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0.")
 pub fn AVAudioSession::current_hardware_input_number_of_channels(
   self : AVAudioSession,
 ) -> Int64 {
@@ -32519,9 +32575,10 @@ pub fn AVAudioSession::current_hardware_input_number_of_channels(
 }
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/currenthardwareoutputnumberofchannels
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0.")
 pub fn AVAudioSession::current_hardware_output_number_of_channels(
   self : AVAudioSession,
 ) -> Int64 {
@@ -32539,9 +32596,10 @@ extern "C" fn avaudiosession_setPreferredHardwareSampleRate_error_(
 ) -> Bool = "objc2_AVAudioSession_setPreferredHardwareSampleRate_error_"
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/setpreferredhardwaresamplerate(_:)
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0.")
 pub fn AVAudioSession::set_preferred_hardware_sample_rate(
   self : AVAudioSession,
   sample_rate : Double,
@@ -32556,9 +32614,10 @@ pub fn AVAudioSession::set_preferred_hardware_sample_rate(
 }
 
 ///|
-/// Deprecated: iOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiosession/preferredhardwaresamplerate
+#deprecated("Apple SDK: iOS 6.0, visionOS 1.0.")
 pub fn AVAudioSession::preferred_hardware_sample_rate(
   self : AVAudioSession,
 ) -> Double {
@@ -36083,7 +36142,10 @@ pub fn AVAudioPlayerNode::prepare_with_frame_count(
 ///
 ///   equivalent to playAtTime:nil
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioplayernode/play()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioPlayerNode::play(self : AVAudioPlayerNode) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -36150,7 +36212,10 @@ pub fn AVAudioPlayerNode::play_and_return_error(
 /// }
 /// </pre>
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudioplayernode/play(at:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVAudioPlayerNode::play_at_time(
   self : AVAudioPlayerNode,
   when? : AVAudioTime,
@@ -41028,6 +41093,8 @@ pub fn AVAudioUnitComponent::version_string(
 ///|
 /// URL representing location of component
 ///
+/// Deprecated on macOS 10.11; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiounitcomponent/componenturl
 pub fn AVAudioUnitComponent::component_url(
   self : AVAudioUnitComponent,
@@ -44756,9 +44823,10 @@ pub fn AVAudioUnitSampler::set_overall_gain(
 ///   Range:     -90.0 -> +12 db
 ///   Default: 0 db
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiounitsampler/mastergain
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn AVAudioUnitSampler::master_gain(self : AVAudioUnitSampler) -> Double {
   @Objc2Runtime.msg_send_f32(
     self.as_object(),
@@ -44771,9 +44839,10 @@ pub fn AVAudioUnitSampler::master_gain(self : AVAudioUnitSampler) -> Double {
 ///   Range:     -90.0 -> +12 db
 ///   Default: 0 db
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfaudio/avaudiounitsampler/mastergain
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn AVAudioUnitSampler::set_master_gain(
   self : AVAudioUnitSampler,
   value : Double,

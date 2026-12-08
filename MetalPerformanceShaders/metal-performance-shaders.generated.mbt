@@ -61514,6 +61514,8 @@ pub impl @Foundation.IsNSObject for MPSFColorConversion with fn as_nsobject(
 /// limited by the Metal device's buffer size limits. Therefore, do not group acceleration
 /// structures unless they are likely to be used in the same instance acceleration structure.
 ///
+/// Deprecated in the SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructuregroup
 pub struct MPSAccelerationStructureGroup(Object)
 
@@ -61678,6 +61680,8 @@ pub impl @Foundation.IsNSObject for MPSAccelerationStructureGroup with fn as_nso
 /// buffer after intersection tests have been encoded into a command buffer, but the contents of
 /// …
 ///
+/// Deprecated in the SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure
 pub struct MPSAccelerationStructure(Object)
 
@@ -61818,6 +61822,8 @@ pub impl @Foundation.IsNSObject for MPSAccelerationStructure with fn as_nsobject
 ///|
 /// A vertex buffer and optional index and mask buffer for a set of polygons
 ///
+/// Deprecated in the SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer
 pub struct MPSPolygonBuffer(Object)
 
@@ -61931,6 +61937,8 @@ pub impl @Foundation.IsNSObject for MPSPolygonBuffer with fn as_nsobject(self) {
 /// An acceleration structure built over polygonal shapes
 ///
 /// See MPSAccelerationStructure for more information
+///
+/// Deprecated in the SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure
 pub struct MPSPolygonAccelerationStructure(Object)
@@ -62092,6 +62100,8 @@ pub impl @Foundation.IsNSObject for MPSPolygonAccelerationStructure with fn as_n
 /// An acceleration structure built over triangles
 ///
 /// See MPSPolygonAccelerationStructure for more information
+///
+/// Deprecated in the SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpstriangleaccelerationstructure
 pub struct MPSTriangleAccelerationStructure(Object)
@@ -62267,6 +62277,8 @@ pub impl @Foundation.IsNSObject for MPSTriangleAccelerationStructure with fn as_
 /// An acceleration structure built over quadrilaterals
 ///
 /// See MPSPolygonAccelerationStructure for more information
+///
+/// Deprecated in the SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsquadrilateralaccelerationstructure
 pub struct MPSQuadrilateralAccelerationStructure(Object)
@@ -62485,6 +62497,8 @@ pub impl @Foundation.IsNSObject for MPSQuadrilateralAccelerationStructure with f
 ///
 /// Next, create a buffer containing the acceleration structure index for each instance, and
 /// …
+///
+/// Deprecated in the SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure
 pub struct MPSInstanceAccelerationStructure(Object)
@@ -63240,6 +63254,8 @@ pub impl @Foundation.IsNSObject for MPSTemporalAA with fn as_nsobject(self) {
 /// data types add support for minimum and maximum intersection distances and ray masks. These
 /// data types are available in the Metal Shading Language by including the
 /// …
+///
+/// Deprecated in the SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector
 pub struct MPSRayIntersector(Object)
@@ -71223,6 +71239,8 @@ extern "C" fn mpsmatrixdescriptor_matrixDescriptorWithDimensions_columns_rowByte
 ///             class.
 ///             The number of matrices described is initialized to 1.
 ///
+/// Deprecated on iOS 11.0, tvOS 11.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsmatrixdescriptor/init(dimensions:columns:rowbytes:datatype:)
 pub fn MPSMatrixDescriptor::matrix_descriptor_with_dimensions(
   rows : UInt64,
@@ -71350,6 +71368,8 @@ extern "C" fn mpsmatrixdescriptor_rowBytesFromColumns_dataType_(
 ///             bytes, which gives best performance for a given number of columns.  Using this row stride
 ///             to construct your array is recommended, but not required (provided that the stride
 ///             used is still large enough to allocate a full row of data).
+///
+/// Deprecated on iOS 11.0, tvOS 11.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsmatrixdescriptor/rowbytes(fromcolumns:datatype:)
 pub fn MPSMatrixDescriptor::row_bytes_from_columns(
@@ -75602,9 +75622,10 @@ pub fn MPSState::destination_image_descriptor_for_source_images(
 ///              available to facilitate debugging and to allow you to write your own
 ///              state objects.
 ///
-/// Deprecated: macOS 10.13.4, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.4, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsstate/resource
+#deprecated("Apple SDK: macOS 10.13.4, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSState::resource(self : MPSState) -> @Metal.MTLResource? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -76093,9 +76114,10 @@ pub fn MPSKeyedUnarchiver::mps_mtl_device(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpskeyedunarchiver/unarchiveobject(with:device:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSKeyedUnarchiver::unarchive_object_with_data(
   data : @Foundation.NSData,
   device~ : @Metal.MTLDevice,
@@ -76114,9 +76136,10 @@ pub fn MPSKeyedUnarchiver::unarchive_object_with_data(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpskeyedunarchiver/unarchivetoplevelobject(with:device:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSKeyedUnarchiver::unarchive_top_level_object_with_data(
   data : @Foundation.NSData,
   device~ : @Metal.MTLDevice,
@@ -76139,9 +76162,10 @@ pub fn MPSKeyedUnarchiver::unarchive_top_level_object_with_data(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpskeyedunarchiver/unarchiveobject(withfile:device:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSKeyedUnarchiver::unarchive_object_with_file(
   path : S,
   device~ : @Metal.MTLDevice,
@@ -76161,9 +76185,10 @@ pub fn[S : @Foundation.ToNSString] MPSKeyedUnarchiver::unarchive_object_with_fil
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpskeyedunarchiver/init(device:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSKeyedUnarchiver::init_with_device(
   self : MPSKeyedUnarchiver,
   device : @Metal.MTLDevice,
@@ -76181,9 +76206,10 @@ pub fn MPSKeyedUnarchiver::init_with_device(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpskeyedunarchiver/init(forreadingwith:device:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSKeyedUnarchiver::init_for_reading_with_data(
   self : MPSKeyedUnarchiver,
   data : @Foundation.NSData,
@@ -76680,6 +76706,7 @@ pub fn MPSKeyedUnarchiver::new_for_reading_from_data_device(
 
 ///|
 /// `MPSKeyedUnarchiver::alloc()` then `MPSKeyedUnarchiver::init_with_device`.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSKeyedUnarchiver::new_with_device(
   device : @Metal.MTLDevice,
 ) -> MPSKeyedUnarchiver? {
@@ -137199,9 +137226,10 @@ extern "C" fn mpscnnneuronlinear_initWithDevice_a_b_(
 ///
 /// Returns: A valid MPSCNNNeuronLinear object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronlinear/init(device:a:b:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronLinear::init_with_device_a(
   self : MPSCNNNeuronLinear,
   device : @Metal.MTLDevice,
@@ -137704,9 +137732,10 @@ extern "C" fn mpscnnneuronrelu_initWithDevice_a_(
 ///
 /// Returns: A valid MPSCNNNeuronReLU object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronrelu/init(device:a:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronReLU::init_with_device_a(
   self : MPSCNNNeuronReLU,
   device : @Metal.MTLDevice,
@@ -138135,6 +138164,7 @@ pub fn MPSCNNNeuronReLU::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSCNNNeuronReLU::alloc()` then `MPSCNNNeuronReLU::init_with_device_a`.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronReLU::new_with_device_a(
   device : @Metal.MTLDevice,
   a : Double,
@@ -138204,9 +138234,10 @@ extern "C" fn mpscnnneuronprelu_initWithDevice_a_count_(
 ///
 /// Returns: A valid MPSCNNNeuronPReLU object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronprelu/init(device:a:count:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronPReLU::init_with_device_a_count(
   self : MPSCNNNeuronPReLU,
   device : @Metal.MTLDevice,
@@ -138644,6 +138675,7 @@ pub fn MPSCNNNeuronPReLU::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSCNNNeuronPReLU::alloc()` then `MPSCNNNeuronPReLU::init_with_device_a_count`.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronPReLU::new_with_device_a_count(
   device : @Metal.MTLDevice,
   a : ArrayView[Double],
@@ -138703,9 +138735,10 @@ pub fn MPSCNNNeuronPReLU::new_with_coder(
 ///
 /// Returns: A valid MPSCNNNeuronSigmoid object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronsigmoid/init(device:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronSigmoid::init_with_device(
   self : MPSCNNNeuronSigmoid,
   device : @Metal.MTLDevice,
@@ -139136,6 +139169,7 @@ pub fn MPSCNNNeuronSigmoid::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSCNNNeuronSigmoid::alloc()` then `MPSCNNNeuronSigmoid::init_with_device`.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronSigmoid::new_with_device(
   device : @Metal.MTLDevice,
 ) -> MPSCNNNeuronSigmoid {
@@ -139201,9 +139235,10 @@ extern "C" fn mpscnnneuronhardsigmoid_initWithDevice_a_b_(
 ///
 /// Returns: A valid MPSCNNNeuronHardSigmoid object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronhardsigmoid/init(device:a:b:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronHardSigmoid::init_with_device_a(
   self : MPSCNNNeuronHardSigmoid,
   device : @Metal.MTLDevice,
@@ -139711,9 +139746,10 @@ extern "C" fn mpscnnneurontanh_initWithDevice_a_b_(
 ///
 /// Returns: A valid MPSCNNNeuronTanH object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneurontanh/init(device:a:b:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronTanH::init_with_device_a(
   self : MPSCNNNeuronTanH,
   device : @Metal.MTLDevice,
@@ -140200,9 +140236,10 @@ pub fn MPSCNNNeuronTanH::new_with_coder(
 ///
 /// Returns: A valid MPSCNNNeuronAbsolute object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronabsolute/init(device:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronAbsolute::init_with_device(
   self : MPSCNNNeuronAbsolute,
   device : @Metal.MTLDevice,
@@ -140633,6 +140670,7 @@ pub fn MPSCNNNeuronAbsolute::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSCNNNeuronAbsolute::alloc()` then `MPSCNNNeuronAbsolute::init_with_device`.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronAbsolute::new_with_device(
   device : @Metal.MTLDevice,
 ) -> MPSCNNNeuronAbsolute {
@@ -140701,9 +140739,10 @@ extern "C" fn mpscnnneuronsoftplus_initWithDevice_a_b_(
 ///
 /// Returns: A valid MPSCNNNeuronSoftPlus object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronsoftplus/init(device:a:b:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronSoftPlus::init_with_device_a(
   self : MPSCNNNeuronSoftPlus,
   device : @Metal.MTLDevice,
@@ -141200,9 +141239,10 @@ pub fn MPSCNNNeuronSoftPlus::new_with_coder(
 ///
 /// Returns: A valid MPSCNNNeuronSoftSign object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronsoftsign/init(device:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronSoftSign::init_with_device(
   self : MPSCNNNeuronSoftSign,
   device : @Metal.MTLDevice,
@@ -141633,6 +141673,7 @@ pub fn MPSCNNNeuronSoftSign::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSCNNNeuronSoftSign::alloc()` then `MPSCNNNeuronSoftSign::init_with_device`.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronSoftSign::new_with_device(
   device : @Metal.MTLDevice,
 ) -> MPSCNNNeuronSoftSign {
@@ -141699,9 +141740,10 @@ extern "C" fn mpscnnneuronelu_initWithDevice_a_(
 ///
 /// Returns: A valid MPSCNNNeuronELU object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronelu/init(device:a:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronELU::init_with_device_a(
   self : MPSCNNNeuronELU,
   device : @Metal.MTLDevice,
@@ -142124,6 +142166,7 @@ pub fn MPSCNNNeuronELU::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSCNNNeuronELU::alloc()` then `MPSCNNNeuronELU::init_with_device_a`.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronELU::new_with_device_a(
   device : @Metal.MTLDevice,
   a : Double,
@@ -142190,9 +142233,10 @@ extern "C" fn mpscnnneuronrelun_initWithDevice_a_b_(
 ///
 /// Returns: A valid MPSCNNNeuronReLUN object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronrelun/init(device:a:b:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronReLUN::init_with_device_a(
   self : MPSCNNNeuronReLUN,
   device : @Metal.MTLDevice,
@@ -142697,9 +142741,10 @@ extern "C" fn mpscnnneuronpower_initWithDevice_a_b_c_(
 ///
 /// Returns: A valid MPSCNNNeuronPower object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronpower/init(device:a:b:c:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronPower::init_with_device_a(
   self : MPSCNNNeuronPower,
   device : @Metal.MTLDevice,
@@ -143208,9 +143253,10 @@ extern "C" fn mpscnnneuronexponential_initWithDevice_a_b_c_(
 ///
 /// Returns: A valid MPSCNNNeuronExponential object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronexponential/init(device:a:b:c:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronExponential::init_with_device_a(
   self : MPSCNNNeuronExponential,
   device : @Metal.MTLDevice,
@@ -143724,9 +143770,10 @@ extern "C" fn mpscnnneuronlogarithm_initWithDevice_a_b_c_(
 ///
 /// Returns: A valid MPSCNNNeuronLogarithm object or nil, if failure.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnneuronlogarithm/init(device:a:b:c:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNNeuronLogarithm::init_with_device_a(
   self : MPSCNNNeuronLogarithm,
   device : @Metal.MTLDevice,
@@ -144589,6 +144636,8 @@ pub fn MPSCNNConvolutionDescriptor::set_fused_neuron_descriptor(
 ///             This is deprecated. You dont need to create MPSCNNNeuron object to fuse with convolution. Use neuron properties
 ///             in this descriptor.
 ///
+/// Deprecated on iOS 11.0, tvOS 11.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolutiondescriptor/neuron
 pub fn MPSCNNConvolutionDescriptor::neuron(
   self : MPSCNNConvolutionDescriptor,
@@ -144609,6 +144658,8 @@ pub fn MPSCNNConvolutionDescriptor::neuron(
 ///             Default is nil.
 ///             This is deprecated. You dont need to create MPSCNNNeuron object to fuse with convolution. Use neuron properties
 ///             in this descriptor.
+///
+/// Deprecated on iOS 11.0, tvOS 11.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolutiondescriptor/neuron
 pub fn MPSCNNConvolutionDescriptor::set_neuron(
@@ -144695,6 +144746,8 @@ extern "C" fn mpscnnconvolutiondescriptor_cnnConvolutionDescriptorWithKernelWidt
 /// - `neuronFilter`: An optional neuron filter that can be applied to the output of convolution.
 ///
 /// Returns: A valid MPSCNNConvolutionDescriptor object or nil, if failure.
+///
+/// Deprecated on iOS 11.0, tvOS 11.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolutiondescriptor/init(kernelwidth:kernelheight:inputfeaturechannels:outputfeaturechannels:neuronfilter:)
 pub fn MPSCNNConvolutionDescriptor::cnn_convolution_descriptor_with_kernel_width(
@@ -144957,9 +145010,10 @@ extern "C" fn mpscnnconvolutiondescriptor_setNeuronType_parameterA_parameterB_(
 /// - `parameterA`: parameterA of neuron activation that is shared across all channels of convolution output.
 /// - `parameterB`: parameterB of neuron activation that is shared across all channels of convolution output.
 ///
-/// Deprecated: macOS 10.13.4, iOS 11.3, tvOS 11.3, watchOS 4.3, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolutiondescriptor/setneurontype(_:parametera:parameterb:)
+#deprecated("Apple SDK: macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.")
 pub fn MPSCNNConvolutionDescriptor::set_neuron_type(
   self : MPSCNNConvolutionDescriptor,
   neuron_type : MPSCNNNeuronType,
@@ -144977,9 +145031,10 @@ pub fn MPSCNNConvolutionDescriptor::set_neuron_type(
 ///|
 /// Getter funtion for neuronType set using setNeuronType:parameterA:parameterB method
 ///
-/// Deprecated: macOS 10.13.4, iOS 11.3, tvOS 11.3, watchOS 4.3, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolutiondescriptor/neurontype()
+#deprecated("Apple SDK: macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.")
 pub fn MPSCNNConvolutionDescriptor::neuron_type(
   self : MPSCNNConvolutionDescriptor,
 ) -> MPSCNNNeuronType {
@@ -144995,9 +145050,10 @@ pub fn MPSCNNConvolutionDescriptor::neuron_type(
 ///|
 /// Getter funtion for neuronType set using setNeuronType:parameterA:parameterB method
 ///
-/// Deprecated: macOS 10.13.4, iOS 11.3, tvOS 11.3, watchOS 4.3, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolutiondescriptor/neuronparametera()
+#deprecated("Apple SDK: macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.")
 pub fn MPSCNNConvolutionDescriptor::neuron_parameter_a(
   self : MPSCNNConvolutionDescriptor,
 ) -> Double {
@@ -145010,9 +145066,10 @@ pub fn MPSCNNConvolutionDescriptor::neuron_parameter_a(
 ///|
 /// Getter funtion for neuronType set using setNeuronType:parameterA:parameterB method
 ///
-/// Deprecated: macOS 10.13.4, iOS 11.3, tvOS 11.3, watchOS 4.3, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolutiondescriptor/neuronparameterb()
+#deprecated("Apple SDK: macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.")
 pub fn MPSCNNConvolutionDescriptor::neuron_parameter_b(
   self : MPSCNNConvolutionDescriptor,
 ) -> Double {
@@ -145050,9 +145107,10 @@ pub fn MPSCNNConvolutionDescriptor::neuron_parameter_b(
 /// - `A`: An array containing per-channel float values for neuron parameter A.
 ///   Number of entries must be equal to outputFeatureChannels.
 ///
-/// Deprecated: macOS 10.13.4, iOS 11.3, tvOS 11.3, watchOS 4.3, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolutiondescriptor/setneurontopreluwithparametersa(_:)
+#deprecated("Apple SDK: macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.")
 pub fn MPSCNNConvolutionDescriptor::set_neuron_to_p_re_lu_with_parameters_a(
   self : MPSCNNConvolutionDescriptor,
   a : @Foundation.NSData,
@@ -148663,6 +148721,8 @@ pub fn MPSCNNConvolution::sub_pixel_scale_factor(
 /// MPSCNNNeuron filter to be applied as part of convolution.
 ///             Can be nil in wich case no neuron activation fuction is applied.
 ///
+/// Deprecated on iOS 11.0, tvOS 11.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolution/neuron
 pub fn MPSCNNConvolution::neuron(self : MPSCNNConvolution) -> MPSCNNNeuron? {
   match
@@ -148681,9 +148741,10 @@ pub fn MPSCNNConvolution::neuron(self : MPSCNNConvolution) -> MPSCNNNeuron? {
 ///
 /// Please see class description for a full list. Default is MPSCNNNeuronTypeNone.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolution/neurontype
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNConvolution::neuron_type(
   self : MPSCNNConvolution,
 ) -> MPSCNNNeuronType {
@@ -148701,9 +148762,10 @@ pub fn MPSCNNConvolution::neuron_type(
 ///
 /// Please see class description for interpretation of a.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolution/neuronparametera
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNConvolution::neuron_parameter_a(
   self : MPSCNNConvolution,
 ) -> Double {
@@ -148718,9 +148780,10 @@ pub fn MPSCNNConvolution::neuron_parameter_a(
 ///
 /// Please see class description for interpretation of b.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolution/neuronparameterb
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNConvolution::neuron_parameter_b(
   self : MPSCNNConvolution,
 ) -> Double {
@@ -148735,9 +148798,10 @@ pub fn MPSCNNConvolution::neuron_parameter_b(
 ///
 /// Please see class description for interpretation of c.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolution/neuronparameterc
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNConvolution::neuron_parameter_c(
   self : MPSCNNConvolution,
 ) -> Double {
@@ -148884,6 +148948,8 @@ extern "C" fn mpscnnconvolution_initWithDevice_convolutionDescriptor_kernelWeigh
 /// - `flags`: Currently unused. Pass MPSCNNConvolutionFlagsNone
 ///
 /// Returns: A valid MPSCNNConvolution object or nil, if failure.
+///
+/// Deprecated on iOS 11.0, tvOS 11.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolution/init(device:convolutiondescriptor:kernelweights:biasterms:flags:)
 pub fn MPSCNNConvolution::init_with_device_convolution_descriptor(
@@ -149133,9 +149199,10 @@ pub fn MPSCNNConvolution::reload_weights_and_biases_from_data_source(
 ///|
 /// Deprecated. dataSource will be ignored.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolution/reloadweightsandbiases(with:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNConvolution::reload_weights_and_biases_with_data_source(
   self : MPSCNNConvolution,
   data_source : MPSCNNConvolutionDataSource,
@@ -149756,9 +149823,10 @@ pub fn MPSCNNConvolutionGradient::set_gradient_option(
 ///                             -(void) reloadWeightsAndBiasesFromDataSource
 ///              after initWithCoder has initialized convolution object.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolutiongradient/serializeweightsandbiases
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNConvolutionGradient::serialize_weights_and_biases(
   self : MPSCNNConvolutionGradient,
 ) -> Bool {
@@ -149781,9 +149849,10 @@ pub fn MPSCNNConvolutionGradient::serialize_weights_and_biases(
 ///                             -(void) reloadWeightsAndBiasesFromDataSource
 ///              after initWithCoder has initialized convolution object.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnconvolutiongradient/serializeweightsandbiases
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNConvolutionGradient::set_serialize_weights_and_biases(
   self : MPSCNNConvolutionGradient,
   value : Bool,
@@ -150410,9 +150479,10 @@ extern "C" fn mpscnnfullyconnected_initWithDevice_convolutionDescriptor_kernelWe
 ///
 /// Returns: A valid MPSCNNConvolution object or nil, if failure.
 ///
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnfullyconnected/init(device:convolutiondescriptor:kernelweights:biasterms:flags:)
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, visionOS 1.0.")
 pub fn MPSCNNFullyConnected::init_with_device_convolution_descriptor(
   self : MPSCNNFullyConnected,
   device : @Metal.MTLDevice,
@@ -180532,9 +180602,10 @@ pub fn MPSCNNBatchNormalization::temporary_result_state_for_command_buffer(
 /// - `dataSource`: The data source which will provide the weights and, optionally, the
 ///   image batch statistics with which to normalize.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnnbatchnormalization/reloaddatasource(_:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNBatchNormalization::reload_data_source(
   self : MPSCNNBatchNormalization,
   data_source : MPSCNNBatchNormalizationDataSource,
@@ -183428,9 +183499,10 @@ pub fn MPSCNNInstanceNormalization::init_with_coder_device(
 /// - `dataSource`: The data source which will provide the gamma and beta terms
 ///   to scale and bias the normalized result respectively.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpscnninstancenormalization/reloaddatasource(_:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, visionOS 1.0.")
 pub fn MPSCNNInstanceNormalization::reload_data_source(
   self : MPSCNNInstanceNormalization,
   data_source : MPSCNNInstanceNormalizationDataSource,
@@ -205165,9 +205237,10 @@ pub fn MPSNNReduceUnary::set_clip_rect_source(
 /// Since the clipRectSource replaces the MPSCNNKernel offset parameter for this filter,
 ///             this property is deprecated..
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsnnreduceunary/offset
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.")
 pub fn MPSNNReduceUnary::offset(
   self : MPSNNReduceUnary,
 ) -> (Int64, Int64, Int64) {
@@ -205181,9 +205254,10 @@ pub fn MPSNNReduceUnary::offset(
 /// Since the clipRectSource replaces the MPSCNNKernel offset parameter for this filter,
 ///             this property is deprecated..
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsnnreduceunary/offset
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.")
 pub fn MPSNNReduceUnary::set_offset(
   self : MPSNNReduceUnary,
   value : (Int64, Int64, Int64),
@@ -212303,9 +212377,10 @@ pub fn MPSNNReduceBinary::set_secondary_source_clip_rect(
 /// Since the clipRectSource replaces the MPSCNNKernel offset parameter for this filter,
 ///             this property is deprecated..
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsnnreducebinary/primaryoffset
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.")
 pub fn MPSNNReduceBinary::primary_offset(
   self : MPSNNReduceBinary,
 ) -> (Int64, Int64, Int64) {
@@ -212319,9 +212394,10 @@ pub fn MPSNNReduceBinary::primary_offset(
 /// Since the clipRectSource replaces the MPSCNNKernel offset parameter for this filter,
 ///             this property is deprecated..
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsnnreducebinary/primaryoffset
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.")
 pub fn MPSNNReduceBinary::set_primary_offset(
   self : MPSNNReduceBinary,
   value : (Int64, Int64, Int64),
@@ -212339,9 +212415,10 @@ pub fn MPSNNReduceBinary::set_primary_offset(
 /// Since the clipRectSource replaces the MPSCNNKernel offset parameter for this filter,
 ///             this property is deprecated..
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsnnreducebinary/secondaryoffset
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.")
 pub fn MPSNNReduceBinary::secondary_offset(
   self : MPSNNReduceBinary,
 ) -> (Int64, Int64, Int64) {
@@ -212355,9 +212432,10 @@ pub fn MPSNNReduceBinary::secondary_offset(
 /// Since the clipRectSource replaces the MPSCNNKernel offset parameter for this filter,
 ///             this property is deprecated..
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsnnreducebinary/secondaryoffset
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0.")
 pub fn MPSNNReduceBinary::set_secondary_offset(
   self : MPSNNReduceBinary,
   value : (Int64, Int64, Int64),
@@ -271922,9 +272000,10 @@ pub fn MPSNNGraph::graph_with_device_result_images_results_are_needed(
 }
 
 ///|
-/// Deprecated: macOS 10.13.4, iOS 11.3, tvOS 11.3, watchOS 4.3, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsnngraph/init(device:resultimage:)
+#deprecated("Apple SDK: macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.")
 pub fn MPSNNGraph::init_with_device(
   self : MPSNNGraph,
   device : @Metal.MTLDevice,
@@ -271944,9 +272023,10 @@ pub fn MPSNNGraph::init_with_device(
 }
 
 ///|
-/// Deprecated: macOS 10.13.4, iOS 11.3, tvOS 11.3, watchOS 4.3, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsnngraph/graphwithdevice:resultimage:
+#deprecated("Apple SDK: macOS 10.13.4, iOS 11.3, tvOS 11.3, visionOS 1.0.")
 pub fn MPSNNGraph::graph_with_device(
   device : @Metal.MTLDevice,
   result_image~ : MPSNNImageNode,
@@ -273068,9 +273148,10 @@ extern "C" fn mpsndarraymultiarybase_offsetsAtSourceIndex__pack(
 /// Parameters:
 /// - `sourceIndex`: The index of the source MPSNDArray to which the list of offsets is applied
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraymultiarybase/offsets(atsourceindex:)
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayMultiaryBase::offsets_at_source_index(
   self : MPSNDArrayMultiaryBase,
   source_index : UInt64,
@@ -273124,9 +273205,10 @@ pub fn MPSNDArrayMultiaryBase::offsets_at_source_index(
 ///
 /// Returns: The MPSImageEdgeMode for that image
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraymultiarybase/edgemode(atsourceindex:)
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayMultiaryBase::edge_mode_at_source_index(
   self : MPSNDArrayMultiaryBase,
   source_index : UInt64,
@@ -273156,9 +273238,10 @@ extern "C" fn mpsndarraymultiarybase_kernelSizesForSourceIndex__pack(
 ///
 /// Returns: A list of kernel diameters in each dimension
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraymultiarybase/kernelsizes(forsourceindex:)
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayMultiaryBase::kernel_sizes_for_source_index(
   self : MPSNDArrayMultiaryBase,
   source_index : UInt64,
@@ -273224,9 +273307,10 @@ extern "C" fn mpsndarraymultiarybase_stridesForSourceIndex__pack(
 /// Returns: The strides from one destination sample to the next in each
 ///             dimension of the corresponding source NDArray
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraymultiarybase/strides(forsourceindex:)
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayMultiaryBase::strides_for_source_index(
   self : MPSNDArrayMultiaryBase,
   source_index : UInt64,
@@ -273287,9 +273371,10 @@ extern "C" fn mpsndarraymultiarybase_dilationRatesForSourceIndex__pack(
 ///
 /// Returns: The kernel dilation rate for each dimension.
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraymultiarybase/dilationrates(forsourceindex:)
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayMultiaryBase::dilation_rates_for_source_index(
   self : MPSNDArrayMultiaryBase,
   source_index : UInt64,
@@ -275230,9 +275315,10 @@ extern "C" fn mpsndarrayunarykernel_offsets_pack(obj : Object) -> Int64 = "objc2
 ///            each dimension.
 ///            Default: 0,0,0...
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarrayunarykernel/offsets
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayUnaryKernel::offsets(
   self : MPSNDArrayUnaryKernel,
 ) -> (
@@ -275278,9 +275364,10 @@ pub fn MPSNDArrayUnaryKernel::offsets(
 /// The edge mode used for a source NDArray
 ///            Default: MPSImageEdgeModeZero
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarrayunarykernel/edgemode
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayUnaryKernel::edge_mode(
   self : MPSNDArrayUnaryKernel,
 ) -> MPSImageEdgeMode {
@@ -275301,9 +275388,10 @@ extern "C" fn mpsndarrayunarykernel_kernelSizes_pack(obj : Object) -> Int64 = "o
 /// The diameters of the point spread function in each dimension for a source NDArray
 ///            Default: 1
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarrayunarykernel/kernelsizes
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayUnaryKernel::kernel_sizes(
   self : MPSNDArrayUnaryKernel,
 ) -> (
@@ -275355,9 +275443,10 @@ extern "C" fn mpsndarrayunarykernel_strides_pack(obj : Object) -> Int64 = "objc2
 ///            zeros are inserted in the result.
 ///            Default: 1
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarrayunarykernel/strides
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayUnaryKernel::strides(
   self : MPSNDArrayUnaryKernel,
 ) -> (
@@ -275407,9 +275496,10 @@ extern "C" fn mpsndarrayunarykernel_dilationRates_pack(obj : Object) -> Int64 = 
 /// The stride in each dimension from one PSF tap to an adjacent
 ///            PSF tap. Default: 1
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarrayunarykernel/dilationrates
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayUnaryKernel::dilation_rates(
   self : MPSNDArrayUnaryKernel,
 ) -> (
@@ -276632,9 +276722,10 @@ extern "C" fn mpsndarraybinarykernel_primaryOffsets_pack(obj : Object) -> Int64 
 ///            each dimension.
 ///            Default: 0,0,0...
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraybinarykernel/primaryoffsets
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayBinaryKernel::primary_offsets(
   self : MPSNDArrayBinaryKernel,
 ) -> (
@@ -276680,9 +276771,10 @@ pub fn MPSNDArrayBinaryKernel::primary_offsets(
 /// The edge mode used for a source NDArray
 ///            Default: MPSImageEdgeModeZero
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraybinarykernel/primaryedgemode
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayBinaryKernel::primary_edge_mode(
   self : MPSNDArrayBinaryKernel,
 ) -> MPSImageEdgeMode {
@@ -276705,9 +276797,10 @@ extern "C" fn mpsndarraybinarykernel_primaryKernelSizes_pack(
 /// The diameters of the point spread function in each dimension for a source NDArray
 ///            Default: 1
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraybinarykernel/primarykernelsizes
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayBinaryKernel::primary_kernel_sizes(
   self : MPSNDArrayBinaryKernel,
 ) -> (
@@ -276761,9 +276854,10 @@ extern "C" fn mpsndarraybinarykernel_primaryStrides_pack(obj : Object) -> Int64 
 ///            zeros are inserted in the result.
 ///            Default: 1
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraybinarykernel/primarystrides
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayBinaryKernel::primary_strides(
   self : MPSNDArrayBinaryKernel,
 ) -> (
@@ -276815,9 +276909,10 @@ extern "C" fn mpsndarraybinarykernel_primaryDilationRates_pack(
 /// The stride in each dimension from one PSF tap to an adjacent
 ///            PSF tap. Default: 1
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraybinarykernel/primarydilationrates
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayBinaryKernel::primary_dilation_rates(
   self : MPSNDArrayBinaryKernel,
 ) -> (
@@ -276875,9 +276970,10 @@ extern "C" fn mpsndarraybinarykernel_secondaryOffsets_pack(
 ///            each dimension.
 ///            Default: 0,0,0...
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraybinarykernel/secondaryoffsets
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayBinaryKernel::secondary_offsets(
   self : MPSNDArrayBinaryKernel,
 ) -> (
@@ -276923,9 +277019,10 @@ pub fn MPSNDArrayBinaryKernel::secondary_offsets(
 /// The edge mode used for a source NDArray
 ///            Default: MPSImageEdgeModeZero
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraybinarykernel/secondaryedgemode
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayBinaryKernel::secondary_edge_mode(
   self : MPSNDArrayBinaryKernel,
 ) -> MPSImageEdgeMode {
@@ -276948,9 +277045,10 @@ extern "C" fn mpsndarraybinarykernel_secondaryKernelSizes_pack(
 /// The diameters of the point spread function in each dimension for a source NDArray
 ///            Default: 1
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraybinarykernel/secondarykernelsizes
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayBinaryKernel::secondary_kernel_sizes(
   self : MPSNDArrayBinaryKernel,
 ) -> (
@@ -277006,9 +277104,10 @@ extern "C" fn mpsndarraybinarykernel_secondaryStrides_pack(
 ///            zeros are inserted in the result.
 ///            Default: 1
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraybinarykernel/secondarystrides
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayBinaryKernel::secondary_strides(
   self : MPSNDArrayBinaryKernel,
 ) -> (
@@ -277060,9 +277159,10 @@ extern "C" fn mpsndarraybinarykernel_secondaryDilationRates_pack(
 /// The stride in each dimension from one PSF tap to an adjacent
 ///            PSF tap. Default: 1
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsndarraybinarykernel/secondarydilationrates
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn MPSNDArrayBinaryKernel::secondary_dilation_rates(
   self : MPSNDArrayBinaryKernel,
 ) -> (
@@ -289809,9 +289909,10 @@ pub fn MPSFColorConversion::class_for_keyed_unarchiver() -> Class raise @Objc2Ru
 ///|
 /// The Metal device this acceleration structure group was created with
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructuregroup/device
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::device(
   self : MPSAccelerationStructureGroup,
 ) -> @Metal.MTLDevice {
@@ -289828,9 +289929,10 @@ pub fn MPSAccelerationStructureGroup::device(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructuregroup/init(device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::init_with_device(
   self : MPSAccelerationStructureGroup,
   device : @Metal.MTLDevice,
@@ -289849,9 +289951,10 @@ pub fn MPSAccelerationStructureGroup::init_with_device(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructureGroup"),
@@ -289860,9 +289963,10 @@ pub fn MPSAccelerationStructureGroup::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructureGroup"),
@@ -289871,9 +289975,10 @@ pub fn MPSAccelerationStructureGroup::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::new() -> MPSAccelerationStructureGroup {
   MPSAccelerationStructureGroup::from_object(
     @Objc2Runtime.nonnull_result(
@@ -289888,9 +289993,10 @@ pub fn MPSAccelerationStructureGroup::new() -> MPSAccelerationStructureGroup {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::alloc() -> MPSAccelerationStructureGroup {
   MPSAccelerationStructureGroup::from_object(
     @Objc2Runtime.nonnull_result(
@@ -289905,9 +290011,10 @@ pub fn MPSAccelerationStructureGroup::alloc() -> MPSAccelerationStructureGroup {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -289919,9 +290026,10 @@ pub fn MPSAccelerationStructureGroup::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -289933,9 +290041,10 @@ pub fn MPSAccelerationStructureGroup::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -289952,9 +290061,10 @@ pub fn MPSAccelerationStructureGroup::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -289966,9 +290076,10 @@ pub fn MPSAccelerationStructureGroup::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructureGroup"),
@@ -289978,9 +290089,10 @@ pub fn MPSAccelerationStructureGroup::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -289992,9 +290104,10 @@ pub fn MPSAccelerationStructureGroup::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructureGroup"),
@@ -290003,9 +290116,10 @@ pub fn MPSAccelerationStructureGroup::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructureGroup"),
@@ -290014,9 +290128,10 @@ pub fn MPSAccelerationStructureGroup::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructureGroup"),
@@ -290025,9 +290140,10 @@ pub fn MPSAccelerationStructureGroup::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -290041,9 +290157,10 @@ pub fn MPSAccelerationStructureGroup::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -290057,9 +290174,10 @@ pub fn MPSAccelerationStructureGroup::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructureGroup"),
@@ -290068,9 +290186,10 @@ pub fn MPSAccelerationStructureGroup::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructureGroup"),
@@ -290080,9 +290199,10 @@ pub fn MPSAccelerationStructureGroup::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -290106,9 +290226,10 @@ pub fn MPSAccelerationStructureGroup::cancel_previous_perform_requests_with_targ
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -290120,9 +290241,10 @@ pub fn MPSAccelerationStructureGroup::cancel_previous_perform_requests_with_targ
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructureGroup"),
@@ -290131,9 +290253,10 @@ pub fn MPSAccelerationStructureGroup::access_instance_variables_directly() -> Bo
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructureGroup"),
@@ -290142,9 +290265,10 @@ pub fn MPSAccelerationStructureGroup::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructureGroup::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -290164,9 +290288,10 @@ pub fn[S : @Foundation.ToNSString] MPSAccelerationStructureGroup::key_paths_for_
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructureGroup::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -290179,9 +290304,10 @@ pub fn[S : @Foundation.ToNSString] MPSAccelerationStructureGroup::automatically_
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructureGroup::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -290199,9 +290325,10 @@ pub fn[S : @Foundation.ToNSString] MPSAccelerationStructureGroup::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -290219,9 +290346,10 @@ pub fn MPSAccelerationStructureGroup::class_fallbacks_for_keyed_archiver() -> @F
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructureGroup"),
@@ -290233,6 +290361,7 @@ pub fn MPSAccelerationStructureGroup::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSAccelerationStructureGroup::alloc()` then `MPSAccelerationStructureGroup::init_with_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructureGroup::new_with_device(
   device : @Metal.MTLDevice,
 ) -> MPSAccelerationStructureGroup {
@@ -290245,9 +290374,10 @@ pub fn MPSAccelerationStructureGroup::new_with_device(
 ///|
 /// The group this acceleration structure was created with
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/group
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::group(
   self : MPSAccelerationStructure,
 ) -> MPSAccelerationStructureGroup {
@@ -290273,9 +290403,10 @@ extern "C" fn mpsaccelerationstructure_boundingBox_pack(obj : Object) -> Double 
 /// The value of this property is not available until the acceleration structure
 /// has finished rebuilding or refitting
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/boundingbox
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::bounding_box(
   self : MPSAccelerationStructure,
 ) -> (Double, Double, Double, Double, Double, Double) {
@@ -290293,9 +290424,10 @@ pub fn MPSAccelerationStructure::bounding_box(
 ///|
 /// Status indicating whether the acceleration structure has finished building
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/status
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::status(
   self : MPSAccelerationStructure,
 ) -> MPSAccelerationStructureStatus {
@@ -290312,9 +290444,10 @@ pub fn MPSAccelerationStructure::status(
 /// Acceleration structure usage options. Changes to this property require rebuilding the
 /// acceleration structure. Defaults to MPSAccelerationStructureUsageNone.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/usage
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::usage(
   self : MPSAccelerationStructure,
 ) -> @Objc2Runtime.Bitflags[MPSAccelerationStructureUsage] {
@@ -290330,9 +290463,10 @@ pub fn MPSAccelerationStructure::usage(
 /// Acceleration structure usage options. Changes to this property require rebuilding the
 /// acceleration structure. Defaults to MPSAccelerationStructureUsageNone.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/usage
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::set_usage(
   self : MPSAccelerationStructure,
   value : @Objc2Runtime.Bitflags[MPSAccelerationStructureUsage],
@@ -290347,9 +290481,10 @@ pub fn MPSAccelerationStructure::set_usage(
 ///|
 /// Initialize the acceleration structure with a Metal device
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::init_with_device(
   self : MPSAccelerationStructure,
   device : @Metal.MTLDevice,
@@ -290372,9 +290507,10 @@ pub fn MPSAccelerationStructure::init_with_device(
 /// properties such as the vertex buffer, instance buffer, etc. are set to nil. Encode and decode
 /// these buffers along with the acceleration structure instead.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(coder:device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::init_with_coder_device(
   self : MPSAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -290400,9 +290536,10 @@ pub fn MPSAccelerationStructure::init_with_coder_device(
 /// The Metal device is determined from the acceleration structure group. All
 /// acceleration structures in the instance hierarchy must share the same group.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(group:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::init_with_group(
   self : MPSAccelerationStructure,
   group : MPSAccelerationStructureGroup,
@@ -290427,9 +290564,10 @@ pub fn MPSAccelerationStructure::init_with_group(
 /// vertex buffer, instance buffer, etc. are set to nil. Encode and decode these buffers along with
 /// the acceleration structure instead.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(coder:group:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::init_with_coder_group(
   self : MPSAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -290465,9 +290603,10 @@ pub fn MPSAccelerationStructure::init_with_coder_group(
 /// buffer, etc. must be completed (and, for managed buffers, synchronized). Any prior intersection
 /// tests must also be completed before the acceleration structure can be rebuilt.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/rebuild()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::rebuild(
   self : MPSAccelerationStructure,
 ) -> Unit {
@@ -290494,9 +290633,10 @@ pub fn MPSAccelerationStructure::rebuild(
 /// synchronized). Any prior intersection tests must also be completed before the acceleration
 /// structure can be rebuilt.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/rebuild(completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::rebuild_with_completion_handler(
   self : MPSAccelerationStructure,
   completion_handler : (MPSAccelerationStructure?) -> Unit,
@@ -290539,9 +290679,10 @@ pub fn MPSAccelerationStructure::rebuild_with_completion_handler_raw(
 /// rebuilt instead. The acceleration structure must be rebuilt at least once before this method can
 /// be called.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/encoderefit(commandbuffer:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::encode_refit_to_command_buffer(
   self : MPSAccelerationStructure,
   command_buffer : @Metal.MTLCommandBuffer,
@@ -290563,9 +290704,10 @@ pub fn MPSAccelerationStructure::encode_refit_to_command_buffer(
 /// Parameters:
 /// - `coder`: An archiver object
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/encode(with:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::encode_with_coder(
   self : MPSAccelerationStructure,
   coder : @Foundation.NSCoder,
@@ -290578,7 +290720,8 @@ pub fn MPSAccelerationStructure::encode_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290587,9 +290730,10 @@ pub fn MPSAccelerationStructure::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpskernel/init(coder:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::init_with_coder(
   self : MPSAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -290607,9 +290751,10 @@ pub fn MPSAccelerationStructure::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290618,9 +290763,10 @@ pub fn MPSAccelerationStructure::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290629,9 +290775,10 @@ pub fn MPSAccelerationStructure::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::new() -> MPSAccelerationStructure {
   MPSAccelerationStructure::from_object(
     @Objc2Runtime.nonnull_result(
@@ -290646,9 +290793,10 @@ pub fn MPSAccelerationStructure::new() -> MPSAccelerationStructure {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::alloc() -> MPSAccelerationStructure {
   MPSAccelerationStructure::from_object(
     @Objc2Runtime.nonnull_result(
@@ -290663,9 +290811,10 @@ pub fn MPSAccelerationStructure::alloc() -> MPSAccelerationStructure {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -290677,9 +290826,10 @@ pub fn MPSAccelerationStructure::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -290691,9 +290841,10 @@ pub fn MPSAccelerationStructure::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -290710,9 +290861,10 @@ pub fn MPSAccelerationStructure::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290722,9 +290874,10 @@ pub fn MPSAccelerationStructure::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290734,9 +290887,10 @@ pub fn MPSAccelerationStructure::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290746,9 +290900,10 @@ pub fn MPSAccelerationStructure::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290757,9 +290912,10 @@ pub fn MPSAccelerationStructure::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290768,9 +290924,10 @@ pub fn MPSAccelerationStructure::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290779,9 +290936,10 @@ pub fn MPSAccelerationStructure::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -290795,9 +290953,10 @@ pub fn MPSAccelerationStructure::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -290811,9 +290970,10 @@ pub fn MPSAccelerationStructure::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290822,9 +290982,10 @@ pub fn MPSAccelerationStructure::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290834,9 +290995,10 @@ pub fn MPSAccelerationStructure::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -290860,9 +291022,10 @@ pub fn MPSAccelerationStructure::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -290874,9 +291037,10 @@ pub fn MPSAccelerationStructure::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290885,9 +291049,10 @@ pub fn MPSAccelerationStructure::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -290896,9 +291061,10 @@ pub fn MPSAccelerationStructure::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructure::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -290918,9 +291084,10 @@ pub fn[S : @Foundation.ToNSString] MPSAccelerationStructure::key_paths_for_value
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructure::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -290933,9 +291100,10 @@ pub fn[S : @Foundation.ToNSString] MPSAccelerationStructure::automatically_notif
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructure::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -290953,9 +291121,10 @@ pub fn[S : @Foundation.ToNSString] MPSAccelerationStructure::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -290973,9 +291142,10 @@ pub fn MPSAccelerationStructure::class_fallbacks_for_keyed_archiver() -> @Founda
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSAccelerationStructure"),
@@ -291000,9 +291170,10 @@ pub fn MPSAccelerationStructure::class_for_keyed_unarchiver() -> Class {
 /// synchronized). Any prior intersection tests must also be completed before the acceleration
 /// structure can be rebuilt.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/rebuild(completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub async fn MPSAccelerationStructure::rebuild_async(
   self : MPSAccelerationStructure,
 ) -> MPSAccelerationStructure? raise @Objc2Runtime.CocoaError {
@@ -291022,6 +291193,7 @@ pub async fn MPSAccelerationStructure::rebuild_async(
 
 ///|
 /// `MPSAccelerationStructure::alloc()` then `MPSAccelerationStructure::init_with_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::new_with_device(
   device : @Metal.MTLDevice,
 ) -> MPSAccelerationStructure {
@@ -291035,6 +291207,7 @@ pub fn MPSAccelerationStructure::new_with_device(
 
 ///|
 /// `MPSAccelerationStructure::alloc()` then `MPSAccelerationStructure::init_with_coder_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::new_with_coder_device(
   a_decoder : @Foundation.NSCoder,
   device : @Metal.MTLDevice,
@@ -291050,6 +291223,7 @@ pub fn MPSAccelerationStructure::new_with_coder_device(
 
 ///|
 /// `MPSAccelerationStructure::alloc()` then `MPSAccelerationStructure::init_with_group`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::new_with_group(
   group : MPSAccelerationStructureGroup,
 ) -> MPSAccelerationStructure {
@@ -291063,6 +291237,7 @@ pub fn MPSAccelerationStructure::new_with_group(
 
 ///|
 /// `MPSAccelerationStructure::alloc()` then `MPSAccelerationStructure::init_with_coder_group`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::new_with_coder_group(
   a_decoder : @Foundation.NSCoder,
   group : MPSAccelerationStructureGroup,
@@ -291078,6 +291253,7 @@ pub fn MPSAccelerationStructure::new_with_coder_group(
 
 ///|
 /// `MPSAccelerationStructure::alloc()` then `MPSAccelerationStructure::init_with_coder`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSAccelerationStructure::new_with_coder(
   a_decoder : @Foundation.NSCoder,
 ) -> MPSAccelerationStructure? {
@@ -291090,9 +291266,10 @@ pub fn MPSAccelerationStructure::new_with_coder(
 ///|
 /// Initialize the polygon buffer
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/init()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::init(self : MPSPolygonBuffer) -> MPSPolygonBuffer {
   MPSPolygonBuffer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -291111,9 +291288,10 @@ pub fn MPSPolygonBuffer::init(self : MPSPolygonBuffer) -> MPSPolygonBuffer {
 /// buffer, instance buffer, etc. are set to nil. Encode and decode these buffers along with the
 /// polygon buffer instead.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/init(coder:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::init_with_coder(
   self : MPSPolygonBuffer,
   a_decoder : @Foundation.NSCoder,
@@ -291131,9 +291309,10 @@ pub fn MPSPolygonBuffer::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/polygonbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::polygon_buffer() -> MPSPolygonBuffer {
   MPSPolygonBuffer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -291163,9 +291342,10 @@ pub fn MPSPolygonBuffer::polygon_buffer() -> MPSPolygonBuffer {
 /// can be used to pad quadrilateral indices if needed. All four vertices of a quadrilateral must
 /// be coplanar and the quadrilateral must be convex.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/vertexbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::vertex_buffer(
   self : MPSPolygonBuffer,
 ) -> @Metal.MTLBuffer? {
@@ -291196,9 +291376,10 @@ pub fn MPSPolygonBuffer::vertex_buffer(
 /// can be used to pad quadrilateral indices if needed. All four vertices of a quadrilateral must
 /// be coplanar and the quadrilateral must be convex.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/vertexbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::set_vertex_buffer(
   self : MPSPolygonBuffer,
   value : @Metal.MTLBuffer?,
@@ -291219,9 +291400,10 @@ pub fn MPSPolygonBuffer::set_vertex_buffer(
 /// Offset, in bytes, into the vertex buffer. Defaults to 0 bytes. Must be aligned to 4
 /// bytes.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/vertexbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::vertex_buffer_offset(
   self : MPSPolygonBuffer,
 ) -> UInt64 {
@@ -291235,9 +291417,10 @@ pub fn MPSPolygonBuffer::vertex_buffer_offset(
 /// Offset, in bytes, into the vertex buffer. Defaults to 0 bytes. Must be aligned to 4
 /// bytes.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/vertexbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::set_vertex_buffer_offset(
   self : MPSPolygonBuffer,
   value : UInt64,
@@ -291253,9 +291436,10 @@ pub fn MPSPolygonBuffer::set_vertex_buffer_offset(
 /// Index buffer containing index data. Each index references a vertex in the vertex buffer.
 /// May be nil.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/indexbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::index_buffer(
   self : MPSPolygonBuffer,
 ) -> @Metal.MTLBuffer? {
@@ -291274,9 +291458,10 @@ pub fn MPSPolygonBuffer::index_buffer(
 /// Index buffer containing index data. Each index references a vertex in the vertex buffer.
 /// May be nil.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/indexbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::set_index_buffer(
   self : MPSPolygonBuffer,
   value : @Metal.MTLBuffer?,
@@ -291298,9 +291483,10 @@ pub fn MPSPolygonBuffer::set_index_buffer(
 /// multiple of the index type. Changes to this property require rebuilding the acceleration
 /// structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/indexbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::index_buffer_offset(self : MPSPolygonBuffer) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -291313,9 +291499,10 @@ pub fn MPSPolygonBuffer::index_buffer_offset(self : MPSPolygonBuffer) -> UInt64 
 /// multiple of the index type. Changes to this property require rebuilding the acceleration
 /// structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/indexbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::set_index_buffer_offset(
   self : MPSPolygonBuffer,
   value : UInt64,
@@ -291331,9 +291518,10 @@ pub fn MPSPolygonBuffer::set_index_buffer_offset(
 /// Mask buffer containing one uint32_t mask per polygon. May be nil. Otherwise, the mask
 /// type must be specified on the MPSRayIntersector with which it is used.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/maskbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::mask_buffer(
   self : MPSPolygonBuffer,
 ) -> @Metal.MTLBuffer? {
@@ -291352,9 +291540,10 @@ pub fn MPSPolygonBuffer::mask_buffer(
 /// Mask buffer containing one uint32_t mask per polygon. May be nil. Otherwise, the mask
 /// type must be specified on the MPSRayIntersector with which it is used.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/maskbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::set_mask_buffer(
   self : MPSPolygonBuffer,
   value : @Metal.MTLBuffer?,
@@ -291374,9 +291563,10 @@ pub fn MPSPolygonBuffer::set_mask_buffer(
 ///|
 /// Offset, in bytes, into the mask buffer. Defaults to 0 bytes. Must be aligned to 4 bytes.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/maskbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::mask_buffer_offset(self : MPSPolygonBuffer) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -291387,9 +291577,10 @@ pub fn MPSPolygonBuffer::mask_buffer_offset(self : MPSPolygonBuffer) -> UInt64 {
 ///|
 /// Offset, in bytes, into the mask buffer. Defaults to 0 bytes. Must be aligned to 4 bytes.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/maskbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::set_mask_buffer_offset(
   self : MPSPolygonBuffer,
   value : UInt64,
@@ -291405,9 +291596,10 @@ pub fn MPSPolygonBuffer::set_mask_buffer_offset(
 /// Number of polygons. Changes to this property require rebuilding the acceleration
 /// structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/polygoncount
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::polygon_count(self : MPSPolygonBuffer) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -291419,9 +291611,10 @@ pub fn MPSPolygonBuffer::polygon_count(self : MPSPolygonBuffer) -> UInt64 {
 /// Number of polygons. Changes to this property require rebuilding the acceleration
 /// structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonbuffer/polygoncount
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::set_polygon_count(
   self : MPSPolygonBuffer,
   value : UInt64,
@@ -291434,7 +291627,8 @@ pub fn MPSPolygonBuffer::set_polygon_count(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291443,9 +291637,10 @@ pub fn MPSPolygonBuffer::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291454,9 +291649,10 @@ pub fn MPSPolygonBuffer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291465,9 +291661,10 @@ pub fn MPSPolygonBuffer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::new() -> MPSPolygonBuffer {
   MPSPolygonBuffer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -291482,9 +291679,10 @@ pub fn MPSPolygonBuffer::new() -> MPSPolygonBuffer {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::alloc() -> MPSPolygonBuffer {
   MPSPolygonBuffer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -291499,9 +291697,10 @@ pub fn MPSPolygonBuffer::alloc() -> MPSPolygonBuffer {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -291513,9 +291712,10 @@ pub fn MPSPolygonBuffer::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -291527,9 +291727,10 @@ pub fn MPSPolygonBuffer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -291546,9 +291747,10 @@ pub fn MPSPolygonBuffer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291558,9 +291760,10 @@ pub fn MPSPolygonBuffer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291570,9 +291773,10 @@ pub fn MPSPolygonBuffer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291582,9 +291786,10 @@ pub fn MPSPolygonBuffer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291593,9 +291798,10 @@ pub fn MPSPolygonBuffer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291604,9 +291810,10 @@ pub fn MPSPolygonBuffer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291615,9 +291822,10 @@ pub fn MPSPolygonBuffer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -291631,9 +291839,10 @@ pub fn MPSPolygonBuffer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -291647,9 +291856,10 @@ pub fn MPSPolygonBuffer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291658,9 +291868,10 @@ pub fn MPSPolygonBuffer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291670,9 +291881,10 @@ pub fn MPSPolygonBuffer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -291696,9 +291908,10 @@ pub fn MPSPolygonBuffer::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -291710,9 +291923,10 @@ pub fn MPSPolygonBuffer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291721,9 +291935,10 @@ pub fn MPSPolygonBuffer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291732,9 +291947,10 @@ pub fn MPSPolygonBuffer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSPolygonBuffer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -291754,9 +291970,10 @@ pub fn[S : @Foundation.ToNSString] MPSPolygonBuffer::key_paths_for_values_affect
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSPolygonBuffer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -291769,9 +291986,10 @@ pub fn[S : @Foundation.ToNSString] MPSPolygonBuffer::automatically_notifies_obse
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSPolygonBuffer::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -291789,9 +292007,10 @@ pub fn[S : @Foundation.ToNSString] MPSPolygonBuffer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -291809,9 +292028,10 @@ pub fn MPSPolygonBuffer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSPolygonBuffer"),
@@ -291823,6 +292043,7 @@ pub fn MPSPolygonBuffer::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSPolygonBuffer::alloc()` then `MPSPolygonBuffer::init_with_coder`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonBuffer::new_with_coder(
   a_decoder : @Foundation.NSCoder,
 ) -> MPSPolygonBuffer? {
@@ -291833,9 +292054,10 @@ pub fn MPSPolygonBuffer::new_with_coder(
 /// The type of polygon. Defaults to MPSPolygonTypeTriangle. Changes to this property require
 /// rebuilding the acceleration structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/polygontype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::polygon_type(
   self : MPSPolygonAccelerationStructure,
 ) -> MPSPolygonType {
@@ -291852,9 +292074,10 @@ pub fn MPSPolygonAccelerationStructure::polygon_type(
 /// The type of polygon. Defaults to MPSPolygonTypeTriangle. Changes to this property require
 /// rebuilding the acceleration structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/polygontype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_polygon_type(
   self : MPSPolygonAccelerationStructure,
   value : MPSPolygonType,
@@ -291876,9 +292099,10 @@ pub fn MPSPolygonAccelerationStructure::set_polygon_type(
 /// 4 bytes, and must be at least 12 bytes. Changes to this property require rebuilding the
 /// acceleration structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/vertexstride
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::vertex_stride(
   self : MPSPolygonAccelerationStructure,
 ) -> UInt64 {
@@ -291898,9 +292122,10 @@ pub fn MPSPolygonAccelerationStructure::vertex_stride(
 /// 4 bytes, and must be at least 12 bytes. Changes to this property require rebuilding the
 /// acceleration structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/vertexstride
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_vertex_stride(
   self : MPSPolygonAccelerationStructure,
   value : UInt64,
@@ -291916,9 +292141,10 @@ pub fn MPSPolygonAccelerationStructure::set_vertex_stride(
 /// Index type. Defaults to MPSDataTypeUInt32. Only MPSDataTypeUInt16 and MPSDataTypeUInt32
 /// are supported.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/indextype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::index_type(
   self : MPSPolygonAccelerationStructure,
 ) -> MPSDataType {
@@ -291935,9 +292161,10 @@ pub fn MPSPolygonAccelerationStructure::index_type(
 /// Index type. Defaults to MPSDataTypeUInt32. Only MPSDataTypeUInt16 and MPSDataTypeUInt32
 /// are supported.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/indextype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_index_type(
   self : MPSPolygonAccelerationStructure,
   value : MPSDataType,
@@ -291969,9 +292196,10 @@ pub fn MPSPolygonAccelerationStructure::set_index_type(
 /// to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/vertexbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::vertex_buffer(
   self : MPSPolygonAccelerationStructure,
 ) -> @Metal.MTLBuffer? {
@@ -292006,9 +292234,10 @@ pub fn MPSPolygonAccelerationStructure::vertex_buffer(
 /// to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/vertexbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_vertex_buffer(
   self : MPSPolygonAccelerationStructure,
   value : @Metal.MTLBuffer?,
@@ -292033,9 +292262,10 @@ pub fn MPSPolygonAccelerationStructure::set_vertex_buffer(
 /// buffer to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/vertexbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::vertex_buffer_offset(
   self : MPSPolygonAccelerationStructure,
 ) -> UInt64 {
@@ -292053,9 +292283,10 @@ pub fn MPSPolygonAccelerationStructure::vertex_buffer_offset(
 /// buffer to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/vertexbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_vertex_buffer_offset(
   self : MPSPolygonAccelerationStructure,
   value : UInt64,
@@ -292075,9 +292306,10 @@ pub fn MPSPolygonAccelerationStructure::set_vertex_buffer_offset(
 /// to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/indexbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::index_buffer(
   self : MPSPolygonAccelerationStructure,
 ) -> @Metal.MTLBuffer? {
@@ -292100,9 +292332,10 @@ pub fn MPSPolygonAccelerationStructure::index_buffer(
 /// to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/indexbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_index_buffer(
   self : MPSPolygonAccelerationStructure,
   value : @Metal.MTLBuffer?,
@@ -292128,9 +292361,10 @@ pub fn MPSPolygonAccelerationStructure::set_index_buffer(
 /// buffer to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/indexbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::index_buffer_offset(
   self : MPSPolygonAccelerationStructure,
 ) -> UInt64 {
@@ -292149,9 +292383,10 @@ pub fn MPSPolygonAccelerationStructure::index_buffer_offset(
 /// buffer to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/indexbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_index_buffer_offset(
   self : MPSPolygonAccelerationStructure,
   value : UInt64,
@@ -292171,9 +292406,10 @@ pub fn MPSPolygonAccelerationStructure::set_index_buffer_offset(
 /// to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/maskbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::mask_buffer(
   self : MPSPolygonAccelerationStructure,
 ) -> @Metal.MTLBuffer? {
@@ -292196,9 +292432,10 @@ pub fn MPSPolygonAccelerationStructure::mask_buffer(
 /// to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/maskbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_mask_buffer(
   self : MPSPolygonAccelerationStructure,
   value : @Metal.MTLBuffer?,
@@ -292222,9 +292459,10 @@ pub fn MPSPolygonAccelerationStructure::set_mask_buffer(
 /// buffer to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/maskbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::mask_buffer_offset(
   self : MPSPolygonAccelerationStructure,
 ) -> UInt64 {
@@ -292241,9 +292479,10 @@ pub fn MPSPolygonAccelerationStructure::mask_buffer_offset(
 /// buffer to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/maskbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_mask_buffer_offset(
   self : MPSPolygonAccelerationStructure,
   value : UInt64,
@@ -292263,9 +292502,10 @@ pub fn MPSPolygonAccelerationStructure::set_mask_buffer_offset(
 /// to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/polygoncount
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::polygon_count(
   self : MPSPolygonAccelerationStructure,
 ) -> UInt64 {
@@ -292283,9 +292523,10 @@ pub fn MPSPolygonAccelerationStructure::polygon_count(
 /// to use this property, or the polygonBuffers property must be nil, in which case an
 /// MPSPolygonBuffer will be created automatically.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/polygoncount
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_polygon_count(
   self : MPSPolygonAccelerationStructure,
   value : UInt64,
@@ -292314,9 +292555,10 @@ pub fn MPSPolygonAccelerationStructure::set_polygon_count(
 /// be exactly one MPSPolygonBuffer. Use the argumentBuffersSupport property of the MTLDevice to
 /// check for support.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/polygonbuffers
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::polygon_buffers(
   self : MPSPolygonAccelerationStructure,
 ) -> @Foundation.NSArrayOf[MPSPolygonBuffer]? {
@@ -292349,9 +292591,10 @@ pub fn MPSPolygonAccelerationStructure::polygon_buffers(
 /// be exactly one MPSPolygonBuffer. Use the argumentBuffersSupport property of the MTLDevice to
 /// check for support.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpspolygonaccelerationstructure/polygonbuffers
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_polygon_buffers(
   self : MPSPolygonAccelerationStructure,
   value : @Foundation.NSArrayOf[MPSPolygonBuffer]?,
@@ -292370,7 +292613,8 @@ pub fn MPSPolygonAccelerationStructure::set_polygon_buffers(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292379,9 +292623,10 @@ pub fn MPSPolygonAccelerationStructure::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::init_with_device(
   self : MPSPolygonAccelerationStructure,
   device : @Metal.MTLDevice,
@@ -292400,9 +292645,10 @@ pub fn MPSPolygonAccelerationStructure::init_with_device(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(coder:device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::init_with_coder_device(
   self : MPSPolygonAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -292422,9 +292668,10 @@ pub fn MPSPolygonAccelerationStructure::init_with_coder_device(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(group:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::init_with_group(
   self : MPSPolygonAccelerationStructure,
   group : MPSAccelerationStructureGroup,
@@ -292443,9 +292690,10 @@ pub fn MPSPolygonAccelerationStructure::init_with_group(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(coder:group:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::init_with_coder_group(
   self : MPSPolygonAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -292465,9 +292713,10 @@ pub fn MPSPolygonAccelerationStructure::init_with_coder_group(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpskernel/init(coder:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::init_with_coder(
   self : MPSPolygonAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -292485,9 +292734,10 @@ pub fn MPSPolygonAccelerationStructure::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292496,9 +292746,10 @@ pub fn MPSPolygonAccelerationStructure::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292507,9 +292758,10 @@ pub fn MPSPolygonAccelerationStructure::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::init(
   self : MPSPolygonAccelerationStructure,
 ) -> MPSPolygonAccelerationStructure {
@@ -292526,9 +292778,10 @@ pub fn MPSPolygonAccelerationStructure::init(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::new() -> MPSPolygonAccelerationStructure {
   MPSPolygonAccelerationStructure::from_object(
     @Objc2Runtime.nonnull_result(
@@ -292543,9 +292796,10 @@ pub fn MPSPolygonAccelerationStructure::new() -> MPSPolygonAccelerationStructure
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::alloc() -> MPSPolygonAccelerationStructure {
   MPSPolygonAccelerationStructure::from_object(
     @Objc2Runtime.nonnull_result(
@@ -292560,9 +292814,10 @@ pub fn MPSPolygonAccelerationStructure::alloc() -> MPSPolygonAccelerationStructu
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -292574,9 +292829,10 @@ pub fn MPSPolygonAccelerationStructure::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -292588,9 +292844,10 @@ pub fn MPSPolygonAccelerationStructure::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -292607,9 +292864,10 @@ pub fn MPSPolygonAccelerationStructure::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -292621,9 +292879,10 @@ pub fn MPSPolygonAccelerationStructure::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292633,9 +292892,10 @@ pub fn MPSPolygonAccelerationStructure::resolve_class_method(sel : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -292647,9 +292907,10 @@ pub fn MPSPolygonAccelerationStructure::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292658,9 +292919,10 @@ pub fn MPSPolygonAccelerationStructure::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292669,9 +292931,10 @@ pub fn MPSPolygonAccelerationStructure::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292680,9 +292943,10 @@ pub fn MPSPolygonAccelerationStructure::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -292696,9 +292960,10 @@ pub fn MPSPolygonAccelerationStructure::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -292712,9 +292977,10 @@ pub fn MPSPolygonAccelerationStructure::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292723,9 +292989,10 @@ pub fn MPSPolygonAccelerationStructure::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292735,9 +293002,10 @@ pub fn MPSPolygonAccelerationStructure::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -292761,9 +293029,10 @@ pub fn MPSPolygonAccelerationStructure::cancel_previous_perform_requests_with_ta
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -292775,9 +293044,10 @@ pub fn MPSPolygonAccelerationStructure::cancel_previous_perform_requests_with_ta
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292786,9 +293056,10 @@ pub fn MPSPolygonAccelerationStructure::access_instance_variables_directly() -> 
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292797,9 +293068,10 @@ pub fn MPSPolygonAccelerationStructure::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSPolygonAccelerationStructure::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -292819,9 +293091,10 @@ pub fn[S : @Foundation.ToNSString] MPSPolygonAccelerationStructure::key_paths_fo
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSPolygonAccelerationStructure::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -292834,9 +293107,10 @@ pub fn[S : @Foundation.ToNSString] MPSPolygonAccelerationStructure::automaticall
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSPolygonAccelerationStructure::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -292854,9 +293128,10 @@ pub fn[S : @Foundation.ToNSString] MPSPolygonAccelerationStructure::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -292874,9 +293149,10 @@ pub fn MPSPolygonAccelerationStructure::class_fallbacks_for_keyed_archiver() -> 
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSPolygonAccelerationStructure"),
@@ -292888,6 +293164,7 @@ pub fn MPSPolygonAccelerationStructure::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSPolygonAccelerationStructure::alloc()` then `MPSPolygonAccelerationStructure::init_with_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::new_with_device(
   device : @Metal.MTLDevice,
 ) -> MPSPolygonAccelerationStructure {
@@ -292901,6 +293178,7 @@ pub fn MPSPolygonAccelerationStructure::new_with_device(
 
 ///|
 /// `MPSPolygonAccelerationStructure::alloc()` then `MPSPolygonAccelerationStructure::init_with_coder_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::new_with_coder_device(
   a_decoder : @Foundation.NSCoder,
   device : @Metal.MTLDevice,
@@ -292916,6 +293194,7 @@ pub fn MPSPolygonAccelerationStructure::new_with_coder_device(
 
 ///|
 /// `MPSPolygonAccelerationStructure::alloc()` then `MPSPolygonAccelerationStructure::init_with_group`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::new_with_group(
   group : MPSAccelerationStructureGroup,
 ) -> MPSPolygonAccelerationStructure {
@@ -292929,6 +293208,7 @@ pub fn MPSPolygonAccelerationStructure::new_with_group(
 
 ///|
 /// `MPSPolygonAccelerationStructure::alloc()` then `MPSPolygonAccelerationStructure::init_with_coder_group`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::new_with_coder_group(
   a_decoder : @Foundation.NSCoder,
   group : MPSAccelerationStructureGroup,
@@ -292944,6 +293224,7 @@ pub fn MPSPolygonAccelerationStructure::new_with_coder_group(
 
 ///|
 /// `MPSPolygonAccelerationStructure::alloc()` then `MPSPolygonAccelerationStructure::init_with_coder`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSPolygonAccelerationStructure::new_with_coder(
   a_decoder : @Foundation.NSCoder,
 ) -> MPSPolygonAccelerationStructure? {
@@ -292959,9 +293240,10 @@ pub fn MPSPolygonAccelerationStructure::new_with_coder(
 ///
 /// Note that this property is an alias for the polygonCount property.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpstriangleaccelerationstructure/trianglecount
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::triangle_count(
   self : MPSTriangleAccelerationStructure,
 ) -> UInt64 {
@@ -292977,9 +293259,10 @@ pub fn MPSTriangleAccelerationStructure::triangle_count(
 ///
 /// Note that this property is an alias for the polygonCount property.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpstriangleaccelerationstructure/trianglecount
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::set_triangle_count(
   self : MPSTriangleAccelerationStructure,
   value : UInt64,
@@ -292992,7 +293275,8 @@ pub fn MPSTriangleAccelerationStructure::set_triangle_count(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSTriangleAccelerationStructure"),
@@ -293001,9 +293285,10 @@ pub fn MPSTriangleAccelerationStructure::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::init_with_device(
   self : MPSTriangleAccelerationStructure,
   device : @Metal.MTLDevice,
@@ -293022,9 +293307,10 @@ pub fn MPSTriangleAccelerationStructure::init_with_device(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(coder:device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::init_with_coder_device(
   self : MPSTriangleAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -293044,9 +293330,10 @@ pub fn MPSTriangleAccelerationStructure::init_with_coder_device(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(group:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::init_with_group(
   self : MPSTriangleAccelerationStructure,
   group : MPSAccelerationStructureGroup,
@@ -293065,9 +293352,10 @@ pub fn MPSTriangleAccelerationStructure::init_with_group(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(coder:group:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::init_with_coder_group(
   self : MPSTriangleAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -293087,9 +293375,10 @@ pub fn MPSTriangleAccelerationStructure::init_with_coder_group(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpskernel/init(coder:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::init_with_coder(
   self : MPSTriangleAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -293107,9 +293396,10 @@ pub fn MPSTriangleAccelerationStructure::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSTriangleAccelerationStructure"),
@@ -293118,9 +293408,10 @@ pub fn MPSTriangleAccelerationStructure::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSTriangleAccelerationStructure"),
@@ -293129,9 +293420,10 @@ pub fn MPSTriangleAccelerationStructure::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::init(
   self : MPSTriangleAccelerationStructure,
 ) -> MPSTriangleAccelerationStructure {
@@ -293148,9 +293440,10 @@ pub fn MPSTriangleAccelerationStructure::init(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::new() -> MPSTriangleAccelerationStructure {
   MPSTriangleAccelerationStructure::from_object(
     @Objc2Runtime.nonnull_result(
@@ -293165,9 +293458,10 @@ pub fn MPSTriangleAccelerationStructure::new() -> MPSTriangleAccelerationStructu
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::alloc() -> MPSTriangleAccelerationStructure {
   MPSTriangleAccelerationStructure::from_object(
     @Objc2Runtime.nonnull_result(
@@ -293182,9 +293476,10 @@ pub fn MPSTriangleAccelerationStructure::alloc() -> MPSTriangleAccelerationStruc
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -293196,9 +293491,10 @@ pub fn MPSTriangleAccelerationStructure::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -293210,9 +293506,10 @@ pub fn MPSTriangleAccelerationStructure::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -293229,9 +293526,10 @@ pub fn MPSTriangleAccelerationStructure::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -293243,9 +293541,10 @@ pub fn MPSTriangleAccelerationStructure::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -293257,9 +293556,10 @@ pub fn MPSTriangleAccelerationStructure::resolve_class_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -293271,9 +293571,10 @@ pub fn MPSTriangleAccelerationStructure::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSTriangleAccelerationStructure"),
@@ -293282,9 +293583,10 @@ pub fn MPSTriangleAccelerationStructure::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSTriangleAccelerationStructure"),
@@ -293293,9 +293595,10 @@ pub fn MPSTriangleAccelerationStructure::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSTriangleAccelerationStructure"),
@@ -293304,9 +293607,10 @@ pub fn MPSTriangleAccelerationStructure::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -293320,9 +293624,10 @@ pub fn MPSTriangleAccelerationStructure::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -293336,9 +293641,10 @@ pub fn MPSTriangleAccelerationStructure::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSTriangleAccelerationStructure"),
@@ -293347,9 +293653,10 @@ pub fn MPSTriangleAccelerationStructure::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPSTriangleAccelerationStructure"),
@@ -293359,9 +293666,10 @@ pub fn MPSTriangleAccelerationStructure::set_version(a_version : Int64) -> Unit 
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -293385,9 +293693,10 @@ pub fn MPSTriangleAccelerationStructure::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -293399,9 +293708,10 @@ pub fn MPSTriangleAccelerationStructure::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSTriangleAccelerationStructure"),
@@ -293410,9 +293720,10 @@ pub fn MPSTriangleAccelerationStructure::access_instance_variables_directly() ->
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSTriangleAccelerationStructure"),
@@ -293421,9 +293732,10 @@ pub fn MPSTriangleAccelerationStructure::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSTriangleAccelerationStructure::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -293443,9 +293755,10 @@ pub fn[S : @Foundation.ToNSString] MPSTriangleAccelerationStructure::key_paths_f
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSTriangleAccelerationStructure::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -293458,9 +293771,10 @@ pub fn[S : @Foundation.ToNSString] MPSTriangleAccelerationStructure::automatical
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSTriangleAccelerationStructure::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -293478,9 +293792,10 @@ pub fn[S : @Foundation.ToNSString] MPSTriangleAccelerationStructure::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -293498,9 +293813,10 @@ pub fn MPSTriangleAccelerationStructure::class_fallbacks_for_keyed_archiver() ->
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSTriangleAccelerationStructure"),
@@ -293512,6 +293828,7 @@ pub fn MPSTriangleAccelerationStructure::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSTriangleAccelerationStructure::alloc()` then `MPSTriangleAccelerationStructure::init_with_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::new_with_device(
   device : @Metal.MTLDevice,
 ) -> MPSTriangleAccelerationStructure {
@@ -293525,6 +293842,7 @@ pub fn MPSTriangleAccelerationStructure::new_with_device(
 
 ///|
 /// `MPSTriangleAccelerationStructure::alloc()` then `MPSTriangleAccelerationStructure::init_with_coder_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::new_with_coder_device(
   a_decoder : @Foundation.NSCoder,
   device : @Metal.MTLDevice,
@@ -293540,6 +293858,7 @@ pub fn MPSTriangleAccelerationStructure::new_with_coder_device(
 
 ///|
 /// `MPSTriangleAccelerationStructure::alloc()` then `MPSTriangleAccelerationStructure::init_with_group`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::new_with_group(
   group : MPSAccelerationStructureGroup,
 ) -> MPSTriangleAccelerationStructure {
@@ -293553,6 +293872,7 @@ pub fn MPSTriangleAccelerationStructure::new_with_group(
 
 ///|
 /// `MPSTriangleAccelerationStructure::alloc()` then `MPSTriangleAccelerationStructure::init_with_coder_group`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::new_with_coder_group(
   a_decoder : @Foundation.NSCoder,
   group : MPSAccelerationStructureGroup,
@@ -293568,6 +293888,7 @@ pub fn MPSTriangleAccelerationStructure::new_with_coder_group(
 
 ///|
 /// `MPSTriangleAccelerationStructure::alloc()` then `MPSTriangleAccelerationStructure::init_with_coder`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSTriangleAccelerationStructure::new_with_coder(
   a_decoder : @Foundation.NSCoder,
 ) -> MPSTriangleAccelerationStructure? {
@@ -293581,9 +293902,10 @@ pub fn MPSTriangleAccelerationStructure::new_with_coder(
 /// Number of quads. Changes to this property require rebuilding the acceleration
 /// structure. This is an alias for the polygonCount property.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsquadrilateralaccelerationstructure/quadrilateralcount
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::quadrilateral_count(
   self : MPSQuadrilateralAccelerationStructure,
 ) -> UInt64 {
@@ -293597,9 +293919,10 @@ pub fn MPSQuadrilateralAccelerationStructure::quadrilateral_count(
 /// Number of quads. Changes to this property require rebuilding the acceleration
 /// structure. This is an alias for the polygonCount property.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsquadrilateralaccelerationstructure/quadrilateralcount
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::set_quadrilateral_count(
   self : MPSQuadrilateralAccelerationStructure,
   value : UInt64,
@@ -293612,7 +293935,8 @@ pub fn MPSQuadrilateralAccelerationStructure::set_quadrilateral_count(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSQuadrilateralAccelerationStructure"),
@@ -293621,9 +293945,10 @@ pub fn MPSQuadrilateralAccelerationStructure::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::init_with_device(
   self : MPSQuadrilateralAccelerationStructure,
   device : @Metal.MTLDevice,
@@ -293642,9 +293967,10 @@ pub fn MPSQuadrilateralAccelerationStructure::init_with_device(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(coder:device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::init_with_coder_device(
   self : MPSQuadrilateralAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -293664,9 +293990,10 @@ pub fn MPSQuadrilateralAccelerationStructure::init_with_coder_device(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(group:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::init_with_group(
   self : MPSQuadrilateralAccelerationStructure,
   group : MPSAccelerationStructureGroup,
@@ -293685,9 +294012,10 @@ pub fn MPSQuadrilateralAccelerationStructure::init_with_group(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(coder:group:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::init_with_coder_group(
   self : MPSQuadrilateralAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -293707,9 +294035,10 @@ pub fn MPSQuadrilateralAccelerationStructure::init_with_coder_group(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpskernel/init(coder:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::init_with_coder(
   self : MPSQuadrilateralAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -293727,9 +294056,10 @@ pub fn MPSQuadrilateralAccelerationStructure::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSQuadrilateralAccelerationStructure"),
@@ -293738,9 +294068,10 @@ pub fn MPSQuadrilateralAccelerationStructure::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSQuadrilateralAccelerationStructure"),
@@ -293749,9 +294080,10 @@ pub fn MPSQuadrilateralAccelerationStructure::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::init(
   self : MPSQuadrilateralAccelerationStructure,
 ) -> MPSQuadrilateralAccelerationStructure {
@@ -293768,9 +294100,10 @@ pub fn MPSQuadrilateralAccelerationStructure::init(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::new() -> MPSQuadrilateralAccelerationStructure {
   MPSQuadrilateralAccelerationStructure::from_object(
     @Objc2Runtime.nonnull_result(
@@ -293785,9 +294118,10 @@ pub fn MPSQuadrilateralAccelerationStructure::new() -> MPSQuadrilateralAccelerat
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::alloc() -> MPSQuadrilateralAccelerationStructure {
   MPSQuadrilateralAccelerationStructure::from_object(
     @Objc2Runtime.nonnull_result(
@@ -293802,9 +294136,10 @@ pub fn MPSQuadrilateralAccelerationStructure::alloc() -> MPSQuadrilateralAcceler
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -293816,9 +294151,10 @@ pub fn MPSQuadrilateralAccelerationStructure::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -293830,9 +294166,10 @@ pub fn MPSQuadrilateralAccelerationStructure::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -293849,9 +294186,10 @@ pub fn MPSQuadrilateralAccelerationStructure::instance_method_signature_for_sele
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -293863,9 +294201,10 @@ pub fn MPSQuadrilateralAccelerationStructure::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -293877,9 +294216,10 @@ pub fn MPSQuadrilateralAccelerationStructure::resolve_class_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -293891,9 +294231,10 @@ pub fn MPSQuadrilateralAccelerationStructure::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSQuadrilateralAccelerationStructure"),
@@ -293902,9 +294243,10 @@ pub fn MPSQuadrilateralAccelerationStructure::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSQuadrilateralAccelerationStructure"),
@@ -293913,9 +294255,10 @@ pub fn MPSQuadrilateralAccelerationStructure::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSQuadrilateralAccelerationStructure"),
@@ -293924,9 +294267,10 @@ pub fn MPSQuadrilateralAccelerationStructure::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -293940,9 +294284,10 @@ pub fn MPSQuadrilateralAccelerationStructure::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -293956,9 +294301,10 @@ pub fn MPSQuadrilateralAccelerationStructure::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSQuadrilateralAccelerationStructure"),
@@ -293967,9 +294313,10 @@ pub fn MPSQuadrilateralAccelerationStructure::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -293981,9 +294328,10 @@ pub fn MPSQuadrilateralAccelerationStructure::set_version(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -294007,9 +294355,10 @@ pub fn MPSQuadrilateralAccelerationStructure::cancel_previous_perform_requests_w
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -294021,9 +294370,10 @@ pub fn MPSQuadrilateralAccelerationStructure::cancel_previous_perform_requests_w
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSQuadrilateralAccelerationStructure"),
@@ -294032,9 +294382,10 @@ pub fn MPSQuadrilateralAccelerationStructure::access_instance_variables_directly
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSQuadrilateralAccelerationStructure"),
@@ -294043,9 +294394,10 @@ pub fn MPSQuadrilateralAccelerationStructure::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSQuadrilateralAccelerationStructure::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -294065,9 +294417,10 @@ pub fn[S : @Foundation.ToNSString] MPSQuadrilateralAccelerationStructure::key_pa
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSQuadrilateralAccelerationStructure::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -294080,9 +294433,10 @@ pub fn[S : @Foundation.ToNSString] MPSQuadrilateralAccelerationStructure::automa
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSQuadrilateralAccelerationStructure::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -294100,9 +294454,10 @@ pub fn[S : @Foundation.ToNSString] MPSQuadrilateralAccelerationStructure::set_ke
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -294120,9 +294475,10 @@ pub fn MPSQuadrilateralAccelerationStructure::class_fallbacks_for_keyed_archiver
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSQuadrilateralAccelerationStructure"),
@@ -294134,6 +294490,7 @@ pub fn MPSQuadrilateralAccelerationStructure::class_for_keyed_unarchiver() -> Cl
 
 ///|
 /// `MPSQuadrilateralAccelerationStructure::alloc()` then `MPSQuadrilateralAccelerationStructure::init_with_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::new_with_device(
   device : @Metal.MTLDevice,
 ) -> MPSQuadrilateralAccelerationStructure {
@@ -294147,6 +294504,7 @@ pub fn MPSQuadrilateralAccelerationStructure::new_with_device(
 
 ///|
 /// `MPSQuadrilateralAccelerationStructure::alloc()` then `MPSQuadrilateralAccelerationStructure::init_with_coder_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::new_with_coder_device(
   a_decoder : @Foundation.NSCoder,
   device : @Metal.MTLDevice,
@@ -294162,6 +294520,7 @@ pub fn MPSQuadrilateralAccelerationStructure::new_with_coder_device(
 
 ///|
 /// `MPSQuadrilateralAccelerationStructure::alloc()` then `MPSQuadrilateralAccelerationStructure::init_with_group`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::new_with_group(
   group : MPSAccelerationStructureGroup,
 ) -> MPSQuadrilateralAccelerationStructure {
@@ -294175,6 +294534,7 @@ pub fn MPSQuadrilateralAccelerationStructure::new_with_group(
 
 ///|
 /// `MPSQuadrilateralAccelerationStructure::alloc()` then `MPSQuadrilateralAccelerationStructure::init_with_coder_group`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::new_with_coder_group(
   a_decoder : @Foundation.NSCoder,
   group : MPSAccelerationStructureGroup,
@@ -294190,6 +294550,7 @@ pub fn MPSQuadrilateralAccelerationStructure::new_with_coder_group(
 
 ///|
 /// `MPSQuadrilateralAccelerationStructure::alloc()` then `MPSQuadrilateralAccelerationStructure::init_with_coder`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSQuadrilateralAccelerationStructure::new_with_coder(
   a_decoder : @Foundation.NSCoder,
 ) -> MPSQuadrilateralAccelerationStructure? {
@@ -294208,9 +294569,10 @@ pub fn MPSQuadrilateralAccelerationStructure::new_with_coder(
 /// structure group. If a polygon acceleration structure is rebuilt or refit, the instance
 /// acceleration structure must subsequently be rebuilt or refit.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/accelerationstructures
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::acceleration_structures(
   self : MPSInstanceAccelerationStructure,
 ) -> @Foundation.NSArrayOf[MPSPolygonAccelerationStructure]? {
@@ -294235,9 +294597,10 @@ pub fn MPSInstanceAccelerationStructure::acceleration_structures(
 /// structure group. If a polygon acceleration structure is rebuilt or refit, the instance
 /// acceleration structure must subsequently be rebuilt or refit.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/accelerationstructures
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::set_acceleration_structures(
   self : MPSInstanceAccelerationStructure,
   value : @Foundation.NSArrayOf[MPSPolygonAccelerationStructure]?,
@@ -294259,9 +294622,10 @@ pub fn MPSInstanceAccelerationStructure::set_acceleration_structures(
 /// Buffer containing the 32 bit unsigned integer index into the acceleration structure array
 /// for each instance
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/instancebuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::instance_buffer(
   self : MPSInstanceAccelerationStructure,
 ) -> @Metal.MTLBuffer? {
@@ -294280,9 +294644,10 @@ pub fn MPSInstanceAccelerationStructure::instance_buffer(
 /// Buffer containing the 32 bit unsigned integer index into the acceleration structure array
 /// for each instance
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/instancebuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::set_instance_buffer(
   self : MPSInstanceAccelerationStructure,
   value : @Metal.MTLBuffer?,
@@ -294303,9 +294668,10 @@ pub fn MPSInstanceAccelerationStructure::set_instance_buffer(
 /// Offset, in bytes, into the instance buffer. Defaults to 0 bytes. Must be aligned to 4
 /// bytes.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/instancebufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::instance_buffer_offset(
   self : MPSInstanceAccelerationStructure,
 ) -> UInt64 {
@@ -294319,9 +294685,10 @@ pub fn MPSInstanceAccelerationStructure::instance_buffer_offset(
 /// Offset, in bytes, into the instance buffer. Defaults to 0 bytes. Must be aligned to 4
 /// bytes.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/instancebufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::set_instance_buffer_offset(
   self : MPSInstanceAccelerationStructure,
   value : UInt64,
@@ -294336,9 +294703,10 @@ pub fn MPSInstanceAccelerationStructure::set_instance_buffer_offset(
 ///|
 /// Buffer containing one column major matrix_float4x4 transformation matrix per instance
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/transformbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::transform_buffer(
   self : MPSInstanceAccelerationStructure,
 ) -> @Metal.MTLBuffer? {
@@ -294356,9 +294724,10 @@ pub fn MPSInstanceAccelerationStructure::transform_buffer(
 ///|
 /// Buffer containing one column major matrix_float4x4 transformation matrix per instance
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/transformbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::set_transform_buffer(
   self : MPSInstanceAccelerationStructure,
   value : @Metal.MTLBuffer?,
@@ -294379,9 +294748,10 @@ pub fn MPSInstanceAccelerationStructure::set_transform_buffer(
 /// Offset, in bytes, into the transform buffer. Defaults to 0 bytes. Must be aligned to the
 /// stride of the transform type.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/transformbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::transform_buffer_offset(
   self : MPSInstanceAccelerationStructure,
 ) -> UInt64 {
@@ -294395,9 +294765,10 @@ pub fn MPSInstanceAccelerationStructure::transform_buffer_offset(
 /// Offset, in bytes, into the transform buffer. Defaults to 0 bytes. Must be aligned to the
 /// stride of the transform type.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/transformbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::set_transform_buffer_offset(
   self : MPSInstanceAccelerationStructure,
   value : UInt64,
@@ -294413,9 +294784,10 @@ pub fn MPSInstanceAccelerationStructure::set_transform_buffer_offset(
 /// Instance transform type. Defaults to MPSTransformTypeFloat4x4. Changes to this property
 /// require rebuilding the acceleration structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/transformtype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::transform_type(
   self : MPSInstanceAccelerationStructure,
 ) -> MPSTransformType {
@@ -294432,9 +294804,10 @@ pub fn MPSInstanceAccelerationStructure::transform_type(
 /// Instance transform type. Defaults to MPSTransformTypeFloat4x4. Changes to this property
 /// require rebuilding the acceleration structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/transformtype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::set_transform_type(
   self : MPSInstanceAccelerationStructure,
   value : MPSTransformType,
@@ -294449,9 +294822,10 @@ pub fn MPSInstanceAccelerationStructure::set_transform_type(
 ///|
 /// Mask buffer containing one uint32_t mask per instance. May be nil.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/maskbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::mask_buffer(
   self : MPSInstanceAccelerationStructure,
 ) -> @Metal.MTLBuffer? {
@@ -294469,9 +294843,10 @@ pub fn MPSInstanceAccelerationStructure::mask_buffer(
 ///|
 /// Mask buffer containing one uint32_t mask per instance. May be nil.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/maskbuffer
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::set_mask_buffer(
   self : MPSInstanceAccelerationStructure,
   value : @Metal.MTLBuffer?,
@@ -294491,9 +294866,10 @@ pub fn MPSInstanceAccelerationStructure::set_mask_buffer(
 ///|
 /// Offset, in bytes, into the mask buffer. Defaults to 0 bytes. Must be aligned to 4 bytes.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/maskbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::mask_buffer_offset(
   self : MPSInstanceAccelerationStructure,
 ) -> UInt64 {
@@ -294506,9 +294882,10 @@ pub fn MPSInstanceAccelerationStructure::mask_buffer_offset(
 ///|
 /// Offset, in bytes, into the mask buffer. Defaults to 0 bytes. Must be aligned to 4 bytes.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/maskbufferoffset
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::set_mask_buffer_offset(
   self : MPSInstanceAccelerationStructure,
   value : UInt64,
@@ -294524,9 +294901,10 @@ pub fn MPSInstanceAccelerationStructure::set_mask_buffer_offset(
 /// Number of instances. Changes to this property require rebuilding the acceleration
 /// structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/instancecount
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::instance_count(
   self : MPSInstanceAccelerationStructure,
 ) -> UInt64 {
@@ -294540,9 +294918,10 @@ pub fn MPSInstanceAccelerationStructure::instance_count(
 /// Number of instances. Changes to this property require rebuilding the acceleration
 /// structure.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsinstanceaccelerationstructure/instancecount
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::set_instance_count(
   self : MPSInstanceAccelerationStructure,
   value : UInt64,
@@ -294555,7 +294934,8 @@ pub fn MPSInstanceAccelerationStructure::set_instance_count(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSInstanceAccelerationStructure"),
@@ -294564,9 +294944,10 @@ pub fn MPSInstanceAccelerationStructure::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::init_with_device(
   self : MPSInstanceAccelerationStructure,
   device : @Metal.MTLDevice,
@@ -294585,9 +294966,10 @@ pub fn MPSInstanceAccelerationStructure::init_with_device(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(coder:device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::init_with_coder_device(
   self : MPSInstanceAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -294607,9 +294989,10 @@ pub fn MPSInstanceAccelerationStructure::init_with_coder_device(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(group:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::init_with_group(
   self : MPSInstanceAccelerationStructure,
   group : MPSAccelerationStructureGroup,
@@ -294628,9 +295011,10 @@ pub fn MPSInstanceAccelerationStructure::init_with_group(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsaccelerationstructure/init(coder:group:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::init_with_coder_group(
   self : MPSInstanceAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -294650,9 +295034,10 @@ pub fn MPSInstanceAccelerationStructure::init_with_coder_group(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpskernel/init(coder:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::init_with_coder(
   self : MPSInstanceAccelerationStructure,
   a_decoder : @Foundation.NSCoder,
@@ -294670,9 +295055,10 @@ pub fn MPSInstanceAccelerationStructure::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSInstanceAccelerationStructure"),
@@ -294681,9 +295067,10 @@ pub fn MPSInstanceAccelerationStructure::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSInstanceAccelerationStructure"),
@@ -294692,9 +295079,10 @@ pub fn MPSInstanceAccelerationStructure::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::init(
   self : MPSInstanceAccelerationStructure,
 ) -> MPSInstanceAccelerationStructure {
@@ -294711,9 +295099,10 @@ pub fn MPSInstanceAccelerationStructure::init(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::new() -> MPSInstanceAccelerationStructure {
   MPSInstanceAccelerationStructure::from_object(
     @Objc2Runtime.nonnull_result(
@@ -294728,9 +295117,10 @@ pub fn MPSInstanceAccelerationStructure::new() -> MPSInstanceAccelerationStructu
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::alloc() -> MPSInstanceAccelerationStructure {
   MPSInstanceAccelerationStructure::from_object(
     @Objc2Runtime.nonnull_result(
@@ -294745,9 +295135,10 @@ pub fn MPSInstanceAccelerationStructure::alloc() -> MPSInstanceAccelerationStruc
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -294759,9 +295150,10 @@ pub fn MPSInstanceAccelerationStructure::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -294773,9 +295165,10 @@ pub fn MPSInstanceAccelerationStructure::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -294792,9 +295185,10 @@ pub fn MPSInstanceAccelerationStructure::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -294806,9 +295200,10 @@ pub fn MPSInstanceAccelerationStructure::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -294820,9 +295215,10 @@ pub fn MPSInstanceAccelerationStructure::resolve_class_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -294834,9 +295230,10 @@ pub fn MPSInstanceAccelerationStructure::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSInstanceAccelerationStructure"),
@@ -294845,9 +295242,10 @@ pub fn MPSInstanceAccelerationStructure::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSInstanceAccelerationStructure"),
@@ -294856,9 +295254,10 @@ pub fn MPSInstanceAccelerationStructure::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSInstanceAccelerationStructure"),
@@ -294867,9 +295266,10 @@ pub fn MPSInstanceAccelerationStructure::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -294883,9 +295283,10 @@ pub fn MPSInstanceAccelerationStructure::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -294899,9 +295300,10 @@ pub fn MPSInstanceAccelerationStructure::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSInstanceAccelerationStructure"),
@@ -294910,9 +295312,10 @@ pub fn MPSInstanceAccelerationStructure::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPSInstanceAccelerationStructure"),
@@ -294922,9 +295325,10 @@ pub fn MPSInstanceAccelerationStructure::set_version(a_version : Int64) -> Unit 
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -294948,9 +295352,10 @@ pub fn MPSInstanceAccelerationStructure::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -294962,9 +295367,10 @@ pub fn MPSInstanceAccelerationStructure::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSInstanceAccelerationStructure"),
@@ -294973,9 +295379,10 @@ pub fn MPSInstanceAccelerationStructure::access_instance_variables_directly() ->
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSInstanceAccelerationStructure"),
@@ -294984,9 +295391,10 @@ pub fn MPSInstanceAccelerationStructure::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSInstanceAccelerationStructure::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -295006,9 +295414,10 @@ pub fn[S : @Foundation.ToNSString] MPSInstanceAccelerationStructure::key_paths_f
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSInstanceAccelerationStructure::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -295021,9 +295430,10 @@ pub fn[S : @Foundation.ToNSString] MPSInstanceAccelerationStructure::automatical
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSInstanceAccelerationStructure::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -295041,9 +295451,10 @@ pub fn[S : @Foundation.ToNSString] MPSInstanceAccelerationStructure::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -295061,9 +295472,10 @@ pub fn MPSInstanceAccelerationStructure::class_fallbacks_for_keyed_archiver() ->
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSInstanceAccelerationStructure"),
@@ -295075,6 +295487,7 @@ pub fn MPSInstanceAccelerationStructure::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSInstanceAccelerationStructure::alloc()` then `MPSInstanceAccelerationStructure::init_with_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::new_with_device(
   device : @Metal.MTLDevice,
 ) -> MPSInstanceAccelerationStructure {
@@ -295088,6 +295501,7 @@ pub fn MPSInstanceAccelerationStructure::new_with_device(
 
 ///|
 /// `MPSInstanceAccelerationStructure::alloc()` then `MPSInstanceAccelerationStructure::init_with_coder_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::new_with_coder_device(
   a_decoder : @Foundation.NSCoder,
   device : @Metal.MTLDevice,
@@ -295103,6 +295517,7 @@ pub fn MPSInstanceAccelerationStructure::new_with_coder_device(
 
 ///|
 /// `MPSInstanceAccelerationStructure::alloc()` then `MPSInstanceAccelerationStructure::init_with_group`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::new_with_group(
   group : MPSAccelerationStructureGroup,
 ) -> MPSInstanceAccelerationStructure {
@@ -295116,6 +295531,7 @@ pub fn MPSInstanceAccelerationStructure::new_with_group(
 
 ///|
 /// `MPSInstanceAccelerationStructure::alloc()` then `MPSInstanceAccelerationStructure::init_with_coder_group`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::new_with_coder_group(
   a_decoder : @Foundation.NSCoder,
   group : MPSAccelerationStructureGroup,
@@ -295131,6 +295547,7 @@ pub fn MPSInstanceAccelerationStructure::new_with_coder_group(
 
 ///|
 /// `MPSInstanceAccelerationStructure::alloc()` then `MPSInstanceAccelerationStructure::init_with_coder`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSInstanceAccelerationStructure::new_with_coder(
   a_decoder : @Foundation.NSCoder,
 ) -> MPSInstanceAccelerationStructure? {
@@ -298281,9 +298698,10 @@ pub fn MPSTemporalAA::new_with_coder(
 ///
 /// Backface culling is necessary for some scenes but can reduce raytracing performance.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/cullmode
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::cull_mode(
   self : MPSRayIntersector,
 ) -> @Metal.MTLCullMode {
@@ -298310,9 +298728,10 @@ pub fn MPSRayIntersector::cull_mode(
 ///
 /// Backface culling is necessary for some scenes but can reduce raytracing performance.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/cullmode
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_cull_mode(
   self : MPSRayIntersector,
   value : @Metal.MTLCullMode,
@@ -298334,9 +298753,10 @@ pub fn MPSRayIntersector::set_cull_mode(
 /// to MTLWindingCounterClockwise, the triangle or quadrilateral normal is considered to point in
 /// the opposite direction.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/frontfacingwinding
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::front_facing_winding(
   self : MPSRayIntersector,
 ) -> @Metal.MTLWinding {
@@ -298359,9 +298779,10 @@ pub fn MPSRayIntersector::front_facing_winding(
 /// to MTLWindingCounterClockwise, the triangle or quadrilateral normal is considered to point in
 /// the opposite direction.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/frontfacingwinding
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_front_facing_winding(
   self : MPSRayIntersector,
   value : @Metal.MTLWinding,
@@ -298378,9 +298799,10 @@ pub fn MPSRayIntersector::set_front_facing_winding(
 /// Quads are broken into two triangles for intersection testing, so this property also applies to
 /// quadrilateral intersections.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/triangleintersectiontesttype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::triangle_intersection_test_type(
   self : MPSRayIntersector,
 ) -> MPSTriangleIntersectionTestType {
@@ -298398,9 +298820,10 @@ pub fn MPSRayIntersector::triangle_intersection_test_type(
 /// Quads are broken into two triangles for intersection testing, so this property also applies to
 /// quadrilateral intersections.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/triangleintersectiontesttype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_triangle_intersection_test_type(
   self : MPSRayIntersector,
   value : MPSTriangleIntersectionTestType,
@@ -298416,9 +298839,10 @@ pub fn MPSRayIntersector::set_triangle_intersection_test_type(
 /// Ray/bounding box intersection test type. Defaults to
 /// MPSBoundingBoxIntersectionTestTypeDefault.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/boundingboxintersectiontesttype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::bounding_box_intersection_test_type(
   self : MPSRayIntersector,
 ) -> MPSBoundingBoxIntersectionTestType {
@@ -298435,9 +298859,10 @@ pub fn MPSRayIntersector::bounding_box_intersection_test_type(
 /// Ray/bounding box intersection test type. Defaults to
 /// MPSBoundingBoxIntersectionTestTypeDefault.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/boundingboxintersectiontesttype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_bounding_box_intersection_test_type(
   self : MPSRayIntersector,
   value : MPSBoundingBoxIntersectionTestType,
@@ -298466,9 +298891,10 @@ pub fn MPSRayIntersector::set_bounding_box_intersection_test_type(
 ///
 /// Enabling this option may reduce raytracing performance.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/raymaskoptions
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::ray_mask_options(
   self : MPSRayIntersector,
 ) -> @Objc2Runtime.Bitflags[MPSRayMaskOptions] {
@@ -298497,9 +298923,10 @@ pub fn MPSRayIntersector::ray_mask_options(
 ///
 /// Enabling this option may reduce raytracing performance.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/raymaskoptions
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_ray_mask_options(
   self : MPSRayIntersector,
   value : @Objc2Runtime.Bitflags[MPSRayMaskOptions],
@@ -298515,9 +298942,10 @@ pub fn MPSRayIntersector::set_ray_mask_options(
 /// The operator to apply to determine whether to accept an intersection between a ray and a
 /// primitive or instance. Defaults to MPSRayMaskOperatorAnd.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/raymaskoperator
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::ray_mask_operator(
   self : MPSRayIntersector,
 ) -> MPSRayMaskOperator {
@@ -298534,9 +298962,10 @@ pub fn MPSRayIntersector::ray_mask_operator(
 /// The operator to apply to determine whether to accept an intersection between a ray and a
 /// primitive or instance. Defaults to MPSRayMaskOperatorAnd.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/raymaskoperator
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_ray_mask_operator(
   self : MPSRayIntersector,
   value : MPSRayMaskOperator,
@@ -298556,9 +298985,10 @@ pub fn MPSRayIntersector::set_ray_mask_operator(
 /// alongside the MPSRay struct such as the current radiance along the ray or the source pixel
 /// coordinates. Must be aligned to the alignment of the ray data type.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/raystride
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::ray_stride(self : MPSRayIntersector) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -298574,9 +299004,10 @@ pub fn MPSRayIntersector::ray_stride(self : MPSRayIntersector) -> UInt64 {
 /// alongside the MPSRay struct such as the current radiance along the ray or the source pixel
 /// coordinates. Must be aligned to the alignment of the ray data type.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/raystride
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_ray_stride(
   self : MPSRayIntersector,
   value : UInt64,
@@ -298596,9 +299027,10 @@ pub fn MPSRayIntersector::set_ray_stride(
 /// stored alongside the MPSRayIntersection struct such as the surface normal at the point
 /// of intersection. Must be aligned to the alignment of the intersection data type.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/intersectionstride
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::intersection_stride(
   self : MPSRayIntersector,
 ) -> UInt64 {
@@ -298616,9 +299048,10 @@ pub fn MPSRayIntersector::intersection_stride(
 /// stored alongside the MPSRayIntersection struct such as the surface normal at the point
 /// of intersection. Must be aligned to the alignment of the intersection data type.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/intersectionstride
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_intersection_stride(
   self : MPSRayIntersector,
   value : UInt64,
@@ -298633,9 +299066,10 @@ pub fn MPSRayIntersector::set_intersection_stride(
 ///|
 /// Ray data type. Defaults to MPSRayDataTypeOriginDirection.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/raydatatype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::ray_data_type(
   self : MPSRayIntersector,
 ) -> MPSRayDataType {
@@ -298651,9 +299085,10 @@ pub fn MPSRayIntersector::ray_data_type(
 ///|
 /// Ray data type. Defaults to MPSRayDataTypeOriginDirection.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/raydatatype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_ray_data_type(
   self : MPSRayIntersector,
   value : MPSRayDataType,
@@ -298669,9 +299104,10 @@ pub fn MPSRayIntersector::set_ray_data_type(
 /// Intersection data type. Defaults to
 /// MPSIntersectionDataTypeDistancePrimitiveIndexCoordinates.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/intersectiondatatype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::intersection_data_type(
   self : MPSRayIntersector,
 ) -> MPSIntersectionDataType {
@@ -298688,9 +299124,10 @@ pub fn MPSRayIntersector::intersection_data_type(
 /// Intersection data type. Defaults to
 /// MPSIntersectionDataTypeDistancePrimitiveIndexCoordinates.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/intersectiondatatype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_intersection_data_type(
   self : MPSRayIntersector,
   value : MPSIntersectionDataType,
@@ -298706,9 +299143,10 @@ pub fn MPSRayIntersector::set_intersection_data_type(
 /// Ray index data type. Defaults to MPSDataTypeUInt32. Only MPSDataTypeUInt16 and
 /// MPSDataTypeUInt32 are supported.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/rayindexdatatype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::ray_index_data_type(
   self : MPSRayIntersector,
 ) -> MPSDataType {
@@ -298725,9 +299163,10 @@ pub fn MPSRayIntersector::ray_index_data_type(
 /// Ray index data type. Defaults to MPSDataTypeUInt32. Only MPSDataTypeUInt16 and
 /// MPSDataTypeUInt32 are supported.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/rayindexdatatype
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_ray_index_data_type(
   self : MPSRayIntersector,
   value : MPSDataType,
@@ -298743,9 +299182,10 @@ pub fn MPSRayIntersector::set_ray_index_data_type(
 /// Global ray mask. Defaults to 0xFFFFFFFF. This value will be logically AND-ed with the
 /// per-ray mask if the ray data type contains a mask.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/raymask
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::ray_mask(self : MPSRayIntersector) -> UInt32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -298757,9 +299197,10 @@ pub fn MPSRayIntersector::ray_mask(self : MPSRayIntersector) -> UInt32 {
 /// Global ray mask. Defaults to 0xFFFFFFFF. This value will be logically AND-ed with the
 /// per-ray mask if the ray data type contains a mask.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/raymask
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_ray_mask(
   self : MPSRayIntersector,
   value : UInt32,
@@ -298774,9 +299215,10 @@ pub fn MPSRayIntersector::set_ray_mask(
 ///|
 /// Initialize the raytracer with a Metal device
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/init(device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::init_with_device(
   self : MPSRayIntersector,
   device : @Metal.MTLDevice,
@@ -298797,9 +299239,10 @@ pub fn MPSRayIntersector::init_with_device(
 ///|
 /// Initialize the raytracer with an NSCoder and a Metal device
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/init(coder:device:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::init_with_coder_device(
   self : MPSRayIntersector,
   a_decoder : @Foundation.NSCoder,
@@ -298834,9 +299277,10 @@ pub fn MPSRayIntersector::init_with_coder_device(
 ///
 /// Returns: The recommended minimum ray batch size
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/recommendedminimumraybatchsize(raycount:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::recommended_minimum_ray_batch_size_for_ray_count(
   self : MPSRayIntersector,
   ray_count : UInt64,
@@ -298849,9 +299293,10 @@ pub fn MPSRayIntersector::recommended_minimum_ray_batch_size_for_ray_count(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/encode(with:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::encode_with_coder(
   self : MPSRayIntersector,
   coder : @Foundation.NSCoder,
@@ -298897,9 +299342,10 @@ extern "C" fn mpsrayintersector_encodeIntersectionToCommandBuffer_intersectionTy
 /// - `rayCount`: Number of rays
 /// - `accelerationStructure`: Acceleration structure to test against
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/encodeintersection(commandbuffer:intersectiontype:raybuffer:raybufferoffset:intersectionbuffer:intersectionbufferoffset:raycount:accelerationstructure:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::encode_intersection_to_command_buffer_intersection_type(
   self : MPSRayIntersector,
   command_buffer : @Metal.MTLCommandBuffer,
@@ -298962,9 +299408,10 @@ extern "C" fn mpsrayintersector_encodeIntersectionToCommandBuffer_intersectionTy
 ///   of 4 bytes.
 /// - `accelerationStructure`: Acceleration structure to test against
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/encodeintersection(commandbuffer:intersectiontype:raybuffer:raybufferoffset:intersectionbuffer:intersectionbufferoffset:raycountbuffer:raycountbufferoffset:accelerationstructure:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::encode_intersection_to_command_buffer_intersection_type_ray_buffer(
   self : MPSRayIntersector,
   command_buffer : @Metal.MTLCommandBuffer,
@@ -299032,9 +299479,10 @@ extern "C" fn mpsrayintersector_encodeIntersectionToCommandBuffer_intersectionTy
 /// - `rayIndexCount`: Number of ray indices
 /// - `accelerationStructure`: Acceleration structure to test against
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/encodeintersection(commandbuffer:intersectiontype:raybuffer:raybufferoffset:rayindexbuffer:rayindexbufferoffset:intersectionbuffer:intersectionbufferoffset:rayindexcount:accelerationstructure:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::encode_intersection_to_command_buffer_intersection_type_ray_buffer_ray_buffer_offset_ray_index_buffer_ray_index_buffer_offset_intersection_buffer_intersection_buffer_offset_ray_index_count_acceleration_structure(
   self : MPSRayIntersector,
   command_buffer : @Metal.MTLCommandBuffer,
@@ -299108,9 +299556,10 @@ extern "C" fn mpsrayintersector_encodeIntersectionToCommandBuffer_intersectionTy
 ///   of 4 bytes.
 /// - `accelerationStructure`: Acceleration structure to test against
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/encodeintersection(commandbuffer:intersectiontype:raybuffer:raybufferoffset:rayindexbuffer:rayindexbufferoffset:intersectionbuffer:intersectionbufferoffset:rayindexcountbuffer:rayindexcountbufferoffset:accelerationstructure:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::encode_intersection_to_command_buffer_intersection_type_ray_buffer_ray_buffer_offset_ray_index_buffer_ray_index_buffer_offset_intersection_buffer_intersection_buffer_offset_ray_index_count_buffer_ray_index_count_buffer_offset_acceleration_structure(
   self : MPSRayIntersector,
   command_buffer : @Metal.MTLCommandBuffer,
@@ -299195,9 +299644,10 @@ extern "C" fn mpsrayintersector_encodeIntersectionToCommandBuffer_intersectionTy
 /// - `intersectionType`: Which type of intersection to test for
 /// …
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpsrayintersector/encodeintersection(commandbuffer:intersectiontype:raytexture:intersectiontexture:accelerationstructure:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::encode_intersection_to_command_buffer(
   self : MPSRayIntersector,
   command_buffer : @Metal.MTLCommandBuffer,
@@ -299217,7 +299667,8 @@ pub fn MPSRayIntersector::encode_intersection_to_command_buffer(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299226,9 +299677,10 @@ pub fn MPSRayIntersector::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/metalperformanceshaders/mpskernel/init(coder:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::init_with_coder(
   self : MPSRayIntersector,
   a_decoder : @Foundation.NSCoder,
@@ -299246,9 +299698,10 @@ pub fn MPSRayIntersector::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299257,9 +299710,10 @@ pub fn MPSRayIntersector::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299268,9 +299722,10 @@ pub fn MPSRayIntersector::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::new() -> MPSRayIntersector {
   MPSRayIntersector::from_object(
     @Objc2Runtime.nonnull_result(
@@ -299285,9 +299740,10 @@ pub fn MPSRayIntersector::new() -> MPSRayIntersector {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::alloc() -> MPSRayIntersector {
   MPSRayIntersector::from_object(
     @Objc2Runtime.nonnull_result(
@@ -299302,9 +299758,10 @@ pub fn MPSRayIntersector::alloc() -> MPSRayIntersector {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -299316,9 +299773,10 @@ pub fn MPSRayIntersector::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -299330,9 +299788,10 @@ pub fn MPSRayIntersector::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -299349,9 +299808,10 @@ pub fn MPSRayIntersector::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299361,9 +299821,10 @@ pub fn MPSRayIntersector::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299373,9 +299834,10 @@ pub fn MPSRayIntersector::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299385,9 +299847,10 @@ pub fn MPSRayIntersector::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299396,9 +299859,10 @@ pub fn MPSRayIntersector::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299407,9 +299871,10 @@ pub fn MPSRayIntersector::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299418,9 +299883,10 @@ pub fn MPSRayIntersector::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -299434,9 +299900,10 @@ pub fn MPSRayIntersector::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -299450,9 +299917,10 @@ pub fn MPSRayIntersector::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299461,9 +299929,10 @@ pub fn MPSRayIntersector::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299473,9 +299942,10 @@ pub fn MPSRayIntersector::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -299499,9 +299969,10 @@ pub fn MPSRayIntersector::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -299513,9 +299984,10 @@ pub fn MPSRayIntersector::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299524,9 +299996,10 @@ pub fn MPSRayIntersector::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299535,9 +300008,10 @@ pub fn MPSRayIntersector::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSRayIntersector::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -299557,9 +300031,10 @@ pub fn[S : @Foundation.ToNSString] MPSRayIntersector::key_paths_for_values_affec
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSRayIntersector::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -299572,9 +300047,10 @@ pub fn[S : @Foundation.ToNSString] MPSRayIntersector::automatically_notifies_obs
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] MPSRayIntersector::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -299592,9 +300068,10 @@ pub fn[S : @Foundation.ToNSString] MPSRayIntersector::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -299612,9 +300089,10 @@ pub fn MPSRayIntersector::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPSRayIntersector"),
@@ -299626,6 +300104,7 @@ pub fn MPSRayIntersector::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPSRayIntersector::alloc()` then `MPSRayIntersector::init_with_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::new_with_device(
   device : @Metal.MTLDevice,
 ) -> MPSRayIntersector {
@@ -299636,6 +300115,7 @@ pub fn MPSRayIntersector::new_with_device(
 
 ///|
 /// `MPSRayIntersector::alloc()` then `MPSRayIntersector::init_with_coder_device`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::new_with_coder_device(
   a_decoder : @Foundation.NSCoder,
   device : @Metal.MTLDevice,
@@ -299651,6 +300131,7 @@ pub fn MPSRayIntersector::new_with_coder_device(
 
 ///|
 /// `MPSRayIntersector::alloc()` then `MPSRayIntersector::init_with_coder`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn MPSRayIntersector::new_with_coder(
   a_decoder : @Foundation.NSCoder,
 ) -> MPSRayIntersector? {

@@ -2,6 +2,8 @@
 // Object / NullableObject come from opraying/objc2/Objc2Runtime.
 
 ///|
+/// Deprecated in the SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicesetupviewcontrollerdelegate
 pub struct SKCloudServiceSetupViewControllerDelegate(Object)
 
@@ -215,6 +217,8 @@ pub impl IsSKOverlayDelegate for SKOverlayDelegate with fn as_skoverlaydelegate(
 pub extend SKOverlayDelegate with IsSKOverlayDelegate::{as_skoverlaydelegate}
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueuedelegate
 pub struct SKPaymentQueueDelegate(Object)
 
@@ -318,6 +322,8 @@ pub extend SKPaymentQueueDelegate with IsSKPaymentQueueDelegate::{
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use StoreKit 2 Transaction APIs.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransactionobserver
 pub struct SKPaymentTransactionObserver(Object)
 
@@ -426,6 +432,8 @@ pub extend SKPaymentTransactionObserver with IsSKPaymentTransactionObserver::{
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skrequestdelegate
 pub struct SKRequestDelegate(Object)
 
@@ -517,6 +525,8 @@ pub impl IsSKRequestDelegate for SKRequestDelegate with fn as_skrequestdelegate(
 pub extend SKRequestDelegate with IsSKRequestDelegate::{as_skrequestdelegate}
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsrequestdelegate
 pub struct SKProductsRequestDelegate(Object)
 
@@ -1041,6 +1051,8 @@ pub impl @Foundation.IsNSObject for SKArcadeService with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller
 pub struct SKCloudServiceController(Object)
 
@@ -1160,6 +1172,8 @@ pub impl @Foundation.IsNSObject for SKCloudServiceController with fn as_nsobject
 }
 
 ///|
+/// Deprecated in the SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicesetupviewcontroller
 pub struct SKCloudServiceSetupViewController(Object)
 
@@ -1358,6 +1372,8 @@ pub impl @Foundation.IsNSObject for SKCloudServiceSetupViewController with fn as
 }
 
 ///|
+/// Deprecated in the SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload
 pub struct SKDownload(Object)
 
@@ -2061,6 +2077,8 @@ pub impl @Foundation.IsNSObject for SKOverlayTransitionContext with fn as_nsobje
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpayment
 pub struct SKPayment(Object)
 
@@ -2158,6 +2176,8 @@ pub impl @Foundation.IsNSObject for SKPayment with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment
 pub struct SKMutablePayment(Object)
 
@@ -2271,6 +2291,8 @@ pub impl @Foundation.IsNSObject for SKMutablePayment with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentdiscount
 pub struct SKPaymentDiscount(Object)
 
@@ -2374,6 +2396,8 @@ pub impl @Foundation.IsNSObject for SKPaymentDiscount with fn as_nsobject(self) 
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue
 pub struct SKPaymentQueue(Object)
 
@@ -2475,6 +2499,8 @@ pub impl @Foundation.IsNSObject for SKPaymentQueue with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransaction
 pub struct SKPaymentTransaction(Object)
 
@@ -2586,6 +2612,8 @@ pub impl @Foundation.IsNSObject for SKPaymentTransaction with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsubscriptionperiod
 pub struct SKProductSubscriptionPeriod(Object)
 
@@ -2705,6 +2733,8 @@ pub impl @Foundation.IsNSObject for SKProductSubscriptionPeriod with fn as_nsobj
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct
 pub struct SKProduct(Object)
 
@@ -2802,6 +2832,8 @@ pub impl @Foundation.IsNSObject for SKProduct with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductdiscount
 pub struct SKProductDiscount(Object)
 
@@ -2905,6 +2937,8 @@ pub impl @Foundation.IsNSObject for SKProductDiscount with fn as_nsobject(self) 
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skrequest
 pub struct SKRequest(Object)
 
@@ -3002,6 +3036,8 @@ pub impl @Foundation.IsNSObject for SKRequest with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsrequest
 pub struct SKProductsRequest(Object)
 
@@ -3115,6 +3151,8 @@ pub impl @Foundation.IsNSObject for SKProductsRequest with fn as_nsobject(self) 
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsresponse
 pub struct SKProductsResponse(Object)
 
@@ -3220,6 +3258,8 @@ pub impl @Foundation.IsNSObject for SKProductsResponse with fn as_nsobject(self)
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductstorepromotioncontroller
 pub struct SKProductStorePromotionController(Object)
 
@@ -3344,6 +3384,8 @@ pub impl @Foundation.IsNSObject for SKProductStorePromotionController with fn as
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skreceiptrefreshrequest
 pub struct SKReceiptRefreshRequest(Object)
 
@@ -3473,6 +3515,8 @@ pub impl @Foundation.IsNSObject for SKReceiptRefreshRequest with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skstorefront
 pub struct SKStorefront(Object)
 
@@ -3766,6 +3810,8 @@ pub impl @Foundation.IsNSObject for SKStoreProductViewController with fn as_nsob
 ///|
 /// Controller class to request a review from the current user
 ///
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skstorereviewcontroller
 pub struct SKStoreReviewController(Object)
 
@@ -3885,7 +3931,10 @@ pub impl @Foundation.IsNSObject for SKStoreReviewController with fn as_nsobject(
 ///|
 /// Sent when the view controller was dismissed.
 ///
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicesetupviewcontrollerdelegate/cloudservicesetupviewcontrollerdiddismiss(_:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewControllerDelegate::cloud_service_setup_view_controller_did_dismiss(
   self : SKCloudServiceSetupViewControllerDelegate,
   cloud_service_setup_view_controller : SKCloudServiceSetupViewController,
@@ -4166,7 +4215,10 @@ pub fn SKOverlayDelegate::on_store_overlay_did_finish_dismissal(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Pass Product.PurchaseOption.onStorefrontChange(shouldContinuePurchase:) to product.purchase(options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueuedelegate/paymentqueue(_:shouldcontinue:in:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Pass Product.PurchaseOption.onStorefrontChange(shouldContinuePurchase:) to product.purchase(options:).")
 pub fn SKPaymentQueueDelegate::payment_queue(
   self : SKPaymentQueueDelegate,
   payment_queue : SKPaymentQueue,
@@ -4187,7 +4239,10 @@ pub fn SKPaymentQueueDelegate::payment_queue(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use Message.messages and Message.display(in:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueuedelegate/paymentqueueshouldshowpriceconsent(_:)
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use Message.messages and Message.display(in:).")
 pub fn SKPaymentQueueDelegate::payment_queue_should_show_price_consent(
   self : SKPaymentQueueDelegate,
   payment_queue : SKPaymentQueue,
@@ -4278,7 +4333,10 @@ pub fn SKPaymentQueueDelegate::on_payment_queue_should_show_price_consent(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use StoreKit 2 Transaction APIs.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransactionobserver/paymentqueue(_:updatedtransactions:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use StoreKit 2 Transaction APIs.")
 pub fn SKPaymentTransactionObserver::payment_queue_updated_transactions(
   self : SKPaymentTransactionObserver,
   queue : SKPaymentQueue,
@@ -4294,7 +4352,10 @@ pub fn SKPaymentTransactionObserver::payment_queue_updated_transactions(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use StoreKit 2 Transaction APIs.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransactionobserver/paymentqueue(_:removedtransactions:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use StoreKit 2 Transaction APIs.")
 pub fn SKPaymentTransactionObserver::payment_queue_removed_transactions(
   self : SKPaymentTransactionObserver,
   queue : SKPaymentQueue,
@@ -4310,7 +4371,10 @@ pub fn SKPaymentTransactionObserver::payment_queue_removed_transactions(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use AppStore.sync().
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransactionobserver/paymentqueue(_:restorecompletedtransactionsfailedwitherror:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use AppStore.sync().")
 pub fn SKPaymentTransactionObserver::payment_queue_restore_completed_transactions_failed_with_error(
   self : SKPaymentTransactionObserver,
   queue : SKPaymentQueue,
@@ -4327,7 +4391,10 @@ pub fn SKPaymentTransactionObserver::payment_queue_restore_completed_transaction
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use AppStore.sync().
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransactionobserver/paymentqueuerestorecompletedtransactionsfinished(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use AppStore.sync().")
 pub fn SKPaymentTransactionObserver::payment_queue_restore_completed_transactions_finished(
   self : SKPaymentTransactionObserver,
   queue : SKPaymentQueue,
@@ -4342,9 +4409,10 @@ pub fn SKPaymentTransactionObserver::payment_queue_restore_completed_transaction
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransactionobserver/paymentqueue(_:updateddownloads:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKPaymentTransactionObserver::payment_queue_updated_downloads(
   self : SKPaymentTransactionObserver,
   queue : SKPaymentQueue,
@@ -4360,7 +4428,10 @@ pub fn SKPaymentTransactionObserver::payment_queue_updated_downloads(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use PurchaseIntent.intents.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransactionobserver/paymentqueue(_:shouldaddstorepayment:for:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use PurchaseIntent.intents.")
 pub fn SKPaymentTransactionObserver::payment_queue_should_add_store_payment(
   self : SKPaymentTransactionObserver,
   queue : SKPaymentQueue,
@@ -4380,7 +4451,10 @@ pub fn SKPaymentTransactionObserver::payment_queue_should_add_store_payment(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.updates.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransactionobserver/paymentqueuedidchangestorefront(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.updates.")
 pub fn SKPaymentTransactionObserver::payment_queue_did_change_storefront(
   self : SKPaymentTransactionObserver,
   queue : SKPaymentQueue,
@@ -4393,7 +4467,10 @@ pub fn SKPaymentTransactionObserver::payment_queue_did_change_storefront(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.updates.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransactionobserver/paymentqueue(_:didrevokeentitlementsforproductidentifiers:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.updates.")
 pub fn SKPaymentTransactionObserver::payment_queue_did_revoke_entitlements_for_product_identifiers(
   self : SKPaymentTransactionObserver,
   queue : SKPaymentQueue,
@@ -4641,7 +4718,10 @@ pub fn SKPaymentTransactionObserver::on_did_revoke_entitlements_for_product_iden
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skrequestdelegate/requestdidfinish(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequestDelegate::request_did_finish(
   self : SKRequestDelegate,
   request : SKRequest,
@@ -4654,7 +4734,10 @@ pub fn SKRequestDelegate::request_did_finish(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skrequestdelegate/request(_:didfailwitherror:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequestDelegate::request(
   self : SKRequestDelegate,
   request : SKRequest,
@@ -4735,7 +4818,10 @@ pub fn SKRequestDelegate::on_did_fail_with_error(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsrequestdelegate/productsrequest(_:didreceive:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsRequestDelegate::products_request(
   self : SKProductsRequestDelegate,
   request : SKProductsRequest,
@@ -5703,9 +5789,10 @@ pub fn SKAdNetwork::end_impression_raw(
 }
 
 ///|
-/// Deprecated: iOS 15.4 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.4. Use updatePostbackConversionValue:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skadnetwork/registerappforadnetworkattribution()
+#deprecated("Apple SDK: iOS 15.4. Use updatePostbackConversionValue:completionHandler: instead.")
 pub fn SKAdNetwork::register_app_for_ad_network_attribution() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKAdNetwork"),
@@ -5714,9 +5801,10 @@ pub fn SKAdNetwork::register_app_for_ad_network_attribution() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 15.4 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.4. Use updatePostbackConversionValue:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skadnetwork/updateconversionvalue(_:)
+#deprecated("Apple SDK: iOS 15.4. Use updatePostbackConversionValue:completionHandler: instead.")
 pub fn SKAdNetwork::update_conversion_value(conversion_value : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKAdNetwork"),
@@ -6712,7 +6800,10 @@ pub fn SKArcadeService::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicAuthorization.currentStatus from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/authorizationstatus()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicAuthorization.currentStatus from MusicKit.")
 pub fn SKCloudServiceController::authorization_status() -> SKCloudServiceAuthorizationStatus {
   (
     @Objc2Runtime.enum_from_i64(
@@ -6724,7 +6815,10 @@ pub fn SKCloudServiceController::authorization_status() -> SKCloudServiceAuthori
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicAuthorization.request() from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requestauthorization(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicAuthorization.request() from MusicKit.")
 pub fn SKCloudServiceController::request_authorization(
   completion_handler : (SKCloudServiceAuthorizationStatus) -> Unit,
 ) -> Unit {
@@ -6753,7 +6847,10 @@ pub fn SKCloudServiceController::request_authorization_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicSubscription.current from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requestcapabilities(completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicSubscription.current from MusicKit.")
 pub fn SKCloudServiceController::request_capabilities(
   self : SKCloudServiceController,
   completion_handler : (
@@ -6787,7 +6884,10 @@ pub fn SKCloudServiceController::request_capabilities_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicDataRequest.currentCountryCode from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requeststorefrontcountrycode(completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicDataRequest.currentCountryCode from MusicKit.")
 pub fn SKCloudServiceController::request_storefront_country_code(
   self : SKCloudServiceController,
   completion_handler : (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -6820,7 +6920,10 @@ pub fn SKCloudServiceController::request_storefront_country_code_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use Storefront.current.id.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requeststorefrontidentifier(completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use Storefront.current.id.")
 pub fn SKCloudServiceController::request_storefront_identifier(
   self : SKCloudServiceController,
   completion_handler : (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -6853,7 +6956,10 @@ pub fn SKCloudServiceController::request_storefront_identifier_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requestusertoken(fordevelopertoken:completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn[S : @Foundation.ToNSString] SKCloudServiceController::request_user_token_for_developer_token(
   self : SKCloudServiceController,
   developer_token : S,
@@ -6892,9 +6998,10 @@ pub fn[S : @Foundation.ToNSString] SKCloudServiceController::request_user_token_
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0. Use MusicKit.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requestpersonalizationtoken(forclienttoken:withcompletionhandler:)
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0. Use MusicKit.")
 pub fn[S : @Foundation.ToNSString] SKCloudServiceController::request_personalization_token_for_client_token(
   self : SKCloudServiceController,
   client_token : S,
@@ -6933,7 +7040,10 @@ pub fn[S : @Foundation.ToNSString] SKCloudServiceController::request_personaliza
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -6942,7 +7052,10 @@ pub fn SKCloudServiceController::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -6951,7 +7064,10 @@ pub fn SKCloudServiceController::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::init(
   self : SKCloudServiceController,
 ) -> SKCloudServiceController {
@@ -6968,7 +7084,10 @@ pub fn SKCloudServiceController::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::new() -> SKCloudServiceController {
   SKCloudServiceController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -6983,7 +7102,10 @@ pub fn SKCloudServiceController::new() -> SKCloudServiceController {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::alloc() -> SKCloudServiceController {
   SKCloudServiceController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -6998,7 +7120,10 @@ pub fn SKCloudServiceController::alloc() -> SKCloudServiceController {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -7010,7 +7135,10 @@ pub fn SKCloudServiceController::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -7022,7 +7150,10 @@ pub fn SKCloudServiceController::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -7039,7 +7170,10 @@ pub fn SKCloudServiceController::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -7049,7 +7183,10 @@ pub fn SKCloudServiceController::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -7059,7 +7196,10 @@ pub fn SKCloudServiceController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -7069,7 +7209,10 @@ pub fn SKCloudServiceController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -7078,7 +7221,10 @@ pub fn SKCloudServiceController::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -7087,7 +7233,10 @@ pub fn SKCloudServiceController::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -7096,7 +7245,10 @@ pub fn SKCloudServiceController::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -7110,7 +7262,10 @@ pub fn SKCloudServiceController::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -7124,7 +7279,10 @@ pub fn SKCloudServiceController::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -7133,7 +7291,10 @@ pub fn SKCloudServiceController::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -7143,7 +7304,10 @@ pub fn SKCloudServiceController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -7167,7 +7331,10 @@ pub fn SKCloudServiceController::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -7179,7 +7346,10 @@ pub fn SKCloudServiceController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -7188,7 +7358,10 @@ pub fn SKCloudServiceController::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -7197,7 +7370,10 @@ pub fn SKCloudServiceController::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn[S : @Foundation.ToNSString] SKCloudServiceController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -7217,7 +7393,10 @@ pub fn[S : @Foundation.ToNSString] SKCloudServiceController::key_paths_for_value
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn[S : @Foundation.ToNSString] SKCloudServiceController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -7230,7 +7409,10 @@ pub fn[S : @Foundation.ToNSString] SKCloudServiceController::automatically_notif
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn[S : @Foundation.ToNSString] SKCloudServiceController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -7248,7 +7430,10 @@ pub fn[S : @Foundation.ToNSString] SKCloudServiceController::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -7266,7 +7451,10 @@ pub fn SKCloudServiceController::class_fallbacks_for_keyed_archiver() -> @Founda
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.")
 pub fn SKCloudServiceController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKCloudServiceController"),
@@ -7275,7 +7463,10 @@ pub fn SKCloudServiceController::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicAuthorization.request() from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requestauthorization(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicAuthorization.request() from MusicKit.")
 pub async fn SKCloudServiceController::request_authorization_async() -> Int64 raise @Objc2Runtime.CocoaError {
   let objc2_box = @Objc2Runtime.AsyncBox::new()
   SKCloudServiceController::request_authorization_raw(objc2_box.block_i64())
@@ -7284,7 +7475,10 @@ pub async fn SKCloudServiceController::request_authorization_async() -> Int64 ra
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicSubscription.current from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requestcapabilities(completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicSubscription.current from MusicKit.")
 pub async fn SKCloudServiceController::request_capabilities_async(
   self : SKCloudServiceController,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
@@ -7298,7 +7492,10 @@ pub async fn SKCloudServiceController::request_capabilities_async(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicDataRequest.currentCountryCode from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requeststorefrontcountrycode(completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicDataRequest.currentCountryCode from MusicKit.")
 pub async fn SKCloudServiceController::request_storefront_country_code_async(
   self : SKCloudServiceController,
 ) -> String? raise @Objc2Runtime.CocoaError {
@@ -7317,7 +7514,10 @@ pub async fn SKCloudServiceController::request_storefront_country_code_async(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use Storefront.current.id.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requeststorefrontidentifier(completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use Storefront.current.id.")
 pub async fn SKCloudServiceController::request_storefront_identifier_async(
   self : SKCloudServiceController,
 ) -> String? raise @Objc2Runtime.CocoaError {
@@ -7336,6 +7536,8 @@ pub async fn SKCloudServiceController::request_storefront_identifier_async(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requestusertoken(fordevelopertoken:completionhandler:)
 pub async fn[S : @Foundation.ToNSString] SKCloudServiceController::request_user_token_for_developer_token_async(
   self : SKCloudServiceController,
@@ -7358,7 +7560,7 @@ pub async fn[S : @Foundation.ToNSString] SKCloudServiceController::request_user_
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0. Use MusicKit.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicecontroller/requestpersonalizationtoken(forclienttoken:withcompletionhandler:)
 pub async fn[S : @Foundation.ToNSString] SKCloudServiceController::request_personalization_token_for_client_token_async(
@@ -7384,7 +7586,10 @@ pub async fn[S : @Foundation.ToNSString] SKCloudServiceController::request_perso
 ///|
 /// Optional delegate.
 ///
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicesetupviewcontroller/delegate
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::delegate(
   self : SKCloudServiceSetupViewController,
 ) -> SKCloudServiceSetupViewControllerDelegate? {
@@ -7402,7 +7607,10 @@ pub fn SKCloudServiceSetupViewController::delegate(
 ///|
 /// Optional delegate.
 ///
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicesetupviewcontroller/delegate
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::set_delegate(
   self : SKCloudServiceSetupViewController,
   value : SKCloudServiceSetupViewControllerDelegate?,
@@ -7423,7 +7631,10 @@ pub fn SKCloudServiceSetupViewController::set_delegate(
 /// Load cloud service setup view with the given options.
 /// Block is invoked on the main thread when the load finishes.
 ///
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicesetupviewcontroller/load(options:completionhandler:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::load_with_options(
   self : SKCloudServiceSetupViewController,
   options : @Foundation.NSDictionary,
@@ -7458,7 +7669,10 @@ pub fn SKCloudServiceSetupViewController::load_with_options_raw(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsviewcontroller/init(nibname:bundle:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::init_with_nib_name(
   self : SKCloudServiceSetupViewController,
   nib_name_or_nil? : @Foundation.NSString,
@@ -7490,7 +7704,10 @@ pub fn SKCloudServiceSetupViewController::init_with_nib_name(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsviewcontroller/init(coder:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::init_with_coder(
   self : SKCloudServiceSetupViewController,
   coder : @Foundation.NSCoder,
@@ -7508,7 +7725,10 @@ pub fn SKCloudServiceSetupViewController::init_with_coder(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::init(
   self : SKCloudServiceSetupViewController,
 ) -> SKCloudServiceSetupViewController {
@@ -7525,7 +7745,10 @@ pub fn SKCloudServiceSetupViewController::init(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -7543,7 +7766,10 @@ pub fn SKCloudServiceSetupViewController::restorable_state_key_paths() -> @Found
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -7562,7 +7788,10 @@ pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::allowed_cl
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKCloudServiceSetupViewController"),
@@ -7571,7 +7800,10 @@ pub fn SKCloudServiceSetupViewController::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKCloudServiceSetupViewController"),
@@ -7580,7 +7812,10 @@ pub fn SKCloudServiceSetupViewController::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::new() -> SKCloudServiceSetupViewController {
   SKCloudServiceSetupViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -7595,7 +7830,10 @@ pub fn SKCloudServiceSetupViewController::new() -> SKCloudServiceSetupViewContro
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::alloc() -> SKCloudServiceSetupViewController {
   SKCloudServiceSetupViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -7610,7 +7848,10 @@ pub fn SKCloudServiceSetupViewController::alloc() -> SKCloudServiceSetupViewCont
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -7622,7 +7863,10 @@ pub fn SKCloudServiceSetupViewController::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -7634,7 +7878,10 @@ pub fn SKCloudServiceSetupViewController::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -7651,7 +7898,10 @@ pub fn SKCloudServiceSetupViewController::instance_method_signature_for_selector
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -7663,7 +7913,10 @@ pub fn SKCloudServiceSetupViewController::is_subclass_of_class(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -7675,7 +7928,10 @@ pub fn SKCloudServiceSetupViewController::resolve_class_method(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -7687,7 +7943,10 @@ pub fn SKCloudServiceSetupViewController::resolve_instance_method(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKCloudServiceSetupViewController"),
@@ -7696,7 +7955,10 @@ pub fn SKCloudServiceSetupViewController::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKCloudServiceSetupViewController"),
@@ -7705,7 +7967,10 @@ pub fn SKCloudServiceSetupViewController::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKCloudServiceSetupViewController"),
@@ -7714,7 +7979,10 @@ pub fn SKCloudServiceSetupViewController::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -7728,7 +7996,10 @@ pub fn SKCloudServiceSetupViewController::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -7742,7 +8013,10 @@ pub fn SKCloudServiceSetupViewController::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKCloudServiceSetupViewController"),
@@ -7751,7 +8025,10 @@ pub fn SKCloudServiceSetupViewController::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -7763,7 +8040,10 @@ pub fn SKCloudServiceSetupViewController::set_version(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -7787,7 +8067,10 @@ pub fn SKCloudServiceSetupViewController::cancel_previous_perform_requests_with_
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -7799,7 +8082,10 @@ pub fn SKCloudServiceSetupViewController::cancel_previous_perform_requests_with_
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKCloudServiceSetupViewController"),
@@ -7808,7 +8094,10 @@ pub fn SKCloudServiceSetupViewController::access_instance_variables_directly() -
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKCloudServiceSetupViewController"),
@@ -7817,7 +8106,10 @@ pub fn SKCloudServiceSetupViewController::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -7837,7 +8129,10 @@ pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::key_paths_
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -7850,7 +8145,10 @@ pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::automatica
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -7868,7 +8166,10 @@ pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -7886,7 +8187,10 @@ pub fn SKCloudServiceSetupViewController::class_fallbacks_for_keyed_archiver() -
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKCloudServiceSetupViewController"),
@@ -7898,7 +8202,10 @@ pub fn SKCloudServiceSetupViewController::class_for_keyed_unarchiver() -> Class 
 /// Load cloud service setup view with the given options.
 /// Block is invoked on the main thread when the load finishes.
 ///
+/// Deprecated (SDK): iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skcloudservicesetupviewcontroller/load(options:completionhandler:)
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub async fn SKCloudServiceSetupViewController::load_with_options_async(
   self : SKCloudServiceSetupViewController,
   options : @Foundation.NSDictionary,
@@ -7933,6 +8240,7 @@ pub fn SKCloudServiceSetupViewController::new_with_nib_name(
 
 ///|
 /// `SKCloudServiceSetupViewController::alloc()` then `SKCloudServiceSetupViewController::init_with_coder`.
+#deprecated("Apple SDK: iOS 18.0. Use the musicSubscriptionOffer(isPresented:options:onLoadCompletion:) SwiftUI View Modifier from MusicKit.")
 pub fn SKCloudServiceSetupViewController::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> SKCloudServiceSetupViewController? {
@@ -7943,9 +8251,10 @@ pub fn SKCloudServiceSetupViewController::new_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/state
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::state(self : SKDownload) -> SKDownloadState {
   (
     @Objc2Runtime.enum_from_i64(
@@ -7957,9 +8266,10 @@ pub fn SKDownload::state(self : SKDownload) -> SKDownloadState {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/expectedcontentlength
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::expected_content_length(self : SKDownload) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -7968,9 +8278,10 @@ pub fn SKDownload::expected_content_length(self : SKDownload) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/contentidentifier
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::content_identifier(self : SKDownload) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -7981,9 +8292,10 @@ pub fn SKDownload::content_identifier(self : SKDownload) -> String {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/contenturl
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::content_url(self : SKDownload) -> @Foundation.NSURL? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -7997,9 +8309,10 @@ pub fn SKDownload::content_url(self : SKDownload) -> @Foundation.NSURL? {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/contentversion
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::content_version(self : SKDownload) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -8010,9 +8323,10 @@ pub fn SKDownload::content_version(self : SKDownload) -> String {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/error
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::error(self : SKDownload) -> @Foundation.NSError? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -8026,9 +8340,10 @@ pub fn SKDownload::error(self : SKDownload) -> @Foundation.NSError? {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/progress
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::progress(self : SKDownload) -> Double {
   @Objc2Runtime.msg_send_f32(
     self.as_object(),
@@ -8037,9 +8352,10 @@ pub fn SKDownload::progress(self : SKDownload) -> Double {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/timeremaining
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::time_remaining(self : SKDownload) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -8048,9 +8364,10 @@ pub fn SKDownload::time_remaining(self : SKDownload) -> Double {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/transaction
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::transaction(self : SKDownload) -> SKPaymentTransaction {
   SKPaymentTransaction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -8065,9 +8382,10 @@ pub fn SKDownload::transaction(self : SKDownload) -> SKPaymentTransaction {
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/contenturl(forproductid:)
+#deprecated("Apple SDK: macOS 13.0. Hosted content is no longer supported.")
 pub fn[S : @Foundation.ToNSString] SKDownload::content_url_for_product_id(
   product_id : S,
 ) -> @Foundation.NSURL? {
@@ -8085,9 +8403,10 @@ pub fn[S : @Foundation.ToNSString] SKDownload::content_url_for_product_id(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/deletecontent(forproductid:)
+#deprecated("Apple SDK: macOS 13.0. Hosted content is no longer supported.")
 pub fn[S : @Foundation.ToNSString] SKDownload::delete_content_for_product_id(
   product_id : S,
 ) -> Unit {
@@ -8100,9 +8419,10 @@ pub fn[S : @Foundation.ToNSString] SKDownload::delete_content_for_product_id(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skdownload/downloadstate
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. Hosted content is no longer supported.")
 pub fn SKDownload::download_state(self : SKDownload) -> SKDownloadState {
   (
     @Objc2Runtime.enum_from_i64(
@@ -8114,9 +8434,10 @@ pub fn SKDownload::download_state(self : SKDownload) -> SKDownloadState {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8125,9 +8446,10 @@ pub fn SKDownload::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8136,9 +8458,10 @@ pub fn SKDownload::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::init(self : SKDownload) -> SKDownload {
   SKDownload::from_object(
     @Objc2Runtime.nonnull_result(
@@ -8153,9 +8476,10 @@ pub fn SKDownload::init(self : SKDownload) -> SKDownload {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::new() -> SKDownload {
   SKDownload::from_object(
     @Objc2Runtime.nonnull_result(
@@ -8170,9 +8494,10 @@ pub fn SKDownload::new() -> SKDownload {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::alloc() -> SKDownload {
   SKDownload::from_object(
     @Objc2Runtime.nonnull_result(
@@ -8187,9 +8512,10 @@ pub fn SKDownload::alloc() -> SKDownload {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8199,9 +8525,10 @@ pub fn SKDownload::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -8213,9 +8540,10 @@ pub fn SKDownload::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -8232,9 +8560,10 @@ pub fn SKDownload::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8244,9 +8573,10 @@ pub fn SKDownload::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8256,9 +8586,10 @@ pub fn SKDownload::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8268,9 +8599,10 @@ pub fn SKDownload::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8279,9 +8611,10 @@ pub fn SKDownload::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8290,9 +8623,10 @@ pub fn SKDownload::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8301,9 +8635,10 @@ pub fn SKDownload::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -8317,9 +8652,10 @@ pub fn SKDownload::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -8333,9 +8669,10 @@ pub fn SKDownload::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8344,9 +8681,10 @@ pub fn SKDownload::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8356,9 +8694,10 @@ pub fn SKDownload::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -8382,9 +8721,10 @@ pub fn SKDownload::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -8396,9 +8736,10 @@ pub fn SKDownload::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8407,9 +8748,10 @@ pub fn SKDownload::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -8418,9 +8760,10 @@ pub fn SKDownload::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn[S : @Foundation.ToNSString] SKDownload::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -8440,9 +8783,10 @@ pub fn[S : @Foundation.ToNSString] SKDownload::key_paths_for_values_affecting_va
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn[S : @Foundation.ToNSString] SKDownload::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -8455,9 +8799,10 @@ pub fn[S : @Foundation.ToNSString] SKDownload::automatically_notifies_observers_
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn[S : @Foundation.ToNSString] SKDownload::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -8475,9 +8820,10 @@ pub fn[S : @Foundation.ToNSString] SKDownload::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -8495,9 +8841,10 @@ pub fn SKDownload::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKDownload::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKDownload"),
@@ -10803,7 +11150,10 @@ pub fn SKOverlayTransitionContext::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpayment/init(product:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::payment_with_product(product : SKProduct) -> SKPayment {
   SKPayment::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10819,7 +11169,10 @@ pub fn SKPayment::payment_with_product(product : SKProduct) -> SKPayment {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpayment/productidentifier
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::product_identifier(self : SKPayment) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -10830,7 +11183,10 @@ pub fn SKPayment::product_identifier(self : SKPayment) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create Product.PurchaseOption.custom values to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpayment/requestdata
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create Product.PurchaseOption.custom values to use in Product.purchase(confirmIn:options:).")
 pub fn SKPayment::request_data(self : SKPayment) -> @Foundation.NSData? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -10844,7 +11200,10 @@ pub fn SKPayment::request_data(self : SKPayment) -> @Foundation.NSData? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.quantity to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpayment/quantity
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.quantity to use in Product.purchase(confirmIn:options:).")
 pub fn SKPayment::quantity(self : SKPayment) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -10853,7 +11212,10 @@ pub fn SKPayment::quantity(self : SKPayment) -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.appAccountToken to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpayment/applicationusername
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.appAccountToken to use in Product.purchase(confirmIn:options:).")
 pub fn SKPayment::application_username(self : SKPayment) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -10863,7 +11225,10 @@ pub fn SKPayment::application_username(self : SKPayment) -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.simulatesAskToBuyInSandbox to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpayment/simulatesasktobuyinsandbox
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.simulatesAskToBuyInSandbox to use in Product.purchase(confirmIn:options:).")
 pub fn SKPayment::simulates_ask_to_buy_in_sandbox(self : SKPayment) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -10872,7 +11237,10 @@ pub fn SKPayment::simulates_ask_to_buy_in_sandbox(self : SKPayment) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpayment/paymentdiscount
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPayment::payment_discount(self : SKPayment) -> SKPaymentDiscount? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -10886,9 +11254,10 @@ pub fn SKPayment::payment_discount(self : SKPayment) -> SKPaymentDiscount? {
 }
 
 ///|
-/// Deprecated: iOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0. Use Product.purchase(confirmIn:options:).
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skpayment/paymentwithproductidentifier:
+#deprecated("Apple SDK: iOS 5.0. Use Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKPayment::payment_with_product_identifier(
   identifier : S,
 ) -> @Foundation.NSObject {
@@ -10907,7 +11276,10 @@ pub fn[S : @Foundation.ToNSString] SKPayment::payment_with_product_identifier(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -10916,7 +11288,10 @@ pub fn SKPayment::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -10925,7 +11300,10 @@ pub fn SKPayment::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::init(self : SKPayment) -> SKPayment {
   SKPayment::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10940,7 +11318,10 @@ pub fn SKPayment::init(self : SKPayment) -> SKPayment {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::new() -> SKPayment {
   SKPayment::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10955,7 +11336,10 @@ pub fn SKPayment::new() -> SKPayment {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::alloc() -> SKPayment {
   SKPayment::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10970,7 +11354,10 @@ pub fn SKPayment::alloc() -> SKPayment {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -10980,7 +11367,10 @@ pub fn SKPayment::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -10990,7 +11380,10 @@ pub fn SKPayment::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool 
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -11007,7 +11400,10 @@ pub fn SKPayment::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -11017,7 +11413,10 @@ pub fn SKPayment::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -11027,7 +11426,10 @@ pub fn SKPayment::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -11037,7 +11439,10 @@ pub fn SKPayment::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -11046,7 +11451,10 @@ pub fn SKPayment::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -11055,7 +11463,10 @@ pub fn SKPayment::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -11064,7 +11475,10 @@ pub fn SKPayment::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -11078,7 +11492,10 @@ pub fn SKPayment::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -11092,7 +11509,10 @@ pub fn SKPayment::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -11101,7 +11521,10 @@ pub fn SKPayment::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -11111,7 +11534,10 @@ pub fn SKPayment::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -11135,7 +11561,10 @@ pub fn SKPayment::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -11147,7 +11576,10 @@ pub fn SKPayment::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -11156,7 +11588,10 @@ pub fn SKPayment::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -11165,7 +11600,10 @@ pub fn SKPayment::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKPayment::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -11185,7 +11623,10 @@ pub fn[S : @Foundation.ToNSString] SKPayment::key_paths_for_values_affecting_val
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKPayment::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -11198,7 +11639,10 @@ pub fn[S : @Foundation.ToNSString] SKPayment::automatically_notifies_observers_f
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKPayment::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -11216,7 +11660,10 @@ pub fn[S : @Foundation.ToNSString] SKPayment::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -11234,7 +11681,10 @@ pub fn SKPayment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPayment::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPayment"),
@@ -11243,7 +11693,10 @@ pub fn SKPayment::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.appAccountToken to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/applicationusername
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.appAccountToken to use in Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::application_username(
   self : SKMutablePayment,
 ) -> String? {
@@ -11255,7 +11708,10 @@ pub fn SKMutablePayment::application_username(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.appAccountToken to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/applicationusername
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.appAccountToken to use in Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::set_application_username(
   self : SKMutablePayment,
   value : @Foundation.NSString?,
@@ -11273,7 +11729,10 @@ pub fn SKMutablePayment::set_application_username(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/paymentdiscount
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::payment_discount(
   self : SKMutablePayment,
 ) -> SKPaymentDiscount? {
@@ -11289,7 +11748,10 @@ pub fn SKMutablePayment::payment_discount(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/paymentdiscount
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::set_payment_discount(
   self : SKMutablePayment,
   value : SKPaymentDiscount?,
@@ -11307,7 +11769,10 @@ pub fn SKMutablePayment::set_payment_discount(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/productidentifier
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::product_identifier(self : SKMutablePayment) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -11318,7 +11783,10 @@ pub fn SKMutablePayment::product_identifier(self : SKMutablePayment) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/productidentifier
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKMutablePayment::set_product_identifier(
   self : SKMutablePayment,
   value : S,
@@ -11332,7 +11800,10 @@ pub fn[S : @Foundation.ToNSString] SKMutablePayment::set_product_identifier(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.quantity to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/quantity
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.quantity to use in Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::quantity(self : SKMutablePayment) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -11341,7 +11812,10 @@ pub fn SKMutablePayment::quantity(self : SKMutablePayment) -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.quantity to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/quantity
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.quantity to use in Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::set_quantity(
   self : SKMutablePayment,
   value : Int64,
@@ -11354,7 +11828,10 @@ pub fn SKMutablePayment::set_quantity(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create Product.PurchaseOption.custom values to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/requestdata
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create Product.PurchaseOption.custom values to use in Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::request_data(
   self : SKMutablePayment,
 ) -> @Foundation.NSData? {
@@ -11370,7 +11847,10 @@ pub fn SKMutablePayment::request_data(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create Product.PurchaseOption.custom values to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/requestdata
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create Product.PurchaseOption.custom values to use in Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::set_request_data(
   self : SKMutablePayment,
   value : @Foundation.NSData?,
@@ -11388,7 +11868,10 @@ pub fn SKMutablePayment::set_request_data(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.simulatesAskToBuyInSandbox to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/simulatesasktobuyinsandbox
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.simulatesAskToBuyInSandbox to use in Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::simulates_ask_to_buy_in_sandbox(
   self : SKMutablePayment,
 ) -> Bool {
@@ -11399,7 +11882,10 @@ pub fn SKMutablePayment::simulates_ask_to_buy_in_sandbox(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.simulatesAskToBuyInSandbox to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skmutablepayment/simulatesasktobuyinsandbox
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.simulatesAskToBuyInSandbox to use in Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::set_simulates_ask_to_buy_in_sandbox(
   self : SKMutablePayment,
   value : Bool,
@@ -11412,7 +11898,10 @@ pub fn SKMutablePayment::set_simulates_ask_to_buy_in_sandbox(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpayment/init(product:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::payment_with_product(
   product : SKProduct,
 ) -> SKMutablePayment {
@@ -11430,7 +11919,10 @@ pub fn SKMutablePayment::payment_with_product(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpayment/paymentwithproductidentifier:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKMutablePayment::payment_with_product_identifier(
   identifier : S,
 ) -> @Foundation.NSObject {
@@ -11449,7 +11941,10 @@ pub fn[S : @Foundation.ToNSString] SKMutablePayment::payment_with_product_identi
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11458,7 +11953,10 @@ pub fn SKMutablePayment::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11467,7 +11965,10 @@ pub fn SKMutablePayment::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::init(self : SKMutablePayment) -> SKMutablePayment {
   SKMutablePayment::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11482,7 +11983,10 @@ pub fn SKMutablePayment::init(self : SKMutablePayment) -> SKMutablePayment {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::new() -> SKMutablePayment {
   SKMutablePayment::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11497,7 +12001,10 @@ pub fn SKMutablePayment::new() -> SKMutablePayment {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::alloc() -> SKMutablePayment {
   SKMutablePayment::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11512,7 +12019,10 @@ pub fn SKMutablePayment::alloc() -> SKMutablePayment {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -11524,7 +12034,10 @@ pub fn SKMutablePayment::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -11536,7 +12049,10 @@ pub fn SKMutablePayment::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -11553,7 +12069,10 @@ pub fn SKMutablePayment::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11563,7 +12082,10 @@ pub fn SKMutablePayment::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11573,7 +12095,10 @@ pub fn SKMutablePayment::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11583,7 +12108,10 @@ pub fn SKMutablePayment::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11592,7 +12120,10 @@ pub fn SKMutablePayment::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11601,7 +12132,10 @@ pub fn SKMutablePayment::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11610,7 +12144,10 @@ pub fn SKMutablePayment::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -11624,7 +12161,10 @@ pub fn SKMutablePayment::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -11638,7 +12178,10 @@ pub fn SKMutablePayment::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11647,7 +12190,10 @@ pub fn SKMutablePayment::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11657,7 +12203,10 @@ pub fn SKMutablePayment::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -11681,7 +12230,10 @@ pub fn SKMutablePayment::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -11693,7 +12245,10 @@ pub fn SKMutablePayment::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11702,7 +12257,10 @@ pub fn SKMutablePayment::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11711,7 +12269,10 @@ pub fn SKMutablePayment::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKMutablePayment::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -11731,7 +12292,10 @@ pub fn[S : @Foundation.ToNSString] SKMutablePayment::key_paths_for_values_affect
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKMutablePayment::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -11744,7 +12308,10 @@ pub fn[S : @Foundation.ToNSString] SKMutablePayment::automatically_notifies_obse
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKMutablePayment::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -11762,7 +12329,10 @@ pub fn[S : @Foundation.ToNSString] SKMutablePayment::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -11780,7 +12350,10 @@ pub fn SKMutablePayment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKMutablePayment::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKMutablePayment"),
@@ -11789,7 +12362,10 @@ pub fn SKMutablePayment::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentdiscount/init(identifier:keyidentifier:nonce:signature:timestamp:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn[
   S : @Foundation.ToNSString,
   S2 : @Foundation.ToNSString,
@@ -11825,7 +12401,10 @@ pub fn[
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentdiscount/identifier
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::identifier(self : SKPaymentDiscount) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -11836,7 +12415,10 @@ pub fn SKPaymentDiscount::identifier(self : SKPaymentDiscount) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentdiscount/keyidentifier
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::key_identifier(self : SKPaymentDiscount) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -11847,7 +12429,10 @@ pub fn SKPaymentDiscount::key_identifier(self : SKPaymentDiscount) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentdiscount/nonce
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::nonce(self : SKPaymentDiscount) -> @Foundation.NSUUID {
   @Foundation.NSUUID::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11862,7 +12447,10 @@ pub fn SKPaymentDiscount::nonce(self : SKPaymentDiscount) -> @Foundation.NSUUID 
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentdiscount/signature
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::signature(self : SKPaymentDiscount) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -11873,7 +12461,10 @@ pub fn SKPaymentDiscount::signature(self : SKPaymentDiscount) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentdiscount/timestamp
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::timestamp(
   self : SKPaymentDiscount,
 ) -> @Foundation.NSNumber {
@@ -11890,7 +12481,10 @@ pub fn SKPaymentDiscount::timestamp(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -11899,7 +12493,10 @@ pub fn SKPaymentDiscount::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -11908,7 +12505,10 @@ pub fn SKPaymentDiscount::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::init(self : SKPaymentDiscount) -> SKPaymentDiscount {
   SKPaymentDiscount::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11923,7 +12523,10 @@ pub fn SKPaymentDiscount::init(self : SKPaymentDiscount) -> SKPaymentDiscount {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::new() -> SKPaymentDiscount {
   SKPaymentDiscount::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11938,7 +12541,10 @@ pub fn SKPaymentDiscount::new() -> SKPaymentDiscount {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::alloc() -> SKPaymentDiscount {
   SKPaymentDiscount::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11953,7 +12559,10 @@ pub fn SKPaymentDiscount::alloc() -> SKPaymentDiscount {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -11965,7 +12574,10 @@ pub fn SKPaymentDiscount::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -11977,7 +12589,10 @@ pub fn SKPaymentDiscount::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -11994,7 +12609,10 @@ pub fn SKPaymentDiscount::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -12004,7 +12622,10 @@ pub fn SKPaymentDiscount::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -12014,7 +12635,10 @@ pub fn SKPaymentDiscount::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -12024,7 +12648,10 @@ pub fn SKPaymentDiscount::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -12033,7 +12660,10 @@ pub fn SKPaymentDiscount::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -12042,7 +12672,10 @@ pub fn SKPaymentDiscount::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -12051,7 +12684,10 @@ pub fn SKPaymentDiscount::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12065,7 +12701,10 @@ pub fn SKPaymentDiscount::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12079,7 +12718,10 @@ pub fn SKPaymentDiscount::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -12088,7 +12730,10 @@ pub fn SKPaymentDiscount::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -12098,7 +12743,10 @@ pub fn SKPaymentDiscount::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -12122,7 +12770,10 @@ pub fn SKPaymentDiscount::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -12134,7 +12785,10 @@ pub fn SKPaymentDiscount::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -12143,7 +12797,10 @@ pub fn SKPaymentDiscount::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -12152,7 +12809,10 @@ pub fn SKPaymentDiscount::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKPaymentDiscount::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -12172,7 +12832,10 @@ pub fn[S : @Foundation.ToNSString] SKPaymentDiscount::key_paths_for_values_affec
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKPaymentDiscount::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -12185,7 +12848,10 @@ pub fn[S : @Foundation.ToNSString] SKPaymentDiscount::automatically_notifies_obs
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKPaymentDiscount::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -12203,7 +12869,10 @@ pub fn[S : @Foundation.ToNSString] SKPaymentDiscount::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -12221,7 +12890,10 @@ pub fn SKPaymentDiscount::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Create a Product.PurchaseOption.promotionalOffer to use in Product.purchase(confirmIn:options:).")
 pub fn SKPaymentDiscount::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentDiscount"),
@@ -12258,7 +12930,10 @@ pub fn[
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/delegate
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::delegate(
   self : SKPaymentQueue,
 ) -> SKPaymentQueueDelegate? {
@@ -12274,7 +12949,10 @@ pub fn SKPaymentQueue::delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/delegate
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::set_delegate(
   self : SKPaymentQueue,
   value : SKPaymentQueueDelegate?,
@@ -12292,7 +12970,10 @@ pub fn SKPaymentQueue::set_delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.current.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/storefront
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.current.")
 pub fn SKPaymentQueue::storefront(self : SKPaymentQueue) -> SKStorefront? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -12306,7 +12987,10 @@ pub fn SKPaymentQueue::storefront(self : SKPaymentQueue) -> SKStorefront? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/default()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::default_queue() -> SKPaymentQueue {
   SKPaymentQueue::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12321,7 +13005,10 @@ pub fn SKPaymentQueue::default_queue() -> SKPaymentQueue {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use AppStore.canMakePayments.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/canmakepayments()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use AppStore.canMakePayments.")
 pub fn SKPaymentQueue::can_make_payments() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12330,7 +13017,10 @@ pub fn SKPaymentQueue::can_make_payments() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/add(_:)-4vct1
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.purchase(confirmIn:options:).")
 pub fn SKPaymentQueue::add_payment(
   self : SKPaymentQueue,
   payment : SKPayment,
@@ -12343,7 +13033,10 @@ pub fn SKPaymentQueue::add_payment(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use AppStore.sync().
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/restorecompletedtransactions()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use AppStore.sync().")
 pub fn SKPaymentQueue::restore_completed_transactions(
   self : SKPaymentQueue,
 ) -> Unit {
@@ -12354,7 +13047,10 @@ pub fn SKPaymentQueue::restore_completed_transactions(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use AppStore.sync().
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/restorecompletedtransactions(withapplicationusername:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use AppStore.sync().")
 pub fn SKPaymentQueue::restore_completed_transactions_with_application_username(
   self : SKPaymentQueue,
   username : @Foundation.NSString?,
@@ -12374,7 +13070,10 @@ pub fn SKPaymentQueue::restore_completed_transactions_with_application_username(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.finish().
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/finishtransaction(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.finish().")
 pub fn SKPaymentQueue::finish_transaction(
   self : SKPaymentQueue,
   transaction : SKPaymentTransaction,
@@ -12387,9 +13086,10 @@ pub fn SKPaymentQueue::finish_transaction(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/start(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKPaymentQueue::start_downloads(
   self : SKPaymentQueue,
   downloads : @Foundation.NSArrayOf[SKDownload],
@@ -12403,9 +13103,10 @@ pub fn SKPaymentQueue::start_downloads(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/pause(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKPaymentQueue::pause_downloads(
   self : SKPaymentQueue,
   downloads : @Foundation.NSArrayOf[SKDownload],
@@ -12419,9 +13120,10 @@ pub fn SKPaymentQueue::pause_downloads(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/resume(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKPaymentQueue::resume_downloads(
   self : SKPaymentQueue,
   downloads : @Foundation.NSArrayOf[SKDownload],
@@ -12435,9 +13137,10 @@ pub fn SKPaymentQueue::resume_downloads(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/cancel(_:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKPaymentQueue::cancel_downloads(
   self : SKPaymentQueue,
   downloads : @Foundation.NSArrayOf[SKDownload],
@@ -12451,7 +13154,10 @@ pub fn SKPaymentQueue::cancel_downloads(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.updates or PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/add(_:)-5ciz2
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.updates or PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentQueue::add_transaction_observer(
   self : SKPaymentQueue,
   observer : SKPaymentTransactionObserver,
@@ -12464,7 +13170,10 @@ pub fn SKPaymentQueue::add_transaction_observer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/remove(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::remove_transaction_observer(
   self : SKPaymentQueue,
   observer : SKPaymentTransactionObserver,
@@ -12477,7 +13186,10 @@ pub fn SKPaymentQueue::remove_transaction_observer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.updates or PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/transactionobservers
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.updates or PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentQueue::transaction_observers(
   self : SKPaymentQueue,
 ) -> @Foundation.NSArrayOf[SKPaymentTransactionObserver] {
@@ -12495,7 +13207,10 @@ pub fn SKPaymentQueue::transaction_observers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.unfinished.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/transactions
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.unfinished.")
 pub fn SKPaymentQueue::transactions(
   self : SKPaymentQueue,
 ) -> @Foundation.NSArrayOf[SKPaymentTransaction] {
@@ -12513,7 +13228,10 @@ pub fn SKPaymentQueue::transactions(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use Message.messages and Message.display(in:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/showpriceconsentifneeded()
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use Message.messages and Message.display(in:).")
 pub fn SKPaymentQueue::show_price_consent_if_needed(
   self : SKPaymentQueue,
 ) -> Unit {
@@ -12524,7 +13242,10 @@ pub fn SKPaymentQueue::show_price_consent_if_needed(
 }
 
 ///|
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use AppStore.presentOfferCodeRedeemSheet(in:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymentqueue/presentcoderedemptionsheet()
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use AppStore.presentOfferCodeRedeemSheet(in:).")
 pub fn SKPaymentQueue::present_code_redemption_sheet(
   self : SKPaymentQueue,
 ) -> Unit {
@@ -12535,7 +13256,10 @@ pub fn SKPaymentQueue::present_code_redemption_sheet(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12544,7 +13268,10 @@ pub fn SKPaymentQueue::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12553,7 +13280,10 @@ pub fn SKPaymentQueue::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::init(self : SKPaymentQueue) -> SKPaymentQueue {
   SKPaymentQueue::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12568,7 +13298,10 @@ pub fn SKPaymentQueue::init(self : SKPaymentQueue) -> SKPaymentQueue {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::new() -> SKPaymentQueue {
   SKPaymentQueue::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12583,7 +13316,10 @@ pub fn SKPaymentQueue::new() -> SKPaymentQueue {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::alloc() -> SKPaymentQueue {
   SKPaymentQueue::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12598,7 +13334,10 @@ pub fn SKPaymentQueue::alloc() -> SKPaymentQueue {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12608,7 +13347,10 @@ pub fn SKPaymentQueue::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -12620,7 +13362,10 @@ pub fn SKPaymentQueue::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -12637,7 +13382,10 @@ pub fn SKPaymentQueue::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12647,7 +13395,10 @@ pub fn SKPaymentQueue::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12657,7 +13408,10 @@ pub fn SKPaymentQueue::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12667,7 +13421,10 @@ pub fn SKPaymentQueue::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12676,7 +13433,10 @@ pub fn SKPaymentQueue::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12685,7 +13445,10 @@ pub fn SKPaymentQueue::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12694,7 +13457,10 @@ pub fn SKPaymentQueue::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12708,7 +13474,10 @@ pub fn SKPaymentQueue::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12722,7 +13491,10 @@ pub fn SKPaymentQueue::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12731,7 +13503,10 @@ pub fn SKPaymentQueue::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12741,7 +13516,10 @@ pub fn SKPaymentQueue::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -12765,7 +13543,10 @@ pub fn SKPaymentQueue::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -12777,7 +13558,10 @@ pub fn SKPaymentQueue::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12786,7 +13570,10 @@ pub fn SKPaymentQueue::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12795,7 +13582,10 @@ pub fn SKPaymentQueue::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] SKPaymentQueue::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -12815,7 +13605,10 @@ pub fn[S : @Foundation.ToNSString] SKPaymentQueue::key_paths_for_values_affectin
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] SKPaymentQueue::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -12828,7 +13621,10 @@ pub fn[S : @Foundation.ToNSString] SKPaymentQueue::automatically_notifies_observ
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] SKPaymentQueue::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -12846,7 +13642,10 @@ pub fn[S : @Foundation.ToNSString] SKPaymentQueue::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -12864,7 +13663,10 @@ pub fn SKPaymentQueue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArr
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKPaymentQueue::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentQueue"),
@@ -12873,7 +13675,10 @@ pub fn SKPaymentQueue::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransaction/error
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::error(
   self : SKPaymentTransaction,
 ) -> @Foundation.NSError? {
@@ -12889,7 +13694,10 @@ pub fn SKPaymentTransaction::error(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransaction/original
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::original_transaction(
   self : SKPaymentTransaction,
 ) -> SKPaymentTransaction? {
@@ -12905,7 +13713,10 @@ pub fn SKPaymentTransaction::original_transaction(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransaction/payment
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::payment(self : SKPaymentTransaction) -> SKPayment {
   SKPayment::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12920,9 +13731,10 @@ pub fn SKPaymentTransaction::payment(self : SKPaymentTransaction) -> SKPayment {
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransaction/downloads
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0. Hosted content is no longer supported.")
 pub fn SKPaymentTransaction::downloads(
   self : SKPaymentTransaction,
 ) -> @Foundation.NSArrayOf[SKDownload] {
@@ -12940,7 +13752,10 @@ pub fn SKPaymentTransaction::downloads(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransaction/transactiondate
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::transaction_date(
   self : SKPaymentTransaction,
 ) -> @Foundation.NSDate? {
@@ -12956,7 +13771,10 @@ pub fn SKPaymentTransaction::transaction_date(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransaction/transactionidentifier
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::transaction_identifier(
   self : SKPaymentTransaction,
 ) -> String? {
@@ -12968,7 +13786,10 @@ pub fn SKPaymentTransaction::transaction_identifier(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransaction/transactionstate
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::transaction_state(
   self : SKPaymentTransaction,
 ) -> SKPaymentTransactionState {
@@ -12982,7 +13803,10 @@ pub fn SKPaymentTransaction::transaction_state(
 }
 
 ///|
+/// Deprecated (SDK): iOS 7.0, tvOS 18.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skpaymenttransaction/transactionreceipt
+#deprecated("Apple SDK: iOS 7.0, tvOS 18.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::transaction_receipt(
   self : SKPaymentTransaction,
 ) -> @Foundation.NSData? {
@@ -12998,7 +13822,10 @@ pub fn SKPaymentTransaction::transaction_receipt(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13007,7 +13834,10 @@ pub fn SKPaymentTransaction::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13016,7 +13846,10 @@ pub fn SKPaymentTransaction::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::init(
   self : SKPaymentTransaction,
 ) -> SKPaymentTransaction {
@@ -13033,7 +13866,10 @@ pub fn SKPaymentTransaction::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::new() -> SKPaymentTransaction {
   SKPaymentTransaction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13048,7 +13884,10 @@ pub fn SKPaymentTransaction::new() -> SKPaymentTransaction {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::alloc() -> SKPaymentTransaction {
   SKPaymentTransaction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13063,7 +13902,10 @@ pub fn SKPaymentTransaction::alloc() -> SKPaymentTransaction {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -13075,7 +13917,10 @@ pub fn SKPaymentTransaction::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -13087,7 +13932,10 @@ pub fn SKPaymentTransaction::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -13104,7 +13952,10 @@ pub fn SKPaymentTransaction::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13114,7 +13965,10 @@ pub fn SKPaymentTransaction::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13124,7 +13978,10 @@ pub fn SKPaymentTransaction::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13134,7 +13991,10 @@ pub fn SKPaymentTransaction::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13143,7 +14003,10 @@ pub fn SKPaymentTransaction::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13152,7 +14015,10 @@ pub fn SKPaymentTransaction::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13161,7 +14027,10 @@ pub fn SKPaymentTransaction::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -13175,7 +14044,10 @@ pub fn SKPaymentTransaction::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -13189,7 +14061,10 @@ pub fn SKPaymentTransaction::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13198,7 +14073,10 @@ pub fn SKPaymentTransaction::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13208,7 +14086,10 @@ pub fn SKPaymentTransaction::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -13232,7 +14113,10 @@ pub fn SKPaymentTransaction::cancel_previous_perform_requests_with_target_select
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -13244,7 +14128,10 @@ pub fn SKPaymentTransaction::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13253,7 +14140,10 @@ pub fn SKPaymentTransaction::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13262,7 +14152,10 @@ pub fn SKPaymentTransaction::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKPaymentTransaction::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -13282,7 +14175,10 @@ pub fn[S : @Foundation.ToNSString] SKPaymentTransaction::key_paths_for_values_af
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKPaymentTransaction::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -13295,7 +14191,10 @@ pub fn[S : @Foundation.ToNSString] SKPaymentTransaction::automatically_notifies_
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn[S : @Foundation.ToNSString] SKPaymentTransaction::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -13313,7 +14212,10 @@ pub fn[S : @Foundation.ToNSString] SKPaymentTransaction::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -13331,7 +14233,10 @@ pub fn SKPaymentTransaction::class_fallbacks_for_keyed_archiver() -> @Foundation
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use PurchaseResult from Product.purchase(confirmIn:options:).")
 pub fn SKPaymentTransaction::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKPaymentTransaction"),
@@ -13340,7 +14245,10 @@ pub fn SKPaymentTransaction::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsubscriptionperiod/numberofunits
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::number_of_units(
   self : SKProductSubscriptionPeriod,
 ) -> UInt64 {
@@ -13351,7 +14259,10 @@ pub fn SKProductSubscriptionPeriod::number_of_units(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsubscriptionperiod/unit
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::unit(
   self : SKProductSubscriptionPeriod,
 ) -> SKProductPeriodUnit {
@@ -13365,7 +14276,10 @@ pub fn SKProductSubscriptionPeriod::unit(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13374,7 +14288,10 @@ pub fn SKProductSubscriptionPeriod::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13383,7 +14300,10 @@ pub fn SKProductSubscriptionPeriod::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::init(
   self : SKProductSubscriptionPeriod,
 ) -> SKProductSubscriptionPeriod {
@@ -13400,7 +14320,10 @@ pub fn SKProductSubscriptionPeriod::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::new() -> SKProductSubscriptionPeriod {
   SKProductSubscriptionPeriod::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13415,7 +14338,10 @@ pub fn SKProductSubscriptionPeriod::new() -> SKProductSubscriptionPeriod {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::alloc() -> SKProductSubscriptionPeriod {
   SKProductSubscriptionPeriod::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13430,7 +14356,10 @@ pub fn SKProductSubscriptionPeriod::alloc() -> SKProductSubscriptionPeriod {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -13442,7 +14371,10 @@ pub fn SKProductSubscriptionPeriod::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -13454,7 +14386,10 @@ pub fn SKProductSubscriptionPeriod::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -13471,7 +14406,10 @@ pub fn SKProductSubscriptionPeriod::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -13483,7 +14421,10 @@ pub fn SKProductSubscriptionPeriod::is_subclass_of_class(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13493,7 +14434,10 @@ pub fn SKProductSubscriptionPeriod::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13503,7 +14447,10 @@ pub fn SKProductSubscriptionPeriod::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13512,7 +14459,10 @@ pub fn SKProductSubscriptionPeriod::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13521,7 +14471,10 @@ pub fn SKProductSubscriptionPeriod::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13530,7 +14483,10 @@ pub fn SKProductSubscriptionPeriod::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -13544,7 +14500,10 @@ pub fn SKProductSubscriptionPeriod::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -13558,7 +14517,10 @@ pub fn SKProductSubscriptionPeriod::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13567,7 +14529,10 @@ pub fn SKProductSubscriptionPeriod::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13577,7 +14542,10 @@ pub fn SKProductSubscriptionPeriod::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -13601,7 +14569,10 @@ pub fn SKProductSubscriptionPeriod::cancel_previous_perform_requests_with_target
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -13613,7 +14584,10 @@ pub fn SKProductSubscriptionPeriod::cancel_previous_perform_requests_with_target
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13622,7 +14596,10 @@ pub fn SKProductSubscriptionPeriod::access_instance_variables_directly() -> Bool
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13631,7 +14608,10 @@ pub fn SKProductSubscriptionPeriod::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn[S : @Foundation.ToNSString] SKProductSubscriptionPeriod::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -13651,7 +14631,10 @@ pub fn[S : @Foundation.ToNSString] SKProductSubscriptionPeriod::key_paths_for_va
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn[S : @Foundation.ToNSString] SKProductSubscriptionPeriod::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -13664,7 +14647,10 @@ pub fn[S : @Foundation.ToNSString] SKProductSubscriptionPeriod::automatically_no
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn[S : @Foundation.ToNSString] SKProductSubscriptionPeriod::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -13682,7 +14668,10 @@ pub fn[S : @Foundation.ToNSString] SKProductSubscriptionPeriod::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -13700,7 +14689,10 @@ pub fn SKProductSubscriptionPeriod::class_fallbacks_for_keyed_archiver() -> @Fou
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionPeriod.")
 pub fn SKProductSubscriptionPeriod::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductSubscriptionPeriod"),
@@ -13709,7 +14701,10 @@ pub fn SKProductSubscriptionPeriod::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.description.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/localizeddescription
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.description.")
 pub fn SKProduct::localized_description(self : SKProduct) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -13720,7 +14715,10 @@ pub fn SKProduct::localized_description(self : SKProduct) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.displayName.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/localizedtitle
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.displayName.")
 pub fn SKProduct::localized_title(self : SKProduct) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -13731,7 +14729,10 @@ pub fn SKProduct::localized_title(self : SKProduct) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.displayPrice.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/price
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.displayPrice.")
 pub fn SKProduct::price(self : SKProduct) -> @Foundation.NSDecimalNumber {
   @Foundation.NSDecimalNumber::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13746,7 +14747,10 @@ pub fn SKProduct::price(self : SKProduct) -> @Foundation.NSDecimalNumber {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.displayPrice.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/pricelocale
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.displayPrice.")
 pub fn SKProduct::price_locale(self : SKProduct) -> @Foundation.NSLocale {
   @Foundation.NSLocale::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13761,7 +14765,10 @@ pub fn SKProduct::price_locale(self : SKProduct) -> @Foundation.NSLocale {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.id.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/productidentifier
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.id.")
 pub fn SKProduct::product_identifier(self : SKProduct) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -13772,7 +14779,10 @@ pub fn SKProduct::product_identifier(self : SKProduct) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 2.0. Hosted content is no longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/isdownloadable
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 2.0. Hosted content is no longer supported.")
 pub fn SKProduct::is_downloadable(self : SKProduct) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -13781,7 +14791,10 @@ pub fn SKProduct::is_downloadable(self : SKProduct) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.15. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/downloadable
+#deprecated("Apple SDK: macOS 10.15. Use Product.")
 pub fn SKProduct::downloadable(self : SKProduct) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -13790,7 +14803,10 @@ pub fn SKProduct::downloadable(self : SKProduct) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.isFamilyShareable.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/isfamilyshareable
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.isFamilyShareable.")
 pub fn SKProduct::is_family_shareable(self : SKProduct) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -13799,9 +14815,10 @@ pub fn SKProduct::is_family_shareable(self : SKProduct) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use Product.
 ///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/contentlengths
+#deprecated("Apple SDK: macOS 10.14. Use Product.")
 pub fn SKProduct::content_lengths(
   self : SKProduct,
 ) -> @Foundation.NSArrayOf[@Foundation.NSNumber] {
@@ -13819,7 +14836,10 @@ pub fn SKProduct::content_lengths(
 }
 
 ///|
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 2.0. Hosted content is no longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/downloadcontentlengths
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 2.0. Hosted content is no longer supported.")
 pub fn SKProduct::download_content_lengths(
   self : SKProduct,
 ) -> @Foundation.NSArrayOf[@Foundation.NSNumber] {
@@ -13837,7 +14857,10 @@ pub fn SKProduct::download_content_lengths(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.14, iOS 18.0, tvOS 18.0, watchOS 11.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/contentversion
+#deprecated("Apple SDK: macOS 10.14, iOS 18.0, tvOS 18.0, watchOS 11.0. Use Product.")
 pub fn SKProduct::content_version(self : SKProduct) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -13848,7 +14871,10 @@ pub fn SKProduct::content_version(self : SKProduct) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 2.0. Hosted content is no longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/downloadcontentversion
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 2.0. Hosted content is no longer supported.")
 pub fn SKProduct::download_content_version(self : SKProduct) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -13859,7 +14885,10 @@ pub fn SKProduct::download_content_version(self : SKProduct) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.subscription.subscriptionPeriod.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/subscriptionperiod
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.subscription.subscriptionPeriod.")
 pub fn SKProduct::subscription_period(
   self : SKProduct,
 ) -> SKProductSubscriptionPeriod? {
@@ -13875,7 +14904,10 @@ pub fn SKProduct::subscription_period(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.subscription.introductionaryOffer.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/introductoryprice
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.subscription.introductionaryOffer.")
 pub fn SKProduct::introductory_price(self : SKProduct) -> SKProductDiscount? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -13889,7 +14921,10 @@ pub fn SKProduct::introductory_price(self : SKProduct) -> SKProductDiscount? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.subscription.subscriptionGroupID.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/subscriptiongroupidentifier
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.subscription.subscriptionGroupID.")
 pub fn SKProduct::subscription_group_identifier(self : SKProduct) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -13899,7 +14934,10 @@ pub fn SKProduct::subscription_group_identifier(self : SKProduct) -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.subscription.promotionalOffers.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproduct/discounts
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.subscription.promotionalOffers.")
 pub fn SKProduct::discounts(
   self : SKProduct,
 ) -> @Foundation.NSArrayOf[SKProductDiscount] {
@@ -13917,7 +14955,10 @@ pub fn SKProduct::discounts(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -13926,7 +14967,10 @@ pub fn SKProduct::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -13935,7 +14979,10 @@ pub fn SKProduct::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::init(self : SKProduct) -> SKProduct {
   SKProduct::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13950,7 +14997,10 @@ pub fn SKProduct::init(self : SKProduct) -> SKProduct {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::new() -> SKProduct {
   SKProduct::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13965,7 +15015,10 @@ pub fn SKProduct::new() -> SKProduct {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::alloc() -> SKProduct {
   SKProduct::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13980,7 +15033,10 @@ pub fn SKProduct::alloc() -> SKProduct {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -13990,7 +15046,10 @@ pub fn SKProduct::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14000,7 +15059,10 @@ pub fn SKProduct::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool 
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -14017,7 +15079,10 @@ pub fn SKProduct::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14027,7 +15092,10 @@ pub fn SKProduct::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14037,7 +15105,10 @@ pub fn SKProduct::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14047,7 +15118,10 @@ pub fn SKProduct::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14056,7 +15130,10 @@ pub fn SKProduct::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14065,7 +15142,10 @@ pub fn SKProduct::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14074,7 +15154,10 @@ pub fn SKProduct::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -14088,7 +15171,10 @@ pub fn SKProduct::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -14102,7 +15188,10 @@ pub fn SKProduct::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14111,7 +15200,10 @@ pub fn SKProduct::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14121,7 +15213,10 @@ pub fn SKProduct::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -14145,7 +15240,10 @@ pub fn SKProduct::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -14157,7 +15255,10 @@ pub fn SKProduct::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14166,7 +15267,10 @@ pub fn SKProduct::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14175,7 +15279,10 @@ pub fn SKProduct::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn[S : @Foundation.ToNSString] SKProduct::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -14195,7 +15302,10 @@ pub fn[S : @Foundation.ToNSString] SKProduct::key_paths_for_values_affecting_val
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn[S : @Foundation.ToNSString] SKProduct::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -14208,7 +15318,10 @@ pub fn[S : @Foundation.ToNSString] SKProduct::automatically_notifies_observers_f
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn[S : @Foundation.ToNSString] SKProduct::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -14226,7 +15339,10 @@ pub fn[S : @Foundation.ToNSString] SKProduct::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -14244,7 +15360,10 @@ pub fn SKProduct::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.")
 pub fn SKProduct::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProduct"),
@@ -14253,7 +15372,10 @@ pub fn SKProduct::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.displayPrice.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductdiscount/price
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.displayPrice.")
 pub fn SKProductDiscount::price(
   self : SKProductDiscount,
 ) -> @Foundation.NSDecimalNumber {
@@ -14270,7 +15392,10 @@ pub fn SKProductDiscount::price(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.displayPrice.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductdiscount/pricelocale
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.displayPrice.")
 pub fn SKProductDiscount::price_locale(
   self : SKProductDiscount,
 ) -> @Foundation.NSLocale {
@@ -14287,7 +15412,10 @@ pub fn SKProductDiscount::price_locale(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.id.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductdiscount/identifier
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.id.")
 pub fn SKProductDiscount::identifier(self : SKProductDiscount) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -14297,7 +15425,10 @@ pub fn SKProductDiscount::identifier(self : SKProductDiscount) -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.period.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductdiscount/subscriptionperiod
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.period.")
 pub fn SKProductDiscount::subscription_period(
   self : SKProductDiscount,
 ) -> SKProductSubscriptionPeriod {
@@ -14314,7 +15445,10 @@ pub fn SKProductDiscount::subscription_period(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.periodCount.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductdiscount/numberofperiods
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.periodCount.")
 pub fn SKProductDiscount::number_of_periods(self : SKProductDiscount) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -14323,7 +15457,10 @@ pub fn SKProductDiscount::number_of_periods(self : SKProductDiscount) -> UInt64 
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.paymentMode.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductdiscount/paymentmode-swift.property
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.paymentMode.")
 pub fn SKProductDiscount::payment_mode(
   self : SKProductDiscount,
 ) -> SKProductDiscountPaymentMode {
@@ -14337,7 +15474,10 @@ pub fn SKProductDiscount::payment_mode(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.type.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductdiscount/type-swift.property
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.type.")
 pub fn SKProductDiscount::type_(
   self : SKProductDiscount,
 ) -> SKProductDiscountType {
@@ -14351,7 +15491,10 @@ pub fn SKProductDiscount::type_(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14360,7 +15503,10 @@ pub fn SKProductDiscount::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14369,7 +15515,10 @@ pub fn SKProductDiscount::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::init(self : SKProductDiscount) -> SKProductDiscount {
   SKProductDiscount::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14384,7 +15533,10 @@ pub fn SKProductDiscount::init(self : SKProductDiscount) -> SKProductDiscount {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::new() -> SKProductDiscount {
   SKProductDiscount::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14399,7 +15551,10 @@ pub fn SKProductDiscount::new() -> SKProductDiscount {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::alloc() -> SKProductDiscount {
   SKProductDiscount::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14414,7 +15569,10 @@ pub fn SKProductDiscount::alloc() -> SKProductDiscount {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -14426,7 +15584,10 @@ pub fn SKProductDiscount::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -14438,7 +15599,10 @@ pub fn SKProductDiscount::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -14455,7 +15619,10 @@ pub fn SKProductDiscount::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14465,7 +15632,10 @@ pub fn SKProductDiscount::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14475,7 +15645,10 @@ pub fn SKProductDiscount::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14485,7 +15658,10 @@ pub fn SKProductDiscount::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14494,7 +15670,10 @@ pub fn SKProductDiscount::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14503,7 +15682,10 @@ pub fn SKProductDiscount::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14512,7 +15694,10 @@ pub fn SKProductDiscount::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -14526,7 +15711,10 @@ pub fn SKProductDiscount::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -14540,7 +15728,10 @@ pub fn SKProductDiscount::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14549,7 +15740,10 @@ pub fn SKProductDiscount::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14559,7 +15753,10 @@ pub fn SKProductDiscount::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -14583,7 +15780,10 @@ pub fn SKProductDiscount::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -14595,7 +15795,10 @@ pub fn SKProductDiscount::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14604,7 +15807,10 @@ pub fn SKProductDiscount::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14613,7 +15819,10 @@ pub fn SKProductDiscount::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn[S : @Foundation.ToNSString] SKProductDiscount::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -14633,7 +15842,10 @@ pub fn[S : @Foundation.ToNSString] SKProductDiscount::key_paths_for_values_affec
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn[S : @Foundation.ToNSString] SKProductDiscount::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -14646,7 +15858,10 @@ pub fn[S : @Foundation.ToNSString] SKProductDiscount::automatically_notifies_obs
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn[S : @Foundation.ToNSString] SKProductDiscount::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -14664,7 +15879,10 @@ pub fn[S : @Foundation.ToNSString] SKProductDiscount::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -14682,7 +15900,10 @@ pub fn SKProductDiscount::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.SubscriptionOffer.")
 pub fn SKProductDiscount::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductDiscount"),
@@ -14691,7 +15912,10 @@ pub fn SKProductDiscount::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skrequest/delegate
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::delegate(self : SKRequest) -> SKRequestDelegate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -14705,7 +15929,10 @@ pub fn SKRequest::delegate(self : SKRequest) -> SKRequestDelegate? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skrequest/delegate
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::set_delegate(
   self : SKRequest,
   value : SKRequestDelegate?,
@@ -14723,7 +15950,10 @@ pub fn SKRequest::set_delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skrequest/cancel()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::cancel(self : SKRequest) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -14732,7 +15962,10 @@ pub fn SKRequest::cancel(self : SKRequest) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skrequest/start()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::start(self : SKRequest) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -14741,7 +15974,10 @@ pub fn SKRequest::start(self : SKRequest) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14750,7 +15986,10 @@ pub fn SKRequest::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14759,7 +15998,10 @@ pub fn SKRequest::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::init(self : SKRequest) -> SKRequest {
   SKRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14774,7 +16016,10 @@ pub fn SKRequest::init(self : SKRequest) -> SKRequest {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::new() -> SKRequest {
   SKRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14789,7 +16034,10 @@ pub fn SKRequest::new() -> SKRequest {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::alloc() -> SKRequest {
   SKRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14804,7 +16052,10 @@ pub fn SKRequest::alloc() -> SKRequest {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14814,7 +16065,10 @@ pub fn SKRequest::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14824,7 +16078,10 @@ pub fn SKRequest::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool 
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -14841,7 +16098,10 @@ pub fn SKRequest::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14851,7 +16111,10 @@ pub fn SKRequest::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14861,7 +16124,10 @@ pub fn SKRequest::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14871,7 +16137,10 @@ pub fn SKRequest::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14880,7 +16149,10 @@ pub fn SKRequest::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14889,7 +16161,10 @@ pub fn SKRequest::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14898,7 +16173,10 @@ pub fn SKRequest::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -14912,7 +16190,10 @@ pub fn SKRequest::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -14926,7 +16207,10 @@ pub fn SKRequest::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14935,7 +16219,10 @@ pub fn SKRequest::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14945,7 +16232,10 @@ pub fn SKRequest::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -14969,7 +16259,10 @@ pub fn SKRequest::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -14981,7 +16274,10 @@ pub fn SKRequest::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14990,7 +16286,10 @@ pub fn SKRequest::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -14999,7 +16298,10 @@ pub fn SKRequest::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] SKRequest::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -15019,7 +16321,10 @@ pub fn[S : @Foundation.ToNSString] SKRequest::key_paths_for_values_affecting_val
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] SKRequest::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -15032,7 +16337,10 @@ pub fn[S : @Foundation.ToNSString] SKRequest::automatically_notifies_observers_f
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn[S : @Foundation.ToNSString] SKRequest::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -15050,7 +16358,10 @@ pub fn[S : @Foundation.ToNSString] SKRequest::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -15068,7 +16379,10 @@ pub fn SKRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported.")
 pub fn SKRequest::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKRequest"),
@@ -15077,7 +16391,10 @@ pub fn SKRequest::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsrequest/init(productidentifiers:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::init_with_product_identifiers(
   self : SKProductsRequest,
   product_identifiers : @Foundation.NSSetOf[@Foundation.NSString],
@@ -15097,7 +16414,10 @@ pub fn SKProductsRequest::init_with_product_identifiers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsrequest/delegate
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::delegate(
   self : SKProductsRequest,
 ) -> SKProductsRequestDelegate? {
@@ -15113,7 +16433,10 @@ pub fn SKProductsRequest::delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsrequest/delegate
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::set_delegate(
   self : SKProductsRequest,
   value : SKProductsRequestDelegate?,
@@ -15131,7 +16454,10 @@ pub fn SKProductsRequest::set_delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15140,7 +16466,10 @@ pub fn SKProductsRequest::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15149,7 +16478,10 @@ pub fn SKProductsRequest::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::init(self : SKProductsRequest) -> SKProductsRequest {
   SKProductsRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -15164,7 +16496,10 @@ pub fn SKProductsRequest::init(self : SKProductsRequest) -> SKProductsRequest {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::new() -> SKProductsRequest {
   SKProductsRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -15179,7 +16514,10 @@ pub fn SKProductsRequest::new() -> SKProductsRequest {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::alloc() -> SKProductsRequest {
   SKProductsRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -15194,7 +16532,10 @@ pub fn SKProductsRequest::alloc() -> SKProductsRequest {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -15206,7 +16547,10 @@ pub fn SKProductsRequest::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -15218,7 +16562,10 @@ pub fn SKProductsRequest::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -15235,7 +16582,10 @@ pub fn SKProductsRequest::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15245,7 +16595,10 @@ pub fn SKProductsRequest::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15255,7 +16608,10 @@ pub fn SKProductsRequest::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15265,7 +16621,10 @@ pub fn SKProductsRequest::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15274,7 +16633,10 @@ pub fn SKProductsRequest::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15283,7 +16645,10 @@ pub fn SKProductsRequest::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15292,7 +16657,10 @@ pub fn SKProductsRequest::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -15306,7 +16674,10 @@ pub fn SKProductsRequest::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -15320,7 +16691,10 @@ pub fn SKProductsRequest::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15329,7 +16703,10 @@ pub fn SKProductsRequest::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15339,7 +16716,10 @@ pub fn SKProductsRequest::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -15363,7 +16743,10 @@ pub fn SKProductsRequest::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -15375,7 +16758,10 @@ pub fn SKProductsRequest::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15384,7 +16770,10 @@ pub fn SKProductsRequest::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15393,7 +16782,10 @@ pub fn SKProductsRequest::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn[S : @Foundation.ToNSString] SKProductsRequest::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -15413,7 +16805,10 @@ pub fn[S : @Foundation.ToNSString] SKProductsRequest::key_paths_for_values_affec
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn[S : @Foundation.ToNSString] SKProductsRequest::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -15426,7 +16821,10 @@ pub fn[S : @Foundation.ToNSString] SKProductsRequest::automatically_notifies_obs
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn[S : @Foundation.ToNSString] SKProductsRequest::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -15444,7 +16842,10 @@ pub fn[S : @Foundation.ToNSString] SKProductsRequest::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -15462,7 +16863,10 @@ pub fn SKProductsRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductsRequest"),
@@ -15474,6 +16878,7 @@ pub fn SKProductsRequest::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `SKProductsRequest::alloc()` then `SKProductsRequest::init_with_product_identifiers`.
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Product.products(for:).")
 pub fn SKProductsRequest::new_with_product_identifiers(
   product_identifiers : @Foundation.NSSetOf[@Foundation.NSString],
 ) -> SKProductsRequest {
@@ -15484,7 +16889,10 @@ pub fn SKProductsRequest::new_with_product_identifiers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsresponse/products
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::products(
   self : SKProductsResponse,
 ) -> @Foundation.NSArrayOf[SKProduct] {
@@ -15502,7 +16910,10 @@ pub fn SKProductsResponse::products(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductsresponse/invalidproductidentifiers
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::invalid_product_identifiers(
   self : SKProductsResponse,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -15520,7 +16931,10 @@ pub fn SKProductsResponse::invalid_product_identifiers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15529,7 +16943,10 @@ pub fn SKProductsResponse::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15538,7 +16955,10 @@ pub fn SKProductsResponse::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::init(
   self : SKProductsResponse,
 ) -> SKProductsResponse {
@@ -15555,7 +16975,10 @@ pub fn SKProductsResponse::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::new() -> SKProductsResponse {
   SKProductsResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -15570,7 +16993,10 @@ pub fn SKProductsResponse::new() -> SKProductsResponse {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::alloc() -> SKProductsResponse {
   SKProductsResponse::from_object(
     @Objc2Runtime.nonnull_result(
@@ -15585,7 +17011,10 @@ pub fn SKProductsResponse::alloc() -> SKProductsResponse {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -15597,7 +17026,10 @@ pub fn SKProductsResponse::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -15609,7 +17041,10 @@ pub fn SKProductsResponse::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -15626,7 +17061,10 @@ pub fn SKProductsResponse::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15636,7 +17074,10 @@ pub fn SKProductsResponse::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15646,7 +17087,10 @@ pub fn SKProductsResponse::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15656,7 +17100,10 @@ pub fn SKProductsResponse::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15665,7 +17112,10 @@ pub fn SKProductsResponse::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15674,7 +17124,10 @@ pub fn SKProductsResponse::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15683,7 +17136,10 @@ pub fn SKProductsResponse::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -15697,7 +17153,10 @@ pub fn SKProductsResponse::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -15711,7 +17170,10 @@ pub fn SKProductsResponse::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15720,7 +17182,10 @@ pub fn SKProductsResponse::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15730,7 +17195,10 @@ pub fn SKProductsResponse::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -15754,7 +17222,10 @@ pub fn SKProductsResponse::cancel_previous_perform_requests_with_target_selector
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -15766,7 +17237,10 @@ pub fn SKProductsResponse::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15775,7 +17249,10 @@ pub fn SKProductsResponse::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15784,7 +17261,10 @@ pub fn SKProductsResponse::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn[S : @Foundation.ToNSString] SKProductsResponse::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -15804,7 +17284,10 @@ pub fn[S : @Foundation.ToNSString] SKProductsResponse::key_paths_for_values_affe
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn[S : @Foundation.ToNSString] SKProductsResponse::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -15817,7 +17300,10 @@ pub fn[S : @Foundation.ToNSString] SKProductsResponse::automatically_notifies_ob
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn[S : @Foundation.ToNSString] SKProductsResponse::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -15835,7 +17321,10 @@ pub fn[S : @Foundation.ToNSString] SKProductsResponse::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -15853,7 +17342,10 @@ pub fn SKProductsResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.N
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Get products using Product.products(for:).")
 pub fn SKProductsResponse::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductsResponse"),
@@ -15862,7 +17354,10 @@ pub fn SKProductsResponse::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductstorepromotioncontroller/default()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::default_controller() -> SKProductStorePromotionController {
   SKProductStorePromotionController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -15877,7 +17372,10 @@ pub fn SKProductStorePromotionController::default_controller() -> SKProductStore
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Get visibility from Product.PromotionInfo.currentOrder.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductstorepromotioncontroller/fetchstorepromotionvisibility(for:completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Get visibility from Product.PromotionInfo.currentOrder.")
 pub fn SKProductStorePromotionController::fetch_store_promotion_visibility_for_product(
   self : SKProductStorePromotionController,
   product : SKProduct,
@@ -15919,7 +17417,10 @@ pub fn SKProductStorePromotionController::fetch_store_promotion_visibility_for_p
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.updateProductVisibility(_:for:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductstorepromotioncontroller/update(storepromotionvisibility:for:completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.updateProductVisibility(_:for:).")
 pub fn SKProductStorePromotionController::update_store_promotion_visibility(
   self : SKProductStorePromotionController,
   promotion_visibility : SKProductStorePromotionVisibility,
@@ -15959,7 +17460,10 @@ pub fn SKProductStorePromotionController::update_store_promotion_visibility_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.currentOrder.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductstorepromotioncontroller/fetchstorepromotionorder(completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.currentOrder.")
 pub fn SKProductStorePromotionController::fetch_store_promotion_order(
   self : SKProductStorePromotionController,
   completion_handler : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit,
@@ -15992,7 +17496,10 @@ pub fn SKProductStorePromotionController::fetch_store_promotion_order_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.updateProductOrder(byID:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductstorepromotioncontroller/update(storepromotionorder:completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.updateProductOrder(byID:).")
 pub fn SKProductStorePromotionController::update_store_promotion_order(
   self : SKProductStorePromotionController,
   promotion_order : @Foundation.NSArrayOf[SKProduct],
@@ -16025,7 +17532,10 @@ pub fn SKProductStorePromotionController::update_store_promotion_order_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProductStorePromotionController"),
@@ -16034,7 +17544,10 @@ pub fn SKProductStorePromotionController::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKProductStorePromotionController"),
@@ -16043,7 +17556,10 @@ pub fn SKProductStorePromotionController::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::init(
   self : SKProductStorePromotionController,
 ) -> SKProductStorePromotionController {
@@ -16060,7 +17576,10 @@ pub fn SKProductStorePromotionController::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::new() -> SKProductStorePromotionController {
   SKProductStorePromotionController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16075,7 +17594,10 @@ pub fn SKProductStorePromotionController::new() -> SKProductStorePromotionContro
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::alloc() -> SKProductStorePromotionController {
   SKProductStorePromotionController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16090,7 +17612,10 @@ pub fn SKProductStorePromotionController::alloc() -> SKProductStorePromotionCont
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -16102,7 +17627,10 @@ pub fn SKProductStorePromotionController::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -16114,7 +17642,10 @@ pub fn SKProductStorePromotionController::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -16131,7 +17662,10 @@ pub fn SKProductStorePromotionController::instance_method_signature_for_selector
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -16143,7 +17677,10 @@ pub fn SKProductStorePromotionController::is_subclass_of_class(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -16155,7 +17692,10 @@ pub fn SKProductStorePromotionController::resolve_class_method(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -16167,7 +17707,10 @@ pub fn SKProductStorePromotionController::resolve_instance_method(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProductStorePromotionController"),
@@ -16176,7 +17719,10 @@ pub fn SKProductStorePromotionController::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductStorePromotionController"),
@@ -16185,7 +17731,10 @@ pub fn SKProductStorePromotionController::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductStorePromotionController"),
@@ -16194,7 +17743,10 @@ pub fn SKProductStorePromotionController::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -16208,7 +17760,10 @@ pub fn SKProductStorePromotionController::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -16222,7 +17777,10 @@ pub fn SKProductStorePromotionController::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKProductStorePromotionController"),
@@ -16231,7 +17789,10 @@ pub fn SKProductStorePromotionController::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -16243,7 +17804,10 @@ pub fn SKProductStorePromotionController::set_version(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -16267,7 +17831,10 @@ pub fn SKProductStorePromotionController::cancel_previous_perform_requests_with_
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -16279,7 +17846,10 @@ pub fn SKProductStorePromotionController::cancel_previous_perform_requests_with_
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProductStorePromotionController"),
@@ -16288,7 +17858,10 @@ pub fn SKProductStorePromotionController::access_instance_variables_directly() -
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKProductStorePromotionController"),
@@ -16297,7 +17870,10 @@ pub fn SKProductStorePromotionController::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn[S : @Foundation.ToNSString] SKProductStorePromotionController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -16317,7 +17893,10 @@ pub fn[S : @Foundation.ToNSString] SKProductStorePromotionController::key_paths_
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn[S : @Foundation.ToNSString] SKProductStorePromotionController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -16330,7 +17909,10 @@ pub fn[S : @Foundation.ToNSString] SKProductStorePromotionController::automatica
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn[S : @Foundation.ToNSString] SKProductStorePromotionController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -16348,7 +17930,10 @@ pub fn[S : @Foundation.ToNSString] SKProductStorePromotionController::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -16366,7 +17951,10 @@ pub fn SKProductStorePromotionController::class_fallbacks_for_keyed_archiver() -
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.")
 pub fn SKProductStorePromotionController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKProductStorePromotionController"),
@@ -16375,7 +17963,10 @@ pub fn SKProductStorePromotionController::class_for_keyed_unarchiver() -> Class 
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Get visibility from Product.PromotionInfo.currentOrder.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductstorepromotioncontroller/fetchstorepromotionvisibility(for:completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Get visibility from Product.PromotionInfo.currentOrder.")
 pub async fn SKProductStorePromotionController::fetch_store_promotion_visibility_for_product_async(
   self : SKProductStorePromotionController,
   product : SKProduct,
@@ -16391,7 +17982,10 @@ pub async fn SKProductStorePromotionController::fetch_store_promotion_visibility
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.updateProductVisibility(_:for:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductstorepromotioncontroller/update(storepromotionvisibility:for:completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.updateProductVisibility(_:for:).")
 pub async fn SKProductStorePromotionController::update_store_promotion_visibility_async(
   self : SKProductStorePromotionController,
   promotion_visibility : SKProductStorePromotionVisibility,
@@ -16410,7 +18004,10 @@ pub async fn SKProductStorePromotionController::update_store_promotion_visibilit
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.currentOrder.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductstorepromotioncontroller/fetchstorepromotionorder(completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.currentOrder.")
 pub async fn SKProductStorePromotionController::fetch_store_promotion_order_async(
   self : SKProductStorePromotionController,
 ) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError {
@@ -16427,7 +18024,10 @@ pub async fn SKProductStorePromotionController::fetch_store_promotion_order_asyn
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.updateProductOrder(byID:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skproductstorepromotioncontroller/update(storepromotionorder:completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use Product.PromotionInfo.updateProductOrder(byID:).")
 pub async fn SKProductStorePromotionController::update_store_promotion_order_async(
   self : SKProductStorePromotionController,
   promotion_order : @Foundation.NSArrayOf[SKProduct],
@@ -16443,7 +18043,10 @@ pub async fn SKProductStorePromotionController::update_store_promotion_order_asy
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skreceiptrefreshrequest/init(receiptproperties:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::init_with_receipt_properties(
   self : SKReceiptRefreshRequest,
   properties : @Foundation.NSDictionary?,
@@ -16467,7 +18070,10 @@ pub fn SKReceiptRefreshRequest::init_with_receipt_properties(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skreceiptrefreshrequest/receiptproperties
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::receipt_properties(
   self : SKReceiptRefreshRequest,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]? {
@@ -16484,7 +18090,10 @@ pub fn SKReceiptRefreshRequest::receipt_properties(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16493,7 +18102,10 @@ pub fn SKReceiptRefreshRequest::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16502,7 +18114,10 @@ pub fn SKReceiptRefreshRequest::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::init(
   self : SKReceiptRefreshRequest,
 ) -> SKReceiptRefreshRequest {
@@ -16519,7 +18134,10 @@ pub fn SKReceiptRefreshRequest::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::new() -> SKReceiptRefreshRequest {
   SKReceiptRefreshRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16534,7 +18152,10 @@ pub fn SKReceiptRefreshRequest::new() -> SKReceiptRefreshRequest {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::alloc() -> SKReceiptRefreshRequest {
   SKReceiptRefreshRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16549,7 +18170,10 @@ pub fn SKReceiptRefreshRequest::alloc() -> SKReceiptRefreshRequest {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -16561,7 +18185,10 @@ pub fn SKReceiptRefreshRequest::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -16573,7 +18200,10 @@ pub fn SKReceiptRefreshRequest::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -16590,7 +18220,10 @@ pub fn SKReceiptRefreshRequest::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16600,7 +18233,10 @@ pub fn SKReceiptRefreshRequest::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16610,7 +18246,10 @@ pub fn SKReceiptRefreshRequest::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16620,7 +18259,10 @@ pub fn SKReceiptRefreshRequest::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16629,7 +18271,10 @@ pub fn SKReceiptRefreshRequest::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16638,7 +18283,10 @@ pub fn SKReceiptRefreshRequest::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16647,7 +18295,10 @@ pub fn SKReceiptRefreshRequest::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -16661,7 +18312,10 @@ pub fn SKReceiptRefreshRequest::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -16675,7 +18329,10 @@ pub fn SKReceiptRefreshRequest::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16684,7 +18341,10 @@ pub fn SKReceiptRefreshRequest::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16694,7 +18354,10 @@ pub fn SKReceiptRefreshRequest::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -16718,7 +18381,10 @@ pub fn SKReceiptRefreshRequest::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -16730,7 +18396,10 @@ pub fn SKReceiptRefreshRequest::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16739,7 +18408,10 @@ pub fn SKReceiptRefreshRequest::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16748,7 +18420,10 @@ pub fn SKReceiptRefreshRequest::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn[S : @Foundation.ToNSString] SKReceiptRefreshRequest::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -16768,7 +18443,10 @@ pub fn[S : @Foundation.ToNSString] SKReceiptRefreshRequest::key_paths_for_values
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn[S : @Foundation.ToNSString] SKReceiptRefreshRequest::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -16781,7 +18459,10 @@ pub fn[S : @Foundation.ToNSString] SKReceiptRefreshRequest::automatically_notifi
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn[S : @Foundation.ToNSString] SKReceiptRefreshRequest::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -16799,7 +18480,10 @@ pub fn[S : @Foundation.ToNSString] SKReceiptRefreshRequest::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -16817,7 +18501,10 @@ pub fn SKReceiptRefreshRequest::class_fallbacks_for_keyed_archiver() -> @Foundat
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKReceiptRefreshRequest"),
@@ -16829,6 +18516,7 @@ pub fn SKReceiptRefreshRequest::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `SKReceiptRefreshRequest::alloc()` then `SKReceiptRefreshRequest::init_with_receipt_properties`.
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Transaction.all and AppTransaction.shared.")
 pub fn SKReceiptRefreshRequest::new_with_receipt_properties(
   properties : @Foundation.NSDictionary?,
 ) -> SKReceiptRefreshRequest {
@@ -16839,7 +18527,10 @@ pub fn SKReceiptRefreshRequest::new_with_receipt_properties(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use 'Storefront.countryCode'.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skstorefront/countrycode
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use 'Storefront.countryCode'.")
 pub fn SKStorefront::country_code(self : SKStorefront) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -16850,7 +18541,10 @@ pub fn SKStorefront::country_code(self : SKStorefront) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use 'Storefront.id'.
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skstorefront/identifier
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use 'Storefront.id'.")
 pub fn SKStorefront::identifier(self : SKStorefront) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -16861,7 +18555,10 @@ pub fn SKStorefront::identifier(self : SKStorefront) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -16870,7 +18567,10 @@ pub fn SKStorefront::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -16879,7 +18579,10 @@ pub fn SKStorefront::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::init(self : SKStorefront) -> SKStorefront {
   SKStorefront::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16894,7 +18597,10 @@ pub fn SKStorefront::init(self : SKStorefront) -> SKStorefront {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::new() -> SKStorefront {
   SKStorefront::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16909,7 +18615,10 @@ pub fn SKStorefront::new() -> SKStorefront {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::alloc() -> SKStorefront {
   SKStorefront::from_object(
     @Objc2Runtime.nonnull_result(
@@ -16924,7 +18633,10 @@ pub fn SKStorefront::alloc() -> SKStorefront {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -16934,7 +18646,10 @@ pub fn SKStorefront::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -16946,7 +18661,10 @@ pub fn SKStorefront::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -16963,7 +18681,10 @@ pub fn SKStorefront::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -16973,7 +18694,10 @@ pub fn SKStorefront::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -16983,7 +18707,10 @@ pub fn SKStorefront::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -16993,7 +18720,10 @@ pub fn SKStorefront::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -17002,7 +18732,10 @@ pub fn SKStorefront::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -17011,7 +18744,10 @@ pub fn SKStorefront::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -17020,7 +18756,10 @@ pub fn SKStorefront::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -17034,7 +18773,10 @@ pub fn SKStorefront::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -17048,7 +18790,10 @@ pub fn SKStorefront::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -17057,7 +18802,10 @@ pub fn SKStorefront::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -17067,7 +18815,10 @@ pub fn SKStorefront::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -17091,7 +18842,10 @@ pub fn SKStorefront::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -17103,7 +18857,10 @@ pub fn SKStorefront::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -17112,7 +18869,10 @@ pub fn SKStorefront::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -17121,7 +18881,10 @@ pub fn SKStorefront::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn[S : @Foundation.ToNSString] SKStorefront::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -17141,7 +18904,10 @@ pub fn[S : @Foundation.ToNSString] SKStorefront::key_paths_for_values_affecting_
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn[S : @Foundation.ToNSString] SKStorefront::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -17154,7 +18920,10 @@ pub fn[S : @Foundation.ToNSString] SKStorefront::automatically_notifies_observer
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn[S : @Foundation.ToNSString] SKStorefront::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -17172,7 +18941,10 @@ pub fn[S : @Foundation.ToNSString] SKStorefront::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -17190,7 +18962,10 @@ pub fn SKStorefront::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArray
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use Storefront.")
 pub fn SKStorefront::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKStorefront"),
@@ -17805,7 +19580,10 @@ pub fn SKStoreProductViewController::new_with_coder(
 /// from a button or any other user action. For presenting a write review form, a deep link is
 /// available to the App Store by appending the query params "action=write-review" to a product URL.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 14.0. Use +[SKStoreReviewController requestReviewInScene:].
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skstorereviewcontroller/requestreview()
+#deprecated("Apple SDK: macOS 15.0, iOS 14.0. Use +[SKStoreReviewController requestReviewInScene:].")
 pub fn SKStoreReviewController::request_review() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -17822,7 +19600,10 @@ pub fn SKStoreReviewController::request_review() -> Unit {
 /// from a button or any other user action. For presenting a write review form, a deep link is
 /// available to the App Store by appending the query params "action=write-review" to a product URL.
 ///
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/storekit/skstorereviewcontroller/requestreview(in:)
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::request_review_in_scene(
   window_scene : @UIKit.UIWindowScene,
 ) -> Unit {
@@ -17834,7 +19615,10 @@ pub fn SKStoreReviewController::request_review_in_scene(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -17843,7 +19627,10 @@ pub fn SKStoreReviewController::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -17852,7 +19639,10 @@ pub fn SKStoreReviewController::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::init(
   self : SKStoreReviewController,
 ) -> SKStoreReviewController {
@@ -17869,7 +19659,10 @@ pub fn SKStoreReviewController::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::new() -> SKStoreReviewController {
   SKStoreReviewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17884,7 +19677,10 @@ pub fn SKStoreReviewController::new() -> SKStoreReviewController {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::alloc() -> SKStoreReviewController {
   SKStoreReviewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -17899,7 +19695,10 @@ pub fn SKStoreReviewController::alloc() -> SKStoreReviewController {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -17911,7 +19710,10 @@ pub fn SKStoreReviewController::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -17923,7 +19725,10 @@ pub fn SKStoreReviewController::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -17940,7 +19745,10 @@ pub fn SKStoreReviewController::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -17950,7 +19758,10 @@ pub fn SKStoreReviewController::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -17960,7 +19771,10 @@ pub fn SKStoreReviewController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -17970,7 +19784,10 @@ pub fn SKStoreReviewController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -17979,7 +19796,10 @@ pub fn SKStoreReviewController::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -17988,7 +19808,10 @@ pub fn SKStoreReviewController::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -17997,7 +19820,10 @@ pub fn SKStoreReviewController::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -18011,7 +19837,10 @@ pub fn SKStoreReviewController::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -18025,7 +19854,10 @@ pub fn SKStoreReviewController::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -18034,7 +19866,10 @@ pub fn SKStoreReviewController::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -18044,7 +19879,10 @@ pub fn SKStoreReviewController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -18068,7 +19906,10 @@ pub fn SKStoreReviewController::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -18080,7 +19921,10 @@ pub fn SKStoreReviewController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -18089,7 +19933,10 @@ pub fn SKStoreReviewController::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),
@@ -18098,7 +19945,10 @@ pub fn SKStoreReviewController::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn[S : @Foundation.ToNSString] SKStoreReviewController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -18118,7 +19968,10 @@ pub fn[S : @Foundation.ToNSString] SKStoreReviewController::key_paths_for_values
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn[S : @Foundation.ToNSString] SKStoreReviewController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -18131,7 +19984,10 @@ pub fn[S : @Foundation.ToNSString] SKStoreReviewController::automatically_notifi
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn[S : @Foundation.ToNSString] SKStoreReviewController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -18149,7 +20005,10 @@ pub fn[S : @Foundation.ToNSString] SKStoreReviewController::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -18167,7 +20026,10 @@ pub fn SKStoreReviewController::class_fallbacks_for_keyed_archiver() -> @Foundat
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0. Use AppStore.requestReview(in:).")
 pub fn SKStoreReviewController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SKStoreReviewController"),

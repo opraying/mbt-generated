@@ -3753,6 +3753,8 @@ pub fn CBPeripheralDelegate::peripheral_did_modify_services(
 ///
 /// Deprecated: Use {@link peripheral:didReadRSSI:error:} instead.
 ///
+/// Deprecated on macOS 10.13, iOS 8.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/corebluetooth/cbperipheraldelegate/peripheraldidupdaterssi(_:error:)
 pub fn CBPeripheralDelegate::peripheral_did_update_rssi(
   self : CBPeripheralDelegate,
@@ -4741,6 +4743,8 @@ pub fn CBManager::state(self : CBManager) -> CBManagerState {
 /// The current authorization of the manager, initially set to <code>CBManagerAuthorizationNotDetermined</code>.
 ///       Updates are provided by required delegate method {@link managerDidUpdateState:}.
 /// state
+///
+/// Deprecated on iOS 13.1, tvOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/corebluetooth/cbmanager/authorization-swift.type.property
 pub fn CBManager::authorization(self : CBManager) -> CBManagerAuthorization {
@@ -6623,9 +6627,10 @@ pub fn CBPeripheralManager::is_advertising(self : CBPeripheralManager) -> Bool {
 ///
 /// CBPeripheralManagerAuthorizationStatus
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use CBManagerAuthorization instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corebluetooth/cbperipheralmanager/authorizationstatus()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use CBManagerAuthorization instead.")
 pub fn CBPeripheralManager::authorization_status() -> CBPeripheralManagerAuthorizationStatus {
   (
     @Objc2Runtime.enum_from_i64(
@@ -7400,6 +7405,8 @@ pub fn CBPeripheral::name(self : CBPeripheral) -> String? {
 /// The most recently read RSSI, in decibels.
 ///
 /// Deprecated: Use {@link peripheral:didReadRSSI:error:} instead.
+///
+/// Deprecated on macOS 10.13, iOS 8.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/corebluetooth/cbperipheral/rssi
 pub fn CBPeripheral::rssi(self : CBPeripheral) -> @Foundation.NSNumber? {
@@ -10808,6 +10815,8 @@ pub fn CBCharacteristic::descriptors(
 ///|
 ///      Whether the characteristic is currently broadcasted or not.
 ///
+/// Deprecated on macOS 10.13, iOS 8.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/corebluetooth/cbcharacteristic/isbroadcasted
 pub fn CBCharacteristic::is_broadcasted(self : CBCharacteristic) -> Bool {
   @Objc2Runtime.msg_send_bool(
@@ -12562,9 +12571,10 @@ extern "C" fn cbuuid_UUIDWithCFUUID_(
 ///|
 ///      Creates a CBUUID with a CFUUIDRef.
 ///
-/// Deprecated: macOS 10.13, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corebluetooth/cbuuid/init(cfuuid:)-3h0ry
+#deprecated("Apple SDK: macOS 10.13, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0.")
 pub fn CBUUID::uuid_with_cfuuid(the_uuid : @CoreFoundation.CFUUID) -> CBUUID {
   CBUUID::from_object(
     @Objc2Runtime.nonnull_object(

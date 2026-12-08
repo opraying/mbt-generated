@@ -3981,6 +3981,8 @@ pub impl @Foundation.IsNSObject for MLParameterKey with fn as_nsobject(self) {
 /// MLModelCollectionEntry
 /// Information about a model in a model collection.
 ///
+/// Deprecated in the SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection/entry
 pub struct MLModelCollectionEntry(Object)
 
@@ -4101,6 +4103,8 @@ pub impl @Foundation.IsNSObject for MLModelCollectionEntry with fn as_nsobject(
 /// MLModelCollection
 ///
 /// A collection of models managed as part of Core ML Model Deployment.
+///
+/// Deprecated in the SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection
 pub struct MLModelCollection(Object)
@@ -15322,7 +15326,8 @@ pub fn MLModelDescription::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Set to YES to force computation to be on the CPU only
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn MLPredictionOptions::uses_cpu_only(self : MLPredictionOptions) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -15333,7 +15338,8 @@ pub fn MLPredictionOptions::uses_cpu_only(self : MLPredictionOptions) -> Bool {
 ///|
 /// Set to YES to force computation to be on the CPU only
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn MLPredictionOptions::set_uses_cpu_only(
   self : MLPredictionOptions,
   value : Bool,
@@ -22594,7 +22600,10 @@ pub fn MLParameterKey::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection/entry/modelidentifier
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::model_identifier(
   self : MLModelCollectionEntry,
 ) -> String {
@@ -22607,7 +22616,10 @@ pub fn MLModelCollectionEntry::model_identifier(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection/entry/modelurl
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::model_url(
   self : MLModelCollectionEntry,
 ) -> @Foundation.NSURL {
@@ -22624,7 +22636,10 @@ pub fn MLModelCollectionEntry::model_url(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection/entry/isequal(to:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::is_equal_to_model_collection_entry(
   self : MLModelCollectionEntry,
   entry : MLModelCollectionEntry,
@@ -22637,7 +22652,10 @@ pub fn MLModelCollectionEntry::is_equal_to_model_collection_entry(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22646,7 +22664,10 @@ pub fn MLModelCollectionEntry::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22655,7 +22676,10 @@ pub fn MLModelCollectionEntry::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::alloc() -> MLModelCollectionEntry {
   MLModelCollectionEntry::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22670,7 +22694,10 @@ pub fn MLModelCollectionEntry::alloc() -> MLModelCollectionEntry {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -22682,7 +22709,10 @@ pub fn MLModelCollectionEntry::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -22694,7 +22724,10 @@ pub fn MLModelCollectionEntry::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -22711,7 +22744,10 @@ pub fn MLModelCollectionEntry::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22721,7 +22757,10 @@ pub fn MLModelCollectionEntry::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22731,7 +22770,10 @@ pub fn MLModelCollectionEntry::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22741,7 +22783,10 @@ pub fn MLModelCollectionEntry::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22750,7 +22795,10 @@ pub fn MLModelCollectionEntry::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22759,7 +22807,10 @@ pub fn MLModelCollectionEntry::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22768,7 +22819,10 @@ pub fn MLModelCollectionEntry::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22782,7 +22836,10 @@ pub fn MLModelCollectionEntry::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22796,7 +22853,10 @@ pub fn MLModelCollectionEntry::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22805,7 +22865,10 @@ pub fn MLModelCollectionEntry::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22815,7 +22878,10 @@ pub fn MLModelCollectionEntry::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -22839,7 +22905,10 @@ pub fn MLModelCollectionEntry::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -22851,7 +22920,10 @@ pub fn MLModelCollectionEntry::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22860,7 +22932,10 @@ pub fn MLModelCollectionEntry::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22869,7 +22944,10 @@ pub fn MLModelCollectionEntry::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn[S : @Foundation.ToNSString] MLModelCollectionEntry::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -22889,7 +22967,10 @@ pub fn[S : @Foundation.ToNSString] MLModelCollectionEntry::key_paths_for_values_
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn[S : @Foundation.ToNSString] MLModelCollectionEntry::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -22902,7 +22983,10 @@ pub fn[S : @Foundation.ToNSString] MLModelCollectionEntry::automatically_notifie
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn[S : @Foundation.ToNSString] MLModelCollectionEntry::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -22920,7 +23004,10 @@ pub fn[S : @Foundation.ToNSString] MLModelCollectionEntry::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -22938,7 +23025,10 @@ pub fn MLModelCollectionEntry::class_fallbacks_for_keyed_archiver() -> @Foundati
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollectionEntry::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MLModelCollectionEntry"),
@@ -22949,7 +23039,10 @@ pub fn MLModelCollectionEntry::class_for_keyed_unarchiver() -> Class {
 ///|
 /// The identifier of the model collection you want to access, as configured in the Core ML Model Deployment dashboard.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection/identifier
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::identifier(self : MLModelCollection) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -22962,7 +23055,10 @@ pub fn MLModelCollection::identifier(self : MLModelCollection) -> String {
 ///|
 /// Information about the models downloaded in the collection, or an empty dictionary if the collection has not been downloaded.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection/entries
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::entries(
   self : MLModelCollection,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, MLModelCollectionEntry] {
@@ -22982,7 +23078,10 @@ pub fn MLModelCollection::entries(
 ///|
 /// The identifier for the currently downloaded deployment, corresponding to a recent deployment on the Core ML Model Deployment dashboard.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection/deploymentid
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::deployment_id(self : MLModelCollection) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -23005,7 +23104,10 @@ pub fn MLModelCollection::deployment_id(self : MLModelCollection) -> String {
 ///
 /// Returns: NSProgress for updates during setup and download of the model collection
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection/beginaccessingmodelcollectionwithidentifier:completionhandler:
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn[S : @Foundation.ToNSString] MLModelCollection::begin_accessing_model_collection_with_identifier(
   identifier : S,
   completion_handler : (MLModelCollection?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -23055,7 +23157,10 @@ pub fn[S : @Foundation.ToNSString] MLModelCollection::begin_accessing_model_coll
 /// - `identifier`: The model collection identifier, as managed in Core ML Model Deployment.
 /// - `completionHandler`: The completion handler, invoked with YES on success or NSError on failure.
 ///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection/endaccessing(identifier:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn[S : @Foundation.ToNSString] MLModelCollection::end_accessing_model_collection_with_identifier(
   identifier : S,
   completion_handler : (Bool, @Objc2Runtime.CocoaError?) -> Unit,
@@ -23091,7 +23196,10 @@ pub fn[S : @Foundation.ToNSString] MLModelCollection::end_accessing_model_collec
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23100,7 +23208,10 @@ pub fn MLModelCollection::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23109,7 +23220,10 @@ pub fn MLModelCollection::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::alloc() -> MLModelCollection {
   MLModelCollection::from_object(
     @Objc2Runtime.nonnull_result(
@@ -23124,7 +23238,10 @@ pub fn MLModelCollection::alloc() -> MLModelCollection {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -23136,7 +23253,10 @@ pub fn MLModelCollection::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -23148,7 +23268,10 @@ pub fn MLModelCollection::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -23165,7 +23288,10 @@ pub fn MLModelCollection::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23175,7 +23301,10 @@ pub fn MLModelCollection::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23185,7 +23314,10 @@ pub fn MLModelCollection::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23195,7 +23327,10 @@ pub fn MLModelCollection::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23204,7 +23339,10 @@ pub fn MLModelCollection::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23213,7 +23351,10 @@ pub fn MLModelCollection::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23222,7 +23363,10 @@ pub fn MLModelCollection::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23236,7 +23380,10 @@ pub fn MLModelCollection::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23250,7 +23397,10 @@ pub fn MLModelCollection::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23259,7 +23409,10 @@ pub fn MLModelCollection::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23269,7 +23422,10 @@ pub fn MLModelCollection::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -23293,7 +23449,10 @@ pub fn MLModelCollection::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -23305,7 +23464,10 @@ pub fn MLModelCollection::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23314,7 +23476,10 @@ pub fn MLModelCollection::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23323,7 +23488,10 @@ pub fn MLModelCollection::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn[S : @Foundation.ToNSString] MLModelCollection::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -23343,7 +23511,10 @@ pub fn[S : @Foundation.ToNSString] MLModelCollection::key_paths_for_values_affec
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn[S : @Foundation.ToNSString] MLModelCollection::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -23356,7 +23527,10 @@ pub fn[S : @Foundation.ToNSString] MLModelCollection::automatically_notifies_obs
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn[S : @Foundation.ToNSString] MLModelCollection::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -23374,7 +23548,10 @@ pub fn[S : @Foundation.ToNSString] MLModelCollection::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -23392,7 +23569,10 @@ pub fn MLModelCollection::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.4, iOS 17.4, visionOS 1.0. Use Background Assets or NSURLSession instead.")
 pub fn MLModelCollection::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MLModelCollection"),
@@ -23412,6 +23592,8 @@ pub fn MLModelCollection::class_for_keyed_unarchiver() -> Class {
 /// - `completionHandler`: The completion handler, invoked with a valid MLModelCollection instance on success or NSError on failure.
 ///
 /// Returns: NSProgress for updates during setup and download of the model collection
+///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection/beginaccessingmodelcollectionwithidentifier:completionhandler:
 pub async fn[S : @Foundation.ToNSString] MLModelCollection::begin_accessing_model_collection_with_identifier_async(
@@ -23440,6 +23622,8 @@ pub async fn[S : @Foundation.ToNSString] MLModelCollection::begin_accessing_mode
 /// Parameters:
 /// - `identifier`: The model collection identifier, as managed in Core ML Model Deployment.
 /// - `completionHandler`: The completion handler, invoked with YES on success or NSError on failure.
+///
+/// Deprecated (SDK): macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4, visionOS 1.0. Use Background Assets or NSURLSession instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreml/mlmodelcollection/endaccessing(identifier:)
 pub async fn[S : @Foundation.ToNSString] MLModelCollection::end_accessing_model_collection_with_identifier_async(

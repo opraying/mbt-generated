@@ -8,6 +8,7 @@
 pub struct AVCustomRoutingControllerDelegate(Object)
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::from_object(
   obj : Object,
 ) -> AVCustomRoutingControllerDelegate {
@@ -15,6 +16,7 @@ pub fn AVCustomRoutingControllerDelegate::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::as_object(
   self : AVCustomRoutingControllerDelegate,
 ) -> Object {
@@ -22,6 +24,7 @@ pub fn AVCustomRoutingControllerDelegate::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::adopt(
   p : NullableObject,
 ) -> AVCustomRoutingControllerDelegate? {
@@ -32,6 +35,7 @@ pub fn AVCustomRoutingControllerDelegate::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingControllerDelegate"),
@@ -39,6 +43,7 @@ pub fn AVCustomRoutingControllerDelegate::static_class() -> @Objc2Runtime.Class?
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] AVCustomRoutingControllerDelegate::cast(
   x : S,
 ) -> AVCustomRoutingControllerDelegate? {
@@ -124,6 +129,7 @@ pub extend AVCustomRoutingControllerDelegate with IsAVCustomRoutingControllerDel
 pub struct AVCustomRoutingController(Object)
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::from_object(
   obj : Object,
 ) -> AVCustomRoutingController {
@@ -131,6 +137,7 @@ pub fn AVCustomRoutingController::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::as_object(
   self : AVCustomRoutingController,
 ) -> Object {
@@ -138,6 +145,7 @@ pub fn AVCustomRoutingController::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::as_nsobject(
   self : AVCustomRoutingController,
 ) -> @Foundation.NSObject {
@@ -145,6 +153,7 @@ pub fn AVCustomRoutingController::as_nsobject(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::adopt(
   p : NullableObject,
 ) -> AVCustomRoutingController? {
@@ -155,6 +164,7 @@ pub fn AVCustomRoutingController::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -162,6 +172,7 @@ pub fn AVCustomRoutingController::static_class() -> @Objc2Runtime.Class? {
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] AVCustomRoutingController::cast(
   x : S,
 ) -> AVCustomRoutingController? {
@@ -247,6 +258,7 @@ pub impl @Foundation.IsNSObject for AVCustomRoutingController with fn as_nsobjec
 pub struct AVCustomRoutingPartialIP(Object)
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::from_object(
   obj : Object,
 ) -> AVCustomRoutingPartialIP {
@@ -254,6 +266,7 @@ pub fn AVCustomRoutingPartialIP::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::as_object(
   self : AVCustomRoutingPartialIP,
 ) -> Object {
@@ -261,6 +274,7 @@ pub fn AVCustomRoutingPartialIP::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::as_nsobject(
   self : AVCustomRoutingPartialIP,
 ) -> @Foundation.NSObject {
@@ -268,6 +282,7 @@ pub fn AVCustomRoutingPartialIP::as_nsobject(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::adopt(
   p : NullableObject,
 ) -> AVCustomRoutingPartialIP? {
@@ -278,6 +293,7 @@ pub fn AVCustomRoutingPartialIP::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -285,6 +301,7 @@ pub fn AVCustomRoutingPartialIP::static_class() -> @Objc2Runtime.Class? {
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] AVCustomRoutingPartialIP::cast(
   x : S,
 ) -> AVCustomRoutingPartialIP? {
@@ -371,16 +388,19 @@ pub impl @Foundation.IsNSObject for AVCustomRoutingPartialIP with fn as_nsobject
 pub struct AVCustomRoutingEvent(Object)
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::from_object(obj : Object) -> AVCustomRoutingEvent {
   AVCustomRoutingEvent(obj)
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::as_object(self : AVCustomRoutingEvent) -> Object {
   self.0
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::as_nsobject(
   self : AVCustomRoutingEvent,
 ) -> @Foundation.NSObject {
@@ -388,6 +408,7 @@ pub fn AVCustomRoutingEvent::as_nsobject(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::adopt(p : NullableObject) -> AVCustomRoutingEvent? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -396,11 +417,13 @@ pub fn AVCustomRoutingEvent::adopt(p : NullableObject) -> AVCustomRoutingEvent? 
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"AVCustomRoutingEvent"))
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] AVCustomRoutingEvent::cast(
   x : S,
 ) -> AVCustomRoutingEvent? {
@@ -491,6 +514,7 @@ pub impl @Foundation.IsNSObject for AVCustomRoutingEvent with fn as_nsobject(
 pub struct AVCustomRoutingActionItem(Object)
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::from_object(
   obj : Object,
 ) -> AVCustomRoutingActionItem {
@@ -498,6 +522,7 @@ pub fn AVCustomRoutingActionItem::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::as_object(
   self : AVCustomRoutingActionItem,
 ) -> Object {
@@ -505,6 +530,7 @@ pub fn AVCustomRoutingActionItem::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::as_nsobject(
   self : AVCustomRoutingActionItem,
 ) -> @Foundation.NSObject {
@@ -512,6 +538,7 @@ pub fn AVCustomRoutingActionItem::as_nsobject(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::adopt(
   p : NullableObject,
 ) -> AVCustomRoutingActionItem? {
@@ -522,6 +549,7 @@ pub fn AVCustomRoutingActionItem::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -529,6 +557,7 @@ pub fn AVCustomRoutingActionItem::static_class() -> @Objc2Runtime.Class? {
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] AVCustomRoutingActionItem::cast(
   x : S,
 ) -> AVCustomRoutingActionItem? {
@@ -619,16 +648,19 @@ pub impl @Foundation.IsNSObject for AVCustomRoutingActionItem with fn as_nsobjec
 pub struct AVCustomDeviceRoute(Object)
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::from_object(obj : Object) -> AVCustomDeviceRoute {
   AVCustomDeviceRoute(obj)
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::as_object(self : AVCustomDeviceRoute) -> Object {
   self.0
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::as_nsobject(
   self : AVCustomDeviceRoute,
 ) -> @Foundation.NSObject {
@@ -636,6 +668,7 @@ pub fn AVCustomDeviceRoute::as_nsobject(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::adopt(p : NullableObject) -> AVCustomDeviceRoute? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -644,11 +677,13 @@ pub fn AVCustomDeviceRoute::adopt(p : NullableObject) -> AVCustomDeviceRoute? {
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"AVCustomDeviceRoute"))
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] AVCustomDeviceRoute::cast(
   x : S,
 ) -> AVCustomDeviceRoute? {
@@ -736,6 +771,7 @@ pub impl @Foundation.IsNSObject for AVCustomDeviceRoute with fn as_nsobject(
 pub struct AVRoutingPlaybackArbiter(Object)
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::from_object(
   obj : Object,
 ) -> AVRoutingPlaybackArbiter {
@@ -743,6 +779,7 @@ pub fn AVRoutingPlaybackArbiter::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::as_object(
   self : AVRoutingPlaybackArbiter,
 ) -> Object {
@@ -750,6 +787,7 @@ pub fn AVRoutingPlaybackArbiter::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::as_nsobject(
   self : AVRoutingPlaybackArbiter,
 ) -> @Foundation.NSObject {
@@ -757,6 +795,7 @@ pub fn AVRoutingPlaybackArbiter::as_nsobject(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::adopt(
   p : NullableObject,
 ) -> AVRoutingPlaybackArbiter? {
@@ -767,6 +806,7 @@ pub fn AVRoutingPlaybackArbiter::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(
     @Objc2Runtime.class_get(b"AVRoutingPlaybackArbiter"),
@@ -774,6 +814,7 @@ pub fn AVRoutingPlaybackArbiter::static_class() -> @Objc2Runtime.Class? {
 }
 
 ///|
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] AVRoutingPlaybackArbiter::cast(
   x : S,
 ) -> AVRoutingPlaybackArbiter? {
@@ -866,6 +907,7 @@ pub impl @Foundation.IsNSObject for AVRoutingPlaybackArbiter with fn as_nsobject
 /// <doc://com.apple.documentation/documentation/objectivec/no>, otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontrollerdelegate/customroutingcontroller(_:handle:completionhandler:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_handle_event(
   self : AVCustomRoutingControllerDelegate,
   controller : AVCustomRoutingController,
@@ -883,6 +925,7 @@ pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_handle_event
 ///|
 /// Raw form of `custom_routing_controller_handle_event_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_handle_event_raw(
   self : AVCustomRoutingControllerDelegate,
   controller : AVCustomRoutingController,
@@ -911,6 +954,7 @@ pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_handle_event
 ///   - event: An event that times out.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontrollerdelegate/customroutingcontroller(_:eventdidtimeout:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_event_did_time_out(
   self : AVCustomRoutingControllerDelegate,
   controller : AVCustomRoutingController,
@@ -933,6 +977,7 @@ pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_event_did_ti
 ///   - customActionItem: The selected action item.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontrollerdelegate/customroutingcontroller(_:didselect:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_did_select_item(
   self : AVCustomRoutingControllerDelegate,
   controller : AVCustomRoutingController,
@@ -962,6 +1007,7 @@ pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_did_select_i
 /// <doc://com.apple.documentation/documentation/objectivec/no>, otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontrollerdelegate/customroutingcontroller(_:handle:completionhandler:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub async fn AVCustomRoutingControllerDelegate::custom_routing_controller_handle_event_async(
   self : AVCustomRoutingControllerDelegate,
   controller : AVCustomRoutingController,
@@ -984,6 +1030,7 @@ pub async fn AVCustomRoutingControllerDelegate::custom_routing_controller_handle
 /// Create an anonymous `NSObject` conforming to `AVCustomRoutingControllerDelegate` configured with
 /// `AVCustomRoutingControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
 /// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> AVCustomRoutingControllerDelegate {
@@ -1006,6 +1053,7 @@ pub fn AVCustomRoutingControllerDelegate::implement(
 /// Implement `-customRoutingController:handleEvent:completionHandler:` (protocol `AVCustomRoutingControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::on_handle_event(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -1041,6 +1089,7 @@ pub fn AVCustomRoutingControllerDelegate::on_handle_event(
 /// Implement `-customRoutingController:eventDidTimeOut:` (protocol `AVCustomRoutingControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::on_event_did_time_out(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -1074,6 +1123,7 @@ pub fn AVCustomRoutingControllerDelegate::on_event_did_time_out(
 /// Implement `-customRoutingController:didSelectItem:` (protocol `AVCustomRoutingControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingControllerDelegate::on_did_select_item(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -1107,6 +1157,7 @@ pub fn AVCustomRoutingControllerDelegate::on_did_select_item(
 ///   - route: The route to invalidate authorization for.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontroller/invalidateauthorization(for:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::invalidate_authorization_for_route(
   self : AVCustomRoutingController,
   route : AVCustomDeviceRoute,
@@ -1132,6 +1183,7 @@ pub fn AVCustomRoutingController::invalidate_authorization_for_route(
 ///   - route: A route to change the active state for.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontroller/setactive(_:for:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::set_active(
   self : AVCustomRoutingController,
   active : Bool,
@@ -1157,6 +1209,7 @@ pub fn AVCustomRoutingController::set_active(
 /// <doc://com.apple.documentation/documentation/objectivec/no>.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontroller/isrouteactive(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::is_route_active(
   self : AVCustomRoutingController,
   route : AVCustomDeviceRoute,
@@ -1172,6 +1225,7 @@ pub fn AVCustomRoutingController::is_route_active(
 /// A delegate object for a routing controller.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontroller/delegate
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::delegate(
   self : AVCustomRoutingController,
 ) -> AVCustomRoutingControllerDelegate? {
@@ -1190,6 +1244,7 @@ pub fn AVCustomRoutingController::delegate(
 /// A delegate object for a routing controller.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontroller/delegate
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::set_delegate(
   self : AVCustomRoutingController,
   value : AVCustomRoutingControllerDelegate?,
@@ -1216,6 +1271,7 @@ pub fn AVCustomRoutingController::set_delegate(
 /// ``AVCustomRoutingController/setActive:forRoute:``.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontroller/authorizedroutes
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::authorized_routes(
   self : AVCustomRoutingController,
 ) -> @Foundation.NSArrayOf[AVCustomDeviceRoute] {
@@ -1236,6 +1292,7 @@ pub fn AVCustomRoutingController::authorized_routes(
 /// An array of route addresses known to be on the local network.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontroller/knownrouteips
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::known_route_ips(
   self : AVCustomRoutingController,
 ) -> @Foundation.NSArrayOf[AVCustomRoutingPartialIP] {
@@ -1256,6 +1313,7 @@ pub fn AVCustomRoutingController::known_route_ips(
 /// An array of route addresses known to be on the local network.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontroller/knownrouteips
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::set_known_route_ips(
   self : AVCustomRoutingController,
   value : @Foundation.NSArrayOf[AVCustomRoutingPartialIP],
@@ -1272,6 +1330,7 @@ pub fn AVCustomRoutingController::set_known_route_ips(
 /// An array of custom action items to add to a route picker.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontroller/customactionitems
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::custom_action_items(
   self : AVCustomRoutingController,
 ) -> @Foundation.NSArrayOf[AVCustomRoutingActionItem] {
@@ -1292,6 +1351,7 @@ pub fn AVCustomRoutingController::custom_action_items(
 /// An array of custom action items to add to a route picker.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontroller/customactionitems
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::set_custom_action_items(
   self : AVCustomRoutingController,
   value : @Foundation.NSArrayOf[AVCustomRoutingActionItem],
@@ -1306,6 +1366,7 @@ pub fn AVCustomRoutingController::set_custom_action_items(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1315,6 +1376,7 @@ pub fn AVCustomRoutingController::load() -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1324,6 +1386,7 @@ pub fn AVCustomRoutingController::initialize() -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::init(
   self : AVCustomRoutingController,
 ) -> AVCustomRoutingController {
@@ -1341,6 +1404,7 @@ pub fn AVCustomRoutingController::init(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::new() -> AVCustomRoutingController {
   AVCustomRoutingController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -1356,6 +1420,7 @@ pub fn AVCustomRoutingController::new() -> AVCustomRoutingController {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::alloc() -> AVCustomRoutingController {
   AVCustomRoutingController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -1371,6 +1436,7 @@ pub fn AVCustomRoutingController::alloc() -> AVCustomRoutingController {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -1383,6 +1449,7 @@ pub fn AVCustomRoutingController::instances_respond_to_selector(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -1395,6 +1462,7 @@ pub fn AVCustomRoutingController::conforms_to_protocol(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -1412,6 +1480,7 @@ pub fn AVCustomRoutingController::instance_method_signature_for_selector(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1422,6 +1491,7 @@ pub fn AVCustomRoutingController::is_subclass_of_class(a_class : Class) -> Bool 
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1432,6 +1502,7 @@ pub fn AVCustomRoutingController::resolve_class_method(sel : Sel) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1442,6 +1513,7 @@ pub fn AVCustomRoutingController::resolve_instance_method(sel : Sel) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1451,6 +1523,7 @@ pub fn AVCustomRoutingController::hash() -> UInt64 {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1460,6 +1533,7 @@ pub fn AVCustomRoutingController::superclass() -> Class {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1469,6 +1543,7 @@ pub fn AVCustomRoutingController::class() -> Class {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -1483,6 +1558,7 @@ pub fn AVCustomRoutingController::description() -> String? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -1497,6 +1573,7 @@ pub fn AVCustomRoutingController::debug_description() -> String? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1506,6 +1583,7 @@ pub fn AVCustomRoutingController::version() -> Int64 {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1516,6 +1594,7 @@ pub fn AVCustomRoutingController::set_version(a_version : Int64) -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -1540,6 +1619,7 @@ pub fn AVCustomRoutingController::cancel_previous_perform_requests_with_target_s
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -1552,6 +1632,7 @@ pub fn AVCustomRoutingController::cancel_previous_perform_requests_with_target(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1561,6 +1642,7 @@ pub fn AVCustomRoutingController::access_instance_variables_directly() -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1570,6 +1652,7 @@ pub fn AVCustomRoutingController::use_stored_accessor() -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -1590,6 +1673,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingController::key_paths_for_valu
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -1603,6 +1687,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingController::automatically_noti
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -1621,6 +1706,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingController::set_keys(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -1639,6 +1725,7 @@ pub fn AVCustomRoutingController::class_fallbacks_for_keyed_archiver() -> @Found
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingController"),
@@ -1659,6 +1746,7 @@ pub fn AVCustomRoutingController::class_for_keyed_unarchiver() -> Class {
 /// ```
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingpartialip/address
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::address(
   self : AVCustomRoutingPartialIP,
 ) -> @Foundation.NSData {
@@ -1687,6 +1775,7 @@ pub fn AVCustomRoutingPartialIP::address(
 /// ```
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingpartialip/mask
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::mask(
   self : AVCustomRoutingPartialIP,
 ) -> @Foundation.NSData {
@@ -1709,6 +1798,7 @@ pub fn AVCustomRoutingPartialIP::mask(
 ///    - mask: The address mask.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingpartialip/init(address:mask:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::init_with_address(
   self : AVCustomRoutingPartialIP,
   address : @Foundation.NSData,
@@ -1730,6 +1820,7 @@ pub fn AVCustomRoutingPartialIP::init_with_address(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1739,6 +1830,7 @@ pub fn AVCustomRoutingPartialIP::load() -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1748,6 +1840,7 @@ pub fn AVCustomRoutingPartialIP::initialize() -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::alloc() -> AVCustomRoutingPartialIP {
   AVCustomRoutingPartialIP::from_object(
     @Objc2Runtime.nonnull_result(
@@ -1763,6 +1856,7 @@ pub fn AVCustomRoutingPartialIP::alloc() -> AVCustomRoutingPartialIP {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -1775,6 +1869,7 @@ pub fn AVCustomRoutingPartialIP::instances_respond_to_selector(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -1787,6 +1882,7 @@ pub fn AVCustomRoutingPartialIP::conforms_to_protocol(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -1804,6 +1900,7 @@ pub fn AVCustomRoutingPartialIP::instance_method_signature_for_selector(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1814,6 +1911,7 @@ pub fn AVCustomRoutingPartialIP::is_subclass_of_class(a_class : Class) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1824,6 +1922,7 @@ pub fn AVCustomRoutingPartialIP::resolve_class_method(sel : Sel) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1834,6 +1933,7 @@ pub fn AVCustomRoutingPartialIP::resolve_instance_method(sel : Sel) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1843,6 +1943,7 @@ pub fn AVCustomRoutingPartialIP::hash() -> UInt64 {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1852,6 +1953,7 @@ pub fn AVCustomRoutingPartialIP::superclass() -> Class {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1861,6 +1963,7 @@ pub fn AVCustomRoutingPartialIP::class() -> Class {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -1875,6 +1978,7 @@ pub fn AVCustomRoutingPartialIP::description() -> String? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -1889,6 +1993,7 @@ pub fn AVCustomRoutingPartialIP::debug_description() -> String? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1898,6 +2003,7 @@ pub fn AVCustomRoutingPartialIP::version() -> Int64 {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1908,6 +2014,7 @@ pub fn AVCustomRoutingPartialIP::set_version(a_version : Int64) -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -1932,6 +2039,7 @@ pub fn AVCustomRoutingPartialIP::cancel_previous_perform_requests_with_target_se
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -1944,6 +2052,7 @@ pub fn AVCustomRoutingPartialIP::cancel_previous_perform_requests_with_target(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1953,6 +2062,7 @@ pub fn AVCustomRoutingPartialIP::access_instance_variables_directly() -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -1962,6 +2072,7 @@ pub fn AVCustomRoutingPartialIP::use_stored_accessor() -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingPartialIP::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -1982,6 +2093,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingPartialIP::key_paths_for_value
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingPartialIP::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -1995,6 +2107,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingPartialIP::automatically_notif
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingPartialIP::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -2013,6 +2126,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingPartialIP::set_keys(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -2031,6 +2145,7 @@ pub fn AVCustomRoutingPartialIP::class_fallbacks_for_keyed_archiver() -> @Founda
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingPartialIP"),
@@ -2042,6 +2157,7 @@ pub fn AVCustomRoutingPartialIP::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `AVCustomRoutingPartialIP::alloc()` then `AVCustomRoutingPartialIP::init_with_address_mask`.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingPartialIP::new_with_address(
   address : @Foundation.NSData,
   mask~ : @Foundation.NSData,
@@ -2058,6 +2174,7 @@ pub fn AVCustomRoutingPartialIP::new_with_address(
 /// route.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingevent/reason
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::reason(
   self : AVCustomRoutingEvent,
 ) -> AVCustomRoutingEventReason {
@@ -2074,6 +2191,7 @@ pub fn AVCustomRoutingEvent::reason(
 /// A route for the event.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingevent/route
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::route(
   self : AVCustomRoutingEvent,
 ) -> AVCustomDeviceRoute {
@@ -2091,6 +2209,7 @@ pub fn AVCustomRoutingEvent::route(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2100,6 +2219,7 @@ pub fn AVCustomRoutingEvent::load() -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2109,6 +2229,7 @@ pub fn AVCustomRoutingEvent::initialize() -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::init(
   self : AVCustomRoutingEvent,
 ) -> AVCustomRoutingEvent {
@@ -2126,6 +2247,7 @@ pub fn AVCustomRoutingEvent::init(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::new() -> AVCustomRoutingEvent {
   AVCustomRoutingEvent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2141,6 +2263,7 @@ pub fn AVCustomRoutingEvent::new() -> AVCustomRoutingEvent {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::alloc() -> AVCustomRoutingEvent {
   AVCustomRoutingEvent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2156,6 +2279,7 @@ pub fn AVCustomRoutingEvent::alloc() -> AVCustomRoutingEvent {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -2168,6 +2292,7 @@ pub fn AVCustomRoutingEvent::instances_respond_to_selector(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -2180,6 +2305,7 @@ pub fn AVCustomRoutingEvent::conforms_to_protocol(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -2197,6 +2323,7 @@ pub fn AVCustomRoutingEvent::instance_method_signature_for_selector(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2207,6 +2334,7 @@ pub fn AVCustomRoutingEvent::is_subclass_of_class(a_class : Class) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2217,6 +2345,7 @@ pub fn AVCustomRoutingEvent::resolve_class_method(sel : Sel) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2227,6 +2356,7 @@ pub fn AVCustomRoutingEvent::resolve_instance_method(sel : Sel) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2236,6 +2366,7 @@ pub fn AVCustomRoutingEvent::hash() -> UInt64 {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2245,6 +2376,7 @@ pub fn AVCustomRoutingEvent::superclass() -> Class {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2254,6 +2386,7 @@ pub fn AVCustomRoutingEvent::class() -> Class {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2268,6 +2401,7 @@ pub fn AVCustomRoutingEvent::description() -> String? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2282,6 +2416,7 @@ pub fn AVCustomRoutingEvent::debug_description() -> String? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2291,6 +2426,7 @@ pub fn AVCustomRoutingEvent::version() -> Int64 {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2301,6 +2437,7 @@ pub fn AVCustomRoutingEvent::set_version(a_version : Int64) -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -2325,6 +2462,7 @@ pub fn AVCustomRoutingEvent::cancel_previous_perform_requests_with_target_select
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -2337,6 +2475,7 @@ pub fn AVCustomRoutingEvent::cancel_previous_perform_requests_with_target(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2346,6 +2485,7 @@ pub fn AVCustomRoutingEvent::access_instance_variables_directly() -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2355,6 +2495,7 @@ pub fn AVCustomRoutingEvent::use_stored_accessor() -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingEvent::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -2375,6 +2516,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingEvent::key_paths_for_values_af
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingEvent::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -2388,6 +2530,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingEvent::automatically_notifies_
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingEvent::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -2406,6 +2549,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingEvent::set_keys(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -2424,6 +2568,7 @@ pub fn AVCustomRoutingEvent::class_fallbacks_for_keyed_archiver() -> @Foundation
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEvent::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingEvent"),
@@ -2438,6 +2583,7 @@ pub fn AVCustomRoutingEvent::class_for_keyed_unarchiver() -> Class {
 /// file.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingactionitem/type
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::type_(
   self : AVCustomRoutingActionItem,
 ) -> @UniformTypeIdentifiers.UTType {
@@ -2460,6 +2606,7 @@ pub fn AVCustomRoutingActionItem::type_(
 /// file.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingactionitem/type
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::set_type(
   self : AVCustomRoutingActionItem,
   value : @UniformTypeIdentifiers.UTType,
@@ -2477,6 +2624,7 @@ pub fn AVCustomRoutingActionItem::set_type(
 /// Use this value to dynamically override the title of the custom item.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingactionitem/overridetitle
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::override_title(
   self : AVCustomRoutingActionItem,
 ) -> String? {
@@ -2493,6 +2641,7 @@ pub fn AVCustomRoutingActionItem::override_title(
 /// Use this value to dynamically override the title of the custom item.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingactionitem/overridetitle
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::set_override_title(
   self : AVCustomRoutingActionItem,
   value : @Foundation.NSString?,
@@ -2511,6 +2660,7 @@ pub fn AVCustomRoutingActionItem::set_override_title(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2520,6 +2670,7 @@ pub fn AVCustomRoutingActionItem::load() -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2529,6 +2680,7 @@ pub fn AVCustomRoutingActionItem::initialize() -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::init(
   self : AVCustomRoutingActionItem,
 ) -> AVCustomRoutingActionItem {
@@ -2546,6 +2698,7 @@ pub fn AVCustomRoutingActionItem::init(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::new() -> AVCustomRoutingActionItem {
   AVCustomRoutingActionItem::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2561,6 +2714,7 @@ pub fn AVCustomRoutingActionItem::new() -> AVCustomRoutingActionItem {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::alloc() -> AVCustomRoutingActionItem {
   AVCustomRoutingActionItem::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2576,6 +2730,7 @@ pub fn AVCustomRoutingActionItem::alloc() -> AVCustomRoutingActionItem {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -2588,6 +2743,7 @@ pub fn AVCustomRoutingActionItem::instances_respond_to_selector(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -2600,6 +2756,7 @@ pub fn AVCustomRoutingActionItem::conforms_to_protocol(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -2617,6 +2774,7 @@ pub fn AVCustomRoutingActionItem::instance_method_signature_for_selector(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2627,6 +2785,7 @@ pub fn AVCustomRoutingActionItem::is_subclass_of_class(a_class : Class) -> Bool 
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2637,6 +2796,7 @@ pub fn AVCustomRoutingActionItem::resolve_class_method(sel : Sel) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2647,6 +2807,7 @@ pub fn AVCustomRoutingActionItem::resolve_instance_method(sel : Sel) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2656,6 +2817,7 @@ pub fn AVCustomRoutingActionItem::hash() -> UInt64 {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2665,6 +2827,7 @@ pub fn AVCustomRoutingActionItem::superclass() -> Class {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2674,6 +2837,7 @@ pub fn AVCustomRoutingActionItem::class() -> Class {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2688,6 +2852,7 @@ pub fn AVCustomRoutingActionItem::description() -> String? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2702,6 +2867,7 @@ pub fn AVCustomRoutingActionItem::debug_description() -> String? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2711,6 +2877,7 @@ pub fn AVCustomRoutingActionItem::version() -> Int64 {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2721,6 +2888,7 @@ pub fn AVCustomRoutingActionItem::set_version(a_version : Int64) -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -2745,6 +2913,7 @@ pub fn AVCustomRoutingActionItem::cancel_previous_perform_requests_with_target_s
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -2757,6 +2926,7 @@ pub fn AVCustomRoutingActionItem::cancel_previous_perform_requests_with_target(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2766,6 +2936,7 @@ pub fn AVCustomRoutingActionItem::access_instance_variables_directly() -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2775,6 +2946,7 @@ pub fn AVCustomRoutingActionItem::use_stored_accessor() -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingActionItem::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -2795,6 +2967,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingActionItem::key_paths_for_valu
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingActionItem::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -2808,6 +2981,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingActionItem::automatically_noti
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomRoutingActionItem::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -2826,6 +3000,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomRoutingActionItem::set_keys(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -2844,6 +3019,7 @@ pub fn AVCustomRoutingActionItem::class_fallbacks_for_keyed_archiver() -> @Found
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingActionItem::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomRoutingActionItem"),
@@ -2855,6 +3031,7 @@ pub fn AVCustomRoutingActionItem::class_for_keyed_unarchiver() -> Class {
 /// A local or remote endpoint to connect to.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomdeviceroute/networkendpoint
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::network_endpoint(
   self : AVCustomDeviceRoute,
 ) -> @Foundation.NSObject? {
@@ -2873,6 +3050,7 @@ pub fn AVCustomDeviceRoute::network_endpoint(
 /// An identifier to use to establish a connection to a Bluetooth device.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomdeviceroute/bluetoothidentifier
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::bluetooth_identifier(
   self : AVCustomDeviceRoute,
 ) -> @Foundation.NSUUID? {
@@ -2889,6 +3067,7 @@ pub fn AVCustomDeviceRoute::bluetooth_identifier(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -2898,6 +3077,7 @@ pub fn AVCustomDeviceRoute::load() -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -2907,6 +3087,7 @@ pub fn AVCustomDeviceRoute::initialize() -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::init(
   self : AVCustomDeviceRoute,
 ) -> AVCustomDeviceRoute {
@@ -2924,6 +3105,7 @@ pub fn AVCustomDeviceRoute::init(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::new() -> AVCustomDeviceRoute {
   AVCustomDeviceRoute::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2939,6 +3121,7 @@ pub fn AVCustomDeviceRoute::new() -> AVCustomDeviceRoute {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::alloc() -> AVCustomDeviceRoute {
   AVCustomDeviceRoute::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2954,6 +3137,7 @@ pub fn AVCustomDeviceRoute::alloc() -> AVCustomDeviceRoute {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -2966,6 +3150,7 @@ pub fn AVCustomDeviceRoute::instances_respond_to_selector(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -2978,6 +3163,7 @@ pub fn AVCustomDeviceRoute::conforms_to_protocol(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -2995,6 +3181,7 @@ pub fn AVCustomDeviceRoute::instance_method_signature_for_selector(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -3005,6 +3192,7 @@ pub fn AVCustomDeviceRoute::is_subclass_of_class(a_class : Class) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -3015,6 +3203,7 @@ pub fn AVCustomDeviceRoute::resolve_class_method(sel : Sel) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -3025,6 +3214,7 @@ pub fn AVCustomDeviceRoute::resolve_instance_method(sel : Sel) -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -3034,6 +3224,7 @@ pub fn AVCustomDeviceRoute::hash() -> UInt64 {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -3043,6 +3234,7 @@ pub fn AVCustomDeviceRoute::superclass() -> Class {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -3052,6 +3244,7 @@ pub fn AVCustomDeviceRoute::class() -> Class {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3066,6 +3259,7 @@ pub fn AVCustomDeviceRoute::description() -> String? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3080,6 +3274,7 @@ pub fn AVCustomDeviceRoute::debug_description() -> String? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -3089,6 +3284,7 @@ pub fn AVCustomDeviceRoute::version() -> Int64 {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -3099,6 +3295,7 @@ pub fn AVCustomDeviceRoute::set_version(a_version : Int64) -> Unit {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -3123,6 +3320,7 @@ pub fn AVCustomDeviceRoute::cancel_previous_perform_requests_with_target_selecto
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -3135,6 +3333,7 @@ pub fn AVCustomDeviceRoute::cancel_previous_perform_requests_with_target(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -3144,6 +3343,7 @@ pub fn AVCustomDeviceRoute::access_instance_variables_directly() -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -3153,6 +3353,7 @@ pub fn AVCustomDeviceRoute::use_stored_accessor() -> Bool {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomDeviceRoute::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -3173,6 +3374,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomDeviceRoute::key_paths_for_values_aff
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomDeviceRoute::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -3186,6 +3388,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomDeviceRoute::automatically_notifies_o
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVCustomDeviceRoute::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -3204,6 +3407,7 @@ pub fn[S : @Foundation.ToNSString] AVCustomDeviceRoute::set_keys(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -3222,6 +3426,7 @@ pub fn AVCustomDeviceRoute::class_fallbacks_for_keyed_archiver() -> @Foundation.
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomDeviceRoute::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCustomDeviceRoute"),
@@ -3235,6 +3440,7 @@ pub fn AVCustomDeviceRoute::class_for_keyed_unarchiver() -> Class {
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avroutingplaybackarbiter/shared()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::shared_routing_playback_arbiter() -> AVRoutingPlaybackArbiter raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "AVRoutingPlaybackArbiter::shared_routing_playback_arbiter", 0, 260000, 260000,
@@ -3262,6 +3468,7 @@ pub fn AVRoutingPlaybackArbiter::shared_routing_playback_arbiter() -> AVRoutingP
 /// Since: iOS 27.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avroutingplaybackarbiter/preferredparticipantfornonmixableaudioroutes
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::preferred_participant_for_non_mixable_audio_routes(
   self : AVRoutingPlaybackArbiter,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
@@ -3292,6 +3499,7 @@ pub fn AVRoutingPlaybackArbiter::preferred_participant_for_non_mixable_audio_rou
 /// Since: iOS 27.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avroutingplaybackarbiter/preferredparticipantfornonmixableaudioroutes
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::set_preferred_participant_for_non_mixable_audio_routes(
   self : AVRoutingPlaybackArbiter,
   value : @Foundation.NSObject?,
@@ -3324,6 +3532,7 @@ pub fn AVRoutingPlaybackArbiter::set_preferred_participant_for_non_mixable_audio
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avroutingplaybackarbiter/preferredparticipantforexternalplayback
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::preferred_participant_for_external_playback(
   self : AVRoutingPlaybackArbiter,
 ) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
@@ -3352,6 +3561,7 @@ pub fn AVRoutingPlaybackArbiter::preferred_participant_for_external_playback(
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avroutingplaybackarbiter/preferredparticipantforexternalplayback
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::set_preferred_participant_for_external_playback(
   self : AVRoutingPlaybackArbiter,
   value : @Foundation.NSObject?,
@@ -3376,6 +3586,7 @@ pub fn AVRoutingPlaybackArbiter::set_preferred_participant_for_external_playback
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::load() -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "AVRoutingPlaybackArbiter::load", 0, 260000, 260000, 0, 0, 260000,
@@ -3390,6 +3601,7 @@ pub fn AVRoutingPlaybackArbiter::load() -> Unit raise @Objc2Runtime.CocoaError {
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::initialize() -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "AVRoutingPlaybackArbiter::initialize", 0, 260000, 260000, 0, 0, 260000,
@@ -3404,6 +3616,7 @@ pub fn AVRoutingPlaybackArbiter::initialize() -> Unit raise @Objc2Runtime.CocoaE
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::alloc() -> AVRoutingPlaybackArbiter raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "AVRoutingPlaybackArbiter::alloc", 0, 260000, 260000, 0, 0, 260000,
@@ -3424,6 +3637,7 @@ pub fn AVRoutingPlaybackArbiter::alloc() -> AVRoutingPlaybackArbiter raise @Objc
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -3442,6 +3656,7 @@ pub fn AVRoutingPlaybackArbiter::instances_respond_to_selector(
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -3459,6 +3674,7 @@ pub fn AVRoutingPlaybackArbiter::conforms_to_protocol(
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
@@ -3482,6 +3698,7 @@ pub fn AVRoutingPlaybackArbiter::instance_method_signature_for_selector(
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::is_subclass_of_class(
   a_class : Class,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -3499,6 +3716,7 @@ pub fn AVRoutingPlaybackArbiter::is_subclass_of_class(
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::resolve_class_method(
   sel : Sel,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -3516,6 +3734,7 @@ pub fn AVRoutingPlaybackArbiter::resolve_class_method(
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::resolve_instance_method(
   sel : Sel,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -3534,6 +3753,7 @@ pub fn AVRoutingPlaybackArbiter::resolve_instance_method(
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "AVRoutingPlaybackArbiter::hash", 0, 260000, 260000, 0, 0, 260000,
@@ -3548,6 +3768,7 @@ pub fn AVRoutingPlaybackArbiter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::superclass() -> Class raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "AVRoutingPlaybackArbiter::superclass", 0, 260000, 260000, 0, 0, 260000,
@@ -3562,6 +3783,7 @@ pub fn AVRoutingPlaybackArbiter::superclass() -> Class raise @Objc2Runtime.Cocoa
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::class() -> Class raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "AVRoutingPlaybackArbiter::class", 0, 260000, 260000, 0, 0, 260000,
@@ -3576,6 +3798,7 @@ pub fn AVRoutingPlaybackArbiter::class() -> Class raise @Objc2Runtime.CocoaError
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
     @Objc2Runtime.require_os(
@@ -3597,6 +3820,7 @@ pub fn AVRoutingPlaybackArbiter::description() -> String? raise @Objc2Runtime.Co
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
     @Objc2Runtime.require_os(
@@ -3618,6 +3842,7 @@ pub fn AVRoutingPlaybackArbiter::debug_description() -> String? raise @Objc2Runt
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::version() -> Int64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "AVRoutingPlaybackArbiter::version", 0, 260000, 260000, 0, 0, 260000,
@@ -3632,6 +3857,7 @@ pub fn AVRoutingPlaybackArbiter::version() -> Int64 raise @Objc2Runtime.CocoaErr
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::set_version(
   a_version : Int64,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -3649,6 +3875,7 @@ pub fn AVRoutingPlaybackArbiter::set_version(
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -3679,6 +3906,7 @@ pub fn AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target_se
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -3697,6 +3925,7 @@ pub fn AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target(
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "AVRoutingPlaybackArbiter::access_instance_variables_directly", 0, 260000, 260000,
@@ -3712,6 +3941,7 @@ pub fn AVRoutingPlaybackArbiter::access_instance_variables_directly() -> Bool ra
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "AVRoutingPlaybackArbiter::use_stored_accessor", 0, 260000, 260000, 0, 0, 260000,
@@ -3726,6 +3956,7 @@ pub fn AVRoutingPlaybackArbiter::use_stored_accessor() -> Bool raise @Objc2Runti
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVRoutingPlaybackArbiter::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
@@ -3754,6 +3985,7 @@ pub fn[S : @Foundation.ToNSString] AVRoutingPlaybackArbiter::key_paths_for_value
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVRoutingPlaybackArbiter::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -3773,6 +4005,7 @@ pub fn[S : @Foundation.ToNSString] AVRoutingPlaybackArbiter::automatically_notif
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn[S : @Foundation.ToNSString] AVRoutingPlaybackArbiter::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -3797,6 +4030,7 @@ pub fn[S : @Foundation.ToNSString] AVRoutingPlaybackArbiter::set_keys(
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] raise @Objc2Runtime.CocoaError {
@@ -3823,6 +4057,7 @@ pub fn AVRoutingPlaybackArbiter::class_fallbacks_for_keyed_archiver() -> @Founda
 /// Since: iOS 26.0, tvOS 26.0 (floor iOS 17.0, tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_os(
     "AVRoutingPlaybackArbiter::class_for_keyed_unarchiver", 0, 260000, 260000, 0,
@@ -3890,6 +4125,7 @@ pub extend AVCustomRoutingEventReason with @Objc2Runtime.CEnum::{
 /// A value that indicates that a user selects a route in the picker.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingeventreason/activate
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEventReason::activate() -> AVCustomRoutingEventReason {
   AVCustomRoutingEventReason(AVCustomRoutingEventReasonActivate)
 }
@@ -3902,6 +4138,7 @@ pub const AVCustomRoutingEventReasonActivate : Int64 = 0L
 /// A value that indicates that a user deselects a route in the picker.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingeventreason/deactivate
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEventReason::deactivate() -> AVCustomRoutingEventReason {
   AVCustomRoutingEventReason(AVCustomRoutingEventReasonDeactivate)
 }
@@ -3914,6 +4151,7 @@ pub const AVCustomRoutingEventReasonDeactivate : Int64 = 1L
 /// A value that indicates to reactivate a route a user authorized previously.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingeventreason/reactivate
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVCustomRoutingEventReason::reactivate() -> AVCustomRoutingEventReason {
   AVCustomRoutingEventReason(AVCustomRoutingEventReasonReactivate)
 }
@@ -3926,6 +4164,7 @@ pub const AVCustomRoutingEventReasonReactivate : Int64 = 2L
 /// A notification the system posts when the list of authorized routes changes.
 ///
 /// Docs: https://developer.apple.com/documentation/avrouting/avcustomroutingcontroller/authorizedroutesdidchange
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn av_custom_routing_controller_authorized_routes_did_change_notification() -> String? {
   @Foundation.NSString::adopt(
     @Objc2Runtime.symbol_id_raw(
@@ -3936,180 +4175,210 @@ pub fn av_custom_routing_controller_authorized_routes_did_change_notification() 
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::shared_routing_playback_arbiter` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::shared_routing_playback_arbiter_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::preferred_participant_for_non_mixable_audio_routes` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::preferred_participant_for_non_mixable_audio_routes_available() -> Bool {
   @Objc2Runtime.os_available(0, 270000, 260000, 0, 0, 270000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::set_preferred_participant_for_non_mixable_audio_routes` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::set_preferred_participant_for_non_mixable_audio_routes_available() -> Bool {
   @Objc2Runtime.os_available(0, 270000, 260000, 0, 0, 270000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::preferred_participant_for_external_playback` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::preferred_participant_for_external_playback_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::set_preferred_participant_for_external_playback` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::set_preferred_participant_for_external_playback_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::load` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::load_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::initialize` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::initialize_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::alloc` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::alloc_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::instances_respond_to_selector` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::instances_respond_to_selector_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::conforms_to_protocol` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::conforms_to_protocol_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::instance_method_signature_for_selector` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::instance_method_signature_for_selector_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::is_subclass_of_class` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::is_subclass_of_class_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::resolve_class_method` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::resolve_class_method_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::resolve_instance_method` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::resolve_instance_method_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::hash` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::hash_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::superclass` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::superclass_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::class` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::class_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::description` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::description_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::debug_description` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::debug_description_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::version` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::version_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::set_version` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::set_version_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target_selector` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target_selector_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::access_instance_variables_directly` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::access_instance_variables_directly_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::use_stored_accessor` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::use_stored_accessor_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::key_paths_for_values_affecting_value_for_key` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::key_paths_for_values_affecting_value_for_key_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::automatically_notifies_observers_for_key` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::automatically_notifies_observers_for_key_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::set_keys` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::set_keys_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::class_fallbacks_for_keyed_archiver` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::class_fallbacks_for_keyed_archiver_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }
 
 ///|
 /// Whether `AVRoutingPlaybackArbiter::class_for_keyed_unarchiver` is available on the running OS.
+#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
 pub fn AVRoutingPlaybackArbiter::class_for_keyed_unarchiver_available() -> Bool {
   @Objc2Runtime.os_available(0, 260000, 260000, 0, 0, 260000)
 }

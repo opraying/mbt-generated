@@ -9962,7 +9962,7 @@ extern "C" fn objc2_ffi_ic_start(signature : Int32) -> ICInstance = "objc2_ICSta
 ///
 /// [b5]  It is illegal to call this routine inside a Begin/End pair.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578513-icstart
 fn objc2_st_ic_start(signature : UInt32) -> ICInstance {
@@ -10018,11 +10018,12 @@ pub fn ic_start_status(
 ///
 /// [b5]  It is illegal to call this routine inside a Begin/End pair.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578513-icstart
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_start_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_start(signature : UInt32) -> ICInstance raise {
   @Objc2Runtime.require_symbol("ic_start", b"ICStart")
   let (objc2_s, objc2_v) = ic_start_status(signature)
@@ -10031,10 +10032,11 @@ pub fn ic_start(signature : UInt32) -> ICInstance raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578518-icstop
 #borrow(inst)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_stop_status(inst : ICInstance) -> Int32 = "objc2_ICStop"
 
 ///|
@@ -10056,9 +10058,10 @@ extern "C" fn objc2_ffi_ic_get_version(
 ) -> Int32 = "objc2_ICGetVersion"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578536-icgetversion
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_get_version_status(
   inst : ICInstance,
   which_version : Int64,
@@ -10071,11 +10074,12 @@ pub fn ic_get_version_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578536-icgetversion
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_get_version_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_get_version(
   inst : ICInstance,
   which_version : Int64,
@@ -10089,10 +10093,11 @@ pub fn ic_get_version(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578511-icgetconfigname
 #borrow(inst, name)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_get_config_name_status(
   inst : ICInstance,
   longname : Bool,
@@ -10118,9 +10123,10 @@ pub fn ic_get_config_name(
 extern "C" fn objc2_ffi_ic_get_seed(inst : ICInstance, seed : Bytes) -> Int32 = "objc2_ICGetSeed"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578514-icgetseed
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_get_seed_status(
   inst : ICInstance,
   seed : Ref[Int64],
@@ -10132,11 +10138,12 @@ pub fn ic_get_seed_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578514-icgetseed
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_get_seed_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_get_seed(inst : ICInstance, seed : Ref[Int64]) -> Unit raise {
   @Objc2Runtime.require_symbol("ic_get_seed", b"ICGetSeed")
   @Objc2Runtime.check_status(
@@ -10146,10 +10153,11 @@ pub fn ic_get_seed(inst : ICInstance, seed : Ref[Int64]) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578492-icgetperm
 #borrow(inst, perm)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_get_perm_status(inst : ICInstance, perm : Bytes) -> Int32 = "objc2_ICGetPerm"
 
 ///|
@@ -10163,10 +10171,11 @@ pub fn ic_get_perm(inst : ICInstance, perm : Bytes) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578517-icbegin
 #borrow(inst)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_begin_status(inst : ICInstance, perm : Int32) -> Int32 = "objc2_ICBegin"
 
 ///|
@@ -10190,9 +10199,10 @@ extern "C" fn objc2_ffi_ic_get_pref(
 ) -> Int32 = "objc2_ICGetPref"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578522-icgetpref
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_get_pref_status(
   inst : ICInstance,
   key : Bytes,
@@ -10218,11 +10228,12 @@ pub fn ic_get_pref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578522-icgetpref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_get_pref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_get_pref(
   inst : ICInstance,
   key : Bytes,
@@ -10248,9 +10259,10 @@ extern "C" fn objc2_ffi_ic_set_pref(
 ) -> Int32 = "objc2_ICSetPref"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578533-icsetpref
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_set_pref_status(
   inst : ICInstance,
   key : Bytes,
@@ -10263,11 +10275,12 @@ pub fn ic_set_pref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578533-icsetpref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_set_pref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_set_pref(
   inst : ICInstance,
   key : Bytes,
@@ -10292,9 +10305,10 @@ extern "C" fn objc2_ffi_ic_find_pref_handle(
 ) -> Int32 = "objc2_ICFindPrefHandle"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578526-icfindprefhandle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_find_pref_handle_status(
   inst : ICInstance,
   key : Bytes,
@@ -10319,11 +10333,12 @@ pub fn ic_find_pref_handle_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578526-icfindprefhandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_find_pref_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_find_pref_handle(
   inst : ICInstance,
   key : Bytes,
@@ -10346,7 +10361,7 @@ extern "C" fn objc2_ffi_ic_get_pref_handle(
 ) -> @Objc2Runtime.Ptr = "objc2_ICGetPrefHandle"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578489-icgetprefhandle
 fn objc2_st_ic_get_pref_handle(
@@ -10381,11 +10396,12 @@ pub fn ic_get_pref_handle_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578489-icgetprefhandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_get_pref_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_get_pref_handle(
   inst : ICInstance,
   key : Bytes,
@@ -10407,9 +10423,10 @@ extern "C" fn objc2_ffi_ic_set_pref_handle(
 ) -> Int32 = "objc2_ICSetPrefHandle"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578545-icsetprefhandle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_set_pref_handle_status(
   inst : ICInstance,
   key : Bytes,
@@ -10426,11 +10443,12 @@ pub fn ic_set_pref_handle_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578545-icsetprefhandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_set_pref_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_set_pref_handle(
   inst : ICInstance,
   key : Bytes,
@@ -10452,9 +10470,10 @@ extern "C" fn objc2_ffi_ic_count_pref(
 ) -> Int32 = "objc2_ICCountPref"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578542-iccountpref
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_count_pref_status(
   inst : ICInstance,
   count : Ref[Int64],
@@ -10466,11 +10485,12 @@ pub fn ic_count_pref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578542-iccountpref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_count_pref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_count_pref(inst : ICInstance, count : Ref[Int64]) -> Unit raise {
   @Objc2Runtime.require_symbol("ic_count_pref", b"ICCountPref")
   @Objc2Runtime.check_status(
@@ -10480,10 +10500,11 @@ pub fn ic_count_pref(inst : ICInstance, count : Ref[Int64]) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578503-icgetindpref
 #borrow(inst, key)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_get_ind_pref_status(
   inst : ICInstance,
   index : Int64,
@@ -10505,10 +10526,11 @@ pub fn ic_get_ind_pref(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578534-icdeletepref
 #borrow(inst, key)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_delete_pref_status(
   inst : ICInstance,
   key : Bytes,
@@ -10525,10 +10547,11 @@ pub fn ic_delete_pref(inst : ICInstance, key : Bytes) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578544-icend
 #borrow(inst)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_end_status(inst : ICInstance) -> Int32 = "objc2_ICEnd"
 
 ///|
@@ -10542,10 +10565,11 @@ pub fn ic_end(inst : ICInstance) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578528-icgetdefaultpref
 #borrow(inst, key, pref_h)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_get_default_pref_status(
   inst : ICInstance,
   key : Bytes,
@@ -10567,10 +10591,11 @@ pub fn ic_get_default_pref(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578512-iceditpreferences
 #borrow(inst, key)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_edit_preferences_status(
   inst : ICInstance,
   key : Bytes,
@@ -10598,9 +10623,10 @@ extern "C" fn objc2_ffi_ic_launch_url(
 ) -> Int32 = "objc2_ICLaunchURL"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578504-iclaunchurl
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_launch_url_status(
   inst : ICInstance,
   hint : Bytes,
@@ -10616,11 +10642,12 @@ pub fn ic_launch_url_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578504-iclaunchurl
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_launch_url_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_launch_url(
   inst : ICInstance,
   hint : Bytes,
@@ -10649,9 +10676,10 @@ extern "C" fn objc2_ffi_ic_parse_url(
 ) -> Int32 = "objc2_ICParseURL"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578515-icparseurl
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_parse_url_status(
   inst : ICInstance,
   hint : Bytes,
@@ -10670,11 +10698,12 @@ pub fn ic_parse_url_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578515-icparseurl
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_parse_url_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_parse_url(
   inst : ICInstance,
   hint : Bytes,
@@ -10701,9 +10730,10 @@ extern "C" fn objc2_ffi_ic_create_gurl_event(
 ) -> Int32 = "objc2_ICCreateGURLEvent"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578532-iccreategurlevent
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_create_gurl_event_status(
   inst : ICInstance,
   helper_creator : UInt32,
@@ -10722,11 +10752,12 @@ pub fn ic_create_gurl_event_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578532-iccreategurlevent
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_create_gurl_event_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_create_gurl_event(
   inst : ICInstance,
   helper_creator : UInt32,
@@ -10741,10 +10772,11 @@ pub fn ic_create_gurl_event(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578487-icsendgurlevent
 #borrow(inst, the_event)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_send_gurl_event_status(
   inst : ICInstance,
   the_event : @Objc2Runtime.Ptr,
@@ -10764,10 +10796,11 @@ pub fn ic_send_gurl_event(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578490-icmapfilename
 #borrow(inst, filename, entry)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_map_filename_status(
   inst : ICInstance,
   filename : Bytes,
@@ -10799,9 +10832,10 @@ extern "C" fn objc2_ffi_ic_map_type_creator(
 ) -> Int32 = "objc2_ICMapTypeCreator"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578520-icmaptypecreator
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_map_type_creator_status(
   inst : ICInstance,
   f_type : UInt32,
@@ -10822,11 +10856,12 @@ pub fn ic_map_type_creator_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578520-icmaptypecreator
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_map_type_creator_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_map_type_creator(
   inst : ICInstance,
   f_type : UInt32,
@@ -10842,10 +10877,11 @@ pub fn ic_map_type_creator(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578539-icmapentriesfilename
 #borrow(inst, entries, filename, entry)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_map_entries_filename_status(
   inst : ICInstance,
   entries : @Objc2Runtime.Ptr,
@@ -10882,9 +10918,10 @@ extern "C" fn objc2_ffi_ic_map_entries_type_creator(
 ) -> Int32 = "objc2_ICMapEntriesTypeCreator"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578486-icmapentriestypecreator
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_map_entries_type_creator_status(
   inst : ICInstance,
   entries : @Objc2Runtime.Ptr,
@@ -10907,11 +10944,12 @@ pub fn ic_map_entries_type_creator_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578486-icmapentriestypecreator
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_map_entries_type_creator_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_map_entries_type_creator(
   inst : ICInstance,
   entries : @Objc2Runtime.Ptr,
@@ -10940,9 +10978,10 @@ extern "C" fn objc2_ffi_ic_count_map_entries(
 ) -> Int32 = "objc2_ICCountMapEntries"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578509-iccountmapentries
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_count_map_entries_status(
   inst : ICInstance,
   entries : @Objc2Runtime.Ptr,
@@ -10957,11 +10996,12 @@ pub fn ic_count_map_entries_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578509-iccountmapentries
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_count_map_entries_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_count_map_entries(
   inst : ICInstance,
   entries : @Objc2Runtime.Ptr,
@@ -10975,10 +11015,11 @@ pub fn ic_count_map_entries(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578493-icgetindmapentry
 #borrow(inst, entries, pos, entry)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_get_ind_map_entry_status(
   inst : ICInstance,
   entries : @Objc2Runtime.Ptr,
@@ -11004,10 +11045,11 @@ pub fn ic_get_ind_map_entry(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578510-icgetmapentry
 #borrow(inst, entries, entry)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_get_map_entry_status(
   inst : ICInstance,
   entries : @Objc2Runtime.Ptr,
@@ -11031,10 +11073,11 @@ pub fn ic_get_map_entry(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578540-icsetmapentry
 #borrow(inst, entries, entry)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_set_map_entry_status(
   inst : ICInstance,
   entries : @Objc2Runtime.Ptr,
@@ -11058,10 +11101,11 @@ pub fn ic_set_map_entry(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578488-icdeletemapentry
 #borrow(inst, entries)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_delete_map_entry_status(
   inst : ICInstance,
   entries : @Objc2Runtime.Ptr,
@@ -11083,10 +11127,11 @@ pub fn ic_delete_map_entry(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578495-icaddmapentry
 #borrow(inst, entries, entry)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_add_map_entry_status(
   inst : ICInstance,
   entries : @Objc2Runtime.Ptr,
@@ -11115,9 +11160,10 @@ extern "C" fn objc2_ffi_ic_get_current_profile(
 ) -> Int32 = "objc2_ICGetCurrentProfile"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578505-icgetcurrentprofile
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_get_current_profile_status(
   inst : ICInstance,
   current_id : Ref[Int32],
@@ -11131,11 +11177,12 @@ pub fn ic_get_current_profile_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578505-icgetcurrentprofile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_get_current_profile_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_get_current_profile(
   inst : ICInstance,
   current_id : Ref[Int32],
@@ -11148,10 +11195,11 @@ pub fn ic_get_current_profile(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578485-icsetcurrentprofile
 #borrow(inst)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_set_current_profile_status(
   inst : ICInstance,
   new_id : Int32,
@@ -11175,9 +11223,10 @@ extern "C" fn objc2_ffi_ic_count_profiles(
 ) -> Int32 = "objc2_ICCountProfiles"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578494-iccountprofiles
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_count_profiles_status(
   inst : ICInstance,
   count : Ref[Int64],
@@ -11189,11 +11238,12 @@ pub fn ic_count_profiles_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578494-iccountprofiles
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_count_profiles_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_count_profiles(inst : ICInstance, count : Ref[Int64]) -> Unit raise {
   @Objc2Runtime.require_symbol("ic_count_profiles", b"ICCountProfiles")
   @Objc2Runtime.check_status(
@@ -11211,9 +11261,10 @@ extern "C" fn objc2_ffi_ic_get_ind_profile(
 ) -> Int32 = "objc2_ICGetIndProfile"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578519-icgetindprofile
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_get_ind_profile_status(
   inst : ICInstance,
   index : Int64,
@@ -11226,11 +11277,12 @@ pub fn ic_get_ind_profile_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578519-icgetindprofile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_get_ind_profile_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_get_ind_profile(
   inst : ICInstance,
   index : Int64,
@@ -11244,10 +11296,11 @@ pub fn ic_get_ind_profile(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578523-icgetprofilename
 #borrow(inst, name)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_get_profile_name_status(
   inst : ICInstance,
   this_id : Int32,
@@ -11269,10 +11322,11 @@ pub fn ic_get_profile_name(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578501-icsetprofilename
 #borrow(inst, name)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_set_profile_name_status(
   inst : ICInstance,
   this_id : Int32,
@@ -11302,9 +11356,10 @@ extern "C" fn objc2_ffi_ic_add_profile(
 ) -> Int32 = "objc2_ICAddProfile"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578498-icaddprofile
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_add_profile_status(
   inst : ICInstance,
   prototype_id : Int32,
@@ -11317,11 +11372,12 @@ pub fn ic_add_profile_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578498-icaddprofile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ic_add_profile_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ic_add_profile(
   inst : ICInstance,
   prototype_id : Int32,
@@ -11335,10 +11391,11 @@ pub fn ic_add_profile(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1578483-icdeleteprofile
 #borrow(inst)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn ic_delete_profile_status(
   inst : ICInstance,
   this_id : Int32,
@@ -11394,9 +11451,10 @@ extern "C" fn objc2_ffi_get_current_process() -> Int32 = "objc2_GetCurrentProces
 ///
 /// Returns: An operating system status code.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501115-getcurrentprocess
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn get_current_process_status() -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "get_current_process_status", b"GetCurrentProcess",
@@ -11448,11 +11506,12 @@ pub fn get_current_process_status() -> (Int32, (UInt32, UInt32)) raise @Objc2Run
 ///
 /// Returns: An operating system status code.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501115-getcurrentprocess
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_current_process_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn get_current_process() -> (UInt32, UInt32) raise {
   @Objc2Runtime.require_symbol("get_current_process", b"GetCurrentProcess")
   let (objc2_s, objc2_r0) = get_current_process_status()
@@ -11473,9 +11532,10 @@ extern "C" fn objc2_ffi_get_front_process() -> Int32 = "objc2_GetFrontProcess"
 ///
 /// Returns: An operating system status code
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501050-getfrontprocess
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn get_front_process_status() -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("get_front_process_status", b"GetFrontProcess")
   let objc2_r = objc2_ffi_get_front_process()
@@ -11498,11 +11558,12 @@ pub fn get_front_process_status() -> (Int32, (UInt32, UInt32)) raise @Objc2Runti
 ///
 /// Returns: An operating system status code
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501050-getfrontprocess
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_front_process_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn get_front_process() -> (UInt32, UInt32) raise {
   @Objc2Runtime.require_symbol("get_front_process", b"GetFrontProcess")
   let (objc2_s, objc2_r0) = get_front_process_status()
@@ -11526,9 +11587,10 @@ extern "C" fn objc2_ffi_get_next_process() -> Int32 = "objc2_GetNextProcess"
 ///
 /// Returns: An operating system status code.  procNotFound signal the previous item was the last application in the array of running applications.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501061-getnextprocess
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn get_next_process_status() -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("get_next_process_status", b"GetNextProcess")
   let objc2_r = objc2_ffi_get_next_process()
@@ -11554,11 +11616,12 @@ pub fn get_next_process_status() -> (Int32, (UInt32, UInt32)) raise @Objc2Runtim
 ///
 /// Returns: An operating system status code.  procNotFound signal the previous item was the last application in the array of running applications.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501061-getnextprocess
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_next_process_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn get_next_process() -> (UInt32, UInt32) raise {
   @Objc2Runtime.require_symbol("get_next_process", b"GetNextProcess")
   let (objc2_s, objc2_r0) = get_next_process_status()
@@ -11574,9 +11637,10 @@ extern "C" fn objc2_ffi_process_information_copy_dictionary(
 ) -> @CoreFoundation.CFDictionary = "objc2_ProcessInformationCopyDictionary"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501104-processinformationcopydictionary
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn process_information_copy_dictionary(
   psn : (UInt32, UInt32),
   info_to_return : UInt32,
@@ -11603,9 +11667,10 @@ pub fn process_information_copy_dictionary(
 /// Parameters:
 /// - `pPSN`: the ProcessSerialNumber of the application to be made frontmost
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501042-setfrontprocess
+#deprecated("Apple SDK: macOS 10.9.")
 pub extern "C" fn set_front_process_status(
   p_psn_f0 : Int32,
   p_psn_f1 : Int32,
@@ -11621,11 +11686,12 @@ pub extern "C" fn set_front_process_status(
 /// Parameters:
 /// - `pPSN`: the ProcessSerialNumber of the application to be made frontmost
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501042-setfrontprocess
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_front_process_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn set_front_process(p_psn_f0 : Int32, p_psn_f1 : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("set_front_process", b"SetFrontProcess")
   @Objc2Runtime.check_status(
@@ -11642,9 +11708,10 @@ extern "C" fn objc2_ffi_set_front_process_with_options(
 ) -> Int32 = "objc2_SetFrontProcessWithOptions"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501003-setfrontprocesswithoptions
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn set_front_process_with_options_status(
   in_process : (UInt32, UInt32),
   in_options : UInt32,
@@ -11660,11 +11727,12 @@ pub fn set_front_process_with_options_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501003-setfrontprocesswithoptions
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `set_front_process_with_options_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn set_front_process_with_options(
   in_process : (UInt32, UInt32),
   in_options : UInt32,
@@ -11679,20 +11747,22 @@ pub fn set_front_process_with_options(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501091-wakeupprocess
+#deprecated("Apple SDK: macOS 10.9.")
 pub extern "C" fn wake_up_process_status(
   psn_f0 : Int32,
   psn_f1 : Int32,
 ) -> Int32 = "objc2_WakeUpProcess"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501091-wakeupprocess
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `wake_up_process_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn wake_up_process(psn_f0 : Int32, psn_f1 : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("wake_up_process", b"WakeUpProcess")
   @Objc2Runtime.check_status(
@@ -11710,9 +11780,10 @@ extern "C" fn objc2_ffi_same_process(
 ) -> Int32 = "objc2_SameProcess"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501087-sameprocess
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn same_process_status(
   psn1 : (UInt32, UInt32),
   psn2 : (UInt32, UInt32),
@@ -11728,11 +11799,12 @@ pub fn same_process_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501087-sameprocess
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `same_process_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn same_process(
   psn1 : (UInt32, UInt32),
   psn2 : (UInt32, UInt32),
@@ -11744,26 +11816,29 @@ pub fn same_process(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1500985-exittoshell
+#deprecated("Apple SDK: macOS 10.9.")
 pub extern "C" fn exit_to_shell() -> Unit = "objc2_ExitToShell"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501110-killprocess
+#deprecated("Apple SDK: macOS 10.9.")
 pub extern "C" fn kill_process_status(
   in_process_f0 : Int32,
   in_process_f1 : Int32,
 ) -> Int32 = "objc2_KillProcess"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501110-killprocess
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `kill_process_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn kill_process(in_process_f0 : Int32, in_process_f1 : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("kill_process", b"KillProcess")
   @Objc2Runtime.check_status(
@@ -11779,7 +11854,7 @@ extern "C" fn objc2_ffi_copy_process_name(
 ) -> @CoreFoundation.CFString = "objc2_CopyProcessName"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501067-copyprocessname
 fn objc2_st_copy_process_name(
@@ -11804,11 +11879,12 @@ pub fn copy_process_name_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501067-copyprocessname
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `copy_process_name_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn copy_process_name(
   psn : (UInt32, UInt32),
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise {
@@ -11827,9 +11903,10 @@ extern "C" fn objc2_ffi_get_process_pid(
 ) -> Int32 = "objc2_GetProcessPID"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1500992-getprocesspid
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn get_process_pid_status(
   psn : (UInt32, UInt32),
   pid : Ref[Int32],
@@ -11845,11 +11922,12 @@ pub fn get_process_pid_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1500992-getprocesspid
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `get_process_pid_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn get_process_pid(psn : (UInt32, UInt32), pid : Ref[Int32]) -> Unit raise {
   @Objc2Runtime.require_symbol("get_process_pid", b"GetProcessPID")
   @Objc2Runtime.check_status(
@@ -11862,9 +11940,10 @@ pub fn get_process_pid(psn : (UInt32, UInt32), pid : Ref[Int32]) -> Unit raise {
 extern "C" fn objc2_ffi_get_process_for_pid(pid : Int32) -> Int32 = "objc2_GetProcessForPID"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501069-getprocessforpid
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn get_process_for_pid_status(
   pid : Int32,
 ) -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError {
@@ -11882,11 +11961,12 @@ pub fn get_process_for_pid_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501069-getprocessforpid
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `get_process_for_pid_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn get_process_for_pid(pid : Int32) -> (UInt32, UInt32) raise {
   @Objc2Runtime.require_symbol("get_process_for_pid", b"GetProcessForPID")
   let (objc2_s, objc2_r0) = get_process_for_pid_status(pid)
@@ -11898,15 +11978,17 @@ pub fn get_process_for_pid(pid : Int32) -> (UInt32, UInt32) raise {
 /// ***********************************************************************
 /// Process Visibility.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501035-isprocessvisible
+#deprecated("Apple SDK: macOS 10.9.")
 pub extern "C" fn is_process_visible(psn_f0 : Int32, psn_f1 : Int32) -> Bool = "objc2_IsProcessVisible"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501053-showhideprocess
+#deprecated("Apple SDK: macOS 10.9.")
 pub extern "C" fn show_hide_process_status(
   psn_f0 : Int32,
   psn_f1 : Int32,
@@ -11914,11 +11996,12 @@ pub extern "C" fn show_hide_process_status(
 ) -> Int32 = "objc2_ShowHideProcess"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1501053-showhideprocess
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `show_hide_process_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn show_hide_process(
   psn_f0 : Int32,
   psn_f1 : Int32,
@@ -12798,9 +12881,10 @@ pub fn translation_get_translation_flags(
 ///
 /// Returns: Returns TRUE if the accessibility API is currently enabled, otherwise FALSE.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1462072-axapienabled
+#deprecated("Apple SDK: macOS 10.9.")
 pub extern "C" fn axapi_enabled() -> Bool = "objc2_AXAPIEnabled"
 
 ///|
@@ -12858,9 +12942,10 @@ extern "C" fn objc2_ffi_ax_make_process_trusted(
 ///
 /// Returns: An AXError that indicates success or failure.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1462083-axmakeprocesstrusted
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @CoreFoundation.AsCFString] ax_make_process_trusted(
   executable_path : S,
 ) -> AXError raise @Objc2Runtime.CocoaError {
@@ -13556,9 +13641,10 @@ extern "C" fn objc2_ffi_axui_element_post_keyboard_event(
 /// <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
 /// <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1462057-axuielementpostkeyboardevent
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn axui_element_post_keyboard_event(
   application : AXUIElement,
   key_char : UInt16,
@@ -17991,9 +18077,10 @@ extern "C" fn objc2_ffi_pm_printer_write_post_script_to_url(
 ) -> Int32 = "objc2_PMPrinterWritePostScriptToURL"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459729-pmprinterwritepostscripttourl
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn pm_printer_write_post_script_to_url_status(
   printer : PMPrinter,
   settings : PMPrintSettings,
@@ -18019,11 +18106,12 @@ pub fn pm_printer_write_post_script_to_url_status(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459729-pmprinterwritepostscripttourl
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `pm_printer_write_post_script_to_url_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn pm_printer_write_post_script_to_url(
   printer : PMPrinter,
   settings : PMPrintSettings,
@@ -18333,9 +18421,10 @@ extern "C" fn objc2_ffi_pmcg_image_create_with_eps_data_provider(
 ) -> @CoreGraphics.CGImage = "objc2_PMCGImageCreateWithEPSDataProvider"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1462361-pmcgimagecreatewithepsdataprovid
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn pmcg_image_create_with_eps_data_provider(
   eps_data_provider : @CoreGraphics.CGDataProvider?,
   eps_preview : @CoreGraphics.CGImage,
@@ -18355,105 +18444,117 @@ pub fn pmcg_image_create_with_eps_data_provider(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552247-newspeechtextdoneupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn new_speech_text_done_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewSpeechTextDoneUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552218-newspeechdoneupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn new_speech_done_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewSpeechDoneUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552244-newspeechsyncupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn new_speech_sync_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewSpeechSyncUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552224-newspeecherrorupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn new_speech_error_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewSpeechErrorUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552225-newspeechphonemeupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn new_speech_phoneme_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewSpeechPhonemeUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552230-newspeechwordupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn new_speech_word_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewSpeechWordUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552229-disposespeechtextdoneupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn dispose_speech_text_done_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeSpeechTextDoneUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552237-disposespeechdoneupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn dispose_speech_done_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeSpeechDoneUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552219-disposespeechsyncupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn dispose_speech_sync_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeSpeechSyncUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552245-disposespeecherrorupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn dispose_speech_error_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeSpeechErrorUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552226-disposespeechphonemeupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn dispose_speech_phoneme_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeSpeechPhonemeUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552222-disposespeechwordupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn dispose_speech_word_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeSpeechWordUPP"
 
 ///|
@@ -18468,9 +18569,10 @@ extern "C" fn objc2_ffi_invoke_speech_text_done_upp(
 ) -> Unit = "objc2_InvokeSpeechTextDoneUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552249-invokespeechtextdoneupp
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn invoke_speech_text_done_upp(
   chan : @Objc2Runtime.Ptr,
   ref_con : @Objc2Runtime.Ptr,
@@ -18490,10 +18592,11 @@ pub fn invoke_speech_text_done_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552215-invokespeechdoneupp
 #borrow(chan, ref_con, user_upp)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn invoke_speech_done_upp(
   chan : @Objc2Runtime.Ptr,
   ref_con : @Objc2Runtime.Ptr,
@@ -18510,9 +18613,10 @@ extern "C" fn objc2_ffi_invoke_speech_sync_upp(
 ) -> Unit = "objc2_InvokeSpeechSyncUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552243-invokespeechsyncupp
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn invoke_speech_sync_upp(
   chan : @Objc2Runtime.Ptr,
   ref_con : @Objc2Runtime.Ptr,
@@ -18529,10 +18633,11 @@ pub fn invoke_speech_sync_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552214-invokespeecherrorupp
 #borrow(chan, ref_con, user_upp)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn invoke_speech_error_upp(
   chan : @Objc2Runtime.Ptr,
   ref_con : @Objc2Runtime.Ptr,
@@ -18542,10 +18647,11 @@ pub extern "C" fn invoke_speech_error_upp(
 ) -> Unit = "objc2_InvokeSpeechErrorUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552234-invokespeechphonemeupp
 #borrow(chan, ref_con, user_upp)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn invoke_speech_phoneme_upp(
   chan : @Objc2Runtime.Ptr,
   ref_con : @Objc2Runtime.Ptr,
@@ -18564,9 +18670,10 @@ extern "C" fn objc2_ffi_invoke_speech_word_upp(
 ) -> Unit = "objc2_InvokeSpeechWordUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552227-invokespeechwordupp
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn invoke_speech_word_upp(
   chan : @Objc2Runtime.Ptr,
   ref_con : @Objc2Runtime.Ptr,
@@ -18588,9 +18695,10 @@ pub fn invoke_speech_word_upp(
 extern "C" fn objc2_pack_speech_manager_version() -> Int32 = "objc2_SpeechManagerVersion_pack"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1462334-speechmanagerversion
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn speech_manager_version() -> (Byte, Byte, Byte, Byte) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "speech_manager_version", b"SpeechManagerVersion",
@@ -18608,9 +18716,10 @@ pub fn speech_manager_version() -> (Byte, Byte, Byte, Byte) raise @Objc2Runtime.
 extern "C" fn objc2_ffi_make_voice_spec(creator : Int32, id : Int32) -> Int32 = "objc2_MakeVoiceSpec"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1461446-makevoicespec
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn make_voice_spec_status(
   creator : UInt32,
   id : UInt32,
@@ -18630,11 +18739,12 @@ pub fn make_voice_spec_status(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1461446-makevoicespec
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `make_voice_spec_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn make_voice_spec(creator : UInt32, id : UInt32) -> (UInt32, UInt32) raise {
   @Objc2Runtime.require_symbol("make_voice_spec", b"MakeVoiceSpec")
   let (objc2_s, objc2_r0) = make_voice_spec_status(creator, id)
@@ -18647,9 +18757,10 @@ pub fn make_voice_spec(creator : UInt32, id : UInt32) -> (UInt32, UInt32) raise 
 extern "C" fn objc2_ffi_count_voices(num_voices : Bytes) -> Int32 = "objc2_CountVoices"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459947-countvoices
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn count_voices_status(
   num_voices : Ref[Int32],
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -18660,11 +18771,12 @@ pub fn count_voices_status(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459947-countvoices
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `count_voices_status` returns the raw code.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn count_voices(num_voices : Ref[Int32]) -> Unit raise {
   @Objc2Runtime.require_symbol("count_voices", b"CountVoices")
   @Objc2Runtime.check_status(
@@ -18677,9 +18789,10 @@ pub fn count_voices(num_voices : Ref[Int32]) -> Unit raise {
 extern "C" fn objc2_ffi_get_ind_voice(index : Int32) -> Int32 = "objc2_GetIndVoice"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1464595-getindvoice
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_ind_voice_status(
   index : Int32,
 ) -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError {
@@ -18695,11 +18808,12 @@ pub fn get_ind_voice_status(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1464595-getindvoice
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_ind_voice_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_ind_voice(index : Int32) -> (UInt32, UInt32) raise {
   @Objc2Runtime.require_symbol("get_ind_voice", b"GetIndVoice")
   let (objc2_s, objc2_r0) = get_ind_voice_status(index)
@@ -18718,9 +18832,10 @@ extern "C" fn objc2_ffi_get_voice_description(
 ) -> Int32 = "objc2_GetVoiceDescription"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1463940-getvoicedescription
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_voice_description_status(
   voice : (UInt32, UInt32)?,
   info : @Objc2Runtime.Ptr,
@@ -18740,11 +18855,12 @@ pub fn get_voice_description_status(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1463940-getvoicedescription
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_voice_description_status` returns the raw code.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_voice_description(
   voice : (UInt32, UInt32)?,
   info : @Objc2Runtime.Ptr,
@@ -18768,9 +18884,10 @@ extern "C" fn objc2_ffi_get_voice_info(
 ) -> Int32 = "objc2_GetVoiceInfo"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1461410-getvoiceinfo
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_voice_info_status(
   voice : (UInt32, UInt32)?,
   selector : UInt32,
@@ -18792,11 +18909,12 @@ pub fn get_voice_info_status(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1461410-getvoiceinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_voice_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_voice_info(
   voice : (UInt32, UInt32)?,
   selector : UInt32,
@@ -18813,7 +18931,7 @@ pub fn get_voice_info(
 extern "C" fn objc2_ffi_new_speech_channel() -> @Objc2Runtime.SpeechChannel = "objc2_NewSpeechChannel"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1461367-newspeechchannel
 fn objc2_st_new_speech_channel() -> (
@@ -18842,11 +18960,12 @@ pub fn new_speech_channel_status() -> (
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1461367-newspeechchannel
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `new_speech_channel_status` returns the raw code.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn new_speech_channel() -> (@Objc2Runtime.SpeechChannel, (UInt32, UInt32)) raise {
   @Objc2Runtime.require_symbol("new_speech_channel", b"NewSpeechChannel")
   let (objc2_s, objc2_v) = new_speech_channel_status()
@@ -18855,10 +18974,11 @@ pub fn new_speech_channel() -> (@Objc2Runtime.SpeechChannel, (UInt32, UInt32)) r
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1462081-disposespeechchannel
 #borrow(chan)
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn dispose_speech_channel_status(
   chan : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_DisposeSpeechChannel"
@@ -18876,10 +18996,11 @@ pub fn dispose_speech_channel(chan : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552250-speakstring
 #borrow(text_to_be_spoken)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn speak_string_status(text_to_be_spoken : Bytes) -> Int32 = "objc2_SpeakString"
 
 ///|
@@ -18901,9 +19022,10 @@ extern "C" fn objc2_ffi_speak_text(
 ) -> Int32 = "objc2_SpeakText"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552236-speaktext
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn speak_text_status(
   chan : @Objc2Runtime.Ptr,
   text_buf : Bytes,
@@ -18914,11 +19036,12 @@ pub fn speak_text_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552236-speaktext
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `speak_text_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn speak_text(
   chan : @Objc2Runtime.Ptr,
   text_buf : Bytes,
@@ -18941,9 +19064,10 @@ extern "C" fn objc2_ffi_speak_buffer(
 ) -> Int32 = "objc2_SpeakBuffer"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552252-speakbuffer
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn speak_buffer_status(
   chan : @Objc2Runtime.Ptr,
   text_buf : Bytes,
@@ -18960,11 +19084,12 @@ pub fn speak_buffer_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552252-speakbuffer
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `speak_buffer_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn speak_buffer(
   chan : @Objc2Runtime.Ptr,
   text_buf : Bytes,
@@ -18979,10 +19104,11 @@ pub fn speak_buffer(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1462745-stopspeech
 #borrow(chan)
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn stop_speech_status(chan : @Objc2Runtime.Ptr) -> Int32 = "objc2_StopSpeech"
 
 ///|
@@ -18996,10 +19122,11 @@ pub fn stop_speech(chan : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459780-stopspeechat
 #borrow(chan)
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn stop_speech_at_status(
   chan : @Objc2Runtime.Ptr,
   where_to_stop : Int32,
@@ -19019,10 +19146,11 @@ pub fn stop_speech_at(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1461174-pausespeechat
 #borrow(chan)
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn pause_speech_at_status(
   chan : @Objc2Runtime.Ptr,
   where_to_pause : Int32,
@@ -19042,10 +19170,11 @@ pub fn pause_speech_at(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1462728-continuespeech
 #borrow(chan)
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn continue_speech_status(chan : @Objc2Runtime.Ptr) -> Int32 = "objc2_ContinueSpeech"
 
 ///|
@@ -19059,22 +19188,25 @@ pub fn continue_speech(chan : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1464581-speechbusy
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn speech_busy() -> Int32 = "objc2_SpeechBusy"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1460113-speechbusysystemwide
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn speech_busy_system_wide() -> Int32 = "objc2_SpeechBusySystemWide"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459896-setspeechrate
 #borrow(chan)
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn set_speech_rate_status(
   chan : @Objc2Runtime.Ptr,
   rate : Int32,
@@ -19098,9 +19230,10 @@ extern "C" fn objc2_ffi_get_speech_rate(
 ) -> Int32 = "objc2_GetSpeechRate"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1460797-getspeechrate
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_speech_rate_status(
   chan : @Objc2Runtime.Ptr,
   rate : Ref[Int32],
@@ -19112,11 +19245,12 @@ pub fn get_speech_rate_status(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1460797-getspeechrate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_speech_rate_status` returns the raw code.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_speech_rate(
   chan : @Objc2Runtime.Ptr,
   rate : Ref[Int32],
@@ -19129,10 +19263,11 @@ pub fn get_speech_rate(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1462674-setspeechpitch
 #borrow(chan)
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn set_speech_pitch_status(
   chan : @Objc2Runtime.Ptr,
   pitch : Int32,
@@ -19156,9 +19291,10 @@ extern "C" fn objc2_ffi_get_speech_pitch(
 ) -> Int32 = "objc2_GetSpeechPitch"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1464774-getspeechpitch
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_speech_pitch_status(
   chan : @Objc2Runtime.Ptr,
   pitch : Ref[Int32],
@@ -19170,11 +19306,12 @@ pub fn get_speech_pitch_status(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1464774-getspeechpitch
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_speech_pitch_status` returns the raw code.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_speech_pitch(
   chan : @Objc2Runtime.Ptr,
   pitch : Ref[Int32],
@@ -19195,9 +19332,10 @@ extern "C" fn objc2_ffi_set_speech_info(
 ) -> Int32 = "objc2_SetSpeechInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552223-setspeechinfo
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn set_speech_info_status(
   chan : @Objc2Runtime.Ptr,
   selector : UInt32,
@@ -19208,11 +19346,12 @@ pub fn set_speech_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552223-setspeechinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_speech_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn set_speech_info(
   chan : @Objc2Runtime.Ptr,
   selector : UInt32,
@@ -19234,9 +19373,10 @@ extern "C" fn objc2_ffi_get_speech_info(
 ) -> Int32 = "objc2_GetSpeechInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552220-getspeechinfo
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_speech_info_status(
   chan : @Objc2Runtime.Ptr,
   selector : UInt32,
@@ -19247,11 +19387,12 @@ pub fn get_speech_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552220-getspeechinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_speech_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn get_speech_info(
   chan : @Objc2Runtime.Ptr,
   selector : UInt32,
@@ -19275,9 +19416,10 @@ extern "C" fn objc2_ffi_text_to_phonemes(
 ) -> Int32 = "objc2_TextToPhonemes"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552235-texttophonemes
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn text_to_phonemes_status(
   chan : @Objc2Runtime.Ptr,
   text_buf : Bytes,
@@ -19296,11 +19438,12 @@ pub fn text_to_phonemes_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552235-texttophonemes
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `text_to_phonemes_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn text_to_phonemes(
   chan : @Objc2Runtime.Ptr,
   text_buf : Bytes,
@@ -19318,10 +19461,11 @@ pub fn text_to_phonemes(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1552255-usedictionary
 #borrow(chan, dictionary)
+#deprecated("Apple SDK: macOS 10.8. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn use_dictionary_status(
   chan : @Objc2Runtime.Ptr,
   dictionary : @Objc2Runtime.Ptr,
@@ -19349,9 +19493,10 @@ extern "C" fn objc2_ffi_speak_cf_string(
 ) -> Int32 = "objc2_SpeakCFString"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1461621-speakcfstring
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn[S : @CoreFoundation.AsCFString] speak_cf_string_status(
   chan : @Objc2Runtime.Ptr,
   a_string : S,
@@ -19367,11 +19512,12 @@ pub fn[S : @CoreFoundation.AsCFString] speak_cf_string_status(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1461621-speakcfstring
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `speak_cf_string_status` returns the raw code.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn[S : @CoreFoundation.AsCFString] speak_cf_string(
   chan : @Objc2Runtime.Ptr,
   a_string : S,
@@ -19393,9 +19539,10 @@ extern "C" fn objc2_cfp_use_speech_dictionary_status(
 ) -> Int32 = "objc2_UseSpeechDictionary"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1463688-usespeechdictionary
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn[S : @CoreFoundation.AsCFDictionary] use_speech_dictionary_status(
   chan : @Objc2Runtime.Ptr,
   speech_dictionary : S,
@@ -19426,7 +19573,7 @@ extern "C" fn objc2_ffi_copy_phonemes_from_text(
 ) -> @CoreFoundation.CFString = "objc2_CopyPhonemesFromText"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1460918-copyphonemesfromtext
 fn objc2_st_copy_phonemes_from_text(
@@ -19451,11 +19598,12 @@ pub fn[S : @CoreFoundation.AsCFString] copy_phonemes_from_text_status(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1460918-copyphonemesfromtext
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `copy_phonemes_from_text_status` returns the raw code.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn[S : @CoreFoundation.AsCFString] copy_phonemes_from_text(
   chan : @Objc2Runtime.Ptr,
   text : S,
@@ -19477,7 +19625,7 @@ extern "C" fn objc2_ffi_copy_speech_property(
 ) -> CFType = "objc2_CopySpeechProperty"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459075-copyspeechproperty
 fn objc2_st_copy_speech_property(
@@ -19504,11 +19652,12 @@ pub fn[S : @CoreFoundation.AsCFString] copy_speech_property_status(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459075-copyspeechproperty
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `copy_speech_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn[S : @CoreFoundation.AsCFString] copy_speech_property(
   chan : @Objc2Runtime.Ptr,
   property : S,
@@ -19529,9 +19678,10 @@ extern "C" fn objc2_ffi_set_speech_property(
 ) -> Int32 = "objc2_SetSpeechProperty"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459256-setspeechproperty
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn[S : @CoreFoundation.AsCFString] set_speech_property_status(
   chan : @Objc2Runtime.Ptr,
   property : S,
@@ -19549,11 +19699,12 @@ pub fn[S : @CoreFoundation.AsCFString] set_speech_property_status(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459256-setspeechproperty
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_speech_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub fn[S : @CoreFoundation.AsCFString] set_speech_property(
   chan : @Objc2Runtime.Ptr,
   property : S,
@@ -19568,10 +19719,11 @@ pub fn[S : @CoreFoundation.AsCFString] set_speech_property(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459624-speechsynthesisregistermoduleurl
 #borrow(url)
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn speech_synthesis_register_module_url_status(
   url : @CoreFoundation.CFURL,
 ) -> Int32 = "objc2_SpeechSynthesisRegisterModuleURL"
@@ -19591,10 +19743,11 @@ pub fn speech_synthesis_register_module_url(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1462511-speechsynthesisunregistermoduleu
 #borrow(url)
+#deprecated("Apple SDK: macOS 13.0. Use AVSpeechSynthesizer in AVFoundation framework.")
 pub extern "C" fn speech_synthesis_unregister_module_url_status(
   url : @CoreFoundation.CFURL,
 ) -> Int32 = "objc2_SpeechSynthesisUnregisterModuleURL"
@@ -21426,9 +21579,10 @@ pub fn AXUIElement::set_messaging_timeout(
 /// <dt><code>kAXErrorCannotComplete</code></dt><dd>The function cannot complete because messaging has failed in some way.</dd>
 /// <dt><code>kAXErrorNotImplemented</code></dt><dd>The process does not fully support the accessibility API.</dd></dl>
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1462057-axuielementpostkeyboardevent
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn AXUIElement::post_keyboard_event(
   self : AXUIElement,
   key_char : UInt16,
@@ -22089,11 +22243,12 @@ pub fn PMPrinter::print_with_file(
 
 ///|
 /// Method form of `pm_printer_write_post_script_to_url`.
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459729-pmprinterwritepostscripttourl
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `pm_printer_write_post_script_to_url_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn PMPrinter::write_post_script_to_url(
   self : PMPrinter,
   settings : PMPrintSettings,

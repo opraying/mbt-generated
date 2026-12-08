@@ -4154,9 +4154,10 @@ pub fn LAContext::set_localized_fallback_title(
 ///|
 /// This property is deprecated and setting it has no effect.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/localauthentication/lacontext/maxbiometryfailures
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, visionOS 1.0. No longer supported.")
 pub fn LAContext::max_biometry_failures(
   self : LAContext,
 ) -> @Foundation.NSNumber? {
@@ -4174,9 +4175,10 @@ pub fn LAContext::max_biometry_failures(
 ///|
 /// This property is deprecated and setting it has no effect.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, visionOS 1.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/localauthentication/lacontext/maxbiometryfailures
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, visionOS 1.0. No longer supported.")
 pub fn LAContext::set_max_biometry_failures(
   self : LAContext,
   value : @Foundation.NSNumber?,
@@ -4403,7 +4405,10 @@ pub fn LAContext::biometry_type(
 /// Please note that the value returned by this property can change exceptionally between major OS versions even if
 ///          the state of biometry has not changed.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/localauthentication/lacontext/evaluatedpolicydomainstate
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn LAContext::evaluated_policy_domain_state(
   self : LAContext,
 ) -> @Foundation.NSData? {

@@ -969,9 +969,10 @@ extern "C" fn objc2_cfp_sm_login_item_set_enabled(
 /// Returns:
 /// Returns true if the requested change has taken effect.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Please use SMAppService instead.
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smloginitemsetenabled(_:_:)
+#deprecated("Apple SDK: macOS 13.0. Please use SMAppService instead.")
 pub fn[S : @CoreFoundation.AsCFString] sm_login_item_set_enabled(
   identifier : S,
   enabled : Bool,
@@ -1007,9 +1008,10 @@ extern "C" fn objc2_ffi_sm_job_copy_dictionary(
 /// routine is deprecated and will be removed in a future release. There will be
 /// no provided replacement.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smjobcopydictionary(_:_:)
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_copy_dictionary(
   domain : S,
   job_label : S2,
@@ -1050,9 +1052,10 @@ extern "C" fn objc2_ffi_sm_copy_all_job_dictionaries(
 /// user, this function remains the recommended API. A replacement API for this
 /// specific use will be provided before this function is removed.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smcopyalljobdictionaries(_:)
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn[S : @CoreFoundation.AsCFString] sm_copy_all_job_dictionaries(
   domain : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
@@ -1091,7 +1094,7 @@ pub fn[S : @CoreFoundation.AsCFString] sm_copy_all_job_dictionaries(
 /// This routine is deprecated and will be removed in a future release. A
 /// replacement will be provided by libxpc.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smjobsubmit(_:_:_:_:)
 #borrow(domain, job, auth)
@@ -1147,7 +1150,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sm_j
 /// This routine is deprecated and will be removed in a future release. A
 /// replacement will be provided by libxpc.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smjobremove(_:_:_:_:_:)
 #borrow(domain, job_label, auth)
@@ -1217,7 +1220,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_r
 /// - `domain`
 /// …
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Please use SMAppService instead.
 ///
 /// Docs: https://developer.apple.com/documentation/servicemanagement/smjobbless(_:_:_:_:)
 #borrow(domain, executable_label, auth)

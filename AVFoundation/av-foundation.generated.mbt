@@ -19319,6 +19319,8 @@ pub impl @Foundation.IsNSObject for AVAssetDownloadContentConfiguration with fn 
 ///
 /// Subclasses of this type that are used from Swift must fulfill the requirements of a Sendable type.
 ///
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avaggregateassetdownloadtask
 pub struct AVAggregateAssetDownloadTask(Object)
 
@@ -36946,6 +36948,8 @@ pub impl @Foundation.IsNSObject for AVCaptureDeferredPhotoProxy with fn as_nsobj
 ///
 ///    Instances of AVCaptureStillImageOutput can be used to capture, on demand, high quality snapshots from a realtime capture source. Clients can request a still image for the current time using the captureStillImageAsynchronouslyFromConnection:completionHandler: method. Clients can also configure still image outputs to produce still images in specific image formats.
 ///
+/// Deprecated in the SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput
 pub struct AVCaptureStillImageOutput(Object)
 
@@ -43889,7 +43893,10 @@ pub fn AVMetricEventStreamSubscriber::on_publisher(
 /// - Parameter assetDownloadTask: The AVAssetDownloadTask whose downloaded completed.
 /// - Parameter location: The location the asset has been downloaded to.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, watchOS 27.0, visionOS 27.0. Use URLSession:assetDownloadTask:willDownloadToURL: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloaddelegate/urlsession(_:assetdownloadtask:didfinishdownloadingto:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, watchOS 27.0, visionOS 27.0. Use URLSession:assetDownloadTask:willDownloadToURL: instead.")
 pub fn AVAssetDownloadDelegate::url_session_asset_download_task_did_finish_downloading_to_url(
   self : AVAssetDownloadDelegate,
   session : @Foundation.NSURLSession,
@@ -43941,7 +43948,10 @@ extern "C" fn avassetdownloaddelegate_URLSession_assetDownloadTask_didLoadTimeRa
 /// - Parameter loadedTimeRanges: A NSArray of NSValues of CMTimeRanges indicating all the time ranges loaded by this asset download task.
 /// - Parameter timeRangeExpectedToLoad: A CMTimeRange indicating the single time range that is expected to be loaded when the download is complete.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloaddelegate/urlsession(_:assetdownloadtask:didload:totaltimerangesloaded:timerangeexpectedtoload:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress instead.")
 pub fn AVAssetDownloadDelegate::url_session_asset_download_task_did_load_time_range(
   self : AVAssetDownloadDelegate,
   session : @Foundation.NSURLSession,
@@ -44043,7 +44053,10 @@ pub fn AVAssetDownloadDelegate::url_session_asset_download_task_will_download_to
 /// - Parameter aggregateAssetDownloadTask: The AVAggregateAssetDownloadTask.
 /// - Parameter location: The file URL this task will download media data to.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use URLSession:assetDownloadTask:willDownloadToURL: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloaddelegate/urlsession(_:aggregateassetdownloadtask:willdownloadto:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use URLSession:assetDownloadTask:willDownloadToURL: instead.")
 pub fn AVAssetDownloadDelegate::url_session_aggregate_asset_download_task_will_download_to_url(
   self : AVAssetDownloadDelegate,
   session : @Foundation.NSURLSession,
@@ -44068,7 +44081,10 @@ pub fn AVAssetDownloadDelegate::url_session_aggregate_asset_download_task_will_d
 /// - Parameter aggregateAssetDownloadTask: The AVAggregateAssetDownloadTask.
 /// - Parameter mediaSelection: The AVMediaSelection which is now fully available for offline use.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use the NSURLSessionDownloadDelegate method instead, URLSession:task:didCompleteWithError:.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloaddelegate/urlsession(_:aggregateassetdownloadtask:didcompletefor:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use the NSURLSessionDownloadDelegate method instead, URLSession:task:didCompleteWithError:.")
 pub fn AVAssetDownloadDelegate::url_session_aggregate_asset_download_task_did_complete_for_media_selection(
   self : AVAssetDownloadDelegate,
   session : @Foundation.NSURLSession,
@@ -44122,7 +44138,10 @@ extern "C" fn avassetdownloaddelegate_URLSession_aggregateAssetDownloadTask_didL
 /// - Parameter timeRangeExpectedToLoad: A CMTimeRange indicating the single time range that is expected to be loaded when the download is complete for the media selection being downloaded.
 /// - Parameter mediaSelection: The media selection which has additional media data loaded for offline use.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloaddelegate/urlsession(_:aggregateassetdownloadtask:didload:totaltimerangesloaded:timerangeexpectedtoload:for:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress: instead.")
 pub fn AVAssetDownloadDelegate::url_session_aggregate_asset_download_task_did_load_time_range(
   self : AVAssetDownloadDelegate,
   session : @Foundation.NSURLSession,
@@ -47948,9 +47967,10 @@ extern "C" fn avcapturephotocapturedelegate_captureOutput_didFinishProcessingPho
 ///
 ///    If you've requested a single processed image (uncompressed or compressed) capture, the photo is delivered here. If you've requested a bracketed capture, this callback is fired bracketedSettings.count times (once for each photo in the bracket).
 ///
-/// Deprecated: iOS 11.0, watchOS 4.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotocapturedelegate/photooutput(_:didfinishprocessingphoto:previewphoto:resolvedsettings:bracketsettings:error:)
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0.")
 pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_processing_photo_sample_buffer(
   self : AVCapturePhotoCaptureDelegate,
   output : AVCapturePhotoOutput,
@@ -48021,9 +48041,10 @@ extern "C" fn avcapturephotocapturedelegate_captureOutput_didFinishProcessingRaw
 ///
 ///    Single RAW image and bracketed RAW photos are delivered here. If you've requested a RAW bracketed capture, this callback is fired bracketedSettings.count times (once for each photo in the bracket).
 ///
-/// Deprecated: iOS 11.0, watchOS 4.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotocapturedelegate/photooutput(_:didfinishprocessingrawphoto:previewphoto:resolvedsettings:bracketsettings:error:)
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0.")
 pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_processing_raw_photo_sample_buffer(
   self : AVCapturePhotoCaptureDelegate,
   output : AVCapturePhotoOutput,
@@ -50748,9 +50769,10 @@ pub fn AVContentKeyRequest::make_optional_streaming_content_key_request_data_for
 ///
 /// When you receive an AVContentKeyRequest via -contentKeySession:didProvideContentKeyRequest: and you want the resulting key response to produce a key that can persist across multiple playback sessions, you must invoke -respondByRequestingPersistableContentKeyRequest on that AVContentKeyRequest in order to signal that you want to process an AVPersistableContentKeyRequest instead. If the underlying protocol supports persistable content keys, in response your delegate will receive an AVPersistableContentKeyRequest via -contentKeySession:didProvidePersistableContentKeyRequest:. NSInternalInconsistencyException will be raised, if you are attempting to create and use a persistable key but your AVContentKeySession delegate does not respond to contentKeySession:didProvidePersistableContentKeyRequest:.
 ///
-/// Deprecated: iOS 11.2 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.2.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcontentkeyrequest/respondbyrequestingpersistablecontentkeyrequest()
+#deprecated("Apple SDK: iOS 11.2.")
 pub fn AVContentKeyRequest::respond_by_requesting_persistable_content_key_request(
   self : AVContentKeyRequest,
 ) -> Unit {
@@ -55647,9 +55669,10 @@ pub fn AVAsset::preferred_transform(
 ///|
 /// The following property is deprecated. Instead, use the naturalSize and preferredTransform, as appropriate, of the receiver's video tracks. See -tracksWithMediaType: below.
 ///
-/// Deprecated: macOS 10.8, iOS 5.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8, iOS 5.0, tvOS 9.0. Use the naturalSize and preferredTransform, as appropriate, of the receiver's video tracks. See -tracksWithMediaType:.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/naturalsize
+#deprecated("Apple SDK: macOS 10.8, iOS 5.0, tvOS 9.0. Use the naturalSize and preferredTransform, as appropriate, of the receiver's video tracks. See -tracksWithMediaType:.")
 pub fn AVAsset::natural_size(self : AVAsset) -> @CoreFoundation.CGSize {
   let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(
     self.as_object(),
@@ -55783,7 +55806,10 @@ pub fn AVAsset::tracks(self : AVAsset) -> @Foundation.NSArrayOf[AVAssetTrack] {
 ///
 /// - Returns: An instance of AVAssetTrack; may be nil if no track of the specified trackID is available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/track(withtrackid:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.")
 pub fn AVAsset::track_with_track_id(
   self : AVAsset,
   track_id : Int32,
@@ -55849,7 +55875,10 @@ pub fn AVAsset::load_track_with_track_id_raw(
 ///
 /// - Returns: An NSArray of AVAssetTracks; may be empty if no tracks of the specified media type are available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/tracks(withmediatype:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAsset::tracks_with_media_type(
   self : AVAsset,
   media_type : S,
@@ -55920,7 +55949,10 @@ pub fn[S : @Foundation.ToNSString] AVAsset::load_tracks_with_media_type_raw(
 ///
 /// - Returns: An NSArray of AVAssetTracks; may be empty if no tracks with the specified characteristic are available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/tracks(withmediacharacteristic:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAsset::tracks_with_media_characteristic(
   self : AVAsset,
   media_characteristic : S,
@@ -56103,7 +56135,10 @@ pub fn AVAsset::available_metadata_formats(
 ///
 /// - Returns: An NSArray containing AVMetadataItems; may be empty if there is no metadata of the specified format.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMetadataForFormat:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/metadata(forformat:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMetadataForFormat:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAsset::metadata_for_format(
   self : AVAsset,
   format : S,
@@ -56199,7 +56234,10 @@ pub fn AVAsset::available_chapter_locales(
 ///
 /// - Returns: An NSArray of AVTimedMetadataGroup.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadChapterMetadataGroupsWithTitleLocale:containingItemsWithCommonKeys:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/chaptermetadatagroups(withtitlelocale:containingitemswithcommonkeys:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadChapterMetadataGroupsWithTitleLocale:containingItemsWithCommonKeys:completionHandler: instead.")
 pub fn AVAsset::chapter_metadata_groups_with_title_locale(
   self : AVAsset,
   locale : @Foundation.NSLocale,
@@ -56310,7 +56348,10 @@ pub fn AVAsset::load_chapter_metadata_groups_with_title_locale_raw(
 ///
 /// - Returns: An NSArray of AVTimedMetadataGroup.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadChapterMetadataGroupsBestMatchingPreferredLanguages:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/chaptermetadatagroups(bestmatchingpreferredlanguages:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadChapterMetadataGroupsBestMatchingPreferredLanguages:completionHandler: instead.")
 pub fn AVAsset::chapter_metadata_groups_best_matching_preferred_languages(
   self : AVAsset,
   preferred_languages : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -56421,7 +56462,10 @@ pub fn AVAsset::available_media_characteristics_with_media_selection_options(
 ///
 /// - Returns: An instance of AVMediaSelectionGroup. May be nil.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMediaSelectionGroupForMediaCharacteristic:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/mediaselectiongroup(formediacharacteristic:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMediaSelectionGroupForMediaCharacteristic:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAsset::media_selection_group_for_media_characteristic(
   self : AVAsset,
   media_characteristic : S,
@@ -56652,7 +56696,10 @@ pub fn AVAsset::is_compatible_with_air_play_video(self : AVAsset) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use findUnusedTrackIDWithCompletionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avasset/unusedtrackid()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use findUnusedTrackIDWithCompletionHandler: instead.")
 pub fn AVAsset::unused_track_id(self : AVAsset) -> Int32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -57244,7 +57291,10 @@ pub async fn[S : @Foundation.ToNSString] AVAsset::load_media_selection_group_for
 ///
 /// - Returns: An NSArray of UTIs identifying the file types the AVURLAsset class understands.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use audiovisualContentTypes instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avurlasset/audiovisualtypes()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use audiovisualContentTypes instead.")
 pub fn AVURLAsset::audiovisual_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -57486,7 +57536,10 @@ pub fn AVURLAsset::asset_cache(self : AVURLAsset) -> AVAssetCache? {
 ///
 /// - Returns: an instance of AVAssetTrack
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use findCompatibleTrackForCompositionTrack:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avurlasset/compatibletrack(for:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use findCompatibleTrackForCompositionTrack:completionHandler: instead.")
 pub fn AVURLAsset::compatible_track_for_composition_track(
   self : AVURLAsset,
   composition_track : AVCompositionTrack,
@@ -58705,7 +58758,10 @@ pub fn AVFragmentedAsset::tracks(
 ///
 /// - Returns: An instance of AVFragmentedAssetTrack; may be nil if no track of the specified trackID is available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedasset/track(withtrackid:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.")
 pub fn AVFragmentedAsset::track_with_track_id(
   self : AVFragmentedAsset,
   track_id : Int32,
@@ -58771,7 +58827,10 @@ pub fn AVFragmentedAsset::load_track_with_track_id_raw(
 ///
 /// - Returns: An NSArray of AVFragmentedAssetTracks; may be empty if no tracks of the specified media type are available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedasset/tracks(withmediatype:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVFragmentedAsset::tracks_with_media_type(
   self : AVFragmentedAsset,
   media_type : S,
@@ -58842,7 +58901,10 @@ pub fn[S : @Foundation.ToNSString] AVFragmentedAsset::load_tracks_with_media_typ
 ///
 /// - Returns: An NSArray of AVFragmentedAssetTracks; may be empty if no tracks with the specified characteristic are available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedasset/tracks(withmediacharacteristic:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVFragmentedAsset::tracks_with_media_characteristic(
   self : AVFragmentedAsset,
   media_characteristic : S,
@@ -61399,9 +61461,10 @@ pub fn AVAssetExportSession::all_export_presets() -> @Foundation.NSArrayOf[
 ///                 The array is a complete list of the valid identifiers that can be used as arguments to
 ///                 initWithAsset:presetName: with the specified asset.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetexportsession/exportpresets(compatiblewith:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0.")
 pub fn AVAssetExportSession::export_presets_compatible_with_asset(
   asset : AVAsset,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -61622,7 +61685,10 @@ extern "C" fn avassetexportsession_maxDuration_pack(obj : Object) -> Int64 = "ob
 ///|
 /// Provides an estimate of the maximum duration of exported media that is possible given the source asset, the export preset, and the current value of fileLengthLimit. The export will not stop when it reaches this maximum duration; set the timeRange property to export only a certain time range.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use estimateMaximumDurationWithCompletionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetexportsession/maxduration
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use estimateMaximumDurationWithCompletionHandler: instead.")
 pub fn AVAssetExportSession::max_duration(
   self : AVAssetExportSession,
 ) -> @CoreMedia.CMTime {
@@ -61644,7 +61710,10 @@ pub fn AVAssetExportSession::max_duration(
 ///|
 /// Indicates the estimated byte size of exported file. Returns zero when export preset is AVAssetExportPresetPassthrough, AVAssetExportPresetAppleProRes422LPCM or AVAssetExportPresetAppleProRes4444LPCM. This property will also return zero if a numeric value (ie. not invalid, indefinite, or infinite) for the timeRange property has not been set. Note that the returned value does not take into account the source asset information. For a more accurate estimation, use estimateOutputFileLengthWithCompletionHandler.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use estimateOutputFileLengthWithCompletionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetexportsession/estimatedoutputfilelength
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use estimateOutputFileLengthWithCompletionHandler: instead.")
 pub fn AVAssetExportSession::estimated_output_file_length(
   self : AVAssetExportSession,
 ) -> Int64 {
@@ -63048,7 +63117,10 @@ extern "C" fn avassetimagegenerator_copyCGImageAtTime_actualTime_error_(
 ///
 ///   On iOS and tvOS, it is particularly important to avoid blocking.  To preserve responsiveness, a synchronous request that blocks for too long (eg, a request to generate an image from an asset on a slow HTTP server) may lead to media services being reset.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use generateCGImageAsynchronouslyForTime:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetimagegenerator/copycgimage(at:actualtime:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use generateCGImageAsynchronouslyForTime:completionHandler: instead.")
 pub fn AVAssetImageGenerator::copy_cg_image_at_time_actual_time(
   self : AVAssetImageGenerator,
   requested_time : @CoreMedia.CMTime,
@@ -64274,7 +64346,10 @@ extern "C" fn avassettrack_segmentForTrackTime_(
 ///
 /// - Returns: An AVAssetTrackSegment.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadSegmentForTrackTime:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassettrack/segment(fortracktime:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadSegmentForTrackTime:completionHandler: instead.")
 pub fn AVAssetTrack::segment_for_track_time(
   self : AVAssetTrack,
   track_time : @CoreMedia.CMTime,
@@ -64362,7 +64437,10 @@ extern "C" fn avassettrack_samplePresentationTimeForTrackTime__pack(
 ///
 /// - Returns: A CMTime; will be invalid if the trackTime is out of range
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadSamplePresentationTimeForTrackTime:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassettrack/samplepresentationtime(fortracktime:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadSamplePresentationTimeForTrackTime:completionHandler: instead.")
 pub fn AVAssetTrack::sample_presentation_time_for_track_time(
   self : AVAssetTrack,
   track_time : @CoreMedia.CMTime,
@@ -64510,7 +64588,10 @@ pub fn AVAssetTrack::available_metadata_formats(
 ///
 /// - Returns: An NSArray containing AVMetadataItems.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMetadataForFormat:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassettrack/metadata(forformat:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadMetadataForFormat:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAssetTrack::metadata_for_format(
   self : AVAssetTrack,
   format : S,
@@ -64601,7 +64682,10 @@ pub fn AVAssetTrack::available_track_association_types(
 ///
 /// - Returns: An NSArray containing AVAssetTracks; may be empty if there is no associated tracks of the specified type.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadAssociatedTracksOfType:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassettrack/associatedtracks(oftype:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use loadAssociatedTracksOfType:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVAssetTrack::associated_tracks_of_type(
   self : AVAssetTrack,
   track_association_type : S,
@@ -68351,7 +68435,10 @@ extern "C" fn avmutablecomposition_insertTimeRange_ofAsset_atTime_error_(
 ///   Existing content at the specified startTime will be pushed out by the duration of timeRange.
 ///   Note that this operation only inserts one or more track segments into affected AVMutableCompositionTracks; it does not affect the values of other track properties, either to match the corresponding values of tracks in the source asset or for any other purpose.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmutablecomposition/inserttimerange(_:of:at:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.")
 pub fn AVMutableComposition::insert_time_range(
   self : AVMutableComposition,
   time_range : @CoreMedia.CMTimeRange,
@@ -84915,7 +85002,10 @@ pub fn AVVideoCompositionInstruction::class_for_keyed_unarchiver() -> Class {
 ///
 /// - Returns: An instance of AVVideoComposition.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideocomposition/init(propertiesof:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:completionHandler: instead.")
 pub fn AVVideoComposition::video_composition_with_properties_of_asset(
   asset : AVAsset,
 ) -> AVVideoComposition {
@@ -85277,7 +85367,10 @@ pub fn AVVideoComposition::per_frame_hdr_display_metadata_policy(
 ///
 /// - Returns: An instance of AVVideoComposition.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideocomposition/init(asset:applyingcifilterswithhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead.")
 pub fn AVVideoComposition::video_composition_with_asset(
   asset : AVAsset,
   applying_ci_filters_with_handler~ : (AVAsynchronousCIImageFilteringRequest) -> Unit,
@@ -85425,7 +85518,10 @@ extern "C" fn avvideocomposition_isValidForAsset_timeRange_validationDelegate_(
 /// - Parameter timeRange: A CMTimeRange. Only those instructions with timeRanges that overlap with the specified timeRange will be validated. To validate all instructions that may be used for playback or other processing, regardless of timeRange, pass CMTimeRangeMake(kCMTimeZero, kCMTimePositiveInfinity).
 /// - Parameter validationDelegate: Indicates an object implementing the AVVideoCompositionValidationHandling protocol to receive information about troublesome portions of a video composition during processing of -isValidForAsset:. May be nil.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use isValidForTracks:assetDuration:timeRange:validationDelegate: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideocomposition/isvalid(for:timerange:validationdelegate:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use isValidForTracks:assetDuration:timeRange:validationDelegate: instead.")
 pub fn AVVideoComposition::is_valid_for_asset(
   self : AVVideoComposition,
   asset : AVAsset?,
@@ -85468,7 +85564,10 @@ pub fn AVVideoComposition::is_valid_for_asset(
 /// - Parameter validationDelegate: Indicates an object implementing the AVVideoCompositionValidationHandling protocol to receive information about troublesome portions of a video composition during processing of -determineValidityForAsset:. May be nil.
 /// - Parameter completionHandler: A block that is invoked when a determination is made about whether the video composition is valid. If the `isValid` parameter is NO, either the video composition is not valid, in which case the `error` parameter will be nil, or the answer could not be determined, in which case the `error` parameter will be non-nil and describe the failure that occurred.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideocomposition/determinevalidity(for:timerange:validationdelegate:completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub fn AVVideoComposition::determine_validity_for_asset(
   self : AVVideoComposition,
   asset : AVAsset?,
@@ -86062,7 +86161,10 @@ pub async fn AVVideoComposition::video_composition_with_asset_applying_ci_filter
 /// - Parameter validationDelegate: Indicates an object implementing the AVVideoCompositionValidationHandling protocol to receive information about troublesome portions of a video composition during processing of -determineValidityForAsset:. May be nil.
 /// - Parameter completionHandler: A block that is invoked when a determination is made about whether the video composition is valid. If the `isValid` parameter is NO, either the video composition is not valid, in which case the `error` parameter will be nil, or the answer could not be determined, in which case the `error` parameter will be non-nil and describe the failure that occurred.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideocomposition/determinevalidity(for:timerange:validationdelegate:completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0.")
 pub async fn AVVideoComposition::determine_validity_for_asset_async(
   self : AVVideoComposition,
   asset : AVAsset?,
@@ -86117,7 +86219,10 @@ pub fn AVMutableVideoComposition::video_composition() -> AVMutableVideoCompositi
 ///
 /// - Returns: An instance of AVMutableVideoComposition.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmutablevideocomposition/init(propertiesof:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:completionHandler: instead.")
 pub fn AVMutableVideoComposition::video_composition_with_properties_of_asset(
   asset : AVAsset,
 ) -> AVMutableVideoComposition {
@@ -86199,7 +86304,10 @@ pub fn AVMutableVideoComposition::video_composition_with_properties_of_asset_com
 ///
 /// - Returns: An instance of AVMutableVideoComposition.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:prototypeInstruction:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmutablevideocomposition/init(propertiesof:prototypeinstruction:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithPropertiesOfAsset:prototypeInstruction:completionHandler: instead.")
 pub fn AVMutableVideoComposition::video_composition_with_properties_of_asset_prototype_instruction(
   asset : AVAsset,
   prototype_instruction : AVVideoCompositionInstruction,
@@ -86804,7 +86912,10 @@ pub fn[S : @Foundation.ToNSString] AVMutableVideoComposition::set_per_frame_hdr_
 ///
 /// - Returns: An instance of AVMutableVideoComposition.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmutablevideocomposition/init(asset:applyingcifilterswithhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead.")
 pub fn AVMutableVideoComposition::video_composition_with_asset(
   asset : AVAsset,
   applying_ci_filters_with_handler~ : (AVAsynchronousCIImageFilteringRequest) -> Unit,
@@ -94583,7 +94694,10 @@ pub fn AVAssetResourceLoadingRequest::finish_loading_with_error(
 ///
 /// Returns: The key request data that must be transmitted to the key vendor to obtain the content key.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use -[AVContentKeyRequest makeStreamingContentKeyRequestDataForApp:contentIdentifier:options:completionHandler:] instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetresourceloadingrequest/streamingcontentkeyrequestdata(forapp:contentidentifier:options:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use -[AVContentKeyRequest makeStreamingContentKeyRequestDataForApp:contentIdentifier:options:completionHandler:] instead.")
 pub fn AVAssetResourceLoadingRequest::streaming_content_key_request_data_for_app(
   self : AVAssetResourceLoadingRequest,
   app_identifier : @Foundation.NSData,
@@ -94628,7 +94742,10 @@ pub fn AVAssetResourceLoadingRequest::streaming_content_key_request_data_for_app
 ///
 /// The data returned from this method may be used to immediately satisfy an AVAssetResourceLoadingDataRequest, as well as any subsequent requests for the same key url. The value of AVAssetResourceLoadingContentInformationRequest.contentType must be set to AVStreamingKeyDeliveryPersistentContentKeyType when responding with data created with this method.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0. Use -[AVPersistableContentKeyRequest persistableContentKeyFromKeyVendorResponse:options:error:] instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetresourceloadingrequest/persistentcontentkey(fromkeyvendorresponse:options:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0. Use -[AVPersistableContentKeyRequest persistableContentKeyFromKeyVendorResponse:options:error:] instead.")
 pub fn AVAssetResourceLoadingRequest::persistent_content_key_from_key_vendor_response(
   self : AVAssetResourceLoadingRequest,
   key_vendor_response : @Foundation.NSData,
@@ -94673,9 +94790,10 @@ pub fn AVAssetResourceLoadingRequest::persistent_content_key_from_key_vendor_res
 ///          -[AVAssetResourceLoadingDataRequest respondWithData:] to provide data, and
 ///          -[AVAssetResourceLoadingRequest finishLoading] to indicate that loading is finished.
 ///
-/// Deprecated: macOS 10.15, iOS 7.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 7.0, tvOS 9.0. Use -[AVAssetResourceLoadingRequest setResponse:], -[AVAssetResourceLoadingRequest setRedirect:], -[AVAssetResourceLoadingDataRequest respondWithData:], -[AVAssetResourceLoadingRequest finishLoading].
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetresourceloadingrequest/finishloading(with:data:redirect:)
+#deprecated("Apple SDK: macOS 10.15, iOS 7.0, tvOS 9.0. Use -[AVAssetResourceLoadingRequest setResponse:], -[AVAssetResourceLoadingRequest setRedirect:], -[AVAssetResourceLoadingDataRequest respondWithData:], -[AVAssetResourceLoadingRequest finishLoading].")
 pub fn AVAssetResourceLoadingRequest::finish_loading_with_response(
   self : AVAssetResourceLoadingRequest,
   response? : @Foundation.NSURLResponse,
@@ -101421,9 +101539,10 @@ pub fn AVAssetWriter::cancel_writing(self : AVAssetWriter) -> Unit {
 ///
 /// - Returns: A BOOL indicating whether writing successfully finished.
 ///
-/// Deprecated: macOS 10.9, iOS 6.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 6.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetwriter/finishwriting()
+#deprecated("Apple SDK: macOS 10.9, iOS 6.0, tvOS 9.0.")
 pub fn AVAssetWriter::finish_writing(self : AVAssetWriter) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -117651,7 +117770,10 @@ pub fn AVAssetDownloadTask::url_asset(self : AVAssetDownloadTask) -> AVURLAsset 
 ///|
 /// The options supplied to the download task upon initialization.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use AVAssetDownloadConfiguration instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloadtask/options
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use AVAssetDownloadConfiguration instead.")
 pub fn AVAssetDownloadTask::options(
   self : AVAssetDownloadTask,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]? {
@@ -117672,7 +117794,10 @@ pub fn AVAssetDownloadTask::options(
 ///
 /// Returns an NSArray of NSValues containing CMTimeRanges.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloadtask/loadedtimeranges
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use NSURLSessionTask.progress instead.")
 pub fn AVAssetDownloadTask::loaded_time_ranges(
   self : AVAssetDownloadTask,
 ) -> @Foundation.NSArrayOf[@Foundation.NSValue] {
@@ -117694,9 +117819,10 @@ pub fn AVAssetDownloadTask::loaded_time_ranges(
 ///
 /// This URL may have been appended with the appropriate extension for the asset.
 ///
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use the URL property of URLAsset instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloadtask/destinationurl
+#deprecated("Apple SDK: iOS 10.0. Use the URL property of URLAsset instead.")
 pub fn AVAssetDownloadTask::destination_url(
   self : AVAssetDownloadTask,
 ) -> @Foundation.NSURL {
@@ -119007,7 +119133,10 @@ pub fn AVAssetDownloadContentConfiguration::class_for_keyed_unarchiver() -> Clas
 ///|
 /// The asset supplied to the download task upon initialization.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avaggregateassetdownloadtask/urlasset
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::url_asset(
   self : AVAggregateAssetDownloadTask,
 ) -> AVURLAsset {
@@ -119024,7 +119153,10 @@ pub fn AVAggregateAssetDownloadTask::url_asset(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119033,7 +119165,10 @@ pub fn AVAggregateAssetDownloadTask::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119042,7 +119177,10 @@ pub fn AVAggregateAssetDownloadTask::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::alloc() -> AVAggregateAssetDownloadTask {
   AVAggregateAssetDownloadTask::from_object(
     @Objc2Runtime.nonnull_result(
@@ -119057,7 +119195,10 @@ pub fn AVAggregateAssetDownloadTask::alloc() -> AVAggregateAssetDownloadTask {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -119069,7 +119210,10 @@ pub fn AVAggregateAssetDownloadTask::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -119081,7 +119225,10 @@ pub fn AVAggregateAssetDownloadTask::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -119098,7 +119245,10 @@ pub fn AVAggregateAssetDownloadTask::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -119110,7 +119260,10 @@ pub fn AVAggregateAssetDownloadTask::is_subclass_of_class(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119120,7 +119273,10 @@ pub fn AVAggregateAssetDownloadTask::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119130,7 +119286,10 @@ pub fn AVAggregateAssetDownloadTask::resolve_instance_method(sel : Sel) -> Bool 
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119139,7 +119298,10 @@ pub fn AVAggregateAssetDownloadTask::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119148,7 +119310,10 @@ pub fn AVAggregateAssetDownloadTask::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119157,7 +119322,10 @@ pub fn AVAggregateAssetDownloadTask::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -119171,7 +119339,10 @@ pub fn AVAggregateAssetDownloadTask::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -119185,7 +119356,10 @@ pub fn AVAggregateAssetDownloadTask::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119194,7 +119368,10 @@ pub fn AVAggregateAssetDownloadTask::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119204,7 +119381,10 @@ pub fn AVAggregateAssetDownloadTask::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -119228,7 +119408,10 @@ pub fn AVAggregateAssetDownloadTask::cancel_previous_perform_requests_with_targe
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -119240,7 +119423,10 @@ pub fn AVAggregateAssetDownloadTask::cancel_previous_perform_requests_with_targe
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119249,7 +119435,10 @@ pub fn AVAggregateAssetDownloadTask::access_instance_variables_directly() -> Boo
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119258,7 +119447,10 @@ pub fn AVAggregateAssetDownloadTask::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -119278,7 +119470,10 @@ pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::key_paths_for_v
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -119291,7 +119486,10 @@ pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::automatically_n
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -119309,7 +119507,10 @@ pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -119327,7 +119528,10 @@ pub fn AVAggregateAssetDownloadTask::class_fallbacks_for_keyed_archiver() -> @Fo
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn AVAggregateAssetDownloadTask::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVAggregateAssetDownloadTask"),
@@ -119386,7 +119590,10 @@ pub fn AVAssetDownloadURLSession::session_with_configuration(
 /// - Parameter artworkData: NSData representing artwork data for this asset. Optional. Will show up in the usage pane of the settings app. Must work with +[UIImage imageWithData:].
 /// - Parameter options: See AVAssetDownloadTask*Key above. Configures non-default behavior for the download task. Using this parameter is required for downloading non-default media selections for HLS assets.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloadurlsession/makeassetdownloadtask(asset:assettitle:assetartworkdata:options:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn[S : @Foundation.ToNSString] AVAssetDownloadURLSession::asset_download_task_with_url_asset_asset_title(
   self : AVAssetDownloadURLSession,
   url_asset : AVURLAsset,
@@ -119434,7 +119641,10 @@ pub fn[S : @Foundation.ToNSString] AVAssetDownloadURLSession::asset_download_tas
 /// - Parameter artworkData: Artwork data for this asset. Optional. Will show up in the usage pane of the settings app.
 /// - Parameter options: See AVAssetDownloadTask*Key above. Configures non-default behavior for the download task.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloadurlsession/aggregateassetdownloadtask(with:mediaselections:assettitle:assetartworkdata:options:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Use assetDownloadTaskWithConfiguration: instead.")
 pub fn[S : @Foundation.ToNSString] AVAssetDownloadURLSession::aggregate_asset_download_task_with_url_asset(
   self : AVAssetDownloadURLSession,
   url_asset : AVURLAsset,
@@ -119509,9 +119719,10 @@ pub fn AVAssetDownloadURLSession::asset_download_task_with_configuration(
 /// - Parameter destinationURL: The local URL to download the asset to. This must be a file URL.
 /// - Parameter options: See AVAssetDownloadTask*Key above. Configures non-default behavior for the download task. Using this parameter is required for downloading non-default media selections for HLS assets.
 ///
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use assetDownloadTaskWithURLAsset:assetTitle:assetArtworkData:options: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avassetdownloadurlsession/makeassetdownloadtask(asset:destinationurl:options:)
+#deprecated("Apple SDK: iOS 10.0. Use assetDownloadTaskWithURLAsset:assetTitle:assetArtworkData:options: instead.")
 pub fn AVAssetDownloadURLSession::asset_download_task_with_url_asset(
   self : AVAssetDownloadURLSession,
   url_asset : AVURLAsset,
@@ -137469,7 +137680,10 @@ pub fn[S : @Foundation.ToNSString] AVMovie::is_compatible_with_file_type(
 ///
 /// - Returns: An instance of AVMovieTrack; may be nil if no track of the specified trackID is available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmovie/track(withtrackid:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.")
 pub fn AVMovie::track_with_track_id(
   self : AVMovie,
   track_id : Int32,
@@ -137535,7 +137749,10 @@ pub fn AVMovie::load_track_with_track_id_raw(
 ///
 /// - Returns: An NSArray of AVMovieTracks; may be empty if no tracks of the specified media type are available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmovie/tracks(withmediatype:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVMovie::tracks_with_media_type(
   self : AVMovie,
   media_type : S,
@@ -137606,7 +137823,10 @@ pub fn[S : @Foundation.ToNSString] AVMovie::load_tracks_with_media_type_raw(
 ///
 /// - Returns: An NSArray of AVMovieTracks; may be empty if no tracks with the specified characteristic are available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avmovie/tracks(withmediacharacteristic:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaCharacteristic:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVMovie::tracks_with_media_characteristic(
   self : AVMovie,
   media_characteristic : S,
@@ -140341,7 +140561,10 @@ pub fn AVFragmentedMovie::tracks(
 ///
 /// - Returns: An instance of AVFragmentedMovieTrack; may be nil if no track of the specified trackID is available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedmovie/track(withtrackid:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTrackWithTrackID:completionHandler: instead.")
 pub fn AVFragmentedMovie::track_with_track_id(
   self : AVFragmentedMovie,
   track_id : Int32,
@@ -140407,7 +140630,10 @@ pub fn AVFragmentedMovie::load_track_with_track_id_raw(
 ///
 /// - Returns: An NSArray of AVFragmentedMovieTracks; may be empty if no tracks of the specified media type are available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedmovie/tracks(withmediatype:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. Use loadTracksWithMediaType:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] AVFragmentedMovie::tracks_with_media_type(
   self : AVFragmentedMovie,
   media_type : S,
@@ -140478,7 +140704,10 @@ pub fn[S : @Foundation.ToNSString] AVFragmentedMovie::load_tracks_with_media_typ
 ///
 /// - Returns: An NSArray of AVFragmentedMovieTracks; may be empty if no tracks with the specified characteristic are available.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0. loadTracksWithMediaCharacteristic:completionHandler:.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avfragmentedmovie/tracks(withmediacharacteristic:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0. loadTracksWithMediaCharacteristic:completionHandler:.")
 pub fn[S : @Foundation.ToNSString] AVFragmentedMovie::tracks_with_media_characteristic(
   self : AVFragmentedMovie,
   media_characteristic : S,
@@ -144041,9 +144270,10 @@ pub fn AVPlayer::set_allows_capture_of_clear_key_video(
 ///
 /// For further information about Media Accessibility preferences, see MediaAccessibility framework documentation.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0. Allow AVPlayer to enable closed captions automatically according to user preferences by ensuring that the value of appliesMediaSelectionCriteriaAutomatically is YES.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/isclosedcaptiondisplayenabled
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0. Allow AVPlayer to enable closed captions automatically according to user preferences by ensuring that the value of appliesMediaSelectionCriteriaAutomatically is YES.")
 pub fn AVPlayer::is_closed_caption_display_enabled(self : AVPlayer) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -144064,9 +144294,10 @@ pub fn AVPlayer::is_closed_caption_display_enabled(self : AVPlayer) -> Bool {
 ///
 /// For further information about Media Accessibility preferences, see MediaAccessibility framework documentation.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0. Allow AVPlayer to enable closed captions automatically according to user preferences by ensuring that the value of appliesMediaSelectionCriteriaAutomatically is YES.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/isclosedcaptiondisplayenabled
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0. Allow AVPlayer to enable closed captions automatically according to user preferences by ensuring that the value of appliesMediaSelectionCriteriaAutomatically is YES.")
 pub fn AVPlayer::set_closed_caption_display_enabled(
   self : AVPlayer,
   value : Bool,
@@ -144085,7 +144316,10 @@ extern "C" fn avplayer_masterClock(obj : Object) -> @CoreMedia.CMClock = "objc2_
 ///|
 /// Use sourceClock instead.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/masterclock
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0.")
 pub fn AVPlayer::master_clock(self : AVPlayer) -> @CoreMedia.CMClock {
   avplayer_masterClock(self.as_object())
 }
@@ -144100,7 +144334,10 @@ extern "C" fn avplayer_setMasterClock_(
 ///|
 /// Use sourceClock instead.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/masterclock
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0.")
 pub fn AVPlayer::set_master_clock(
   self : AVPlayer,
   value : @CoreMedia.CMClock?,
@@ -144261,9 +144498,10 @@ pub fn[S : @Foundation.ToNSString] AVPlayer::set_external_playback_video_gravity
 ///|
 /// Indicates whether the player allows AirPlay Video playback. The default value is YES.  This property is deprecated. Use AVPlayer's -allowsExternalPlayback instead.
 ///
-/// Deprecated: iOS 6.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/allowsairplayvideo
+#deprecated("Apple SDK: iOS 6.0, tvOS 9.0.")
 pub fn AVPlayer::allows_air_play_video(self : AVPlayer) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -144274,9 +144512,10 @@ pub fn AVPlayer::allows_air_play_video(self : AVPlayer) -> Bool {
 ///|
 /// Indicates whether the player allows AirPlay Video playback. The default value is YES.  This property is deprecated. Use AVPlayer's -allowsExternalPlayback instead.
 ///
-/// Deprecated: iOS 6.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/allowsairplayvideo
+#deprecated("Apple SDK: iOS 6.0, tvOS 9.0.")
 pub fn AVPlayer::set_allows_air_play_video(
   self : AVPlayer,
   value : Bool,
@@ -144291,9 +144530,10 @@ pub fn AVPlayer::set_allows_air_play_video(
 ///|
 /// Indicates whether the player is currently playing video via AirPlay. This property is deprecated. Use AVPlayer's -externalPlaybackActive instead.
 ///
-/// Deprecated: iOS 6.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/isairplayvideoactive
+#deprecated("Apple SDK: iOS 6.0, tvOS 9.0.")
 pub fn AVPlayer::is_air_play_video_active(self : AVPlayer) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -144307,9 +144547,10 @@ pub fn AVPlayer::is_air_play_video_active(self : AVPlayer) -> Bool {
 /// The default value is NO. Has no effect if allowsAirPlayVideo is NO.
 /// This property is deprecated. Use AVPlayer's -usesExternalPlaybackWhileExternalScreenIsActive instead.
 ///
-/// Deprecated: iOS 6.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/usesairplayvideowhileairplayscreenisactive
+#deprecated("Apple SDK: iOS 6.0, tvOS 9.0.")
 pub fn AVPlayer::uses_air_play_video_while_air_play_screen_is_active(
   self : AVPlayer,
 ) -> Bool {
@@ -144325,9 +144566,10 @@ pub fn AVPlayer::uses_air_play_video_while_air_play_screen_is_active(
 /// The default value is NO. Has no effect if allowsAirPlayVideo is NO.
 /// This property is deprecated. Use AVPlayer's -usesExternalPlaybackWhileExternalScreenIsActive instead.
 ///
-/// Deprecated: iOS 6.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/usesairplayvideowhileairplayscreenisactive
+#deprecated("Apple SDK: iOS 6.0, tvOS 9.0.")
 pub fn AVPlayer::set_uses_air_play_video_while_air_play_screen_is_active(
   self : AVPlayer,
   value : Bool,
@@ -144346,7 +144588,10 @@ pub fn AVPlayer::set_uses_air_play_video_while_air_play_screen_is_active(
 ///
 /// This property indicates all of the HDR modes that the device can play. Each value indicates that an appropriate HDR display is available for the specified HDR mode. Additionally, the device must be capable of playing the specified HDR type. This property does not indicate whether video contains HDR content, whether HDR video is currently playing, or whether video is playing on an HDR display.
 ///
+/// Deprecated (SDK): iOS 26.0, tvOS 26.0, visionOS 26.0. Use eligibleForHDRPlayback instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayer/availablehdrmodes
+#deprecated("Apple SDK: iOS 26.0, tvOS 26.0, visionOS 26.0. Use eligibleForHDRPlayback instead.")
 pub fn AVPlayer::available_hdr_modes() -> @Objc2Runtime.Bitflags[
   AVPlayerHDRMode,
 ] {
@@ -151007,7 +151252,10 @@ extern "C" fn avvideooutputspecification_setOutputPixelBufferAttributes_forTagCo
 ///
 /// Since: macOS 14.2, iOS 17.2, tvOS 17.2, watchOS 10.2, visionOS 1.1 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideooutputspecification/setoutputpixelbufferattributes:fortagcollection:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVVideoOutputSpecification::set_output_pixel_buffer_attributes(
   self : AVVideoOutputSpecification,
   pixel_buffer_attributes : @Foundation.NSDictionary?,
@@ -151116,7 +151364,10 @@ pub fn AVVideoOutputSpecification::preferred_tag_collections(
 ///
 /// Since: macOS 14.2, iOS 17.2, tvOS 17.2, watchOS 10.2, visionOS 1.1 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideooutputspecification/defaultpixelbufferattributes
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVVideoOutputSpecification::default_pixel_buffer_attributes(
   self : AVVideoOutputSpecification,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]? raise @Objc2Runtime.CocoaError {
@@ -151146,7 +151397,10 @@ pub fn AVVideoOutputSpecification::default_pixel_buffer_attributes(
 ///
 /// Since: macOS 14.2, iOS 17.2, tvOS 17.2, watchOS 10.2, visionOS 1.1 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avvideooutputspecification/defaultpixelbufferattributes
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0.")
 pub fn AVVideoOutputSpecification::set_default_pixel_buffer_attributes(
   self : AVVideoOutputSpecification,
   value : @Foundation.NSDictionary?,
@@ -152657,9 +152911,10 @@ pub fn AVPlayerItem::presentation_size(
 ///
 /// This property must be accessed on the main thread/queue.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0. Use AVPlayerItemMetadataOutput to obtain timed metadata.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/timedmetadata
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0. Use AVPlayerItemMetadataOutput to obtain timed metadata.")
 pub fn AVPlayerItem::timed_metadata(
   self : AVPlayerItem,
 ) -> @Foundation.NSArrayOf[AVMetadataItem]? {
@@ -153628,7 +153883,10 @@ pub fn[S : @Foundation.ToNSString] AVPlayerItem::set_audio_time_pitch_algorithm(
 ///
 /// When audio spatialization is allowed for an AVPlayerItem, the AVPlayer may render multichannel audio if available even if the output device doesn't support multichannel audio on its own, via use of a synthetic channel layout. When audio spatialization is not allowed, the AVPlayer must render audio with a channel layout that best matches the capabilities of the output device. This property is not observable. Defaults to YES.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0. Use allowedAudioSpatializationFormats instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/isaudiospatializationallowed
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0. Use allowedAudioSpatializationFormats instead.")
 pub fn AVPlayerItem::is_audio_spatialization_allowed(
   self : AVPlayerItem,
 ) -> Bool {
@@ -153643,7 +153901,10 @@ pub fn AVPlayerItem::is_audio_spatialization_allowed(
 ///
 /// When audio spatialization is allowed for an AVPlayerItem, the AVPlayer may render multichannel audio if available even if the output device doesn't support multichannel audio on its own, via use of a synthetic channel layout. When audio spatialization is not allowed, the AVPlayer must render audio with a channel layout that best matches the capabilities of the output device. This property is not observable. Defaults to YES.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0. Use allowedAudioSpatializationFormats instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/isaudiospatializationallowed
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0. Use allowedAudioSpatializationFormats instead.")
 pub fn AVPlayerItem::set_audio_spatialization_allowed(
   self : AVPlayerItem,
   value : Bool,
@@ -154475,7 +154736,10 @@ pub fn AVPlayerItem::effective_media_presentation_settings_for_media_selection_g
 ///
 /// - Returns: An autoreleased AVPlayerItemAccessLog instance.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use fetchAccessLogWithCompletionHandler:.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/accesslog()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use fetchAccessLogWithCompletionHandler:.")
 pub fn AVPlayerItem::access_log(self : AVPlayerItem) -> AVPlayerItemAccessLog? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -154499,7 +154763,10 @@ pub fn AVPlayerItem::access_log(self : AVPlayerItem) -> AVPlayerItemAccessLog? {
 ///
 /// - Returns: An autoreleased AVPlayerItemErrorLog instance.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use fetchErrorLogWithCompletionHandler:.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/errorlog()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use fetchErrorLogWithCompletionHandler:.")
 pub fn AVPlayerItem::error_log(self : AVPlayerItem) -> AVPlayerItemErrorLog? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -154730,9 +154997,10 @@ extern "C" fn avplayeritem_seekToTime_(
 ///
 /// - Parameter time:
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0. Use -seekToTime:completionHandler:, passing nil for the completionHandler if you don't require notification of completion.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/seek(to:)-1dpto
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0. Use -seekToTime:completionHandler:, passing nil for the completionHandler if you don't require notification of completion.")
 pub fn AVPlayerItem::seek_to_time(
   self : AVPlayerItem,
   time : @CoreMedia.CMTime,
@@ -154779,9 +155047,10 @@ extern "C" fn avplayeritem_seekToTime_toleranceBefore_toleranceAfter_(
 /// - Parameter toleranceBefore:
 /// - Parameter toleranceAfter:
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0. Use -seekToTime:toleranceBefore:toleranceAfter:completionHandler:, passing nil for the completionHandler if you don't require notification of completion.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/seek(to:tolerancebefore:toleranceafter:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0. Use -seekToTime:toleranceBefore:toleranceAfter:completionHandler:, passing nil for the completionHandler if you don't require notification of completion.")
 pub fn AVPlayerItem::seek_to_time_tolerance_before(
   self : AVPlayerItem,
   time : @CoreMedia.CMTime,
@@ -154816,9 +155085,10 @@ pub fn AVPlayerItem::seek_to_time_tolerance_before(
 ///
 /// - Returns: Returns true if the playhead was moved to the supplied date.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0. Use -seekToDate:completionHandler:, passing nil for the completionHandler if you don't require notification of completion.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/seek(to:)-3s9d8
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0. Use -seekToDate:completionHandler:, passing nil for the completionHandler if you don't require notification of completion.")
 pub fn AVPlayerItem::seek_to_date(
   self : AVPlayerItem,
   date : @Foundation.NSDate,
@@ -154839,9 +155109,10 @@ pub fn AVPlayerItem::seek_to_date(
 ///
 /// - Returns: An instance of AVMediaSelectionOption that describes the currently selection option in the group.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0. Use currentMediaSelection to obtain an instance of AVMediaSelection, which encompasses the currently selected AVMediaSelectionOption in each of the available AVMediaSelectionGroups.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritem/selectedmediaoption(in:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0. Use currentMediaSelection to obtain an instance of AVMediaSelection, which encompasses the currently selected AVMediaSelectionOption in each of the available AVMediaSelectionGroups.")
 pub fn AVPlayerItem::selected_media_option_in_media_selection_group(
   self : AVPlayerItem,
   media_selection_group : AVMediaSelectionGroup,
@@ -156325,9 +156596,10 @@ pub fn AVPlayerItemErrorLog::class_for_keyed_unarchiver() -> Class {
 /// This property is not observable.
 /// This property is deprecated. Use numberOfMediaRequests instead.
 ///
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritemaccesslogevent/numberofsegmentsdownloaded
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0.")
 pub fn AVPlayerItemAccessLogEvent::number_of_segments_downloaded(
   self : AVPlayerItemAccessLogEvent,
 ) -> Int64 {
@@ -156673,9 +156945,10 @@ pub fn AVPlayerItemAccessLogEvent::download_overdue(
 /// Value is negative if unknown. Corresponds to "c-observed-max-bitrate".
 /// This property is not observable.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0. Use observedBitrateStandardDeviation to monitor variance in network bitrate.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritemaccesslogevent/observedmaxbitrate
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0. Use observedBitrateStandardDeviation to monitor variance in network bitrate.")
 pub fn AVPlayerItemAccessLogEvent::observed_max_bitrate(
   self : AVPlayerItemAccessLogEvent,
 ) -> Double {
@@ -156691,9 +156964,10 @@ pub fn AVPlayerItemAccessLogEvent::observed_max_bitrate(
 /// Value is negative if unknown. Corresponds to "c-observed-min-bitrate".
 /// This property is not observable.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0. Use observedBitrateStandardDeviation to monitor variance in network bitrate.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayeritemaccesslogevent/observedminbitrate
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0. Use observedBitrateStandardDeviation to monitor variance in network bitrate.")
 pub fn AVPlayerItemAccessLogEvent::observed_min_bitrate(
   self : AVPlayerItemAccessLogEvent,
 ) -> Double {
@@ -164932,7 +165206,10 @@ extern "C" fn avplayerinterstitialevent_interstitialEventWithPrimaryItem_identif
 ///
 /// - Returns: An instance of AVPlayerInterstitialEvent.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use interstitialEventWithPrimaryItem:time: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayerinterstitialevent/interstitialeventwithprimaryitem:identifier:time:templateitems:restrictions:resumptionoffset:playoutlimit:userdefinedattributes:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use interstitialEventWithPrimaryItem:time: instead.")
 pub fn AVPlayerInterstitialEvent::interstitial_event_with_primary_item_identifier_time(
   primary_item : AVPlayerItem,
   identifier : @Foundation.NSString?,
@@ -165013,7 +165290,10 @@ extern "C" fn avplayerinterstitialevent_interstitialEventWithPrimaryItem_identif
 ///
 /// - Returns: An instance of AVPlayerInterstitialEvent.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use interstitialEventWithPrimaryItem:date: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avplayerinterstitialevent/interstitialeventwithprimaryitem:identifier:date:templateitems:restrictions:resumptionoffset:playoutlimit:userdefinedattributes:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0. Use interstitialEventWithPrimaryItem:date: instead.")
 pub fn AVPlayerInterstitialEvent::interstitial_event_with_primary_item_identifier_date(
   primary_item : AVPlayerItem,
   identifier : @Foundation.NSString?,
@@ -170339,7 +170619,10 @@ pub fn AVRouteDetector::multiple_routes_detected(
 ///
 ///  Only set this to YES if also using AVCustomRoutingController.
 ///
+/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Please use AVSystemRouting.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avroutedetector/detectscustomroutes
+#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Please use AVSystemRouting.")
 pub fn AVRouteDetector::detects_custom_routes(self : AVRouteDetector) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -170352,7 +170635,10 @@ pub fn AVRouteDetector::detects_custom_routes(self : AVRouteDetector) -> Bool {
 ///
 ///  Only set this to YES if also using AVCustomRoutingController.
 ///
+/// Deprecated (SDK): iOS 27.0, visionOS 27.0. Please use AVSystemRouting.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avroutedetector/detectscustomroutes
+#deprecated("Apple SDK: iOS 27.0, visionOS 27.0. Please use AVSystemRouting.")
 pub fn AVRouteDetector::set_detects_custom_routes(
   self : AVRouteDetector,
   value : Bool,
@@ -171641,7 +171927,10 @@ extern "C" fn avsamplebufferdisplaylayer_timebase(
 ///
 /// The timebase is read-only. Use the AVSampleBufferRenderSynchronizer to set the rate or time.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's timebase instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/timebase
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's timebase instead.")
 pub fn AVSampleBufferDisplayLayer::timebase(
   self : AVSampleBufferDisplayLayer,
 ) -> @CoreMedia.CMTimebase {
@@ -171655,7 +171944,10 @@ pub fn AVSampleBufferDisplayLayer::timebase(
 ///
 /// This property is key value observable.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's status instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/status
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's status instead.")
 pub fn AVSampleBufferDisplayLayer::status(
   self : AVSampleBufferDisplayLayer,
 ) -> AVQueuedSampleBufferRenderingStatus {
@@ -171673,7 +171965,10 @@ pub fn AVSampleBufferDisplayLayer::status(
 ///
 /// The value of this property is an NSError that describes what caused the display layer to no longer be able to enqueue sample buffers. If the status is not AVQueuedSampleBufferRenderingStatusFailed, the value of this property is nil.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's error instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/error
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's error instead.")
 pub fn AVSampleBufferDisplayLayer::error(
   self : AVSampleBufferDisplayLayer,
 ) -> @Foundation.NSError? {
@@ -171722,7 +172017,10 @@ extern "C" fn avsamplebufferdisplaylayer_enqueueSampleBuffer_(
 ///
 /// The combination of either a non-NULL controlTimebase or an AVSampleBufferRenderSynchronizer with the use of kCMSampleAttachmentKey_DisplayImmediately as an attachment to the CMSampleBuffers that are enqueued for display is not recommended.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's enqueueSampleBuffer: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/enqueue(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's enqueueSampleBuffer: instead.")
 pub fn AVSampleBufferDisplayLayer::enqueue_sample_buffer(
   self : AVSampleBufferDisplayLayer,
   sample_buffer : @CoreMedia.CMSampleBuffer,
@@ -171740,7 +172038,10 @@ pub fn AVSampleBufferDisplayLayer::enqueue_sample_buffer(
 /// so the next frame passed to enqueueSampleBuffer: should be an IDR frame
 /// (also known as a key frame or sync sample).
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's flush instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/flush()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's flush instead.")
 pub fn AVSampleBufferDisplayLayer::flush(
   self : AVSampleBufferDisplayLayer,
 ) -> Unit {
@@ -171757,7 +172058,10 @@ pub fn AVSampleBufferDisplayLayer::flush(
 /// so the next frame passed to enqueueSampleBuffer: should be an IDR frame
 /// (also known as a key frame or sync sample).
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's flushWithRemovalOfDisplayedImage:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/flushandremoveimage()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's flushWithRemovalOfDisplayedImage:completionHandler: instead.")
 pub fn AVSampleBufferDisplayLayer::flush_and_remove_image(
   self : AVSampleBufferDisplayLayer,
 ) -> Unit {
@@ -171775,7 +172079,10 @@ pub fn AVSampleBufferDisplayLayer::flush_and_remove_image(
 /// Clients can track changes to this property via AVSampleBufferDisplayLayerRequiresFlushToResumeDecodingDidChangeNotification.
 /// This property is not key value observable.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's requiresFlushToResumeDecoding instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/requiresflushtoresumedecoding
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's requiresFlushToResumeDecoding instead.")
 pub fn AVSampleBufferDisplayLayer::requires_flush_to_resume_decoding(
   self : AVSampleBufferDisplayLayer,
 ) -> Bool {
@@ -171810,7 +172117,10 @@ pub fn AVSampleBufferDisplayLayer::requires_flush_to_resume_decoding(
 ///
 /// This property is not key value observable.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's readyForMoreMediaData instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/isreadyformoremediadata
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's readyForMoreMediaData instead.")
 pub fn AVSampleBufferDisplayLayer::is_ready_for_more_media_data(
   self : AVSampleBufferDisplayLayer,
 ) -> Bool {
@@ -171835,7 +172145,10 @@ pub fn AVSampleBufferDisplayLayer::is_ready_for_more_media_data(
 /// AVSampleBufferDisplayLayer without a call to stopRequestingMediaData will result
 /// in undefined behavior.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's requestMediaDataWhenReadyOnQueue:usingBlock: instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/requestmediadatawhenready(on:using:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's requestMediaDataWhenReadyOnQueue:usingBlock: instead.")
 pub fn AVSampleBufferDisplayLayer::request_media_data_when_ready_on_queue(
   self : AVSampleBufferDisplayLayer,
   queue : @Dispatch.DispatchQueue,
@@ -171871,7 +172184,10 @@ pub fn AVSampleBufferDisplayLayer::request_media_data_when_ready_on_queue_raw(
 ///
 /// This method may be called from outside the block or from within the block.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's stopRequestingMediaData instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/stoprequestingmediadata()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's stopRequestingMediaData instead.")
 pub fn AVSampleBufferDisplayLayer::stop_requesting_media_data(
   self : AVSampleBufferDisplayLayer,
 ) -> Unit {
@@ -171886,7 +172202,10 @@ pub fn AVSampleBufferDisplayLayer::stop_requesting_media_data(
 ///
 /// Clients should fetch the value of this property to learn if the renderer has had enough media data enqueued to start playback reliably. Starting playback when this property is NO may prevent smooth playback following an immediate start.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's hasSufficientMediaDataForReliablePlaybackStart instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/hassufficientmediadataforreliableplaybackstart
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0. Use sampleBufferRenderer's hasSufficientMediaDataForReliablePlaybackStart instead.")
 pub fn AVSampleBufferDisplayLayer::has_sufficient_media_data_for_reliable_playback_start(
   self : AVSampleBufferDisplayLayer,
 ) -> Bool {
@@ -174307,9 +174626,10 @@ extern "C" fn avsamplebuffergenerator_createSampleBufferForRequest_(
 ) -> @CoreMedia.CMSampleBuffer = "objc2_AVSampleBufferGenerator_createSampleBufferForRequest_"
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use -createSampleBufferForRequest: error:, passing NULL for the error if not required.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avsamplebuffergenerator/createsamplebuffer(for:)
+#deprecated("Apple SDK: macOS 13.0. Use -createSampleBufferForRequest: error:, passing NULL for the error if not required.")
 pub fn AVSampleBufferGenerator::create_sample_buffer_for_request(
   self : AVSampleBufferGenerator,
   request : AVSampleBufferRequest,
@@ -179240,9 +179560,10 @@ pub fn AVCaptureReactionEffectState::class_for_keyed_unarchiver() -> Class {
 ///
 ///    This method returns an array of AVCaptureDevice instances for input devices currently connected and available for capture. The returned array contains all devices that are available at the time the method is called. Applications should observe AVCaptureDeviceWasConnectedNotification and AVCaptureDeviceWasDisconnectedNotification to be notified when the list of available devices has changed.
 ///
-/// Deprecated: macOS 10.15, iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0, watchOS 3.0. Use AVCaptureDeviceDiscoverySession instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturedevice/devices()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0, watchOS 3.0. Use AVCaptureDeviceDiscoverySession instead.")
 pub fn AVCaptureDevice::devices() -> @Foundation.NSArrayOf[AVCaptureDevice] {
   let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -179269,9 +179590,10 @@ pub fn AVCaptureDevice::devices() -> @Foundation.NSArrayOf[AVCaptureDevice] {
 ///
 ///    This method returns an array of AVCaptureDevice instances for input devices currently connected and available for capture that provide media of the given type. Media type constants are defined in AVMediaFormat.h. The returned array contains all devices that are available at the time the method is called. Applications should observe AVCaptureDeviceWasConnectedNotification and AVCaptureDeviceWasDisconnectedNotification to be notified when the list of available devices has changed.
 ///
-/// Deprecated: macOS 10.15, iOS 10.0, watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0, watchOS 3.0. Use AVCaptureDeviceDiscoverySession instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturedevice/devices(for:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0, watchOS 3.0. Use AVCaptureDeviceDiscoverySession instead.")
 pub fn[S : @Foundation.ToNSString] AVCaptureDevice::devices_with_media_type(
   media_type : S,
 ) -> @Foundation.NSArrayOf[AVCaptureDevice] {
@@ -180582,6 +180904,8 @@ pub fn AVCaptureDevice::is_flash_available(self : AVCaptureDevice) -> Bool {
 ///
 ///    The receiver's flashMode property can only be set to a certain mode if this method returns YES for that mode.
 ///
+/// Deprecated on iOS 10.0; still current on the other platforms. Use AVCapturePhotoOutput's -supportedFlashModes instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturedevice/isflashmodesupported(_:)
 pub fn AVCaptureDevice::is_flash_mode_supported(
   self : AVCaptureDevice,
@@ -180600,6 +180924,8 @@ pub fn AVCaptureDevice::is_flash_mode_supported(
 ///    The value of this property is an AVCaptureFlashMode that determines the mode of the receiver's flash, if it has one. -setFlashMode: throws an NSInvalidArgumentException if set to an unsupported value (see -isFlashModeSupported:). -setFlashMode: throws an NSGenericException if called without first obtaining exclusive access to the receiver using lockForConfiguration:. Clients can observe automatic changes to the receiver's flashMode by key value observing this property.
 ///
 ///    When using AVCapturePhotoOutput, AVCaptureDevice's flashMode property is ignored. You specify flashMode on a per photo basis by setting the AVCapturePhotoSettings.flashMode property.
+///
+/// Deprecated on iOS 10.0; still current on the other platforms. Use AVCapturePhotoSettings.flashMode instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturedevice/flashmode-swift.property
 pub fn AVCaptureDevice::flash_mode(
@@ -180620,6 +180946,8 @@ pub fn AVCaptureDevice::flash_mode(
 ///    The value of this property is an AVCaptureFlashMode that determines the mode of the receiver's flash, if it has one. -setFlashMode: throws an NSInvalidArgumentException if set to an unsupported value (see -isFlashModeSupported:). -setFlashMode: throws an NSGenericException if called without first obtaining exclusive access to the receiver using lockForConfiguration:. Clients can observe automatic changes to the receiver's flashMode by key value observing this property.
 ///
 ///    When using AVCapturePhotoOutput, AVCaptureDevice's flashMode property is ignored. You specify flashMode on a per photo basis by setting the AVCapturePhotoSettings.flashMode property.
+///
+/// Deprecated on iOS 10.0; still current on the other platforms. Use AVCapturePhotoSettings.flashMode instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturedevice/flashmode-swift.property
 pub fn AVCaptureDevice::set_flash_mode(
@@ -182694,9 +183022,10 @@ pub fn AVCaptureDevice::virtual_device_switch_over_video_zoom_factors(
 ///
 ///    The value of this property is a BOOL indicating whether the receiver's flash is currently active. When the flash is active, it will flash if a still image is captured. When a still image is captured with the flash active, exposure and white balance settings are overridden for the still. This is true even when using AVCaptureExposureModeCustom and/or AVCaptureWhiteBalanceModeLocked. This property is key-value observable.
 ///
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use AVCapturePhotoOutput's -isFlashScene instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturedevice/isflashactive
+#deprecated("Apple SDK: iOS 10.0. Use AVCapturePhotoOutput's -isFlashScene instead.")
 pub fn AVCaptureDevice::is_flash_active(self : AVCaptureDevice) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -184275,9 +184604,10 @@ pub fn AVCaptureDevice::cancel_video_zoom_ramp(self : AVCaptureDevice) -> Unit {
 ///
 ///    This is the zoom factor at which the wide angle camera's field of view matches telephoto camera's full field of view. On non-DualCamera devices this will return 1.0. As of iOS 13.0, this API has been deprecated in favor of virtualDeviceSwitchOverVideoZoomFactors.
 ///
-/// Deprecated: iOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturedevice/dualcameraswitchovervideozoomfactor
+#deprecated("Apple SDK: iOS 13.0.")
 pub fn AVCaptureDevice::dual_camera_switch_over_video_zoom_factor(
   self : AVCaptureDevice,
 ) -> Double {
@@ -189523,9 +189853,10 @@ pub fn AVCaptureDeviceFormat::is_video_stabilization_mode_supported(
 ///
 ///    videoStabilizationSupported is a BOOL indicating whether the format can be stabilized using AVCaptureConnection -setEnablesVideoStabilizationWhenAvailable. This property is deprecated. Use isVideoStabilizationModeSupported: instead.
 ///
-/// Deprecated: iOS 8.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, watchOS 2.0. Use isVideoStabilizationModeSupported: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturedevice/format/isvideostabilizationsupported
+#deprecated("Apple SDK: iOS 8.0, watchOS 2.0. Use isVideoStabilizationModeSupported: instead.")
 pub fn AVCaptureDeviceFormat::is_video_stabilization_supported(
   self : AVCaptureDeviceFormat,
 ) -> Bool {
@@ -189834,9 +190165,10 @@ extern "C" fn avcapturedeviceformat_highResolutionStillImageDimensions_pack(
 ///       - Depth data accompanying still images is not supported by AVCaptureStillImageOutput. You must use AVCapturePhotoOutput.
 ///       - By opting in for depth data ( -[AVCapturePhotoSettings setDepthDataDeliveryEnabled:YES] ), you implicitly opt in for high resolution depth data if it's available. You may query the -[AVCaptureDevice activeDepthDataFormat]'s highResolutionStillImageDimensions to discover the depth data resolution that will be delivered with captured photos.
 ///
-/// Deprecated: iOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, watchOS 9.0. Use supportedMaxPhotoDimensions instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturedevice/format/highresolutionstillimagedimensions
+#deprecated("Apple SDK: iOS 16.0, watchOS 9.0. Use supportedMaxPhotoDimensions instead.")
 pub fn AVCaptureDeviceFormat::high_resolution_still_image_dimensions(
   self : AVCaptureDeviceFormat,
 ) -> (Int32, Int32) {
@@ -189864,9 +190196,10 @@ pub fn AVCaptureDeviceFormat::is_highest_photo_quality_supported(
 ///|
 ///    A deprecated property. Please use supportedVideoZoomFactorsForDepthDataDelivery instead
 ///
-/// Deprecated: iOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, watchOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturedevice/format/videominzoomfactorfordepthdatadelivery
+#deprecated("Apple SDK: iOS 16.0, watchOS 9.0.")
 pub fn AVCaptureDeviceFormat::video_min_zoom_factor_for_depth_data_delivery(
   self : AVCaptureDeviceFormat,
 ) -> Double {
@@ -189879,9 +190212,10 @@ pub fn AVCaptureDeviceFormat::video_min_zoom_factor_for_depth_data_delivery(
 ///|
 ///    A deprecated property. Please use supportedVideoZoomFactorsForDepthDataDelivery instead
 ///
-/// Deprecated: iOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, watchOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturedevice/format/videomaxzoomfactorfordepthdatadelivery
+#deprecated("Apple SDK: iOS 16.0, watchOS 9.0.")
 pub fn AVCaptureDeviceFormat::video_max_zoom_factor_for_depth_data_delivery(
   self : AVCaptureDeviceFormat,
 ) -> Double {
@@ -189893,6 +190227,9 @@ pub fn AVCaptureDeviceFormat::video_max_zoom_factor_for_depth_data_delivery(
 
 ///|
 ///    A deprecated property. Please use supportedVideoZoomRangesForDepthDataDelivery
+///
+/// Deprecated (SDK): iOS 17.2, tvOS 17.2.
+#deprecated("Apple SDK: iOS 17.2, tvOS 17.2.")
 pub fn AVCaptureDeviceFormat::supported_video_zoom_factors_for_depth_data_delivery(
   self : AVCaptureDeviceFormat,
 ) -> @Foundation.NSArrayOf[@Foundation.NSNumber] {
@@ -191394,9 +191731,10 @@ extern "C" fn avcapturesession_masterClock(obj : Object) -> @CoreMedia.CMClock =
 ///
 ///    Deprecated. Please use synchronizationClock instead.
 ///
-/// Deprecated: macOS 12.3, iOS 15.4, watchOS 8.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.3, iOS 15.4, watchOS 8.5.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturesession/masterclock
+#deprecated("Apple SDK: macOS 12.3, iOS 15.4, watchOS 8.5.")
 pub fn AVCaptureSession::master_clock(
   self : AVCaptureSession,
 ) -> @CoreMedia.CMClock {
@@ -193266,7 +193604,8 @@ pub fn AVCaptureConnection::set_video_rotation_angle(
 ///
 ///    This property is deprecated. Use -isVideoRotationAngleSupported: instead.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0. Use -isVideoRotationAngleSupported: instead.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0. Use -isVideoRotationAngleSupported: instead.")
 pub fn AVCaptureConnection::is_video_orientation_supported(
   self : AVCaptureConnection,
 ) -> Bool {
@@ -193281,9 +193620,10 @@ pub fn AVCaptureConnection::is_video_orientation_supported(
 ///
 ///    This property is deprecated. Use -videoRotationAngle instead. This property may only be set if -isVideoOrientationSupported returns YES, otherwise an NSInvalidArgumentException is thrown.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0. Use -videoRotationAngle instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcaptureconnection/videoorientation
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0. Use -videoRotationAngle instead.")
 pub fn AVCaptureConnection::video_orientation(
   self : AVCaptureConnection,
 ) -> AVCaptureVideoOrientation {
@@ -193301,9 +193641,10 @@ pub fn AVCaptureConnection::video_orientation(
 ///
 ///    This property is deprecated. Use -videoRotationAngle instead. This property may only be set if -isVideoOrientationSupported returns YES, otherwise an NSInvalidArgumentException is thrown.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0. Use -videoRotationAngle instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcaptureconnection/videoorientation
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0. Use -videoRotationAngle instead.")
 pub fn AVCaptureConnection::set_video_orientation(
   self : AVCaptureConnection,
   value : AVCaptureVideoOrientation,
@@ -193369,6 +193710,8 @@ pub fn AVCaptureConnection::set_video_field_mode(
 ///    This property is only applicable to AVCaptureConnection instances involving video. In such connections, the videoMinFrameDuration property may only be set if -isVideoMinFrameDurationSupported returns YES.
 ///
 ///    This property is deprecated on iOS, where min and max frame rate adjustments are applied exclusively at the AVCaptureDevice using the activeVideoMinFrameDuration and activeVideoMaxFrameDuration properties. On macOS, frame rate adjustments are supported both at the AVCaptureDevice and at AVCaptureConnection, enabling connections to output different frame rates.
+///
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use AVCaptureDevice's activeFormat.videoSupportedFrameRateRanges instead.
 pub fn AVCaptureConnection::is_video_min_frame_duration_supported(
   self : AVCaptureConnection,
 ) -> Bool {
@@ -193390,6 +193733,8 @@ extern "C" fn avcaptureconnection_videoMinFrameDuration_pack(
 ///    The value of this property is a CMTime specifying the minimum duration of each video frame output by the receiver, placing a lower bound on the amount of time that should separate consecutive frames. This is equivalent to the reciprocal of the maximum frame rate. A value of kCMTimeZero or kCMTimeInvalid indicates an unlimited maximum frame rate. The default value is kCMTimeInvalid.
 ///
 ///    This property is deprecated on iOS, where min and max frame rate adjustments are applied exclusively at the AVCaptureDevice using the activeVideoMinFrameDuration and activeVideoMaxFrameDuration properties. On macOS, frame rate adjustments are supported both at the AVCaptureDevice and at AVCaptureConnection, enabling connections to output different frame rates.
+///
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use AVCaptureDevice's activeVideoMinFrameDuration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcaptureconnection/videominframeduration
 pub fn AVCaptureConnection::video_min_frame_duration(
@@ -193429,6 +193774,8 @@ extern "C" fn avcaptureconnection_setVideoMinFrameDuration_(
 ///
 ///    This property is deprecated on iOS, where min and max frame rate adjustments are applied exclusively at the AVCaptureDevice using the activeVideoMinFrameDuration and activeVideoMaxFrameDuration properties. On macOS, frame rate adjustments are supported both at the AVCaptureDevice and at AVCaptureConnection, enabling connections to output different frame rates.
 ///
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use AVCaptureDevice's activeVideoMinFrameDuration instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcaptureconnection/videominframeduration
 pub fn AVCaptureConnection::set_video_min_frame_duration(
   self : AVCaptureConnection,
@@ -193449,6 +193796,8 @@ pub fn AVCaptureConnection::set_video_min_frame_duration(
 ///    This property is only applicable to AVCaptureConnection instances involving video. In such connections, the videoMaxFrameDuration property may only be set if -isVideoMaxFrameDurationSupported returns YES.
 ///
 ///    This property is deprecated on iOS, where min and max frame rate adjustments are applied exclusively at the AVCaptureDevice using the activeVideoMinFrameDuration and activeVideoMaxFrameDuration properties. On macOS, frame rate adjustments are supported both at the AVCaptureDevice and at AVCaptureConnection, enabling connections to output different frame rates.
+///
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use AVCaptureDevice's activeFormat.videoSupportedFrameRateRanges instead.
 pub fn AVCaptureConnection::is_video_max_frame_duration_supported(
   self : AVCaptureConnection,
 ) -> Bool {
@@ -193470,6 +193819,8 @@ extern "C" fn avcaptureconnection_videoMaxFrameDuration_pack(
 ///    The value of this property is a CMTime specifying the maximum duration of each video frame output by the receiver, placing an upper bound on the amount of time that should separate consecutive frames. This is equivalent to the reciprocal of the minimum frame rate. A value of kCMTimeZero or kCMTimeInvalid indicates an unlimited minimum frame rate. The default value is kCMTimeInvalid.
 ///
 ///    This property is deprecated on iOS, where min and max frame rate adjustments are applied exclusively at the AVCaptureDevice using the activeVideoMinFrameDuration and activeVideoMaxFrameDuration properties. On macOS, frame rate adjustments are supported both at the AVCaptureDevice and at AVCaptureConnection, enabling connections to output different frame rates.
+///
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use AVCaptureDevice's activeVideoMaxFrameDuration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcaptureconnection/videomaxframeduration
 pub fn AVCaptureConnection::video_max_frame_duration(
@@ -193508,6 +193859,8 @@ extern "C" fn avcaptureconnection_setVideoMaxFrameDuration_(
 ///    The value of this property is a CMTime specifying the maximum duration of each video frame output by the receiver, placing an upper bound on the amount of time that should separate consecutive frames. This is equivalent to the reciprocal of the minimum frame rate. A value of kCMTimeZero or kCMTimeInvalid indicates an unlimited minimum frame rate. The default value is kCMTimeInvalid.
 ///
 ///    This property is deprecated on iOS, where min and max frame rate adjustments are applied exclusively at the AVCaptureDevice using the activeVideoMinFrameDuration and activeVideoMaxFrameDuration properties. On macOS, frame rate adjustments are supported both at the AVCaptureDevice and at AVCaptureConnection, enabling connections to output different frame rates.
+///
+/// Deprecated on iOS 7.0, watchOS 2.0; still current on the other platforms. Use AVCaptureDevice's activeVideoMaxFrameDuration instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcaptureconnection/videomaxframeduration
 pub fn AVCaptureConnection::set_video_max_frame_duration(
@@ -193762,9 +194115,10 @@ pub fn AVCaptureConnection::is_video_stabilization_supported(
 ///
 ///    This property is only applicable to AVCaptureConnection instances involving video. On devices where the video stabilization feature is supported, only a subset of available source formats and resolutions may be available for stabilization. The videoStabilizationEnabled property returns YES if video stabilization is currently in use. This property is key-value observable. This property is deprecated. Use activeVideoStabilizationMode instead.
 ///
-/// Deprecated: iOS 8.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, watchOS 2.0. Use activeVideoStabilizationMode instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcaptureconnection/isvideostabilizationenabled
+#deprecated("Apple SDK: iOS 8.0, watchOS 2.0. Use activeVideoStabilizationMode instead.")
 pub fn AVCaptureConnection::is_video_stabilization_enabled(
   self : AVCaptureConnection,
 ) -> Bool {
@@ -193779,9 +194133,10 @@ pub fn AVCaptureConnection::is_video_stabilization_enabled(
 ///
 ///    This property is only applicable to AVCaptureConnection instances involving video. On devices where the video stabilization feature is supported, only a subset of available source formats and resolutions may be available for stabilization. By setting the enablesVideoStabilizationWhenAvailable property to YES, video flowing through the receiver is stabilized when available. Enabling video stabilization may introduce additional latency into the video capture pipeline. Clients may key-value observe the videoStabilizationEnabled property to know when stabilization is in use or not. The default value is NO. For apps linked before iOS 6.0, the default value is YES for a video connection attached to an AVCaptureMovieFileOutput instance. For apps linked on or after iOS 6.0, the default value is always NO. This property is deprecated. Use preferredVideoStabilizationMode instead.
 ///
-/// Deprecated: iOS 8.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, watchOS 2.0. Use preferredVideoStabilizationMode instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcaptureconnection/enablesvideostabilizationwhenavailable
+#deprecated("Apple SDK: iOS 8.0, watchOS 2.0. Use preferredVideoStabilizationMode instead.")
 pub fn AVCaptureConnection::enables_video_stabilization_when_available(
   self : AVCaptureConnection,
 ) -> Bool {
@@ -193796,9 +194151,10 @@ pub fn AVCaptureConnection::enables_video_stabilization_when_available(
 ///
 ///    This property is only applicable to AVCaptureConnection instances involving video. On devices where the video stabilization feature is supported, only a subset of available source formats and resolutions may be available for stabilization. By setting the enablesVideoStabilizationWhenAvailable property to YES, video flowing through the receiver is stabilized when available. Enabling video stabilization may introduce additional latency into the video capture pipeline. Clients may key-value observe the videoStabilizationEnabled property to know when stabilization is in use or not. The default value is NO. For apps linked before iOS 6.0, the default value is YES for a video connection attached to an AVCaptureMovieFileOutput instance. For apps linked on or after iOS 6.0, the default value is always NO. This property is deprecated. Use preferredVideoStabilizationMode instead.
 ///
-/// Deprecated: iOS 8.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, watchOS 2.0. Use preferredVideoStabilizationMode instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcaptureconnection/enablesvideostabilizationwhenavailable
+#deprecated("Apple SDK: iOS 8.0, watchOS 2.0. Use preferredVideoStabilizationMode instead.")
 pub fn AVCaptureConnection::set_enables_video_stabilization_when_available(
   self : AVCaptureConnection,
   value : Bool,
@@ -208588,9 +208944,10 @@ pub fn AVCapturePhotoOutput::supported_flash_modes(
 ///
 ///    Some AVCaptureDeviceFormats support outputting higher resolution stills than their streaming resolution (See AVCaptureDeviceFormat.highResolutionStillImageDimensions). Under some conditions, AVCaptureSession needs to set up the photo render pipeline differently to support high resolution still image capture. If you intend to take high resolution still images at all, you should set this property to YES before calling -[AVCaptureSession startRunning]. Once you've opted in for high resolution capture, you are free to issue photo capture requests with or without highResolutionCaptureEnabled in the AVCapturePhotoSettings. If you have not set this property to YES and call capturePhotoWithSettings:delegate: with settings.highResolutionCaptureEnabled set to YES, an NSInvalidArgumentException will be thrown.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, watchOS 9.0. Use maxPhotoDimensions instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/ishighresolutioncaptureenabled
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, watchOS 9.0. Use maxPhotoDimensions instead.")
 pub fn AVCapturePhotoOutput::is_high_resolution_capture_enabled(
   self : AVCapturePhotoOutput,
 ) -> Bool {
@@ -208605,9 +208962,10 @@ pub fn AVCapturePhotoOutput::is_high_resolution_capture_enabled(
 ///
 ///    Some AVCaptureDeviceFormats support outputting higher resolution stills than their streaming resolution (See AVCaptureDeviceFormat.highResolutionStillImageDimensions). Under some conditions, AVCaptureSession needs to set up the photo render pipeline differently to support high resolution still image capture. If you intend to take high resolution still images at all, you should set this property to YES before calling -[AVCaptureSession startRunning]. Once you've opted in for high resolution capture, you are free to issue photo capture requests with or without highResolutionCaptureEnabled in the AVCapturePhotoSettings. If you have not set this property to YES and call capturePhotoWithSettings:delegate: with settings.highResolutionCaptureEnabled set to YES, an NSInvalidArgumentException will be thrown.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, watchOS 9.0. Use maxPhotoDimensions instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/ishighresolutioncaptureenabled
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, watchOS 9.0. Use maxPhotoDimensions instead.")
 pub fn AVCapturePhotoOutput::set_high_resolution_capture_enabled(
   self : AVCapturePhotoOutput,
   value : Bool,
@@ -209287,9 +209645,10 @@ pub fn AVCapturePhotoOutput::set_auto_deferred_photo_delivery_enabled(
 ///
 ///    As of iOS 13 hardware, the AVCapturePhotoOutput is capable of applying a variety of multi-image fusion techniques to improve photo quality (reduce noise, preserve detail in low light, freeze motion, etc), all of which have been previously lumped under the stillImageStabilization moniker. This property should no longer be used as it no longer provides meaningful information about the techniques used to improve quality in a photo capture. Instead, you should use -maxPhotoQualityPrioritization to indicate the highest quality prioritization level you might request in a photo capture, understanding that the higher the quality, the longer the potential wait. You may also use AVCapturePhotoSettings' photoQualityPrioritization property to specify a prioritization level for a particular photo capture, and then query the AVCaptureResolvedPhotoSettings photoProcessingTimeRange property to find out how long it might take to receive the resulting photo in your delegate callback.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/isstillimagestabilizationsupported
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoOutput::is_still_image_stabilization_supported(
   self : AVCapturePhotoOutput,
 ) -> Bool {
@@ -209306,9 +209665,10 @@ pub fn AVCapturePhotoOutput::is_still_image_stabilization_supported(
 ///
 ///    As of iOS 13 hardware, the AVCapturePhotoOutput is capable of applying a variety of multi-image fusion techniques to improve photo quality (reduce noise, preserve detail in low light, freeze motion, etc), all of which have been previously lumped under the stillImageStabilization moniker. This property should no longer be used as it no longer provides meaningful information about the techniques used to improve quality in a photo capture. Instead, you should use -maxPhotoQualityPrioritization to indicate the highest quality prioritization level you might request in a photo capture, understanding that the higher the quality, the longer the potential wait. You may also use AVCapturePhotoSettings' photoQualityPrioritization property to specify a prioritization level for a particular photo capture, and then query the AVCaptureResolvedPhotoSettings photoProcessingTimeRange property to find out how long it might take to receive the resulting photo in your delegate callback.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/isstillimagestabilizationscene
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoOutput::is_still_image_stabilization_scene(
   self : AVCapturePhotoOutput,
 ) -> Bool {
@@ -209338,9 +209698,10 @@ pub fn AVCapturePhotoOutput::is_virtual_device_fusion_supported(
 ///
 ///    This property may change as the session's -sessionPreset or source device's -activeFormat change. When using the AVCaptureDevice with deviceType AVCaptureDeviceTypeBuiltInDualCamera, the wide-angle and telephoto camera images can be fused together to improve image quality in some configurations. When DualCamera image fusion is not supported by the current configuration, your capture requests always resolve dualCameraFusionEnabled to NO. This property is key-value observable. As of iOS 13, this property is deprecated in favor of virtualDeviceFusionSupported.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/isdualcamerafusionsupported
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoOutput::is_dual_camera_fusion_supported(
   self : AVCapturePhotoOutput,
 ) -> Bool {
@@ -209372,9 +209733,10 @@ pub fn AVCapturePhotoOutput::is_virtual_device_constituent_photo_delivery_suppor
 ///
 ///    DualCamera dual photo delivery is only supported for certain AVCaptureSession sessionPresets and AVCaptureDevice activeFormats. When switching cameras or formats this property may change. When this property changes from YES to NO, dualCameraDualPhotoDeliveryEnabled also reverts to NO. If you've previously opted in for DualCamera dual photo delivery and then change configurations, you may need to set dualCameraDualPhotoDeliveryEnabled = YES again. This property is key-value observable. As of iOS 13, this property is deprecated in favor of virtualDeviceConstituentPhotoDeliverySupported.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/isdualcameradualphotodeliverysupported
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoOutput::is_dual_camera_dual_photo_delivery_supported(
   self : AVCapturePhotoOutput,
 ) -> Bool {
@@ -209425,9 +209787,10 @@ pub fn AVCapturePhotoOutput::set_virtual_device_constituent_photo_delivery_enabl
 ///
 ///    Default value is NO. This property may only be set to YES if dualCameraDualPhotoDeliverySupported is YES. DualCamera dual photo delivery requires a lengthy reconfiguration of the capture render pipeline, so if you intend to do any dual photo delivery captures, you should set this property to YES before calling -[AVCaptureSession startRunning]. See also -[AVCapturePhotoSettings dualCameraDualPhotoDeliveryEnabled]. As of iOS 13, this property is deprecated in favor of virtualDeviceConstituentPhotoDeliveryEnabled.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/isdualcameradualphotodeliveryenabled
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoOutput::is_dual_camera_dual_photo_delivery_enabled(
   self : AVCapturePhotoOutput,
 ) -> Bool {
@@ -209442,9 +209805,10 @@ pub fn AVCapturePhotoOutput::is_dual_camera_dual_photo_delivery_enabled(
 ///
 ///    Default value is NO. This property may only be set to YES if dualCameraDualPhotoDeliverySupported is YES. DualCamera dual photo delivery requires a lengthy reconfiguration of the capture render pipeline, so if you intend to do any dual photo delivery captures, you should set this property to YES before calling -[AVCaptureSession startRunning]. See also -[AVCapturePhotoSettings dualCameraDualPhotoDeliveryEnabled]. As of iOS 13, this property is deprecated in favor of virtualDeviceConstituentPhotoDeliveryEnabled.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/isdualcameradualphotodeliveryenabled
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoOutput::set_dual_camera_dual_photo_delivery_enabled(
   self : AVCapturePhotoOutput,
   value : Bool,
@@ -209729,9 +210093,10 @@ extern "C" fn avcapturephotooutput_JPEGPhotoDataRepresentationForJPEGSampleBuffe
 ///
 ///    AVCapturePhotoOutput's depecrated -captureOutput:didFinishProcessingPhotoSampleBuffer:previewPhotoSampleBuffer:resolvedSettings:bracketSettings:error: callback delivers JPEG photos to clients as CMSampleBuffers. To re-package these buffers in a data format suitable for writing to a JPEG file, you may call this class method, optionally inserting your own metadata into the JPEG CMSampleBuffer first, and optionally passing a preview image to be written to the JPEG file format as a thumbnail image.
 ///
-/// Deprecated: iOS 11.0, watchOS 4.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/jpegphotodatarepresentation(forjpegsamplebuffer:previewphotosamplebuffer:)
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0.")
 pub fn AVCapturePhotoOutput::jpeg_photo_data_representation_for_jpeg_sample_buffer(
   jpeg_sample_buffer : @CoreMedia.CMSampleBuffer,
   preview_photo_sample_buffer? : @CoreMedia.CMSampleBuffer,
@@ -209769,9 +210134,10 @@ extern "C" fn avcapturephotooutput_DNGPhotoDataRepresentationForRawSampleBuffer_
 ///
 ///    AVCapturePhotoOutput's deprecated -captureOutput:didFinishProcessingRawPhotoSampleBuffer:previewPhotoSampleBuffer:resolvedSettings:bracketSettings:error: callback delivers RAW photos to clients as CMSampleBuffers. To re-package these buffers in a data format suitable for writing to a DNG file, you may call this class method, optionally inserting your own metadata into the RAW CMSampleBuffer first, and optionally passing a preview image to be written to the DNG file format as a thumbnail image. Only RAW images from Apple built-in cameras are supported.
 ///
-/// Deprecated: iOS 11.0, watchOS 4.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, watchOS 4.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/dngphotodatarepresentation(forrawsamplebuffer:previewphotosamplebuffer:)
+#deprecated("Apple SDK: iOS 11.0, watchOS 4.0.")
 pub fn AVCapturePhotoOutput::dng_photo_data_representation_for_raw_sample_buffer(
   raw_sample_buffer : @CoreMedia.CMSampleBuffer,
   preview_photo_sample_buffer? : @CoreMedia.CMSampleBuffer,
@@ -211073,9 +211439,10 @@ pub fn AVCapturePhotoSettings::set_photo_quality_prioritization(
 ///
 ///    Starting in iOS 14.5 if you disable geometric distortion correction, the high resolution photo emitted by AVCapturePhotoOutput may be is smaller depending on the format.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, watchOS 9.0. Use maxPhotoDimensions instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotosettings/ishighresolutionphotoenabled
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, watchOS 9.0. Use maxPhotoDimensions instead.")
 pub fn AVCapturePhotoSettings::is_high_resolution_photo_enabled(
   self : AVCapturePhotoSettings,
 ) -> Bool {
@@ -211092,9 +211459,10 @@ pub fn AVCapturePhotoSettings::is_high_resolution_photo_enabled(
 ///
 ///    Starting in iOS 14.5 if you disable geometric distortion correction, the high resolution photo emitted by AVCapturePhotoOutput may be is smaller depending on the format.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, watchOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, watchOS 9.0. Use maxPhotoDimensions instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotosettings/ishighresolutionphotoenabled
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, watchOS 9.0. Use maxPhotoDimensions instead.")
 pub fn AVCapturePhotoSettings::set_high_resolution_photo_enabled(
   self : AVCapturePhotoSettings,
   value : Bool,
@@ -211540,9 +211908,10 @@ pub fn AVCapturePhotoSettings::set_auto_red_eye_reduction_enabled(
 ///
 ///    As of iOS 13 hardware, the AVCapturePhotoOutput is capable of applying a variety of multi-image fusion techniques to improve photo quality (reduce noise, preserve detail in low light, freeze motion, etc), all of which have been previously lumped under the stillImageStabilization moniker. This property should no longer be used as it no longer provides meaningful information about the techniques used to improve quality in a photo capture. Instead, you should use -photoQualityPrioritization to indicate your preferred quality vs speed.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotosettings/isautostillimagestabilizationenabled
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoSettings::is_auto_still_image_stabilization_enabled(
   self : AVCapturePhotoSettings,
 ) -> Bool {
@@ -211559,9 +211928,10 @@ pub fn AVCapturePhotoSettings::is_auto_still_image_stabilization_enabled(
 ///
 ///    As of iOS 13 hardware, the AVCapturePhotoOutput is capable of applying a variety of multi-image fusion techniques to improve photo quality (reduce noise, preserve detail in low light, freeze motion, etc), all of which have been previously lumped under the stillImageStabilization moniker. This property should no longer be used as it no longer provides meaningful information about the techniques used to improve quality in a photo capture. Instead, you should use -photoQualityPrioritization to indicate your preferred quality vs speed.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotosettings/isautostillimagestabilizationenabled
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoSettings::set_auto_still_image_stabilization_enabled(
   self : AVCapturePhotoSettings,
   value : Bool,
@@ -211610,9 +211980,10 @@ pub fn AVCapturePhotoSettings::set_auto_virtual_device_fusion_enabled(
 ///
 ///    Default is YES unless you are capturing a RAW photo (RAW photos may not be processed by definition) or a bracket using AVCapturePhotoBracketSettings. When set to YES, and -[AVCapturePhotoOutput isDualCameraFusionSupported] is also YES, wide-angle and telephoto images may be fused to improve still image quality, depending on the current zoom factor, light levels, and focus position. You may determine whether DualCamera fusion is enabled for a particular capture request by inspecting the dualCameraFusionEnabled property of the AVCaptureResolvedPhotoSettings. Note that when using the deprecated AVCaptureStillImageOutput interface with the DualCamera, auto DualCamera fusion is always enabled and may not be turned off. As of iOS 13, this property is deprecated in favor of autoVirtualDeviceFusionEnabled.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotosettings/isautodualcamerafusionenabled
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoSettings::is_auto_dual_camera_fusion_enabled(
   self : AVCapturePhotoSettings,
 ) -> Bool {
@@ -211627,9 +211998,10 @@ pub fn AVCapturePhotoSettings::is_auto_dual_camera_fusion_enabled(
 ///
 ///    Default is YES unless you are capturing a RAW photo (RAW photos may not be processed by definition) or a bracket using AVCapturePhotoBracketSettings. When set to YES, and -[AVCapturePhotoOutput isDualCameraFusionSupported] is also YES, wide-angle and telephoto images may be fused to improve still image quality, depending on the current zoom factor, light levels, and focus position. You may determine whether DualCamera fusion is enabled for a particular capture request by inspecting the dualCameraFusionEnabled property of the AVCaptureResolvedPhotoSettings. Note that when using the deprecated AVCaptureStillImageOutput interface with the DualCamera, auto DualCamera fusion is always enabled and may not be turned off. As of iOS 13, this property is deprecated in favor of autoVirtualDeviceFusionEnabled.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotosettings/isautodualcamerafusionenabled
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoSettings::set_auto_dual_camera_fusion_enabled(
   self : AVCapturePhotoSettings,
   value : Bool,
@@ -211690,9 +212062,10 @@ pub fn AVCapturePhotoSettings::set_virtual_device_constituent_photo_delivery_ena
 ///
 ///    Default is NO. When set to YES, your captureOutput:didFinishProcessingPhoto:error: callback will receive twice the number of callbacks, as both the telephoto image(s) and wide-angle image(s) are delivered. You may only set this property to YES if you've set your AVCapturePhotoOutput's dualCameraDualPhotoDeliveryEnabled property to YES, and your delegate responds to the captureOutput:didFinishProcessingPhoto:error: selector. As of iOS 13, this property is deprecated in favor of virtualDeviceConstituentPhotoDeliveryEnabledDevices.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotosettings/isdualcameradualphotodeliveryenabled
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoSettings::is_dual_camera_dual_photo_delivery_enabled(
   self : AVCapturePhotoSettings,
 ) -> Bool {
@@ -211707,9 +212080,10 @@ pub fn AVCapturePhotoSettings::is_dual_camera_dual_photo_delivery_enabled(
 ///
 ///    Default is NO. When set to YES, your captureOutput:didFinishProcessingPhoto:error: callback will receive twice the number of callbacks, as both the telephoto image(s) and wide-angle image(s) are delivered. You may only set this property to YES if you've set your AVCapturePhotoOutput's dualCameraDualPhotoDeliveryEnabled property to YES, and your delegate responds to the captureOutput:didFinishProcessingPhoto:error: selector. As of iOS 13, this property is deprecated in favor of virtualDeviceConstituentPhotoDeliveryEnabledDevices.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephotosettings/isdualcameradualphotodeliveryenabled
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCapturePhotoSettings::set_dual_camera_dual_photo_delivery_enabled(
   self : AVCapturePhotoSettings,
   value : Bool,
@@ -213656,9 +214030,10 @@ pub fn AVCaptureResolvedPhotoSettings::deferred_photo_proxy_dimensions(
 ///
 ///  As of iOS 13 hardware, the AVCapturePhotoOutput is capable of applying a variety of multi-image fusion techniques to improve photo quality (reduce noise, preserve detail in low light, freeze motion, etc), all of which have been previously lumped under the stillImageStabilization moniker. This property should no longer be used as it no longer provides meaningful information about the techniques used to improve quality in a photo capture. Instead, you should use -photoQualityPrioritization to indicate your preferred quality vs speed when configuring your AVCapturePhotoSettings. You may query -photoProcessingTimeRange to get an indication of how long the photo will take to process before delivery to your delegate.
 ///
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcaptureresolvedphotosettings/isstillimagestabilizationenabled
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0, watchOS 6.0.")
 pub fn AVCaptureResolvedPhotoSettings::is_still_image_stabilization_enabled(
   self : AVCaptureResolvedPhotoSettings,
 ) -> Bool {
@@ -213684,9 +214059,10 @@ pub fn AVCaptureResolvedPhotoSettings::is_virtual_device_fusion_enabled(
 ///|
 ///    Indicates whether DualCamera wide-angle and telephoto image fusion will be employed when capturing the photo. As of iOS 13, this property is deprecated in favor of virtualDeviceFusionEnabled.
 ///
-/// Deprecated: iOS 13.0, watchOS 6.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, watchOS 6.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcaptureresolvedphotosettings/isdualcamerafusionenabled
+#deprecated("Apple SDK: iOS 13.0, watchOS 6.0.")
 pub fn AVCaptureResolvedPhotoSettings::is_dual_camera_fusion_enabled(
   self : AVCaptureResolvedPhotoSettings,
 ) -> Bool {
@@ -214485,9 +214861,10 @@ extern "C" fn avcapturephoto_fileDataRepresentationWithReplacementMetadata_repla
 /// Returns:
 ///    An NSData containing bits in the file container's format, or nil if the flattening process fails.
 ///
-/// Deprecated: iOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturephoto/filedatarepresentation(withreplacementmetadata:replacementembeddedthumbnailphotoformat:replacementembeddedthumbnailpixelbuffer:replacementdepthdata:)
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn AVCapturePhoto::file_data_representation_with_replacement_metadata(
   self : AVCapturePhoto,
   replacement_metadata? : @Foundation.NSDictionary,
@@ -215219,9 +215596,10 @@ pub fn AVCaptureDeferredPhotoProxy::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::init(
   self : AVCaptureStillImageOutput,
 ) -> AVCaptureStillImageOutput {
@@ -215238,9 +215616,10 @@ pub fn AVCaptureStillImageOutput::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/new
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::new() -> AVCaptureStillImageOutput {
   AVCaptureStillImageOutput::from_object(
     @Objc2Runtime.nonnull_result(
@@ -215261,9 +215640,10 @@ pub fn AVCaptureStillImageOutput::new() -> AVCaptureStillImageOutput {
 ///
 ///    On iOS, the only currently supported keys are AVVideoCodecKey and kCVPixelBufferPixelFormatTypeKey. Use -availableImageDataCVPixelFormatTypes and -availableImageDataCodecTypes to determine what codec keys and pixel formats are supported. AVVideoQualityKey is supported on iOS 6.0 and later and may only be used when AVVideoCodecKey is set to AVVideoCodecTypeJPEG.
 ///
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/outputsettings
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::output_settings(
   self : AVCaptureStillImageOutput,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] {
@@ -215287,9 +215667,10 @@ pub fn AVCaptureStillImageOutput::output_settings(
 ///
 ///    On iOS, the only currently supported keys are AVVideoCodecKey and kCVPixelBufferPixelFormatTypeKey. Use -availableImageDataCVPixelFormatTypes and -availableImageDataCodecTypes to determine what codec keys and pixel formats are supported. AVVideoQualityKey is supported on iOS 6.0 and later and may only be used when AVVideoCodecKey is set to AVVideoCodecTypeJPEG.
 ///
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/outputsettings
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::set_output_settings(
   self : AVCaptureStillImageOutput,
   value : @Foundation.NSDictionary,
@@ -215306,9 +215687,10 @@ pub fn AVCaptureStillImageOutput::set_output_settings(
 ///
 ///    The value of this property is an NSArray of NSNumbers that can be used as values for the kCVPixelBufferPixelFormatTypeKey in the receiver's outputSettings property. The first format in the returned list is the most efficient output format.
 ///
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/availableimagedatacvpixelformattypes
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::available_image_data_cv_pixel_format_types(
   self : AVCaptureStillImageOutput,
 ) -> @Foundation.NSArrayOf[@Foundation.NSNumber] {
@@ -215330,9 +215712,10 @@ pub fn AVCaptureStillImageOutput::available_image_data_cv_pixel_format_types(
 ///
 ///    The value of this property is an NSArray of AVVideoCodecTypes that can be used as values for the AVVideoCodecKey in the receiver's outputSettings property.
 ///
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/availableimagedatacodectypes
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::available_image_data_codec_types(
   self : AVCaptureStillImageOutput,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -215354,6 +215737,8 @@ pub fn AVCaptureStillImageOutput::available_image_data_codec_types(
 ///
 ///    By default, AVCaptureStillImageOutput emits images with the same dimensions as its source AVCaptureDevice's activeFormat.formatDescription. However, if you set this property to YES, the receiver emits still images at its source AVCaptureDevice's activeFormat.highResolutionStillImageDimensions. Note that if you enable video stabilization (see AVCaptureConnection's preferredVideoStabilizationMode) for any output, the high resolution still images emitted by AVCaptureStillImageOutput may be smaller by 10 or more percent.
 ///
+/// Deprecated on macOS 10.15, iOS 10.0; still current on the other platforms. Use AVCapturePhotoOutput instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/ishighresolutionstillimageoutputenabled
 pub fn AVCaptureStillImageOutput::is_high_resolution_still_image_output_enabled(
   self : AVCaptureStillImageOutput,
@@ -215368,6 +215753,8 @@ pub fn AVCaptureStillImageOutput::is_high_resolution_still_image_output_enabled(
 ///    Indicates whether the receiver should emit still images at the highest resolution supported by its source AVCaptureDevice's activeFormat.
 ///
 ///    By default, AVCaptureStillImageOutput emits images with the same dimensions as its source AVCaptureDevice's activeFormat.formatDescription. However, if you set this property to YES, the receiver emits still images at its source AVCaptureDevice's activeFormat.highResolutionStillImageDimensions. Note that if you enable video stabilization (see AVCaptureConnection's preferredVideoStabilizationMode) for any output, the high resolution still images emitted by AVCaptureStillImageOutput may be smaller by 10 or more percent.
+///
+/// Deprecated on macOS 10.15, iOS 10.0; still current on the other platforms. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/ishighresolutionstillimageoutputenabled
 pub fn AVCaptureStillImageOutput::set_high_resolution_still_image_output_enabled(
@@ -215385,6 +215772,8 @@ pub fn AVCaptureStillImageOutput::set_high_resolution_still_image_output_enabled
 ///    A boolean value that becomes true when a still image is being captured.
 ///
 ///    The value of this property is a BOOL that becomes true when a still image is being captured, and false when no still image capture is underway. This property is key-value observable.
+///
+/// Deprecated on macOS 10.15, iOS 10.0; still current on the other platforms. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/iscapturingstillimage
 pub fn AVCaptureStillImageOutput::is_capturing_still_image(
@@ -215413,9 +215802,10 @@ pub fn AVCaptureStillImageOutput::is_capturing_still_image(
 ///
 ///    Calls to captureStillImageAsynchronouslyFromConnection:completionHandler: are not synchronized with AVCaptureDevice manual control completion handlers. Setting a device manual control, waiting for its completion, then calling captureStillImageAsynchronouslyFromConnection:completionHandler: DOES NOT ensure that the still image returned reflects your manual control change. It may be from an earlier time. You can compare your manual control completion handler sync time to the returned still image's presentation time. You can retrieve the sample buffer's pts using CMSampleBufferGetPresentationTimestamp(). If the still image has an earlier timestamp, your manual control command does not apply to it.
 ///
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/capturestillimageasynchronously(from:completionhandler:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::capture_still_image_asynchronously_from_connection(
   self : AVCaptureStillImageOutput,
   connection : AVCaptureConnection,
@@ -215463,9 +215853,10 @@ extern "C" fn avcapturestillimageoutput_jpegStillImageNSDataRepresentation_(
 ///
 ///    This method returns an NSData representation of a JPEG still image sample buffer, merging the image data and Exif metadata sample buffer attachments without recompressing the image. The returned NSData is suitable for writing to disk.
 ///
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/jpegstillimagensdatarepresentation(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::jpeg_still_image_ns_data_representation(
   jpeg_sample_buffer : @CoreMedia.CMSampleBuffer,
 ) -> @Foundation.NSData? {
@@ -215481,6 +215872,8 @@ pub fn AVCaptureStillImageOutput::jpeg_still_image_ns_data_representation(
 ///
 ///    The receiver's automaticallyEnablesStillImageStabilizationWhenAvailable property can only be set if this property returns YES. Its value may change as the session's -sessionPreset or input device's -activeFormat changes.
 ///
+/// Deprecated on iOS 10.0; still current on the other platforms. Use AVCapturePhotoOutput instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/isstillimagestabilizationsupported
 pub fn AVCaptureStillImageOutput::is_still_image_stabilization_supported(
   self : AVCaptureStillImageOutput,
@@ -215495,6 +215888,8 @@ pub fn AVCaptureStillImageOutput::is_still_image_stabilization_supported(
 ///    Indicates whether the receiver should automatically use still image stabilization when necessary.
 ///
 ///    On a receiver where -isStillImageStabilizationSupported returns YES, image stabilization may be applied to reduce blur commonly found in low light photos. When stabilization is enabled, still image captures incur additional latency. The default value is YES when supported, NO otherwise. Setting this property throws an NSInvalidArgumentException if -isStillImageStabilizationSupported returns NO.
+///
+/// Deprecated on iOS 10.0; still current on the other platforms. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/automaticallyenablesstillimagestabilizationwhenavailable
 pub fn AVCaptureStillImageOutput::automatically_enables_still_image_stabilization_when_available(
@@ -215512,6 +215907,8 @@ pub fn AVCaptureStillImageOutput::automatically_enables_still_image_stabilizatio
 ///    Indicates whether the receiver should automatically use still image stabilization when necessary.
 ///
 ///    On a receiver where -isStillImageStabilizationSupported returns YES, image stabilization may be applied to reduce blur commonly found in low light photos. When stabilization is enabled, still image captures incur additional latency. The default value is YES when supported, NO otherwise. Setting this property throws an NSInvalidArgumentException if -isStillImageStabilizationSupported returns NO.
+///
+/// Deprecated on iOS 10.0; still current on the other platforms. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/automaticallyenablesstillimagestabilizationwhenavailable
 pub fn AVCaptureStillImageOutput::set_automatically_enables_still_image_stabilization_when_available(
@@ -215532,6 +215929,8 @@ pub fn AVCaptureStillImageOutput::set_automatically_enables_still_image_stabiliz
 ///
 ///    On a receiver where -isStillImageStabilizationSupported returns YES, and automaticallyEnablesStillImageStabilizationWhenAvailable is set to YES, this property may be key-value observed, or queried from inside your key-value observation callback for the @"capturingStillImage" property, to find out if still image stabilization is being applied to the current capture.
 ///
+/// Deprecated on iOS 10.0; still current on the other platforms. Use AVCapturePhotoOutput instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/isstillimagestabilizationactive
 pub fn AVCaptureStillImageOutput::is_still_image_stabilization_active(
   self : AVCaptureStillImageOutput,
@@ -215549,7 +215948,10 @@ pub fn AVCaptureStillImageOutput::is_still_image_stabilization_active(
 ///
 /// Since: iOS 26.0 (floor iOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): iOS 10.0. Use AVCapturePhotoOutput instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/iscamerasensororientationcompensationsupported
+#deprecated("Apple SDK: iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::is_camera_sensor_orientation_compensation_supported(
   self : AVCaptureStillImageOutput,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -215572,7 +215974,10 @@ pub fn AVCaptureStillImageOutput::is_camera_sensor_orientation_compensation_supp
 ///
 /// Since: iOS 26.0 (floor iOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): iOS 10.0. Use AVCapturePhotoOutput instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/iscamerasensororientationcompensationenabled
+#deprecated("Apple SDK: iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::is_camera_sensor_orientation_compensation_enabled(
   self : AVCaptureStillImageOutput,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -215593,7 +215998,10 @@ pub fn AVCaptureStillImageOutput::is_camera_sensor_orientation_compensation_enab
 ///
 /// Since: iOS 26.0 (floor iOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): iOS 10.0. Use AVCapturePhotoOutput instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/iscamerasensororientationcompensationenabled
+#deprecated("Apple SDK: iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::set_camera_sensor_orientation_compensation_enabled(
   self : AVCaptureStillImageOutput,
   value : Bool,
@@ -215616,9 +216024,10 @@ pub fn AVCaptureStillImageOutput::set_camera_sensor_orientation_compensation_ena
 ///
 ///    AVCaptureStillImageOutput can only satisfy a limited number of image requests in a single bracket without exhausting system resources. The maximum number of still images that may be taken in a single bracket depends on the size of the images being captured, and consequently may vary with AVCaptureSession -sessionPreset and AVCaptureDevice -activeFormat. Some formats do not support bracketed capture and return a maxBracketedCaptureStillImageCount of 0. This read-only property is key-value observable. If you exceed -maxBracketedCaptureStillImageCount, then -captureStillImageBracketAsynchronouslyFromConnection:withSettingsArray:completionHandler: fails and the completionHandler is called [settings count] times with a NULL sample buffer and AVErrorMaximumStillImageCaptureRequestsExceeded.
 ///
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use AVCapturePhotoOutput maxBracketedCapturePhotoCount instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/maxbracketedcapturestillimagecount
+#deprecated("Apple SDK: iOS 10.0. Use AVCapturePhotoOutput maxBracketedCapturePhotoCount instead.")
 pub fn AVCaptureStillImageOutput::max_bracketed_capture_still_image_count(
   self : AVCaptureStillImageOutput,
 ) -> UInt64 {
@@ -215633,9 +216042,10 @@ pub fn AVCaptureStillImageOutput::max_bracketed_capture_still_image_count(
 ///
 ///    The receiver's lensStabilizationDuringBracketedCaptureEnabled property can only be set if this property returns YES. Its value may change as the session's -sessionPreset or input device's -activeFormat changes. This read-only property is key-value observable.
 ///
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use AVCapturePhotoOutput lensStabilizationDuringBracketedCaptureSupported instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/islensstabilizationduringbracketedcapturesupported
+#deprecated("Apple SDK: iOS 10.0. Use AVCapturePhotoOutput lensStabilizationDuringBracketedCaptureSupported instead.")
 pub fn AVCaptureStillImageOutput::is_lens_stabilization_during_bracketed_capture_supported(
   self : AVCaptureStillImageOutput,
 ) -> Bool {
@@ -215652,9 +216062,10 @@ pub fn AVCaptureStillImageOutput::is_lens_stabilization_during_bracketed_capture
 ///
 ///    On a receiver where -isLensStabilizationDuringBracketedCaptureSupported returns YES, lens stabilization may be applied to the bracket to reduce blur commonly found in low light photos. When lens stabilization is enabled, bracketed still image captures incur additional latency. Lens stabilization is more effective with longer-exposure captures, and offers limited or no benefit for exposure durations shorter than 1/30 of a second. It is possible that during the bracket, the lens stabilization module may run out of correction range and therefore will not be active for every frame in the bracket. Each emitted CMSampleBuffer from the bracket will have an attachment of kCMSampleBufferAttachmentKey_StillImageLensStabilizationInfo indicating additional information about stabilization was applied to the buffer, if any. The default value of -isLensStabilizationDuringBracketedCaptureEnabled is NO. This value will be set to NO when -isLensStabilizationDuringBracketedCaptureSupported changes to NO. Setting this property throws an NSInvalidArgumentException if -isLensStabilizationDuringBracketedCaptureSupported returns NO. This property is key-value observable.
 ///
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use AVCapturePhotoOutput with AVCapturePhotoBracketSettings instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/islensstabilizationduringbracketedcaptureenabled
+#deprecated("Apple SDK: iOS 10.0. Use AVCapturePhotoOutput with AVCapturePhotoBracketSettings instead.")
 pub fn AVCaptureStillImageOutput::is_lens_stabilization_during_bracketed_capture_enabled(
   self : AVCaptureStillImageOutput,
 ) -> Bool {
@@ -215671,9 +216082,10 @@ pub fn AVCaptureStillImageOutput::is_lens_stabilization_during_bracketed_capture
 ///
 ///    On a receiver where -isLensStabilizationDuringBracketedCaptureSupported returns YES, lens stabilization may be applied to the bracket to reduce blur commonly found in low light photos. When lens stabilization is enabled, bracketed still image captures incur additional latency. Lens stabilization is more effective with longer-exposure captures, and offers limited or no benefit for exposure durations shorter than 1/30 of a second. It is possible that during the bracket, the lens stabilization module may run out of correction range and therefore will not be active for every frame in the bracket. Each emitted CMSampleBuffer from the bracket will have an attachment of kCMSampleBufferAttachmentKey_StillImageLensStabilizationInfo indicating additional information about stabilization was applied to the buffer, if any. The default value of -isLensStabilizationDuringBracketedCaptureEnabled is NO. This value will be set to NO when -isLensStabilizationDuringBracketedCaptureSupported changes to NO. Setting this property throws an NSInvalidArgumentException if -isLensStabilizationDuringBracketedCaptureSupported returns NO. This property is key-value observable.
 ///
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use AVCapturePhotoOutput with AVCapturePhotoBracketSettings instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/islensstabilizationduringbracketedcaptureenabled
+#deprecated("Apple SDK: iOS 10.0. Use AVCapturePhotoOutput with AVCapturePhotoBracketSettings instead.")
 pub fn AVCaptureStillImageOutput::set_lens_stabilization_during_bracketed_capture_enabled(
   self : AVCaptureStillImageOutput,
   value : Bool,
@@ -215700,9 +216112,10 @@ pub fn AVCaptureStillImageOutput::set_lens_stabilization_during_bracketed_captur
 ///
 ///    -maxBracketedCaptureStillImageCount tells you the maximum number of images that may be taken in a single bracket given the current AVCaptureDevice/AVCaptureSession/AVCaptureStillImageOutput configuration. But before taking a still image bracket, additional resources may need to be allocated. By calling -prepareToCaptureStillImageBracketFromConnection:withSettingsArray:completionHandler: first, you are able to deterministically know when the receiver is ready to capture the bracket with the specified settings array.
 ///
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use AVCapturePhotoOutput setPreparedPhotoSettingsArray:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/preparetocapturestillimagebracket(from:withsettingsarray:completionhandler:)
+#deprecated("Apple SDK: iOS 10.0. Use AVCapturePhotoOutput setPreparedPhotoSettingsArray:completionHandler: instead.")
 pub fn AVCaptureStillImageOutput::prepare_to_capture_still_image_bracket_from_connection(
   self : AVCaptureStillImageOutput,
   connection : AVCaptureConnection,
@@ -215761,9 +216174,10 @@ pub fn AVCaptureStillImageOutput::prepare_to_capture_still_image_bracket_from_co
 ///
 ///    If you have not called -prepareToCaptureStillImageBracketFromConnection:withSettingsArray:completionHandler: for this still image bracket request, the bracket may not be taken immediately, as the receiver may internally need to prepare resources.
 ///
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use AVCapturePhotoOutput capturePhotoWithSettings:delegate: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/capturestillimagebracketasynchronously(from:withsettingsarray:completionhandler:)
+#deprecated("Apple SDK: iOS 10.0. Use AVCapturePhotoOutput capturePhotoWithSettings:delegate: instead.")
 pub fn AVCaptureStillImageOutput::capture_still_image_bracket_asynchronously_from_connection(
   self : AVCaptureStillImageOutput,
   connection : AVCaptureConnection,
@@ -215824,9 +216238,10 @@ pub fn AVCaptureStillImageOutput::capture_still_image_bracket_asynchronously_fro
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -215835,9 +216250,10 @@ pub fn AVCaptureStillImageOutput::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -215846,9 +216262,10 @@ pub fn AVCaptureStillImageOutput::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::alloc() -> AVCaptureStillImageOutput {
   AVCaptureStillImageOutput::from_object(
     @Objc2Runtime.nonnull_result(
@@ -215863,9 +216280,10 @@ pub fn AVCaptureStillImageOutput::alloc() -> AVCaptureStillImageOutput {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -215877,9 +216295,10 @@ pub fn AVCaptureStillImageOutput::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -215891,9 +216310,10 @@ pub fn AVCaptureStillImageOutput::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -215910,9 +216330,10 @@ pub fn AVCaptureStillImageOutput::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -215922,9 +216343,10 @@ pub fn AVCaptureStillImageOutput::is_subclass_of_class(a_class : Class) -> Bool 
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -215934,9 +216356,10 @@ pub fn AVCaptureStillImageOutput::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -215946,9 +216369,10 @@ pub fn AVCaptureStillImageOutput::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -215957,9 +216381,10 @@ pub fn AVCaptureStillImageOutput::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -215968,9 +216393,10 @@ pub fn AVCaptureStillImageOutput::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -215979,9 +216405,10 @@ pub fn AVCaptureStillImageOutput::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -215995,9 +216422,10 @@ pub fn AVCaptureStillImageOutput::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -216011,9 +216439,10 @@ pub fn AVCaptureStillImageOutput::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -216022,9 +216451,10 @@ pub fn AVCaptureStillImageOutput::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -216034,9 +216464,10 @@ pub fn AVCaptureStillImageOutput::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -216060,9 +216491,10 @@ pub fn AVCaptureStillImageOutput::cancel_previous_perform_requests_with_target_s
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -216074,9 +216506,10 @@ pub fn AVCaptureStillImageOutput::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -216085,9 +216518,10 @@ pub fn AVCaptureStillImageOutput::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -216096,9 +216530,10 @@ pub fn AVCaptureStillImageOutput::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn[S : @Foundation.ToNSString] AVCaptureStillImageOutput::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -216118,9 +216553,10 @@ pub fn[S : @Foundation.ToNSString] AVCaptureStillImageOutput::key_paths_for_valu
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn[S : @Foundation.ToNSString] AVCaptureStillImageOutput::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -216133,9 +216569,10 @@ pub fn[S : @Foundation.ToNSString] AVCaptureStillImageOutput::automatically_noti
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn[S : @Foundation.ToNSString] AVCaptureStillImageOutput::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -216153,9 +216590,10 @@ pub fn[S : @Foundation.ToNSString] AVCaptureStillImageOutput::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -216173,9 +216611,10 @@ pub fn AVCaptureStillImageOutput::class_fallbacks_for_keyed_archiver() -> @Found
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15, iOS 10.0. Use AVCapturePhotoOutput instead.")
 pub fn AVCaptureStillImageOutput::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"AVCaptureStillImageOutput"),
@@ -216196,9 +216635,10 @@ pub fn AVCaptureStillImageOutput::class_for_keyed_unarchiver() -> Class {
 ///
 ///    -maxBracketedCaptureStillImageCount tells you the maximum number of images that may be taken in a single bracket given the current AVCaptureDevice/AVCaptureSession/AVCaptureStillImageOutput configuration. But before taking a still image bracket, additional resources may need to be allocated. By calling -prepareToCaptureStillImageBracketFromConnection:withSettingsArray:completionHandler: first, you are able to deterministically know when the receiver is ready to capture the bracket with the specified settings array.
 ///
-/// Deprecated: iOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Use AVCapturePhotoOutput setPreparedPhotoSettingsArray:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturestillimageoutput/preparetocapturestillimagebracket(from:withsettingsarray:completionhandler:)
+#deprecated("Apple SDK: iOS 10.0. Use AVCapturePhotoOutput setPreparedPhotoSettingsArray:completionHandler: instead.")
 pub async fn AVCaptureStillImageOutput::prepare_to_capture_still_image_bracket_from_connection_async(
   self : AVCaptureStillImageOutput,
   connection : AVCaptureConnection,
@@ -217964,9 +218404,10 @@ extern "C" fn avcapturevideodataoutput_minFrameDuration_pack(
 ///
 ///    The value of this property is a CMTime specifying the minimum duration of each video frame output by the receiver, placing a lower bound on the amount of time that should separate consecutive frames. This is equivalent to the inverse of the maximum frame rate. A value of kCMTimeZero or kCMTimeInvalid indicates an unlimited maximum frame rate. The default value is kCMTimeInvalid. As of iOS 5.0, minFrameDuration is deprecated. Use AVCaptureConnection's videoMinFrameDuration property instead.
 ///
-/// Deprecated: iOS 5.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0, watchOS 2.0. Use AVCaptureConnection's videoMinFrameDuration property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturevideodataoutput/minframeduration
+#deprecated("Apple SDK: iOS 5.0, watchOS 2.0. Use AVCaptureConnection's videoMinFrameDuration property instead.")
 pub fn AVCaptureVideoDataOutput::min_frame_duration(
   self : AVCaptureVideoDataOutput,
 ) -> @CoreMedia.CMTime {
@@ -218002,9 +218443,10 @@ extern "C" fn avcapturevideodataoutput_setMinFrameDuration_(
 ///
 ///    The value of this property is a CMTime specifying the minimum duration of each video frame output by the receiver, placing a lower bound on the amount of time that should separate consecutive frames. This is equivalent to the inverse of the maximum frame rate. A value of kCMTimeZero or kCMTimeInvalid indicates an unlimited maximum frame rate. The default value is kCMTimeInvalid. As of iOS 5.0, minFrameDuration is deprecated. Use AVCaptureConnection's videoMinFrameDuration property instead.
 ///
-/// Deprecated: iOS 5.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 5.0, watchOS 2.0. Use AVCaptureConnection's videoMinFrameDuration property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturevideodataoutput/minframeduration
+#deprecated("Apple SDK: iOS 5.0, watchOS 2.0. Use AVCaptureConnection's videoMinFrameDuration property instead.")
 pub fn AVCaptureVideoDataOutput::set_min_frame_duration(
   self : AVCaptureVideoDataOutput,
   value : @CoreMedia.CMTime,
@@ -227457,9 +227899,10 @@ pub fn AVCaptureScreenInput::set_captures_cursor(
 ///
 ///    As of 10.10, this property has been deprecated and is ignored. Clients wishing to re-create this functionality can use an AVCaptureVideoDataOutput and compare frame contents in their own code. If they wish to write a movie file, they can then pass the unique frames to an AVAssetWriterInput.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturescreeninput/removesduplicateframes
+#deprecated("Apple SDK: macOS 10.10. No longer supported.")
 pub fn AVCaptureScreenInput::removes_duplicate_frames(
   self : AVCaptureScreenInput,
 ) -> Bool {
@@ -227476,9 +227919,10 @@ pub fn AVCaptureScreenInput::removes_duplicate_frames(
 ///
 ///    As of 10.10, this property has been deprecated and is ignored. Clients wishing to re-create this functionality can use an AVCaptureVideoDataOutput and compare frame contents in their own code. If they wish to write a movie file, they can then pass the unique frames to an AVAssetWriterInput.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturescreeninput/removesduplicateframes
+#deprecated("Apple SDK: macOS 10.10. No longer supported.")
 pub fn AVCaptureScreenInput::set_removes_duplicate_frames(
   self : AVCaptureScreenInput,
   value : Bool,
@@ -231277,9 +231721,10 @@ pub fn AVCaptureVideoPreviewLayer::is_previewing(
 ///
 ///    Changes in orientation are not supported on all hardware configurations. An application should check the value of @"orientationSupported" before attempting to manipulate the orientation of the receiver. This property is deprecated. Use AVCaptureConnection's -isVideoOrientationSupported instead.
 ///
-/// Deprecated: iOS 6.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0. Use AVCaptureConnection's isVideoOrientationSupported instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturevideopreviewlayer/orientationsupported
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0. Use AVCaptureConnection's isVideoOrientationSupported instead.")
 pub fn AVCaptureVideoPreviewLayer::is_orientation_supported(
   self : AVCaptureVideoPreviewLayer,
 ) -> Bool {
@@ -231294,9 +231739,10 @@ pub fn AVCaptureVideoPreviewLayer::is_orientation_supported(
 ///
 ///    AVCaptureVideoOrientation and its constants are defined in AVCaptureDevice.h. The value of @"orientationSupported" must be YES in order to set @"orientation". An exception will be raised if this requirement is ignored. This property is deprecated. Use AVCaptureConnection's -videoOrientation instead.
 ///
-/// Deprecated: iOS 6.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0. Use AVCaptureConnection's videoOrientation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturevideopreviewlayer/orientation
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0. Use AVCaptureConnection's videoOrientation instead.")
 pub fn AVCaptureVideoPreviewLayer::orientation(
   self : AVCaptureVideoPreviewLayer,
 ) -> AVCaptureVideoOrientation {
@@ -231314,9 +231760,10 @@ pub fn AVCaptureVideoPreviewLayer::orientation(
 ///
 ///    AVCaptureVideoOrientation and its constants are defined in AVCaptureDevice.h. The value of @"orientationSupported" must be YES in order to set @"orientation". An exception will be raised if this requirement is ignored. This property is deprecated. Use AVCaptureConnection's -videoOrientation instead.
 ///
-/// Deprecated: iOS 6.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0. Use AVCaptureConnection's videoOrientation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturevideopreviewlayer/orientation
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0. Use AVCaptureConnection's videoOrientation instead.")
 pub fn AVCaptureVideoPreviewLayer::set_orientation(
   self : AVCaptureVideoPreviewLayer,
   value : AVCaptureVideoOrientation,
@@ -231333,9 +231780,10 @@ pub fn AVCaptureVideoPreviewLayer::set_orientation(
 ///
 ///    Mirroring is not supported on all hardware configurations. An application should check the value of @"mirroringSupported" before attempting to manipulate mirroring on the receiver. This property is deprecated. Use AVCaptureConnection's -isVideoMirroringSupported instead.
 ///
-/// Deprecated: iOS 6.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0. Use AVCaptureConnection's isVideoMirroringSupported instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturevideopreviewlayer/mirroringsupported
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0. Use AVCaptureConnection's isVideoMirroringSupported instead.")
 pub fn AVCaptureVideoPreviewLayer::is_mirroring_supported(
   self : AVCaptureVideoPreviewLayer,
 ) -> Bool {
@@ -231350,9 +231798,10 @@ pub fn AVCaptureVideoPreviewLayer::is_mirroring_supported(
 ///
 ///    For some session configurations, preview will be mirrored by default. When the value of this property is YES, the value of @"mirrored" may change depending on the configuration of the session, for example after switching to a different AVCaptureDeviceInput. The default value is YES. This property is deprecated. Use AVCaptureConnection's -automaticallyAdjustsVideoMirroring instead.
 ///
-/// Deprecated: iOS 6.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0. Use AVCaptureConnection's automaticallyAdjustsVideoMirroring instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturevideopreviewlayer/automaticallyadjustsmirroring
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0. Use AVCaptureConnection's automaticallyAdjustsVideoMirroring instead.")
 pub fn AVCaptureVideoPreviewLayer::automatically_adjusts_mirroring(
   self : AVCaptureVideoPreviewLayer,
 ) -> Bool {
@@ -231367,9 +231816,10 @@ pub fn AVCaptureVideoPreviewLayer::automatically_adjusts_mirroring(
 ///
 ///    For some session configurations, preview will be mirrored by default. When the value of this property is YES, the value of @"mirrored" may change depending on the configuration of the session, for example after switching to a different AVCaptureDeviceInput. The default value is YES. This property is deprecated. Use AVCaptureConnection's -automaticallyAdjustsVideoMirroring instead.
 ///
-/// Deprecated: iOS 6.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0. Use AVCaptureConnection's automaticallyAdjustsVideoMirroring instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturevideopreviewlayer/automaticallyadjustsmirroring
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0. Use AVCaptureConnection's automaticallyAdjustsVideoMirroring instead.")
 pub fn AVCaptureVideoPreviewLayer::set_automatically_adjusts_mirroring(
   self : AVCaptureVideoPreviewLayer,
   value : Bool,
@@ -231386,9 +231836,10 @@ pub fn AVCaptureVideoPreviewLayer::set_automatically_adjusts_mirroring(
 ///
 ///    For most applications, it is unnecessary to manipulate preview mirroring manually if @"automaticallyAdjustsMirroring" is set to YES. The value of @"automaticallyAdjustsMirroring" must be NO in order to set @"mirrored". The value of @"mirroringSupported" must be YES in order to set @"mirrored". An exception will be raised if the value of @"mirrored" is mutated without respecting these requirements. This property is deprecated. Use AVCaptureConnection's -videoMirrored instead.
 ///
-/// Deprecated: iOS 6.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0. Use AVCaptureConnection's videoMirrored instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturevideopreviewlayer/mirrored
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0. Use AVCaptureConnection's videoMirrored instead.")
 pub fn AVCaptureVideoPreviewLayer::is_mirrored(
   self : AVCaptureVideoPreviewLayer,
 ) -> Bool {
@@ -231403,9 +231854,10 @@ pub fn AVCaptureVideoPreviewLayer::is_mirrored(
 ///
 ///    For most applications, it is unnecessary to manipulate preview mirroring manually if @"automaticallyAdjustsMirroring" is set to YES. The value of @"automaticallyAdjustsMirroring" must be NO in order to set @"mirrored". The value of @"mirroringSupported" must be YES in order to set @"mirrored". An exception will be raised if the value of @"mirrored" is mutated without respecting these requirements. This property is deprecated. Use AVCaptureConnection's -videoMirrored instead.
 ///
-/// Deprecated: iOS 6.0, watchOS 2.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0. Use AVCaptureConnection's videoMirrored instead.
 ///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avcapturevideopreviewlayer/mirrored
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0. Use AVCaptureConnection's videoMirrored instead.")
 pub fn AVCaptureVideoPreviewLayer::set_mirrored(
   self : AVCaptureVideoPreviewLayer,
   value : Bool,
@@ -233023,7 +233475,10 @@ pub fn AVExternalStorageDevice::reasons_not_recommended_for_capture_use(
 ///
 ///    This property is used to let the client know if the external storage device is not suitable for camera capture.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0. Use reasonsNotRecommendedForCaptureUse instead.
+///
 /// Docs: https://developer.apple.com/documentation/avfoundation/avexternalstoragedevice/isnotrecommendedforcaptureuse
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0. Use reasonsNotRecommendedForCaptureUse instead.")
 pub fn AVExternalStorageDevice::is_not_recommended_for_capture_use(
   self : AVExternalStorageDevice,
 ) -> Bool {

@@ -2370,7 +2370,7 @@ extern "C" fn objc2_ffi_cf_net_service_register(
 ) -> Bool = "objc2_CFNetServiceRegister"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated on macOS 10.4; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceregister
 pub fn cf_net_service_register(
@@ -2390,7 +2390,7 @@ extern "C" fn objc2_ffi_cf_net_service_resolve(
 ) -> Bool = "objc2_CFNetServiceResolve"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated on macOS 10.4; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceresolve
 pub fn cf_net_service_resolve(
@@ -2489,9 +2489,10 @@ extern "C" fn objc2_ffi_cf_read_stream_create_with_ftpurl(
 ) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateWithFTPURL"
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfreadstreamcreatewithftpurl(_:_:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.")
 pub fn cf_read_stream_create_with_ftpurl(
   allocator? : @CoreFoundation.CFAllocator,
   ftp_url : @CoreFoundation.CFURL,
@@ -2517,9 +2518,10 @@ extern "C" fn objc2_ffi_cfftp_create_parsed_resource_listing(
 ) -> @CoreFoundation.CFDictionary = "objc2_CFFTPCreateParsedResourceListing"
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfftpcreateparsedresourcelisting(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.")
 pub fn cfftp_create_parsed_resource_listing(
   allocator? : @CoreFoundation.CFAllocator,
   buffer : Bytes,
@@ -2547,9 +2549,10 @@ extern "C" fn objc2_ffi_cf_write_stream_create_with_ftpurl(
 ) -> @CoreFoundation.CFWriteStream = "objc2_CFWriteStreamCreateWithFTPURL"
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfwritestreamcreatewithftpurl(_:_:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSessionAPI for ftp requests.")
 pub fn cf_write_stream_create_with_ftpurl(
   allocator? : @CoreFoundation.CFAllocator,
   ftp_url : @CoreFoundation.CFURL,
@@ -2972,9 +2975,10 @@ extern "C" fn objc2_ffi_cf_read_stream_create_for_http_request(
 ) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateForHTTPRequest"
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession API for http requests.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfreadstreamcreateforhttprequest(_:_:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession API for http requests.")
 pub fn cf_read_stream_create_for_http_request(
   allocator? : @CoreFoundation.CFAllocator,
   request : CFHTTPMessage,
@@ -3002,9 +3006,10 @@ extern "C" fn objc2_ffi_cf_read_stream_create_for_streamed_http_request(
 ) -> @CoreFoundation.CFReadStream = "objc2_CFReadStreamCreateForStreamedHTTPRequest"
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession API for http requests.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfreadstreamcreateforstreamedhttprequest(_:_:_:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession API for http requests.")
 pub fn cf_read_stream_create_for_streamed_http_request(
   allocator? : @CoreFoundation.CFAllocator,
   request_headers : CFHTTPMessage,
@@ -3235,9 +3240,10 @@ extern "C" fn objc2_ffi_cf_net_diagnostic_create_with_streams(
 ) -> CFNetDiagnostic = "objc2_CFNetDiagnosticCreateWithStreams"
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticcreatewithstreams(_:_:_:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
 pub fn cf_net_diagnostic_create_with_streams(
   allocator? : @CoreFoundation.CFAllocator,
   read_stream : @CoreFoundation.CFReadStream?,
@@ -3273,9 +3279,10 @@ extern "C" fn objc2_ffi_cf_net_diagnostic_create_with_url(
 ) -> CFNetDiagnostic = "objc2_CFNetDiagnosticCreateWithURL"
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticcreatewithurl(_:_:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
 pub fn cf_net_diagnostic_create_with_url(
   alloc : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
@@ -3296,9 +3303,10 @@ extern "C" fn objc2_cfp_cf_net_diagnostic_set_name(
 ) -> Unit = "objc2_CFNetDiagnosticSetName"
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticsetname(_:_:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
 pub fn[S : @CoreFoundation.AsCFString] cf_net_diagnostic_set_name(
   details : CFNetDiagnostic,
   name : S,
@@ -3308,19 +3316,21 @@ pub fn[S : @CoreFoundation.AsCFString] cf_net_diagnostic_set_name(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticdiagnoseprobleminteractively(_:)
 #borrow(details)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
 pub extern "C" fn cf_net_diagnostic_diagnose_problem_interactively(
   details : CFNetDiagnostic,
 ) -> Int64 = "objc2_CFNetDiagnosticDiagnoseProblemInteractively"
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetdiagnosticcopynetworkstatuspassively(_:_:)
 #borrow(details)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
 pub extern "C" fn cf_net_diagnostic_copy_network_status_passively(
   details : CFNetDiagnostic,
 ) -> Int64 = "objc2_CFNetDiagnosticCopyNetworkStatusPassively"
@@ -5074,7 +5084,7 @@ pub fn[S : @CoreFoundation.AsCFString] CFNetServiceBrowser::unschedule_from_run_
 
 ///|
 /// Method form of `cf_net_service_register`.
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated on macOS 10.4; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceregister
 pub fn CFNetService::register(
@@ -5085,7 +5095,7 @@ pub fn CFNetService::register(
 
 ///|
 /// Method form of `cf_net_service_resolve`.
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated on macOS 10.4; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/cfnetwork/cfnetserviceresolve
 pub fn CFNetService::resolve(

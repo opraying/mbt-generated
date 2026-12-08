@@ -5759,9 +5759,10 @@ pub fn[S : @Foundation.ToNSString] CNPhoneNumber::init_with_string_value(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, watchOS 4.0, visionOS 1.0. Use initWithStringValue:.
 ///
 /// Docs: https://developer.apple.com/documentation/contacts/cnphonenumber/init()
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, watchOS 4.0, visionOS 1.0. Use initWithStringValue:.")
 pub fn CNPhoneNumber::init(self : CNPhoneNumber) -> CNPhoneNumber {
   CNPhoneNumber::from_object(
     @Objc2Runtime.nonnull_result(
@@ -5776,9 +5777,10 @@ pub fn CNPhoneNumber::init(self : CNPhoneNumber) -> CNPhoneNumber {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, watchOS 4.0, visionOS 1.0. Use phoneNumberWithStringValue:.
 ///
 /// Docs: https://developer.apple.com/documentation/contacts/cnphonenumber/new()
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, watchOS 4.0, visionOS 1.0. Use phoneNumberWithStringValue:.")
 pub fn CNPhoneNumber::new() -> CNPhoneNumber {
   CNPhoneNumber::from_object(
     @Objc2Runtime.nonnull_result(

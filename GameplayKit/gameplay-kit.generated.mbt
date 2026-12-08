@@ -30142,9 +30142,10 @@ pub fn GKPath::init_with_graph_nodes(
 extern "C" fn gkpath_pointAtIndex__pack(obj : Object, index : Int64) -> Double = "objc2_GKPath_pointAtIndex__pack"
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gameplaykit/gkpath/point(at:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GKPath::point_at_index(
   self : GKPath,
   index : UInt64,

@@ -5269,7 +5269,8 @@ pub fn PHProjectTypeDescriptionInvalidator::on_invalidate_footer_text_for_subtyp
 ///
 /// DEPRECATED implement -[PHProjectExtensionController typeDescriptionDataSourceForCategory:invalidator:] instead.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14.
+#deprecated("Apple SDK: macOS 10.14.")
 pub fn PHProjectExtensionController::supported_project_types(
   self : PHProjectExtensionController,
 ) -> @Foundation.NSArrayOf[PHProjectTypeDescription] {

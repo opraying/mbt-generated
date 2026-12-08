@@ -4900,7 +4900,10 @@ pub fn AEAssessmentConfiguration::set_allows_activity_continuation(
 ///
 /// - Important: This property is deprecated. Use ``AEAssessmentConfiguration/allowsAccessibilitySpokenContent`` instead.
 ///
+/// Deprecated (SDK): iOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/automaticassessmentconfiguration/aeassessmentconfiguration/allowsaccessibilityspeech
+#deprecated("Apple SDK: iOS 27.0.")
 pub fn AEAssessmentConfiguration::allows_accessibility_speech(
   self : AEAssessmentConfiguration,
 ) -> Bool {
@@ -4915,7 +4918,10 @@ pub fn AEAssessmentConfiguration::allows_accessibility_speech(
 ///
 /// - Important: This property is deprecated. Use ``AEAssessmentConfiguration/allowsAccessibilitySpokenContent`` instead.
 ///
+/// Deprecated (SDK): iOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/automaticassessmentconfiguration/aeassessmentconfiguration/allowsaccessibilityspeech
+#deprecated("Apple SDK: iOS 27.0.")
 pub fn AEAssessmentConfiguration::set_allows_accessibility_speech(
   self : AEAssessmentConfiguration,
   value : Bool,

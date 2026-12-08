@@ -14340,9 +14340,10 @@ pub fn[S : @Foundation.ToNSString] CSSearchQuery::init_with_query_string_query_c
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, visionOS 1.0. Use initWithQueryString:queryContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corespotlight/cssearchquery/init(querystring:attributes:)
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, visionOS 1.0. Use initWithQueryString:queryContext instead.")
 pub fn[S : @Foundation.ToNSString] CSSearchQuery::init_with_query_string_attributes(
   self : CSSearchQuery,
   query_string : S,
@@ -14860,6 +14861,7 @@ pub fn[S : @Foundation.ToNSString] CSSearchQuery::new_with_query_string_query_co
 
 ///|
 /// `CSSearchQuery::alloc()` then `CSSearchQuery::init_with_query_string_attributes`.
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, visionOS 1.0. Use initWithQueryString:queryContext instead.")
 pub fn[S : @Foundation.ToNSString] CSSearchQuery::new_with_query_string_attributes(
   query_string : S,
   attributes? : @Foundation.NSArrayOf[@Foundation.NSString],

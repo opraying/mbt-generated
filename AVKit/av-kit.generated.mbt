@@ -30548,9 +30548,10 @@ pub fn AVPlayerViewController::set_info_view_actions(
 ///
 /// Use this property to provide client-specific content and controls in an additional info view. Implement -preferredContentSize to provide the desired view size.
 ///
-/// Deprecated: tvOS 15.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 15.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avkit/avplayerviewcontroller/custominfoviewcontroller
+#deprecated("Apple SDK: tvOS 15.0.")
 pub fn AVPlayerViewController::custom_info_view_controller(
   self : AVPlayerViewController,
 ) -> @UIKit.UIViewController? {
@@ -30570,9 +30571,10 @@ pub fn AVPlayerViewController::custom_info_view_controller(
 ///
 /// Use this property to provide client-specific content and controls in an additional info view. Implement -preferredContentSize to provide the desired view size.
 ///
-/// Deprecated: tvOS 15.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 15.0.
 ///
 /// Docs: https://developer.apple.com/documentation/avkit/avplayerviewcontroller/custominfoviewcontroller
+#deprecated("Apple SDK: tvOS 15.0.")
 pub fn AVPlayerViewController::set_custom_info_view_controller(
   self : AVPlayerViewController,
   value : @UIKit.UIViewController?,
@@ -38451,6 +38453,9 @@ pub fn av_player_item_cancel_playback_restrictions_authorization_request(
 /// An array of BCP 47 language codes that supplements the list of subtitle options that will be presented to the user.
 ///
 /// This list is strictly for non-standard, application-rendered subtitles, that cannot be handled by AVFoundation. Most clients should not need to set this property. The application should implement the playerViewController:didSelectExternalSubtitleOptionLanguage: method of its AVPlayerViewControllerDelegate to be notified when one of these languages has been chosen by the user.
+///
+/// Deprecated (SDK): tvOS 9.0. Not supported.
+#deprecated("Apple SDK: tvOS 9.0. Not supported.")
 pub fn av_player_item_external_subtitle_option_languages(
   objc2_self : @AVFoundation.AVPlayerItem,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -38471,6 +38476,9 @@ pub fn av_player_item_external_subtitle_option_languages(
 /// An array of BCP 47 language codes that supplements the list of subtitle options that will be presented to the user.
 ///
 /// This list is strictly for non-standard, application-rendered subtitles, that cannot be handled by AVFoundation. Most clients should not need to set this property. The application should implement the playerViewController:didSelectExternalSubtitleOptionLanguage: method of its AVPlayerViewControllerDelegate to be notified when one of these languages has been chosen by the user.
+///
+/// Deprecated (SDK): tvOS 9.0. Not supported.
+#deprecated("Apple SDK: tvOS 9.0. Not supported.")
 pub fn av_player_item_set_external_subtitle_option_languages(
   objc2_self : @AVFoundation.AVPlayerItem,
   value : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -38487,6 +38495,9 @@ pub fn av_player_item_set_external_subtitle_option_languages(
 /// Specifies BCP 47 language code of the external subtitle option language marked in the user interface.
 ///
 /// If anything other than an external subtitle option is selected (including "Off"), then this property should be set to an empty string. If the value is not an empty string, it should be an element of the externalSubtitleOptionLanguages array.
+///
+/// Deprecated (SDK): tvOS 9.0. Not supported.
+#deprecated("Apple SDK: tvOS 9.0. Not supported.")
 pub fn av_player_item_selected_external_subtitle_option_language(
   objc2_self : @AVFoundation.AVPlayerItem,
 ) -> String {
@@ -38502,6 +38513,9 @@ pub fn av_player_item_selected_external_subtitle_option_language(
 /// Specifies BCP 47 language code of the external subtitle option language marked in the user interface.
 ///
 /// If anything other than an external subtitle option is selected (including "Off"), then this property should be set to an empty string. If the value is not an empty string, it should be an element of the externalSubtitleOptionLanguages array.
+///
+/// Deprecated (SDK): tvOS 9.0. Not supported.
+#deprecated("Apple SDK: tvOS 9.0. Not supported.")
 pub fn[S : @Foundation.ToNSString] av_player_item_set_selected_external_subtitle_option_language(
   objc2_self : @AVFoundation.AVPlayerItem,
   value : S,

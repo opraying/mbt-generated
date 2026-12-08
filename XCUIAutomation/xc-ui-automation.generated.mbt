@@ -8993,7 +8993,10 @@ pub fn XCUIDevice::shared_device() -> XCUIDevice {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'XCUIDevice.sharedDevice'.
+///
 /// Docs: https://developer.apple.com/documentation/xcuiautomation/xcuidevice/init()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'XCUIDevice.sharedDevice'.")
 pub fn XCUIDevice::init(self : XCUIDevice) -> XCUIDevice {
   XCUIDevice::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9612,7 +9615,10 @@ pub fn XCUIElementQuery::count(self : XCUIElementQuery) -> UInt64 {
 ///|
 /// Returns an element that will resolve to the index into the query's result set.
 ///
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'elementBoundByIndex:'.
+///
 /// Docs: https://developer.apple.com/documentation/xcuiautomation/xcuielementquery/element(at:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'elementBoundByIndex:'.")
 pub fn XCUIElementQuery::element_at_index(
   self : XCUIElementQuery,
   index : UInt64,

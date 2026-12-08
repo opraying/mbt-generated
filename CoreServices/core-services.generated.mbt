@@ -33232,117 +33232,136 @@ pub let kLSSharedFileListNoUserInteraction : UInt32 = 1U
 pub let kLSSharedFileListDoNotMountVolumes : UInt32 = 2U
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409283-fixratio
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fix_ratio(numer : Int32, denom : Int32) -> Int32 = "objc2_FixRatio"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409241-fixmul
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fix_mul(a : Int32, b : Int32) -> Int32 = "objc2_FixMul"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409274-fixround
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fix_round(x : Int32) -> Int32 = "objc2_FixRound"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409219-fix2frac
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fix2_frac(x : Int32) -> Int32 = "objc2_Fix2Frac"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409214-fix2long
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fix2_long(x : Int32) -> Int32 = "objc2_Fix2Long"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409235-long2fix
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn long2_fix(x : Int32) -> Int32 = "objc2_Long2Fix"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409286-frac2fix
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn frac2_fix(x : Int32) -> Int32 = "objc2_Frac2Fix"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409259-fracmul
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn frac_mul(x : Int32, y : Int32) -> Int32 = "objc2_FracMul"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409285-fixdiv
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fix_div(x : Int32, y : Int32) -> Int32 = "objc2_FixDiv"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409280-fracdiv
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn frac_div(x : Int32, y : Int32) -> Int32 = "objc2_FracDiv"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409284-fracsqrt
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn frac_sqrt(x : Int32) -> Int32 = "objc2_FracSqrt"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409243-fracsin
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn frac_sin(x : Int32) -> Int32 = "objc2_FracSin"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409257-fraccos
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn frac_cos(x : Int32) -> Int32 = "objc2_FracCos"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409269-fixatan2
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fix_a_tan2(x : Int32, y : Int32) -> Int32 = "objc2_FixATan2"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409216-frac2x
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn frac2_x(x : Int32) -> Double = "objc2_Frac2X"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409225-fix2x
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fix2_x(x : Int32) -> Double = "objc2_Fix2X"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409237-x2fix
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn x2_fix(x : Double) -> Int32 = "objc2_X2Fix"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409261-x2frac
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn x2_frac(x : Double) -> Int32 = "objc2_X2Frac"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409264-widecompare
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn wide_compare(
   target_f0 : Int32,
   target_f1 : Int32,
@@ -33357,9 +33376,10 @@ extern "C" fn objc2_ffi_wide_add(
 ) -> @Objc2Runtime.Ptr = "objc2_WideAdd"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409245-wideadd
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn wide_add(
   source : (UInt32, Int32),
 ) -> (@Objc2Runtime.Ptr, (UInt32, Int32)) raise @Objc2Runtime.CocoaError {
@@ -33378,9 +33398,10 @@ extern "C" fn objc2_ffi_wide_subtract(
 ) -> @Objc2Runtime.Ptr = "objc2_WideSubtract"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409210-widesubtract
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn wide_subtract(
   source : (UInt32, Int32),
 ) -> (@Objc2Runtime.Ptr, (UInt32, Int32)) raise @Objc2Runtime.CocoaError {
@@ -33396,9 +33417,10 @@ pub fn wide_subtract(
 extern "C" fn objc2_ffi_wide_negate() -> @Objc2Runtime.Ptr = "objc2_WideNegate"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409221-widenegate
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn wide_negate() -> (@Objc2Runtime.Ptr, (UInt32, Int32)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("wide_negate", b"WideNegate")
   let objc2_r = objc2_ffi_wide_negate()
@@ -33412,9 +33434,10 @@ pub fn wide_negate() -> (@Objc2Runtime.Ptr, (UInt32, Int32)) raise @Objc2Runtime
 extern "C" fn objc2_ffi_wide_shift(shift : Int32) -> @Objc2Runtime.Ptr = "objc2_WideShift"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409239-wideshift
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn wide_shift(
   shift : Int32,
 ) -> (@Objc2Runtime.Ptr, (UInt32, Int32)) raise @Objc2Runtime.CocoaError {
@@ -33433,9 +33456,10 @@ extern "C" fn objc2_ffi_wide_square_root(
 ) -> Int32 = "objc2_WideSquareRoot"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409227-widesquareroot
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn wide_square_root(
   source : (UInt32, Int32),
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -33450,9 +33474,10 @@ extern "C" fn objc2_ffi_wide_multiply(
 ) -> @Objc2Runtime.Ptr = "objc2_WideMultiply"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409273-widemultiply
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn wide_multiply(
   multiplicand : Int32,
   multiplier : Int32,
@@ -33475,9 +33500,10 @@ extern "C" fn objc2_ffi_wide_divide(
 ) -> Int32 = "objc2_WideDivide"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409233-widedivide
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn wide_divide(
   dividend : (UInt32, Int32),
   divisor : Int32,
@@ -33502,9 +33528,10 @@ extern "C" fn objc2_ffi_wide_wide_divide(
 ) -> @Objc2Runtime.Ptr = "objc2_WideWideDivide"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409265-widewidedivide
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn wide_wide_divide(
   divisor : Int32,
   remainder : Ref[Int32],
@@ -33523,9 +33550,10 @@ pub fn wide_wide_divide(
 extern "C" fn objc2_ffi_wide_bit_shift(shift : Int32) -> @Objc2Runtime.Ptr = "objc2_WideBitShift"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409247-widebitshift
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn wide_bit_shift(
   shift : Int32,
 ) -> (@Objc2Runtime.Ptr, (UInt32, Int32)) raise @Objc2Runtime.CocoaError {
@@ -33545,9 +33573,10 @@ extern "C" fn objc2_ffi_unsigned_fixed_mul_div(
 ) -> Int32 = "objc2_UnsignedFixedMulDiv"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1409276-unsignedfixedmuldiv
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn unsigned_fixed_mul_div(
   value : UInt32,
   multiplier : UInt32,
@@ -33562,26 +33591,29 @@ pub fn unsigned_fixed_mul_div(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1485022-getscriptmanagervariable
+#deprecated("Apple SDK: macOS 10.5. Deprecated.")
 pub extern "C" fn get_script_manager_variable(selector : Int32) -> Int64 = "objc2_GetScriptManagerVariable"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1483931-setscriptmanagervariable
+#deprecated("Apple SDK: macOS 10.5. Deprecated.")
 pub extern "C" fn set_script_manager_variable_status(
   selector : Int32,
   param : Int64,
 ) -> Int32 = "objc2_SetScriptManagerVariable"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1483931-setscriptmanagervariable
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_script_manager_variable_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5. Deprecated.")
 pub fn set_script_manager_variable(
   selector : Int32,
   param : Int64,
@@ -33596,9 +33628,10 @@ pub fn set_script_manager_variable(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1559937-syserror
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn sys_error(error_code : Int32) -> Unit = "objc2_SysError"
 
 ///|
@@ -34097,46 +34130,51 @@ pub fn uc_get_char_property(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551360-newcollectionflattenupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_collection_flatten_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewCollectionFlattenUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551448-newcollectionexceptionupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_collection_exception_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewCollectionExceptionUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551454-disposecollectionflattenupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_collection_flatten_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeCollectionFlattenUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551385-disposecollectionexceptionupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_collection_exception_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeCollectionExceptionUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551380-invokecollectionflattenupp
 #borrow(data, ref_con, user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn invoke_collection_flatten_upp_status(
   size : Int32,
   data : Bytes,
@@ -34162,10 +34200,11 @@ pub fn invoke_collection_flatten_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551347-invokecollectionexceptionupp
 #borrow(c, user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn invoke_collection_exception_upp_status(
   c : Collection,
   status : Int32,
@@ -34191,37 +34230,42 @@ pub fn invoke_collection_exception_upp(
 ///|
 /// *********** Public interfaces
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551416-newcollection
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_collection() -> Collection = "objc2_NewCollection"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551429-disposecollection
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_collection(c : Collection) -> Unit = "objc2_DisposeCollection"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551333-clonecollection
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn clone_collection(c : Collection) -> Collection = "objc2_CloneCollection"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551353-countcollectionowners
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn count_collection_owners(c : Collection) -> Int32 = "objc2_CountCollectionOwners"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551332-retaincollection
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn retain_collection_status(c : Collection) -> Int32 = "objc2_RetainCollection"
 
 ///|
@@ -34235,10 +34279,11 @@ pub fn retain_collection(c : Collection) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551418-releasecollection
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn release_collection_status(c : Collection) -> Int32 = "objc2_ReleaseCollection"
 
 ///|
@@ -34256,9 +34301,10 @@ pub fn release_collection(c : Collection) -> Unit raise {
 extern "C" fn objc2_ffi_get_collection_retain_count(c : Collection) -> Int64 = "objc2_GetCollectionRetainCount"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551403-getcollectionretaincount
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_collection_retain_count(
   c : Collection,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
@@ -34269,27 +34315,30 @@ pub fn get_collection_retain_count(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551383-copycollection
 #borrow(src_collection, dst_collection)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn copy_collection(
   src_collection : Collection,
   dst_collection : Collection,
 ) -> Collection = "objc2_CopyCollection"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551445-getcollectiondefaultattributes
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_collection_default_attributes(c : Collection) -> Int32 = "objc2_GetCollectionDefaultAttributes"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551442-setcollectiondefaultattributes
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_collection_default_attributes(
   c : Collection,
   which_attributes : Int32,
@@ -34297,10 +34346,11 @@ pub extern "C" fn set_collection_default_attributes(
 ) -> Unit = "objc2_SetCollectionDefaultAttributes"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551438-countcollectionitems
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn count_collection_items(c : Collection) -> Int32 = "objc2_CountCollectionItems"
 
 ///|
@@ -34314,9 +34364,10 @@ extern "C" fn objc2_ffi_add_collection_item(
 ) -> Int32 = "objc2_AddCollectionItem"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551404-addcollectionitem
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_collection_item_status(
   c : Collection,
   tag : UInt32,
@@ -34337,11 +34388,12 @@ pub fn add_collection_item_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551404-addcollectionitem
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `add_collection_item_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_collection_item(
   c : Collection,
   tag : UInt32,
@@ -34367,9 +34419,10 @@ extern "C" fn objc2_ffi_get_collection_item(
 ) -> Int32 = "objc2_GetCollectionItem"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551357-getcollectionitem
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_collection_item_status(
   c : Collection,
   tag : UInt32,
@@ -34392,11 +34445,12 @@ pub fn get_collection_item_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551357-getcollectionitem
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_collection_item_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_collection_item(
   c : Collection,
   tag : UInt32,
@@ -34420,9 +34474,10 @@ extern "C" fn objc2_ffi_remove_collection_item(
 ) -> Int32 = "objc2_RemoveCollectionItem"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551326-removecollectionitem
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn remove_collection_item_status(
   c : Collection,
   tag : UInt32,
@@ -34435,11 +34490,12 @@ pub fn remove_collection_item_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551326-removecollectionitem
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `remove_collection_item_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn remove_collection_item(
   c : Collection,
   tag : UInt32,
@@ -34465,9 +34521,10 @@ extern "C" fn objc2_ffi_set_collection_item_info(
 ) -> Int32 = "objc2_SetCollectionItemInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551372-setcollectioniteminfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn set_collection_item_info_status(
   c : Collection,
   tag : UInt32,
@@ -34488,11 +34545,12 @@ pub fn set_collection_item_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551372-setcollectioniteminfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_collection_item_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn set_collection_item_info(
   c : Collection,
   tag : UInt32,
@@ -34523,9 +34581,10 @@ extern "C" fn objc2_ffi_get_collection_item_info(
 ) -> Int32 = "objc2_GetCollectionItemInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551399-getcollectioniteminfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_collection_item_info_status(
   c : Collection,
   tag : UInt32,
@@ -34552,11 +34611,12 @@ pub fn get_collection_item_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551399-getcollectioniteminfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_collection_item_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_collection_item_info(
   c : Collection,
   tag : UInt32,
@@ -34577,10 +34637,11 @@ pub fn get_collection_item_info(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551424-replaceindexedcollectionitem
 #borrow(c, item_data)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn replace_indexed_collection_item_status(
   c : Collection,
   item_index : Int32,
@@ -34615,9 +34676,10 @@ extern "C" fn objc2_ffi_get_indexed_collection_item(
 ) -> Int32 = "objc2_GetIndexedCollectionItem"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551437-getindexedcollectionitem
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_indexed_collection_item_status(
   c : Collection,
   item_index : Int32,
@@ -34635,11 +34697,12 @@ pub fn get_indexed_collection_item_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551437-getindexedcollectionitem
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_indexed_collection_item_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_indexed_collection_item(
   c : Collection,
   item_index : Int32,
@@ -34656,10 +34719,11 @@ pub fn get_indexed_collection_item(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551414-removeindexedcollectionitem
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn remove_indexed_collection_item_status(
   c : Collection,
   item_index : Int32,
@@ -34681,10 +34745,11 @@ pub fn remove_indexed_collection_item(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551406-setindexedcollectioniteminfo
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_indexed_collection_item_info_status(
   c : Collection,
   item_index : Int32,
@@ -34723,9 +34788,10 @@ extern "C" fn objc2_ffi_get_indexed_collection_item_info(
 ) -> Int32 = "objc2_GetIndexedCollectionItemInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551449-getindexedcollectioniteminfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_indexed_collection_item_info_status(
   c : Collection,
   item_index : Int32,
@@ -34749,11 +34815,12 @@ pub fn get_indexed_collection_item_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551449-getindexedcollectioniteminfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_indexed_collection_item_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_indexed_collection_item_info(
   c : Collection,
   item_index : Int32,
@@ -34781,9 +34848,10 @@ extern "C" fn objc2_ffi_collection_tag_exists(
 ) -> Bool = "objc2_CollectionTagExists"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551428-collectiontagexists
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn collection_tag_exists(
   c : Collection,
   tag : UInt32,
@@ -34793,10 +34861,11 @@ pub fn collection_tag_exists(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551378-countcollectiontags
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn count_collection_tags(c : Collection) -> Int32 = "objc2_CountCollectionTags"
 
 ///|
@@ -34808,9 +34877,10 @@ extern "C" fn objc2_ffi_get_indexed_collection_tag(
 ) -> Int32 = "objc2_GetIndexedCollectionTag"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551355-getindexedcollectiontag
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_indexed_collection_tag_status(
   c : Collection,
   tag_index : Int32,
@@ -34825,11 +34895,12 @@ pub fn get_indexed_collection_tag_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551355-getindexedcollectiontag
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_indexed_collection_tag_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_indexed_collection_tag(
   c : Collection,
   tag_index : Int32,
@@ -34852,9 +34923,10 @@ extern "C" fn objc2_ffi_count_tagged_collection_items(
 ) -> Int32 = "objc2_CountTaggedCollectionItems"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551379-counttaggedcollectionitems
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn count_tagged_collection_items(
   c : Collection,
   tag : UInt32,
@@ -34876,9 +34948,10 @@ extern "C" fn objc2_ffi_get_tagged_collection_item(
 ) -> Int32 = "objc2_GetTaggedCollectionItem"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551359-gettaggedcollectionitem
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_tagged_collection_item_status(
   c : Collection,
   tag : UInt32,
@@ -34901,11 +34974,12 @@ pub fn get_tagged_collection_item_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551359-gettaggedcollectionitem
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_tagged_collection_item_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_tagged_collection_item(
   c : Collection,
   tag : UInt32,
@@ -34935,9 +35009,10 @@ extern "C" fn objc2_ffi_get_tagged_collection_item_info(
 ) -> Int32 = "objc2_GetTaggedCollectionItemInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551370-gettaggedcollectioniteminfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_tagged_collection_item_info_status(
   c : Collection,
   tag : UInt32,
@@ -34968,11 +35043,12 @@ pub fn get_tagged_collection_item_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551370-gettaggedcollectioniteminfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_tagged_collection_item_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_tagged_collection_item_info(
   c : Collection,
   tag : UInt32,
@@ -34994,10 +35070,11 @@ pub fn get_tagged_collection_item_info(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551434-purgecollection
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn purge_collection(
   c : Collection,
   which_attributes : Int32,
@@ -35012,9 +35089,10 @@ extern "C" fn objc2_ffi_purge_collection_tag(
 ) -> Unit = "objc2_PurgeCollectionTag"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551327-purgecollectiontag
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn purge_collection_tag(
   c : Collection,
   tag : UInt32,
@@ -35024,17 +35102,19 @@ pub fn purge_collection_tag(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551422-emptycollection
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn empty_collection(c : Collection) -> Unit = "objc2_EmptyCollection"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551324-flattencollection
 #borrow(c, flatten_proc, ref_con)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn flatten_collection_status(
   c : Collection,
   flatten_proc : @Objc2Runtime.Ptr,
@@ -35056,10 +35136,11 @@ pub fn flatten_collection(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551435-flattenpartialcollection
 #borrow(c, flatten_proc, ref_con)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn flatten_partial_collection_status(
   c : Collection,
   flatten_proc : @Objc2Runtime.Ptr,
@@ -35089,10 +35170,11 @@ pub fn flatten_partial_collection(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551348-unflattencollection
 #borrow(c, flatten_proc, ref_con)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn unflatten_collection_status(
   c : Collection,
   flatten_proc : @Objc2Runtime.Ptr,
@@ -35114,28 +35196,31 @@ pub fn unflatten_collection(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551420-getcollectionexceptionproc
 #borrow(c)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_collection_exception_proc(
   c : Collection,
 ) -> @Objc2Runtime.Ptr = "objc2_GetCollectionExceptionProc"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551417-setcollectionexceptionproc
 #borrow(c, exception_proc)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_collection_exception_proc(
   c : Collection,
   exception_proc : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_SetCollectionExceptionProc"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551366-getnewcollection
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_new_collection(collection_id : Int32) -> Collection = "objc2_GetNewCollection"
 
 ///|
@@ -35150,9 +35235,10 @@ extern "C" fn objc2_ffi_add_collection_item_hdl(
 ///|
 /// ************ Utility routines for handle-based access
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551458-addcollectionitemhdl
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_collection_item_hdl_status(
   a_collection : Collection,
   tag : UInt32,
@@ -35173,11 +35259,12 @@ pub fn add_collection_item_hdl_status(
 ///|
 /// ************ Utility routines for handle-based access
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551458-addcollectionitemhdl
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `add_collection_item_hdl_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_collection_item_hdl(
   a_collection : Collection,
   tag : UInt32,
@@ -35203,9 +35290,10 @@ extern "C" fn objc2_ffi_get_collection_item_hdl(
 ) -> Int32 = "objc2_GetCollectionItemHdl"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551423-getcollectionitemhdl
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_collection_item_hdl_status(
   a_collection : Collection,
   tag : UInt32,
@@ -35224,11 +35312,12 @@ pub fn get_collection_item_hdl_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551423-getcollectionitemhdl
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_collection_item_hdl_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_collection_item_hdl(
   a_collection : Collection,
   tag : UInt32,
@@ -35245,10 +35334,11 @@ pub fn get_collection_item_hdl(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551345-replaceindexedcollectionitemhdl
 #borrow(a_collection, item_data)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn replace_indexed_collection_item_hdl_status(
   a_collection : Collection,
   item_index : Int32,
@@ -35274,10 +35364,11 @@ pub fn replace_indexed_collection_item_hdl(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551443-getindexedcollectionitemhdl
 #borrow(a_collection, item_data)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_indexed_collection_item_hdl_status(
   a_collection : Collection,
   item_index : Int32,
@@ -35301,10 +35392,11 @@ pub fn get_indexed_collection_item_hdl(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551407-flattencollectiontohdl
 #borrow(a_collection, flattened)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn flatten_collection_to_hdl_status(
   a_collection : Collection,
   flattened : @Objc2Runtime.Ptr,
@@ -35326,10 +35418,11 @@ pub fn flatten_collection_to_hdl(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551400-unflattencollectionfromhdl
 #borrow(a_collection, flattened)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn unflatten_collection_from_hdl_status(
   a_collection : Collection,
   flattened : @Objc2Runtime.Ptr,
@@ -35360,9 +35453,10 @@ extern "C" fn objc2_ffi_core_endian_install_flipper(
 ) -> Int32 = "objc2_CoreEndianInstallFlipper"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1575602-coreendianinstallflipper
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn core_endian_install_flipper_status(
   data_domain : UInt32,
   data_type : UInt32,
@@ -35381,11 +35475,12 @@ pub fn core_endian_install_flipper_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1575602-coreendianinstallflipper
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `core_endian_install_flipper_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn core_endian_install_flipper(
   data_domain : UInt32,
   data_type : UInt32,
@@ -35413,9 +35508,10 @@ extern "C" fn objc2_lane_core_endian_get_flipper_1(
 ) -> @Objc2Runtime.Ptr = "objc2_lane_ptr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1575564-coreendiangetflipper
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn core_endian_get_flipper(
   data_domain : UInt32,
   data_type : UInt32,
@@ -35442,9 +35538,10 @@ extern "C" fn objc2_ffi_core_endian_flip_data(
 ) -> Int32 = "objc2_CoreEndianFlipData"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1575610-coreendianflipdata
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn core_endian_flip_data_status(
   data_domain : UInt32,
   data_type : UInt32,
@@ -35467,11 +35564,12 @@ pub fn core_endian_flip_data_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1575610-coreendianflipdata
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `core_endian_flip_data_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn core_endian_flip_data(
   data_domain : UInt32,
   data_type : UInt32,
@@ -35494,9 +35592,10 @@ pub fn core_endian_flip_data(
 extern "C" fn objc2_ffi_gestalt(selector : Int32, response : Bytes) -> Int32 = "objc2_Gestalt"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1471624-gestalt
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn gestalt_status(
   selector : UInt32,
   response : Ref[Int32],
@@ -35508,11 +35607,12 @@ pub fn gestalt_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1471624-gestalt
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `gestalt_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn gestalt(selector : UInt32, response : Ref[Int32]) -> Unit raise {
   @Objc2Runtime.require_symbol("gestalt", b"Gestalt")
   @Objc2Runtime.check_status(
@@ -35528,9 +35628,10 @@ extern "C" fn objc2_ffi_new_gestalt_value(
 ) -> Int32 = "objc2_NewGestaltValue"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1472055-newgestaltvalue
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn new_gestalt_value_status(
   selector : UInt32,
   new_value : Int32,
@@ -35540,11 +35641,12 @@ pub fn new_gestalt_value_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1472055-newgestaltvalue
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `new_gestalt_value_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn new_gestalt_value(selector : UInt32, new_value : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("new_gestalt_value", b"NewGestaltValue")
   @Objc2Runtime.check_status(
@@ -35560,9 +35662,10 @@ extern "C" fn objc2_ffi_replace_gestalt_value(
 ) -> Int32 = "objc2_ReplaceGestaltValue"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1472000-replacegestaltvalue
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn replace_gestalt_value_status(
   selector : UInt32,
   replacement_value : Int32,
@@ -35577,11 +35680,12 @@ pub fn replace_gestalt_value_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1472000-replacegestaltvalue
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `replace_gestalt_value_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn replace_gestalt_value(
   selector : UInt32,
   replacement_value : Int32,
@@ -35600,9 +35704,10 @@ extern "C" fn objc2_ffi_set_gestalt_value(
 ) -> Int32 = "objc2_SetGestaltValue"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1470991-setgestaltvalue
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn set_gestalt_value_status(
   selector : UInt32,
   new_value : Int32,
@@ -35612,11 +35717,12 @@ pub fn set_gestalt_value_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1470991-setgestaltvalue
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_gestalt_value_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn set_gestalt_value(selector : UInt32, new_value : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("set_gestalt_value", b"SetGestaltValue")
   @Objc2Runtime.check_status(
@@ -35629,9 +35735,10 @@ pub fn set_gestalt_value(selector : UInt32, new_value : Int32) -> Unit raise {
 extern "C" fn objc2_ffi_delete_gestalt_value(selector : Int32) -> Int32 = "objc2_DeleteGestaltValue"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1472699-deletegestaltvalue
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn delete_gestalt_value_status(
   selector : UInt32,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -35642,11 +35749,12 @@ pub fn delete_gestalt_value_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1472699-deletegestaltvalue
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `delete_gestalt_value_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn delete_gestalt_value(selector : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol("delete_gestalt_value", b"DeleteGestaltValue")
   @Objc2Runtime.check_status(
@@ -35656,19 +35764,21 @@ pub fn delete_gestalt_value(selector : UInt32) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1472304-newselectorfunctionupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_selector_function_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewSelectorFunctionUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1472149-disposeselectorfunctionupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_selector_function_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeSelectorFunctionUPP"
@@ -35682,9 +35792,10 @@ extern "C" fn objc2_ffi_invoke_selector_function_upp(
 ) -> Int32 = "objc2_InvokeSelectorFunctionUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1473043-invokeselectorfunctionupp
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn invoke_selector_function_upp_status(
   selector : UInt32,
   response : Ref[Int32],
@@ -35703,11 +35814,12 @@ pub fn invoke_selector_function_upp_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1473043-invokeselectorfunctionupp
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `invoke_selector_function_upp_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn invoke_selector_function_upp(
   selector : UInt32,
   response : Ref[Int32],
@@ -35723,17 +35835,19 @@ pub fn invoke_selector_function_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506254-memerror
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn mem_error_status() -> Int32 = "objc2_MemError"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506254-memerror
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `mem_error_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn mem_error() -> Unit raise {
   @Objc2Runtime.require_symbol("mem_error", b"MemError")
   @Objc2Runtime.check_status(
@@ -35743,177 +35857,201 @@ pub fn mem_error() -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506460-lmgetmemerr
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_get_mem_err() -> Int32 = "objc2_LMGetMemErr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506279-lmsetmemerr
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_set_mem_err(value : Int32) -> Unit = "objc2_LMSetMemErr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506244-newhandle
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_handle(byte_count : Int64) -> @Objc2Runtime.Ptr = "objc2_NewHandle"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506471-newhandleclear
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_handle_clear(byte_count : Int64) -> @Objc2Runtime.Ptr = "objc2_NewHandleClear"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506310-recoverhandle
 #borrow(p)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn recover_handle(p : Bytes) -> @Objc2Runtime.Ptr = "objc2_RecoverHandle"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506463-newptr
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_ptr(byte_count : Int64) -> @Objc2Runtime.Ptr = "objc2_NewPtr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506425-newptrclear
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_ptr_clear(byte_count : Int64) -> @Objc2Runtime.Ptr = "objc2_NewPtrClear"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506288-newemptyhandle
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_empty_handle() -> @Objc2Runtime.Ptr = "objc2_NewEmptyHandle"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506234-hlock
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn h_lock(h : @Objc2Runtime.Ptr) -> Unit = "objc2_HLock"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506354-hlockhi
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn h_lock_hi(h : @Objc2Runtime.Ptr) -> Unit = "objc2_HLockHi"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506251-hunlock
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn h_unlock(h : @Objc2Runtime.Ptr) -> Unit = "objc2_HUnlock"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506376-tempnewhandle
 #borrow(result_code)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn temp_new_handle(
   logical_size : Int64,
   result_code : Bytes,
 ) -> @Objc2Runtime.Ptr = "objc2_TempNewHandle"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506427-disposeptr
 #borrow(p)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_ptr(p : Bytes) -> Unit = "objc2_DisposePtr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506465-getptrsize
 #borrow(p)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_ptr_size(p : Bytes) -> Int64 = "objc2_GetPtrSize"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506428-setptrsize
 #borrow(p)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_ptr_size(p : Bytes, new_size : Int64) -> Unit = "objc2_SetPtrSize"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506451-disposehandle
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_handle(h : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeHandle"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506241-sethandlesize
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_handle_size(
   h : @Objc2Runtime.Ptr,
   new_size : Int64,
 ) -> Unit = "objc2_SetHandleSize"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506398-gethandlesize
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_handle_size(h : @Objc2Runtime.Ptr) -> Int64 = "objc2_GetHandleSize"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506393-reallocatehandle
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn reallocate_handle(
   h : @Objc2Runtime.Ptr,
   byte_count : Int64,
 ) -> Unit = "objc2_ReallocateHandle"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506345-emptyhandle
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn empty_handle(h : @Objc2Runtime.Ptr) -> Unit = "objc2_EmptyHandle"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506324-hsetrbit
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn h_set_r_bit(h : @Objc2Runtime.Ptr) -> Unit = "objc2_HSetRBit"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506459-hclrrbit
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn h_clr_r_bit(h : @Objc2Runtime.Ptr) -> Unit = "objc2_HClrRBit"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506392-hgetstate
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn h_get_state(h : @Objc2Runtime.Ptr) -> Int32 = "objc2_HGetState"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506435-hsetstate
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn h_set_state(h : @Objc2Runtime.Ptr, flags : Int32) -> Unit = "objc2_HSetState"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506272-handtohand
 extern "C" fn objc2_st_hand_to_hand() -> @Objc2Runtime.Ptr = "objc2_HandToHand"
@@ -35927,11 +36065,12 @@ pub fn hand_to_hand_status() -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.C
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506272-handtohand
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `hand_to_hand_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn hand_to_hand() -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol("hand_to_hand", b"HandToHand")
   let (objc2_s, objc2_v) = hand_to_hand_status()
@@ -35940,10 +36079,11 @@ pub fn hand_to_hand() -> @Objc2Runtime.Ptr raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506246-ptrtoxhand
 #borrow(src_ptr, dst_hndl)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn ptr_to_x_hand_status(
   src_ptr : Bytes,
   dst_hndl : @Objc2Runtime.Ptr,
@@ -35965,7 +36105,7 @@ pub fn ptr_to_x_hand(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506370-ptrtohand
 #borrow(src_ptr)
@@ -35995,10 +36135,11 @@ pub fn ptr_to_hand(src_ptr : Bytes, size : Int64) -> @Objc2Runtime.Ptr raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506243-handandhand
 #borrow(hand1, hand2)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn hand_and_hand_status(
   hand1 : @Objc2Runtime.Ptr,
   hand2 : @Objc2Runtime.Ptr,
@@ -36018,10 +36159,11 @@ pub fn hand_and_hand(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506365-ptrandhand
 #borrow(ptr1, hand2)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn ptr_and_hand_status(
   ptr1 : @Objc2Runtime.Ptr,
   hand2 : @Objc2Runtime.Ptr,
@@ -36043,23 +36185,26 @@ pub fn ptr_and_hand(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506349-isheapvalid
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn is_heap_valid() -> Bool = "objc2_IsHeapValid"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506347-ishandlevalid
 #borrow(h)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn is_handle_valid(h : @Objc2Runtime.Ptr) -> Bool = "objc2_IsHandleValid"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1506360-ispointervalid
 #borrow(p)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn is_pointer_valid(p : Bytes) -> Bool = "objc2_IsPointerValid"
 
 ///|
@@ -36085,9 +36230,10 @@ extern "C" fn objc2_ffi_u64_compare(left : Int64, right : Int64) -> Int32 = "obj
 ///
 /// Returns: If left is less than right, then a negative value; if left is larger than right then a positive value, and if left == right then the value zero.
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1536343-u64compare
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn u64_compare(
   left : UInt64,
   right : UInt64,
@@ -36454,9 +36600,10 @@ pub fn uc_convert_cf_absolute_time_to_long_date_time(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1533364-ismetric
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn is_metric() -> Bool = "objc2_IsMetric"
 
 ///|
@@ -36464,9 +36611,10 @@ pub extern "C" fn is_metric() -> Bool = "objc2_IsMetric"
 extern "C" fn objc2_ffi_delay(num_ticks : Int64, final_ticks : Bytes) -> Unit = "objc2_Delay"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1533332-delay
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn delay(
   num_ticks : UInt64,
   final_ticks : Bytes,
@@ -36476,20 +36624,22 @@ pub fn delay(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1533340-enqueue
 #borrow(q_element, q_header)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn enqueue(
   q_element : @Objc2Runtime.Ptr,
   q_header : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_Enqueue"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1533381-dequeue
 #borrow(q_element, q_header)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dequeue_status(
   q_element : @Objc2Runtime.Ptr,
   q_header : @Objc2Runtime.Ptr,
@@ -36509,19 +36659,21 @@ pub fn dequeue(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1533377-readlocation
 #borrow(loc)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn read_location(loc : @Objc2Runtime.Ptr) -> Unit = "objc2_ReadLocation"
 
 ///|
 extern "C" fn objc2_ffi_tick_count() -> Int32 = "objc2_TickCount"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1533365-tickcount
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn tick_count() -> UInt32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("tick_count", b"TickCount")
   objc2_ffi_tick_count().reinterpret_as_uint()
@@ -36533,9 +36685,10 @@ extern "C" fn objc2_ffi_cs_copy_user_name(
 ) -> @CoreFoundation.CFString = "objc2_CSCopyUserName"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1533406-cscopyusername
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn cs_copy_user_name(
   use_short_name : Bool,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
@@ -36547,9 +36700,10 @@ pub fn cs_copy_user_name(
 extern "C" fn objc2_ffi_cs_copy_machine_name() -> @CoreFoundation.CFString = "objc2_CSCopyMachineName"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1533316-cscopymachinename
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn cs_copy_machine_name() -> @Objc2Runtime.CFRetained[
   @CoreFoundation.CFString,
 ]? raise @Objc2Runtime.CocoaError {
@@ -36558,56 +36712,62 @@ pub fn cs_copy_machine_name() -> @Objc2Runtime.CFRetained[
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1533385-newdeferredtaskupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_deferred_task_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewDeferredTaskUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1533363-disposedeferredtaskupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_deferred_task_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeDeferredTaskUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1533349-invokedeferredtaskupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn invoke_deferred_task_upp(
   dt_param : Int64,
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_InvokeDeferredTaskUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565869-newiocompletionupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_io_completion_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewIOCompletionUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566947-disposeiocompletionupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_io_completion_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeIOCompletionUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565303-invokeiocompletionupp
 #borrow(param_block, user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn invoke_io_completion_upp(
   param_block : @Objc2Runtime.Ptr,
   user_upp : @Objc2Runtime.Ptr,
@@ -36624,9 +36784,10 @@ extern "C" fn objc2_ffi_fs_make_fs_ref_unicode(
 ) -> Int32 = "objc2_FSMakeFSRefUnicode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565210-fsmakefsrefunicode
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_make_fs_ref_unicode_status(
   parent_ref : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -36647,11 +36808,12 @@ pub fn fs_make_fs_ref_unicode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565210-fsmakefsrefunicode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_make_fs_ref_unicode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_make_fs_ref_unicode(
   parent_ref : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -36669,10 +36831,11 @@ pub fn fs_make_fs_ref_unicode(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566925-pbmakefsrefunicodesync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_make_fs_ref_unicode_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBMakeFSRefUnicodeSync"
@@ -36692,19 +36855,21 @@ pub fn pb_make_fs_ref_unicode_sync(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566268-pbmakefsrefunicodeasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_make_fs_ref_unicode_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBMakeFSRefUnicodeAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565571-fscomparefsrefs
 #borrow(ref1, ref2)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_compare_fs_refs_status(
   ref1 : @Objc2Runtime.Ptr,
   ref2 : @Objc2Runtime.Ptr,
@@ -36724,10 +36889,11 @@ pub fn fs_compare_fs_refs(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566817-pbcomparefsrefssync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_compare_fs_refs_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBCompareFSRefsSync"
@@ -36745,10 +36911,11 @@ pub fn pb_compare_fs_refs_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566717-pbcomparefsrefsasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_compare_fs_refs_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBCompareFSRefsAsync"
@@ -36766,9 +36933,10 @@ extern "C" fn objc2_ffi_fs_create_file_unicode(
 ) -> Int32 = "objc2_FSCreateFileUnicode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565163-fscreatefileunicode
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_file_unicode_status(
   parent_ref : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -36793,11 +36961,12 @@ pub fn fs_create_file_unicode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565163-fscreatefileunicode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_create_file_unicode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_file_unicode(
   parent_ref : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -36817,10 +36986,11 @@ pub fn fs_create_file_unicode(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566896-pbcreatefileunicodesync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_create_file_unicode_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBCreateFileUnicodeSync"
@@ -36840,10 +37010,11 @@ pub fn pb_create_file_unicode_sync(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565280-pbcreatefileunicodeasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_create_file_unicode_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBCreateFileUnicodeAsync"
@@ -36862,9 +37033,10 @@ extern "C" fn objc2_ffi_fs_create_directory_unicode(
 ) -> Int32 = "objc2_FSCreateDirectoryUnicode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565979-fscreatedirectoryunicode
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_directory_unicode_status(
   parent_ref : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -36893,11 +37065,12 @@ pub fn fs_create_directory_unicode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565979-fscreatedirectoryunicode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_create_directory_unicode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_directory_unicode(
   parent_ref : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -36921,10 +37094,11 @@ pub fn fs_create_directory_unicode(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565315-pbcreatedirectoryunicodesync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_create_directory_unicode_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBCreateDirectoryUnicodeSync"
@@ -36944,19 +37118,21 @@ pub fn pb_create_directory_unicode_sync(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565107-pbcreatedirectoryunicodeasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_create_directory_unicode_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBCreateDirectoryUnicodeAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566089-fsdeleteobject
 #borrow(ref_)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_delete_object_status(ref_ : @Objc2Runtime.Ptr) -> Int32 = "objc2_FSDeleteObject"
 
 ///|
@@ -36970,10 +37146,11 @@ pub fn fs_delete_object(ref_ : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565966-pbdeleteobjectsync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_delete_object_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBDeleteObjectSync"
@@ -36989,19 +37166,21 @@ pub fn pb_delete_object_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566325-pbdeleteobjectasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_delete_object_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBDeleteObjectAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565924-fsunlinkobject
 #borrow(ref_)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_unlink_object_status(ref_ : @Objc2Runtime.Ptr) -> Int32 = "objc2_FSUnlinkObject"
 
 ///|
@@ -37015,10 +37194,11 @@ pub fn fs_unlink_object(ref_ : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566516-pbunlinkobjectsync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_unlink_object_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBUnlinkObjectSync"
@@ -37034,19 +37214,21 @@ pub fn pb_unlink_object_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565840-pbunlinkobjectasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_unlink_object_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBUnlinkObjectAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566291-fsmoveobject
 #borrow(ref_, dest_directory, new_ref)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_move_object_status(
   ref_ : @Objc2Runtime.Ptr,
   dest_directory : @Objc2Runtime.Ptr,
@@ -37068,10 +37250,11 @@ pub fn fs_move_object(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565935-pbmoveobjectsync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_move_object_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBMoveObjectSync"
@@ -37087,17 +37270,19 @@ pub fn pb_move_object_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566270-pbmoveobjectasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_move_object_async(param_block : @Objc2Runtime.Ptr) -> Unit = "objc2_PBMoveObjectAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565474-fsexchangeobjects
 #borrow(ref_, dest_ref)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_exchange_objects_status(
   ref_ : @Objc2Runtime.Ptr,
   dest_ref : @Objc2Runtime.Ptr,
@@ -37117,10 +37302,11 @@ pub fn fs_exchange_objects(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566627-pbexchangeobjectssync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_exchange_objects_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBExchangeObjectsSync"
@@ -37138,10 +37324,11 @@ pub fn pb_exchange_objects_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566021-pbexchangeobjectsasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_exchange_objects_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBExchangeObjectsAsync"
@@ -37159,9 +37346,10 @@ extern "C" fn objc2_ffi_fs_replace_object(
 ) -> Int32 = "objc2_FSReplaceObject"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use NSFileManager's -replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error: instead. WARNING: FSReplaceObject does not work correctly in sandboxed apps.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566736-fsreplaceobject
+#deprecated("Apple SDK: macOS 10.8. Use NSFileManager's -replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error: instead. WARNING: FSReplaceObject does not work correctly in sandboxed apps.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_replace_object_status(
   original_object : @Objc2Runtime.Ptr,
   replacement_object : @Objc2Runtime.Ptr,
@@ -37186,11 +37374,12 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_repla
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use NSFileManager's -replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error: instead. WARNING: FSReplaceObject does not work correctly in sandboxed apps.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566736-fsreplaceobject
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_replace_object_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. Use NSFileManager's -replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error: instead. WARNING: FSReplaceObject does not work correctly in sandboxed apps.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_replace_object(
   original_object : @Objc2Runtime.Ptr,
   replacement_object : @Objc2Runtime.Ptr,
@@ -37224,9 +37413,10 @@ extern "C" fn objc2_ffi_fs_path_replace_object(
 ) -> Int32 = "objc2_FSPathReplaceObject"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use NSFileManager's -replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error: instead. WARNING: FSPathReplaceObject does not work correctly in sandboxed apps.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566463-fspathreplaceobject
+#deprecated("Apple SDK: macOS 10.8. Use NSFileManager's -replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error: instead. WARNING: FSPathReplaceObject does not work correctly in sandboxed apps.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_path_replace_object_status(
   original_object_path : String,
   replacement_object_path : String,
@@ -37251,11 +37441,12 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_path_
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use NSFileManager's -replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error: instead. WARNING: FSPathReplaceObject does not work correctly in sandboxed apps.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566463-fspathreplaceobject
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_path_replace_object_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. Use NSFileManager's -replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error: instead. WARNING: FSPathReplaceObject does not work correctly in sandboxed apps.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_path_replace_object(
   original_object_path : String,
   replacement_object_path : String,
@@ -37285,9 +37476,10 @@ extern "C" fn objc2_ffi_fs_get_temporary_directory_for_replace_object(
 ) -> Int32 = "objc2_FSGetTemporaryDirectoryForReplaceObject"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566436-fsgettemporarydirectoryforreplac
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_temporary_directory_for_replace_object_status(
   original_object : @Objc2Runtime.Ptr,
   temporary_directory : @Objc2Runtime.Ptr,
@@ -37304,11 +37496,12 @@ pub fn fs_get_temporary_directory_for_replace_object_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566436-fsgettemporarydirectoryforreplac
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_get_temporary_directory_for_replace_object_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_temporary_directory_for_replace_object(
   original_object : @Objc2Runtime.Ptr,
   temporary_directory : @Objc2Runtime.Ptr,
@@ -37335,9 +37528,10 @@ extern "C" fn objc2_ffi_fs_path_get_temporary_directory_for_replace_object(
 ) -> Int32 = "objc2_FSPathGetTemporaryDirectoryForReplaceObject"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566163-fspathgettemporarydirectoryforre
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_path_get_temporary_directory_for_replace_object_status(
   original_object_path : String,
   temporary_directory_path : Bytes,
@@ -37356,11 +37550,12 @@ pub fn fs_path_get_temporary_directory_for_replace_object_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566163-fspathgettemporarydirectoryforre
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_path_get_temporary_directory_for_replace_object_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_path_get_temporary_directory_for_replace_object(
   original_object_path : String,
   temporary_directory_path : Bytes,
@@ -37389,9 +37584,10 @@ extern "C" fn objc2_ffi_fs_rename_unicode(
 ) -> Int32 = "objc2_FSRenameUnicode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565792-fsrenameunicode
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_rename_unicode_status(
   ref_ : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -37410,11 +37606,12 @@ pub fn fs_rename_unicode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565792-fsrenameunicode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_rename_unicode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_rename_unicode(
   ref_ : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -37432,10 +37629,11 @@ pub fn fs_rename_unicode(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566879-pbrenameunicodesync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_rename_unicode_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBRenameUnicodeSync"
@@ -37451,10 +37649,11 @@ pub fn pb_rename_unicode_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566334-pbrenameunicodeasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_rename_unicode_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBRenameUnicodeAsync"
@@ -37471,9 +37670,10 @@ extern "C" fn objc2_ffi_fs_get_catalog_info(
 ) -> Int32 = "objc2_FSGetCatalogInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565356-fsgetcataloginfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_catalog_info_status(
   ref_ : @Objc2Runtime.Ptr,
   which_info : UInt32,
@@ -37496,11 +37696,12 @@ pub fn fs_get_catalog_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565356-fsgetcataloginfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_get_catalog_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_catalog_info(
   ref_ : @Objc2Runtime.Ptr,
   which_info : UInt32,
@@ -37519,10 +37720,11 @@ pub fn fs_get_catalog_info(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566328-pbgetcataloginfosync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_catalog_info_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBGetCatalogInfoSync"
@@ -37540,10 +37742,11 @@ pub fn pb_get_catalog_info_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565934-pbgetcataloginfoasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_catalog_info_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBGetCatalogInfoAsync"
@@ -37557,9 +37760,10 @@ extern "C" fn objc2_ffi_fs_set_catalog_info(
 ) -> Int32 = "objc2_FSSetCatalogInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566580-fssetcataloginfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_set_catalog_info_status(
   ref_ : @Objc2Runtime.Ptr,
   which_info : UInt32,
@@ -37576,11 +37780,12 @@ pub fn fs_set_catalog_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566580-fssetcataloginfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_set_catalog_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_set_catalog_info(
   ref_ : @Objc2Runtime.Ptr,
   which_info : UInt32,
@@ -37594,10 +37799,11 @@ pub fn fs_set_catalog_info(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565271-pbsetcataloginfosync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_set_catalog_info_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBSetCatalogInfoSync"
@@ -37615,10 +37821,11 @@ pub fn pb_set_catalog_info_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566340-pbsetcataloginfoasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_set_catalog_info_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBSetCatalogInfoAsync"
@@ -37631,7 +37838,7 @@ extern "C" fn objc2_ffi_fs_open_iterator(
 ) -> FSIterator = "objc2_FSOpenIterator"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565368-fsopeniterator
 fn objc2_st_fs_open_iterator(
@@ -37653,11 +37860,12 @@ pub fn fs_open_iterator_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565368-fsopeniterator
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_open_iterator_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_open_iterator(
   container : @Objc2Runtime.Ptr,
   iterator_flags : UInt32,
@@ -37669,10 +37877,11 @@ pub fn fs_open_iterator(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566865-pbopeniteratorsync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_open_iterator_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBOpenIteratorSync"
@@ -37688,19 +37897,21 @@ pub fn pb_open_iterator_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566686-pbopeniteratorasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_open_iterator_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBOpenIteratorAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566681-fscloseiterator
 #borrow(iterator)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_close_iterator_status(iterator : FSIterator) -> Int32 = "objc2_FSCloseIterator"
 
 ///|
@@ -37714,10 +37925,11 @@ pub fn fs_close_iterator(iterator : FSIterator) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566452-pbcloseiteratorsync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_close_iterator_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBCloseIteratorSync"
@@ -37733,10 +37945,11 @@ pub fn pb_close_iterator_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566055-pbcloseiteratorasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_close_iterator_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBCloseIteratorAsync"
@@ -37756,9 +37969,10 @@ extern "C" fn objc2_ffi_fs_get_catalog_info_bulk(
 ) -> Int32 = "objc2_FSGetCatalogInfoBulk"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566447-fsgetcataloginfobulk
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_catalog_info_bulk_status(
   iterator : FSIterator,
   maximum_objects : UInt64,
@@ -37793,11 +38007,12 @@ pub fn fs_get_catalog_info_bulk_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566447-fsgetcataloginfobulk
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_get_catalog_info_bulk_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_catalog_info_bulk(
   iterator : FSIterator,
   maximum_objects : UInt64,
@@ -37822,10 +38037,11 @@ pub fn fs_get_catalog_info_bulk(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565707-pbgetcataloginfobulksync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_catalog_info_bulk_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBGetCatalogInfoBulkSync"
@@ -37845,10 +38061,11 @@ pub fn pb_get_catalog_info_bulk_sync(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566399-pbgetcataloginfobulkasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_catalog_info_bulk_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBGetCatalogInfoBulkAsync"
@@ -37869,9 +38086,10 @@ extern "C" fn objc2_ffi_fs_catalog_search(
 ) -> Int32 = "objc2_FSCatalogSearch"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565862-fscatalogsearch
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_catalog_search_status(
   iterator : FSIterator,
   search_criteria : @Objc2Runtime.Ptr,
@@ -37906,11 +38124,12 @@ pub fn fs_catalog_search_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565862-fscatalogsearch
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_catalog_search_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_catalog_search(
   iterator : FSIterator,
   search_criteria : @Objc2Runtime.Ptr,
@@ -37934,10 +38153,11 @@ pub fn fs_catalog_search(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565713-pbcatalogsearchsync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_catalog_search_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBCatalogSearchSync"
@@ -37953,10 +38173,11 @@ pub fn pb_catalog_search_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566401-pbcatalogsearchasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_catalog_search_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBCatalogSearchAsync"
@@ -37977,9 +38198,10 @@ extern "C" fn objc2_ffi_fs_create_file_and_open_fork_unicode(
 ) -> Int32 = "objc2_FSCreateFileAndOpenForkUnicode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565699-fscreatefileandopenforkunicode
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_file_and_open_fork_unicode_status(
   parent_ref : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -38012,11 +38234,12 @@ pub fn fs_create_file_and_open_fork_unicode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565699-fscreatefileandopenforkunicode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_create_file_and_open_fork_unicode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_file_and_open_fork_unicode(
   parent_ref : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -38042,10 +38265,11 @@ pub fn fs_create_file_and_open_fork_unicode(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566046-pbcreatefileandopenforkunicodesy
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_create_file_and_open_fork_unicode_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBCreateFileAndOpenForkUnicodeSync"
@@ -38065,10 +38289,11 @@ pub fn pb_create_file_and_open_fork_unicode_sync(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566593-pbcreatefileandopenforkunicodeas
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_create_file_and_open_fork_unicode_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBCreateFileAndOpenForkUnicodeAsync"
@@ -38082,9 +38307,10 @@ extern "C" fn objc2_ffi_fs_create_fork(
 ) -> Int32 = "objc2_FSCreateFork"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565554-fscreatefork
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_fork_status(
   ref_ : @Objc2Runtime.Ptr,
   fork_name_length : UInt64,
@@ -38099,11 +38325,12 @@ pub fn fs_create_fork_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565554-fscreatefork
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_create_fork_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_fork(
   ref_ : @Objc2Runtime.Ptr,
   fork_name_length : UInt64,
@@ -38117,10 +38344,11 @@ pub fn fs_create_fork(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566697-pbcreateforksync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_create_fork_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBCreateForkSync"
@@ -38136,10 +38364,11 @@ pub fn pb_create_fork_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565676-pbcreateforkasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_create_fork_async(param_block : @Objc2Runtime.Ptr) -> Unit = "objc2_PBCreateForkAsync"
 
 ///|
@@ -38151,9 +38380,10 @@ extern "C" fn objc2_ffi_fs_delete_fork(
 ) -> Int32 = "objc2_FSDeleteFork"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565370-fsdeletefork
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_delete_fork_status(
   ref_ : @Objc2Runtime.Ptr,
   fork_name_length : UInt64,
@@ -38168,11 +38398,12 @@ pub fn fs_delete_fork_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565370-fsdeletefork
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_delete_fork_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_delete_fork(
   ref_ : @Objc2Runtime.Ptr,
   fork_name_length : UInt64,
@@ -38186,10 +38417,11 @@ pub fn fs_delete_fork(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566822-pbdeleteforksync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_delete_fork_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBDeleteForkSync"
@@ -38205,10 +38437,11 @@ pub fn pb_delete_fork_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566752-pbdeleteforkasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_delete_fork_async(param_block : @Objc2Runtime.Ptr) -> Unit = "objc2_PBDeleteForkAsync"
 
 ///|
@@ -38221,9 +38454,10 @@ extern "C" fn objc2_ffi_fs_iterate_forks(
 ) -> Int32 = "objc2_FSIterateForks"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565757-fsiterateforks
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_iterate_forks_status(
   ref_ : @Objc2Runtime.Ptr,
   fork_name : @Objc2Runtime.Ptr,
@@ -38257,11 +38491,12 @@ pub fn fs_iterate_forks_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565757-fsiterateforks
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_iterate_forks_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_iterate_forks(
   ref_ : @Objc2Runtime.Ptr,
   fork_name : @Objc2Runtime.Ptr,
@@ -38277,10 +38512,11 @@ pub fn fs_iterate_forks(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566093-pbiterateforkssync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_iterate_forks_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBIterateForksSync"
@@ -38296,10 +38532,11 @@ pub fn pb_iterate_forks_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566251-pbiterateforksasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_iterate_forks_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBIterateForksAsync"
@@ -38315,9 +38552,10 @@ extern "C" fn objc2_ffi_fs_open_fork(
 ) -> Int32 = "objc2_FSOpenFork"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565689-fsopenfork
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_open_fork_status(
   ref_ : @Objc2Runtime.Ptr,
   fork_name_length : UInt64,
@@ -38338,11 +38576,12 @@ pub fn fs_open_fork_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565689-fsopenfork
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_open_fork_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_open_fork(
   ref_ : @Objc2Runtime.Ptr,
   fork_name_length : UInt64,
@@ -38360,10 +38599,11 @@ pub fn fs_open_fork(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566802-pbopenforksync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_open_fork_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBOpenForkSync"
@@ -38379,10 +38619,11 @@ pub fn pb_open_fork_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566059-pbopenforkasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_open_fork_async(param_block : @Objc2Runtime.Ptr) -> Unit = "objc2_PBOpenForkAsync"
 
 ///|
@@ -38397,9 +38638,10 @@ extern "C" fn objc2_ffi_fs_read_fork(
 ) -> Int32 = "objc2_FSReadFork"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565997-fsreadfork
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_read_fork_status(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -38422,11 +38664,12 @@ pub fn fs_read_fork_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565997-fsreadfork
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_read_fork_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_read_fork(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -38445,10 +38688,11 @@ pub fn fs_read_fork(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566739-pbreadforksync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_read_fork_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBReadForkSync"
@@ -38464,10 +38708,11 @@ pub fn pb_read_fork_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566703-pbreadforkasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_read_fork_async(param_block : @Objc2Runtime.Ptr) -> Unit = "objc2_PBReadForkAsync"
 
 ///|
@@ -38482,9 +38727,10 @@ extern "C" fn objc2_ffi_fs_write_fork(
 ) -> Int32 = "objc2_FSWriteFork"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565526-fswritefork
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_write_fork_status(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -38507,11 +38753,12 @@ pub fn fs_write_fork_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565526-fswritefork
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_write_fork_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_write_fork(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -38530,10 +38777,11 @@ pub fn fs_write_fork(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565632-pbwriteforksync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_write_fork_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBWriteForkSync"
@@ -38549,17 +38797,19 @@ pub fn pb_write_fork_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566491-pbwriteforkasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_write_fork_async(param_block : @Objc2Runtime.Ptr) -> Unit = "objc2_PBWriteForkAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565089-fsgetforkposition
 #borrow(position)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_get_fork_position_status(
   fork_ref_num : Int32,
   position : Bytes,
@@ -38579,10 +38829,11 @@ pub fn fs_get_fork_position(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565594-pbgetforkpositionsync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_fork_position_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBGetForkPositionSync"
@@ -38600,10 +38851,11 @@ pub fn pb_get_fork_position_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise 
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566418-pbgetforkpositionasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_fork_position_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBGetForkPositionAsync"
@@ -38616,9 +38868,10 @@ extern "C" fn objc2_ffi_fs_set_fork_position(
 ) -> Int32 = "objc2_FSSetForkPosition"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566508-fssetforkposition
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_set_fork_position_status(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -38635,11 +38888,12 @@ pub fn fs_set_fork_position_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566508-fssetforkposition
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_set_fork_position_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_set_fork_position(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -38653,10 +38907,11 @@ pub fn fs_set_fork_position(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566035-pbsetforkpositionsync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_set_fork_position_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBSetForkPositionSync"
@@ -38674,10 +38929,11 @@ pub fn pb_set_fork_position_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise 
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565887-pbsetforkpositionasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_set_fork_position_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBSetForkPositionAsync"
@@ -38690,9 +38946,10 @@ extern "C" fn objc2_ffi_fs_get_fork_size(
 ) -> Int32 = "objc2_FSGetForkSize"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565455-fsgetforksize
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_fork_size_status(
   fork_ref_num : Int32,
   fork_size : Ref[Int64],
@@ -38704,11 +38961,12 @@ pub fn fs_get_fork_size_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565455-fsgetforksize
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_get_fork_size_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_fork_size(
   fork_ref_num : Int32,
   fork_size : Ref[Int64],
@@ -38721,10 +38979,11 @@ pub fn fs_get_fork_size(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566956-pbgetforksizesync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_fork_size_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBGetForkSizeSync"
@@ -38740,10 +38999,11 @@ pub fn pb_get_fork_size_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565453-pbgetforksizeasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_fork_size_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBGetForkSizeAsync"
@@ -38756,9 +39016,10 @@ extern "C" fn objc2_ffi_fs_set_fork_size(
 ) -> Int32 = "objc2_FSSetForkSize"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566185-fssetforksize
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_set_fork_size_status(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -38773,11 +39034,12 @@ pub fn fs_set_fork_size_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566185-fssetforksize
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_set_fork_size_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_set_fork_size(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -38791,10 +39053,11 @@ pub fn fs_set_fork_size(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566944-pbsetforksizesync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_set_fork_size_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBSetForkSizeSync"
@@ -38810,10 +39073,11 @@ pub fn pb_set_fork_size_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566552-pbsetforksizeasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_set_fork_size_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBSetForkSizeAsync"
@@ -38830,9 +39094,10 @@ extern "C" fn objc2_ffi_fs_allocate_fork(
 ) -> Int32 = "objc2_FSAllocateFork"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566175-fsallocatefork
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_allocate_fork_status(
   fork_ref_num : Int32,
   flags : UInt16,
@@ -38855,11 +39120,12 @@ pub fn fs_allocate_fork_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566175-fsallocatefork
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_allocate_fork_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_allocate_fork(
   fork_ref_num : Int32,
   flags : UInt16,
@@ -38878,10 +39144,11 @@ pub fn fs_allocate_fork(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565523-pballocateforksync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_allocate_fork_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBAllocateForkSync"
@@ -38897,26 +39164,29 @@ pub fn pb_allocate_fork_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566083-pballocateforkasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_allocate_fork_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBAllocateForkAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566414-fsflushfork
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_flush_fork_status(fork_ref_num : Int32) -> Int32 = "objc2_FSFlushFork"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566414-fsflushfork
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_flush_fork_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_flush_fork(fork_ref_num : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("fs_flush_fork", b"FSFlushFork")
   @Objc2Runtime.check_status(
@@ -38926,10 +39196,11 @@ pub fn fs_flush_fork(fork_ref_num : Int32) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565853-pbflushforksync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_flush_fork_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBFlushForkSync"
@@ -38945,24 +39216,27 @@ pub fn pb_flush_fork_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565669-pbflushforkasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_flush_fork_async(param_block : @Objc2Runtime.Ptr) -> Unit = "objc2_PBFlushForkAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566900-fsclosefork
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_close_fork_status(fork_ref_num : Int32) -> Int32 = "objc2_FSCloseFork"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566900-fsclosefork
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_close_fork_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_close_fork(fork_ref_num : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("fs_close_fork", b"FSCloseFork")
   @Objc2Runtime.check_status(
@@ -38972,10 +39246,11 @@ pub fn fs_close_fork(fork_ref_num : Int32) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566173-pbcloseforksync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_close_fork_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBCloseForkSync"
@@ -38991,10 +39266,11 @@ pub fn pb_close_fork_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565189-pbcloseforkasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_close_fork_async(param_block : @Objc2Runtime.Ptr) -> Unit = "objc2_PBCloseForkAsync"
 
 ///|
@@ -39009,9 +39285,10 @@ extern "C" fn objc2_ffi_fs_get_fork_cb_info(
 ) -> Int32 = "objc2_FSGetForkCBInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565345-fsgetforkcbinfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_fork_cb_info_status(
   desired_ref_num : Int32,
   volume : Int32,
@@ -39050,11 +39327,12 @@ pub fn fs_get_fork_cb_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565345-fsgetforkcbinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_get_fork_cb_info_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_fork_cb_info(
   desired_ref_num : Int32,
   volume : Int32,
@@ -39083,10 +39361,11 @@ pub fn fs_get_fork_cb_info(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566258-pbgetforkcbinfosync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_fork_cb_info_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBGetForkCBInfoSync"
@@ -39104,10 +39383,11 @@ pub fn pb_get_fork_cb_info_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566027-pbgetforkcbinfoasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_fork_cb_info_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBGetForkCBInfoAsync"
@@ -39123,9 +39403,10 @@ extern "C" fn objc2_ffi_fs_lock_range(
 ) -> Int32 = "objc2_FSLockRange"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566371-fslockrange
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_lock_range_status(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -39144,11 +39425,12 @@ pub fn fs_lock_range_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566371-fslockrange
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_lock_range_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_lock_range(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -39166,10 +39448,11 @@ pub fn fs_lock_range(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566800-pbxlockrangesync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pbx_lock_range_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBXLockRangeSync"
@@ -39185,10 +39468,11 @@ pub fn pbx_lock_range_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565710-pbxlockrangeasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pbx_lock_range_async_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBXLockRangeAsync"
@@ -39214,9 +39498,10 @@ extern "C" fn objc2_ffi_fs_unlock_range(
 ) -> Int32 = "objc2_FSUnlockRange"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565302-fsunlockrange
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_unlock_range_status(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -39235,11 +39520,12 @@ pub fn fs_unlock_range_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565302-fsunlockrange
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_unlock_range_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_unlock_range(
   fork_ref_num : Int32,
   position_mode : UInt16,
@@ -39257,10 +39543,11 @@ pub fn fs_unlock_range(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565709-pbxunlockrangesync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pbx_unlock_range_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBXUnlockRangeSync"
@@ -39276,10 +39563,11 @@ pub fn pbx_unlock_range_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565257-pbxunlockrangeasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pbx_unlock_range_async_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBXUnlockRangeAsync"
@@ -39307,9 +39595,10 @@ extern "C" fn objc2_ffi_fs_get_volume_info(
 ) -> Int32 = "objc2_FSGetVolumeInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566350-fsgetvolumeinfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_volume_info_status(
   volume : Int32,
   volume_index : UInt64,
@@ -39334,11 +39623,12 @@ pub fn fs_get_volume_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566350-fsgetvolumeinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_get_volume_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_volume_info(
   volume : Int32,
   volume_index : UInt64,
@@ -39358,10 +39648,11 @@ pub fn fs_get_volume_info(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566892-pbgetvolumeinfosync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_volume_info_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBGetVolumeInfoSync"
@@ -39379,10 +39670,11 @@ pub fn pb_get_volume_info_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565244-pbgetvolumeinfoasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_get_volume_info_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBGetVolumeInfoAsync"
@@ -39396,9 +39688,10 @@ extern "C" fn objc2_ffi_fs_set_volume_info(
 ) -> Int32 = "objc2_FSSetVolumeInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565574-fssetvolumeinfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_set_volume_info_status(
   volume : Int32,
   which_info : UInt32,
@@ -39409,11 +39702,12 @@ pub fn fs_set_volume_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565574-fssetvolumeinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_set_volume_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_set_volume_info(
   volume : Int32,
   which_info : UInt32,
@@ -39427,10 +39721,11 @@ pub fn fs_set_volume_info(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566427-pbsetvolumeinfosync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_set_volume_info_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBSetVolumeInfoSync"
@@ -39448,19 +39743,21 @@ pub fn pb_set_volume_info_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566541-pbsetvolumeinfoasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_set_volume_info_async(
   param_block : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_PBSetVolumeInfoAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566760-fsgetdataforkname
 #borrow(data_fork_name)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_get_data_fork_name_status(
   data_fork_name : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_FSGetDataForkName"
@@ -39476,10 +39773,11 @@ pub fn fs_get_data_fork_name(data_fork_name : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566158-fsgetresourceforkname
 #borrow(resource_fork_name)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_get_resource_fork_name_status(
   resource_fork_name : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_FSGetResourceForkName"
@@ -39507,9 +39805,10 @@ extern "C" fn objc2_ffi_fs_ref_make_path(
 ) -> Int32 = "objc2_FSRefMakePath"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565635-fsrefmakepath
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_ref_make_path_status(
   ref_ : @Objc2Runtime.Ptr,
   path : Bytes,
@@ -39520,11 +39819,12 @@ pub fn fs_ref_make_path_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565635-fsrefmakepath
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_ref_make_path_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_ref_make_path(
   ref_ : @Objc2Runtime.Ptr,
   path : Bytes,
@@ -39545,9 +39845,10 @@ extern "C" fn objc2_ffi_fs_path_make_ref(
 ) -> Int32 = "objc2_FSPathMakeRef"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565195-fspathmakeref
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_path_make_ref_status(
   path : Bytes,
   ref_ : @Objc2Runtime.Ptr,
@@ -39558,11 +39859,12 @@ pub fn fs_path_make_ref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565195-fspathmakeref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_path_make_ref_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_path_make_ref(path : Bytes, ref_ : @Objc2Runtime.Ptr) -> Bool raise {
   @Objc2Runtime.require_symbol("fs_path_make_ref", b"FSPathMakeRef")
   let (objc2_s, objc2_r0) = fs_path_make_ref_status(path, ref_)
@@ -39579,9 +39881,10 @@ extern "C" fn objc2_ffi_fs_path_make_ref_with_options(
 ) -> Int32 = "objc2_FSPathMakeRefWithOptions"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566339-fspathmakerefwithoptions
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_path_make_ref_with_options_status(
   path : Bytes,
   options : UInt32,
@@ -39599,11 +39902,12 @@ pub fn fs_path_make_ref_with_options_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566339-fspathmakerefwithoptions
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_path_make_ref_with_options_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_path_make_ref_with_options(
   path : Bytes,
   options : UInt32,
@@ -39620,10 +39924,11 @@ pub fn fs_path_make_ref_with_options(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565952-fsisfsrefvalid
 #borrow(ref_)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_is_fs_ref_valid(ref_ : @Objc2Runtime.Ptr) -> Bool = "objc2_FSIsFSRefValid"
 
 ///|
@@ -39635,9 +39940,10 @@ extern "C" fn objc2_ffi_fn_notify(
 ) -> Int32 = "objc2_FNNotify"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565421-fnnotify
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fn_notify_status(
   ref_ : @Objc2Runtime.Ptr,
   message : UInt32,
@@ -39652,11 +39958,12 @@ pub fn fn_notify_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565421-fnnotify
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fn_notify_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fn_notify(
   ref_ : @Objc2Runtime.Ptr,
   message : UInt32,
@@ -39678,9 +39985,10 @@ extern "C" fn objc2_ffi_fn_notify_by_path(
 ) -> Int32 = "objc2_FNNotifyByPath"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566346-fnnotifybypath
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fn_notify_by_path_status(
   path : Bytes,
   message : UInt32,
@@ -39695,11 +40003,12 @@ pub fn fn_notify_by_path_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566346-fnnotifybypath
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fn_notify_by_path_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fn_notify_by_path(
   path : Bytes,
   message : UInt32,
@@ -39716,9 +40025,10 @@ pub fn fn_notify_by_path(
 extern "C" fn objc2_ffi_fn_notify_all(message : Int32, flags : Int32) -> Int32 = "objc2_FNNotifyAll"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565760-fnnotifyall
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fn_notify_all_status(
   message : UInt32,
   flags : UInt32,
@@ -39731,11 +40041,12 @@ pub fn fn_notify_all_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565760-fnnotifyall
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fn_notify_all_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fn_notify_all(message : UInt32, flags : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol("fn_notify_all", b"FNNotifyAll")
   @Objc2Runtime.check_status(
@@ -39745,19 +40056,21 @@ pub fn fn_notify_all(message : UInt32, flags : UInt32) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566945-newfnsubscriptionupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_fn_subscription_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewFNSubscriptionUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566772-disposefnsubscriptionupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_fn_subscription_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeFNSubscriptionUPP"
@@ -39773,9 +40086,10 @@ extern "C" fn objc2_ffi_invoke_fn_subscription_upp(
 ) -> Unit = "objc2_InvokeFNSubscriptionUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565242-invokefnsubscriptionupp
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn invoke_fn_subscription_upp(
   message : UInt32,
   flags : UInt32,
@@ -39805,7 +40119,7 @@ extern "C" fn objc2_ffi_fn_subscribe(
 ) -> FNSubscription = "objc2_FNSubscribe"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565373-fnsubscribe
 fn objc2_st_fn_subscribe(
@@ -39836,11 +40150,12 @@ pub fn fn_subscribe_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565373-fnsubscribe
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fn_subscribe_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fn_subscribe(
   directory_ref : @Objc2Runtime.Ptr,
   callback : @Objc2Runtime.Ptr,
@@ -39865,7 +40180,7 @@ extern "C" fn objc2_ffi_fn_subscribe_by_path(
 ) -> FNSubscription = "objc2_FNSubscribeByPath"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566843-fnsubscribebypath
 fn objc2_st_fn_subscribe_by_path(
@@ -39900,11 +40215,12 @@ pub fn fn_subscribe_by_path_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566843-fnsubscribebypath
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fn_subscribe_by_path_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fn_subscribe_by_path(
   directory_path : Bytes,
   callback : @Objc2Runtime.Ptr,
@@ -39920,10 +40236,11 @@ pub fn fn_subscribe_by_path(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565232-fnunsubscribe
 #borrow(subscription)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fn_unsubscribe_status(subscription : FNSubscription) -> Int32 = "objc2_FNUnsubscribe"
 
 ///|
@@ -39937,10 +40254,11 @@ pub fn fn_unsubscribe(subscription : FNSubscription) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566615-fngetdirectoryforsubscription
 #borrow(subscription, ref_)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fn_get_directory_for_subscription_status(
   subscription : FNSubscription,
   ref_ : @Objc2Runtime.Ptr,
@@ -39962,64 +40280,71 @@ pub fn fn_get_directory_for_subscription(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565615-newfsvolumemountupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_fs_volume_mount_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewFSVolumeMountUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565539-newfsvolumeunmountupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_fs_volume_unmount_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewFSVolumeUnmountUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566367-newfsvolumeejectupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_fs_volume_eject_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewFSVolumeEjectUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565735-disposefsvolumemountupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_fs_volume_mount_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeFSVolumeMountUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565476-disposefsvolumeunmountupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_fs_volume_unmount_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeFSVolumeUnmountUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566754-disposefsvolumeejectupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_fs_volume_eject_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeFSVolumeEjectUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566167-invokefsvolumemountupp
 #borrow(volume_op, client_data, user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn invoke_fs_volume_mount_upp(
   volume_op : FSVolumeOperation,
   client_data : Bytes,
@@ -40029,10 +40354,11 @@ pub extern "C" fn invoke_fs_volume_mount_upp(
 ) -> Unit = "objc2_InvokeFSVolumeMountUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565842-invokefsvolumeunmountupp
 #borrow(volume_op, client_data, user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn invoke_fs_volume_unmount_upp(
   volume_op : FSVolumeOperation,
   client_data : Bytes,
@@ -40043,10 +40369,11 @@ pub extern "C" fn invoke_fs_volume_unmount_upp(
 ) -> Unit = "objc2_InvokeFSVolumeUnmountUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565652-invokefsvolumeejectupp
 #borrow(volume_op, client_data, user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn invoke_fs_volume_eject_upp(
   volume_op : FSVolumeOperation,
   client_data : Bytes,
@@ -40057,7 +40384,7 @@ pub extern "C" fn invoke_fs_volume_eject_upp(
 ) -> Unit = "objc2_InvokeFSVolumeEjectUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566671-fscreatevolumeoperation
 extern "C" fn objc2_st_fs_create_volume_operation() -> FSVolumeOperation = "objc2_FSCreateVolumeOperation"
@@ -40073,11 +40400,12 @@ pub fn fs_create_volume_operation_status() -> (Int32, FSVolumeOperation) raise @
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566671-fscreatevolumeoperation
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_create_volume_operation_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_volume_operation() -> FSVolumeOperation raise {
   @Objc2Runtime.require_symbol(
     "fs_create_volume_operation", b"FSCreateVolumeOperation",
@@ -40088,10 +40416,11 @@ pub fn fs_create_volume_operation() -> FSVolumeOperation raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565382-fsdisposevolumeoperation
 #borrow(volume_op)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_dispose_volume_operation_status(
   volume_op : FSVolumeOperation,
 ) -> Int32 = "objc2_FSDisposeVolumeOperation"
@@ -40118,9 +40447,10 @@ extern "C" fn objc2_ffi_fs_mount_local_volume_sync(
 ) -> Int32 = "objc2_FSMountLocalVolumeSync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566302-fsmountlocalvolumesync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_mount_local_volume_sync_status(
   disk_id : S,
   mount_dir : @CoreFoundation.CFURL,
@@ -40146,11 +40476,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_mount_local_volume_sync_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566302-fsmountlocalvolumesync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_mount_local_volume_sync_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_mount_local_volume_sync(
   disk_id : S,
   mount_dir : @CoreFoundation.CFURL,
@@ -40183,9 +40514,10 @@ extern "C" fn objc2_ffi_fs_mount_local_volume_async(
 ) -> Int32 = "objc2_FSMountLocalVolumeAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565530-fsmountlocalvolumeasync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_mount_local_volume_async_status(
   disk_id : S,
   mount_dir : @CoreFoundation.CFURL,
@@ -40214,11 +40546,12 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_mount
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565530-fsmountlocalvolumeasync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_mount_local_volume_async_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_mount_local_volume_async(
   disk_id : S,
   mount_dir : @CoreFoundation.CFURL,
@@ -40254,9 +40587,10 @@ extern "C" fn objc2_ffi_fs_mount_server_volume_sync(
 ) -> Int32 = "objc2_FSMountServerVolumeSync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565166-fsmountservervolumesync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_mount_server_volume_sync_status(
   url : @CoreFoundation.CFURL,
   mount_dir : @CoreFoundation.CFURL,
@@ -40287,11 +40621,12 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_mount
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565166-fsmountservervolumesync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_mount_server_volume_sync_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] fs_mount_server_volume_sync(
   url : @CoreFoundation.CFURL,
   mount_dir : @CoreFoundation.CFURL,
@@ -40329,9 +40664,10 @@ extern "C" fn objc2_ffi_fs_mount_server_volume_async(
 ) -> Int32 = "objc2_FSMountServerVolumeAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565318-fsmountservervolumeasync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[
   S : @CoreFoundation.AsCFString,
   S2 : @CoreFoundation.AsCFString,
@@ -40369,11 +40705,12 @@ pub fn[
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565318-fsmountservervolumeasync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_mount_server_volume_async_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[
   S : @CoreFoundation.AsCFString,
   S2 : @CoreFoundation.AsCFString,
@@ -40415,7 +40752,7 @@ extern "C" fn objc2_ffi_fs_get_async_mount_status(
 ) -> @Objc2Runtime.Ptr = "objc2_FSGetAsyncMountStatus"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566519-fsgetasyncmountstatus
 fn objc2_st_fs_get_async_mount_status(
@@ -40457,11 +40794,12 @@ pub fn fs_get_async_mount_status_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566519-fsgetasyncmountstatus
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_get_async_mount_status_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_async_mount_status(
   volume_op : FSVolumeOperation,
   status : Ref[UInt32],
@@ -40487,9 +40825,10 @@ extern "C" fn objc2_ffi_fs_unmount_volume_sync(
 ) -> Int32 = "objc2_FSUnmountVolumeSync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566764-fsunmountvolumesync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_unmount_volume_sync_status(
   v_ref_num : Int32,
   flags : UInt32,
@@ -40508,11 +40847,12 @@ pub fn fs_unmount_volume_sync_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566764-fsunmountvolumesync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_unmount_volume_sync_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_unmount_volume_sync(
   v_ref_num : Int32,
   flags : UInt32,
@@ -40538,9 +40878,10 @@ extern "C" fn objc2_ffi_fs_unmount_volume_async(
 ) -> Int32 = "objc2_FSUnmountVolumeAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566587-fsunmountvolumeasync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_unmount_volume_async_status(
   v_ref_num : Int32,
   flags : UInt32,
@@ -40566,11 +40907,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_unmount_volume_async_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566587-fsunmountvolumeasync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_unmount_volume_async_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_unmount_volume_async(
   v_ref_num : Int32,
   flags : UInt32,
@@ -40601,7 +40943,7 @@ extern "C" fn objc2_ffi_fs_get_async_unmount_status(
 ) -> @Objc2Runtime.Ptr = "objc2_FSGetAsyncUnmountStatus"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565808-fsgetasyncunmountstatus
 fn objc2_st_fs_get_async_unmount_status(
@@ -40636,11 +40978,12 @@ pub fn fs_get_async_unmount_status_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565808-fsgetasyncunmountstatus
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_get_async_unmount_status_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_async_unmount_status(
   volume_op : FSVolumeOperation,
   status : Ref[UInt32],
@@ -40657,10 +41000,11 @@ pub fn fs_get_async_unmount_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565396-fscancelvolumeoperation
 #borrow(volume_op)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_cancel_volume_operation_status(
   volume_op : FSVolumeOperation,
 ) -> Int32 = "objc2_FSCancelVolumeOperation"
@@ -40686,9 +41030,10 @@ extern "C" fn objc2_ffi_fs_eject_volume_sync(
 ) -> Int32 = "objc2_FSEjectVolumeSync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566031-fsejectvolumesync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_eject_volume_sync_status(
   v_ref_num : Int32,
   flags : UInt32,
@@ -40707,11 +41052,12 @@ pub fn fs_eject_volume_sync_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566031-fsejectvolumesync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_eject_volume_sync_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_eject_volume_sync(
   v_ref_num : Int32,
   flags : UInt32,
@@ -40737,9 +41083,10 @@ extern "C" fn objc2_ffi_fs_eject_volume_async(
 ) -> Int32 = "objc2_FSEjectVolumeAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566919-fsejectvolumeasync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_eject_volume_async_status(
   v_ref_num : Int32,
   flags : UInt32,
@@ -40765,11 +41112,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_eject_volume_async_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566919-fsejectvolumeasync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_eject_volume_async_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_eject_volume_async(
   v_ref_num : Int32,
   flags : UInt32,
@@ -40798,7 +41146,7 @@ extern "C" fn objc2_ffi_fs_get_async_eject_status(
 ) -> @Objc2Runtime.Ptr = "objc2_FSGetAsyncEjectStatus"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565993-fsgetasyncejectstatus
 fn objc2_st_fs_get_async_eject_status(
@@ -40833,11 +41181,12 @@ pub fn fs_get_async_eject_status_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565993-fsgetasyncejectstatus
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_get_async_eject_status_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_async_eject_status(
   volume_op : FSVolumeOperation,
   status : Ref[UInt32],
@@ -40859,7 +41208,7 @@ extern "C" fn objc2_ffi_fs_copy_disk_id_for_volume(
 ) -> @CoreFoundation.CFString = "objc2_FSCopyDiskIDForVolume"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565655-fscopydiskidforvolume
 fn objc2_st_fs_copy_disk_id_for_volume(
@@ -40883,11 +41232,12 @@ pub fn fs_copy_disk_id_for_volume_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565655-fscopydiskidforvolume
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_copy_disk_id_for_volume_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_copy_disk_id_for_volume(
   v_ref_num : Int32,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise {
@@ -40906,6 +41256,8 @@ extern "C" fn objc2_ffi_fs_copy_url_for_volume(
 
 ///|
 /// Since: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
+///
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566159-fscopyurlforvolume
 fn objc2_st_fs_copy_url_for_volume(
@@ -40932,9 +41284,12 @@ pub fn fs_copy_url_for_volume_status(
 ///|
 /// Since: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0 (floor iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 10.8.
+///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566159-fscopyurlforvolume
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_copy_url_for_volume_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_copy_url_for_volume(
   v_ref_num : Int32,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise {
@@ -40955,9 +41310,10 @@ extern "C" fn objc2_ffi_fs_get_volume_for_disk_id(
 ) -> Int32 = "objc2_FSGetVolumeForDiskID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565529-fsgetvolumefordiskid
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_get_volume_for_disk_id_status(
   disk_id : S,
   v_ref_num : Ref[Int32],
@@ -40972,11 +41328,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_get_volume_for_disk_id_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565529-fsgetvolumefordiskid
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_get_volume_for_disk_id_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_get_volume_for_disk_id(
   disk_id : S,
   v_ref_num : Ref[Int32],
@@ -40997,7 +41354,7 @@ extern "C" fn objc2_ffi_fs_copy_da_disk_for_volume(
 ) -> @DiskArbitration.DADisk = "objc2_FSCopyDADiskForVolume"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565813-fscopydadiskforvolume
 fn objc2_st_fs_copy_da_disk_for_volume(
@@ -41021,11 +41378,12 @@ pub fn fs_copy_da_disk_for_volume_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565813-fscopydadiskforvolume
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_copy_da_disk_for_volume_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_copy_da_disk_for_volume(
   v_ref_num : Int32,
 ) -> @Objc2Runtime.CFRetained[@DiskArbitration.DADisk]? raise {
@@ -41045,9 +41403,10 @@ extern "C" fn objc2_ffi_fs_get_volume_for_da_disk(
 ) -> Int32 = "objc2_FSGetVolumeForDADisk"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566612-fsgetvolumefordadisk
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_volume_for_da_disk_status(
   disk : @DiskArbitration.DADisk,
   v_ref_num : Ref[Int32],
@@ -41061,11 +41420,12 @@ pub fn fs_get_volume_for_da_disk_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566612-fsgetvolumefordadisk
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_get_volume_for_da_disk_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_volume_for_da_disk(
   disk : @DiskArbitration.DADisk,
   v_ref_num : Ref[Int32],
@@ -41090,9 +41450,10 @@ extern "C" fn objc2_ffi_fs_copy_object_sync(
 ) -> Int32 = "objc2_FSCopyObjectSync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565258-fscopyobjectsync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_copy_object_sync_status(
   source : @Objc2Runtime.Ptr,
   dest_dir : @Objc2Runtime.Ptr,
@@ -41114,11 +41475,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_copy_object_sync_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565258-fscopyobjectsync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_copy_object_sync_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_copy_object_sync(
   source : @Objc2Runtime.Ptr,
   dest_dir : @Objc2Runtime.Ptr,
@@ -41145,9 +41507,10 @@ extern "C" fn objc2_ffi_fs_move_object_sync(
 ) -> Int32 = "objc2_FSMoveObjectSync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566525-fsmoveobjectsync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_move_object_sync_status(
   source : @Objc2Runtime.Ptr,
   dest_dir : @Objc2Runtime.Ptr,
@@ -41169,11 +41532,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_move_object_sync_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566525-fsmoveobjectsync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_move_object_sync_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_move_object_sync(
   source : @Objc2Runtime.Ptr,
   dest_dir : @Objc2Runtime.Ptr,
@@ -41198,9 +41562,10 @@ extern "C" fn objc2_ffi_fs_move_object_to_trash_sync(
 ) -> Int32 = "objc2_FSMoveObjectToTrashSync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566651-fsmoveobjecttotrashsync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_move_object_to_trash_sync_status(
   source : @Objc2Runtime.Ptr,
   target : @Objc2Runtime.Ptr,
@@ -41217,11 +41582,12 @@ pub fn fs_move_object_to_trash_sync_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566651-fsmoveobjecttotrashsync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_move_object_to_trash_sync_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_move_object_to_trash_sync(
   source : @Objc2Runtime.Ptr,
   target : @Objc2Runtime.Ptr,
@@ -41247,9 +41613,10 @@ extern "C" fn objc2_ffi_fs_path_copy_object_sync(
 ) -> Int32 = "objc2_FSPathCopyObjectSync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565384-fspathcopyobjectsync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_path_copy_object_sync_status(
   source_path : String,
   dest_dir_path : String,
@@ -41271,11 +41638,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_path_copy_object_sync_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565384-fspathcopyobjectsync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_path_copy_object_sync_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_path_copy_object_sync(
   source_path : String,
   dest_dir_path : String,
@@ -41306,9 +41674,10 @@ extern "C" fn objc2_ffi_fs_path_move_object_sync(
 ) -> Int32 = "objc2_FSPathMoveObjectSync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566022-fspathmoveobjectsync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_path_move_object_sync_status(
   source_path : String,
   dest_dir_path : String,
@@ -41330,11 +41699,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_path_move_object_sync_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566022-fspathmoveobjectsync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_path_move_object_sync_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_path_move_object_sync(
   source_path : String,
   dest_dir_path : String,
@@ -41363,9 +41733,10 @@ extern "C" fn objc2_ffi_fs_path_move_object_to_trash_sync(
 ) -> Int32 = "objc2_FSPathMoveObjectToTrashSync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566818-fspathmoveobjecttotrashsync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_path_move_object_to_trash_sync_status(
   source_path : String,
   target_path : @Objc2Runtime.Ptr,
@@ -41382,11 +41753,12 @@ pub fn fs_path_move_object_to_trash_sync_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566818-fspathmoveobjecttotrashsync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_path_move_object_to_trash_sync_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_path_move_object_to_trash_sync(
   source_path : String,
   target_path : @Objc2Runtime.Ptr,
@@ -41405,9 +41777,10 @@ pub fn fs_path_move_object_to_trash_sync(
 extern "C" fn objc2_ffi_fs_file_operation_get_type_id() -> Int64 = "objc2_FSFileOperationGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565673-fsfileoperationgettypeid
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_operation_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "fs_file_operation_get_type_id", b"FSFileOperationGetTypeID",
@@ -41422,9 +41795,10 @@ extern "C" fn objc2_ffi_fs_file_operation_create(
 ) -> FSFileOperation = "objc2_FSFileOperationCreate"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566666-fsfileoperationcreate
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_operation_create(
   allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[FSFileOperation]? raise @Objc2Runtime.CocoaError {
@@ -41449,9 +41823,10 @@ extern "C" fn objc2_cfp_fs_file_operation_schedule_with_run_loop_status(
 ) -> Int32 = "objc2_FSFileOperationScheduleWithRunLoop"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565845-fsfileoperationschedulewithrunlo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_file_operation_schedule_with_run_loop_status(
   file_op : FSFileOperation,
   run_loop : @CoreFoundation.CFRunLoop,
@@ -41491,9 +41866,10 @@ extern "C" fn objc2_cfp_fs_file_operation_unschedule_from_run_loop_status(
 ) -> Int32 = "objc2_FSFileOperationUnscheduleFromRunLoop"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565483-fsfileoperationunschedulefromrun
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_file_operation_unschedule_from_run_loop_status(
   file_op : FSFileOperation,
   run_loop : @CoreFoundation.CFRunLoop,
@@ -41538,9 +41914,10 @@ extern "C" fn objc2_ffi_fs_copy_object_async(
 ) -> Int32 = "objc2_FSCopyObjectAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566285-fscopyobjectasync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_copy_object_async_status(
   file_op : FSFileOperation,
   source : @Objc2Runtime.Ptr,
@@ -41568,11 +41945,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_copy_object_async_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566285-fscopyobjectasync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_copy_object_async_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_copy_object_async(
   file_op : FSFileOperation,
   source : @Objc2Runtime.Ptr,
@@ -41608,9 +41986,10 @@ extern "C" fn objc2_ffi_fs_move_object_async(
 ) -> Int32 = "objc2_FSMoveObjectAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566762-fsmoveobjectasync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_move_object_async_status(
   file_op : FSFileOperation,
   source : @Objc2Runtime.Ptr,
@@ -41638,11 +42017,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_move_object_async_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566762-fsmoveobjectasync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_move_object_async_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_move_object_async(
   file_op : FSFileOperation,
   source : @Objc2Runtime.Ptr,
@@ -41676,9 +42056,10 @@ extern "C" fn objc2_ffi_fs_move_object_to_trash_async(
 ) -> Int32 = "objc2_FSMoveObjectToTrashAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565854-fsmoveobjecttotrashasync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_move_object_to_trash_async_status(
   file_op : FSFileOperation,
   source : @Objc2Runtime.Ptr,
@@ -41701,11 +42082,12 @@ pub fn fs_move_object_to_trash_async_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565854-fsmoveobjecttotrashasync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_move_object_to_trash_async_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_move_object_to_trash_async(
   file_op : FSFileOperation,
   source : @Objc2Runtime.Ptr,
@@ -41739,9 +42121,10 @@ extern "C" fn objc2_ffi_fs_path_copy_object_async(
 ) -> Int32 = "objc2_FSPathCopyObjectAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566056-fspathcopyobjectasync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_path_copy_object_async_status(
   file_op : FSFileOperation,
   source_path : String,
@@ -41769,11 +42152,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_path_copy_object_async_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566056-fspathcopyobjectasync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_path_copy_object_async_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_path_copy_object_async(
   file_op : FSFileOperation,
   source_path : String,
@@ -41811,9 +42195,10 @@ extern "C" fn objc2_ffi_fs_path_move_object_async(
 ) -> Int32 = "objc2_FSPathMoveObjectAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566169-fspathmoveobjectasync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_path_move_object_async_status(
   file_op : FSFileOperation,
   source_path : String,
@@ -41841,11 +42226,12 @@ pub fn[S : @CoreFoundation.AsCFString] fs_path_move_object_async_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566169-fspathmoveobjectasync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_path_move_object_async_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_path_move_object_async(
   file_op : FSFileOperation,
   source_path : String,
@@ -41881,9 +42267,10 @@ extern "C" fn objc2_ffi_fs_path_move_object_to_trash_async(
 ) -> Int32 = "objc2_FSPathMoveObjectToTrashAsync"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565270-fspathmoveobjecttotrashasync
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_path_move_object_to_trash_async_status(
   file_op : FSFileOperation,
   source_path : String,
@@ -41906,11 +42293,12 @@ pub fn fs_path_move_object_to_trash_async_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565270-fspathmoveobjecttotrashasync
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_path_move_object_to_trash_async_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_path_move_object_to_trash_async(
   file_op : FSFileOperation,
   source_path : String,
@@ -41931,10 +42319,11 @@ pub fn fs_path_move_object_to_trash_async(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565866-fsfileoperationcancel
 #borrow(file_op)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_file_operation_cancel_status(
   file_op : FSFileOperation,
 ) -> Int32 = "objc2_FSFileOperationCancel"
@@ -41964,9 +42353,10 @@ extern "C" fn objc2_lane_fs_file_operation_copy_status_1(
 ) -> @Objc2Runtime.Ptr = "objc2_lane_ptr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566279-fsfileoperationcopystatus
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_operation_copy_status(
   file_op : FSFileOperation,
   current_item : @Objc2Runtime.Ptr,
@@ -42001,9 +42391,10 @@ extern "C" fn objc2_lane_fs_path_file_operation_copy_status_1(
 ) -> @Objc2Runtime.Ptr = "objc2_lane_ptr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566335-fspathfileoperationcopystatus
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_path_file_operation_copy_status(
   file_op : FSFileOperation,
   current_item : @Objc2Runtime.Ptr,
@@ -42033,9 +42424,10 @@ extern "C" fn objc2_ffi_fs_create_string_from_hfs_uni_str(
 ) -> @CoreFoundation.CFString = "objc2_FSCreateStringFromHFSUniStr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566957-fscreatestringfromhfsunistr
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_string_from_hfs_uni_str(
   allocator? : @CoreFoundation.CFAllocator,
   uni_str : @Objc2Runtime.Ptr,
@@ -42060,9 +42452,10 @@ extern "C" fn objc2_cfp_fs_get_hfs_uni_str_from_string_status(
 ) -> Int32 = "objc2_FSGetHFSUniStrFromString"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565877-fsgethfsunistrfromstring
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @CoreFoundation.AsCFString] fs_get_hfs_uni_str_from_string_status(
   the_string : S,
   uni_str : @Objc2Runtime.Ptr,
@@ -42091,9 +42484,10 @@ pub fn[S : @CoreFoundation.AsCFString] fs_get_hfs_uni_str_from_string(
 extern "C" fn objc2_ffi_fs_file_security_get_type_id() -> Int64 = "objc2_FSFileSecurityGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565576-fsfilesecuritygettypeid
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "fs_file_security_get_type_id", b"FSFileSecurityGetTypeID",
@@ -42108,9 +42502,10 @@ extern "C" fn objc2_ffi_fs_file_security_create(
 ) -> FSFileSecurity = "objc2_FSFileSecurityCreate"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565742-fsfilesecuritycreate
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_create(
   allocator? : @CoreFoundation.CFAllocator,
 ) -> @Objc2Runtime.CFRetained[FSFileSecurity]? raise @Objc2Runtime.CocoaError {
@@ -42134,9 +42529,10 @@ extern "C" fn objc2_ffi_fs_file_security_create_with_fs_permission_info(
 ) -> FSFileSecurity = "objc2_FSFileSecurityCreateWithFSPermissionInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566954-fsfilesecuritycreatewithfspermis
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_create_with_fs_permission_info(
   allocator? : @CoreFoundation.CFAllocator,
   permissions : @Objc2Runtime.Ptr,
@@ -42163,9 +42559,10 @@ extern "C" fn objc2_ffi_fs_file_security_ref_create_copy(
 ) -> FSFileSecurity = "objc2_FSFileSecurityRefCreateCopy"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566223-fsfilesecurityrefcreatecopy
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_ref_create_copy(
   allocator? : @CoreFoundation.CFAllocator,
   file_sec : FSFileSecurity,
@@ -42189,9 +42586,10 @@ extern "C" fn objc2_ffi_fs_file_security_get_owner_uuid(
 ) -> Int32 = "objc2_FSFileSecurityGetOwnerUUID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566694-fsfilesecuritygetowneruuid
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_get_owner_uuid_status(
   file_sec : FSFileSecurity,
 ) -> (
@@ -42243,11 +42641,12 @@ pub fn fs_file_security_get_owner_uuid_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566694-fsfilesecuritygetowneruuid
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_get_owner_uuid_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_get_owner_uuid(
   file_sec : FSFileSecurity,
 ) -> (
@@ -42277,10 +42676,11 @@ pub fn fs_file_security_get_owner_uuid(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565207-fsfilesecuritysetowneruuid
 #borrow(file_sec)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_file_security_set_owner_uuid_status(
   file_sec : FSFileSecurity,
   owner_f0 : Int32,
@@ -42342,9 +42742,10 @@ extern "C" fn objc2_ffi_fs_file_security_get_group_uuid(
 ) -> Int32 = "objc2_FSFileSecurityGetGroupUUID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566799-fsfilesecuritygetgroupuuid
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_get_group_uuid_status(
   file_sec : FSFileSecurity,
 ) -> (
@@ -42396,11 +42797,12 @@ pub fn fs_file_security_get_group_uuid_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566799-fsfilesecuritygetgroupuuid
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_get_group_uuid_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_get_group_uuid(
   file_sec : FSFileSecurity,
 ) -> (
@@ -42430,10 +42832,11 @@ pub fn fs_file_security_get_group_uuid(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566445-fsfilesecuritysetgroupuuid
 #borrow(file_sec)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_file_security_set_group_uuid_status(
   file_sec : FSFileSecurity,
   group_f0 : Int32,
@@ -42496,9 +42899,10 @@ extern "C" fn objc2_ffi_fs_file_security_get_owner(
 ) -> Int32 = "objc2_FSFileSecurityGetOwner"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566659-fsfilesecuritygetowner
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_get_owner_status(
   file_sec : FSFileSecurity,
   owner : Ref[UInt32],
@@ -42512,11 +42916,12 @@ pub fn fs_file_security_get_owner_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566659-fsfilesecuritygetowner
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_get_owner_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_get_owner(
   file_sec : FSFileSecurity,
   owner : Ref[UInt32],
@@ -42538,9 +42943,10 @@ extern "C" fn objc2_ffi_fs_file_security_set_owner(
 ) -> Int32 = "objc2_FSFileSecuritySetOwner"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566946-fsfilesecuritysetowner
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_set_owner_status(
   file_sec : FSFileSecurity,
   owner : UInt32,
@@ -42552,11 +42958,12 @@ pub fn fs_file_security_set_owner_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566946-fsfilesecuritysetowner
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_set_owner_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_set_owner(
   file_sec : FSFileSecurity,
   owner : UInt32,
@@ -42578,9 +42985,10 @@ extern "C" fn objc2_ffi_fs_file_security_get_group(
 ) -> Int32 = "objc2_FSFileSecurityGetGroup"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565811-fsfilesecuritygetgroup
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_get_group_status(
   file_sec : FSFileSecurity,
   group : Ref[UInt32],
@@ -42594,11 +43002,12 @@ pub fn fs_file_security_get_group_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565811-fsfilesecuritygetgroup
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_get_group_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_get_group(
   file_sec : FSFileSecurity,
   group : Ref[UInt32],
@@ -42620,9 +43029,10 @@ extern "C" fn objc2_ffi_fs_file_security_set_group(
 ) -> Int32 = "objc2_FSFileSecuritySetGroup"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565296-fsfilesecuritysetgroup
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_set_group_status(
   file_sec : FSFileSecurity,
   group : UInt32,
@@ -42634,11 +43044,12 @@ pub fn fs_file_security_set_group_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565296-fsfilesecuritysetgroup
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_set_group_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_set_group(
   file_sec : FSFileSecurity,
   group : UInt32,
@@ -42660,9 +43071,10 @@ extern "C" fn objc2_ffi_fs_file_security_get_mode(
 ) -> Int32 = "objc2_FSFileSecurityGetMode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565106-fsfilesecuritygetmode
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_get_mode_status(
   file_sec : FSFileSecurity,
   mode : Ref[UInt16],
@@ -42676,11 +43088,12 @@ pub fn fs_file_security_get_mode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565106-fsfilesecuritygetmode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_get_mode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_get_mode(
   file_sec : FSFileSecurity,
   mode : Ref[UInt16],
@@ -42702,9 +43115,10 @@ extern "C" fn objc2_ffi_fs_file_security_set_mode(
 ) -> Int32 = "objc2_FSFileSecuritySetMode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565105-fsfilesecuritysetmode
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_set_mode_status(
   file_sec : FSFileSecurity,
   mode : UInt16,
@@ -42716,11 +43130,12 @@ pub fn fs_file_security_set_mode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565105-fsfilesecuritysetmode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_set_mode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_file_security_set_mode(
   file_sec : FSFileSecurity,
   mode : UInt16,
@@ -42743,9 +43158,10 @@ extern "C" fn objc2_ffi_fs_get_volume_parms(
 ) -> Int32 = "objc2_FSGetVolumeParms"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565147-fsgetvolumeparms
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_volume_parms_status(
   volume : Int32,
   buffer : @Objc2Runtime.Ptr,
@@ -42762,11 +43178,12 @@ pub fn fs_get_volume_parms_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565147-fsgetvolumeparms
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_get_volume_parms_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_volume_parms(
   volume : Int32,
   buffer : @Objc2Runtime.Ptr,
@@ -42787,9 +43204,10 @@ extern "C" fn objc2_ffi_fs_get_volume_mount_info_size(
 ) -> Int32 = "objc2_FSGetVolumeMountInfoSize"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566473-fsgetvolumemountinfosize
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_volume_mount_info_size_status(
   volume : Int32,
   size : Ref[UInt64],
@@ -42803,11 +43221,12 @@ pub fn fs_get_volume_mount_info_size_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566473-fsgetvolumemountinfosize
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_get_volume_mount_info_size_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_volume_mount_info_size(
   volume : Int32,
   size : Ref[UInt64],
@@ -42831,9 +43250,10 @@ extern "C" fn objc2_ffi_fs_get_volume_mount_info(
 ) -> Int32 = "objc2_FSGetVolumeMountInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565587-fsgetvolumemountinfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_volume_mount_info_status(
   volume : Int32,
   buffer : Bytes,
@@ -42854,11 +43274,12 @@ pub fn fs_get_volume_mount_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565587-fsgetvolumemountinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_get_volume_mount_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_get_volume_mount_info(
   volume : Int32,
   buffer : Bytes,
@@ -42882,9 +43303,10 @@ extern "C" fn objc2_ffi_fs_volume_mount(
 ) -> Int32 = "objc2_FSVolumeMount"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566510-fsvolumemount
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_volume_mount_status(
   buffer : Bytes,
   mounted_volume : Ref[Int32],
@@ -42896,11 +43318,12 @@ pub fn fs_volume_mount_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566510-fsvolumemount
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_volume_mount_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_volume_mount(
   buffer : Bytes,
   mounted_volume : Ref[Int32],
@@ -42913,17 +43336,19 @@ pub fn fs_volume_mount(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565506-fsflushvolume
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_flush_volume_status(v_ref_num : Int32) -> Int32 = "objc2_FSFlushVolume"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565506-fsflushvolume
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_flush_volume_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_flush_volume(v_ref_num : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("fs_flush_volume", b"FSFlushVolume")
   @Objc2Runtime.check_status(
@@ -42933,10 +43358,11 @@ pub fn fs_flush_volume(v_ref_num : Int32) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565550-pbflushvolumesync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_flush_volume_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBFlushVolumeSync"
@@ -42952,10 +43378,11 @@ pub fn pb_flush_volume_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566072-pbflushvolumeasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pb_flush_volume_async_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBFlushVolumeAsync"
@@ -42971,10 +43398,11 @@ pub fn pb_flush_volume_async(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566297-pbfscopyfilesync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pbfs_copy_file_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBFSCopyFileSync"
@@ -42990,10 +43418,11 @@ pub fn pbfs_copy_file_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565810-pbfscopyfileasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pbfs_copy_file_async_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBFSCopyFileAsync"
@@ -43017,9 +43446,10 @@ extern "C" fn objc2_ffi_fs_resolve_node_id(
 ) -> Int32 = "objc2_FSResolveNodeID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565623-fsresolvenodeid
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_resolve_node_id_status(
   volume : Int32,
   node_id : UInt32,
@@ -43030,11 +43460,12 @@ pub fn fs_resolve_node_id_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565623-fsresolvenodeid
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_resolve_node_id_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_resolve_node_id(
   volume : Int32,
   node_id : UInt32,
@@ -43048,10 +43479,11 @@ pub fn fs_resolve_node_id(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565133-pbfsresolvenodeidsync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pbfs_resolve_node_id_sync_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBFSResolveNodeIDSync"
@@ -43069,10 +43501,11 @@ pub fn pbfs_resolve_node_id_sync(param_block : @Objc2Runtime.Ptr) -> Unit raise 
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566562-pbfsresolvenodeidasync
 #borrow(param_block)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn pbfs_resolve_node_id_async_status(
   param_block : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_PBFSResolveNodeIDAsync"
@@ -43092,49 +43525,55 @@ pub fn pbfs_resolve_node_id_async(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529285-newreserrupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_res_err_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewResErrUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529332-disposereserrupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_res_err_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeResErrUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529311-invokereserrupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn invoke_res_err_upp(
   th_err : Int32,
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_InvokeResErrUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529362-closeresfile
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn close_res_file(ref_num : Int32) -> Unit = "objc2_CloseResFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529333-reserror
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn res_error_status() -> Int32 = "objc2_ResError"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529333-reserror
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `res_error_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn res_error() -> Unit raise {
   @Objc2Runtime.require_symbol("res_error", b"ResError")
   @Objc2Runtime.check_status(
@@ -43144,34 +43583,39 @@ pub fn res_error() -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529286-curresfile
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn cur_res_file() -> Int32 = "objc2_CurResFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529352-homeresfile
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn home_res_file(the_resource : @Objc2Runtime.Ptr) -> Int32 = "objc2_HomeResFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529268-useresfile
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn use_res_file(ref_num : Int32) -> Unit = "objc2_UseResFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529346-counttypes
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn count_types() -> Int32 = "objc2_CountTypes"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529244-count1types
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn count1_types() -> Int32 = "objc2_Count1Types"
 
 ///|
@@ -43182,9 +43626,10 @@ extern "C" fn objc2_ffi_get_ind_type(
 ) -> Unit = "objc2_GetIndType"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529367-getindtype
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_ind_type(
   the_type : Ref[UInt32],
   item_index : Int32,
@@ -43203,9 +43648,10 @@ extern "C" fn objc2_ffi_get1_ind_type(
 ) -> Unit = "objc2_Get1IndType"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529368-get1indtype
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get1_ind_type(
   the_type : Ref[UInt32],
   item_index : Int32,
@@ -43217,18 +43663,20 @@ pub fn get1_ind_type(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529294-setresload
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_res_load(load : Bool) -> Unit = "objc2_SetResLoad"
 
 ///|
 extern "C" fn objc2_ffi_count_resources(the_type : Int32) -> Int32 = "objc2_CountResources"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529322-countresources
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn count_resources(
   the_type : UInt32,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -43240,9 +43688,10 @@ pub fn count_resources(
 extern "C" fn objc2_ffi_count1_resources(the_type : Int32) -> Int32 = "objc2_Count1Resources"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529312-count1resources
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn count1_resources(
   the_type : UInt32,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -43257,9 +43706,10 @@ extern "C" fn objc2_ffi_get_ind_resource(
 ) -> @Objc2Runtime.Ptr = "objc2_GetIndResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529227-getindresource
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_ind_resource(
   the_type : UInt32,
   item_index : Int32,
@@ -43275,9 +43725,10 @@ extern "C" fn objc2_ffi_get1_ind_resource(
 ) -> @Objc2Runtime.Ptr = "objc2_Get1IndResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529284-get1indresource
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get1_ind_resource(
   the_type : UInt32,
   item_index : Int32,
@@ -43293,9 +43744,10 @@ extern "C" fn objc2_ffi_get_resource(
 ) -> @Objc2Runtime.Ptr = "objc2_GetResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529302-getresource
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_resource(
   the_type : UInt32,
   the_id : Int32,
@@ -43311,9 +43763,10 @@ extern "C" fn objc2_ffi_get1_resource(
 ) -> @Objc2Runtime.Ptr = "objc2_Get1Resource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529324-get1resource
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get1_resource(
   the_type : UInt32,
   the_id : Int32,
@@ -43330,9 +43783,10 @@ extern "C" fn objc2_ffi_get_named_resource(
 ) -> @Objc2Runtime.Ptr = "objc2_GetNamedResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529296-getnamedresource
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_named_resource(
   the_type : UInt32,
   name : Bytes,
@@ -43349,9 +43803,10 @@ extern "C" fn objc2_ffi_get1_named_resource(
 ) -> @Objc2Runtime.Ptr = "objc2_Get1NamedResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529253-get1namedresource
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get1_named_resource(
   the_type : UInt32,
   name : Bytes,
@@ -43361,33 +43816,37 @@ pub fn get1_named_resource(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529245-loadresource
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn load_resource(the_resource : @Objc2Runtime.Ptr) -> Unit = "objc2_LoadResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529259-releaseresource
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn release_resource(the_resource : @Objc2Runtime.Ptr) -> Unit = "objc2_ReleaseResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529238-detachresource
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn detach_resource(the_resource : @Objc2Runtime.Ptr) -> Unit = "objc2_DetachResource"
 
 ///|
 extern "C" fn objc2_ffi_unique_id(the_type : Int32) -> Int32 = "objc2_UniqueID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529255-uniqueid
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn unique_id(the_type : UInt32) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("unique_id", b"UniqueID")
   objc2_ffi_unique_id(the_type.reinterpret_as_int())
@@ -43397,19 +43856,21 @@ pub fn unique_id(the_type : UInt32) -> Int32 raise @Objc2Runtime.CocoaError {
 extern "C" fn objc2_ffi_unique1_id(the_type : Int32) -> Int32 = "objc2_Unique1ID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529314-unique1id
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn unique1_id(the_type : UInt32) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("unique1_id", b"Unique1ID")
   objc2_ffi_unique1_id(the_type.reinterpret_as_int())
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529365-getresattrs
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_res_attrs(the_resource : @Objc2Runtime.Ptr) -> Int32 = "objc2_GetResAttrs"
 
 ///|
@@ -43422,9 +43883,10 @@ extern "C" fn objc2_ffi_get_res_info(
 ) -> Unit = "objc2_GetResInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529369-getresinfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_res_info(
   the_resource : @Objc2Runtime.Ptr,
   the_id : Ref[Int32],
@@ -43442,10 +43904,11 @@ pub fn get_res_info(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529247-setresinfo
 #borrow(the_resource, name)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_res_info(
   the_resource : @Objc2Runtime.Ptr,
   the_id : Int32,
@@ -43462,9 +43925,10 @@ extern "C" fn objc2_ffi_add_resource(
 ) -> Unit = "objc2_AddResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529276-addresource
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_resource(
   the_data : @Objc2Runtime.Ptr,
   the_type : UInt32,
@@ -43476,83 +43940,94 @@ pub fn add_resource(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529348-getresourcesizeondisk
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_resource_size_on_disk(
   the_resource : @Objc2Runtime.Ptr,
 ) -> Int64 = "objc2_GetResourceSizeOnDisk"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529298-getmaxresourcesize
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_max_resource_size(
   the_resource : @Objc2Runtime.Ptr,
 ) -> Int64 = "objc2_GetMaxResourceSize"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529240-setresattrs
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_res_attrs(
   the_resource : @Objc2Runtime.Ptr,
   attrs : Int32,
 ) -> Unit = "objc2_SetResAttrs"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529318-changedresource
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn changed_resource(the_resource : @Objc2Runtime.Ptr) -> Unit = "objc2_ChangedResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529272-removeresource
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn remove_resource(the_resource : @Objc2Runtime.Ptr) -> Unit = "objc2_RemoveResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529379-updateresfile
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn update_res_file(ref_num : Int32) -> Unit = "objc2_UpdateResFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529291-writeresource
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn write_resource(the_resource : @Objc2Runtime.Ptr) -> Unit = "objc2_WriteResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529316-setrespurge
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_res_purge(install : Bool) -> Unit = "objc2_SetResPurge"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529231-getresfileattrs
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_res_file_attrs(ref_num : Int32) -> Int32 = "objc2_GetResFileAttrs"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529257-setresfileattrs
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_res_file_attrs(ref_num : Int32, attrs : Int32) -> Unit = "objc2_SetResFileAttrs"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529248-readpartialresource
 #borrow(the_resource, buffer)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn read_partial_resource(
   the_resource : @Objc2Runtime.Ptr,
   offset : Int64,
@@ -43561,10 +44036,11 @@ pub extern "C" fn read_partial_resource(
 ) -> Unit = "objc2_ReadPartialResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529305-writepartialresource
 #borrow(the_resource, buffer)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn write_partial_resource(
   the_resource : @Objc2Runtime.Ptr,
   offset : Int64,
@@ -43573,39 +44049,43 @@ pub extern "C" fn write_partial_resource(
 ) -> Unit = "objc2_WritePartialResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529277-setresourcesize
 #borrow(the_resource)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_resource_size(
   the_resource : @Objc2Runtime.Ptr,
   new_size : Int64,
 ) -> Unit = "objc2_SetResourceSize"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529354-getnextfond
 #borrow(fond_handle)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_next_fond(
   fond_handle : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_GetNextFOND"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529327-insertresourcefile
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn insert_resource_file_status(
   ref_num : Int32,
   where_ : Int32,
 ) -> Int32 = "objc2_InsertResourceFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529327-insertresourcefile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `insert_resource_file_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn insert_resource_file(ref_num : Int32, where_ : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("insert_resource_file", b"InsertResourceFile")
   @Objc2Runtime.check_status(
@@ -43615,17 +44095,19 @@ pub fn insert_resource_file(ref_num : Int32, where_ : Int32) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529246-detachresourcefile
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn detach_resource_file_status(ref_num : Int32) -> Int32 = "objc2_DetachResourceFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529246-detachresourcefile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `detach_resource_file_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn detach_resource_file(ref_num : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("detach_resource_file", b"DetachResourceFile")
   @Objc2Runtime.check_status(
@@ -43639,9 +44121,10 @@ pub fn detach_resource_file(ref_num : Int32) -> Unit raise {
 extern "C" fn objc2_ffi_get_top_resource_file(ref_num : Bytes) -> Int32 = "objc2_GetTopResourceFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529307-gettopresourcefile
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_top_resource_file_status(
   ref_num : Ref[Int32],
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -43654,11 +44137,12 @@ pub fn get_top_resource_file_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529307-gettopresourcefile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_top_resource_file_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_top_resource_file(ref_num : Ref[Int32]) -> Unit raise {
   @Objc2Runtime.require_symbol("get_top_resource_file", b"GetTopResourceFile")
   @Objc2Runtime.check_status(
@@ -43675,9 +44159,10 @@ extern "C" fn objc2_ffi_get_next_resource_file(
 ) -> Int32 = "objc2_GetNextResourceFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529310-getnextresourcefile
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_next_resource_file_status(
   cur_ref_num : Int32,
   next_ref_num : Ref[Int32],
@@ -43691,11 +44176,12 @@ pub fn get_next_resource_file_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529310-getnextresourcefile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_next_resource_file_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_next_resource_file(
   cur_ref_num : Int32,
   next_ref_num : Ref[Int32],
@@ -43708,10 +44194,11 @@ pub fn get_next_resource_file(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529232-fsopenresfile
 #borrow(ref_)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn fs_open_res_file(
   ref_ : @Objc2Runtime.Ptr,
   permission : Int32,
@@ -43730,9 +44217,10 @@ extern "C" fn objc2_ffi_fs_create_res_file(
 ) -> Unit = "objc2_FSCreateResFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529336-fscreateresfile
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_res_file(
   parent_ref : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -43763,9 +44251,10 @@ extern "C" fn objc2_ffi_fs_resource_file_already_open(
 ) -> Bool = "objc2_FSResourceFileAlreadyOpen"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529331-fsresourcefilealreadyopen
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_resource_file_already_open(
   resource_file_ref : @Objc2Runtime.Ptr,
   in_chain : Ref[Bool],
@@ -43792,9 +44281,10 @@ extern "C" fn objc2_ffi_fs_open_orphan_res_file(
 ) -> Int32 = "objc2_FSOpenOrphanResFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529349-fsopenorphanresfile
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_open_orphan_res_file_status(
   ref_ : @Objc2Runtime.Ptr,
   permission : Int32,
@@ -43809,11 +44299,12 @@ pub fn fs_open_orphan_res_file_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529349-fsopenorphanresfile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_open_orphan_res_file_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_open_orphan_res_file(
   ref_ : @Objc2Runtime.Ptr,
   permission : Int32,
@@ -43843,9 +44334,10 @@ extern "C" fn objc2_ffi_fs_create_resource_file(
 ) -> Int32 = "objc2_FSCreateResourceFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529242-fscreateresourcefile
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_resource_file_status(
   parent_ref : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -43874,11 +44366,12 @@ pub fn fs_create_resource_file_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529242-fscreateresourcefile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_create_resource_file_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_resource_file(
   parent_ref : @Objc2Runtime.Ptr,
   name_length : UInt64,
@@ -43912,9 +44405,10 @@ extern "C" fn objc2_ffi_fs_create_resource_fork(
 ) -> Int32 = "objc2_FSCreateResourceFork"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529360-fscreateresourcefork
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_resource_fork_status(
   ref_ : @Objc2Runtime.Ptr,
   fork_name_length : UInt64,
@@ -43933,11 +44427,12 @@ pub fn fs_create_resource_fork_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529360-fscreateresourcefork
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_create_resource_fork_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_create_resource_fork(
   ref_ : @Objc2Runtime.Ptr,
   fork_name_length : UInt64,
@@ -43964,9 +44459,10 @@ extern "C" fn objc2_ffi_fs_open_resource_file(
 ) -> Int32 = "objc2_FSOpenResourceFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529373-fsopenresourcefile
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_open_resource_file_status(
   ref_ : @Objc2Runtime.Ptr,
   fork_name_length : UInt64,
@@ -43989,11 +44485,12 @@ pub fn fs_open_resource_file_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1529373-fsopenresourcefile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_open_resource_file_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_open_resource_file(
   ref_ : @Objc2Runtime.Ptr,
   fork_name_length : UInt64,
@@ -44014,9 +44511,10 @@ pub fn fs_open_resource_file(
 extern "C" fn objc2_ffi_cs_set_components_thread_mode(mode : Int32) -> Unit = "objc2_CSSetComponentsThreadMode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516422-cssetcomponentsthreadmode
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn cs_set_components_thread_mode(
   mode : UInt32,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -44030,9 +44528,10 @@ pub fn cs_set_components_thread_mode(
 extern "C" fn objc2_ffi_cs_get_components_thread_mode() -> Int32 = "objc2_CSGetComponentsThreadMode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516409-csgetcomponentsthreadmode
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn cs_get_components_thread_mode() -> UInt32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cs_get_components_thread_mode", b"CSGetComponentsThreadMode",
@@ -44059,9 +44558,10 @@ extern "C" fn objc2_ffi_register_component(
 /// ******************************************************
 ///  Component Database Add, Delete, and Query Routines
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516537-registercomponent
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn register_component(
   component_entry_point : @Objc2Runtime.Ptr,
   global : Int32,
@@ -44093,9 +44593,10 @@ extern "C" fn objc2_cfp_register_component_resource(
 ) -> @Objc2Runtime.Ptr = "objc2_RegisterComponentResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516594-registercomponentresource
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] register_component_resource(
   cr : S,
   global : Int32,
@@ -44105,10 +44606,11 @@ pub fn[S : @Objc2Runtime.IsCFType] register_component_resource(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516645-unregistercomponent
 #borrow(a_component)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn unregister_component_status(
   a_component : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_UnregisterComponent"
@@ -44130,9 +44632,10 @@ extern "C" fn objc2_ffi_find_next_component(
 ) -> @Objc2Runtime.Ptr = "objc2_FindNextComponent"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516552-findnextcomponent
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn find_next_component(
   a_component : @Objc2Runtime.Ptr,
 ) -> (@Objc2Runtime.Ptr, (UInt32, UInt32, UInt32, UInt32, UInt32)) raise @Objc2Runtime.CocoaError {
@@ -44154,9 +44657,10 @@ pub fn find_next_component(
 extern "C" fn objc2_ffi_count_components() -> Int64 = "objc2_CountComponents"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516515-countcomponents
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn count_components() -> (Int64, (UInt32, UInt32, UInt32, UInt32, UInt32)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("count_components", b"CountComponents")
   let objc2_r = objc2_ffi_count_components()
@@ -44182,9 +44686,10 @@ extern "C" fn objc2_ffi_get_component_info(
 ) -> Int32 = "objc2_GetComponentInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516438-getcomponentinfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_component_info_status(
   a_component : @Objc2Runtime.Ptr,
   component_name : @Objc2Runtime.Ptr,
@@ -44208,11 +44713,12 @@ pub fn get_component_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516438-getcomponentinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_component_info_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_component_info(
   a_component : @Objc2Runtime.Ptr,
   component_name : @Objc2Runtime.Ptr,
@@ -44228,9 +44734,10 @@ pub fn get_component_info(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516399-getcomponentlistmodseed
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_component_list_mod_seed() -> Int32 = "objc2_GetComponentListModSeed"
 
 ///|
@@ -44239,9 +44746,10 @@ extern "C" fn objc2_ffi_get_component_type_mod_seed(
 ) -> Int32 = "objc2_GetComponentTypeModSeed"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516653-getcomponenttypemodseed
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_component_type_mod_seed(
   component_type : UInt32,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -44255,7 +44763,7 @@ pub fn get_component_type_mod_seed(
 /// ******************************************************
 /// Component Instance Allocation and dispatch routines
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516558-openacomponent
 #borrow(a_component)
@@ -44285,19 +44793,21 @@ pub fn open_a_component(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516607-opencomponent
 #borrow(a_component)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn open_component(
   a_component : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_OpenComponent"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516436-closecomponent
 #borrow(a_component_instance)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn close_component_status(
   a_component_instance : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_CloseComponent"
@@ -44313,10 +44823,11 @@ pub fn close_component(a_component_instance : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516618-getcomponentinstanceerror
 #borrow(a_component_instance)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_component_instance_error_status(
   a_component_instance : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_GetComponentInstanceError"
@@ -44339,10 +44850,11 @@ pub fn get_component_instance_error(
 /// ******************************************************
 /// Component aliases
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516484-resolvecomponentalias
 #borrow(a_component)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn resolve_component_alias(
   a_component : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_ResolveComponentAlias"
@@ -44359,7 +44871,7 @@ extern "C" fn objc2_ffi_get_component_public_resource(
 /// ******************************************************
 /// Component public resources and public string lists
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516336-getcomponentpublicresource
 fn objc2_st_get_component_public_resource(
@@ -44394,11 +44906,12 @@ pub fn get_component_public_resource_status(
 /// ******************************************************
 /// Component public resources and public string lists
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516336-getcomponentpublicresource
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_component_public_resource_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_component_public_resource(
   a_component : @Objc2Runtime.Ptr,
   resource_type : UInt32,
@@ -44426,9 +44939,10 @@ extern "C" fn objc2_ffi_get_component_public_resource_list(
 ) -> Int32 = "objc2_GetComponentPublicResourceList"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516460-getcomponentpublicresourcelist
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_component_public_resource_list_status(
   resource_type : UInt32,
   resource_id : Int32,
@@ -44461,11 +44975,12 @@ pub fn get_component_public_resource_list_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516460-getcomponentpublicresourcelist
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_component_public_resource_list_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_component_public_resource_list(
   resource_type : UInt32,
   resource_id : Int32,
@@ -44485,10 +45000,11 @@ pub fn get_component_public_resource_list(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516516-getcomponentpublicindstring
 #borrow(a_component, the_string)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_component_public_ind_string_status(
   a_component : @Objc2Runtime.Ptr,
   the_string : Bytes,
@@ -44524,39 +45040,43 @@ pub fn get_component_public_ind_string(
 /// ******************************************************
 ///  Component Management routines
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516663-setcomponentinstanceerror
 #borrow(a_component_instance)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_component_instance_error(
   a_component_instance : @Objc2Runtime.Ptr,
   the_error : Int32,
 ) -> Unit = "objc2_SetComponentInstanceError"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516331-getcomponentrefcon
 #borrow(a_component)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_component_refcon(
   a_component : @Objc2Runtime.Ptr,
 ) -> Int64 = "objc2_GetComponentRefcon"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516562-setcomponentrefcon
 #borrow(a_component)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_component_refcon(
   a_component : @Objc2Runtime.Ptr,
   the_refcon : Int64,
 ) -> Unit = "objc2_SetComponentRefcon"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516550-opencomponentresfile
 #borrow(a_component)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn open_component_res_file(
   a_component : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_OpenComponentResFile"
@@ -44569,9 +45089,10 @@ extern "C" fn objc2_ffi_open_a_component_res_file(
 ) -> Int32 = "objc2_OpenAComponentResFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516643-openacomponentresfile
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn open_a_component_res_file_status(
   a_component : @Objc2Runtime.Ptr,
   res_ref : Ref[Int32],
@@ -44585,11 +45106,12 @@ pub fn open_a_component_res_file_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516643-openacomponentresfile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `open_a_component_res_file_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn open_a_component_res_file(
   a_component : @Objc2Runtime.Ptr,
   res_ref : Ref[Int32],
@@ -44604,17 +45126,19 @@ pub fn open_a_component_res_file(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516319-closecomponentresfile
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn close_component_res_file_status(refnum : Int32) -> Int32 = "objc2_CloseComponentResFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516319-closecomponentresfile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `close_component_res_file_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn close_component_res_file(refnum : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "close_component_res_file", b"CloseComponentResFile",
@@ -44634,7 +45158,7 @@ extern "C" fn objc2_ffi_get_component_resource(
 ) -> @Objc2Runtime.Ptr = "objc2_GetComponentResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516387-getcomponentresource
 fn objc2_st_get_component_resource(
@@ -44664,11 +45188,12 @@ pub fn get_component_resource_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516387-getcomponentresource
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_component_resource_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_component_resource(
   a_component : @Objc2Runtime.Ptr,
   res_type : UInt32,
@@ -44685,10 +45210,11 @@ pub fn get_component_resource(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516616-getcomponentindstring
 #borrow(a_component, the_string)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_component_ind_string_status(
   a_component : @Objc2Runtime.Ptr,
   the_string : Bytes,
@@ -44717,29 +45243,32 @@ pub fn get_component_ind_string(
 /// ******************************************************
 /// Component Instance Management routines
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516517-getcomponentinstancestorage
 #borrow(a_component_instance)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_component_instance_storage(
   a_component_instance : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_GetComponentInstanceStorage"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516556-setcomponentinstancestorage
 #borrow(a_component_instance, the_storage)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_component_instance_storage(
   a_component_instance : @Objc2Runtime.Ptr,
   the_storage : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_SetComponentInstanceStorage"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516394-countcomponentinstances
 #borrow(a_component)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn count_component_instances(
   a_component : @Objc2Runtime.Ptr,
 ) -> Int64 = "objc2_CountComponentInstances"
@@ -44754,9 +45283,10 @@ extern "C" fn objc2_ffi_call_component_function_with_storage_proc_info(
 ) -> Int32 = "objc2_CallComponentFunctionWithStorageProcInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516344-callcomponentfunctionwithstorage
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn call_component_function_with_storage_proc_info(
   storage : @Objc2Runtime.Ptr,
   params : @Objc2Runtime.Ptr,
@@ -44775,20 +45305,22 @@ pub fn call_component_function_with_storage_proc_info(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516373-delegatecomponentcall
 #borrow(original_params, ci)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn delegate_component_call(
   original_params : @Objc2Runtime.Ptr,
   ci : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_DelegateComponentCall"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516566-setdefaultcomponent
 #borrow(a_component)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn set_default_component_status(
   a_component : @Objc2Runtime.Ptr,
   flags : Int32,
@@ -44814,9 +45346,10 @@ extern "C" fn objc2_ffi_open_default_component(
 ) -> @Objc2Runtime.Ptr = "objc2_OpenDefaultComponent"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516523-opendefaultcomponent
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn open_default_component(
   component_type : UInt32,
   component_sub_type : UInt32,
@@ -44837,7 +45370,7 @@ extern "C" fn objc2_ffi_open_a_default_component(
 ) -> @Objc2Runtime.ComponentInstance = "objc2_OpenADefaultComponent"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516360-openadefaultcomponent
 fn objc2_st_open_a_default_component(
@@ -44866,11 +45399,12 @@ pub fn open_a_default_component_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516360-openadefaultcomponent
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `open_a_default_component_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn open_a_default_component(
   component_type : UInt32,
   component_sub_type : UInt32,
@@ -44886,20 +45420,22 @@ pub fn open_a_default_component(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516357-capturecomponent
 #borrow(captured_component, capturing_component)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn capture_component(
   captured_component : @Objc2Runtime.Ptr,
   capturing_component : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_CaptureComponent"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516646-uncapturecomponent
 #borrow(a_component)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn uncapture_component_status(
   a_component : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_UncaptureComponent"
@@ -44915,19 +45451,21 @@ pub fn uncapture_component(a_component : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516511-registercomponentresourcefile
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn register_component_resource_file(
   res_ref_num : Int32,
   global : Int32,
 ) -> Int32 = "objc2_RegisterComponentResourceFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516564-registercomponentfileref
 #borrow(ref_)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn register_component_file_ref_status(
   ref_ : @Objc2Runtime.Ptr,
   global : Int32,
@@ -44960,9 +45498,10 @@ extern "C" fn objc2_ffi_register_component_file_ref_entries(
 ) -> Int32 = "objc2_RegisterComponentFileRefEntries"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516395-registercomponentfilerefentries
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn register_component_file_ref_entries_status(
   ref_ : @Objc2Runtime.Ptr,
   global : Int32,
@@ -45002,11 +45541,12 @@ pub fn register_component_file_ref_entries_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516395-registercomponentfilerefentries
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `register_component_file_ref_entries_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn register_component_file_ref_entries(
   ref_ : @Objc2Runtime.Ptr,
   global : Int32,
@@ -45022,64 +45562,71 @@ pub fn register_component_file_ref_entries(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516529-callcomponentopen
 #borrow(ci, self)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn call_component_open(
   ci : @Objc2Runtime.Ptr,
   self : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_CallComponentOpen"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516604-callcomponentclose
 #borrow(ci, self)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn call_component_close(
   ci : @Objc2Runtime.Ptr,
   self : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_CallComponentClose"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516321-callcomponentcando
 #borrow(ci)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn call_component_can_do(
   ci : @Objc2Runtime.Ptr,
   ftn_number : Int32,
 ) -> Int32 = "objc2_CallComponentCanDo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516489-callcomponentversion
 #borrow(ci)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn call_component_version(ci : @Objc2Runtime.Ptr) -> Int32 = "objc2_CallComponentVersion"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516385-callcomponentregister
 #borrow(ci)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn call_component_register(ci : @Objc2Runtime.Ptr) -> Int32 = "objc2_CallComponentRegister"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516493-callcomponenttarget
 #borrow(ci, target)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn call_component_target(
   ci : @Objc2Runtime.Ptr,
   target : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_CallComponentTarget"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516337-callcomponentunregister
 #borrow(ci)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn call_component_unregister(ci : @Objc2Runtime.Ptr) -> Int32 = "objc2_CallComponentUnregister"
 
 ///|
@@ -45094,9 +45641,10 @@ extern "C" fn objc2_lane_call_component_get_mp_work_function_1(
 ) -> @Objc2Runtime.Ptr = "objc2_lane_ptr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516346-callcomponentgetmpworkfunction
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn call_component_get_mp_work_function(
   ci : @Objc2Runtime.Ptr,
 ) -> (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
@@ -45116,9 +45664,10 @@ extern "C" fn objc2_ffi_call_component_get_public_resource(
 ) -> @Objc2Runtime.Ptr = "objc2_CallComponentGetPublicResource"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516354-callcomponentgetpublicresource
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn call_component_get_public_resource(
   ci : @Objc2Runtime.Ptr,
   resource_type : UInt32,
@@ -45138,9 +45687,10 @@ pub fn call_component_get_public_resource(
 extern "C" fn objc2_ffi_call_component_dispatch() -> Int32 = "objc2_CallComponentDispatch"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516547-callcomponentdispatch
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn call_component_dispatch() -> (Int32, (Byte, Byte, Int32, UInt32, Int64)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "call_component_dispatch", b"CallComponentDispatch",
@@ -45159,64 +45709,71 @@ pub fn call_component_dispatch() -> (Int32, (Byte, Byte, Int32, UInt32, Int64)) 
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516448-newcomponentmpworkfunctionupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_component_mp_work_function_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewComponentMPWorkFunctionUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516579-newcomponentroutineupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_component_routine_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewComponentRoutineUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516619-newgetmissingcomponentresourceup
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_get_missing_component_resource_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewGetMissingComponentResourceUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516328-disposecomponentmpworkfunctionup
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_component_mp_work_function_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeComponentMPWorkFunctionUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516334-disposecomponentroutineupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_component_routine_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeComponentRoutineUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516414-disposegetmissingcomponentresour
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_get_missing_component_resource_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeGetMissingComponentResourceUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516356-invokecomponentmpworkfunctionupp
 #borrow(global_ref_con, header, user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn invoke_component_mp_work_function_upp(
   global_ref_con : @Objc2Runtime.Ptr,
   header : @Objc2Runtime.Ptr,
@@ -45231,9 +45788,10 @@ extern "C" fn objc2_ffi_invoke_component_routine_upp(
 ) -> Int32 = "objc2_InvokeComponentRoutineUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516654-invokecomponentroutineupp
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn invoke_component_routine_upp(
   component_storage : @Objc2Runtime.Ptr,
   user_upp : @Objc2Runtime.Ptr,
@@ -45267,7 +45825,7 @@ extern "C" fn objc2_ffi_invoke_get_missing_component_resource_upp(
 ) -> @Objc2Runtime.Ptr = "objc2_InvokeGetMissingComponentResourceUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516491-invokegetmissingcomponentresourc
 fn objc2_st_invoke_get_missing_component_resource_upp(
@@ -45305,11 +45863,12 @@ pub fn invoke_get_missing_component_resource_upp_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1516491-invokegetmissingcomponentresourc
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `invoke_get_missing_component_resource_upp_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn invoke_get_missing_component_resource_upp(
   c : @Objc2Runtime.Ptr,
   res_type : UInt32,
@@ -45331,9 +45890,10 @@ pub fn invoke_get_missing_component_resource_upp(
 extern "C" fn objc2_ffi_mp_processors() -> Int64 = "objc2_MPProcessors"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use sysctl(hw.ncpu).
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585778-mpprocessors
+#deprecated("Apple SDK: macOS 10.7. Use sysctl(hw.ncpu).")
 pub fn mp_processors() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("mp_processors", b"MPProcessors")
   objc2_ffi_mp_processors().reinterpret_as_uint64()
@@ -45343,9 +45903,10 @@ pub fn mp_processors() -> UInt64 raise @Objc2Runtime.CocoaError {
 extern "C" fn objc2_ffi_mp_processors_scheduled() -> Int64 = "objc2_MPProcessorsScheduled"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use sysctl(hw.activecpu).
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585777-mpprocessorsscheduled
+#deprecated("Apple SDK: macOS 10.7. Use sysctl(hw.activecpu).")
 pub fn mp_processors_scheduled() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "mp_processors_scheduled", b"MPProcessorsScheduled",
@@ -45366,7 +45927,7 @@ extern "C" fn objc2_ffi_mp_create_task(
 ) -> MPTaskID = "objc2_MPCreateTask"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585779-mpcreatetask
 fn objc2_st_mp_create_task(
@@ -45409,11 +45970,12 @@ pub fn mp_create_task_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585779-mpcreatetask
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_create_task_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_create_task(
   entry_point : @Objc2Runtime.Ptr,
   parameter : @Objc2Runtime.Ptr,
@@ -45433,10 +45995,11 @@ pub fn mp_create_task(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585769-mpterminatetask
 #borrow(task)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_terminate_task_status(
   task : MPTaskID,
   termination_status : Int32,
@@ -45463,9 +46026,10 @@ extern "C" fn objc2_ffi_mp_set_task_weight(
 ) -> Int32 = "objc2_MPSetTaskWeight"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585665-mpsettaskweight
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_set_task_weight_status(
   task : MPTaskID,
   weight : UInt32,
@@ -45475,11 +46039,12 @@ pub fn mp_set_task_weight_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585665-mpsettaskweight
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_set_task_weight_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_set_task_weight(task : MPTaskID, weight : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol("mp_set_task_weight", b"MPSetTaskWeight")
   @Objc2Runtime.check_status(
@@ -45489,28 +46054,32 @@ pub fn mp_set_task_weight(task : MPTaskID, weight : UInt32) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585681-mptaskispreemptive
 #borrow(task_id)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_task_is_preemptive(task_id : MPTaskID) -> Bool = "objc2_MPTaskIsPreemptive"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585705-mpexit
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_exit(status : Int32) -> Unit = "objc2_MPExit"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585732-mpyield
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_yield() -> Unit = "objc2_MPYield"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585673-mpcurrenttaskid
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_current_task_id() -> MPTaskID = "objc2_MPCurrentTaskID"
 
 ///|
@@ -45521,9 +46090,10 @@ extern "C" fn objc2_ffi_mp_set_task_type(
 ) -> Int32 = "objc2_MPSetTaskType"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585695-mpsettasktype
+#deprecated("Apple SDK: macOS 10.8. Use libDispatch.")
 pub fn mp_set_task_type_status(
   task : MPTaskID,
   task_type : UInt32,
@@ -45533,11 +46103,12 @@ pub fn mp_set_task_type_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585695-mpsettasktype
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_set_task_type_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. Use libDispatch.")
 pub fn mp_set_task_type(task : MPTaskID, task_type : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol("mp_set_task_type", b"MPSetTaskType")
   @Objc2Runtime.check_status(
@@ -45553,9 +46124,10 @@ extern "C" fn objc2_ffi_mp_allocate_task_storage_index(
 ) -> Int32 = "objc2_MPAllocateTaskStorageIndex"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585719-mpallocatetaskstorageindex
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_allocate_task_storage_index_status(
   task_index : Ref[UInt64],
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -45568,11 +46140,12 @@ pub fn mp_allocate_task_storage_index_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585719-mpallocatetaskstorageindex
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_allocate_task_storage_index_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_allocate_task_storage_index(task_index : Ref[UInt64]) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "mp_allocate_task_storage_index", b"MPAllocateTaskStorageIndex",
@@ -45589,9 +46162,10 @@ extern "C" fn objc2_ffi_mp_deallocate_task_storage_index(
 ) -> Int32 = "objc2_MPDeallocateTaskStorageIndex"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585649-mpdeallocatetaskstorageindex
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_deallocate_task_storage_index_status(
   task_index : UInt64,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -45602,11 +46176,12 @@ pub fn mp_deallocate_task_storage_index_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585649-mpdeallocatetaskstorageindex
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_deallocate_task_storage_index_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_deallocate_task_storage_index(task_index : UInt64) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "mp_deallocate_task_storage_index", b"MPDeallocateTaskStorageIndex",
@@ -45625,9 +46200,10 @@ extern "C" fn objc2_ffi_mp_set_task_storage_value(
 ) -> Int32 = "objc2_MPSetTaskStorageValue"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585626-mpsettaskstoragevalue
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_set_task_storage_value_status(
   task_index : UInt64,
   value : @Objc2Runtime.Ptr,
@@ -45639,11 +46215,12 @@ pub fn mp_set_task_storage_value_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585626-mpsettaskstoragevalue
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_set_task_storage_value_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_set_task_storage_value(
   task_index : UInt64,
   value : @Objc2Runtime.Ptr,
@@ -45663,9 +46240,10 @@ extern "C" fn objc2_ffi_mp_get_task_storage_value(
 ) -> @Objc2Runtime.Ptr = "objc2_MPGetTaskStorageValue"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585589-mpgettaskstoragevalue
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_get_task_storage_value(
   task_index : UInt64,
 ) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
@@ -45676,7 +46254,7 @@ pub fn mp_get_task_storage_value(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585694-mpcreatequeue
 extern "C" fn objc2_st_mp_create_queue() -> MPQueueID = "objc2_MPCreateQueue"
@@ -45690,11 +46268,12 @@ pub fn mp_create_queue_status() -> (Int32, MPQueueID) raise @Objc2Runtime.CocoaE
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585694-mpcreatequeue
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_create_queue_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_create_queue() -> MPQueueID raise {
   @Objc2Runtime.require_symbol("mp_create_queue", b"MPCreateQueue")
   let (objc2_s, objc2_v) = mp_create_queue_status()
@@ -45703,10 +46282,11 @@ pub fn mp_create_queue() -> MPQueueID raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585571-mpdeletequeue
 #borrow(queue)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_delete_queue_status(queue : MPQueueID) -> Int32 = "objc2_MPDeleteQueue"
 
 ///|
@@ -45720,10 +46300,11 @@ pub fn mp_delete_queue(queue : MPQueueID) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585699-mpnotifyqueue
 #borrow(queue, param1, param2, param3)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_notify_queue_status(
   queue : MPQueueID,
   param1 : @Objc2Runtime.Ptr,
@@ -45760,9 +46341,10 @@ extern "C" fn objc2_lane_mp_wait_on_queue_1(idx : Int32) -> @Objc2Runtime.Ptr = 
 extern "C" fn objc2_lane_mp_wait_on_queue_2(idx : Int32) -> @Objc2Runtime.Ptr = "objc2_lane_ptr"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585762-mpwaitonqueue
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_wait_on_queue(
   queue : MPQueueID,
   timeout : Duration,
@@ -45783,9 +46365,10 @@ extern "C" fn objc2_ffi_mp_set_queue_reserve(
 ) -> Int32 = "objc2_MPSetQueueReserve"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585671-mpsetqueuereserve
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_set_queue_reserve_status(
   queue : MPQueueID,
   count : UInt64,
@@ -45797,11 +46380,12 @@ pub fn mp_set_queue_reserve_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585671-mpsetqueuereserve
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_set_queue_reserve_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_set_queue_reserve(queue : MPQueueID, count : UInt64) -> Unit raise {
   @Objc2Runtime.require_symbol("mp_set_queue_reserve", b"MPSetQueueReserve")
   @Objc2Runtime.check_status(
@@ -45817,7 +46401,7 @@ extern "C" fn objc2_ffi_mp_create_semaphore(
 ) -> MPSemaphoreID = "objc2_MPCreateSemaphore"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585569-mpcreatesemaphore
 fn objc2_st_mp_create_semaphore(
@@ -45844,11 +46428,12 @@ pub fn mp_create_semaphore_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585569-mpcreatesemaphore
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_create_semaphore_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_create_semaphore(
   maximum_value : UInt64,
   initial_value : UInt64,
@@ -45862,10 +46447,11 @@ pub fn mp_create_semaphore(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585586-mpdeletesemaphore
 #borrow(semaphore)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_delete_semaphore_status(
   semaphore : MPSemaphoreID,
 ) -> Int32 = "objc2_MPDeleteSemaphore"
@@ -45881,10 +46467,11 @@ pub fn mp_delete_semaphore(semaphore : MPSemaphoreID) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585713-mpsignalsemaphore
 #borrow(semaphore)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_signal_semaphore_status(
   semaphore : MPSemaphoreID,
 ) -> Int32 = "objc2_MPSignalSemaphore"
@@ -45907,9 +46494,10 @@ extern "C" fn objc2_ffi_mp_wait_on_semaphore(
 ) -> Int32 = "objc2_MPWaitOnSemaphore"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585722-mpwaitonsemaphore
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_wait_on_semaphore_status(
   semaphore : MPSemaphoreID,
   timeout : Duration,
@@ -45921,11 +46509,12 @@ pub fn mp_wait_on_semaphore_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585722-mpwaitonsemaphore
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_wait_on_semaphore_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_wait_on_semaphore(
   semaphore : MPSemaphoreID,
   timeout : Duration,
@@ -45938,7 +46527,7 @@ pub fn mp_wait_on_semaphore(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585663-mpcreatecriticalregion
 extern "C" fn objc2_st_mp_create_critical_region() -> MPCriticalRegionID = "objc2_MPCreateCriticalRegion"
@@ -45954,11 +46543,12 @@ pub fn mp_create_critical_region_status() -> (Int32, MPCriticalRegionID) raise @
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585663-mpcreatecriticalregion
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_create_critical_region_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_create_critical_region() -> MPCriticalRegionID raise {
   @Objc2Runtime.require_symbol(
     "mp_create_critical_region", b"MPCreateCriticalRegion",
@@ -45969,10 +46559,11 @@ pub fn mp_create_critical_region() -> MPCriticalRegionID raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585704-mpdeletecriticalregion
 #borrow(critical_region)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_delete_critical_region_status(
   critical_region : MPCriticalRegionID,
 ) -> Int32 = "objc2_MPDeleteCriticalRegion"
@@ -45999,9 +46590,10 @@ extern "C" fn objc2_ffi_mp_enter_critical_region(
 ) -> Int32 = "objc2_MPEnterCriticalRegion"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585622-mpentercriticalregion
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_enter_critical_region_status(
   critical_region : MPCriticalRegionID,
   timeout : Duration,
@@ -46016,11 +46608,12 @@ pub fn mp_enter_critical_region_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585622-mpentercriticalregion
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_enter_critical_region_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_enter_critical_region(
   critical_region : MPCriticalRegionID,
   timeout : Duration,
@@ -46035,10 +46628,11 @@ pub fn mp_enter_critical_region(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585758-mpexitcriticalregion
 #borrow(critical_region)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_exit_critical_region_status(
   critical_region : MPCriticalRegionID,
 ) -> Int32 = "objc2_MPExitCriticalRegion"
@@ -46058,7 +46652,7 @@ pub fn mp_exit_critical_region(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585702-mpcreateevent
 extern "C" fn objc2_st_mp_create_event() -> MPEventID = "objc2_MPCreateEvent"
@@ -46072,11 +46666,12 @@ pub fn mp_create_event_status() -> (Int32, MPEventID) raise @Objc2Runtime.CocoaE
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585702-mpcreateevent
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_create_event_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_create_event() -> MPEventID raise {
   @Objc2Runtime.require_symbol("mp_create_event", b"MPCreateEvent")
   let (objc2_s, objc2_v) = mp_create_event_status()
@@ -46085,10 +46680,11 @@ pub fn mp_create_event() -> MPEventID raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585691-mpdeleteevent
 #borrow(event)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_delete_event_status(event : MPEventID) -> Int32 = "objc2_MPDeleteEvent"
 
 ///|
@@ -46106,9 +46702,10 @@ pub fn mp_delete_event(event : MPEventID) -> Unit raise {
 extern "C" fn objc2_ffi_mp_set_event(event : MPEventID, flags : Int32) -> Int32 = "objc2_MPSetEvent"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585752-mpsetevent
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_set_event_status(
   event : MPEventID,
   flags : UInt32,
@@ -46118,11 +46715,12 @@ pub fn mp_set_event_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585752-mpsetevent
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_set_event_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_set_event(event : MPEventID, flags : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol("mp_set_event", b"MPSetEvent")
   @Objc2Runtime.check_status(
@@ -46140,9 +46738,10 @@ extern "C" fn objc2_ffi_mp_wait_for_event(
 ) -> Int32 = "objc2_MPWaitForEvent"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585656-mpwaitforevent
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_wait_for_event_status(
   event : MPEventID,
   flags : Bytes,
@@ -46153,11 +46752,12 @@ pub fn mp_wait_for_event_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585656-mpwaitforevent
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_wait_for_event_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_wait_for_event(
   event : MPEventID,
   flags : Bytes,
@@ -46171,7 +46771,7 @@ pub fn mp_wait_for_event(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585723-mpcreatenotification
 extern "C" fn objc2_st_mp_create_notification() -> MPNotificationID = "objc2_MPCreateNotification"
@@ -46187,11 +46787,12 @@ pub fn mp_create_notification_status() -> (Int32, MPNotificationID) raise @Objc2
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585723-mpcreatenotification
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_create_notification_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_create_notification() -> MPNotificationID raise {
   @Objc2Runtime.require_symbol(
     "mp_create_notification", b"MPCreateNotification",
@@ -46202,10 +46803,11 @@ pub fn mp_create_notification() -> MPNotificationID raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585659-mpdeletenotification
 #borrow(notification_id)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_delete_notification_status(
   notification_id : MPNotificationID,
 ) -> Int32 = "objc2_MPDeleteNotification"
@@ -46223,10 +46825,11 @@ pub fn mp_delete_notification(notification_id : MPNotificationID) -> Unit raise 
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585780-mpmodifynotification
 #borrow(notification_id, an_id, notify_param1, notify_param2, notify_param3)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_modify_notification_status(
   notification_id : MPNotificationID,
   an_id : MPOpaqueID,
@@ -46266,9 +46869,10 @@ extern "C" fn objc2_ffi_mp_modify_notification_parameters(
 ) -> Int32 = "objc2_MPModifyNotificationParameters"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585668-mpmodifynotificationparameters
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn mp_modify_notification_parameters_status(
   notification_id : MPNotificationID,
   kind : UInt32,
@@ -46289,11 +46893,12 @@ pub fn mp_modify_notification_parameters_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585668-mpmodifynotificationparameters
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_modify_notification_parameters_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn mp_modify_notification_parameters(
   notification_id : MPNotificationID,
   kind : UInt32,
@@ -46313,10 +46918,11 @@ pub fn mp_modify_notification_parameters(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585754-mpcausenotification
 #borrow(notification_id)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_cause_notification_status(
   notification_id : MPNotificationID,
 ) -> Int32 = "objc2_MPCauseNotification"
@@ -46335,9 +46941,10 @@ pub fn mp_cause_notification(notification_id : MPNotificationID) -> Unit raise {
 extern "C" fn objc2_ffi_mp_delay_until() -> Int32 = "objc2_MPDelayUntil"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585647-mpdelayuntil
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_delay_until_status() -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("mp_delay_until_status", b"MPDelayUntil")
   let objc2_r = objc2_ffi_mp_delay_until()
@@ -46351,11 +46958,12 @@ pub fn mp_delay_until_status() -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585647-mpdelayuntil
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_delay_until_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_delay_until() -> (UInt32, UInt32) raise {
   @Objc2Runtime.require_symbol("mp_delay_until", b"MPDelayUntil")
   let (objc2_s, objc2_r0) = mp_delay_until_status()
@@ -46364,7 +46972,7 @@ pub fn mp_delay_until() -> (UInt32, UInt32) raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585748-mpcreatetimer
 extern "C" fn objc2_st_mp_create_timer() -> MPTimerID = "objc2_MPCreateTimer"
@@ -46378,11 +46986,12 @@ pub fn mp_create_timer_status() -> (Int32, MPTimerID) raise @Objc2Runtime.CocoaE
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585748-mpcreatetimer
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_create_timer_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_create_timer() -> MPTimerID raise {
   @Objc2Runtime.require_symbol("mp_create_timer", b"MPCreateTimer")
   let (objc2_s, objc2_v) = mp_create_timer_status()
@@ -46391,10 +47000,11 @@ pub fn mp_create_timer() -> MPTimerID raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585761-mpdeletetimer
 #borrow(timer_id)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_delete_timer_status(timer_id : MPTimerID) -> Int32 = "objc2_MPDeleteTimer"
 
 ///|
@@ -46408,10 +47018,11 @@ pub fn mp_delete_timer(timer_id : MPTimerID) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585726-mpsettimernotify
 #borrow(timer_id, an_id, notify_param1, notify_param2, notify_param3)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_set_timer_notify_status(
   timer_id : MPTimerID,
   an_id : MPOpaqueID,
@@ -46446,9 +47057,10 @@ extern "C" fn objc2_ffi_mp_arm_timer(
 ) -> Int32 = "objc2_MPArmTimer"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585612-mparmtimer
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_arm_timer_status(
   timer_id : MPTimerID,
   options : UInt32,
@@ -46465,11 +47077,12 @@ pub fn mp_arm_timer_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585612-mparmtimer
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_arm_timer_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_arm_timer(
   timer_id : MPTimerID,
   options : UInt32,
@@ -46485,9 +47098,10 @@ pub fn mp_arm_timer(
 extern "C" fn objc2_ffi_mp_cancel_timer(timer_id : MPTimerID) -> Int32 = "objc2_MPCancelTimer"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585745-mpcanceltimer
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_cancel_timer_status(
   timer_id : MPTimerID,
 ) -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError {
@@ -46503,11 +47117,12 @@ pub fn mp_cancel_timer_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585745-mpcanceltimer
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_cancel_timer_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn mp_cancel_timer(timer_id : MPTimerID) -> (UInt32, UInt32) raise {
   @Objc2Runtime.require_symbol("mp_cancel_timer", b"MPCancelTimer")
   let (objc2_s, objc2_r0) = mp_cancel_timer_status(timer_id)
@@ -46523,9 +47138,10 @@ extern "C" fn objc2_ffi_mp_allocate_aligned(
 ) -> @Objc2Runtime.Ptr = "objc2_MPAllocateAligned"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use aligned_alloc().
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585774-mpallocatealigned
+#deprecated("Apple SDK: macOS 10.7. Use aligned_alloc().")
 pub fn mp_allocate_aligned(
   size : UInt64,
   alignment : Int32,
@@ -46543,9 +47159,10 @@ pub fn mp_allocate_aligned(
 extern "C" fn objc2_ffi_mp_allocate(size : Int64) -> @Objc2Runtime.Ptr = "objc2_MPAllocate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use malloc().
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585756-mpallocate
+#deprecated("Apple SDK: macOS 10.7. Use malloc().")
 pub fn mp_allocate(
   size : UInt64,
 ) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
@@ -46554,10 +47171,11 @@ pub fn mp_allocate(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use free().
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585676-mpfree
 #borrow(object)
+#deprecated("Apple SDK: macOS 10.7. Use free().")
 pub extern "C" fn mp_free(object : @Objc2Runtime.Ptr) -> Unit = "objc2_MPFree"
 
 ///|
@@ -46567,9 +47185,10 @@ extern "C" fn objc2_ffi_mp_get_allocated_block_size(
 ) -> Int64 = "objc2_MPGetAllocatedBlockSize"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use malloc_size().
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585717-mpgetallocatedblocksize
+#deprecated("Apple SDK: macOS 10.7. Use malloc_size().")
 pub fn mp_get_allocated_block_size(
   object : @Objc2Runtime.Ptr,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
@@ -46588,9 +47207,10 @@ extern "C" fn objc2_ffi_mp_block_copy(
 ) -> Unit = "objc2_MPBlockCopy"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use memcpy().
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585707-mpblockcopy
+#deprecated("Apple SDK: macOS 10.7. Use memcpy().")
 pub fn mp_block_copy(
   source : @Objc2Runtime.Ptr,
   destination : @Objc2Runtime.Ptr,
@@ -46608,9 +47228,10 @@ extern "C" fn objc2_ffi_mp_block_clear(
 ) -> Unit = "objc2_MPBlockClear"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use bzero().
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585642-mpblockclear
+#deprecated("Apple SDK: macOS 10.7. Use bzero().")
 pub fn mp_block_clear(
   address : @Objc2Runtime.Ptr,
   size : UInt64,
@@ -46633,10 +47254,11 @@ pub fn mp_block_clear(
 ///   CarbonLib:        in CarbonLib 1.0 and later
 ///   Non-Carbon CFM:   in MPLibrary 2.0 and later
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585759-mpsetexceptionhandler
 #borrow(task, exception_q)
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub extern "C" fn mp_set_exception_handler_status(
   task : MPTaskID,
   exception_q : MPQueueID,
@@ -46665,9 +47287,10 @@ extern "C" fn objc2_ffi_mp_dispose_task_exception(
 ) -> Int32 = "objc2_MPDisposeTaskException"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585607-mpdisposetaskexception
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub fn mp_dispose_task_exception_status(
   task : MPTaskID,
   action : UInt32,
@@ -46679,11 +47302,12 @@ pub fn mp_dispose_task_exception_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585607-mpdisposetaskexception
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_dispose_task_exception_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub fn mp_dispose_task_exception(
   task : MPTaskID,
   action : UInt32,
@@ -46706,9 +47330,10 @@ extern "C" fn objc2_ffi_mp_extract_task_state(
 ) -> Int32 = "objc2_MPExtractTaskState"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585718-mpextracttaskstate
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub fn mp_extract_task_state_status(
   task : MPTaskID,
   kind : UInt32,
@@ -46721,11 +47346,12 @@ pub fn mp_extract_task_state_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585718-mpextracttaskstate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_extract_task_state_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub fn mp_extract_task_state(
   task : MPTaskID,
   kind : UInt32,
@@ -46747,9 +47373,10 @@ extern "C" fn objc2_ffi_mp_set_task_state(
 ) -> Int32 = "objc2_MPSetTaskState"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585601-mpsettaskstate
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub fn mp_set_task_state_status(
   task : MPTaskID,
   kind : UInt32,
@@ -46760,11 +47387,12 @@ pub fn mp_set_task_state_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585601-mpsettaskstate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_set_task_state_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub fn mp_set_task_state(
   task : MPTaskID,
   kind : UInt32,
@@ -46785,9 +47413,10 @@ extern "C" fn objc2_ffi_mp_throw_exception(
 ) -> Int32 = "objc2_MPThrowException"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585743-mpthrowexception
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub fn mp_throw_exception_status(
   task : MPTaskID,
   kind : UInt32,
@@ -46797,11 +47426,12 @@ pub fn mp_throw_exception_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585743-mpthrowexception
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_throw_exception_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub fn mp_throw_exception(task : MPTaskID, kind : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol("mp_throw_exception", b"MPThrowException")
   @Objc2Runtime.check_status(
@@ -46818,9 +47448,10 @@ extern "C" fn objc2_ffi_mp_register_debugger(
 ) -> Int32 = "objc2_MPRegisterDebugger"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585573-mpregisterdebugger
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub fn mp_register_debugger_status(
   queue : MPQueueID,
   level : UInt32,
@@ -46832,11 +47463,12 @@ pub fn mp_register_debugger_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585573-mpregisterdebugger
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mp_register_debugger_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub fn mp_register_debugger(queue : MPQueueID, level : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol("mp_register_debugger", b"MPRegisterDebugger")
   @Objc2Runtime.check_status(
@@ -46846,10 +47478,11 @@ pub fn mp_register_debugger(queue : MPQueueID, level : UInt32) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585598-mpunregisterdebugger
 #borrow(queue)
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub extern "C" fn mp_unregister_debugger_status(queue : MPQueueID) -> Int32 = "objc2_MPUnregisterDebugger"
 
 ///|
@@ -46865,10 +47498,11 @@ pub fn mp_unregister_debugger(queue : MPQueueID) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585652-mpremotecall
 #borrow(remote_proc, parameter)
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub extern "C" fn mp_remote_call(
   remote_proc : @Objc2Runtime.Ptr,
   parameter : @Objc2Runtime.Ptr,
@@ -46876,10 +47510,11 @@ pub extern "C" fn mp_remote_call(
 ) -> @Objc2Runtime.Ptr = "objc2_MPRemoteCall"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585757-mpremotecallcfm
 #borrow(remote_proc, parameter)
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub extern "C" fn mp_remote_call_cfm(
   remote_proc : @Objc2Runtime.Ptr,
   parameter : @Objc2Runtime.Ptr,
@@ -46887,9 +47522,10 @@ pub extern "C" fn mp_remote_call_cfm(
 ) -> @Objc2Runtime.Ptr = "objc2_MPRemoteCallCFM"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer useful (always true).
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/carbon_core/multiprocessing_services/1809315-_mpisfullyinitialized
+#deprecated("Apple SDK: macOS 10.7. No longer useful (always true).")
 pub extern "C" fn _mp_is_fully_initialized() -> Bool = "objc2__MPIsFullyInitialized"
 
 ///|
@@ -46899,7 +47535,8 @@ extern "C" fn objc2_ffi__mp_library_version(
 ) -> Unit = "objc2__MPLibraryVersion"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer useful.
+#deprecated("Apple SDK: macOS 10.7. No longer useful.")
 pub fn _mp_library_version(
   version_c_string : @Objc2Runtime.Ptr,
 ) -> (UInt32, UInt32, UInt32, UInt32) raise @Objc2Runtime.CocoaError {
@@ -46924,7 +47561,8 @@ extern "C" fn objc2_ffi__mp_library_is_compatible(
 ) -> Bool = "objc2__MPLibraryIsCompatible"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use libDispatch.
+#deprecated("Apple SDK: macOS 10.7. Use libDispatch.")
 pub fn _mp_library_is_compatible(
   version_c_string : String,
   major : UInt32,
@@ -46945,7 +47583,7 @@ pub fn _mp_library_is_compatible(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444363-fsnewalias
 #borrow(from_file, target)
@@ -46978,7 +47616,7 @@ pub fn fs_new_alias(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444337-fsnewaliasminimal
 #borrow(target)
@@ -47015,9 +47653,10 @@ extern "C" fn objc2_ffi_fs_is_alias_file(
 ) -> Int32 = "objc2_FSIsAliasFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444426-fsisaliasfile
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_is_alias_file_status(
   file_ref : @Objc2Runtime.Ptr,
   alias_file_flag : Ref[Bool],
@@ -47030,11 +47669,12 @@ pub fn fs_is_alias_file_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444426-fsisaliasfile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_is_alias_file_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_is_alias_file(
   file_ref : @Objc2Runtime.Ptr,
   alias_file_flag : Ref[Bool],
@@ -47056,9 +47696,10 @@ extern "C" fn objc2_ffi_fs_resolve_alias_with_mount_flags(
 ) -> Int32 = "objc2_FSResolveAliasWithMountFlags"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444279-fsresolvealiaswithmountflags
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] fs_resolve_alias_with_mount_flags_status(
   from_file : @Objc2Runtime.Ptr,
   in_alias : S,
@@ -47082,11 +47723,12 @@ pub fn[S : @Objc2Runtime.IsCFType] fs_resolve_alias_with_mount_flags_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444279-fsresolvealiaswithmountflags
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_resolve_alias_with_mount_flags_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] fs_resolve_alias_with_mount_flags(
   from_file : @Objc2Runtime.Ptr,
   in_alias : S,
@@ -47115,9 +47757,10 @@ extern "C" fn objc2_ffi_fs_resolve_alias(
 ) -> Int32 = "objc2_FSResolveAlias"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444297-fsresolvealias
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] fs_resolve_alias_status(
   from_file : @Objc2Runtime.Ptr,
   alias_ : S,
@@ -47130,11 +47773,12 @@ pub fn[S : @Objc2Runtime.IsCFType] fs_resolve_alias_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444297-fsresolvealias
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_resolve_alias_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] fs_resolve_alias(
   from_file : @Objc2Runtime.Ptr,
   alias_ : S,
@@ -47158,9 +47802,10 @@ extern "C" fn objc2_ffi_fs_resolve_alias_file_with_mount_flags(
 ) -> Int32 = "objc2_FSResolveAliasFileWithMountFlags"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444327-fsresolvealiasfilewithmountflags
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_resolve_alias_file_with_mount_flags_status(
   the_ref : @Objc2Runtime.Ptr,
   resolve_alias_chains : Bool,
@@ -47187,11 +47832,12 @@ pub fn fs_resolve_alias_file_with_mount_flags_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444327-fsresolvealiasfilewithmountflags
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_resolve_alias_file_with_mount_flags_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_resolve_alias_file_with_mount_flags(
   the_ref : @Objc2Runtime.Ptr,
   resolve_alias_chains : Bool,
@@ -47219,9 +47865,10 @@ extern "C" fn objc2_ffi_fs_resolve_alias_file(
 ) -> Int32 = "objc2_FSResolveAliasFile"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444372-fsresolvealiasfile
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_resolve_alias_file_status(
   the_ref : @Objc2Runtime.Ptr,
   resolve_alias_chains : Bool,
@@ -47241,11 +47888,12 @@ pub fn fs_resolve_alias_file_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444372-fsresolvealiasfile
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_resolve_alias_file_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_resolve_alias_file(
   the_ref : @Objc2Runtime.Ptr,
   resolve_alias_chains : Bool,
@@ -47269,9 +47917,10 @@ extern "C" fn objc2_ffi_fs_follow_finder_alias(
 ) -> Int32 = "objc2_FSFollowFinderAlias"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444287-fsfollowfinderalias
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] fs_follow_finder_alias_status(
   from_file : @Objc2Runtime.Ptr,
   alias_ : S,
@@ -47289,11 +47938,12 @@ pub fn[S : @Objc2Runtime.IsCFType] fs_follow_finder_alias_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444287-fsfollowfinderalias
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_follow_finder_alias_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] fs_follow_finder_alias(
   from_file : @Objc2Runtime.Ptr,
   alias_ : S,
@@ -47318,9 +47968,10 @@ extern "C" fn objc2_ffi_fs_update_alias(
 ) -> Int32 = "objc2_FSUpdateAlias"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444399-fsupdatealias
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] fs_update_alias_status(
   from_file : @Objc2Runtime.Ptr,
   target : @Objc2Runtime.Ptr,
@@ -47333,11 +47984,12 @@ pub fn[S : @Objc2Runtime.IsCFType] fs_update_alias_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444399-fsupdatealias
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_update_alias_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] fs_update_alias(
   from_file : @Objc2Runtime.Ptr,
   target : @Objc2Runtime.Ptr,
@@ -47360,7 +48012,7 @@ extern "C" fn objc2_ffi_fs_new_alias_unicode(
 ) -> CFType = "objc2_FSNewAliasUnicode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444376-fsnewaliasunicode
 fn objc2_st_fs_new_alias_unicode(
@@ -47396,11 +48048,12 @@ pub fn fs_new_alias_unicode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444376-fsnewaliasunicode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_new_alias_unicode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_new_alias_unicode(
   from_file : @Objc2Runtime.Ptr,
   target_parent_ref : @Objc2Runtime.Ptr,
@@ -47424,7 +48077,7 @@ extern "C" fn objc2_ffi_fs_new_alias_minimal_unicode(
 ) -> CFType = "objc2_FSNewAliasMinimalUnicode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444409-fsnewaliasminimalunicode
 fn objc2_st_fs_new_alias_minimal_unicode(
@@ -47457,11 +48110,12 @@ pub fn fs_new_alias_minimal_unicode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444409-fsnewaliasminimalunicode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_new_alias_minimal_unicode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_new_alias_minimal_unicode(
   target_parent_ref : @Objc2Runtime.Ptr,
   target_name_length : UInt64,
@@ -47486,7 +48140,7 @@ extern "C" fn objc2_ffi_fs_new_alias_from_path(
 ) -> CFType = "objc2_FSNewAliasFromPath"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444431-fsnewaliasfrompath
 fn objc2_st_fs_new_alias_from_path(
@@ -47519,11 +48173,12 @@ pub fn fs_new_alias_from_path_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444431-fsnewaliasfrompath
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_new_alias_from_path_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_new_alias_from_path(
   from_file_path : String,
   target_path : String,
@@ -47551,9 +48206,10 @@ extern "C" fn objc2_ffi_fs_match_alias_bulk(
 ) -> Int32 = "objc2_FSMatchAliasBulk"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444389-fsmatchaliasbulk
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] fs_match_alias_bulk_status(
   from_file : @Objc2Runtime.Ptr,
   rules_mask : UInt64,
@@ -47585,11 +48241,12 @@ pub fn[S : @Objc2Runtime.IsCFType] fs_match_alias_bulk_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444389-fsmatchaliasbulk
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_match_alias_bulk_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] fs_match_alias_bulk(
   from_file : @Objc2Runtime.Ptr,
   rules_mask : UInt64,
@@ -47622,7 +48279,7 @@ extern "C" fn objc2_ffi_fs_copy_alias_info(
 ) -> @CoreFoundation.CFString = "objc2_FSCopyAliasInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444271-fscopyaliasinfo
 fn objc2_st_fs_copy_alias_info(
@@ -47659,11 +48316,12 @@ pub fn[S : @Objc2Runtime.IsCFType] fs_copy_alias_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444271-fscopyaliasinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_copy_alias_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] fs_copy_alias_info(
   in_alias : S,
   target_name : @Objc2Runtime.Ptr,
@@ -47685,9 +48343,10 @@ pub fn[S : @Objc2Runtime.IsCFType] fs_copy_alias_info(
 extern "C" fn objc2_cfp_get_alias_size(alias_ : CFType) -> Int64 = "objc2_GetAliasSize"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444419-getaliassize
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] get_alias_size(alias_ : S) -> Int64 {
   let alias_ = alias_.as_cftype()
   objc2_cfp_get_alias_size(alias_)
@@ -47698,9 +48357,10 @@ pub fn[S : @Objc2Runtime.IsCFType] get_alias_size(alias_ : S) -> Int64 {
 extern "C" fn objc2_ffi_get_alias_user_type(alias_ : CFType) -> Int32 = "objc2_GetAliasUserType"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444311-getaliasusertype
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] get_alias_user_type(
   alias_ : S,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -47717,9 +48377,10 @@ extern "C" fn objc2_ffi_set_alias_user_type(
 ) -> Unit = "objc2_SetAliasUserType"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444428-setaliasusertype
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Objc2Runtime.IsCFType] set_alias_user_type(
   alias_ : S,
   user_type : UInt32,
@@ -47730,10 +48391,11 @@ pub fn[S : @Objc2Runtime.IsCFType] set_alias_user_type(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444380-getaliassizefromptr
 #borrow(alias_)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn get_alias_size_from_ptr(alias_ : @Objc2Runtime.Ptr) -> Int64 = "objc2_GetAliasSizeFromPtr"
 
 ///|
@@ -47743,9 +48405,10 @@ extern "C" fn objc2_ffi_get_alias_user_type_from_ptr(
 ) -> Int32 = "objc2_GetAliasUserTypeFromPtr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444345-getaliasusertypefromptr
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_alias_user_type_from_ptr(
   alias_ : @Objc2Runtime.Ptr,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -47763,9 +48426,10 @@ extern "C" fn objc2_ffi_set_alias_user_type_with_ptr(
 ) -> Unit = "objc2_SetAliasUserTypeWithPtr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444309-setaliasusertypewithptr
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn set_alias_user_type_with_ptr(
   alias_ : @Objc2Runtime.Ptr,
   user_type : UInt32,
@@ -47936,9 +48600,10 @@ extern "C" fn objc2_ffi_locale_operation_count_locales(
 ) -> Int32 = "objc2_LocaleOperationCountLocales"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580264-localeoperationcountlocales
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn locale_operation_count_locales_status(
   op_class : UInt32,
   locale_count : Ref[UInt64],
@@ -47955,11 +48620,12 @@ pub fn locale_operation_count_locales_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580264-localeoperationcountlocales
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `locale_operation_count_locales_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn locale_operation_count_locales(
   op_class : UInt32,
   locale_count : Ref[UInt64],
@@ -47983,9 +48649,10 @@ extern "C" fn objc2_ffi_locale_operation_get_locales(
 ) -> Int32 = "objc2_LocaleOperationGetLocales"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580279-localeoperationgetlocales
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn locale_operation_get_locales_status(
   op_class : UInt32,
   max_locale_count : UInt64,
@@ -48010,11 +48677,12 @@ pub fn locale_operation_get_locales_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580279-localeoperationgetlocales
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `locale_operation_get_locales_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn locale_operation_get_locales(
   op_class : UInt32,
   max_locale_count : UInt64,
@@ -48045,9 +48713,10 @@ extern "C" fn objc2_ffi_locale_get_name(
 ) -> Int32 = "objc2_LocaleGetName"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580248-localegetname
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn locale_get_name_status(
   locale : Locale,
   op_variant : UInt32,
@@ -48072,11 +48741,12 @@ pub fn locale_get_name_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580248-localegetname
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `locale_get_name_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn locale_get_name(
   locale : Locale,
   op_variant : UInt32,
@@ -48106,9 +48776,10 @@ extern "C" fn objc2_ffi_locale_count_names(
 ) -> Int32 = "objc2_LocaleCountNames"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580255-localecountnames
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn locale_count_names_status(
   locale : Locale,
   op_variant : UInt32,
@@ -48127,11 +48798,12 @@ pub fn locale_count_names_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580255-localecountnames
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `locale_count_names_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn locale_count_names(
   locale : Locale,
   op_variant : UInt32,
@@ -48158,7 +48830,7 @@ extern "C" fn objc2_ffi_locale_get_ind_name(
 ) -> Locale = "objc2_LocaleGetIndName"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580265-localegetindname
 fn objc2_st_locale_get_ind_name(
@@ -48204,11 +48876,12 @@ pub fn locale_get_ind_name_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580265-localegetindname
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `locale_get_ind_name_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn locale_get_ind_name(
   locale : Locale,
   op_variant : UInt32,
@@ -48405,9 +49078,10 @@ extern "C" fn objc2_ffi_debug_assert(
 ) -> Unit = "objc2_DebugAssert"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517794-debugassert
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn debug_assert(
   component_signature : UInt32,
   options : UInt32,
@@ -48435,9 +49109,10 @@ pub fn debug_assert(
 extern "C" fn objc2_ffi_task_level() -> Int32 = "objc2_TaskLevel"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517734-tasklevel
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn task_level() -> UInt32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("task_level", b"TaskLevel")
   objc2_ffi_task_level().reinterpret_as_uint()
@@ -48452,9 +49127,10 @@ extern "C" fn objc2_ffi_new_debug_component(
 ) -> Int32 = "objc2_NewDebugComponent"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517721-newdebugcomponent
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn new_debug_component_status(
   component_signature : UInt32,
   component_name : Bytes,
@@ -48471,11 +49147,12 @@ pub fn new_debug_component_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517721-newdebugcomponent
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `new_debug_component_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn new_debug_component(
   component_signature : UInt32,
   component_name : Bytes,
@@ -48499,9 +49176,10 @@ extern "C" fn objc2_ffi_new_debug_option(
 ) -> Int32 = "objc2_NewDebugOption"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517718-newdebugoption
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn new_debug_option_status(
   component_signature : UInt32,
   option_selector_num : Int32,
@@ -48516,11 +49194,12 @@ pub fn new_debug_option_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517718-newdebugoption
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `new_debug_option_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn new_debug_option(
   component_signature : UInt32,
   option_selector_num : Int32,
@@ -48541,9 +49220,10 @@ extern "C" fn objc2_ffi_dispose_debug_component(
 ) -> Int32 = "objc2_DisposeDebugComponent"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517752-disposedebugcomponent
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn dispose_debug_component_status(
   component_signature : UInt32,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -48554,11 +49234,12 @@ pub fn dispose_debug_component_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517752-disposedebugcomponent
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `dispose_debug_component_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn dispose_debug_component(component_signature : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "dispose_debug_component", b"DisposeDebugComponent",
@@ -48578,9 +49259,10 @@ extern "C" fn objc2_ffi_get_debug_component_info(
 ) -> Int32 = "objc2_GetDebugComponentInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517776-getdebugcomponentinfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_debug_component_info_status(
   item_index : UInt32,
   component_signature : Bytes,
@@ -48597,11 +49279,12 @@ pub fn get_debug_component_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517776-getdebugcomponentinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `get_debug_component_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_debug_component_info(
   item_index : UInt32,
   component_signature : Bytes,
@@ -48628,9 +49311,10 @@ extern "C" fn objc2_ffi_get_debug_option_info(
 ) -> Int32 = "objc2_GetDebugOptionInfo"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517775-getdebugoptioninfo
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_debug_option_info_status(
   item_index : UInt32,
   component_signature : UInt32,
@@ -48656,11 +49340,12 @@ pub fn get_debug_option_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517775-getdebugoptioninfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `get_debug_option_info_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_debug_option_info(
   item_index : UInt32,
   component_signature : UInt32,
@@ -48683,9 +49368,10 @@ extern "C" fn objc2_ffi_set_debug_option_value(
 ) -> Int32 = "objc2_SetDebugOptionValue"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517709-setdebugoptionvalue
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn set_debug_option_value_status(
   component_signature : UInt32,
   option_selector_num : Int32,
@@ -48702,11 +49388,12 @@ pub fn set_debug_option_value_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517709-setdebugoptionvalue
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `set_debug_option_value_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn set_debug_option_value(
   component_signature : UInt32,
   option_selector_num : Int32,
@@ -48722,10 +49409,11 @@ pub fn set_debug_option_value(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517758-installdebugassertoutputhandler
 #borrow(handler)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn install_debug_assert_output_handler(
   handler : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_InstallDebugAssertOutputHandler"
@@ -48797,37 +49485,41 @@ extern "C" fn objc2_guarded_get_mac_os_status_comment_string(
 ) -> Bytes = "objc2_GetMacOSStatusCommentString"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517764-newdebugcomponentcallbackupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_debug_component_callback_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewDebugComponentCallbackUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517735-newdebugassertoutputhandlerupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_debug_assert_output_handler_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewDebugAssertOutputHandlerUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517724-disposedebugcomponentcallbackupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_debug_component_callback_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeDebugComponentCallbackUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517746-disposedebugassertoutputhandleru
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_debug_assert_output_handler_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeDebugAssertOutputHandlerUPP"
@@ -48842,9 +49534,10 @@ extern "C" fn objc2_ffi_invoke_debug_component_callback_upp(
 ) -> Unit = "objc2_InvokeDebugComponentCallbackUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517770-invokedebugcomponentcallbackupp
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn invoke_debug_component_callback_upp(
   option_selector_num : Int32,
   command : UInt32,
@@ -48880,9 +49573,10 @@ extern "C" fn objc2_ffi_invoke_debug_assert_output_handler_upp(
 ) -> Unit = "objc2_InvokeDebugAssertOutputHandlerUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1517712-invokedebugassertoutputhandlerup
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn invoke_debug_assert_output_handler_upp(
   component_signature : UInt32,
   options : UInt32,
@@ -48913,31 +49607,35 @@ pub fn invoke_debug_assert_output_handler_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585947-plstrcmp
 #borrow(str1, str2)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrcmp(str1 : Bytes, str2 : Bytes) -> Int32 = "objc2_PLstrcmp"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585951-plstrncmp
 #borrow(str1, str2)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrncmp(str1 : Bytes, str2 : Bytes, num : Int32) -> Int32 = "objc2_PLstrncmp"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585940-plstrcpy
 #borrow(dest, source)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrcpy(dest : Bytes, source : Bytes) -> @Objc2Runtime.Ptr = "objc2_PLstrcpy"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585946-plstrncpy
 #borrow(dest, source)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrncpy(
   dest : Bytes,
   source : Bytes,
@@ -48945,17 +49643,19 @@ pub extern "C" fn p_lstrncpy(
 ) -> @Objc2Runtime.Ptr = "objc2_PLstrncpy"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585941-plstrcat
 #borrow(str, append)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrcat(str : Bytes, append : Bytes) -> @Objc2Runtime.Ptr = "objc2_PLstrcat"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585949-plstrncat
 #borrow(str1, append)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrncat(
   str1 : Bytes,
   append : Bytes,
@@ -48963,58 +49663,65 @@ pub extern "C" fn p_lstrncat(
 ) -> @Objc2Runtime.Ptr = "objc2_PLstrncat"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585945-plstrchr
 #borrow(str1)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrchr(str1 : Bytes, ch1 : Int32) -> @Objc2Runtime.Ptr = "objc2_PLstrchr"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585943-plstrrchr
 #borrow(str1)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrrchr(str1 : Bytes, ch1 : Int32) -> @Objc2Runtime.Ptr = "objc2_PLstrrchr"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585948-plstrpbrk
 #borrow(str1, char_set)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrpbrk(
   str1 : Bytes,
   char_set : Bytes,
 ) -> @Objc2Runtime.Ptr = "objc2_PLstrpbrk"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585950-plstrspn
 #borrow(str1, char_set)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrspn(str1 : Bytes, char_set : Bytes) -> Int32 = "objc2_PLstrspn"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585942-plstrstr
 #borrow(str1, search_str)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrstr(
   str1 : Bytes,
   search_str : Bytes,
 ) -> @Objc2Runtime.Ptr = "objc2_PLstrstr"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585944-plstrlen
 #borrow(str)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lstrlen(str : Bytes) -> Int32 = "objc2_PLstrlen"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1585952-plpos
 #borrow(str1, search_str)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn p_lpos(str1 : Bytes, search_str : Bytes) -> Int32 = "objc2_PLpos"
 
 ///|
@@ -49026,9 +49733,10 @@ extern "C" fn objc2_ffi_compare_and_swap(
 ) -> Bool = "objc2_CompareAndSwap"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490575-compareandswap
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn compare_and_swap(
   old_value : UInt32,
   new_value : UInt32,
@@ -49049,9 +49757,10 @@ pub fn compare_and_swap(
 extern "C" fn objc2_ffi_test_and_clear(bit : Int32, address : Bytes) -> Bool = "objc2_TestAndClear"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490573-testandclear
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn test_and_clear(
   bit : UInt32,
   address : Bytes,
@@ -49065,9 +49774,10 @@ pub fn test_and_clear(
 extern "C" fn objc2_ffi_test_and_set(bit : Int32, address : Bytes) -> Bool = "objc2_TestAndSet"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490582-testandset
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn test_and_set(
   bit : UInt32,
   address : Bytes,
@@ -49077,24 +49787,27 @@ pub fn test_and_set(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490585-incrementatomic8
 #borrow(address)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn increment_atomic8(address : Bytes) -> Int32 = "objc2_IncrementAtomic8"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490570-decrementatomic8
 #borrow(address)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn decrement_atomic8(address : Bytes) -> Int32 = "objc2_DecrementAtomic8"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490594-addatomic8
 #borrow(address)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn add_atomic8(amount : Int32, address : Bytes) -> Int32 = "objc2_AddAtomic8"
 
 ///|
@@ -49102,9 +49815,10 @@ pub extern "C" fn add_atomic8(amount : Int32, address : Bytes) -> Int32 = "objc2
 extern "C" fn objc2_ffi_bit_and_atomic8(mask : Int32, address : Bytes) -> Int32 = "objc2_BitAndAtomic8"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490584-bitandatomic8
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn bit_and_atomic8(
   mask : UInt32,
   address : Bytes,
@@ -49118,9 +49832,10 @@ pub fn bit_and_atomic8(
 extern "C" fn objc2_ffi_bit_or_atomic8(mask : Int32, address : Bytes) -> Int32 = "objc2_BitOrAtomic8"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490581-bitoratomic8
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn bit_or_atomic8(
   mask : UInt32,
   address : Bytes,
@@ -49134,9 +49849,10 @@ pub fn bit_or_atomic8(
 extern "C" fn objc2_ffi_bit_xor_atomic8(mask : Int32, address : Bytes) -> Int32 = "objc2_BitXorAtomic8"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490577-bitxoratomic8
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn bit_xor_atomic8(
   mask : UInt32,
   address : Bytes,
@@ -49150,9 +49866,10 @@ pub fn bit_xor_atomic8(
 extern "C" fn objc2_ffi_increment_atomic16(address : Bytes) -> Int32 = "objc2_IncrementAtomic16"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490600-incrementatomic16
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn increment_atomic16(
   address : Ref[Int32],
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -49167,9 +49884,10 @@ pub fn increment_atomic16(
 extern "C" fn objc2_ffi_decrement_atomic16(address : Bytes) -> Int32 = "objc2_DecrementAtomic16"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490579-decrementatomic16
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn decrement_atomic16(
   address : Ref[Int32],
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -49184,9 +49902,10 @@ pub fn decrement_atomic16(
 extern "C" fn objc2_ffi_add_atomic16(amount : Int32, address : Bytes) -> Int32 = "objc2_AddAtomic16"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490589-addatomic16
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_atomic16(
   amount : Int32,
   address : Ref[Int32],
@@ -49205,9 +49924,10 @@ extern "C" fn objc2_ffi_bit_and_atomic16(
 ) -> Int32 = "objc2_BitAndAtomic16"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490599-bitandatomic16
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn bit_and_atomic16(
   mask : UInt32,
   address : Ref[UInt16],
@@ -49223,9 +49943,10 @@ pub fn bit_and_atomic16(
 extern "C" fn objc2_ffi_bit_or_atomic16(mask : Int32, address : Bytes) -> Int32 = "objc2_BitOrAtomic16"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490587-bitoratomic16
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn bit_or_atomic16(
   mask : UInt32,
   address : Ref[UInt16],
@@ -49244,9 +49965,10 @@ extern "C" fn objc2_ffi_bit_xor_atomic16(
 ) -> Int32 = "objc2_BitXorAtomic16"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490572-bitxoratomic16
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn bit_xor_atomic16(
   mask : UInt32,
   address : Ref[UInt16],
@@ -49262,9 +49984,10 @@ pub fn bit_xor_atomic16(
 extern "C" fn objc2_ffi_increment_atomic(address : Bytes) -> Int32 = "objc2_IncrementAtomic"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490602-incrementatomic
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn increment_atomic(
   address : Ref[Int32],
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -49279,9 +50002,10 @@ pub fn increment_atomic(
 extern "C" fn objc2_ffi_decrement_atomic(address : Bytes) -> Int32 = "objc2_DecrementAtomic"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490603-decrementatomic
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn decrement_atomic(
   address : Ref[Int32],
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -49296,9 +50020,10 @@ pub fn decrement_atomic(
 extern "C" fn objc2_ffi_add_atomic(amount : Int32, address : Bytes) -> Int32 = "objc2_AddAtomic"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490591-addatomic
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_atomic(
   amount : Int32,
   address : Ref[Int32],
@@ -49314,9 +50039,10 @@ pub fn add_atomic(
 extern "C" fn objc2_ffi_bit_and_atomic(mask : Int32, address : Bytes) -> Int32 = "objc2_BitAndAtomic"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490596-bitandatomic
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn bit_and_atomic(
   mask : UInt32,
   address : Ref[UInt32],
@@ -49332,9 +50058,10 @@ pub fn bit_and_atomic(
 extern "C" fn objc2_ffi_bit_or_atomic(mask : Int32, address : Bytes) -> Int32 = "objc2_BitOrAtomic"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490597-bitoratomic
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn bit_or_atomic(
   mask : UInt32,
   address : Ref[UInt32],
@@ -49350,9 +50077,10 @@ pub fn bit_or_atomic(
 extern "C" fn objc2_ffi_bit_xor_atomic(mask : Int32, address : Bytes) -> Int32 = "objc2_BitXorAtomic"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1490592-bitxoratomic
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn bit_xor_atomic(
   mask : UInt32,
   address : Ref[UInt32],
@@ -49364,28 +50092,31 @@ pub fn bit_xor_atomic(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1500655-newexceptionhandlerupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn new_exception_handler_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewExceptionHandlerUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1500674-disposeexceptionhandlerupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn dispose_exception_handler_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeExceptionHandlerUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1500606-invokeexceptionhandlerupp
 #borrow(the_exception, user_upp)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn invoke_exception_handler_upp_status(
   the_exception : @Objc2Runtime.Ptr,
   user_upp : @Objc2Runtime.Ptr,
@@ -49417,10 +50148,11 @@ pub fn invoke_exception_handler_upp(
 ///   CarbonLib:        in CarbonLib 1.1 and later
 ///   Non-Carbon CFM:   in InterfaceLib 7.1 and later
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer support.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1500730-installexceptionhandler
 #borrow(the_handler)
+#deprecated("Apple SDK: macOS 10.8. No longer support.")
 pub extern "C" fn install_exception_handler(
   the_handler : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_InstallExceptionHandler"
@@ -49429,9 +50161,10 @@ pub extern "C" fn install_exception_handler(
 extern "C" fn objc2_pack_up_time() -> Int32 = "objc2_UpTime_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501237-uptime
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn up_time() -> (UInt32, UInt32) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("up_time", b"UpTime")
   let objc2_v0 = objc2_pack_up_time()
@@ -49448,9 +50181,10 @@ extern "C" fn objc2_pack_absolute_to_nanoseconds(
 ) -> Int32 = "objc2_AbsoluteToNanoseconds_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501246-absolutetonanoseconds
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn absolute_to_nanoseconds(
   absolute_time : (UInt32, UInt32),
 ) -> (UInt32, UInt32) raise @Objc2Runtime.CocoaError {
@@ -49474,9 +50208,10 @@ extern "C" fn objc2_ffi_absolute_to_duration(
 ) -> Int32 = "objc2_AbsoluteToDuration"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501266-absolutetoduration
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn absolute_to_duration(
   absolute_time : (UInt32, UInt32),
 ) -> Duration raise @Objc2Runtime.CocoaError {
@@ -49497,9 +50232,10 @@ extern "C" fn objc2_pack_nanoseconds_to_absolute(
 ) -> Int32 = "objc2_NanosecondsToAbsolute_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501255-nanosecondstoabsolute
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn nanoseconds_to_absolute(
   nanoseconds : (UInt32, UInt32),
 ) -> (UInt32, UInt32) raise @Objc2Runtime.CocoaError {
@@ -49520,9 +50256,10 @@ pub fn nanoseconds_to_absolute(
 extern "C" fn objc2_pack_duration_to_absolute(duration : Int32) -> Int32 = "objc2_DurationToAbsolute_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501247-durationtoabsolute
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn duration_to_absolute(
   duration : Duration,
 ) -> (UInt32, UInt32) raise @Objc2Runtime.CocoaError {
@@ -49545,9 +50282,10 @@ extern "C" fn objc2_pack_add_absolute_to_absolute(
 ) -> Int32 = "objc2_AddAbsoluteToAbsolute_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501267-addabsolutetoabsolute
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_absolute_to_absolute(
   absolute_time1 : (UInt32, UInt32),
   absolute_time2 : (UInt32, UInt32),
@@ -49576,9 +50314,10 @@ extern "C" fn objc2_pack_sub_absolute_from_absolute(
 ) -> Int32 = "objc2_SubAbsoluteFromAbsolute_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501265-subabsolutefromabsolute
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn sub_absolute_from_absolute(
   left_absolute_time : (UInt32, UInt32),
   right_absolute_time : (UInt32, UInt32),
@@ -49607,9 +50346,10 @@ extern "C" fn objc2_pack_add_nanoseconds_to_absolute(
 ) -> Int32 = "objc2_AddNanosecondsToAbsolute_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501264-addnanosecondstoabsolute
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_nanoseconds_to_absolute(
   nanoseconds : (UInt32, UInt32),
   absolute_time : (UInt32, UInt32),
@@ -49637,9 +50377,10 @@ extern "C" fn objc2_pack_add_duration_to_absolute(
 ) -> Int32 = "objc2_AddDurationToAbsolute_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501249-adddurationtoabsolute
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_duration_to_absolute(
   duration : Duration,
   absolute_time : (UInt32, UInt32),
@@ -49667,9 +50408,10 @@ extern "C" fn objc2_pack_sub_nanoseconds_from_absolute(
 ) -> Int32 = "objc2_SubNanosecondsFromAbsolute_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501240-subnanosecondsfromabsolute
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn sub_nanoseconds_from_absolute(
   nanoseconds : (UInt32, UInt32),
   absolute_time : (UInt32, UInt32),
@@ -49697,9 +50439,10 @@ extern "C" fn objc2_pack_sub_duration_from_absolute(
 ) -> Int32 = "objc2_SubDurationFromAbsolute_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501261-subdurationfromabsolute
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn sub_duration_from_absolute(
   duration : Duration,
   absolute_time : (UInt32, UInt32),
@@ -49727,9 +50470,10 @@ extern "C" fn objc2_pack_absolute_delta_to_nanoseconds(
 ) -> Int32 = "objc2_AbsoluteDeltaToNanoseconds_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501268-absolutedeltatonanoseconds
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn absolute_delta_to_nanoseconds(
   left_absolute_time : (UInt32, UInt32),
   right_absolute_time : (UInt32, UInt32),
@@ -49758,9 +50502,10 @@ extern "C" fn objc2_ffi_absolute_delta_to_duration(
 ) -> Int32 = "objc2_AbsoluteDeltaToDuration"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501245-absolutedeltatoduration
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn absolute_delta_to_duration(
   left_absolute_time : (UInt32, UInt32),
   right_absolute_time : (UInt32, UInt32),
@@ -49783,9 +50528,10 @@ pub fn absolute_delta_to_duration(
 extern "C" fn objc2_pack_duration_to_nanoseconds(the_duration : Int32) -> Int32 = "objc2_DurationToNanoseconds_pack"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501254-durationtonanoseconds
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn duration_to_nanoseconds(
   the_duration : Duration,
 ) -> (UInt32, UInt32) raise @Objc2Runtime.CocoaError {
@@ -49808,9 +50554,10 @@ extern "C" fn objc2_ffi_nanoseconds_to_duration(
 ) -> Int32 = "objc2_NanosecondsToDuration"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1501257-nanosecondstoduration
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn nanoseconds_to_duration(
   the_nanoseconds : (UInt32, UInt32),
 ) -> Duration raise @Objc2Runtime.CocoaError {
@@ -49827,17 +50574,19 @@ pub fn nanoseconds_to_duration(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1579613-numtostring
 #borrow(the_string)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn numtostring(the_num : Int64, the_string : Bytes) -> Unit = "objc2_numtostring"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1588638-munger
 #borrow(h, ptr1, ptr2)
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn munger(
   h : @Objc2Runtime.Ptr,
   offset : Int64,
@@ -49848,54 +50597,62 @@ pub extern "C" fn munger(
 ) -> Int64 = "objc2_Munger"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1494606-bittst
 #borrow(byte_ptr)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn bit_tst(byte_ptr : Bytes, bit_num : Int64) -> Bool = "objc2_BitTst"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1494618-bitset
 #borrow(byte_ptr)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn bit_set(byte_ptr : Bytes, bit_num : Int64) -> Unit = "objc2_BitSet"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1494616-bitclr
 #borrow(byte_ptr)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn bit_clr(byte_ptr : Bytes, bit_num : Int64) -> Unit = "objc2_BitClr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1494613-bitand
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn bit_and(value1 : Int64, value2 : Int64) -> Int64 = "objc2_BitAnd"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1494619-bitor
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn bit_or(value1 : Int64, value2 : Int64) -> Int64 = "objc2_BitOr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1494620-bitxor
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn bit_xor(value1 : Int64, value2 : Int64) -> Int64 = "objc2_BitXor"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1494611-bitnot
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn bit_not(value : Int64) -> Int64 = "objc2_BitNot"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1494615-bitshift
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn bit_shift(value : Int64, count : Int32) -> Int64 = "objc2_BitShift"
 
 ///|
@@ -50543,7 +51300,7 @@ extern "C" fn objc2_ffi_uc_create_text_break_locator(
 ) -> TextBreakLocator = "objc2_UCCreateTextBreakLocator"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1390362-uccreatetextbreaklocator
 fn objc2_st_uc_create_text_break_locator(
@@ -50575,11 +51332,12 @@ pub fn uc_create_text_break_locator_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1390362-uccreatetextbreaklocator
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `uc_create_text_break_locator_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn uc_create_text_break_locator(
   locale : Locale,
   op_variant : UInt32,
@@ -50608,9 +51366,10 @@ extern "C" fn objc2_ffi_uc_find_text_break(
 ) -> Int32 = "objc2_UCFindTextBreak"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1390429-ucfindtextbreak
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn uc_find_text_break_status(
   break_ref : TextBreakLocator,
   break_type : UInt32,
@@ -50635,11 +51394,12 @@ pub fn uc_find_text_break_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1390429-ucfindtextbreak
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `uc_find_text_break_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn uc_find_text_break(
   break_ref : TextBreakLocator,
   break_type : UInt32,
@@ -50659,7 +51419,7 @@ pub fn uc_find_text_break(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1390419-ucdisposetextbreaklocator
 extern "C" fn objc2_st_uc_dispose_text_break_locator() -> TextBreakLocator = "objc2_UCDisposeTextBreakLocator"
@@ -50675,11 +51435,12 @@ pub fn uc_dispose_text_break_locator_status() -> (Int32, TextBreakLocator) raise
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1390419-ucdisposetextbreaklocator
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `uc_dispose_text_break_locator_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn uc_dispose_text_break_locator() -> TextBreakLocator raise {
   @Objc2Runtime.require_symbol(
     "uc_dispose_text_break_locator", b"UCDisposeTextBreakLocator",
@@ -51040,15 +51801,17 @@ pub fn[S : @CoreFoundation.AsCFString] uc_type_select_walk_list(
 ///                 This is SANE's annuity function.                            *
 ///                                                                             *
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492661-compound
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn compound(rate : Double, periods : Double) -> Double = "objc2_compound"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492633-annuity
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn annuity(rate : Double, periods : Double) -> Double = "objc2_annuity"
 
 ///|
@@ -51064,9 +51827,10 @@ extern "C" fn objc2_ffi_randomx(x : Bytes) -> Double = "objc2_randomx"
 ///                             (7^5*x)mod(2^31-1)                              *
 ///                                                                             *
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492636-randomx
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn randomx(x : Ref[Double]) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("randomx", b"randomx")
   let objc2_x_buf = @Objc2Runtime.ref_f64_buf(x)
@@ -51075,16 +51839,18 @@ pub fn randomx(x : Ref[Double]) -> Double raise @Objc2Runtime.CocoaError {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492646-relation
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn relation(x : Double, y : Double) -> Int32 = "objc2_relation"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492649-num2dec
 #borrow(d)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn num2dec(
   f_f0 : Int32,
   f_f1 : Int32,
@@ -51094,17 +51860,19 @@ pub extern "C" fn num2dec(
 ) -> Unit = "objc2_num2dec"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492667-dec2num
 #borrow(d)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dec2num(d : @Objc2Runtime.Ptr) -> Double = "objc2_dec2num"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492629-dec2str
 #borrow(d, s)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dec2str(
   f_f0 : Int32,
   f_f1 : Int32,
@@ -51123,9 +51891,10 @@ extern "C" fn objc2_ffi_str2dec(
 ) -> Unit = "objc2_str2dec"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492635-str2dec
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn str2dec(
   s : String,
   ix : Ref[Int32],
@@ -51141,30 +51910,34 @@ pub fn str2dec(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492641-dec2f
 #borrow(d)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dec2f(d : @Objc2Runtime.Ptr) -> Double = "objc2_dec2f"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492647-dec2s
 #borrow(d)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dec2s(d : @Objc2Runtime.Ptr) -> Int32 = "objc2_dec2s"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492660-dec2l
 #borrow(d)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dec2l(d : @Objc2Runtime.Ptr) -> Int64 = "objc2_dec2l"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492658-x80tod
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn x80tod(
   x80_f0 : Int32,
   x80_f1 : Int32,
@@ -51182,9 +51955,10 @@ extern "C" fn objc2_ffi_dtox80(
 ) -> Unit = "objc2_dtox80"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1492664-dtox80
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn dtox80(
   x : ArrayView[Double],
 ) -> (Int32, UInt16, UInt16, UInt16, UInt16) raise @Objc2Runtime.CocoaError {
@@ -54138,136 +54912,151 @@ pub fn reset_unicode_to_text_run_info(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574224-newthreadentryupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn new_thread_entry_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewThreadEntryUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574293-newthreadschedulerupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn new_thread_scheduler_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewThreadSchedulerUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574243-newthreadswitchupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn new_thread_switch_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewThreadSwitchUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574221-newthreadterminationupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn new_thread_termination_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewThreadTerminationUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574208-newdebuggernewthreadupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn new_debugger_new_thread_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewDebuggerNewThreadUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574285-newdebuggerdisposethreadupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn new_debugger_dispose_thread_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewDebuggerDisposeThreadUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574284-newdebuggerthreadschedulerupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn new_debugger_thread_scheduler_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewDebuggerThreadSchedulerUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574275-disposethreadentryupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn dispose_thread_entry_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeThreadEntryUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574280-disposethreadschedulerupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn dispose_thread_scheduler_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeThreadSchedulerUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574264-disposethreadswitchupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn dispose_thread_switch_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeThreadSwitchUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574233-disposethreadterminationupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn dispose_thread_termination_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeThreadTerminationUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574218-disposedebuggernewthreadupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn dispose_debugger_new_thread_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeDebuggerNewThreadUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574277-disposedebuggerdisposethreadupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn dispose_debugger_dispose_thread_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeDebuggerDisposeThreadUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574286-disposedebuggerthreadschedulerup
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn dispose_debugger_thread_scheduler_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeDebuggerThreadSchedulerUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574226-invokethreadentryupp
 #borrow(thread_param, user_upp)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn invoke_thread_entry_upp(
   thread_param : @Objc2Runtime.Ptr,
   user_upp : @Objc2Runtime.Ptr,
@@ -54281,9 +55070,10 @@ extern "C" fn objc2_ffi_invoke_thread_scheduler_upp(
 ) -> Int64 = "objc2_InvokeThreadSchedulerUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574302-invokethreadschedulerupp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn invoke_thread_scheduler_upp(
   scheduler_info : @Objc2Runtime.Ptr,
   user_upp : @Objc2Runtime.Ptr,
@@ -54303,9 +55093,10 @@ extern "C" fn objc2_ffi_invoke_thread_switch_upp(
 ) -> Unit = "objc2_InvokeThreadSwitchUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574281-invokethreadswitchupp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn invoke_thread_switch_upp(
   thread_being_switched : UInt64,
   switch_proc_param : @Objc2Runtime.Ptr,
@@ -54330,9 +55121,10 @@ extern "C" fn objc2_ffi_invoke_thread_termination_upp(
 ) -> Unit = "objc2_InvokeThreadTerminationUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574290-invokethreadterminationupp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn invoke_thread_termination_upp(
   thread_terminated : UInt64,
   termination_proc_param : @Objc2Runtime.Ptr,
@@ -54356,9 +55148,10 @@ extern "C" fn objc2_ffi_invoke_debugger_new_thread_upp(
 ) -> Unit = "objc2_InvokeDebuggerNewThreadUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574207-invokedebuggernewthreadupp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn invoke_debugger_new_thread_upp(
   thread_created : UInt64,
   user_upp : @Objc2Runtime.Ptr,
@@ -54380,9 +55173,10 @@ extern "C" fn objc2_ffi_invoke_debugger_dispose_thread_upp(
 ) -> Unit = "objc2_InvokeDebuggerDisposeThreadUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574308-invokedebuggerdisposethreadupp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn invoke_debugger_dispose_thread_upp(
   thread_deleted : UInt64,
   user_upp : @Objc2Runtime.Ptr,
@@ -54404,9 +55198,10 @@ extern "C" fn objc2_ffi_invoke_debugger_thread_scheduler_upp(
 ) -> Int64 = "objc2_InvokeDebuggerThreadSchedulerUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574211-invokedebuggerthreadschedulerupp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn invoke_debugger_thread_scheduler_upp(
   scheduler_info : @Objc2Runtime.Ptr,
   user_upp : @Objc2Runtime.Ptr,
@@ -54429,7 +55224,7 @@ extern "C" fn objc2_ffi_new_thread(
 ) -> @Objc2Runtime.Ptr = "objc2_NewThread"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574248-newthread
 fn objc2_st_new_thread(
@@ -54470,11 +55265,12 @@ pub fn new_thread_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574248-newthread
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `new_thread_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn new_thread(
   thread_style : UInt32,
   thread_entry : @Objc2Runtime.Ptr,
@@ -54492,10 +55288,11 @@ pub fn new_thread(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574195-setthreadscheduler
 #borrow(thread_scheduler)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn set_thread_scheduler_status(
   thread_scheduler : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_SetThreadScheduler"
@@ -54520,9 +55317,10 @@ extern "C" fn objc2_ffi_set_thread_switcher(
 ) -> Int32 = "objc2_SetThreadSwitcher"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574270-setthreadswitcher
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn set_thread_switcher_status(
   thread : UInt64,
   thread_switcher : @Objc2Runtime.Ptr,
@@ -54541,11 +55339,12 @@ pub fn set_thread_switcher_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574270-setthreadswitcher
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_thread_switcher_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn set_thread_switcher(
   thread : UInt64,
   thread_switcher : @Objc2Runtime.Ptr,
@@ -54570,9 +55369,10 @@ extern "C" fn objc2_ffi_set_thread_terminator(
 ) -> Int32 = "objc2_SetThreadTerminator"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574205-setthreadterminator
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn set_thread_terminator_status(
   thread : UInt64,
   thread_terminator : @Objc2Runtime.Ptr,
@@ -54589,11 +55389,12 @@ pub fn set_thread_terminator_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574205-setthreadterminator
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_thread_terminator_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn set_thread_terminator(
   thread : UInt64,
   thread_terminator : @Objc2Runtime.Ptr,
@@ -54609,10 +55410,11 @@ pub fn set_thread_terminator(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574202-setdebuggernotificationprocs
 #borrow(notify_new_thread, notify_dispose_thread, notify_thread_scheduler)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn set_debugger_notification_procs_status(
   notify_new_thread : @Objc2Runtime.Ptr,
   notify_dispose_thread : @Objc2Runtime.Ptr,
@@ -54645,9 +55447,10 @@ extern "C" fn objc2_ffi_create_thread_pool(
 ) -> Int32 = "objc2_CreateThreadPool"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574200-createthreadpool
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn create_thread_pool_status(
   thread_style : UInt32,
   num_to_create : Int32,
@@ -54662,11 +55465,12 @@ pub fn create_thread_pool_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574200-createthreadpool
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `create_thread_pool_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn create_thread_pool(
   thread_style : UInt32,
   num_to_create : Int32,
@@ -54687,9 +55491,10 @@ extern "C" fn objc2_ffi_get_default_thread_stack_size(
 ) -> Int32 = "objc2_GetDefaultThreadStackSize"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574231-getdefaultthreadstacksize
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn get_default_thread_stack_size_status(
   thread_style : UInt32,
   stack_size : Ref[Int64],
@@ -54706,11 +55511,12 @@ pub fn get_default_thread_stack_size_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574231-getdefaultthreadstacksize
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_default_thread_stack_size_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn get_default_thread_stack_size(
   thread_style : UInt32,
   stack_size : Ref[Int64],
@@ -54732,9 +55538,10 @@ extern "C" fn objc2_ffi_thread_current_stack_space(
 ) -> Int32 = "objc2_ThreadCurrentStackSpace"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574269-threadcurrentstackspace
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn thread_current_stack_space_status(
   thread : UInt64,
   free_stack : Ref[UInt64],
@@ -54751,11 +55558,12 @@ pub fn thread_current_stack_space_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574269-threadcurrentstackspace
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `thread_current_stack_space_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn thread_current_stack_space(
   thread : UInt64,
   free_stack : Ref[UInt64],
@@ -54778,9 +55586,10 @@ extern "C" fn objc2_ffi_dispose_thread(
 ) -> Int32 = "objc2_DisposeThread"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574219-disposethread
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn dispose_thread_status(
   thread_to_dump : UInt64,
   thread_result : Bytes,
@@ -54795,11 +55604,12 @@ pub fn dispose_thread_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574219-disposethread
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `dispose_thread_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn dispose_thread(
   thread_to_dump : UInt64,
   thread_result : Bytes,
@@ -54816,9 +55626,10 @@ pub fn dispose_thread(
 extern "C" fn objc2_ffi_yield_to_thread(suggested_thread : Int64) -> Int32 = "objc2_YieldToThread"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574240-yieldtothread
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn yield_to_thread_status(
   suggested_thread : UInt64,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -54827,11 +55638,12 @@ pub fn yield_to_thread_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574240-yieldtothread
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `yield_to_thread_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn yield_to_thread(suggested_thread : UInt64) -> Unit raise {
   @Objc2Runtime.require_symbol("yield_to_thread", b"YieldToThread")
   @Objc2Runtime.check_status(
@@ -54841,17 +55653,19 @@ pub fn yield_to_thread(suggested_thread : UInt64) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574238-yieldtoanythread
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn yield_to_any_thread_status() -> Int32 = "objc2_YieldToAnyThread"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574238-yieldtoanythread
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `yield_to_any_thread_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn yield_to_any_thread() -> Unit raise {
   @Objc2Runtime.require_symbol("yield_to_any_thread", b"YieldToAnyThread")
   @Objc2Runtime.check_status(
@@ -54865,9 +55679,10 @@ pub fn yield_to_any_thread() -> Unit raise {
 extern "C" fn objc2_ffi_get_current_thread(current_thread_id : Bytes) -> Int32 = "objc2_GetCurrentThread"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574216-getcurrentthread
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn get_current_thread_status(
   current_thread_id : Ref[UInt64],
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -54880,11 +55695,12 @@ pub fn get_current_thread_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574216-getcurrentthread
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_current_thread_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn get_current_thread(current_thread_id : Ref[UInt64]) -> Unit raise {
   @Objc2Runtime.require_symbol("get_current_thread", b"GetCurrentThread")
   @Objc2Runtime.check_status(
@@ -54901,9 +55717,10 @@ extern "C" fn objc2_ffi_get_thread_state(
 ) -> Int32 = "objc2_GetThreadState"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574250-getthreadstate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn get_thread_state_status(
   thread_to_get : UInt64,
   thread_state : Ref[UInt16],
@@ -54918,11 +55735,12 @@ pub fn get_thread_state_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574250-getthreadstate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_thread_state_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn get_thread_state(
   thread_to_get : UInt64,
   thread_state : Ref[UInt16],
@@ -54942,9 +55760,10 @@ extern "C" fn objc2_ffi_set_thread_state(
 ) -> Int32 = "objc2_SetThreadState"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574212-setthreadstate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn set_thread_state_status(
   thread_to_set : UInt64,
   new_state : UInt16,
@@ -54959,11 +55778,12 @@ pub fn set_thread_state_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574212-setthreadstate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_thread_state_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn set_thread_state(
   thread_to_set : UInt64,
   new_state : UInt16,
@@ -54984,9 +55804,10 @@ extern "C" fn objc2_ffi_set_thread_state_end_critical(
 ) -> Int32 = "objc2_SetThreadStateEndCritical"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574289-setthreadstateendcritical
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn set_thread_state_end_critical_status(
   thread_to_set : UInt64,
   new_state : UInt16,
@@ -55003,11 +55824,12 @@ pub fn set_thread_state_end_critical_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574289-setthreadstateendcritical
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_thread_state_end_critical_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn set_thread_state_end_critical(
   thread_to_set : UInt64,
   new_state : UInt16,
@@ -55025,17 +55847,19 @@ pub fn set_thread_state_end_critical(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574258-threadbegincritical
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn thread_begin_critical_status() -> Int32 = "objc2_ThreadBeginCritical"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574258-threadbegincritical
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `thread_begin_critical_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn thread_begin_critical() -> Unit raise {
   @Objc2Runtime.require_symbol("thread_begin_critical", b"ThreadBeginCritical")
   @Objc2Runtime.check_status(
@@ -55045,17 +55869,19 @@ pub fn thread_begin_critical() -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574230-threadendcritical
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn thread_end_critical_status() -> Int32 = "objc2_ThreadEndCritical"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574230-threadendcritical
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `thread_end_critical_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn thread_end_critical() -> Unit raise {
   @Objc2Runtime.require_symbol("thread_end_critical", b"ThreadEndCritical")
   @Objc2Runtime.check_status(
@@ -55065,7 +55891,7 @@ pub fn thread_end_critical() -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574236-getthreadcurrenttaskref
 extern "C" fn objc2_st_get_thread_current_task_ref() -> ThreadTask = "objc2_GetThreadCurrentTaskRef"
@@ -55081,11 +55907,12 @@ pub fn get_thread_current_task_ref_status() -> (Int32, ThreadTask) raise @Objc2R
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574236-getthreadcurrenttaskref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_thread_current_task_ref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn get_thread_current_task_ref() -> ThreadTask raise {
   @Objc2Runtime.require_symbol(
     "get_thread_current_task_ref", b"GetThreadCurrentTaskRef",
@@ -55104,9 +55931,10 @@ extern "C" fn objc2_ffi_get_thread_state_given_task_ref(
 ) -> Int32 = "objc2_GetThreadStateGivenTaskRef"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574234-getthreadstategiventaskref
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn get_thread_state_given_task_ref_status(
   thread_t_ref : ThreadTask,
   thread_to_get : UInt64,
@@ -55125,11 +55953,12 @@ pub fn get_thread_state_given_task_ref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574234-getthreadstategiventaskref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_thread_state_given_task_ref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn get_thread_state_given_task_ref(
   thread_t_ref : ThreadTask,
   thread_to_get : UInt64,
@@ -55154,9 +55983,10 @@ extern "C" fn objc2_ffi_set_thread_ready_given_task_ref(
 ) -> Int32 = "objc2_SetThreadReadyGivenTaskRef"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574279-setthreadreadygiventaskref
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn set_thread_ready_given_task_ref_status(
   thread_t_ref : ThreadTask,
   thread_to_set : UInt64,
@@ -55171,11 +56001,12 @@ pub fn set_thread_ready_given_task_ref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1574279-setthreadreadygiventaskref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_thread_ready_given_task_ref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn set_thread_ready_given_task_ref(
   thread_t_ref : ThreadTask,
   thread_to_set : UInt64,
@@ -55197,9 +56028,10 @@ extern "C" fn objc2_ffi_find_folder(
 ) -> Int32 = "objc2_FindFolder"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389175-findfolder
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn find_folder_status(
   v_ref_num : Int32,
   folder_type : UInt32,
@@ -55215,11 +56047,12 @@ pub fn find_folder_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389175-findfolder
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `find_folder_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn find_folder(
   v_ref_num : Int32,
   folder_type : UInt32,
@@ -55240,9 +56073,10 @@ extern "C" fn objc2_ffi_release_folder(
 ) -> Int32 = "objc2_ReleaseFolder"
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389109-releasefolder
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn release_folder_status(
   v_ref_num : Int32,
   folder_type : UInt32,
@@ -55252,11 +56086,12 @@ pub fn release_folder_status(
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389109-releasefolder
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `release_folder_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn release_folder(v_ref_num : Int32, folder_type : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol("release_folder", b"ReleaseFolder")
   @Objc2Runtime.check_status(
@@ -55275,9 +56110,10 @@ extern "C" fn objc2_ffi_fs_find_folder(
 ) -> Int32 = "objc2_FSFindFolder"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389059-fsfindfolder
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_find_folder_status(
   v_ref_num : Int32,
   folder_type : UInt32,
@@ -55294,11 +56130,12 @@ pub fn fs_find_folder_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389059-fsfindfolder
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_find_folder_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_find_folder(
   v_ref_num : Int32,
   folder_type : UInt32,
@@ -55326,9 +56163,10 @@ extern "C" fn objc2_ffi_add_folder_descriptor(
 ) -> Int32 = "objc2_AddFolderDescriptor"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389301-addfolderdescriptor
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_folder_descriptor_status(
   fold_type : UInt32,
   flags : UInt32,
@@ -55355,11 +56193,12 @@ pub fn add_folder_descriptor_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389301-addfolderdescriptor
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `add_folder_descriptor_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn add_folder_descriptor(
   fold_type : UInt32,
   flags : UInt32,
@@ -55389,9 +56228,10 @@ extern "C" fn objc2_ffi_get_folder_types(
 ) -> Int32 = "objc2_GetFolderTypes"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389428-getfoldertypes
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_folder_types_status(
   requested_type_count : UInt32,
   total_type_count : Ref[UInt32],
@@ -55408,11 +56248,12 @@ pub fn get_folder_types_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389428-getfoldertypes
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_folder_types_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_folder_types(
   requested_type_count : UInt32,
   total_type_count : Ref[UInt32],
@@ -55429,9 +56270,10 @@ pub fn get_folder_types(
 extern "C" fn objc2_ffi_remove_folder_descriptor(fold_type : Int32) -> Int32 = "objc2_RemoveFolderDescriptor"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389531-removefolderdescriptor
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn remove_folder_descriptor_status(
   fold_type : UInt32,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -55442,11 +56284,12 @@ pub fn remove_folder_descriptor_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389531-removefolderdescriptor
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `remove_folder_descriptor_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn remove_folder_descriptor(fold_type : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "remove_folder_descriptor", b"RemoveFolderDescriptor",
@@ -55467,9 +56310,10 @@ extern "C" fn objc2_ffi_get_folder_name_unicode(
 ) -> Int32 = "objc2_GetFolderNameUnicode"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389375-getfoldernameunicode
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_folder_name_unicode_status(
   v_ref_num : Int32,
   fold_type : UInt32,
@@ -55490,11 +56334,12 @@ pub fn get_folder_name_unicode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389375-getfoldernameunicode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `get_folder_name_unicode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn get_folder_name_unicode(
   v_ref_num : Int32,
   fold_type : UInt32,
@@ -55511,20 +56356,22 @@ pub fn get_folder_name_unicode(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389097-invalidatefolderdescriptorcache
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn invalidate_folder_descriptor_cache_status(
   v_ref_num : Int32,
   dir_id : Int32,
 ) -> Int32 = "objc2_InvalidateFolderDescriptorCache"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389097-invalidatefolderdescriptorcache
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `invalidate_folder_descriptor_cache_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn invalidate_folder_descriptor_cache(
   v_ref_num : Int32,
   dir_id : Int32,
@@ -55547,9 +56394,10 @@ extern "C" fn objc2_ffi_identify_folder(
 ) -> Int32 = "objc2_IdentifyFolder"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389047-identifyfolder
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn identify_folder_status(
   v_ref_num : Int32,
   dir_id : Int32,
@@ -55562,11 +56410,12 @@ pub fn identify_folder_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389047-identifyfolder
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `identify_folder_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn identify_folder(
   v_ref_num : Int32,
   dir_id : Int32,
@@ -55588,9 +56437,10 @@ extern "C" fn objc2_ffi_fs_determine_if_ref_is_enclosed_by_folder(
 ) -> Int32 = "objc2_FSDetermineIfRefIsEnclosedByFolder"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389228-fsdetermineifrefisenclosedbyfold
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_determine_if_ref_is_enclosed_by_folder_status(
   domain_or_v_ref_num : Int32,
   folder_type : UInt32,
@@ -55608,11 +56458,12 @@ pub fn fs_determine_if_ref_is_enclosed_by_folder_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389228-fsdetermineifrefisenclosedbyfold
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_determine_if_ref_is_enclosed_by_folder_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn fs_determine_if_ref_is_enclosed_by_folder(
   domain_or_v_ref_num : Int32,
   folder_type : UInt32,
@@ -55638,9 +56489,10 @@ extern "C" fn objc2_ffi_determine_if_path_is_enclosed_by_folder(
 ) -> Int32 = "objc2_DetermineIfPathIsEnclosedByFolder"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389166-determineifpathisenclosedbyfolde
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn determine_if_path_is_enclosed_by_folder_status(
   domain_or_v_ref_num : Int32,
   folder_type : UInt32,
@@ -55660,11 +56512,12 @@ pub fn determine_if_path_is_enclosed_by_folder_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389166-determineifpathisenclosedbyfolde
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `determine_if_path_is_enclosed_by_folder_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn determine_if_path_is_enclosed_by_folder(
   domain_or_v_ref_num : Int32,
   folder_type : UInt32,
@@ -55682,19 +56535,21 @@ pub fn determine_if_path_is_enclosed_by_folder(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389484-newfoldermanagernotificationupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_folder_manager_notification_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewFolderManagerNotificationUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389143-disposefoldermanagernotification
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_folder_manager_notification_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeFolderManagerNotificationUPP"
@@ -55709,9 +56564,10 @@ extern "C" fn objc2_ffi_invoke_folder_manager_notification_upp(
 ) -> Int32 = "objc2_InvokeFolderManagerNotificationUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389104-invokefoldermanagernotificationu
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn invoke_folder_manager_notification_upp_status(
   message : UInt32,
   arg : @Objc2Runtime.Ptr,
@@ -55730,11 +56586,12 @@ pub fn invoke_folder_manager_notification_upp_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1389104-invokefoldermanagernotificationu
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `invoke_folder_manager_notification_upp_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn invoke_folder_manager_notification_upp(
   message : UInt32,
   arg : @Objc2Runtime.Ptr,
@@ -55756,9 +56613,10 @@ pub fn invoke_folder_manager_notification_upp(
 extern "C" fn objc2_ffi_microseconds() -> Unit = "objc2_Microseconds"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550773-microseconds
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn microseconds() -> (UInt32, UInt32) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("microseconds", b"Microseconds")
   objc2_ffi_microseconds()
@@ -55769,41 +56627,46 @@ pub fn microseconds() -> (UInt32, UInt32) raise @Objc2Runtime.CocoaError {
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550782-instime
 #borrow(tm_task_ptr)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn ins_time(tm_task_ptr : @Objc2Runtime.Ptr) -> Unit = "objc2_InsTime"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550792-insxtime
 #borrow(tm_task_ptr)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn ins_x_time(tm_task_ptr : @Objc2Runtime.Ptr) -> Unit = "objc2_InsXTime"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550774-primetime
 #borrow(tm_task_ptr)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn prime_time(
   tm_task_ptr : @Objc2Runtime.Ptr,
   count : Int64,
 ) -> Unit = "objc2_PrimeTime"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550775-rmvtime
 #borrow(tm_task_ptr)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn rmv_time(tm_task_ptr : @Objc2Runtime.Ptr) -> Unit = "objc2_RmvTime"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550791-installtimetask
 #borrow(tm_task_ptr)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn install_time_task_status(
   tm_task_ptr : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_InstallTimeTask"
@@ -55819,10 +56682,11 @@ pub fn install_time_task(tm_task_ptr : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550795-installxtimetask
 #borrow(tm_task_ptr)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn install_x_time_task_status(
   tm_task_ptr : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_InstallXTimeTask"
@@ -55838,10 +56702,11 @@ pub fn install_x_time_task(tm_task_ptr : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550783-primetimetask
 #borrow(tm_task_ptr)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn prime_time_task_status(
   tm_task_ptr : @Objc2Runtime.Ptr,
   count : Int64,
@@ -55861,10 +56726,11 @@ pub fn prime_time_task(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550772-removetimetask
 #borrow(tm_task_ptr)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn remove_time_task_status(
   tm_task_ptr : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_RemoveTimeTask"
@@ -55880,33 +56746,36 @@ pub fn remove_time_task(tm_task_ptr : @Objc2Runtime.Ptr) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550787-newtimerupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn new_timer_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewTimerUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550797-disposetimerupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn dispose_timer_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeTimerUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1550780-invoketimerupp
 #borrow(tm_task_ptr, user_upp)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn invoke_timer_upp(
   tm_task_ptr : @Objc2Runtime.Ptr,
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_InvokeTimerUPP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1508189-mpgetnextcpuid
 #borrow(owning_coherence_id)
@@ -55934,7 +56803,7 @@ pub fn mp_get_next_cpu_id(owning_coherence_id : MPCoherenceID) -> MPCpuID raise 
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1508163-mpgetnexttaskid
 #borrow(owning_process_id)
@@ -55962,106 +56831,123 @@ pub fn mp_get_next_task_id(owning_process_id : MPProcessID) -> MPTaskID raise {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1564982-lmgetbootdrive
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_get_boot_drive() -> Int32 = "objc2_LMGetBootDrive"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1564973-lmsetbootdrive
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_set_boot_drive(value : Int32) -> Unit = "objc2_LMSetBootDrive"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1564978-lmgetapfontid
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn lm_get_ap_font_id() -> Int32 = "objc2_LMGetApFontID"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565011-lmsetapfontid
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn lm_set_ap_font_id(value : Int32) -> Unit = "objc2_LMSetApFontID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565032-lmgetsysmap
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_get_sys_map() -> Int32 = "objc2_LMGetSysMap"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565018-lmsetsysmap
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_set_sys_map(value : Int32) -> Unit = "objc2_LMSetSysMap"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565056-lmgetresload
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_get_res_load() -> Int32 = "objc2_LMGetResLoad"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565052-lmsetresload
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_set_res_load(value : Int32) -> Unit = "objc2_LMSetResLoad"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565008-lmgetreserr
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_get_res_err() -> Int32 = "objc2_LMGetResErr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565000-lmsetreserr
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_set_res_err(value : Int32) -> Unit = "objc2_LMSetResErr"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1564999-lmgettmpresload
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_get_tmp_res_load() -> Int32 = "objc2_LMGetTmpResLoad"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565025-lmsettmpresload
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_set_tmp_res_load(value : Int32) -> Unit = "objc2_LMSetTmpResLoad"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565043-lmgetintlspec
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_get_intl_spec() -> @Objc2Runtime.Ptr = "objc2_LMGetIntlSpec"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565016-lmsetintlspec
 #borrow(value)
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_set_intl_spec(value : Bytes) -> Unit = "objc2_LMSetIntlSpec"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565044-lmsetsysfontfam
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn lm_set_sys_font_fam(value : Int32) -> Unit = "objc2_LMSetSysFontFam"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565057-lmgetsysfontsize
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn lm_get_sys_font_size() -> Int32 = "objc2_LMGetSysFontSize"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565048-lmsetsysfontsize
+#deprecated("Apple SDK: macOS 10.8.")
 pub extern "C" fn lm_set_sys_font_size(value : Int32) -> Unit = "objc2_LMSetSysFontSize"
 
 ///|
@@ -58857,10 +59743,11 @@ pub fn ae_flatten_desc(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448997-aeunflattendesc
 #borrow(buffer, result)
+#deprecated("Apple SDK: macOS 11.0.")
 pub extern "C" fn ae_unflatten_desc_status(
   buffer : Bytes,
   result : @Objc2Runtime.Ptr,
@@ -62834,26 +63721,29 @@ pub fn[S : @CoreFoundation.AsCFString] cs_identity_query_execute_asynchronously(
 pub extern "C" fn cs_identity_query_stop(query : CSIdentityQuery) -> Unit = "objc2_CSIdentityQueryStop"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427411-newsleepqupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5. No longer supported.")
 pub extern "C" fn new_sleep_qupp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewSleepQUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427426-disposesleepqupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5. No longer supported.")
 pub extern "C" fn dispose_sleep_qupp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeSleepQUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427428-invokesleepqupp
 #borrow(q_rec_ptr, user_upp)
+#deprecated("Apple SDK: macOS 10.5. No longer supported.")
 pub extern "C" fn invoke_sleep_qupp(
   message : Int64,
   q_rec_ptr : @Objc2Runtime.Ptr,
@@ -62861,61 +63751,70 @@ pub extern "C" fn invoke_sleep_qupp(
 ) -> Int64 = "objc2_InvokeSleepQUPP"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427401-getcpuspeed
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn get_cpu_speed() -> Int64 = "objc2_GetCPUSpeed"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427477-sleepqinstall
 #borrow(q_rec_ptr)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn sleep_q_install(q_rec_ptr : @Objc2Runtime.Ptr) -> Unit = "objc2_SleepQInstall"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427457-sleepqremove
 #borrow(q_rec_ptr)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn sleep_q_remove(q_rec_ptr : @Objc2Runtime.Ptr) -> Unit = "objc2_SleepQRemove"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427409-maximumprocessorspeed
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn maximum_processor_speed() -> Int32 = "objc2_MaximumProcessorSpeed"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427399-minimumprocessorspeed
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn minimum_processor_speed() -> Int32 = "objc2_MinimumProcessorSpeed"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427463-currentprocessorspeed
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn current_processor_speed() -> Int32 = "objc2_CurrentProcessorSpeed"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427413-batterycount
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn battery_count() -> Int32 = "objc2_BatteryCount"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427505-updatesystemactivity
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn update_system_activity_status(activity : Int32) -> Int32 = "objc2_UpdateSystemActivity"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1427505-updatesystemactivity
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `update_system_activity_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn update_system_activity(activity : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "update_system_activity", b"UpdateSystemActivity",
@@ -62927,10 +63826,11 @@ pub fn update_system_activity(activity : Int32) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1562979-kcgetkeychainmanagerversion
 #borrow(return_vers)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn kc_get_keychain_manager_version_status(
   return_vers : Bytes,
 ) -> Int32 = "objc2_KCGetKeychainManagerVersion"
@@ -62948,17 +63848,19 @@ pub fn kc_get_keychain_manager_version(return_vers : Bytes) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563079-kcsetinteractionallowed
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn kc_set_interaction_allowed_status(state : Bool) -> Int32 = "objc2_KCSetInteractionAllowed"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563079-kcsetinteractionallowed
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_set_interaction_allowed_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_set_interaction_allowed(state : Bool) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "kc_set_interaction_allowed", b"KCSetInteractionAllowed",
@@ -62970,13 +63872,14 @@ pub fn kc_set_interaction_allowed(state : Bool) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563065-kcisinteractionallowed
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn kc_is_interaction_allowed() -> Bool = "objc2_KCIsInteractionAllowed"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563116-kcmakekcreffromfsref
 #borrow(keychain_fs_ref)
@@ -63010,7 +63913,7 @@ pub fn kc_make_kc_ref_from_fs_ref(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563083-kcmakekcreffromalias
 #borrow(keychain_alias)
@@ -63046,7 +63949,7 @@ pub fn[S : @Objc2Runtime.IsCFType] kc_make_kc_ref_from_alias(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563163-kcmakealiasfromkcref
 #borrow(keychain)
@@ -63076,7 +63979,7 @@ pub fn kc_make_alias_from_kc_ref(keychain : KCRef) -> CFType raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563130-kcreleasekeychain
 extern "C" fn objc2_st_kc_release_keychain() -> KCRef = "objc2_KCReleaseKeychain"
@@ -63092,11 +63995,12 @@ pub fn kc_release_keychain_status() -> (Int32, KCRef) raise @Objc2Runtime.CocoaE
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563130-kcreleasekeychain
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_release_keychain_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_release_keychain() -> KCRef raise {
   @Objc2Runtime.require_symbol("kc_release_keychain", b"KCReleaseKeychain")
   let (objc2_s, objc2_v) = kc_release_keychain_status()
@@ -63105,7 +64009,7 @@ pub fn kc_release_keychain() -> KCRef raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563054-kcgetdefaultkeychain
 extern "C" fn objc2_st_kc_get_default_keychain() -> KCRef = "objc2_KCGetDefaultKeychain"
@@ -63121,11 +64025,12 @@ pub fn kc_get_default_keychain_status() -> (Int32, KCRef) raise @Objc2Runtime.Co
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563054-kcgetdefaultkeychain
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_get_default_keychain_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_get_default_keychain() -> KCRef raise {
   @Objc2Runtime.require_symbol(
     "kc_get_default_keychain", b"KCGetDefaultKeychain",
@@ -63136,10 +64041,11 @@ pub fn kc_get_default_keychain() -> KCRef raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563084-kcsetdefaultkeychain
 #borrow(keychain)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn kc_set_default_keychain_status(keychain : KCRef) -> Int32 = "objc2_KCSetDefaultKeychain"
 
 ///|
@@ -63162,9 +64068,10 @@ extern "C" fn objc2_ffi_kc_get_status(
 ) -> Int32 = "objc2_KCGetStatus"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563057-kcgetstatus
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_get_status_status(
   keychain : KCRef,
   keychain_status : Ref[UInt32],
@@ -63176,11 +64083,12 @@ pub fn kc_get_status_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563057-kcgetstatus
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_get_status_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_get_status(
   keychain : KCRef,
   keychain_status : Ref[UInt32],
@@ -63193,7 +64101,7 @@ pub fn kc_get_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563140-kcgetkeychain
 #borrow(item)
@@ -63219,10 +64127,11 @@ pub fn kc_get_keychain(item : KCItem) -> KCRef raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563052-kcgetkeychainname
 #borrow(keychain, keychain_name)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn kc_get_keychain_name_status(
   keychain : KCRef,
   keychain_name : Bytes,
@@ -63245,9 +64154,10 @@ pub fn kc_get_keychain_name(
 extern "C" fn objc2_ffi_kc_count_keychains() -> Int32 = "objc2_KCCountKeychains"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563038-kccountkeychains
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_count_keychains() -> UInt16 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("kc_count_keychains", b"KCCountKeychains")
   objc2_ffi_kc_count_keychains().to_uint16()
@@ -63257,7 +64167,7 @@ pub fn kc_count_keychains() -> UInt16 raise @Objc2Runtime.CocoaError {
 extern "C" fn objc2_ffi_kc_get_ind_keychain(index : Int32) -> KCRef = "objc2_KCGetIndKeychain"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563047-kcgetindkeychain
 fn objc2_st_kc_get_ind_keychain(index : UInt16) -> KCRef {
@@ -63277,11 +64187,12 @@ pub fn kc_get_ind_keychain_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563047-kcgetindkeychain
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_get_ind_keychain_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_get_ind_keychain(index : UInt16) -> KCRef raise {
   @Objc2Runtime.require_symbol("kc_get_ind_keychain", b"KCGetIndKeychain")
   let (objc2_s, objc2_v) = kc_get_ind_keychain_status(index)
@@ -63290,19 +64201,21 @@ pub fn kc_get_ind_keychain(index : UInt16) -> KCRef raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1562977-newkccallbackupp
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn new_kc_callback_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewKCCallbackUPP"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563023-disposekccallbackupp
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn dispose_kc_callback_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeKCCallbackUPP"
 
 ///|
@@ -63315,9 +64228,10 @@ extern "C" fn objc2_ffi_invoke_kc_callback_upp(
 ) -> Int32 = "objc2_InvokeKCCallbackUPP"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563117-invokekccallbackupp
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn invoke_kc_callback_upp_status(
   keychain_event : UInt16,
   info : @Objc2Runtime.Ptr,
@@ -63336,11 +64250,12 @@ pub fn invoke_kc_callback_upp_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563117-invokekccallbackupp
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `invoke_kc_callback_upp_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn invoke_kc_callback_upp(
   keychain_event : UInt16,
   info : @Objc2Runtime.Ptr,
@@ -63368,7 +64283,7 @@ extern "C" fn objc2_ffi_kc_find_apple_share_password(
 ) -> KCItem = "objc2_KCFindAppleSharePassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563124-kcfindapplesharepassword
 fn objc2_st_kc_find_apple_share_password(
@@ -63418,11 +64333,12 @@ pub fn kc_find_apple_share_password_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563124-kcfindapplesharepassword
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_find_apple_share_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_find_apple_share_password(
   server_signature : @Objc2Runtime.Ptr,
   server_address : Bytes,
@@ -63459,7 +64375,7 @@ extern "C" fn objc2_ffi_kc_find_internet_password(
 ) -> KCItem = "objc2_KCFindInternetPassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563101-kcfindinternetpassword
 fn objc2_st_kc_find_internet_password(
@@ -63512,11 +64428,12 @@ pub fn kc_find_internet_password_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563101-kcfindinternetpassword
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_find_internet_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_find_internet_password(
   server_name : Bytes,
   security_domain : Bytes,
@@ -63555,7 +64472,7 @@ extern "C" fn objc2_ffi_kc_find_internet_password_with_path(
 ) -> KCItem = "objc2_KCFindInternetPasswordWithPath"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563059-kcfindinternetpasswordwithpath
 fn objc2_st_kc_find_internet_password_with_path(
@@ -63611,11 +64528,12 @@ pub fn kc_find_internet_password_with_path_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563059-kcfindinternetpasswordwithpath
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_find_internet_password_with_path_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_find_internet_password_with_path(
   server_name : Bytes,
   security_domain : Bytes,
@@ -63650,7 +64568,7 @@ extern "C" fn objc2_ffi_kc_find_generic_password(
 ) -> KCItem = "objc2_KCFindGenericPassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563056-kcfindgenericpassword
 fn objc2_st_kc_find_generic_password(
@@ -63690,11 +64608,12 @@ pub fn kc_find_generic_password_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563056-kcfindgenericpassword
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_find_generic_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_find_generic_password(
   service_name : Bytes,
   account_name : Bytes,
@@ -63721,9 +64640,10 @@ extern "C" fn objc2_ffi_kc_add_callback(
 ) -> Int32 = "objc2_KCAddCallback"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563150-kcaddcallback
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_add_callback_status(
   callback_proc : @Objc2Runtime.Ptr,
   event_mask : UInt16,
@@ -63734,11 +64654,12 @@ pub fn kc_add_callback_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563150-kcaddcallback
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_add_callback_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_add_callback(
   callback_proc : @Objc2Runtime.Ptr,
   event_mask : UInt16,
@@ -63752,10 +64673,11 @@ pub fn kc_add_callback(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563066-kcremovecallback
 #borrow(callback_proc)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn kc_remove_callback_status(
   callback_proc : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_KCRemoveCallback"
@@ -63780,7 +64702,7 @@ extern "C" fn objc2_ffi_kc_new_item(
 ) -> KCItem = "objc2_KCNewItem"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563010-kcnewitem
 fn objc2_st_kc_new_item(
@@ -63811,11 +64733,12 @@ pub fn kc_new_item_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563010-kcnewitem
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_new_item_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_new_item(
   item_class : UInt32,
   item_creator : UInt32,
@@ -63831,10 +64754,11 @@ pub fn kc_new_item(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563089-kcsetattribute
 #borrow(item, attr)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn kc_set_attribute_status(
   item : KCItem,
   attr : @Objc2Runtime.Ptr,
@@ -63859,9 +64783,10 @@ extern "C" fn objc2_ffi_kc_get_attribute(
 ) -> Int32 = "objc2_KCGetAttribute"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563176-kcgetattribute
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_get_attribute_status(
   item : KCItem,
   attr : @Objc2Runtime.Ptr,
@@ -63874,11 +64799,12 @@ pub fn kc_get_attribute_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563176-kcgetattribute
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_get_attribute_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_get_attribute(
   item : KCItem,
   attr : @Objc2Runtime.Ptr,
@@ -63900,9 +64826,10 @@ extern "C" fn objc2_ffi_kc_set_data(
 ) -> Int32 = "objc2_KCSetData"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563018-kcsetdata
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_set_data_status(
   item : KCItem,
   length : UInt32,
@@ -63913,11 +64840,12 @@ pub fn kc_set_data_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563018-kcsetdata
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_set_data_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_set_data(item : KCItem, length : UInt32, data : Bytes) -> Unit raise {
   @Objc2Runtime.require_symbol("kc_set_data", b"KCSetData")
   @Objc2Runtime.check_status(
@@ -63927,10 +64855,11 @@ pub fn kc_set_data(item : KCItem, length : UInt32, data : Bytes) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563138-kcupdateitem
 #borrow(item)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn kc_update_item_status(item : KCItem) -> Int32 = "objc2_KCUpdateItem"
 
 ///|
@@ -63944,7 +64873,7 @@ pub fn kc_update_item(item : KCItem) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563161-kcreleaseitem
 extern "C" fn objc2_st_kc_release_item() -> KCItem = "objc2_KCReleaseItem"
@@ -63958,11 +64887,12 @@ pub fn kc_release_item_status() -> (Int32, KCItem) raise @Objc2Runtime.CocoaErro
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563161-kcreleaseitem
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_release_item_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_release_item() -> KCItem raise {
   @Objc2Runtime.require_symbol("kc_release_item", b"KCReleaseItem")
   let (objc2_s, objc2_v) = kc_release_item_status()
@@ -63978,7 +64908,7 @@ extern "C" fn objc2_ffi_kc_copy_item(
 ) -> KCItem = "objc2_KCCopyItem"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1562984-kccopyitem
 fn objc2_st_kc_copy_item(
@@ -64000,11 +64930,12 @@ pub fn kc_copy_item_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1562984-kccopyitem
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_copy_item_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_copy_item(
   item : KCItem,
   dest_keychain : KCRef,
@@ -64026,9 +64957,10 @@ extern "C" fn objc2_multi_kc_find_first_item(
 extern "C" fn objc2_lane_kc_find_first_item_1(idx : Int32) -> KCItem = "objc2_lane_ptr"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563050-kcfindfirstitem
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_find_first_item(
   keychain : KCRef,
   attr_list : @Objc2Runtime.Ptr,
@@ -64039,7 +64971,7 @@ pub fn kc_find_first_item(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563007-kcfindnextitem
 #borrow(search)
@@ -64065,7 +64997,7 @@ pub fn kc_find_next_item(search : KCSearch) -> KCItem raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1562982-kcreleasesearch
 extern "C" fn objc2_st_kc_release_search() -> KCSearch = "objc2_KCReleaseSearch"
@@ -64079,11 +65011,12 @@ pub fn kc_release_search_status() -> (Int32, KCSearch) raise @Objc2Runtime.Cocoa
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1562982-kcreleasesearch
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_release_search_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_release_search() -> KCSearch raise {
   @Objc2Runtime.require_symbol("kc_release_search", b"KCReleaseSearch")
   let (objc2_s, objc2_v) = kc_release_search_status()
@@ -64092,10 +65025,11 @@ pub fn kc_release_search() -> KCSearch raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563195-kcdeleteitem
 #borrow(item)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn kc_delete_item_status(item : KCItem) -> Int32 = "objc2_KCDeleteItem"
 
 ///|
@@ -64118,9 +65052,10 @@ extern "C" fn objc2_ffi_kc_get_data(
 ) -> Int32 = "objc2_KCGetData"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563092-kcgetdata
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_get_data_status(
   item : KCItem,
   max_length : UInt32,
@@ -64139,11 +65074,12 @@ pub fn kc_get_data_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563092-kcgetdata
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_get_data_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kc_get_data(
   item : KCItem,
   max_length : UInt32,
@@ -64158,10 +65094,11 @@ pub fn kc_get_data(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563012-kclock
 #borrow(keychain)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn kc_lock_status(keychain : KCRef) -> Int32 = "objc2_KCLock"
 
 ///|
@@ -64175,10 +65112,11 @@ pub fn kc_lock(keychain : KCRef) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563005-kcgetkeychainname
 #borrow(keychain, keychain_name)
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub extern "C" fn kcgetkeychainname_status(
   keychain : KCRef,
   keychain_name : Bytes,
@@ -64208,7 +65146,7 @@ extern "C" fn objc2_ffi_kcfindapplesharepassword(
 ) -> KCItem = "objc2_kcfindapplesharepassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563164-kcfindapplesharepassword
 fn objc2_st_kcfindapplesharepassword(
@@ -64258,11 +65196,12 @@ pub fn kcfindapplesharepassword_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563164-kcfindapplesharepassword
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kcfindapplesharepassword_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kcfindapplesharepassword(
   server_signature : @Objc2Runtime.Ptr,
   server_address : String,
@@ -64299,7 +65238,7 @@ extern "C" fn objc2_ffi_kcfindinternetpassword(
 ) -> KCItem = "objc2_kcfindinternetpassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563036-kcfindinternetpassword
 fn objc2_st_kcfindinternetpassword(
@@ -64352,11 +65291,12 @@ pub fn kcfindinternetpassword_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563036-kcfindinternetpassword
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kcfindinternetpassword_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kcfindinternetpassword(
   server_name : String,
   security_domain : String,
@@ -64395,7 +65335,7 @@ extern "C" fn objc2_ffi_kcfindinternetpasswordwithpath(
 ) -> KCItem = "objc2_kcfindinternetpasswordwithpath"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563135-kcfindinternetpasswordwithpath
 fn objc2_st_kcfindinternetpasswordwithpath(
@@ -64451,11 +65391,12 @@ pub fn kcfindinternetpasswordwithpath_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563135-kcfindinternetpasswordwithpath
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kcfindinternetpasswordwithpath_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kcfindinternetpasswordwithpath(
   server_name : String,
   security_domain : String,
@@ -64490,7 +65431,7 @@ extern "C" fn objc2_ffi_kcfindgenericpassword(
 ) -> KCItem = "objc2_kcfindgenericpassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1562994-kcfindgenericpassword
 fn objc2_st_kcfindgenericpassword(
@@ -64530,11 +65471,12 @@ pub fn kcfindgenericpassword_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1562994-kcfindgenericpassword
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kcfindgenericpassword_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6. No longer supported.")
 pub fn kcfindgenericpassword(
   service_name : String,
   account_name : Bytes,
@@ -64557,9 +65499,10 @@ pub fn kcfindgenericpassword(
 extern "C" fn objc2_ffi_ws_get_ws_type_id_from_cf_type(ref_ : CFType) -> Int32 = "objc2_WSGetWSTypeIDFromCFType"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1508442-wsgetwstypeidfromcftype
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @Objc2Runtime.IsCFType] ws_get_ws_type_id_from_cf_type(
   ref_ : S,
 ) -> WSTypeID raise @Objc2Runtime.CocoaError {
@@ -64578,9 +65521,10 @@ extern "C" fn objc2_ffi_ws_get_cf_type_id_from_ws_type_id(
 ) -> Int64 = "objc2_WSGetCFTypeIDFromWSTypeID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1508451-wsgetcftypeidfromwstypeid
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn ws_get_cf_type_id_from_ws_type_id(
   type_id : WSTypeID,
 ) -> UInt64 raise @Objc2Runtime.CocoaError {
@@ -64596,9 +65540,10 @@ pub fn ws_get_cf_type_id_from_ws_type_id(
 extern "C" fn objc2_ffi_ws_method_invocation_get_type_id() -> Int64 = "objc2_WSMethodInvocationGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576434-wsmethodinvocationgettypeid
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn ws_method_invocation_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ws_method_invocation_get_type_id", b"WSMethodInvocationGetTypeID",
@@ -64615,9 +65560,10 @@ extern "C" fn objc2_ffi_ws_method_invocation_create(
 ) -> WSMethodInvocation = "objc2_WSMethodInvocationCreate"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576406-wsmethodinvocationcreate
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ws_method_invocation_create(
   url : @CoreFoundation.CFURL,
   method_name : S,
@@ -64640,9 +65586,10 @@ extern "C" fn objc2_ffi_ws_method_invocation_create_from_serialization(
 ) -> WSMethodInvocation = "objc2_WSMethodInvocationCreateFromSerialization"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576400-wsmethodinvocationcreatefromseri
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFData] ws_method_invocation_create_from_serialization(
   contract : S,
 ) -> @Objc2Runtime.CFRetained[WSMethodInvocation]? raise @Objc2Runtime.CocoaError {
@@ -64662,9 +65609,10 @@ extern "C" fn objc2_ffi_ws_method_invocation_copy_serialization(
 ) -> @CoreFoundation.CFData = "objc2_WSMethodInvocationCopySerialization"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576441-wsmethodinvocationcopyserializat
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn ws_method_invocation_copy_serialization(
   invocation : WSMethodInvocation,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
@@ -64685,9 +65633,10 @@ extern "C" fn objc2_cfp_ws_method_invocation_set_parameters(
 ) -> Unit = "objc2_WSMethodInvocationSetParameters"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576420-wsmethodinvocationsetparameters
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFArray] ws_method_invocation_set_parameters(
   invocation : WSMethodInvocation,
   parameters : S,
@@ -64701,10 +65650,11 @@ pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFArray] ws_me
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576399-wsmethodinvocationcopyparameters
 #borrow(invocation)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn ws_method_invocation_copy_parameters(
   invocation : WSMethodInvocation,
 ) -> @CoreFoundation.CFDictionary = "objc2_WSMethodInvocationCopyParameters"
@@ -64718,9 +65668,10 @@ extern "C" fn objc2_cfp_ws_method_invocation_set_property(
 ) -> Unit = "objc2_WSMethodInvocationSetProperty"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576407-wsmethodinvocationsetproperty
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] ws_method_invocation_set_property(
   invocation : WSMethodInvocation,
   property_name : S,
@@ -64741,9 +65692,10 @@ extern "C" fn objc2_ffi_ws_method_invocation_copy_property(
 ) -> CFType = "objc2_WSMethodInvocationCopyProperty"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576432-wsmethodinvocationcopyproperty
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ws_method_invocation_copy_property(
   invocation : WSMethodInvocation,
   property_name : S,
@@ -64764,9 +65716,10 @@ extern "C" fn objc2_ffi_ws_method_invocation_invoke(
 ) -> @CoreFoundation.CFDictionary = "objc2_WSMethodInvocationInvoke"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576428-wsmethodinvocationinvoke
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn ws_method_invocation_invoke(
   invocation : WSMethodInvocation,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -64779,10 +65732,11 @@ pub fn ws_method_invocation_invoke(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576439-wsmethodinvocationsetcallback
 #borrow(invocation, client_cb, context)
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub extern "C" fn ws_method_invocation_set_call_back(
   invocation : WSMethodInvocation,
   client_cb : @Objc2Runtime.Ptr,
@@ -64798,9 +65752,10 @@ extern "C" fn objc2_cfp_ws_method_invocation_schedule_with_run_loop(
 ) -> Unit = "objc2_WSMethodInvocationScheduleWithRunLoop"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576408-wsmethodinvocationschedulewithru
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ws_method_invocation_schedule_with_run_loop(
   invocation : WSMethodInvocation,
   run_loop : @CoreFoundation.CFRunLoop,
@@ -64821,9 +65776,10 @@ extern "C" fn objc2_cfp_ws_method_invocation_unschedule_from_run_loop(
 ) -> Unit = "objc2_WSMethodInvocationUnscheduleFromRunLoop"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576409-wsmethodinvocationunschedulefrom
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ws_method_invocation_unschedule_from_run_loop(
   invocation : WSMethodInvocation,
   run_loop : @CoreFoundation.CFRunLoop,
@@ -64842,9 +65798,10 @@ extern "C" fn objc2_cfp_ws_method_result_is_fault(
 ) -> Bool = "objc2_WSMethodResultIsFault"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576401-wsmethodresultisfault
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFDictionary] ws_method_result_is_fault(
   method_result : S,
 ) -> Bool {
@@ -64862,9 +65819,10 @@ extern "C" fn objc2_ffi_ws_method_invocation_add_serialization_override(
 ) -> Unit = "objc2_WSMethodInvocationAddSerializationOverride"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576435-wsmethodinvocationaddserializati
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn ws_method_invocation_add_serialization_override(
   invocation : WSMethodInvocation,
   obj_type : UInt64,
@@ -64893,9 +65851,10 @@ extern "C" fn objc2_cfp_ws_method_invocation_add_deserialization_override(
 ) -> Unit = "objc2_WSMethodInvocationAddDeserializationOverride"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576436-wsmethodinvocationadddeserializa
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ws_method_invocation_add_deserialization_override(
   invocation : WSMethodInvocation,
   type_namespace : S,
@@ -64914,9 +65873,10 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ws_metho
 extern "C" fn objc2_ffi_ws_protocol_handler_get_type_id() -> Int64 = "objc2_WSProtocolHandlerGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423455-wsprotocolhandlergettypeid
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn ws_protocol_handler_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ws_protocol_handler_get_type_id", b"WSProtocolHandlerGetTypeID",
@@ -64932,9 +65892,10 @@ extern "C" fn objc2_ffi_ws_protocol_handler_create(
 ) -> WSProtocolHandler = "objc2_WSProtocolHandlerCreate"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423434-wsprotocolhandlercreate
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ws_protocol_handler_create(
   allocator? : @CoreFoundation.CFAllocator,
   protocol : S,
@@ -64958,9 +65919,10 @@ extern "C" fn objc2_ffi_ws_protocol_handler_copy_request_dictionary(
 ) -> @CoreFoundation.CFDictionary = "objc2_WSProtocolHandlerCopyRequestDictionary"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423451-wsprotocolhandlercopyrequestdict
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFData] ws_protocol_handler_copy_request_dictionary(
   ref_ : WSProtocolHandler,
   data : S,
@@ -64983,9 +65945,10 @@ extern "C" fn objc2_ffi_ws_protocol_handler_copy_reply_dictionary(
 ) -> @CoreFoundation.CFDictionary = "objc2_WSProtocolHandlerCopyReplyDictionary"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423441-wsprotocolhandlercopyreplydictio
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] ws_protocol_handler_copy_reply_dictionary(
   ref_ : WSProtocolHandler,
   method_name : S,
@@ -65010,9 +65973,10 @@ extern "C" fn objc2_ffi_ws_protocol_handler_copy_reply_document(
 ) -> @CoreFoundation.CFData = "objc2_WSProtocolHandlerCopyReplyDocument"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423440-wsprotocolhandlercopyreplydocume
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @Objc2Runtime.IsCFType] ws_protocol_handler_copy_reply_document(
   ref_ : WSProtocolHandler,
   method_context : S,
@@ -65039,9 +66003,10 @@ extern "C" fn objc2_ffi_ws_protocol_handler_copy_fault_document(
 ) -> @CoreFoundation.CFData = "objc2_WSProtocolHandlerCopyFaultDocument"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423449-wsprotocolhandlercopyfaultdocume
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFDictionary] ws_protocol_handler_copy_fault_document(
   ref_ : WSProtocolHandler,
   method_context : S,
@@ -65070,9 +66035,10 @@ extern "C" fn objc2_ffi_ws_protocol_handler_copy_request_document(
 ) -> @CoreFoundation.CFData = "objc2_WSProtocolHandlerCopyRequestDocument"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423437-wsprotocolhandlercopyrequestdocu
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[
   S : @CoreFoundation.AsCFString,
   S2 : @CoreFoundation.AsCFDictionary,
@@ -65107,9 +66073,10 @@ extern "C" fn objc2_ffi_ws_protocol_handler_copy_property(
 ) -> CFType = "objc2_WSProtocolHandlerCopyProperty"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423436-wsprotocolhandlercopyproperty
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ws_protocol_handler_copy_property(
   ref_ : WSProtocolHandler,
   property_name : S,
@@ -65132,9 +66099,10 @@ extern "C" fn objc2_cfp_ws_protocol_handler_set_property(
 ) -> Unit = "objc2_WSProtocolHandlerSetProperty"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423442-wsprotocolhandlersetproperty
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] ws_protocol_handler_set_property(
   ref_ : WSProtocolHandler,
   property_name : S,
@@ -65157,9 +66125,10 @@ extern "C" fn objc2_ffi_ws_protocol_handler_set_serialization_override(
 ) -> Unit = "objc2_WSProtocolHandlerSetSerializationOverride"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423438-wsprotocolhandlersetserializatio
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn ws_protocol_handler_set_serialization_override(
   protocol : WSProtocolHandler,
   obj_type : UInt64,
@@ -65188,9 +66157,10 @@ extern "C" fn objc2_cfp_ws_protocol_handler_set_deserialization_override(
 ) -> Unit = "objc2_WSProtocolHandlerSetDeserializationOverride"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423444-wsprotocolhandlersetdeserializat
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ws_protocol_handler_set_deserialization_override(
   protocol : WSProtocolHandler,
   type_namespace : S,
@@ -65206,10 +66176,11 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ws_proto
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447221-geticonrefowners
 #borrow(the_icon_ref, owners)
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub extern "C" fn get_icon_ref_owners_status(
   the_icon_ref : Icon,
   owners : Bytes,
@@ -65226,10 +66197,11 @@ pub fn get_icon_ref_owners(the_icon_ref : Icon, owners : Bytes) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1441852-acquireiconref
 #borrow(the_icon_ref)
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub extern "C" fn acquire_icon_ref_status(the_icon_ref : Icon) -> Int32 = "objc2_AcquireIconRef"
 
 ///|
@@ -65243,10 +66215,11 @@ pub fn acquire_icon_ref(the_icon_ref : Icon) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443504-releaseiconref
 #borrow(the_icon_ref)
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub extern "C" fn release_icon_ref_status(the_icon_ref : Icon) -> Int32 = "objc2_ReleaseIconRef"
 
 ///|
@@ -65267,7 +66240,7 @@ extern "C" fn objc2_ffi_get_icon_ref(
 ) -> Icon = "objc2_GetIconRef"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -[NSWorkspace iconForFile:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442776-geticonref
 fn objc2_st_get_icon_ref(
@@ -65295,11 +66268,12 @@ pub fn get_icon_ref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -[NSWorkspace iconForFile:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442776-geticonref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_icon_ref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. Use -[NSWorkspace iconForFile:] instead.")
 pub fn get_icon_ref(
   v_ref_num : Int32,
   creator : UInt32,
@@ -65312,7 +66286,7 @@ pub fn get_icon_ref(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -[NSWorkspace iconForFile:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1441712-geticonreffromfolder
 extern "C" fn objc2_st_get_icon_ref_from_folder(
@@ -65342,11 +66316,12 @@ pub fn get_icon_ref_from_folder_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -[NSWorkspace iconForFile:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1441712-geticonreffromfolder
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_icon_ref_from_folder_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. Use -[NSWorkspace iconForFile:] instead.")
 pub fn get_icon_ref_from_folder(
   v_ref_num : Int32,
   parent_folder_id : Int32,
@@ -65376,7 +66351,7 @@ extern "C" fn objc2_ffi_get_icon_ref_from_file_info(
 ) -> Icon = "objc2_GetIconRefFromFileInfo"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use -[NSWorkspace iconForFile:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447966-geticonreffromfileinfo
 fn objc2_st_get_icon_ref_from_file_info(
@@ -65418,11 +66393,12 @@ pub fn get_icon_ref_from_file_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use -[NSWorkspace iconForFile:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447966-geticonreffromfileinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `get_icon_ref_from_file_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13. Use -[NSWorkspace iconForFile:] instead.")
 pub fn get_icon_ref_from_file_info(
   in_ref : @Objc2Runtime.Ptr,
   in_file_name_length : UInt64,
@@ -65452,7 +66428,7 @@ extern "C" fn objc2_ffi_get_icon_ref_from_type_info(
 ) -> Icon = "objc2_GetIconRefFromTypeInfo"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -[NSWorkspace iconForFileType:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445758-geticonreffromtypeinfo
 fn objc2_st_get_icon_ref_from_type_info(
@@ -65492,11 +66468,12 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] get_icon
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -[NSWorkspace iconForFileType:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445758-geticonreffromtypeinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_icon_ref_from_type_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. Use -[NSWorkspace iconForFileType:] instead.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] get_icon_ref_from_type_info(
   in_creator : UInt32,
   in_type : UInt32,
@@ -65517,7 +66494,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] get_icon
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443251-geticonreffromiconfamilyptr
 extern "C" fn objc2_st_get_icon_ref_from_icon_family_ptr(
@@ -65550,11 +66527,12 @@ pub fn get_icon_ref_from_icon_family_ptr_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443251-geticonreffromiconfamilyptr
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `get_icon_ref_from_icon_family_ptr_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub fn get_icon_ref_from_icon_family_ptr(
   in_icon_family_ptr_f0 : Int32,
   in_icon_family_ptr_f1 : Int32,
@@ -65575,7 +66553,7 @@ pub fn get_icon_ref_from_icon_family_ptr(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447113-geticonreffromcomponent
 #borrow(in_component)
@@ -65617,7 +66595,7 @@ extern "C" fn objc2_ffi_register_icon_ref_from_icon_family(
 ) -> Icon = "objc2_RegisterIconRefFromIconFamily"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443918-registericonreffromiconfamily
 fn objc2_st_register_icon_ref_from_icon_family(
@@ -65650,11 +66628,12 @@ pub fn[S : @Objc2Runtime.IsCFType] register_icon_ref_from_icon_family_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443918-registericonreffromiconfamily
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `register_icon_ref_from_icon_family_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub fn[S : @Objc2Runtime.IsCFType] register_icon_ref_from_icon_family(
   creator : UInt32,
   icon_type : UInt32,
@@ -65680,7 +66659,7 @@ extern "C" fn objc2_ffi_register_icon_ref_from_fs_ref(
 ) -> Icon = "objc2_RegisterIconRefFromFSRef"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. You do not need to register .icns files to use them with -[NSImage initWithContentsOfURL:].
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446795-registericonreffromfsref
 fn objc2_st_register_icon_ref_from_fs_ref(
@@ -65712,11 +66691,12 @@ pub fn register_icon_ref_from_fs_ref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. You do not need to register .icns files to use them with -[NSImage initWithContentsOfURL:].
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446795-registericonreffromfsref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `register_icon_ref_from_fs_ref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13. You do not need to register .icns files to use them with -[NSImage initWithContentsOfURL:].")
 pub fn register_icon_ref_from_fs_ref(
   creator : UInt32,
   icon_type : UInt32,
@@ -65739,9 +66719,10 @@ extern "C" fn objc2_ffi_unregister_icon_ref(
 ) -> Int32 = "objc2_UnregisterIconRef"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. You do not need to unregister icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444660-unregistericonref
+#deprecated("Apple SDK: macOS 10.13. You do not need to unregister icons.")
 pub fn unregister_icon_ref_status(
   creator : UInt32,
   icon_type : UInt32,
@@ -65756,11 +66737,12 @@ pub fn unregister_icon_ref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. You do not need to unregister icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444660-unregistericonref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `unregister_icon_ref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13. You do not need to unregister icons.")
 pub fn unregister_icon_ref(creator : UInt32, icon_type : UInt32) -> Unit raise {
   @Objc2Runtime.require_symbol("unregister_icon_ref", b"UnregisterIconRef")
   @Objc2Runtime.check_status(
@@ -65770,10 +66752,11 @@ pub fn unregister_icon_ref(creator : UInt32, icon_type : UInt32) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445921-updateiconref
 #borrow(the_icon_ref)
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub extern "C" fn update_icon_ref_status(the_icon_ref : Icon) -> Int32 = "objc2_UpdateIconRef"
 
 ///|
@@ -65787,10 +66770,11 @@ pub fn update_icon_ref(the_icon_ref : Icon) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445253-overrideiconref
 #borrow(old_icon_ref, new_icon_ref)
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub extern "C" fn override_icon_ref_status(
   old_icon_ref : Icon,
   new_icon_ref : Icon,
@@ -65810,10 +66794,11 @@ pub fn override_icon_ref(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445832-removeiconrefoverride
 #borrow(the_icon_ref)
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub extern "C" fn remove_icon_ref_override_status(the_icon_ref : Icon) -> Int32 = "objc2_RemoveIconRefOverride"
 
 ///|
@@ -65829,7 +66814,7 @@ pub fn remove_icon_ref_override(the_icon_ref : Icon) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use NSImage or Core Graphics to composite images.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1450541-compositeiconref
 #borrow(background_icon_ref, foreground_icon_ref)
@@ -65875,9 +66860,10 @@ extern "C" fn objc2_multi_is_icon_ref_composite(
 extern "C" fn objc2_lane_is_icon_ref_composite_1(idx : Int32) -> Icon = "objc2_lane_ptr"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use NSImage or Core Graphics to composite images.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446300-isiconrefcomposite
+#deprecated("Apple SDK: macOS 10.15. Use NSImage or Core Graphics to composite images.")
 pub fn is_icon_ref_composite(
   composite_icon_ref : Icon,
 ) -> (Icon, Icon) raise @Objc2Runtime.CocoaError {
@@ -65887,10 +66873,11 @@ pub fn is_icon_ref_composite(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1450233-isvalidiconref
 #borrow(the_icon_ref)
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub extern "C" fn is_valid_icon_ref(the_icon_ref : Icon) -> Bool = "objc2_IsValidIconRef"
 
 ///|
@@ -65901,9 +66888,10 @@ extern "C" fn objc2_ffi_is_data_available_in_icon_ref(
 ) -> Bool = "objc2_IsDataAvailableInIconRef"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446627-isdataavailableiniconref
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub fn is_data_available_in_icon_ref(
   in_icon_kind : UInt32,
   in_icon_ref : Icon,
@@ -65918,20 +66906,22 @@ pub fn is_data_available_in_icon_ref(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449302-setcustomiconsenabled
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub extern "C" fn set_custom_icons_enabled_status(
   v_ref_num : Int32,
   enable_custom_icons : Bool,
 ) -> Int32 = "objc2_SetCustomIconsEnabled"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449302-setcustomiconsenabled
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `set_custom_icons_enabled_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub fn set_custom_icons_enabled(
   v_ref_num : Int32,
   enable_custom_icons : Bool,
@@ -65949,9 +66939,10 @@ pub fn set_custom_icons_enabled(
 extern "C" fn objc2_ffi_get_custom_icons_enabled(v_ref_num : Int32) -> Int32 = "objc2_GetCustomIconsEnabled"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442255-getcustomiconsenabled
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub fn get_custom_icons_enabled_status(
   v_ref_num : Int32,
 ) -> (Int32, Bool) raise @Objc2Runtime.CocoaError {
@@ -65963,11 +66954,12 @@ pub fn get_custom_icons_enabled_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442255-getcustomiconsenabled
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `get_custom_icons_enabled_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.15. This function is no longer supported. Use NSWorkspace and NSImage to get icons.")
 pub fn get_custom_icons_enabled(v_ref_num : Int32) -> Bool raise {
   @Objc2Runtime.require_symbol(
     "get_custom_icons_enabled", b"GetCustomIconsEnabled",
@@ -65978,7 +66970,7 @@ pub fn get_custom_icons_enabled(v_ref_num : Int32) -> Bool raise {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use -[NSWorkspace iconForFile:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444939-readiconfromfsref
 #borrow(ref_)
@@ -66627,9 +67619,10 @@ extern "C" fn objc2_ffi_ls_copy_default_handler_for_url_scheme(
 ///
 /// Returns: a CFStringRef bundle identifier of the default handler, or NULL if no handler is available
 ///
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -[NSWorkspace URLForApplicationToOpenURL:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1441725-lscopydefaulthandlerforurlscheme
+#deprecated("Apple SDK: macOS 10.15. Use -[NSWorkspace URLForApplicationToOpenURL:] instead.")
 pub fn[S : @CoreFoundation.AsCFString] ls_copy_default_handler_for_url_scheme(
   in_url_scheme : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
@@ -66661,9 +67654,10 @@ extern "C" fn objc2_ffi_ls_copy_all_handlers_for_url_scheme(
 /// Returns:
 ///     An array of bundle identifier strings
 ///
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -[NSWorkspace URLsForApplicationsToOpenURL:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443240-lscopyallhandlersforurlscheme
+#deprecated("Apple SDK: macOS 10.15. Use -[NSWorkspace URLsForApplicationsToOpenURL:] instead.")
 pub fn[S : @CoreFoundation.AsCFString] ls_copy_all_handlers_for_url_scheme(
   in_url_scheme : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
@@ -66732,9 +67726,10 @@ extern "C" fn objc2_ffi_ls_copy_item_info_for_url(
 ) -> Int32 = "objc2_LSCopyItemInfoForURL"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use URL resource properties instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445685-lscopyiteminfoforurl
+#deprecated("Apple SDK: macOS 10.11. Use URL resource properties instead.")
 pub fn ls_copy_item_info_for_url_status(
   in_url : @CoreFoundation.CFURL,
   in_which_info : @Objc2Runtime.Bitflags[LSRequestedInfo],
@@ -66751,11 +67746,12 @@ pub fn ls_copy_item_info_for_url_status(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use URL resource properties instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445685-lscopyiteminfoforurl
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_copy_item_info_for_url_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.11. Use URL resource properties instead.")
 pub fn ls_copy_item_info_for_url(
   in_url : @CoreFoundation.CFURL,
   in_which_info : @Objc2Runtime.Bitflags[LSRequestedInfo],
@@ -66779,9 +67775,10 @@ extern "C" fn objc2_ffi_ls_copy_item_info_for_ref(
 ) -> Int32 = "objc2_LSCopyItemInfoForRef"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use URL resource properties instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445227-lscopyiteminfoforref
+#deprecated("Apple SDK: macOS 10.10. Use URL resource properties instead.")
 pub fn ls_copy_item_info_for_ref_status(
   in_item_ref : @Objc2Runtime.Ptr,
   in_which_info : @Objc2Runtime.Bitflags[LSRequestedInfo],
@@ -66798,11 +67795,12 @@ pub fn ls_copy_item_info_for_ref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use URL resource properties instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445227-lscopyiteminfoforref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_copy_item_info_for_ref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use URL resource properties instead.")
 pub fn ls_copy_item_info_for_ref(
   in_item_ref : @Objc2Runtime.Ptr,
   in_which_info : @Objc2Runtime.Bitflags[LSRequestedInfo],
@@ -66825,9 +67823,10 @@ extern "C" fn objc2_ffi_ls_get_extension_info(
 ) -> Int32 = "objc2_LSGetExtensionInfo"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use CFURLCopyPathExtension(), -[NSURL pathExtension], or -[NSString pathExtension] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446043-lsgetextensioninfo
+#deprecated("Apple SDK: macOS 10.11. Use CFURLCopyPathExtension(), -[NSURL pathExtension], or -[NSString pathExtension] instead.")
 pub fn ls_get_extension_info_status(
   in_name_len : UInt64,
   in_name_buffer : Bytes,
@@ -66843,11 +67842,12 @@ pub fn ls_get_extension_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use CFURLCopyPathExtension(), -[NSURL pathExtension], or -[NSString pathExtension] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446043-lsgetextensioninfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_get_extension_info_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.11. Use CFURLCopyPathExtension(), -[NSURL pathExtension], or -[NSString pathExtension] instead.")
 pub fn ls_get_extension_info(
   in_name_len : UInt64,
   in_name_buffer : Bytes,
@@ -66867,7 +67867,7 @@ extern "C" fn objc2_ffi_ls_copy_display_name_for_ref(
 ) -> @CoreFoundation.CFString = "objc2_LSCopyDisplayNameForRef"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the URL resource property kCFURLLocalizedNameKey or NSURLLocalizedNameKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442576-lscopydisplaynameforref
 fn objc2_st_ls_copy_display_name_for_ref(
@@ -66891,11 +67891,12 @@ pub fn ls_copy_display_name_for_ref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the URL resource property kCFURLLocalizedNameKey or NSURLLocalizedNameKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442576-lscopydisplaynameforref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_copy_display_name_for_ref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use the URL resource property kCFURLLocalizedNameKey or NSURLLocalizedNameKey instead.")
 pub fn ls_copy_display_name_for_ref(
   in_ref : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise {
@@ -66914,7 +67915,7 @@ extern "C" fn objc2_ffi_ls_copy_display_name_for_url(
 ) -> @CoreFoundation.CFString = "objc2_LSCopyDisplayNameForURL"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use the URL resource property kCFURLLocalizedNameKey or NSURLLocalizedNameKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446850-lscopydisplaynameforurl
 fn objc2_st_ls_copy_display_name_for_url(
@@ -66938,11 +67939,12 @@ pub fn ls_copy_display_name_for_url_status(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use the URL resource property kCFURLLocalizedNameKey or NSURLLocalizedNameKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446850-lscopydisplaynameforurl
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_copy_display_name_for_url_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.11. Use the URL resource property kCFURLLocalizedNameKey or NSURLLocalizedNameKey instead.")
 pub fn ls_copy_display_name_for_url(
   in_url : @CoreFoundation.CFURL,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise {
@@ -66955,10 +67957,11 @@ pub fn ls_copy_display_name_for_url(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the URL resource property kCFURLHasHiddenExtensionKey or NSURLHasHiddenExtensionKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442766-lssetextensionhiddenforref
 #borrow(in_ref)
+#deprecated("Apple SDK: macOS 10.10. Use the URL resource property kCFURLHasHiddenExtensionKey or NSURLHasHiddenExtensionKey instead.")
 pub extern "C" fn ls_set_extension_hidden_for_ref_status(
   in_ref : @Objc2Runtime.Ptr,
   in_hide : Bool,
@@ -66980,10 +67983,11 @@ pub fn ls_set_extension_hidden_for_ref(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use the URL resource property kCFURLHasHiddenExtensionKey or NSURLHasHiddenExtensionKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443948-lssetextensionhiddenforurl
 #borrow(in_url)
+#deprecated("Apple SDK: macOS 10.11. Use the URL resource property kCFURLHasHiddenExtensionKey or NSURLHasHiddenExtensionKey instead.")
 pub extern "C" fn ls_set_extension_hidden_for_url_status(
   in_url : @CoreFoundation.CFURL,
   in_hide : Bool,
@@ -67011,7 +68015,7 @@ extern "C" fn objc2_ffi_ls_copy_kind_string_for_ref(
 ) -> @CoreFoundation.CFString = "objc2_LSCopyKindStringForRef"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the URL resource property kCFURLLocalizedTypeDescriptionKey or NSURLLocalizedTypeDescriptionKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448593-lscopykindstringforref
 fn objc2_st_ls_copy_kind_string_for_ref(
@@ -67035,11 +68039,12 @@ pub fn ls_copy_kind_string_for_ref_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the URL resource property kCFURLLocalizedTypeDescriptionKey or NSURLLocalizedTypeDescriptionKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448593-lscopykindstringforref
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_copy_kind_string_for_ref_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use the URL resource property kCFURLLocalizedTypeDescriptionKey or NSURLLocalizedTypeDescriptionKey instead.")
 pub fn ls_copy_kind_string_for_ref(
   in_fs_ref : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise {
@@ -67058,7 +68063,7 @@ extern "C" fn objc2_ffi_ls_copy_kind_string_for_url(
 ) -> @CoreFoundation.CFString = "objc2_LSCopyKindStringForURL"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use the URL resource property kCFURLLocalizedTypeDescriptionKey or NSURLLocalizedTypeDescriptionKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447481-lscopykindstringforurl
 fn objc2_st_ls_copy_kind_string_for_url(
@@ -67080,11 +68085,12 @@ pub fn ls_copy_kind_string_for_url_status(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use the URL resource property kCFURLLocalizedTypeDescriptionKey or NSURLLocalizedTypeDescriptionKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447481-lscopykindstringforurl
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_copy_kind_string_for_url_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.11. Use the URL resource property kCFURLLocalizedTypeDescriptionKey or NSURLLocalizedTypeDescriptionKey instead.")
 pub fn ls_copy_kind_string_for_url(
   in_url : @CoreFoundation.CFURL,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise {
@@ -67105,7 +68111,7 @@ extern "C" fn objc2_ffi_ls_copy_kind_string_for_type_info(
 ) -> @CoreFoundation.CFString = "objc2_LSCopyKindStringForTypeInfo"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use UTTypeCopyDescription instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446207-lscopykindstringfortypeinfo
 fn objc2_st_ls_copy_kind_string_for_type_info(
@@ -67140,11 +68146,12 @@ pub fn[S : @CoreFoundation.AsCFString] ls_copy_kind_string_for_type_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use UTTypeCopyDescription instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446207-lscopykindstringfortypeinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_copy_kind_string_for_type_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use UTTypeCopyDescription instead.")
 pub fn[S : @CoreFoundation.AsCFString] ls_copy_kind_string_for_type_info(
   in_type : UInt32,
   in_creator : UInt32,
@@ -67168,7 +68175,7 @@ extern "C" fn objc2_ffi_ls_copy_kind_string_for_mime_type(
 ) -> @CoreFoundation.CFString = "objc2_LSCopyKindStringForMIMEType"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use UTTypeCopyDescription instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442446-lscopykindstringformimetype
 fn objc2_st_ls_copy_kind_string_for_mime_type(
@@ -67193,11 +68200,12 @@ pub fn[S : @CoreFoundation.AsCFString] ls_copy_kind_string_for_mime_type_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use UTTypeCopyDescription instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442446-lscopykindstringformimetype
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_copy_kind_string_for_mime_type_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use UTTypeCopyDescription instead.")
 pub fn[S : @CoreFoundation.AsCFString] ls_copy_kind_string_for_mime_type(
   in_mime_type : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise {
@@ -67221,7 +68229,7 @@ extern "C" fn objc2_ffi_ls_get_application_for_item(
 ) -> @CoreFoundation.CFURL = "objc2_LSGetApplicationForItem"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use LSCopyDefaultApplicationURLForURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446185-lsgetapplicationforitem
 fn objc2_st_ls_get_application_for_item(
@@ -67253,11 +68261,12 @@ pub fn ls_get_application_for_item_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use LSCopyDefaultApplicationURLForURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446185-lsgetapplicationforitem
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_get_application_for_item_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use LSCopyDefaultApplicationURLForURL instead.")
 pub fn ls_get_application_for_item(
   in_item_ref : @Objc2Runtime.Ptr,
   in_role_mask : @Objc2Runtime.Bitflags[LSRolesMask],
@@ -67284,7 +68293,7 @@ extern "C" fn objc2_ffi_ls_get_application_for_info(
 ) -> @CoreFoundation.CFURL = "objc2_LSGetApplicationForInfo"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[NSWorkspace URLForApplicationToOpenContentType:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449928-lsgetapplicationforinfo
 fn objc2_st_ls_get_application_for_info(
@@ -67323,11 +68332,12 @@ pub fn[S : @CoreFoundation.AsCFString] ls_get_application_for_info_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[NSWorkspace URLForApplicationToOpenContentType:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449928-lsgetapplicationforinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_get_application_for_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use -[NSWorkspace URLForApplicationToOpenContentType:] instead.")
 pub fn[S : @CoreFoundation.AsCFString] ls_get_application_for_info(
   in_type : UInt32,
   in_creator : UInt32,
@@ -67354,7 +68364,7 @@ extern "C" fn objc2_ffi_ls_copy_application_for_mime_type(
 ) -> @CoreFoundation.CFURL = "objc2_LSCopyApplicationForMIMEType"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[NSWorkspace URLForApplicationToOpenContentType:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448586-lscopyapplicationformimetype
 fn objc2_st_ls_copy_application_for_mime_type(
@@ -67386,11 +68396,12 @@ pub fn[S : @CoreFoundation.AsCFString] ls_copy_application_for_mime_type_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[NSWorkspace URLForApplicationToOpenContentType:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448586-lscopyapplicationformimetype
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_copy_application_for_mime_type_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use -[NSWorkspace URLForApplicationToOpenContentType:] instead.")
 pub fn[S : @CoreFoundation.AsCFString] ls_copy_application_for_mime_type(
   in_mime_type : S,
   in_role_mask : @Objc2Runtime.Bitflags[LSRolesMask],
@@ -67415,7 +68426,7 @@ extern "C" fn objc2_ffi_ls_get_application_for_url(
 ) -> @CoreFoundation.CFURL = "objc2_LSGetApplicationForURL"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use LSCopyDefaultApplicationURLForURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445210-lsgetapplicationforurl
 fn objc2_st_ls_get_application_for_url(
@@ -67447,11 +68458,12 @@ pub fn ls_get_application_for_url_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use LSCopyDefaultApplicationURLForURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445210-lsgetapplicationforurl
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_get_application_for_url_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use LSCopyDefaultApplicationURLForURL instead.")
 pub fn ls_get_application_for_url(
   in_url : @CoreFoundation.CFURL,
   in_role_mask : @Objc2Runtime.Bitflags[LSRolesMask],
@@ -67477,7 +68489,7 @@ extern "C" fn objc2_ffi_ls_find_application_for_info(
 ) -> @CoreFoundation.CFURL = "objc2_LSFindApplicationForInfo"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use LSCopyApplicationURLsForBundleIdentifier instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449588-lsfindapplicationforinfo
 fn objc2_st_ls_find_application_for_info(
@@ -67514,11 +68526,12 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ls_find_
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use LSCopyApplicationURLsForBundleIdentifier instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449588-lsfindapplicationforinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_find_application_for_info_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use LSCopyApplicationURLsForBundleIdentifier instead.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ls_find_application_for_info(
   in_creator : UInt32,
   in_bundle_id : S,
@@ -67547,9 +68560,10 @@ extern "C" fn objc2_ffi_ls_can_ref_accept_item(
 ) -> Int32 = "objc2_LSCanRefAcceptItem"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use LSCanURLAcceptURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442183-lscanrefacceptitem
+#deprecated("Apple SDK: macOS 10.10. Use LSCanURLAcceptURL instead.")
 pub fn ls_can_ref_accept_item_status(
   in_item_fs_ref : @Objc2Runtime.Ptr,
   in_target_ref : @Objc2Runtime.Ptr,
@@ -67569,11 +68583,12 @@ pub fn ls_can_ref_accept_item_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use LSCanURLAcceptURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442183-lscanrefacceptitem
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_can_ref_accept_item_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.10. Use LSCanURLAcceptURL instead.")
 pub fn ls_can_ref_accept_item(
   in_item_fs_ref : @Objc2Runtime.Ptr,
   in_target_ref : @Objc2Runtime.Ptr,
@@ -67589,10 +68604,11 @@ pub fn ls_can_ref_accept_item(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use LSRegisterURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444582-lsregisterfsref
 #borrow(in_ref)
+#deprecated("Apple SDK: macOS 10.10. Use LSRegisterURL instead.")
 pub extern "C" fn ls_register_fs_ref_status(
   in_ref : @Objc2Runtime.Ptr,
   in_update : Bool,
@@ -67620,7 +68636,7 @@ extern "C" fn objc2_ffi_ls_copy_item_attribute(
 ) -> CFType = "objc2_LSCopyItemAttribute"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use CFURLCopyResourcePropertyForKey or -[NSURL getResourceValue:forKey:error:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445023-lscopyitemattribute
 fn objc2_st_ls_copy_item_attribute(
@@ -67655,11 +68671,12 @@ pub fn[S : @CoreFoundation.AsCFString] ls_copy_item_attribute_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use CFURLCopyResourcePropertyForKey or -[NSURL getResourceValue:forKey:error:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445023-lscopyitemattribute
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_copy_item_attribute_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use CFURLCopyResourcePropertyForKey or -[NSURL getResourceValue:forKey:error:] instead.")
 pub fn[S : @CoreFoundation.AsCFString] ls_copy_item_attribute(
   in_item : @Objc2Runtime.Ptr,
   in_roles : @Objc2Runtime.Bitflags[LSRolesMask],
@@ -67683,7 +68700,7 @@ extern "C" fn objc2_ffi_ls_copy_item_attributes(
 ) -> @CoreFoundation.CFDictionary = "objc2_LSCopyItemAttributes"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use CFURLCopyResourcePropertiesForKeys or -[NSURL resourceValuesForKeys:error:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446078-lscopyitemattributes
 fn objc2_st_ls_copy_item_attributes(
@@ -67718,11 +68735,12 @@ pub fn[S : @CoreFoundation.AsCFArray] ls_copy_item_attributes_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use CFURLCopyResourcePropertiesForKeys or -[NSURL resourceValuesForKeys:error:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446078-lscopyitemattributes
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_copy_item_attributes_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use CFURLCopyResourcePropertiesForKeys or -[NSURL resourceValuesForKeys:error:] instead.")
 pub fn[S : @CoreFoundation.AsCFArray] ls_copy_item_attributes(
   in_item : @Objc2Runtime.Ptr,
   in_roles : @Objc2Runtime.Bitflags[LSRolesMask],
@@ -67749,9 +68767,10 @@ extern "C" fn objc2_ffi_ls_set_item_attribute(
 ) -> Int32 = "objc2_LSSetItemAttribute"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use CFURLSetResourcePropertyForKey or -[NSURL setResourceValue:forKey:error:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446733-lssetitemattribute
+#deprecated("Apple SDK: macOS 10.10. Use CFURLSetResourcePropertyForKey or -[NSURL setResourceValue:forKey:error:] instead.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] ls_set_item_attribute_status(
   in_item : @Objc2Runtime.Ptr,
   in_roles : @Objc2Runtime.Bitflags[LSRolesMask],
@@ -67772,11 +68791,12 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] ls_set_item_
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use CFURLSetResourcePropertyForKey or -[NSURL setResourceValue:forKey:error:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446733-lssetitemattribute
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_set_item_attribute_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use CFURLSetResourcePropertyForKey or -[NSURL setResourceValue:forKey:error:] instead.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] ls_set_item_attribute(
   in_item : @Objc2Runtime.Ptr,
   in_roles : @Objc2Runtime.Bitflags[LSRolesMask],
@@ -67799,9 +68819,10 @@ extern "C" fn objc2_ffi_ls_get_handler_options_for_content_type(
 ) -> Int32 = "objc2_LSGetHandlerOptionsForContentType"
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Creator codes are deprecated on OS X.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445296-lsgethandleroptionsforcontenttyp
+#deprecated("Apple SDK: macOS 10.11. Creator codes are deprecated on OS X.")
 pub fn[S : @CoreFoundation.AsCFString] ls_get_handler_options_for_content_type(
   in_content_type : S,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -67820,9 +68841,10 @@ extern "C" fn objc2_ffi_ls_set_handler_options_for_content_type(
 ) -> Int32 = "objc2_LSSetHandlerOptionsForContentType"
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Creator codes are deprecated on OS X.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447588-lssethandleroptionsforcontenttyp
+#deprecated("Apple SDK: macOS 10.11. Creator codes are deprecated on OS X.")
 pub fn[S : @CoreFoundation.AsCFString] ls_set_handler_options_for_content_type_status(
   in_content_type : S,
   in_options : @Objc2Runtime.Bitflags[LSHandlerOptions],
@@ -67838,11 +68860,12 @@ pub fn[S : @CoreFoundation.AsCFString] ls_set_handler_options_for_content_type_s
 }
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Creator codes are deprecated on OS X.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447588-lssethandleroptionsforcontenttyp
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_set_handler_options_for_content_type_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.11. Creator codes are deprecated on OS X.")
 pub fn[S : @CoreFoundation.AsCFString] ls_set_handler_options_for_content_type(
   in_content_type : S,
   in_options : @Objc2Runtime.Bitflags[LSHandlerOptions],
@@ -67916,10 +68939,11 @@ pub fn ls_open_from_url_spec(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use LSOpenCFURLRef or -[NSWorkspace openURL:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445663-lsopenfsref
 #borrow(in_ref, out_launched_ref)
+#deprecated("Apple SDK: macOS 10.10. Use LSOpenCFURLRef or -[NSWorkspace openURL:] instead.")
 pub extern "C" fn ls_open_fs_ref_status(
   in_ref : @Objc2Runtime.Ptr,
   out_launched_ref : @Objc2Runtime.Ptr,
@@ -67939,10 +68963,11 @@ pub fn ls_open_fs_ref(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use LSOpenFromURLSpec or NSWorkspace instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444466-lsopenfromrefspec
 #borrow(in_launch_spec, out_launched_ref)
+#deprecated("Apple SDK: macOS 10.10. Use LSOpenFromURLSpec or NSWorkspace instead.")
 pub extern "C" fn ls_open_from_ref_spec_status(
   in_launch_spec : @Objc2Runtime.Ptr,
   out_launched_ref : @Objc2Runtime.Ptr,
@@ -67968,9 +68993,10 @@ extern "C" fn objc2_ffi_ls_open_application(
 ) -> Int32 = "objc2_LSOpenApplication"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[NSWorkspace launchApplicationAtURL:options:configuration:error:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447930-lsopenapplication
+#deprecated("Apple SDK: macOS 10.10. Use -[NSWorkspace launchApplicationAtURL:options:configuration:error:] instead.")
 pub fn ls_open_application_status(
   app_params : @Objc2Runtime.Ptr,
 ) -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError {
@@ -67988,11 +69014,12 @@ pub fn ls_open_application_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[NSWorkspace launchApplicationAtURL:options:configuration:error:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447930-lsopenapplication
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_open_application_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.10. Use -[NSWorkspace launchApplicationAtURL:options:configuration:error:] instead.")
 pub fn ls_open_application(
   app_params : @Objc2Runtime.Ptr,
 ) -> (UInt32, UInt32) raise {
@@ -68015,9 +69042,10 @@ extern "C" fn objc2_ffi_ls_open_items_with_role(
 ) -> Int32 = "objc2_LSOpenItemsWithRole"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSWorkspace instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449783-lsopenitemswithrole
+#deprecated("Apple SDK: macOS 10.10. Use NSWorkspace instead.")
 pub fn ls_open_items_with_role_status(
   in_items : @Objc2Runtime.Ptr,
   in_item_count : Int64,
@@ -68042,11 +69070,12 @@ pub fn ls_open_items_with_role_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSWorkspace instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449783-lsopenitemswithrole
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_open_items_with_role_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use NSWorkspace instead.")
 pub fn ls_open_items_with_role(
   in_items : @Objc2Runtime.Ptr,
   in_item_count : Int64,
@@ -68079,9 +69108,10 @@ extern "C" fn objc2_ffi_ls_open_urls_with_role(
 ) -> Int32 = "objc2_LSOpenURLsWithRole"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSWorkspace instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448184-lsopenurlswithrole
+#deprecated("Apple SDK: macOS 10.10. Use NSWorkspace instead.")
 pub fn[S : @CoreFoundation.AsCFArray] ls_open_urls_with_role_status(
   in_urls : S,
   in_role : @Objc2Runtime.Bitflags[LSRolesMask],
@@ -68105,11 +69135,12 @@ pub fn[S : @CoreFoundation.AsCFArray] ls_open_urls_with_role_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSWorkspace instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448184-lsopenurlswithrole
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_open_urls_with_role_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. Use NSWorkspace instead.")
 pub fn[S : @CoreFoundation.AsCFArray] ls_open_urls_with_role(
   in_urls : S,
   in_role : @Objc2Runtime.Bitflags[LSRolesMask],
@@ -68137,9 +69168,10 @@ extern "C" fn objc2_ffi_ut_type_create_preferred_identifier_for_tag(
 ) -> @CoreFoundation.CFString = "UTTypeCreatePreferredIdentifierForTag"
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use the UTType class instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448939-uttypecreatepreferredidentifierf
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use the UTType class instead.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ut_type_create_preferred_identifier_for_tag(
   in_tag_class : S,
   in_tag : S2,
@@ -68167,9 +69199,10 @@ extern "C" fn objc2_ffi_ut_type_create_all_identifiers_for_tag(
 ) -> @CoreFoundation.CFArray = "UTTypeCreateAllIdentifiersForTag"
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use the UTType class instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447261-uttypecreateallidentifiersfortag
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use the UTType class instead.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ut_type_create_all_identifiers_for_tag(
   in_tag_class : S,
   in_tag : S2,
@@ -68196,9 +69229,10 @@ extern "C" fn objc2_ffi_ut_type_copy_preferred_tag_with_class(
 ) -> @CoreFoundation.CFString = "UTTypeCopyPreferredTagWithClass"
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use the UTType class instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442744-uttypecopypreferredtagwithclass
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use the UTType class instead.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ut_type_copy_preferred_tag_with_class(
   in_uti : S,
   in_tag_class : S2,
@@ -68218,9 +69252,10 @@ extern "C" fn objc2_ffi_ut_type_copy_all_tags_with_class(
 ) -> @CoreFoundation.CFArray = "UTTypeCopyAllTagsWithClass"
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use the UTType class instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448473-uttypecopyalltagswithclass
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use the UTType class instead.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ut_type_copy_all_tags_with_class(
   in_uti : S,
   in_tag_class : S2,
@@ -68240,9 +69275,10 @@ extern "C" fn objc2_cfp_ut_type_equal(
 ) -> Bool = "UTTypeEqual"
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use -[UTType isEqual:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447783-uttypeequal
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use -[UTType isEqual:] instead.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ut_type_equal(
   in_uti1 : S,
   in_uti2 : S2,
@@ -68260,9 +69296,10 @@ extern "C" fn objc2_cfp_ut_type_conforms_to(
 ) -> Bool = "UTTypeConformsTo"
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use -[UTType conformsToType:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444079-uttypeconformsto
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use -[UTType conformsToType:] instead.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ut_type_conforms_to(
   in_uti : S,
   in_conforms_to_uti : S2,
@@ -68279,9 +69316,10 @@ extern "C" fn objc2_ffi_ut_type_copy_description(
 ) -> @CoreFoundation.CFString = "UTTypeCopyDescription"
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use UTType.localizedDescription instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448514-uttypecopydescription
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use UTType.localizedDescription instead.")
 pub fn[S : @CoreFoundation.AsCFString] ut_type_copy_description(
   in_uti : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
@@ -68296,9 +69334,10 @@ extern "C" fn objc2_cfp_ut_type_is_declared(
 ) -> Bool = "UTTypeIsDeclared"
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use UTType.declared instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1450352-uttypeisdeclared
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use UTType.declared instead.")
 pub fn[S : @CoreFoundation.AsCFString] ut_type_is_declared(in_uti : S) -> Bool {
   let in_uti = in_uti.as_cfstring()
   objc2_cfp_ut_type_is_declared(in_uti)
@@ -68311,9 +69350,10 @@ extern "C" fn objc2_cfp_ut_type_is_dynamic(
 ) -> Bool = "UTTypeIsDynamic"
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use UTType.dynamic instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442980-uttypeisdynamic
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use UTType.dynamic instead.")
 pub fn[S : @CoreFoundation.AsCFString] ut_type_is_dynamic(in_uti : S) -> Bool {
   let in_uti = in_uti.as_cfstring()
   objc2_cfp_ut_type_is_dynamic(in_uti)
@@ -68326,9 +69366,10 @@ extern "C" fn objc2_ffi_ut_type_copy_declaration(
 ) -> @CoreFoundation.CFDictionary = "UTTypeCopyDeclaration"
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use the UTType class instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442505-uttypecopydeclaration
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use the UTType class instead.")
 pub fn[S : @CoreFoundation.AsCFString] ut_type_copy_declaration(
   in_uti : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
@@ -68343,9 +69384,10 @@ extern "C" fn objc2_ffi_ut_type_copy_declaring_bundle_url(
 ) -> @CoreFoundation.CFURL = "UTTypeCopyDeclaringBundleURL"
 
 ///|
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447781-uttypecopydeclaringbundleurl
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
 pub fn[S : @CoreFoundation.AsCFString] ut_type_copy_declaring_bundle_url(
   in_uti : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? {
@@ -68361,7 +69403,7 @@ extern "C" fn objc2_ffi_ut_create_string_for_os_type(
 ) -> @CoreFoundation.CFString = "objc2_UTCreateStringForOSType"
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated on macOS 12.0; still current on the other platforms. HFS type codes are obsolete.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442804-utcreatestringforostype
 pub fn ut_create_string_for_os_type(
@@ -68382,7 +69424,7 @@ extern "C" fn objc2_ffi_ut_get_os_type_from_string(
 ) -> Int32 = "objc2_UTGetOSTypeFromString"
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated on macOS 12.0; still current on the other platforms. HFS type codes are obsolete.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1450472-utgetostypefromstring
 pub fn[S : @CoreFoundation.AsCFString] ut_get_os_type_from_string(
@@ -70884,9 +71926,10 @@ pub fn sk_index_copy_document_urls_for_document_ids(
 extern "C" fn objc2_ffi_sk_search_group_get_type_id() -> Int64 = "objc2_SKSearchGroupGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448637-sksearchgroupgettypeid
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub fn sk_search_group_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sk_search_group_get_type_id", b"SKSearchGroupGetTypeID",
@@ -70898,9 +71941,10 @@ pub fn sk_search_group_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 extern "C" fn objc2_ffi_sk_search_results_get_type_id() -> Int64 = "objc2_SKSearchResultsGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448603-sksearchresultsgettypeid
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub fn sk_search_results_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sk_search_results_get_type_id", b"SKSearchResultsGetTypeID",
@@ -70915,9 +71959,10 @@ extern "C" fn objc2_ffi_sk_search_group_create(
 ) -> SKSearchGroup = "objc2_SKSearchGroupCreate"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448627-sksearchgroupcreate
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFArray] sk_search_group_create(
   in_array_of_in_indexes : S,
 ) -> @Objc2Runtime.CFRetained[SKSearchGroup]? raise @Objc2Runtime.CocoaError {
@@ -70935,9 +71980,10 @@ extern "C" fn objc2_ffi_sk_search_group_copy_indexes(
 ) -> @CoreFoundation.CFArray = "objc2_SKSearchGroupCopyIndexes"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448615-sksearchgroupcopyindexes
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub fn sk_search_group_copy_indexes(
   in_search_group : SKSearchGroup,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
@@ -70961,9 +72007,10 @@ extern "C" fn objc2_ffi_sk_search_results_create_with_query(
 ) -> SKSearchResults = "objc2_SKSearchResultsCreateWithQuery"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448610-sksearchresultscreatewithquery
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] sk_search_results_create_with_query(
   in_search_group : SKSearchGroup,
   in_query : S,
@@ -70999,9 +72046,10 @@ extern "C" fn objc2_ffi_sk_search_results_create_with_documents(
 ) -> SKSearchResults = "objc2_SKSearchResultsCreateWithDocuments"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448629-sksearchresultscreatewithdocumen
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFArray] sk_search_results_create_with_documents(
   in_search_group : SKSearchGroup,
   in_example_documents : S,
@@ -71022,10 +72070,11 @@ pub fn[S : @CoreFoundation.AsCFArray] sk_search_results_create_with_documents(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448598-sksearchresultsgetcount
 #borrow(in_search_results)
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub extern "C" fn sk_search_results_get_count(
   in_search_results : SKSearchResults,
 ) -> Int64 = "objc2_SKSearchResultsGetCount"
@@ -71045,9 +72094,10 @@ extern "C" fn objc2_lane_sk_search_results_get_info_in_range_1(
 ) -> SKIndex = "objc2_lane_ptr"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448618-sksearchresultsgetinfoinrange
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub fn sk_search_results_get_info_in_range(
   in_search_results : SKSearchResults,
   in_range : @CoreFoundation.CFRange,
@@ -71073,9 +72123,10 @@ extern "C" fn objc2_ffi_sk_search_results_copy_matching_terms(
 ) -> @CoreFoundation.CFArray = "objc2_SKSearchResultsCopyMatchingTerms"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448612-sksearchresultscopymatchingterms
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub fn sk_search_results_copy_matching_terms(
   in_search_results : SKSearchResults,
   in_item : Int64,
@@ -71447,9 +72498,10 @@ extern "C" fn objc2_cfp_fs_event_stream_schedule_with_run_loop(
 ) -> Unit = "objc2_FSEventStreamScheduleWithRunLoop"
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use FSEventStreamSetDispatchQueue instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447824-fseventstreamschedulewithrunloop
+#deprecated("Apple SDK: macOS 13.0. Use FSEventStreamSetDispatchQueue instead.")
 pub fn[S : @CoreFoundation.AsCFString] fs_event_stream_schedule_with_run_loop(
   stream_ref : FSEventStream,
   run_loop : @CoreFoundation.CFRunLoop,
@@ -71470,9 +72522,10 @@ extern "C" fn objc2_cfp_fs_event_stream_unschedule_from_run_loop(
 ) -> Unit = "objc2_FSEventStreamUnscheduleFromRunLoop"
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use FSEventStreamSetDispatchQueue instead.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1441982-fseventstreamunschedulefromrunlo
+#deprecated("Apple SDK: macOS 13.0. Use FSEventStreamSetDispatchQueue instead.")
 pub fn[S : @CoreFoundation.AsCFString] fs_event_stream_unschedule_from_run_loop(
   stream_ref : FSEventStream,
   run_loop : @CoreFoundation.CFRunLoop,
@@ -71592,9 +72645,10 @@ pub fn[S : @CoreFoundation.AsCFArray] fs_event_stream_set_exclusion_paths(
 extern "C" fn objc2_ffi_ls_shared_file_list_get_type_id() -> Int64 = "objc2_LSSharedFileListGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1450618-lssharedfilelistgettypeid
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn ls_shared_file_list_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ls_shared_file_list_get_type_id", b"LSSharedFileListGetTypeID",
@@ -71606,9 +72660,10 @@ pub fn ls_shared_file_list_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaErro
 extern "C" fn objc2_ffi_ls_shared_file_list_item_get_type_id() -> Int64 = "objc2_LSSharedFileListItemGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447138-lssharedfilelistitemgettypeid
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn ls_shared_file_list_item_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ls_shared_file_list_item_get_type_id", b"LSSharedFileListItemGetTypeID",
@@ -71625,9 +72680,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_create(
 ) -> LSSharedFileList = "objc2_LSSharedFileListCreate"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443926-lssharedfilelistcreate
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ls_shared_file_list_create(
   allocator? : @CoreFoundation.CFAllocator,
   in_list_type : S,
@@ -71653,10 +72709,11 @@ pub fn[S : @CoreFoundation.AsCFString] ls_shared_file_list_create(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446834-lssharedfilelistsetauthorization
 #borrow(in_list, in_authorization)
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub extern "C" fn ls_shared_file_list_set_authorization_status(
   in_list : LSSharedFileList,
   in_authorization : @Security.Authorization,
@@ -71688,9 +72745,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_add_observer(
 ) -> Unit = "objc2_LSSharedFileListAddObserver"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445770-lssharedfilelistaddobserver
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ls_shared_file_list_add_observer(
   in_list : LSSharedFileList?,
   in_runloop : @CoreFoundation.CFRunLoop,
@@ -71722,9 +72780,10 @@ extern "C" fn objc2_cfp_ls_shared_file_list_remove_observer(
 ) -> Unit = "objc2_LSSharedFileListRemoveObserver"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443404-lssharedfilelistremoveobserver
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ls_shared_file_list_remove_observer(
   in_list : LSSharedFileList,
   in_runloop : @CoreFoundation.CFRunLoop,
@@ -71745,9 +72804,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_get_seed_value(
 ) -> Int32 = "objc2_LSSharedFileListGetSeedValue"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444885-lssharedfilelistgetseedvalue
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn ls_shared_file_list_get_seed_value(
   in_list : LSSharedFileList,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -71765,9 +72825,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_copy_property(
 ) -> CFType = "objc2_LSSharedFileListCopyProperty"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444588-lssharedfilelistcopyproperty
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ls_shared_file_list_copy_property(
   in_list : LSSharedFileList,
   in_property_name : S,
@@ -71790,9 +72851,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_set_property(
 ) -> Int32 = "objc2_LSSharedFileListSetProperty"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448857-lssharedfilelistsetproperty
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ls_shared_file_list_set_property_status(
   in_list : LSSharedFileList,
   in_property_name : S,
@@ -71812,11 +72874,12 @@ pub fn[S : @CoreFoundation.AsCFString] ls_shared_file_list_set_property_status(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448857-lssharedfilelistsetproperty
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_shared_file_list_set_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ls_shared_file_list_set_property(
   in_list : LSSharedFileList,
   in_property_name : S,
@@ -71841,9 +72904,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_copy_snapshot(
 ) -> @CoreFoundation.CFArray = "objc2_LSSharedFileListCopySnapshot"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448112-lssharedfilelistcopysnapshot
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn ls_shared_file_list_copy_snapshot(
   in_list : LSSharedFileList,
 ) -> (@CoreFoundation.CFArray, UInt32) raise @Objc2Runtime.CocoaError {
@@ -71867,9 +72931,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_insert_item_url(
 ) -> LSSharedFileListItem = "objc2_LSSharedFileListInsertItemURL"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444471-lssharedfilelistinsertitemurl
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn ls_shared_file_list_insert_item_url(
   in_list : LSSharedFileList,
   insert_after_this_item : LSSharedFileListItem,
@@ -71919,9 +72984,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_insert_item_fs_ref(
 ) -> LSSharedFileListItem = "objc2_LSSharedFileListInsertItemFSRef"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449884-lssharedfilelistinsertitemfsref
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn ls_shared_file_list_insert_item_fs_ref(
   in_list : LSSharedFileList,
   insert_after_this_item : LSSharedFileListItem,
@@ -71959,10 +73025,11 @@ pub fn ls_shared_file_list_insert_item_fs_ref(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444348-lssharedfilelistitemmove
 #borrow(in_list, in_item, in_move_after_item)
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub extern "C" fn ls_shared_file_list_item_move_status(
   in_list : LSSharedFileList,
   in_item : LSSharedFileListItem,
@@ -71986,10 +73053,11 @@ pub fn ls_shared_file_list_item_move(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442025-lssharedfilelistitemremove
 #borrow(in_list, in_item)
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub extern "C" fn ls_shared_file_list_item_remove_status(
   in_list : LSSharedFileList,
   in_item : LSSharedFileListItem,
@@ -72011,10 +73079,11 @@ pub fn ls_shared_file_list_item_remove(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1446389-lssharedfilelistremoveallitems
 #borrow(in_list)
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub extern "C" fn ls_shared_file_list_remove_all_items_status(
   in_list : LSSharedFileList,
 ) -> Int32 = "objc2_LSSharedFileListRemoveAllItems"
@@ -72040,9 +73109,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_item_get_id(
 ) -> Int32 = "objc2_LSSharedFileListItemGetID"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443305-lssharedfilelistitemgetid
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn ls_shared_file_list_item_get_id(
   in_item : LSSharedFileListItem,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -72053,10 +73123,11 @@ pub fn ls_shared_file_list_item_get_id(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1442889-lssharedfilelistitemcopyiconref
 #borrow(in_item)
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub extern "C" fn ls_shared_file_list_item_copy_icon_ref(
   in_item : LSSharedFileListItem,
 ) -> Icon = "objc2_LSSharedFileListItemCopyIconRef"
@@ -72068,9 +73139,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_item_copy_display_name(
 ) -> @CoreFoundation.CFString = "objc2_LSSharedFileListItemCopyDisplayName"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449716-lssharedfilelistitemcopydisplayn
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn ls_shared_file_list_item_copy_display_name(
   in_item : LSSharedFileListItem,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
@@ -72091,7 +73163,7 @@ extern "C" fn objc2_ffi_ls_shared_file_list_item_resolve(
 ) -> @CoreFoundation.CFURL = "objc2_LSSharedFileListItemResolve"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447347-lssharedfilelistitemresolve
 fn objc2_st_ls_shared_file_list_item_resolve(
@@ -72123,11 +73195,12 @@ pub fn ls_shared_file_list_item_resolve_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447347-lssharedfilelistitemresolve
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_shared_file_list_item_resolve_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn ls_shared_file_list_item_resolve(
   in_item : LSSharedFileListItem,
   in_flags : UInt32,
@@ -72151,7 +73224,7 @@ extern "C" fn objc2_ffi_ls_shared_file_list_item_copy_resolved_url(
 ) -> @CoreFoundation.CFURL = "objc2_LSSharedFileListItemCopyResolvedURL"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449882-lssharedfilelistitemcopyresolved
 fn objc2_ce_ls_shared_file_list_item_copy_resolved_url(
@@ -72167,11 +73240,12 @@ fn objc2_ce_ls_shared_file_list_item_copy_resolved_url(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449882-lssharedfilelistitemcopyresolved
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn ls_shared_file_list_item_copy_resolved_url(
   in_item : LSSharedFileListItem,
   in_flags : UInt32,
@@ -72194,9 +73268,10 @@ extern "C" fn objc2_ffi_ls_shared_file_list_item_copy_property(
 ) -> CFType = "objc2_LSSharedFileListItemCopyProperty"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445074-lssharedfilelistitemcopyproperty
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] ls_shared_file_list_item_copy_property(
   in_item : LSSharedFileListItem,
   in_property_name : S,
@@ -72219,9 +73294,10 @@ extern "C" fn objc2_cfp_ls_shared_file_list_item_set_property_status(
 ) -> Int32 = "objc2_LSSharedFileListItemSetProperty"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445766-lssharedfilelistitemsetproperty
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] ls_shared_file_list_item_set_property_status(
   in_item : LSSharedFileListItem,
   in_property_name : S,
@@ -77082,9 +78158,10 @@ fn objc2_blk_i64_of_ptr_ptr(
 
 ///|
 /// Method form of `collection_tag_exists`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1551428-collectiontagexists
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn Collection::tag_exists(
   self : Collection,
   tag : UInt32,
@@ -77125,9 +78202,10 @@ pub fn FSFileOperation::cancel(self : FSFileOperation) -> Unit raise {
 
 ///|
 /// Method form of `fs_file_operation_copy_status`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566279-fsfileoperationcopystatus
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn FSFileOperation::copy_status(
   self : FSFileOperation,
   current_item : @Objc2Runtime.Ptr,
@@ -77142,11 +78220,12 @@ pub fn FSFileOperation::copy_status(
 
 ///|
 /// Method form of `fs_file_security_get_owner_uuid`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566694-fsfilesecuritygetowneruuid
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_get_owner_uuid_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn FSFileSecurity::owner_uuid(
   self : FSFileSecurity,
 ) -> (
@@ -77200,11 +78279,12 @@ pub fn FSFileSecurity::set_owner_uuid(
 
 ///|
 /// Method form of `fs_file_security_get_group_uuid`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566799-fsfilesecuritygetgroupuuid
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_get_group_uuid_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn FSFileSecurity::group_uuid(
   self : FSFileSecurity,
 ) -> (
@@ -77258,11 +78338,12 @@ pub fn FSFileSecurity::set_group_uuid(
 
 ///|
 /// Method form of `fs_file_security_get_owner`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566659-fsfilesecuritygetowner
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_get_owner_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn FSFileSecurity::owner(
   self : FSFileSecurity,
   owner : Ref[UInt32],
@@ -77272,11 +78353,12 @@ pub fn FSFileSecurity::owner(
 
 ///|
 /// Method form of `fs_file_security_set_owner`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1566946-fsfilesecuritysetowner
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_set_owner_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn FSFileSecurity::set_owner(
   self : FSFileSecurity,
   owner : UInt32,
@@ -77286,11 +78368,12 @@ pub fn FSFileSecurity::set_owner(
 
 ///|
 /// Method form of `fs_file_security_get_group`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565811-fsfilesecuritygetgroup
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_get_group_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn FSFileSecurity::group(
   self : FSFileSecurity,
   group : Ref[UInt32],
@@ -77300,11 +78383,12 @@ pub fn FSFileSecurity::group(
 
 ///|
 /// Method form of `fs_file_security_set_group`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565296-fsfilesecuritysetgroup
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_set_group_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn FSFileSecurity::set_group(
   self : FSFileSecurity,
   group : UInt32,
@@ -77314,11 +78398,12 @@ pub fn FSFileSecurity::set_group(
 
 ///|
 /// Method form of `fs_file_security_get_mode`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565106-fsfilesecuritygetmode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_get_mode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn FSFileSecurity::mode(
   self : FSFileSecurity,
   mode : Ref[UInt16],
@@ -77328,11 +78413,12 @@ pub fn FSFileSecurity::mode(
 
 ///|
 /// Method form of `fs_file_security_set_mode`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1565105-fsfilesecuritysetmode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `fs_file_security_set_mode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn FSFileSecurity::set_mode(
   self : FSFileSecurity,
   mode : UInt16,
@@ -77356,11 +78442,12 @@ pub fn Locale::ref_get_part_string(
 
 ///|
 /// Method form of `locale_get_name`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580248-localegetname
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `locale_get_name_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn Locale::name(
   self : Locale,
   op_variant : UInt32,
@@ -77377,11 +78464,12 @@ pub fn Locale::name(
 
 ///|
 /// Method form of `locale_count_names`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580255-localecountnames
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `locale_count_names_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn Locale::count_names(
   self : Locale,
   op_variant : UInt32,
@@ -77393,11 +78481,12 @@ pub fn Locale::count_names(
 
 ///|
 /// Method form of `locale_get_ind_name`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1580265-localegetindname
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `locale_get_ind_name_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn Locale::ind_name(
   self : Locale,
   op_variant : UInt32,
@@ -78024,9 +79113,10 @@ pub fn CSIdentityQuery::stop(self : CSIdentityQuery) -> Unit {
 
 ///|
 /// Method form of `ws_method_invocation_copy_serialization`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576441-wsmethodinvocationcopyserializat
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn WSMethodInvocation::copy_serialization(
   self : WSMethodInvocation,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
@@ -78067,9 +79157,10 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] WSMethodInvo
 
 ///|
 /// Method form of `ws_method_invocation_copy_property`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576432-wsmethodinvocationcopyproperty
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] WSMethodInvocation::copy_property(
   self : WSMethodInvocation,
   property_name : S,
@@ -78080,9 +79171,10 @@ pub fn[S : @CoreFoundation.AsCFString] WSMethodInvocation::copy_property(
 
 ///|
 /// Method form of `ws_method_invocation_invoke`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576428-wsmethodinvocationinvoke
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn WSMethodInvocation::invoke(
   self : WSMethodInvocation,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -78123,9 +79215,10 @@ pub fn[S : @CoreFoundation.AsCFString] WSMethodInvocation::unschedule_from_run_l
 
 ///|
 /// Method form of `ws_method_invocation_add_serialization_override`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1576435-wsmethodinvocationaddserializati
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn WSMethodInvocation::add_serialization_override(
   self : WSMethodInvocation,
   obj_type : UInt64,
@@ -78155,9 +79248,10 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] WSMethod
 
 ///|
 /// Method form of `ws_protocol_handler_copy_request_dictionary`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423451-wsprotocolhandlercopyrequestdict
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFData] WSProtocolHandler::copy_request_dictionary(
   self : WSProtocolHandler,
   data : S,
@@ -78168,9 +79262,10 @@ pub fn[S : @CoreFoundation.AsCFData] WSProtocolHandler::copy_request_dictionary(
 
 ///|
 /// Method form of `ws_protocol_handler_copy_reply_dictionary`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423441-wsprotocolhandlercopyreplydictio
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] WSProtocolHandler::copy_reply_dictionary(
   self : WSProtocolHandler,
   method_name : S,
@@ -78183,9 +79278,10 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] WSProtocol
 
 ///|
 /// Method form of `ws_protocol_handler_copy_reply_document`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423440-wsprotocolhandlercopyreplydocume
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @Objc2Runtime.IsCFType] WSProtocolHandler::copy_reply_document(
   self : WSProtocolHandler,
   method_context : S,
@@ -78198,9 +79294,10 @@ pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @Objc2Runtime.IsCFType] WSProtoc
 
 ///|
 /// Method form of `ws_protocol_handler_copy_fault_document`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423449-wsprotocolhandlercopyfaultdocume
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFDictionary] WSProtocolHandler::copy_fault_document(
   self : WSProtocolHandler,
   method_context : S,
@@ -78213,9 +79310,10 @@ pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFDictionary] 
 
 ///|
 /// Method form of `ws_protocol_handler_copy_request_document`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423437-wsprotocolhandlercopyrequestdocu
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[
   S : @CoreFoundation.AsCFString,
   S2 : @CoreFoundation.AsCFDictionary,
@@ -78239,9 +79337,10 @@ pub fn[
 
 ///|
 /// Method form of `ws_protocol_handler_copy_property`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423436-wsprotocolhandlercopyproperty
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] WSProtocolHandler::copy_property(
   self : WSProtocolHandler,
   property_name : S,
@@ -78264,9 +79363,10 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] WSProtocolHa
 
 ///|
 /// Method form of `ws_protocol_handler_set_serialization_override`.
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1423438-wsprotocolhandlersetserializatio
+#deprecated("Apple SDK: macOS 10.8. No longer supported.")
 pub fn WSProtocolHandler::set_serialization_override(
   self : WSProtocolHandler,
   obj_type : UInt64,
@@ -79134,9 +80234,10 @@ pub fn SKIndex::copy_document_urls_for_document_ids(
 
 ///|
 /// Method form of `sk_search_group_copy_indexes`.
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448615-sksearchgroupcopyindexes
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub fn SKSearchGroup::copy_indexes(
   self : SKSearchGroup,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
@@ -79151,9 +80252,10 @@ pub fn SKSearchResults::count(self : SKSearchResults) -> Int64 {
 
 ///|
 /// Method form of `sk_search_results_get_info_in_range`.
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448618-sksearchresultsgetinfoinrange
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub fn SKSearchResults::info_in_range(
   self : SKSearchResults,
   in_range : @CoreFoundation.CFRange,
@@ -79164,9 +80266,10 @@ pub fn SKSearchResults::info_in_range(
 
 ///|
 /// Method form of `sk_search_results_copy_matching_terms`.
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448612-sksearchresultscopymatchingterms
+#deprecated("Apple SDK: macOS 10.4. No longer supported.")
 pub fn SKSearchResults::copy_matching_terms(
   self : SKSearchResults,
   in_item : Int64,
@@ -79341,9 +80444,10 @@ pub fn LSSharedFileList::set_authorization(
 
 ///|
 /// Method form of `ls_shared_file_list_add_observer`.
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445770-lssharedfilelistaddobserver
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] LSSharedFileList::add_observer(
   self : LSSharedFileList,
   in_runloop : @CoreFoundation.CFRunLoop,
@@ -79378,9 +80482,10 @@ pub fn[S : @CoreFoundation.AsCFString] LSSharedFileList::remove_observer(
 
 ///|
 /// Method form of `ls_shared_file_list_get_seed_value`.
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444885-lssharedfilelistgetseedvalue
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn LSSharedFileList::seed_value(
   self : LSSharedFileList,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -79389,9 +80494,10 @@ pub fn LSSharedFileList::seed_value(
 
 ///|
 /// Method form of `ls_shared_file_list_copy_property`.
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444588-lssharedfilelistcopyproperty
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] LSSharedFileList::copy_property(
   self : LSSharedFileList,
   in_property_name : S,
@@ -79402,11 +80508,12 @@ pub fn[S : @CoreFoundation.AsCFString] LSSharedFileList::copy_property(
 
 ///|
 /// Method form of `ls_shared_file_list_set_property`.
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448857-lssharedfilelistsetproperty
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_shared_file_list_set_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] LSSharedFileList::set_property(
   self : LSSharedFileList,
   in_property_name : S,
@@ -79418,9 +80525,10 @@ pub fn[S : @CoreFoundation.AsCFString] LSSharedFileList::set_property(
 
 ///|
 /// Method form of `ls_shared_file_list_copy_snapshot`.
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1448112-lssharedfilelistcopysnapshot
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn LSSharedFileList::copy_snapshot(
   self : LSSharedFileList,
 ) -> (@CoreFoundation.CFArray, UInt32) raise @Objc2Runtime.CocoaError {
@@ -79429,9 +80537,10 @@ pub fn LSSharedFileList::copy_snapshot(
 
 ///|
 /// Method form of `ls_shared_file_list_insert_item_url`.
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1444471-lssharedfilelistinsertitemurl
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn LSSharedFileList::insert_item_url(
   self : LSSharedFileList,
   insert_after_this_item : LSSharedFileListItem,
@@ -79449,9 +80558,10 @@ pub fn LSSharedFileList::insert_item_url(
 
 ///|
 /// Method form of `ls_shared_file_list_insert_item_fs_ref`.
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449884-lssharedfilelistinsertitemfsref
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn LSSharedFileList::insert_item_fs_ref(
   self : LSSharedFileList,
   insert_after_this_item : LSSharedFileListItem,
@@ -79478,9 +80588,10 @@ pub fn LSSharedFileList::remove_all_items(
 
 ///|
 /// Method form of `ls_shared_file_list_item_get_id`.
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1443305-lssharedfilelistitemgetid
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn LSSharedFileListItem::id(
   self : LSSharedFileListItem,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -79495,9 +80606,10 @@ pub fn LSSharedFileListItem::copy_icon_ref(self : LSSharedFileListItem) -> Icon 
 
 ///|
 /// Method form of `ls_shared_file_list_item_copy_display_name`.
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449716-lssharedfilelistitemcopydisplayn
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn LSSharedFileListItem::copy_display_name(
   self : LSSharedFileListItem,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
@@ -79506,11 +80618,12 @@ pub fn LSSharedFileListItem::copy_display_name(
 
 ///|
 /// Method form of `ls_shared_file_list_item_resolve`.
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1447347-lssharedfilelistitemresolve
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ls_shared_file_list_item_resolve_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn LSSharedFileListItem::resolve(
   self : LSSharedFileListItem,
   in_flags : UInt32,
@@ -79521,11 +80634,12 @@ pub fn LSSharedFileListItem::resolve(
 
 ///|
 /// Method form of `ls_shared_file_list_item_copy_resolved_url`.
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1449882-lssharedfilelistitemcopyresolved
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn LSSharedFileListItem::copy_resolved_url(
   self : LSSharedFileListItem,
   in_flags : UInt32,
@@ -79535,9 +80649,10 @@ pub fn LSSharedFileListItem::copy_resolved_url(
 
 ///|
 /// Method form of `ls_shared_file_list_item_copy_property`.
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1445074-lssharedfilelistitemcopyproperty
+#deprecated("Apple SDK: macOS 10.11. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] LSSharedFileListItem::copy_property(
   self : LSSharedFileListItem,
   in_property_name : S,

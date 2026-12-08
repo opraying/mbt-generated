@@ -9332,7 +9332,10 @@ pub fn SCVideoEffectOutput::class_for_keyed_unarchiver() -> Class raise @Objc2Ru
 ///
 /// Since: Mac Catalyst 18.2 (floor Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 14.2. Use style instead.
+///
 /// Docs: https://developer.apple.com/documentation/screencapturekit/sccontentfilter/streamtype
+#deprecated("Apple SDK: macOS 14.2. Use style instead.")
 pub fn SCContentFilter::stream_type(
   self : SCContentFilter,
 ) -> SCStreamType raise @Objc2Runtime.CocoaError {

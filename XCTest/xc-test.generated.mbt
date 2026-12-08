@@ -854,6 +854,8 @@ pub impl @Foundation.IsNSObject for XCTestCaseRun with fn as_nsobject(self) {
 ///|
 /// XCTestObserver is deprecated.
 ///
+/// Deprecated in the SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestobserver
 pub struct XCTestObserver(Object)
 
@@ -955,6 +957,8 @@ pub impl @Foundation.IsNSObject for XCTestObserver with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestlog
 pub struct XCTestLog(Object)
 
@@ -1189,6 +1193,8 @@ pub impl @Foundation.IsNSObject for XCTestObservationCenter with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestprobe
 pub struct XCTestProbe(Object)
 
@@ -4934,7 +4940,10 @@ extern "C" fn xctestobservation_testSuite_didFailWithDescription_inFile_atLine_(
 /// - `lineNumber`: The line where the failure was reported or 0 if unknown. When replacing usage of this deprecated API, this
 ///   can be obtained using the XCTSourceCodeLocation instance associated with an XCTIssue via its `sourceCodeContext` property
 ///
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'testSuite:didRecordIssue:'.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestobservation/testsuite(_:didfailwithdescription:infile:atline:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'testSuite:didRecordIssue:'.")
 pub fn[S : @Foundation.ToNSString] XCTestObservation::test_suite_did_fail_with_description(
   self : XCTestObservation,
   test_suite : XCTestSuite,
@@ -4988,7 +4997,10 @@ extern "C" fn xctestobservation_testCase_didFailWithDescription_inFile_atLine_(
 /// - `lineNumber`: The line where the failure was reported or 0 if unknown. When replacing usage of this deprecated API, this
 ///   can be obtained using the XCTSourceCodeLocation instance associated with an XCTIssue via its `sourceCodeContext` property
 ///
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'testCase:didRecordIssue:'.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestobservation/testcase(_:didfailwithdescription:infile:atline:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'testCase:didRecordIssue:'.")
 pub fn[S : @Foundation.ToNSString] XCTestObservation::test_case_did_fail_with_description(
   self : XCTestObservation,
   test_case : XCTestCase,
@@ -6964,7 +6976,10 @@ extern "C" fn xctestcase_recordFailureWithDescription_inFile_atLine_expected_(
 ///   A NO value may be specified using the issue type `XCTIssueTypeUncaughtException`, and a YES value may be represented
 ///   using a different issue type such as `XCTIssueTypeAssertionFailure` combined with other properties on XCTIssue.
 ///
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'recordIssue:'.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestcase/recordfailure(withdescription:infile:atline:expected:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'recordIssue:'.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTestCase::record_failure_with_description(
   self : XCTestCase,
   description : S,
@@ -8281,7 +8296,10 @@ extern "C" fn xctestrun_recordFailureWithDescription_inFile_atLine_expected_(
 ///   A NO value may be specified using the issue type `XCTIssueTypeUncaughtException`, and a YES value may be represented
 ///   using a different issue type such as `XCTIssueTypeAssertionFailure` combined with other properties on XCTIssue.
 ///
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'recordIssue:'.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestrun/recordfailure(withdescription:infile:atline:expected:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Replaced by 'recordIssue:'.")
 pub fn[S : @Foundation.ToNSString] XCTestRun::record_failure_with_description(
   self : XCTestRun,
   description : S,
@@ -8632,7 +8650,10 @@ extern "C" fn xctestcaserun_recordFailureInTest_withDescription_inFile_atLine_ex
 ) -> Unit = "objc2_XCTestCaseRun_recordFailureInTest_withDescription_inFile_atLine_expected_"
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestcaserun/recordfailure(intest:withdescription:infile:atline:expected:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTestCaseRun::record_failure_in_test(
   self : XCTestCaseRun,
   test_case : XCTestCase,
@@ -9038,7 +9059,10 @@ pub fn XCTestCaseRun::new_with_test(test_ : XCTest) -> XCTestCaseRun {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestobserver/startobserving()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::start_observing(self : XCTestObserver) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -9047,7 +9071,10 @@ pub fn XCTestObserver::start_observing(self : XCTestObserver) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestobserver/stopobserving()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::stop_observing(self : XCTestObserver) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -9056,7 +9083,10 @@ pub fn XCTestObserver::stop_observing(self : XCTestObserver) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestobserver/testsuitedidstart(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::test_suite_did_start(
   self : XCTestObserver,
   test_run : XCTestRun,
@@ -9069,7 +9099,10 @@ pub fn XCTestObserver::test_suite_did_start(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestobserver/testsuitedidstop(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::test_suite_did_stop(
   self : XCTestObserver,
   test_run : XCTestRun,
@@ -9082,7 +9115,10 @@ pub fn XCTestObserver::test_suite_did_stop(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestobserver/testcasedidstart(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::test_case_did_start(
   self : XCTestObserver,
   test_run : XCTestRun,
@@ -9095,7 +9131,10 @@ pub fn XCTestObserver::test_case_did_start(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestobserver/testcasedidstop(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::test_case_did_stop(
   self : XCTestObserver,
   test_run : XCTestRun,
@@ -9118,7 +9157,10 @@ extern "C" fn xctestobserver_testCaseDidFail_withDescription_inFile_atLine_(
 ) -> Unit = "objc2_XCTestObserver_testCaseDidFail_withDescription_inFile_atLine_"
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestobserver/testcasedidfail(_:withdescription:infile:atline:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTestObserver::test_case_did_fail(
   self : XCTestObserver,
   test_run : XCTestRun,
@@ -9141,7 +9183,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTestObserver::
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9150,7 +9195,10 @@ pub fn XCTestObserver::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9159,7 +9207,10 @@ pub fn XCTestObserver::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::init(self : XCTestObserver) -> XCTestObserver {
   XCTestObserver::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9174,7 +9225,10 @@ pub fn XCTestObserver::init(self : XCTestObserver) -> XCTestObserver {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::new() -> XCTestObserver {
   XCTestObserver::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9189,7 +9243,10 @@ pub fn XCTestObserver::new() -> XCTestObserver {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::alloc() -> XCTestObserver {
   XCTestObserver::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9204,7 +9261,10 @@ pub fn XCTestObserver::alloc() -> XCTestObserver {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9214,7 +9274,10 @@ pub fn XCTestObserver::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -9226,7 +9289,10 @@ pub fn XCTestObserver::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -9243,7 +9309,10 @@ pub fn XCTestObserver::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9253,7 +9322,10 @@ pub fn XCTestObserver::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9263,7 +9335,10 @@ pub fn XCTestObserver::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9273,7 +9348,10 @@ pub fn XCTestObserver::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9282,7 +9360,10 @@ pub fn XCTestObserver::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9291,7 +9372,10 @@ pub fn XCTestObserver::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9300,7 +9384,10 @@ pub fn XCTestObserver::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9314,7 +9401,10 @@ pub fn XCTestObserver::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9328,7 +9418,10 @@ pub fn XCTestObserver::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9337,7 +9430,10 @@ pub fn XCTestObserver::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9347,7 +9443,10 @@ pub fn XCTestObserver::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -9371,7 +9470,10 @@ pub fn XCTestObserver::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -9383,7 +9485,10 @@ pub fn XCTestObserver::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9392,7 +9497,10 @@ pub fn XCTestObserver::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9401,7 +9509,10 @@ pub fn XCTestObserver::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn[S : @Foundation.ToNSString] XCTestObserver::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -9421,7 +9532,10 @@ pub fn[S : @Foundation.ToNSString] XCTestObserver::key_paths_for_values_affectin
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn[S : @Foundation.ToNSString] XCTestObserver::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -9434,7 +9548,10 @@ pub fn[S : @Foundation.ToNSString] XCTestObserver::automatically_notifies_observ
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn[S : @Foundation.ToNSString] XCTestObserver::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -9452,7 +9569,10 @@ pub fn[S : @Foundation.ToNSString] XCTestObserver::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -9470,7 +9590,10 @@ pub fn XCTestObserver::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArr
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Use the XCTestObservationCenter class and XCTestObservation protocol instead.")
 pub fn XCTestObserver::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"XCTestObserver"),
@@ -9479,7 +9602,10 @@ pub fn XCTestObserver::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestlog/logfilehandle
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::log_file_handle(
   self : XCTestLog,
 ) -> @Foundation.NSFileHandle? {
@@ -9495,7 +9621,10 @@ pub fn XCTestLog::log_file_handle(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9504,7 +9633,10 @@ pub fn XCTestLog::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9513,7 +9645,10 @@ pub fn XCTestLog::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::init(self : XCTestLog) -> XCTestLog {
   XCTestLog::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9528,7 +9663,10 @@ pub fn XCTestLog::init(self : XCTestLog) -> XCTestLog {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::new() -> XCTestLog {
   XCTestLog::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9543,7 +9681,10 @@ pub fn XCTestLog::new() -> XCTestLog {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::alloc() -> XCTestLog {
   XCTestLog::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9558,7 +9699,10 @@ pub fn XCTestLog::alloc() -> XCTestLog {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9568,7 +9712,10 @@ pub fn XCTestLog::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9578,7 +9725,10 @@ pub fn XCTestLog::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool 
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -9595,7 +9745,10 @@ pub fn XCTestLog::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9605,7 +9758,10 @@ pub fn XCTestLog::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9615,7 +9771,10 @@ pub fn XCTestLog::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9625,7 +9784,10 @@ pub fn XCTestLog::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9634,7 +9796,10 @@ pub fn XCTestLog::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9643,7 +9808,10 @@ pub fn XCTestLog::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9652,7 +9820,10 @@ pub fn XCTestLog::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9666,7 +9837,10 @@ pub fn XCTestLog::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9680,7 +9854,10 @@ pub fn XCTestLog::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9689,7 +9866,10 @@ pub fn XCTestLog::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9699,7 +9879,10 @@ pub fn XCTestLog::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -9723,7 +9906,10 @@ pub fn XCTestLog::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -9735,7 +9921,10 @@ pub fn XCTestLog::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9744,7 +9933,10 @@ pub fn XCTestLog::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -9753,7 +9945,10 @@ pub fn XCTestLog::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn[S : @Foundation.ToNSString] XCTestLog::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -9773,7 +9968,10 @@ pub fn[S : @Foundation.ToNSString] XCTestLog::key_paths_for_values_affecting_val
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn[S : @Foundation.ToNSString] XCTestLog::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -9786,7 +9984,10 @@ pub fn[S : @Foundation.ToNSString] XCTestLog::automatically_notifies_observers_f
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn[S : @Foundation.ToNSString] XCTestLog::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -9804,7 +10005,10 @@ pub fn[S : @Foundation.ToNSString] XCTestLog::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -9822,7 +10026,10 @@ pub fn XCTestLog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestLog::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"XCTestLog"),
@@ -10225,7 +10432,10 @@ pub fn XCTestObservationCenter::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctestprobe/istesting()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::is_testing() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10234,7 +10444,10 @@ pub fn XCTestProbe::is_testing() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10243,7 +10456,10 @@ pub fn XCTestProbe::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10252,7 +10468,10 @@ pub fn XCTestProbe::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::init(self : XCTestProbe) -> XCTestProbe {
   XCTestProbe::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10267,7 +10486,10 @@ pub fn XCTestProbe::init(self : XCTestProbe) -> XCTestProbe {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::new() -> XCTestProbe {
   XCTestProbe::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10282,7 +10504,10 @@ pub fn XCTestProbe::new() -> XCTestProbe {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::alloc() -> XCTestProbe {
   XCTestProbe::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10297,7 +10522,10 @@ pub fn XCTestProbe::alloc() -> XCTestProbe {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10307,7 +10535,10 @@ pub fn XCTestProbe::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -10319,7 +10550,10 @@ pub fn XCTestProbe::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -10336,7 +10570,10 @@ pub fn XCTestProbe::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10346,7 +10583,10 @@ pub fn XCTestProbe::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10356,7 +10596,10 @@ pub fn XCTestProbe::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10366,7 +10609,10 @@ pub fn XCTestProbe::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10375,7 +10621,10 @@ pub fn XCTestProbe::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10384,7 +10633,10 @@ pub fn XCTestProbe::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10393,7 +10645,10 @@ pub fn XCTestProbe::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -10407,7 +10662,10 @@ pub fn XCTestProbe::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -10421,7 +10679,10 @@ pub fn XCTestProbe::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10430,7 +10691,10 @@ pub fn XCTestProbe::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10440,7 +10704,10 @@ pub fn XCTestProbe::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -10464,7 +10731,10 @@ pub fn XCTestProbe::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -10476,7 +10746,10 @@ pub fn XCTestProbe::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10485,7 +10758,10 @@ pub fn XCTestProbe::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -10494,7 +10770,10 @@ pub fn XCTestProbe::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn[S : @Foundation.ToNSString] XCTestProbe::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -10514,7 +10793,10 @@ pub fn[S : @Foundation.ToNSString] XCTestProbe::key_paths_for_values_affecting_v
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn[S : @Foundation.ToNSString] XCTestProbe::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -10527,7 +10809,10 @@ pub fn[S : @Foundation.ToNSString] XCTestProbe::automatically_notifies_observers
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn[S : @Foundation.ToNSString] XCTestProbe::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -10545,7 +10830,10 @@ pub fn[S : @Foundation.ToNSString] XCTestProbe::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -10563,7 +10851,10 @@ pub fn XCTestProbe::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayO
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub fn XCTestProbe::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"XCTestProbe"),
@@ -16840,9 +17131,10 @@ pub fn[
 ///|
 /// The XCTOSSignpostMetric object covering application launch
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0. Use XCTApplicationLaunchMetric instead.
 ///
 /// Docs: https://developer.apple.com/documentation/xctest/xctossignpostmetric/applicationlaunch
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0. Use XCTApplicationLaunchMetric instead.")
 pub fn XCTOSSignpostMetric::application_launch_metric() -> XCTOSSignpostMetric {
   XCTOSSignpostMetric::from_object(
     @Objc2Runtime.nonnull_result(
@@ -25113,7 +25405,10 @@ pub fn xc_test_observer_class_key() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/xctest/xctselftestmain()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS.")
 pub extern "C" fn xct_self_test_main() -> Int32 = "XCTSelfTestMain"
 
 ///|

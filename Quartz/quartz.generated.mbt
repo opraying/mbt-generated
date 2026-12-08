@@ -2,6 +2,8 @@
 // Object / NullableObject come from opraying/objc2/Objc2Runtime.
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugincontext
 pub struct QCPlugInContext(Object)
 
@@ -91,6 +93,8 @@ pub impl IsQCPlugInContext for QCPlugInContext with fn as_qcplugincontext(self) 
 pub extend QCPlugInContext with IsQCPlugInContext::{as_qcplugincontext}
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource
 pub struct QCPlugInInputImageSource(Object)
 
@@ -196,6 +200,8 @@ pub extend QCPlugInInputImageSource with IsQCPlugInInputImageSource::{
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginoutputimageprovider
 pub struct QCPlugInOutputImageProvider(Object)
 
@@ -301,6 +307,8 @@ pub extend QCPlugInOutputImageProvider with IsQCPlugInOutputImageProvider::{
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrenderer
 pub struct QCCompositionRenderer(Object)
 
@@ -1044,6 +1052,8 @@ pub extend IKScannerDeviceViewDelegate with IsIKScannerDeviceViewDelegate::{
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin
 pub struct QCPlugIn(Object)
 
@@ -1141,6 +1151,8 @@ pub impl @Foundation.IsNSObject for QCPlugIn with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qccomposition
 pub struct QCComposition(Object)
 
@@ -1240,6 +1252,8 @@ pub impl @Foundation.IsNSObject for QCComposition with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrepository
 pub struct QCCompositionRepository(Object)
 
@@ -1357,6 +1371,8 @@ pub impl @Foundation.IsNSObject for QCCompositionRepository with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qcrenderer
 pub struct QCRenderer(Object)
 
@@ -1461,6 +1477,8 @@ pub impl @Foundation.IsNSObject for QCRenderer with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionlayer
 pub struct QCCompositionLayer(Object)
 
@@ -1599,6 +1617,8 @@ pub impl @Foundation.IsNSObject for QCCompositionLayer with fn as_nsobject(self)
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview
 pub struct QCView(Object)
 
@@ -1739,6 +1759,8 @@ pub impl @Foundation.IsNSObject for QCView with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpatchcontroller
 pub struct QCPatchController(Object)
 
@@ -1856,6 +1878,8 @@ pub impl @Foundation.IsNSObject for QCPatchController with fn as_nsobject(self) 
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionparameterview
 pub struct QCCompositionParameterView(Object)
 
@@ -2028,6 +2052,8 @@ pub impl @Foundation.IsNSObject for QCCompositionParameterView with fn as_nsobje
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview
 pub struct QCCompositionPickerView(Object)
 
@@ -2198,6 +2224,8 @@ pub impl @Foundation.IsNSObject for QCCompositionPickerView with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerpanel
 pub struct QCCompositionPickerPanel(Object)
 
@@ -2384,6 +2412,8 @@ pub impl @Foundation.IsNSObject for QCCompositionPickerPanel with fn as_nsobject
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginviewcontroller
 pub struct QCPlugInViewController(Object)
 
@@ -2914,6 +2944,8 @@ pub impl @Foundation.IsNSObject for QuartzFilterManager with fn as_nsobject(
 /// An IKImageBrowserView object is a view that display and browse images and movies. It supports scrolling and zooming.
 ///
 /// The IKImageBrowserView is deprecated. Please switch to NSCollectionView.
+///
+/// Deprecated in the SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview
 pub struct IKImageBrowserView(Object)
@@ -4801,9 +4833,10 @@ pub impl @Foundation.IsNSObject for IKScannerDeviceView with fn as_nsobject(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugincontext/compositionurl()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInContext::composition_url(
   self : QCPlugInContext,
 ) -> @Foundation.NSURL? {
@@ -4819,9 +4852,10 @@ pub fn QCPlugInContext::composition_url(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugincontext/userinfo()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInContext::user_info(
   self : QCPlugInContext,
 ) -> @Foundation.NSMutableDictionary? {
@@ -4843,9 +4877,10 @@ extern "C" fn qcplugincontext_colorSpace(
 ) -> @CoreGraphics.CGColorSpace = "objc2_QCPlugInContext_colorSpace"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugincontext/colorspace()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInContext::color_space(
   self : QCPlugInContext,
 ) -> @CoreGraphics.CGColorSpace {
@@ -4853,9 +4888,10 @@ pub fn QCPlugInContext::color_space(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugincontext/bounds()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInContext::bounds(
   self : QCPlugInContext,
 ) -> @CoreFoundation.CGRect {
@@ -4874,15 +4910,16 @@ pub fn QCPlugInContext::bounds(
 #borrow(obj)
 extern "C" fn qcplugincontext_CGLContextObj(
   obj : Object,
-) -> @OpenGL.CGLContextObj = "objc2_QCPlugInContext_CGLContextObj"
+) -> @Objc2Runtime.CGLContextObj = "objc2_QCPlugInContext_CGLContextObj"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugincontext/cglcontextobj()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInContext::cgl_context_obj(
   self : QCPlugInContext,
-) -> @OpenGL.CGLContextObj {
+) -> @Objc2Runtime.CGLContextObj {
   qcplugincontext_CGLContextObj(self.as_object())
 }
 
@@ -4902,9 +4939,10 @@ extern "C" fn qcplugincontext_outputImageProviderFromBufferWithPixelFormat_pixel
 ) -> NullableObject = "objc2_QCPlugInContext_outputImageProviderFromBufferWithPixelFormat_pixelsWide_pixelsHigh_baseAddress_bytesPerRow_releaseCallback_releaseContext_colorSpace_shouldColorMatch_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugincontext/outputimageproviderfrombuffer(withpixelformat:pixelswide:pixelshigh:baseaddress:bytesperrow:releasecallback:releasecontext:colorspace:shouldcolormatch:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugInContext::output_image_provider_from_buffer_with_pixel_format(
   self : QCPlugInContext,
   format : S,
@@ -4956,9 +4994,10 @@ extern "C" fn qcplugincontext_outputImageProviderFromTextureWithPixelFormat_pixe
 ) -> NullableObject = "objc2_QCPlugInContext_outputImageProviderFromTextureWithPixelFormat_pixelsWide_pixelsHigh_name_flipped_releaseCallback_releaseContext_colorSpace_shouldColorMatch_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugincontext/outputimageproviderfromtexture(withpixelformat:pixelswide:pixelshigh:name:flipped:releasecallback:releasecontext:colorspace:shouldcolormatch:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugInContext::output_image_provider_from_texture_with_pixel_format(
   self : QCPlugInContext,
   format : S,
@@ -5104,7 +5143,7 @@ pub fn QCPlugInContext::on_bounds(
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
 pub fn QCPlugInContext::on_cgl_context_obj(
   decl : @Objc2Runtime.ClassDecl,
-  f : (QCPlugInContext) -> @OpenGL.CGLContextObj,
+  f : (QCPlugInContext) -> @Objc2Runtime.CGLContextObj,
 ) -> @Objc2Runtime.ClassDecl {
   decl
   .conform("QCPlugInContext")
@@ -5215,9 +5254,10 @@ pub fn QCPlugInContext::on_output_image_provider_from_texture_with_pixel_format(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/imagebounds()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::image_bounds(
   self : QCPlugInInputImageSource,
 ) -> @CoreFoundation.CGRect {
@@ -5239,9 +5279,10 @@ extern "C" fn qcplugininputimagesource_imageColorSpace(
 ) -> @CoreGraphics.CGColorSpace = "objc2_QCPlugInInputImageSource_imageColorSpace"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/imagecolorspace()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::image_color_space(
   self : QCPlugInInputImageSource,
 ) -> @CoreGraphics.CGColorSpace {
@@ -5249,9 +5290,10 @@ pub fn QCPlugInInputImageSource::image_color_space(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/shouldcolormatch()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::should_color_match(
   self : QCPlugInInputImageSource,
 ) -> Bool {
@@ -5274,9 +5316,10 @@ extern "C" fn qcplugininputimagesource_lockBufferRepresentationWithPixelFormat_c
 ) -> Bool = "objc2_QCPlugInInputImageSource_lockBufferRepresentationWithPixelFormat_colorSpace_forBounds_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/lockbufferrepresentation(withpixelformat:colorspace:forbounds:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugInInputImageSource::lock_buffer_representation_with_pixel_format(
   self : QCPlugInInputImageSource,
   format : S,
@@ -5297,9 +5340,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugInInputImageSource::lock_buffer_represe
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/bufferpixelswide()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::buffer_pixels_wide(
   self : QCPlugInInputImageSource,
 ) -> UInt64 {
@@ -5310,9 +5354,10 @@ pub fn QCPlugInInputImageSource::buffer_pixels_wide(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/bufferpixelshigh()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::buffer_pixels_high(
   self : QCPlugInInputImageSource,
 ) -> UInt64 {
@@ -5323,9 +5368,10 @@ pub fn QCPlugInInputImageSource::buffer_pixels_high(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/bufferpixelformat()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::buffer_pixel_format(
   self : QCPlugInInputImageSource,
 ) -> String? {
@@ -5343,9 +5389,10 @@ extern "C" fn qcplugininputimagesource_bufferColorSpace(
 ) -> @CoreGraphics.CGColorSpace = "objc2_QCPlugInInputImageSource_bufferColorSpace"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/buffercolorspace()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::buffer_color_space(
   self : QCPlugInInputImageSource,
 ) -> @CoreGraphics.CGColorSpace {
@@ -5353,9 +5400,10 @@ pub fn QCPlugInInputImageSource::buffer_color_space(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/bufferbaseaddress()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::buffer_base_address(
   self : QCPlugInInputImageSource,
 ) -> @Objc2Runtime.Ptr {
@@ -5366,9 +5414,10 @@ pub fn QCPlugInInputImageSource::buffer_base_address(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/bufferbytesperrow()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::buffer_bytes_per_row(
   self : QCPlugInInputImageSource,
 ) -> UInt64 {
@@ -5379,9 +5428,10 @@ pub fn QCPlugInInputImageSource::buffer_bytes_per_row(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/unlockbufferrepresentation()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::unlock_buffer_representation(
   self : QCPlugInInputImageSource,
 ) -> Unit {
@@ -5403,9 +5453,10 @@ extern "C" fn qcplugininputimagesource_lockTextureRepresentationWithColorSpace_f
 ) -> Bool = "objc2_QCPlugInInputImageSource_lockTextureRepresentationWithColorSpace_forBounds_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/locktexturerepresentation(with:forbounds:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::lock_texture_representation_with_color_space(
   self : QCPlugInInputImageSource,
   color_space : @CoreGraphics.CGColorSpace,
@@ -5423,9 +5474,10 @@ pub fn QCPlugInInputImageSource::lock_texture_representation_with_color_space(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/texturepixelswide()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::texture_pixels_wide(
   self : QCPlugInInputImageSource,
 ) -> UInt64 {
@@ -5436,9 +5488,10 @@ pub fn QCPlugInInputImageSource::texture_pixels_wide(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/texturepixelshigh()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::texture_pixels_high(
   self : QCPlugInInputImageSource,
 ) -> UInt64 {
@@ -5449,9 +5502,10 @@ pub fn QCPlugInInputImageSource::texture_pixels_high(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/texturetarget()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::texture_target(
   self : QCPlugInInputImageSource,
 ) -> UInt32 {
@@ -5462,9 +5516,10 @@ pub fn QCPlugInInputImageSource::texture_target(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/texturename()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::texture_name(
   self : QCPlugInInputImageSource,
 ) -> UInt32 {
@@ -5481,9 +5536,10 @@ extern "C" fn qcplugininputimagesource_textureColorSpace(
 ) -> @CoreGraphics.CGColorSpace = "objc2_QCPlugInInputImageSource_textureColorSpace"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/texturecolorspace()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::texture_color_space(
   self : QCPlugInInputImageSource,
 ) -> @CoreGraphics.CGColorSpace {
@@ -5491,9 +5547,10 @@ pub fn QCPlugInInputImageSource::texture_color_space(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/textureflipped()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::texture_flipped(
   self : QCPlugInInputImageSource,
 ) -> Bool {
@@ -5504,9 +5561,10 @@ pub fn QCPlugInInputImageSource::texture_flipped(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/texturematrix()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::texture_matrix(
   self : QCPlugInInputImageSource,
 ) -> @Objc2Runtime.Ptr {
@@ -5520,18 +5578,19 @@ pub fn QCPlugInInputImageSource::texture_matrix(
 #borrow(obj, cgl_ctx)
 extern "C" fn qcplugininputimagesource_bindTextureRepresentationToCGLContext_textureUnit_normalizeCoordinates_(
   obj : Object,
-  cgl_ctx : @OpenGL.CGLContextObj,
+  cgl_ctx : @Objc2Runtime.CGLContextObj,
   unit : Int32,
   flag : Bool,
 ) -> Unit = "objc2_QCPlugInInputImageSource_bindTextureRepresentationToCGLContext_textureUnit_normalizeCoordinates_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/bindtexturerepresentation(tocglcontext:textureunit:normalizecoordinates:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::bind_texture_representation_to_cgl_context(
   self : QCPlugInInputImageSource,
-  cgl_ctx : @OpenGL.CGLContextObj,
+  cgl_ctx : @Objc2Runtime.CGLContextObj,
   texture_unit~ : UInt32,
   normalize_coordinates~ : Bool,
 ) -> Unit {
@@ -5549,17 +5608,18 @@ pub fn QCPlugInInputImageSource::bind_texture_representation_to_cgl_context(
 #borrow(obj, cgl_ctx)
 extern "C" fn qcplugininputimagesource_unbindTextureRepresentationFromCGLContext_textureUnit_(
   obj : Object,
-  cgl_ctx : @OpenGL.CGLContextObj,
+  cgl_ctx : @Objc2Runtime.CGLContextObj,
   unit : Int32,
 ) -> Unit = "objc2_QCPlugInInputImageSource_unbindTextureRepresentationFromCGLContext_textureUnit_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/unbindtexturerepresentation(fromcglcontext:textureunit:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::unbind_texture_representation_from_cgl_context(
   self : QCPlugInInputImageSource,
-  cgl_ctx : @OpenGL.CGLContextObj,
+  cgl_ctx : @Objc2Runtime.CGLContextObj,
   texture_unit~ : UInt32,
 ) -> Unit {
   let unit = texture_unit
@@ -5571,9 +5631,10 @@ pub fn QCPlugInInputImageSource::unbind_texture_representation_from_cgl_context(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugininputimagesource/unlocktexturerepresentation()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInInputImageSource::unlock_texture_representation(
   self : QCPlugInInputImageSource,
 ) -> Unit {
@@ -6020,7 +6081,7 @@ pub fn QCPlugInInputImageSource::on_texture_matrix(
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
 pub fn QCPlugInInputImageSource::on_bind_texture_representation_to_cgl_context(
   decl : @Objc2Runtime.ClassDecl,
-  f : (QCPlugInInputImageSource, @OpenGL.CGLContextObj, UInt32, Bool) -> Unit,
+  f : (QCPlugInInputImageSource, @Objc2Runtime.CGLContextObj, UInt32, Bool) -> Unit,
 ) -> @Objc2Runtime.ClassDecl {
   decl
   .conform("QCPlugInInputImageSource")
@@ -6031,7 +6092,7 @@ pub fn QCPlugInInputImageSource::on_bind_texture_representation_to_cgl_context(
       fn(me, inv) {
         f(
           QCPlugInInputImageSource::from_object(me),
-          @OpenGL.CGLContextObj::from_ptr(inv.arg_ptr(0)),
+          @Objc2Runtime.CGLContextObj::from_ptr(inv.arg_ptr(0)),
           inv.arg_int(1).to_int().reinterpret_as_uint(),
           inv.arg_bool(2),
         )
@@ -6048,7 +6109,7 @@ pub fn QCPlugInInputImageSource::on_bind_texture_representation_to_cgl_context(
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
 pub fn QCPlugInInputImageSource::on_unbind_texture_representation_from_cgl_context(
   decl : @Objc2Runtime.ClassDecl,
-  f : (QCPlugInInputImageSource, @OpenGL.CGLContextObj, UInt32) -> Unit,
+  f : (QCPlugInInputImageSource, @Objc2Runtime.CGLContextObj, UInt32) -> Unit,
 ) -> @Objc2Runtime.ClassDecl {
   decl
   .conform("QCPlugInInputImageSource")
@@ -6059,7 +6120,7 @@ pub fn QCPlugInInputImageSource::on_unbind_texture_representation_from_cgl_conte
       fn(me, inv) {
         f(
           QCPlugInInputImageSource::from_object(me),
-          @OpenGL.CGLContextObj::from_ptr(inv.arg_ptr(0)),
+          @Objc2Runtime.CGLContextObj::from_ptr(inv.arg_ptr(0)),
           inv.arg_int(1).to_int().reinterpret_as_uint(),
         )
       },
@@ -6087,9 +6148,10 @@ pub fn QCPlugInInputImageSource::on_unlock_texture_representation(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginoutputimageprovider/imagebounds()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInOutputImageProvider::image_bounds(
   self : QCPlugInOutputImageProvider,
 ) -> @CoreFoundation.CGRect {
@@ -6111,9 +6173,10 @@ extern "C" fn qcpluginoutputimageprovider_imageColorSpace(
 ) -> @CoreGraphics.CGColorSpace = "objc2_QCPlugInOutputImageProvider_imageColorSpace"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginoutputimageprovider/imagecolorspace()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInOutputImageProvider::image_color_space(
   self : QCPlugInOutputImageProvider,
 ) -> @CoreGraphics.CGColorSpace {
@@ -6121,9 +6184,10 @@ pub fn QCPlugInOutputImageProvider::image_color_space(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginoutputimageprovider/shouldcolormatch()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInOutputImageProvider::should_color_match(
   self : QCPlugInOutputImageProvider,
 ) -> Bool {
@@ -6134,9 +6198,10 @@ pub fn QCPlugInOutputImageProvider::should_color_match(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginoutputimageprovider/supportedbufferpixelformats()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInOutputImageProvider::supported_buffer_pixel_formats(
   self : QCPlugInOutputImageProvider,
 ) -> @Foundation.NSArray? {
@@ -6165,9 +6230,10 @@ extern "C" fn qcpluginoutputimageprovider_renderToBuffer_withBytesPerRow_pixelFo
 ) -> Bool = "objc2_QCPlugInOutputImageProvider_renderToBuffer_withBytesPerRow_pixelFormat_forBounds_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginoutputimageprovider/render(tobuffer:withbytesperrow:pixelformat:forbounds:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugInOutputImageProvider::render_to_buffer(
   self : QCPlugInOutputImageProvider,
   base_address : Bytes,
@@ -6192,9 +6258,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugInOutputImageProvider::render_to_buffer
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginoutputimageprovider/supportedrenderedtexturepixelformats()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInOutputImageProvider::supported_rendered_texture_pixel_formats(
   self : QCPlugInOutputImageProvider,
 ) -> @Foundation.NSArray? {
@@ -6213,7 +6280,7 @@ pub fn QCPlugInOutputImageProvider::supported_rendered_texture_pixel_formats(
 #borrow(obj, cgl_ctx, format)
 extern "C" fn qcpluginoutputimageprovider_copyRenderedTextureForCGLContext_pixelFormat_bounds_isFlipped_(
   obj : Object,
-  cgl_ctx : @OpenGL.CGLContextObj,
+  cgl_ctx : @Objc2Runtime.CGLContextObj,
   format : Object,
   bounds_f0 : Double,
   bounds_f1 : Double,
@@ -6222,12 +6289,13 @@ extern "C" fn qcpluginoutputimageprovider_copyRenderedTextureForCGLContext_pixel
 ) -> Int32 = "objc2_QCPlugInOutputImageProvider_copyRenderedTextureForCGLContext_pixelFormat_bounds_isFlipped_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginoutputimageprovider/copyrenderedtexture(forcglcontext:pixelformat:bounds:isflipped:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugInOutputImageProvider::copy_rendered_texture_for_cgl_context_pixel_format_bounds_is_flipped(
   self : QCPlugInOutputImageProvider,
-  cgl_ctx : @OpenGL.CGLContextObj,
+  cgl_ctx : @Objc2Runtime.CGLContextObj,
   format : S,
   bounds : @CoreFoundation.CGRect,
 ) -> (UInt32, Bool) {
@@ -6250,17 +6318,18 @@ pub fn[S : @Foundation.ToNSString] QCPlugInOutputImageProvider::copy_rendered_te
 extern "C" fn qcpluginoutputimageprovider_releaseRenderedTexture_forCGLContext_(
   obj : Object,
   name : Int32,
-  cgl_ctx : @OpenGL.CGLContextObj,
+  cgl_ctx : @Objc2Runtime.CGLContextObj,
 ) -> Unit = "objc2_QCPlugInOutputImageProvider_releaseRenderedTexture_forCGLContext_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginoutputimageprovider/releaserenderedtexture(_:forcglcontext:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInOutputImageProvider::release_rendered_texture(
   self : QCPlugInOutputImageProvider,
   name : UInt32,
-  for_cgl_context~ : @OpenGL.CGLContextObj,
+  for_cgl_context~ : @Objc2Runtime.CGLContextObj,
 ) -> Unit {
   let cgl_ctx = for_cgl_context
   qcpluginoutputimageprovider_releaseRenderedTexture_forCGLContext_(
@@ -6274,16 +6343,17 @@ pub fn QCPlugInOutputImageProvider::release_rendered_texture(
 #borrow(obj, cgl_ctx)
 extern "C" fn qcpluginoutputimageprovider_canRenderWithCGLContext_(
   obj : Object,
-  cgl_ctx : @OpenGL.CGLContextObj,
+  cgl_ctx : @Objc2Runtime.CGLContextObj,
 ) -> Bool = "objc2_QCPlugInOutputImageProvider_canRenderWithCGLContext_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginoutputimageprovider/canrender(withcglcontext:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInOutputImageProvider::can_render_with_cgl_context(
   self : QCPlugInOutputImageProvider,
-  cgl_ctx : @OpenGL.CGLContextObj,
+  cgl_ctx : @Objc2Runtime.CGLContextObj,
 ) -> Bool {
   qcpluginoutputimageprovider_canRenderWithCGLContext_(
     self.as_object(),
@@ -6295,7 +6365,7 @@ pub fn QCPlugInOutputImageProvider::can_render_with_cgl_context(
 #borrow(obj, cgl_ctx)
 extern "C" fn qcpluginoutputimageprovider_renderWithCGLContext_forBounds_(
   obj : Object,
-  cgl_ctx : @OpenGL.CGLContextObj,
+  cgl_ctx : @Objc2Runtime.CGLContextObj,
   bounds_f0 : Double,
   bounds_f1 : Double,
   bounds_f2 : Double,
@@ -6303,12 +6373,13 @@ extern "C" fn qcpluginoutputimageprovider_renderWithCGLContext_forBounds_(
 ) -> Bool = "objc2_QCPlugInOutputImageProvider_renderWithCGLContext_forBounds_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginoutputimageprovider/render(withcglcontext:forbounds:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCPlugInOutputImageProvider::render_with_cgl_context(
   self : QCPlugInOutputImageProvider,
-  cgl_ctx : @OpenGL.CGLContextObj,
+  cgl_ctx : @Objc2Runtime.CGLContextObj,
   for_bounds~ : @CoreFoundation.CGRect,
 ) -> Bool {
   let bounds = for_bounds
@@ -6498,7 +6569,7 @@ pub fn QCPlugInOutputImageProvider::on_supported_rendered_texture_pixel_formats(
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
 pub fn QCPlugInOutputImageProvider::on_release_rendered_texture(
   decl : @Objc2Runtime.ClassDecl,
-  f : (QCPlugInOutputImageProvider, UInt32, @OpenGL.CGLContextObj) -> Unit,
+  f : (QCPlugInOutputImageProvider, UInt32, @Objc2Runtime.CGLContextObj) -> Unit,
 ) -> @Objc2Runtime.ClassDecl {
   decl
   .conform("QCPlugInOutputImageProvider")
@@ -6510,7 +6581,7 @@ pub fn QCPlugInOutputImageProvider::on_release_rendered_texture(
         f(
           QCPlugInOutputImageProvider::from_object(me),
           inv.arg_int(0).to_int().reinterpret_as_uint(),
-          @OpenGL.CGLContextObj::from_ptr(inv.arg_ptr(1)),
+          @Objc2Runtime.CGLContextObj::from_ptr(inv.arg_ptr(1)),
         )
       },
     )
@@ -6525,7 +6596,7 @@ pub fn QCPlugInOutputImageProvider::on_release_rendered_texture(
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
 pub fn QCPlugInOutputImageProvider::on_can_render_with_cgl_context(
   decl : @Objc2Runtime.ClassDecl,
-  f : (QCPlugInOutputImageProvider, @OpenGL.CGLContextObj) -> Bool,
+  f : (QCPlugInOutputImageProvider, @Objc2Runtime.CGLContextObj) -> Bool,
 ) -> @Objc2Runtime.ClassDecl {
   decl
   .conform("QCPlugInOutputImageProvider")
@@ -6536,7 +6607,7 @@ pub fn QCPlugInOutputImageProvider::on_can_render_with_cgl_context(
     ) {
       let r = f(
         QCPlugInOutputImageProvider::from_object(me),
-        @OpenGL.CGLContextObj::from_ptr(inv.arg_ptr(0)),
+        @Objc2Runtime.CGLContextObj::from_ptr(inv.arg_ptr(0)),
       )
       inv.set_return_int(if r { 1L } else { 0L })
     })
@@ -6553,7 +6624,7 @@ pub fn QCPlugInOutputImageProvider::on_render_with_cgl_context(
   decl : @Objc2Runtime.ClassDecl,
   f : (
     QCPlugInOutputImageProvider,
-    @OpenGL.CGLContextObj,
+    @Objc2Runtime.CGLContextObj,
     @CoreFoundation.CGRect,
   ) -> Bool,
 ) -> @Objc2Runtime.ClassDecl {
@@ -6567,7 +6638,7 @@ pub fn QCPlugInOutputImageProvider::on_render_with_cgl_context(
         let a1 = inv.arg_doubles(1, 4)
         let r = f(
           QCPlugInOutputImageProvider::from_object(me),
-          @OpenGL.CGLContextObj::from_ptr(inv.arg_ptr(0)),
+          @Objc2Runtime.CGLContextObj::from_ptr(inv.arg_ptr(0)),
           @CoreFoundation.CGRect::new(a1[0], a1[1], a1[2], a1[3]),
         )
         inv.set_return_int(if r { 1L } else { 0L })
@@ -6577,9 +6648,10 @@ pub fn QCPlugInOutputImageProvider::on_render_with_cgl_context(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrenderer/attributes()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRenderer::attributes(
   self : QCCompositionRenderer,
 ) -> @Foundation.NSDictionary? {
@@ -6595,9 +6667,10 @@ pub fn QCCompositionRenderer::attributes(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrenderer/inputkeys()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRenderer::input_keys(
   self : QCCompositionRenderer,
 ) -> @Foundation.NSArray? {
@@ -6613,9 +6686,10 @@ pub fn QCCompositionRenderer::input_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrenderer/outputkeys()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRenderer::output_keys(
   self : QCCompositionRenderer,
 ) -> @Foundation.NSArray? {
@@ -6631,9 +6705,10 @@ pub fn QCCompositionRenderer::output_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrenderer/setvalue(_:forinputkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionRenderer::set_value(
   self : QCCompositionRenderer,
   value : @Foundation.NSObject,
@@ -6650,9 +6725,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionRenderer::set_value(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrenderer/value(forinputkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionRenderer::value_for_input_key(
   self : QCCompositionRenderer,
   key : S,
@@ -6671,9 +6747,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionRenderer::value_for_input_key(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrenderer/value(foroutputkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionRenderer::value_for_output_key(
   self : QCCompositionRenderer,
   key : S,
@@ -6692,9 +6769,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionRenderer::value_for_output_key(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrenderer/value(foroutputkey:oftype:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] QCCompositionRenderer::value_for_output_key_of_type(
   self : QCCompositionRenderer,
   key : S,
@@ -6716,9 +6794,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] QCCompositionRen
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrenderer/propertylistfrominputvalues()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRenderer::property_list_from_input_values(
   self : QCCompositionRenderer,
 ) -> @Foundation.NSObject? {
@@ -6734,9 +6813,10 @@ pub fn QCCompositionRenderer::property_list_from_input_values(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrenderer/setinputvalueswithpropertylist(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRenderer::set_input_values_with_property_list(
   self : QCCompositionRenderer,
   plist : @Foundation.NSObject,
@@ -6749,9 +6829,10 @@ pub fn QCCompositionRenderer::set_input_values_with_property_list(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrenderer/userinfo()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRenderer::user_info(
   self : QCCompositionRenderer,
 ) -> @Foundation.NSMutableDictionary? {
@@ -8186,9 +8267,10 @@ pub fn IKScannerDeviceViewDelegate::on_did_encounter_error(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/attributes()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::attributes() -> @Foundation.NSDictionary? {
   match
     @Objc2Runtime.msg_send_id(
@@ -8202,9 +8284,10 @@ pub fn QCPlugIn::attributes() -> @Foundation.NSDictionary? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/attributesforpropertyport(withkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::attributes_for_property_port_with_key(
   key : S,
 ) -> @Foundation.NSDictionary? {
@@ -8222,9 +8305,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::attributes_for_property_port_with_k
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/sortedpropertyportkeys()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::sorted_property_port_keys() -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id(
@@ -8238,9 +8322,10 @@ pub fn QCPlugIn::sorted_property_port_keys() -> @Foundation.NSArray? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/executionmode()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::execution_mode() -> QCPlugInExecutionMode {
   (
     @Objc2Runtime.enum_from_i32(
@@ -8252,9 +8337,10 @@ pub fn QCPlugIn::execution_mode() -> QCPlugInExecutionMode {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/timemode()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::time_mode() -> QCPlugInTimeMode {
   (
     @Objc2Runtime.enum_from_i32(
@@ -8266,9 +8352,10 @@ pub fn QCPlugIn::time_mode() -> QCPlugInTimeMode {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/pluginkeys()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::plug_in_keys() -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id(
@@ -8282,9 +8369,10 @@ pub fn QCPlugIn::plug_in_keys() -> @Foundation.NSArray? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/startexecution(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::start_execution(
   self : QCPlugIn,
   context : QCPlugInContext,
@@ -8297,9 +8385,10 @@ pub fn QCPlugIn::start_execution(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/enableexecution(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::enable_execution(
   self : QCPlugIn,
   context : QCPlugInContext,
@@ -8321,9 +8410,10 @@ extern "C" fn qcplugin_executionTimeForContext_atTime_withArguments_(
 ) -> Double = "objc2_QCPlugIn_executionTimeForContext_atTime_withArguments_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/executiontime(for:attime:witharguments:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::execution_time_for_context(
   self : QCPlugIn,
   context : QCPlugInContext,
@@ -8350,9 +8440,10 @@ extern "C" fn qcplugin_execute_atTime_withArguments_(
 ) -> Bool = "objc2_QCPlugIn_execute_atTime_withArguments_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/execute(_:attime:witharguments:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::execute(
   self : QCPlugIn,
   context : QCPlugInContext,
@@ -8370,9 +8461,10 @@ pub fn QCPlugIn::execute(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/disableexecution(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::disable_execution(
   self : QCPlugIn,
   context : QCPlugInContext,
@@ -8385,9 +8477,10 @@ pub fn QCPlugIn::disable_execution(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/stopexecution(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::stop_execution(
   self : QCPlugIn,
   context : QCPlugInContext,
@@ -8400,9 +8493,10 @@ pub fn QCPlugIn::stop_execution(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/serializedvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::serialized_value_for_key(
   self : QCPlugIn,
   key : S,
@@ -8421,9 +8515,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::serialized_value_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/setserializedvalue(_:forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::set_serialized_value(
   self : QCPlugIn,
   serialized_value : @Foundation.NSObject,
@@ -8440,9 +8535,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::set_serialized_value(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/didvalue(forinputkeychange:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::did_value_for_input_key_change(
   self : QCPlugIn,
   key : S,
@@ -8456,9 +8552,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::did_value_for_input_key_change(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/value(forinputkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::value_for_input_key(
   self : QCPlugIn,
   key : S,
@@ -8477,9 +8574,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::value_for_input_key(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/setvalue(_:foroutputkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::set_value(
   self : QCPlugIn,
   value : @Foundation.NSObject,
@@ -8496,9 +8594,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::set_value(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/addinputport(withtype:forkey:withattributes:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] QCPlugIn::add_input_port_with_type(
   self : QCPlugIn,
   type_ : S,
@@ -8519,9 +8618,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] QCPlugIn::add_in
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/removeinputport(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::remove_input_port_for_key(
   self : QCPlugIn,
   key : S,
@@ -8535,9 +8635,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::remove_input_port_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/addoutputport(withtype:forkey:withattributes:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] QCPlugIn::add_output_port_with_type(
   self : QCPlugIn,
   type_ : S,
@@ -8558,9 +8659,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] QCPlugIn::add_ou
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/removeoutputport(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::remove_output_port_for_key(
   self : QCPlugIn,
   key : S,
@@ -8574,9 +8676,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::remove_output_port_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/load(atpath:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::load_plug_in_at_path(
   path : S,
 ) -> Bool {
@@ -8589,9 +8692,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::load_plug_in_at_path(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/registerclass(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::register_plug_in_class(a_class : Class) -> Unit {
   @Objc2Runtime.msg_send_void_cls_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8601,9 +8705,10 @@ pub fn QCPlugIn::register_plug_in_class(a_class : Class) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcplugin/createviewcontroller()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::create_view_controller(
   self : QCPlugIn,
 ) -> QCPlugInViewController? {
@@ -8619,9 +8724,10 @@ pub fn QCPlugIn::create_view_controller(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8630,9 +8736,10 @@ pub fn QCPlugIn::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8641,9 +8748,10 @@ pub fn QCPlugIn::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::init(self : QCPlugIn) -> QCPlugIn {
   QCPlugIn::from_object(
     @Objc2Runtime.nonnull_result(
@@ -8658,9 +8766,10 @@ pub fn QCPlugIn::init(self : QCPlugIn) -> QCPlugIn {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::new() -> QCPlugIn {
   QCPlugIn::from_object(
     @Objc2Runtime.nonnull_result(
@@ -8675,9 +8784,10 @@ pub fn QCPlugIn::new() -> QCPlugIn {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::alloc() -> QCPlugIn {
   QCPlugIn::from_object(
     @Objc2Runtime.nonnull_result(
@@ -8692,9 +8802,10 @@ pub fn QCPlugIn::alloc() -> QCPlugIn {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8704,9 +8815,10 @@ pub fn QCPlugIn::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8716,9 +8828,10 @@ pub fn QCPlugIn::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -8735,9 +8848,10 @@ pub fn QCPlugIn::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8747,9 +8861,10 @@ pub fn QCPlugIn::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8759,9 +8874,10 @@ pub fn QCPlugIn::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8771,9 +8887,10 @@ pub fn QCPlugIn::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8782,9 +8899,10 @@ pub fn QCPlugIn::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8793,9 +8911,10 @@ pub fn QCPlugIn::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8804,9 +8923,10 @@ pub fn QCPlugIn::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -8820,9 +8940,10 @@ pub fn QCPlugIn::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -8836,9 +8957,10 @@ pub fn QCPlugIn::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8847,9 +8969,10 @@ pub fn QCPlugIn::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8859,9 +8982,10 @@ pub fn QCPlugIn::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -8885,9 +9009,10 @@ pub fn QCPlugIn::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -8899,9 +9024,10 @@ pub fn QCPlugIn::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8910,9 +9036,10 @@ pub fn QCPlugIn::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -8921,9 +9048,10 @@ pub fn QCPlugIn::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -8943,9 +9071,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::key_paths_for_values_affecting_valu
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -8958,9 +9087,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::automatically_notifies_observers_fo
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugIn::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -8978,9 +9108,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugIn::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -8998,9 +9129,10 @@ pub fn QCPlugIn::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugIn::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCPlugIn"),
@@ -9009,9 +9141,10 @@ pub fn QCPlugIn::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccomposition/init(file:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCComposition::composition_with_file(
   path : S,
 ) -> QCComposition? {
@@ -9029,9 +9162,10 @@ pub fn[S : @Foundation.ToNSString] QCComposition::composition_with_file(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccomposition/init(data:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::composition_with_data(
   data : @Foundation.NSData,
 ) -> QCComposition? {
@@ -9048,9 +9182,10 @@ pub fn QCComposition::composition_with_data(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccomposition/protocols()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::protocols(self : QCComposition) -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -9064,9 +9199,10 @@ pub fn QCComposition::protocols(self : QCComposition) -> @Foundation.NSArray? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccomposition/attributes()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::attributes(
   self : QCComposition,
 ) -> @Foundation.NSDictionary? {
@@ -9082,9 +9218,10 @@ pub fn QCComposition::attributes(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccomposition/inputkeys()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::input_keys(self : QCComposition) -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -9098,9 +9235,10 @@ pub fn QCComposition::input_keys(self : QCComposition) -> @Foundation.NSArray? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccomposition/outputkeys()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::output_keys(self : QCComposition) -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -9114,9 +9252,10 @@ pub fn QCComposition::output_keys(self : QCComposition) -> @Foundation.NSArray? 
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccomposition/identifier()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::identifier(self : QCComposition) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -9126,9 +9265,10 @@ pub fn QCComposition::identifier(self : QCComposition) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9137,9 +9277,10 @@ pub fn QCComposition::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9148,9 +9289,10 @@ pub fn QCComposition::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::init(self : QCComposition) -> QCComposition {
   QCComposition::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9165,9 +9307,10 @@ pub fn QCComposition::init(self : QCComposition) -> QCComposition {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::new() -> QCComposition {
   QCComposition::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9182,9 +9325,10 @@ pub fn QCComposition::new() -> QCComposition {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::alloc() -> QCComposition {
   QCComposition::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9199,9 +9343,10 @@ pub fn QCComposition::alloc() -> QCComposition {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9211,9 +9356,10 @@ pub fn QCComposition::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -9225,9 +9371,10 @@ pub fn QCComposition::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -9244,9 +9391,10 @@ pub fn QCComposition::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9256,9 +9404,10 @@ pub fn QCComposition::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9268,9 +9417,10 @@ pub fn QCComposition::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9280,9 +9430,10 @@ pub fn QCComposition::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9291,9 +9442,10 @@ pub fn QCComposition::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9302,9 +9454,10 @@ pub fn QCComposition::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9313,9 +9466,10 @@ pub fn QCComposition::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9329,9 +9483,10 @@ pub fn QCComposition::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9345,9 +9500,10 @@ pub fn QCComposition::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9356,9 +9512,10 @@ pub fn QCComposition::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9368,9 +9525,10 @@ pub fn QCComposition::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -9394,9 +9552,10 @@ pub fn QCComposition::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -9408,9 +9567,10 @@ pub fn QCComposition::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9419,9 +9579,10 @@ pub fn QCComposition::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9430,9 +9591,10 @@ pub fn QCComposition::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCComposition::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -9452,9 +9614,10 @@ pub fn[S : @Foundation.ToNSString] QCComposition::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCComposition::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -9467,9 +9630,10 @@ pub fn[S : @Foundation.ToNSString] QCComposition::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCComposition::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -9487,9 +9651,10 @@ pub fn[S : @Foundation.ToNSString] QCComposition::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -9507,9 +9672,10 @@ pub fn QCComposition::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCComposition::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCComposition"),
@@ -9518,9 +9684,10 @@ pub fn QCComposition::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrepository/shared()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::shared_composition_repository() -> QCCompositionRepository? {
   match
     @Objc2Runtime.msg_send_id(
@@ -9534,9 +9701,10 @@ pub fn QCCompositionRepository::shared_composition_repository() -> QCComposition
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrepository/composition(withidentifier:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionRepository::composition_with_identifier(
   self : QCCompositionRepository,
   identifier : S,
@@ -9555,9 +9723,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionRepository::composition_with_ide
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrepository/compositions(withprotocols:andattributes:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::compositions_with_protocols(
   self : QCCompositionRepository,
   protocols : @Foundation.NSArray,
@@ -9578,9 +9747,10 @@ pub fn QCCompositionRepository::compositions_with_protocols(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionrepository/allcompositions()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::all_compositions(
   self : QCCompositionRepository,
 ) -> @Foundation.NSArray? {
@@ -9596,9 +9766,10 @@ pub fn QCCompositionRepository::all_compositions(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9607,9 +9778,10 @@ pub fn QCCompositionRepository::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9618,9 +9790,10 @@ pub fn QCCompositionRepository::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::init(
   self : QCCompositionRepository,
 ) -> QCCompositionRepository {
@@ -9637,9 +9810,10 @@ pub fn QCCompositionRepository::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::new() -> QCCompositionRepository {
   QCCompositionRepository::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9654,9 +9828,10 @@ pub fn QCCompositionRepository::new() -> QCCompositionRepository {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::alloc() -> QCCompositionRepository {
   QCCompositionRepository::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9671,9 +9846,10 @@ pub fn QCCompositionRepository::alloc() -> QCCompositionRepository {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -9685,9 +9861,10 @@ pub fn QCCompositionRepository::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -9699,9 +9876,10 @@ pub fn QCCompositionRepository::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -9718,9 +9896,10 @@ pub fn QCCompositionRepository::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9730,9 +9909,10 @@ pub fn QCCompositionRepository::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9742,9 +9922,10 @@ pub fn QCCompositionRepository::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9754,9 +9935,10 @@ pub fn QCCompositionRepository::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9765,9 +9947,10 @@ pub fn QCCompositionRepository::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9776,9 +9959,10 @@ pub fn QCCompositionRepository::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9787,9 +9971,10 @@ pub fn QCCompositionRepository::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9803,9 +9988,10 @@ pub fn QCCompositionRepository::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9819,9 +10005,10 @@ pub fn QCCompositionRepository::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9830,9 +10017,10 @@ pub fn QCCompositionRepository::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9842,9 +10030,10 @@ pub fn QCCompositionRepository::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -9868,9 +10057,10 @@ pub fn QCCompositionRepository::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -9882,9 +10072,10 @@ pub fn QCCompositionRepository::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9893,9 +10084,10 @@ pub fn QCCompositionRepository::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -9904,9 +10096,10 @@ pub fn QCCompositionRepository::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionRepository::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -9926,9 +10119,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionRepository::key_paths_for_values
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionRepository::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -9941,9 +10135,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionRepository::automatically_notifi
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionRepository::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -9961,9 +10156,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionRepository::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -9981,9 +10177,10 @@ pub fn QCCompositionRepository::class_fallbacks_for_keyed_archiver() -> @Foundat
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionRepository::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionRepository"),
@@ -10000,9 +10197,10 @@ extern "C" fn qcrenderer_initWithComposition_colorSpace_(
 ) -> NullableObject = "objc2_QCRenderer_initWithComposition_colorSpace_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcrenderer/init(composition:colorspace:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::init_with_composition(
   self : QCRenderer,
   composition : QCComposition,
@@ -10024,20 +10222,21 @@ pub fn QCRenderer::init_with_composition(
 #borrow(obj, context, format, color_space, composition)
 extern "C" fn qcrenderer_initWithCGLContext_pixelFormat_colorSpace_composition_(
   obj : Object,
-  context : @OpenGL.CGLContextObj,
-  format : @OpenGL.CGLPixelFormatObj,
+  context : @Objc2Runtime.CGLContextObj,
+  format : @Objc2Runtime.CGLPixelFormatObj,
   color_space : @CoreGraphics.CGColorSpace,
   composition : Object,
 ) -> NullableObject = "objc2_QCRenderer_initWithCGLContext_pixelFormat_colorSpace_composition_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcrenderer/init(cglcontext:pixelformat:colorspace:composition:)-7at42
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::init_with_cgl_context(
   self : QCRenderer,
-  context : @OpenGL.CGLContextObj,
-  pixel_format~ : @OpenGL.CGLPixelFormatObj,
+  context : @Objc2Runtime.CGLContextObj,
+  pixel_format~ : @Objc2Runtime.CGLPixelFormatObj,
   color_space~ : @CoreGraphics.CGColorSpace,
   composition~ : QCComposition,
 ) -> QCRenderer {
@@ -10067,9 +10266,10 @@ extern "C" fn qcrenderer_initOffScreenWithSize_colorSpace_composition_(
 ) -> NullableObject = "objc2_QCRenderer_initOffScreenWithSize_colorSpace_composition_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcrenderer/init(offscreenwith:colorspace:composition:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::init_off_screen_with_size(
   self : QCRenderer,
   size : @CoreFoundation.CGSize,
@@ -10091,9 +10291,10 @@ pub fn QCRenderer::init_off_screen_with_size(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcrenderer/init(openglcontext:pixelformat:file:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCRenderer::init_with_open_gl_context(
   self : QCRenderer,
   context : @AppKit.NSOpenGLContext,
@@ -10127,9 +10328,10 @@ extern "C" fn qcrenderer_renderAtTime_arguments_(
 ) -> Bool = "objc2_QCRenderer_renderAtTime_arguments_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcrenderer/render(attime:arguments:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::render_at_time(
   self : QCRenderer,
   time : Double,
@@ -10151,9 +10353,10 @@ extern "C" fn qcrenderer_renderingTimeForTime_arguments_(
 ) -> Double = "objc2_QCRenderer_renderingTimeForTime_arguments_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcrenderer/renderingtime(fortime:arguments:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::rendering_time_for_time(
   self : QCRenderer,
   time : Double,
@@ -10167,9 +10370,10 @@ pub fn QCRenderer::rendering_time_for_time(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcrenderer/composition()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::composition(self : QCRenderer) -> QCComposition? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -10183,9 +10387,10 @@ pub fn QCRenderer::composition(self : QCRenderer) -> QCComposition? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcrenderer/snapshotimage()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::snapshot_image(self : QCRenderer) -> @AppKit.NSImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -10199,9 +10404,10 @@ pub fn QCRenderer::snapshot_image(self : QCRenderer) -> @AppKit.NSImage? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcrenderer/createsnapshotimage(oftype:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCRenderer::create_snapshot_image_of_type(
   self : QCRenderer,
   type_ : S,
@@ -10220,9 +10426,10 @@ pub fn[S : @Foundation.ToNSString] QCRenderer::create_snapshot_image_of_type(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10231,9 +10438,10 @@ pub fn QCRenderer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10242,9 +10450,10 @@ pub fn QCRenderer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::init(self : QCRenderer) -> QCRenderer {
   QCRenderer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10259,9 +10468,10 @@ pub fn QCRenderer::init(self : QCRenderer) -> QCRenderer {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::new() -> QCRenderer {
   QCRenderer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10276,9 +10486,10 @@ pub fn QCRenderer::new() -> QCRenderer {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::alloc() -> QCRenderer {
   QCRenderer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10293,9 +10504,10 @@ pub fn QCRenderer::alloc() -> QCRenderer {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10305,9 +10517,10 @@ pub fn QCRenderer::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -10319,9 +10532,10 @@ pub fn QCRenderer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -10338,9 +10552,10 @@ pub fn QCRenderer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10350,9 +10565,10 @@ pub fn QCRenderer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10362,9 +10578,10 @@ pub fn QCRenderer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10374,9 +10591,10 @@ pub fn QCRenderer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10385,9 +10603,10 @@ pub fn QCRenderer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10396,9 +10615,10 @@ pub fn QCRenderer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10407,9 +10627,10 @@ pub fn QCRenderer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -10423,9 +10644,10 @@ pub fn QCRenderer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -10439,9 +10661,10 @@ pub fn QCRenderer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10450,9 +10673,10 @@ pub fn QCRenderer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10462,9 +10686,10 @@ pub fn QCRenderer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -10488,9 +10713,10 @@ pub fn QCRenderer::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -10502,9 +10728,10 @@ pub fn QCRenderer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10513,9 +10740,10 @@ pub fn QCRenderer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10524,9 +10752,10 @@ pub fn QCRenderer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCRenderer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -10546,9 +10775,10 @@ pub fn[S : @Foundation.ToNSString] QCRenderer::key_paths_for_values_affecting_va
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCRenderer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -10561,9 +10791,10 @@ pub fn[S : @Foundation.ToNSString] QCRenderer::automatically_notifies_observers_
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCRenderer::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -10581,9 +10812,10 @@ pub fn[S : @Foundation.ToNSString] QCRenderer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -10601,9 +10833,10 @@ pub fn QCRenderer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCRenderer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCRenderer"),
@@ -10631,8 +10864,8 @@ pub fn QCRenderer::new_with_composition(
 ///|
 /// `QCRenderer::alloc()` then `QCRenderer::init_with_cgl_context_pixel_format_color_space_composition`.
 pub fn QCRenderer::new_with_cgl_context(
-  context : @OpenGL.CGLContextObj,
-  pixel_format~ : @OpenGL.CGLPixelFormatObj,
+  context : @Objc2Runtime.CGLContextObj,
+  pixel_format~ : @Objc2Runtime.CGLPixelFormatObj,
   color_space~ : @CoreGraphics.CGColorSpace,
   composition~ : QCComposition,
 ) -> QCRenderer {
@@ -10684,9 +10917,10 @@ pub fn[S : @Foundation.ToNSString] QCRenderer::new_with_open_gl_context(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionlayer/compositionlayerwithfile:
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::composition_layer_with_file(
   path : S,
 ) -> QCCompositionLayer? {
@@ -10704,9 +10938,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionLayer::composition_layer_with_fi
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionlayer/compositionlayerwithcomposition:
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::composition_layer_with_composition(
   composition : QCComposition,
 ) -> QCCompositionLayer? {
@@ -10723,9 +10958,10 @@ pub fn QCCompositionLayer::composition_layer_with_composition(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionlayer/init(file:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::init_with_file(
   self : QCCompositionLayer,
   path : S,
@@ -10745,9 +10981,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionLayer::init_with_file(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionlayer/init(composition:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::init_with_composition(
   self : QCCompositionLayer,
   composition : QCComposition,
@@ -10766,9 +11003,10 @@ pub fn QCCompositionLayer::init_with_composition(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionlayer/composition()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::composition(
   self : QCCompositionLayer,
 ) -> QCComposition? {
@@ -10784,7 +11022,8 @@ pub fn QCCompositionLayer::composition(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -10793,9 +11032,10 @@ pub fn QCCompositionLayer::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/layer
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::layer() -> QCCompositionLayer {
   QCCompositionLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10810,9 +11050,10 @@ pub fn QCCompositionLayer::layer() -> QCCompositionLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::init(
   self : QCCompositionLayer,
 ) -> QCCompositionLayer {
@@ -10829,9 +11070,10 @@ pub fn QCCompositionLayer::init(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init(layer:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::init_with_layer(
   self : QCCompositionLayer,
   layer : @Foundation.NSObject,
@@ -10850,9 +11092,10 @@ pub fn QCCompositionLayer::init_with_layer(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/defaultvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::default_value_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -10870,9 +11113,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionLayer::default_value_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/needsdisplay(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::needs_display_for_key(
   key : S,
 ) -> Bool {
@@ -10885,9 +11129,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionLayer::needs_display_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/cornercurveexpansionfactor(_:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::corner_curve_expansion_factor(
   curve : S,
 ) -> Double {
@@ -10900,9 +11145,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionLayer::corner_curve_expansion_fa
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/defaultaction(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::default_action_for_key(
   event : S,
 ) -> @QuartzCore.CAAction? {
@@ -10920,9 +11166,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionLayer::default_action_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init(remoteclientid:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::layer_with_remote_client_id(
   client_id : UInt32,
 ) -> @QuartzCore.CALayer {
@@ -10940,9 +11187,10 @@ pub fn QCCompositionLayer::layer_with_remote_client_id(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -10951,9 +11199,10 @@ pub fn QCCompositionLayer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -10962,9 +11211,10 @@ pub fn QCCompositionLayer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::new() -> QCCompositionLayer {
   QCCompositionLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10979,9 +11229,10 @@ pub fn QCCompositionLayer::new() -> QCCompositionLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::alloc() -> QCCompositionLayer {
   QCCompositionLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -10996,9 +11247,10 @@ pub fn QCCompositionLayer::alloc() -> QCCompositionLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -11010,9 +11262,10 @@ pub fn QCCompositionLayer::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -11024,9 +11277,10 @@ pub fn QCCompositionLayer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -11043,9 +11297,10 @@ pub fn QCCompositionLayer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -11055,9 +11310,10 @@ pub fn QCCompositionLayer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -11067,9 +11323,10 @@ pub fn QCCompositionLayer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -11079,9 +11336,10 @@ pub fn QCCompositionLayer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -11090,9 +11348,10 @@ pub fn QCCompositionLayer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -11101,9 +11360,10 @@ pub fn QCCompositionLayer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -11112,9 +11372,10 @@ pub fn QCCompositionLayer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -11128,9 +11389,10 @@ pub fn QCCompositionLayer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -11144,9 +11406,10 @@ pub fn QCCompositionLayer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -11155,9 +11418,10 @@ pub fn QCCompositionLayer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -11167,9 +11431,10 @@ pub fn QCCompositionLayer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -11193,9 +11458,10 @@ pub fn QCCompositionLayer::cancel_previous_perform_requests_with_target_selector
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -11207,9 +11473,10 @@ pub fn QCCompositionLayer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -11218,9 +11485,10 @@ pub fn QCCompositionLayer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -11229,9 +11497,10 @@ pub fn QCCompositionLayer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -11251,9 +11520,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionLayer::key_paths_for_values_affe
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -11266,9 +11536,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionLayer::automatically_notifies_ob
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -11286,9 +11557,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionLayer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -11306,9 +11578,10 @@ pub fn QCCompositionLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.N
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionLayer"),
@@ -11320,6 +11593,7 @@ pub fn QCCompositionLayer::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `QCCompositionLayer::alloc()` then `QCCompositionLayer::init_with_file`.
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::new_with_file(
   path : S,
 ) -> QCCompositionLayer {
@@ -11331,6 +11605,7 @@ pub fn[S : @Foundation.ToNSString] QCCompositionLayer::new_with_file(
 
 ///|
 /// `QCCompositionLayer::alloc()` then `QCCompositionLayer::init_with_composition`.
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::new_with_composition(
   composition : QCComposition,
 ) -> QCCompositionLayer {
@@ -11344,6 +11619,7 @@ pub fn QCCompositionLayer::new_with_composition(
 
 ///|
 /// `QCCompositionLayer::alloc()` then `QCCompositionLayer::init_with_layer`.
+#deprecated("Apple SDK: macOS 10.14. Quartz Composer OpenGL API deprecated. (Define QC_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn QCCompositionLayer::new_with_layer(
   layer : @Foundation.NSObject,
 ) -> QCCompositionLayer {
@@ -11351,9 +11627,10 @@ pub fn QCCompositionLayer::new_with_layer(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/loadcomposition(fromfile:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCView::load_composition_from_file(
   self : QCView,
   path : S,
@@ -11367,9 +11644,10 @@ pub fn[S : @Foundation.ToNSString] QCView::load_composition_from_file(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/load(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::load_composition(
   self : QCView,
   composition : QCComposition,
@@ -11382,9 +11660,10 @@ pub fn QCView::load_composition(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/loadedcomposition()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::loaded_composition(self : QCView) -> QCComposition? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -11398,9 +11677,10 @@ pub fn QCView::loaded_composition(self : QCView) -> QCComposition? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/unloadcomposition()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::unload_composition(self : QCView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -11409,9 +11689,10 @@ pub fn QCView::unload_composition(self : QCView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/setautostartsrendering(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::set_autostarts_rendering(self : QCView, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -11421,9 +11702,10 @@ pub fn QCView::set_autostarts_rendering(self : QCView, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/autostartsrendering()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::autostarts_rendering(self : QCView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -11432,9 +11714,10 @@ pub fn QCView::autostarts_rendering(self : QCView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/seterasecolor(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::set_erase_color(self : QCView, color : @AppKit.NSColor) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -11444,9 +11727,10 @@ pub fn QCView::set_erase_color(self : QCView, color : @AppKit.NSColor) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/erasecolor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::erase_color(self : QCView) -> @AppKit.NSColor? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -11460,9 +11744,10 @@ pub fn QCView::erase_color(self : QCView) -> @AppKit.NSColor? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/seteventforwardingmask(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::set_event_forwarding_mask(self : QCView, mask : UInt64) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -11472,9 +11757,10 @@ pub fn QCView::set_event_forwarding_mask(self : QCView, mask : UInt64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/eventforwardingmask()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::event_forwarding_mask(self : QCView) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -11483,9 +11769,10 @@ pub fn QCView::event_forwarding_mask(self : QCView) -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/setmaxrenderingframerate(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::set_max_rendering_frame_rate(
   self : QCView,
   max_fps : Double,
@@ -11498,9 +11785,10 @@ pub fn QCView::set_max_rendering_frame_rate(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/maxrenderingframerate()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::max_rendering_frame_rate(self : QCView) -> Double {
   @Objc2Runtime.msg_send_f32(
     self.as_object(),
@@ -11509,9 +11797,10 @@ pub fn QCView::max_rendering_frame_rate(self : QCView) -> Double {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/erase()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::erase(self : QCView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -11520,9 +11809,10 @@ pub fn QCView::erase(self : QCView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/startrendering()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::start_rendering(self : QCView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -11539,9 +11829,10 @@ extern "C" fn qcview_renderAtTime_arguments_(
 ) -> Bool = "objc2_QCView_renderAtTime_arguments_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/render(attime:arguments:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::render_at_time(
   self : QCView,
   time : Double,
@@ -11551,9 +11842,10 @@ pub fn QCView::render_at_time(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/pauserendering()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::pause_rendering(self : QCView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -11562,9 +11854,10 @@ pub fn QCView::pause_rendering(self : QCView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/ispausedrendering()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::is_paused_rendering(self : QCView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -11573,9 +11866,10 @@ pub fn QCView::is_paused_rendering(self : QCView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/resumerendering()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::resume_rendering(self : QCView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -11584,9 +11878,10 @@ pub fn QCView::resume_rendering(self : QCView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/stoprendering()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::stop_rendering(self : QCView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -11595,9 +11890,10 @@ pub fn QCView::stop_rendering(self : QCView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/isrendering()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::is_rendering(self : QCView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -11606,9 +11902,10 @@ pub fn QCView::is_rendering(self : QCView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/snapshotimage()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::snapshot_image(self : QCView) -> @AppKit.NSImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -11622,9 +11919,10 @@ pub fn QCView::snapshot_image(self : QCView) -> @AppKit.NSImage? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/createsnapshotimage(oftype:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCView::create_snapshot_image_of_type(
   self : QCView,
   type_ : S,
@@ -11643,9 +11941,10 @@ pub fn[S : @Foundation.ToNSString] QCView::create_snapshot_image_of_type(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/openglcontext()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::open_gl_context(self : QCView) -> @AppKit.NSOpenGLContext? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -11659,9 +11958,10 @@ pub fn QCView::open_gl_context(self : QCView) -> @AppKit.NSOpenGLContext? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/openglpixelformat()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::open_gl_pixel_format(
   self : QCView,
 ) -> @AppKit.NSOpenGLPixelFormat? {
@@ -11677,9 +11977,10 @@ pub fn QCView::open_gl_pixel_format(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/start(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::start(self : QCView, sender : @Foundation.NSObject) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -11689,9 +11990,10 @@ pub fn QCView::start(self : QCView, sender : @Foundation.NSObject) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/stop(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::stop(self : QCView, sender : @Foundation.NSObject) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -11701,9 +12003,10 @@ pub fn QCView::stop(self : QCView, sender : @Foundation.NSObject) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcview/play(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::play(self : QCView, sender : @Foundation.NSObject) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -11713,7 +12016,8 @@ pub fn QCView::play(self : QCView, sender : @Foundation.NSObject) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCView::default_animation_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -11731,9 +12035,10 @@ pub fn[S : @Foundation.ToNSString] QCView::default_animation_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(frame:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::init_with_frame(
   self : QCView,
   frame_rect : @CoreFoundation.CGRect,
@@ -11755,9 +12060,10 @@ pub fn QCView::init_with_frame(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(coder:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::init_with_coder(
   self : QCView,
   coder : @Foundation.NSCoder,
@@ -11775,9 +12081,10 @@ pub fn QCView::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/focusview
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::focus_view() -> @AppKit.NSView? {
   match
     @Objc2Runtime.msg_send_id(
@@ -11791,9 +12098,10 @@ pub fn QCView::focus_view() -> @AppKit.NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultmenu
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::default_menu() -> @AppKit.NSMenu? {
   match
     @Objc2Runtime.msg_send_id(
@@ -11807,9 +12115,10 @@ pub fn QCView::default_menu() -> @AppKit.NSMenu? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/iscompatiblewithresponsivescrolling
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::is_compatible_with_responsive_scrolling() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -11818,9 +12127,10 @@ pub fn QCView::is_compatible_with_responsive_scrolling() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultfocusringtype
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::default_focus_ring_type() -> @AppKit.NSFocusRingType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -11832,9 +12142,10 @@ pub fn QCView::default_focus_ring_type() -> @AppKit.NSFocusRingType {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -11843,9 +12154,10 @@ pub fn QCView::requires_constraint_based_layout() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::init(self : QCView) -> QCView {
   QCView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11860,9 +12172,10 @@ pub fn QCView::init(self : QCView) -> QCView {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -11880,9 +12193,10 @@ pub fn QCView::restorable_state_key_paths() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCView::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -11901,9 +12215,10 @@ pub fn[S : @Foundation.ToNSString] QCView::allowed_classes_for_restorable_state_
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -11912,9 +12227,10 @@ pub fn QCView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -11923,9 +12239,10 @@ pub fn QCView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::new() -> QCView {
   QCView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11940,9 +12257,10 @@ pub fn QCView::new() -> QCView {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::alloc() -> QCView {
   QCView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -11957,9 +12275,10 @@ pub fn QCView::alloc() -> QCView {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -11969,9 +12288,10 @@ pub fn QCView::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -11981,9 +12301,10 @@ pub fn QCView::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -12000,9 +12321,10 @@ pub fn QCView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -12012,9 +12334,10 @@ pub fn QCView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -12024,9 +12347,10 @@ pub fn QCView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -12036,9 +12360,10 @@ pub fn QCView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -12047,9 +12372,10 @@ pub fn QCView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -12058,9 +12384,10 @@ pub fn QCView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -12069,9 +12396,10 @@ pub fn QCView::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12085,9 +12413,10 @@ pub fn QCView::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12101,9 +12430,10 @@ pub fn QCView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -12112,9 +12442,10 @@ pub fn QCView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -12124,9 +12455,10 @@ pub fn QCView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -12150,9 +12482,10 @@ pub fn QCView::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -12164,9 +12497,10 @@ pub fn QCView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -12175,9 +12509,10 @@ pub fn QCView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -12186,9 +12521,10 @@ pub fn QCView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -12208,9 +12544,10 @@ pub fn[S : @Foundation.ToNSString] QCView::key_paths_for_values_affecting_value_
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -12223,9 +12560,10 @@ pub fn[S : @Foundation.ToNSString] QCView::automatically_notifies_observers_for_
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -12243,9 +12581,10 @@ pub fn[S : @Foundation.ToNSString] QCView::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -12263,9 +12602,10 @@ pub fn QCView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCView"),
@@ -12277,6 +12617,7 @@ pub fn QCView::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `QCView::alloc()` then `QCView::init_with_frame`.
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::new_with_frame(frame_rect : @CoreFoundation.CGRect) -> QCView {
   QCView::init_with_frame(QCView::alloc(), frame_rect)
 }
@@ -12285,14 +12626,16 @@ pub fn QCView::new_with_frame(frame_rect : @CoreFoundation.CGRect) -> QCView {
 
 ///|
 /// `QCView::alloc()` then `QCView::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCView::new_with_coder(coder : @Foundation.NSCoder) -> QCView? {
   QCView::init_with_coder(QCView::alloc(), coder)
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscontroller/init()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::init(self : QCPatchController) -> QCPatchController {
   QCPatchController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12307,9 +12650,10 @@ pub fn QCPatchController::init(self : QCPatchController) -> QCPatchController {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscontroller/init(coder:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::init_with_coder(
   self : QCPatchController,
   coder : @Foundation.NSCoder,
@@ -12327,9 +12671,10 @@ pub fn QCPatchController::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12338,9 +12683,10 @@ pub fn QCPatchController::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12349,9 +12695,10 @@ pub fn QCPatchController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::new() -> QCPatchController {
   QCPatchController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12366,9 +12713,10 @@ pub fn QCPatchController::new() -> QCPatchController {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::alloc() -> QCPatchController {
   QCPatchController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12383,9 +12731,10 @@ pub fn QCPatchController::alloc() -> QCPatchController {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -12397,9 +12746,10 @@ pub fn QCPatchController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -12411,9 +12761,10 @@ pub fn QCPatchController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -12430,9 +12781,10 @@ pub fn QCPatchController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12442,9 +12794,10 @@ pub fn QCPatchController::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12454,9 +12807,10 @@ pub fn QCPatchController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12466,9 +12820,10 @@ pub fn QCPatchController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12477,9 +12832,10 @@ pub fn QCPatchController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12488,9 +12844,10 @@ pub fn QCPatchController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12499,9 +12856,10 @@ pub fn QCPatchController::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12515,9 +12873,10 @@ pub fn QCPatchController::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -12531,9 +12890,10 @@ pub fn QCPatchController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12542,9 +12902,10 @@ pub fn QCPatchController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12554,9 +12915,10 @@ pub fn QCPatchController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -12580,9 +12942,10 @@ pub fn QCPatchController::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -12594,9 +12957,10 @@ pub fn QCPatchController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12605,9 +12969,10 @@ pub fn QCPatchController::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12616,9 +12981,10 @@ pub fn QCPatchController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPatchController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -12638,9 +13004,10 @@ pub fn[S : @Foundation.ToNSString] QCPatchController::key_paths_for_values_affec
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPatchController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -12653,9 +13020,10 @@ pub fn[S : @Foundation.ToNSString] QCPatchController::automatically_notifies_obs
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPatchController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -12673,9 +13041,10 @@ pub fn[S : @Foundation.ToNSString] QCPatchController::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -12693,9 +13062,10 @@ pub fn QCPatchController::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCPatchController"),
@@ -12707,6 +13077,7 @@ pub fn QCPatchController::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `QCPatchController::alloc()` then `QCPatchController::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPatchController::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> QCPatchController? {
@@ -12714,9 +13085,10 @@ pub fn QCPatchController::new_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionparameterview/setcompositionrenderer(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::set_composition_renderer(
   self : QCCompositionParameterView,
   renderer : QCCompositionRenderer,
@@ -12729,9 +13101,10 @@ pub fn QCCompositionParameterView::set_composition_renderer(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionparameterview/compositionrenderer()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::composition_renderer(
   self : QCCompositionParameterView,
 ) -> QCCompositionRenderer? {
@@ -12747,9 +13120,10 @@ pub fn QCCompositionParameterView::composition_renderer(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionparameterview/hasparameters()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::has_parameters(
   self : QCCompositionParameterView,
 ) -> Bool {
@@ -12760,9 +13134,10 @@ pub fn QCCompositionParameterView::has_parameters(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionparameterview/setbackgroundcolor(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::set_background_color(
   self : QCCompositionParameterView,
   color : @AppKit.NSColor,
@@ -12775,9 +13150,10 @@ pub fn QCCompositionParameterView::set_background_color(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionparameterview/backgroundcolor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::background_color(
   self : QCCompositionParameterView,
 ) -> @AppKit.NSColor? {
@@ -12793,9 +13169,10 @@ pub fn QCCompositionParameterView::background_color(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionparameterview/setdrawsbackground(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::set_draws_background(
   self : QCCompositionParameterView,
   flag : Bool,
@@ -12808,9 +13185,10 @@ pub fn QCCompositionParameterView::set_draws_background(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionparameterview/drawsbackground()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::draws_background(
   self : QCCompositionParameterView,
 ) -> Bool {
@@ -12821,9 +13199,10 @@ pub fn QCCompositionParameterView::draws_background(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionparameterview/setdelegate(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::set_delegate(
   self : QCCompositionParameterView,
   delegate : @Foundation.NSObject,
@@ -12836,9 +13215,10 @@ pub fn QCCompositionParameterView::set_delegate(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionparameterview/delegate()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::delegate(
   self : QCCompositionParameterView,
 ) -> @Foundation.NSObject? {
@@ -12854,7 +13234,8 @@ pub fn QCCompositionParameterView::delegate(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::default_animation_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -12872,9 +13253,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::default_animation
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(frame:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::init_with_frame(
   self : QCCompositionParameterView,
   frame_rect : @CoreFoundation.CGRect,
@@ -12896,9 +13278,10 @@ pub fn QCCompositionParameterView::init_with_frame(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(coder:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::init_with_coder(
   self : QCCompositionParameterView,
   coder : @Foundation.NSCoder,
@@ -12916,9 +13299,10 @@ pub fn QCCompositionParameterView::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/focusview
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::focus_view() -> @AppKit.NSView? {
   match
     @Objc2Runtime.msg_send_id(
@@ -12932,9 +13316,10 @@ pub fn QCCompositionParameterView::focus_view() -> @AppKit.NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultmenu
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::default_menu() -> @AppKit.NSMenu? {
   match
     @Objc2Runtime.msg_send_id(
@@ -12948,9 +13333,10 @@ pub fn QCCompositionParameterView::default_menu() -> @AppKit.NSMenu? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/iscompatiblewithresponsivescrolling
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::is_compatible_with_responsive_scrolling() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -12959,9 +13345,10 @@ pub fn QCCompositionParameterView::is_compatible_with_responsive_scrolling() -> 
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultfocusringtype
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::default_focus_ring_type() -> @AppKit.NSFocusRingType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -12973,9 +13360,10 @@ pub fn QCCompositionParameterView::default_focus_ring_type() -> @AppKit.NSFocusR
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -12984,9 +13372,10 @@ pub fn QCCompositionParameterView::requires_constraint_based_layout() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::init(
   self : QCCompositionParameterView,
 ) -> QCCompositionParameterView {
@@ -13003,9 +13392,10 @@ pub fn QCCompositionParameterView::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -13023,9 +13413,10 @@ pub fn QCCompositionParameterView::restorable_state_key_paths() -> @Foundation.N
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -13044,9 +13435,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::allowed_classes_f
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13055,9 +13447,10 @@ pub fn QCCompositionParameterView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13066,9 +13459,10 @@ pub fn QCCompositionParameterView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::new() -> QCCompositionParameterView {
   QCCompositionParameterView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13083,9 +13477,10 @@ pub fn QCCompositionParameterView::new() -> QCCompositionParameterView {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::alloc() -> QCCompositionParameterView {
   QCCompositionParameterView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13100,9 +13495,10 @@ pub fn QCCompositionParameterView::alloc() -> QCCompositionParameterView {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -13114,9 +13510,10 @@ pub fn QCCompositionParameterView::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -13128,9 +13525,10 @@ pub fn QCCompositionParameterView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -13147,9 +13545,10 @@ pub fn QCCompositionParameterView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -13161,9 +13560,10 @@ pub fn QCCompositionParameterView::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13173,9 +13573,10 @@ pub fn QCCompositionParameterView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13185,9 +13586,10 @@ pub fn QCCompositionParameterView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13196,9 +13598,10 @@ pub fn QCCompositionParameterView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13207,9 +13610,10 @@ pub fn QCCompositionParameterView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13218,9 +13622,10 @@ pub fn QCCompositionParameterView::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -13234,9 +13639,10 @@ pub fn QCCompositionParameterView::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -13250,9 +13656,10 @@ pub fn QCCompositionParameterView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13261,9 +13668,10 @@ pub fn QCCompositionParameterView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13273,9 +13681,10 @@ pub fn QCCompositionParameterView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -13299,9 +13708,10 @@ pub fn QCCompositionParameterView::cancel_previous_perform_requests_with_target_
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -13313,9 +13723,10 @@ pub fn QCCompositionParameterView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13324,9 +13735,10 @@ pub fn QCCompositionParameterView::access_instance_variables_directly() -> Bool 
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13335,9 +13747,10 @@ pub fn QCCompositionParameterView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -13357,9 +13770,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::key_paths_for_val
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -13372,9 +13786,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::automatically_not
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -13392,9 +13807,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -13412,9 +13828,10 @@ pub fn QCCompositionParameterView::class_fallbacks_for_keyed_archiver() -> @Foun
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionParameterView"),
@@ -13426,6 +13843,7 @@ pub fn QCCompositionParameterView::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `QCCompositionParameterView::alloc()` then `QCCompositionParameterView::init_with_frame`.
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::new_with_frame(
   frame_rect : @CoreFoundation.CGRect,
 ) -> QCCompositionParameterView {
@@ -13439,6 +13857,7 @@ pub fn QCCompositionParameterView::new_with_frame(
 
 ///|
 /// `QCCompositionParameterView::alloc()` then `QCCompositionParameterView::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionParameterView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> QCCompositionParameterView? {
@@ -13449,9 +13868,10 @@ pub fn QCCompositionParameterView::new_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setcompositionsfromrepositorywithprotocol(_:andattributes:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::set_compositions_from_repository_with_protocol(
   self : QCCompositionPickerView,
   protocol : S,
@@ -13470,9 +13890,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::set_compositions_fro
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/compositions()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::compositions(
   self : QCCompositionPickerView,
 ) -> @Foundation.NSArray? {
@@ -13488,9 +13909,10 @@ pub fn QCCompositionPickerView::compositions(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setdelegate(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::set_delegate(
   self : QCCompositionPickerView,
   delegate : @Foundation.NSObject,
@@ -13503,9 +13925,10 @@ pub fn QCCompositionPickerView::set_delegate(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/delegate()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::delegate(
   self : QCCompositionPickerView,
 ) -> @Foundation.NSObject? {
@@ -13521,9 +13944,10 @@ pub fn QCCompositionPickerView::delegate(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setshowscompositionnames(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::set_shows_composition_names(
   self : QCCompositionPickerView,
   flag : Bool,
@@ -13536,9 +13960,10 @@ pub fn QCCompositionPickerView::set_shows_composition_names(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/showscompositionnames()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::shows_composition_names(
   self : QCCompositionPickerView,
 ) -> Bool {
@@ -13549,9 +13974,10 @@ pub fn QCCompositionPickerView::shows_composition_names(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setallowsemptyselection(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::set_allows_empty_selection(
   self : QCCompositionPickerView,
   flag : Bool,
@@ -13564,9 +13990,10 @@ pub fn QCCompositionPickerView::set_allows_empty_selection(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/allowsemptyselection()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::allows_empty_selection(
   self : QCCompositionPickerView,
 ) -> Bool {
@@ -13577,9 +14004,10 @@ pub fn QCCompositionPickerView::allows_empty_selection(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setcompositionaspectratio(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::set_composition_aspect_ratio(
   self : QCCompositionPickerView,
   ratio : @CoreFoundation.CGSize,
@@ -13593,9 +14021,10 @@ pub fn QCCompositionPickerView::set_composition_aspect_ratio(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/compositionaspectratio()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::composition_aspect_ratio(
   self : QCCompositionPickerView,
 ) -> @CoreFoundation.CGSize {
@@ -13607,9 +14036,10 @@ pub fn QCCompositionPickerView::composition_aspect_ratio(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setdefaultvalue(_:forinputkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::set_default_value(
   self : QCCompositionPickerView,
   value : @Foundation.NSObject,
@@ -13626,9 +14056,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::set_default_value(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/resetdefaultinputvalues()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::reset_default_input_values(
   self : QCCompositionPickerView,
 ) -> Unit {
@@ -13639,9 +14070,10 @@ pub fn QCCompositionPickerView::reset_default_input_values(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setselectedcomposition(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::set_selected_composition(
   self : QCCompositionPickerView,
   composition : QCComposition,
@@ -13654,9 +14086,10 @@ pub fn QCCompositionPickerView::set_selected_composition(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/selectedcomposition()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::selected_composition(
   self : QCCompositionPickerView,
 ) -> QCComposition? {
@@ -13672,9 +14105,10 @@ pub fn QCCompositionPickerView::selected_composition(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/startanimation(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::start_animation(
   self : QCCompositionPickerView,
   sender : @Foundation.NSObject,
@@ -13687,9 +14121,10 @@ pub fn QCCompositionPickerView::start_animation(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/stopanimation(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::stop_animation(
   self : QCCompositionPickerView,
   sender : @Foundation.NSObject,
@@ -13702,9 +14137,10 @@ pub fn QCCompositionPickerView::stop_animation(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/isanimating()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::is_animating(
   self : QCCompositionPickerView,
 ) -> Bool {
@@ -13715,9 +14151,10 @@ pub fn QCCompositionPickerView::is_animating(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setmaxanimationframerate(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::set_max_animation_frame_rate(
   self : QCCompositionPickerView,
   max_fps : Double,
@@ -13730,9 +14167,10 @@ pub fn QCCompositionPickerView::set_max_animation_frame_rate(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/maxanimationframerate()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::max_animation_frame_rate(
   self : QCCompositionPickerView,
 ) -> Double {
@@ -13743,9 +14181,10 @@ pub fn QCCompositionPickerView::max_animation_frame_rate(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setbackgroundcolor(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::set_background_color(
   self : QCCompositionPickerView,
   color : @AppKit.NSColor,
@@ -13758,9 +14197,10 @@ pub fn QCCompositionPickerView::set_background_color(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/backgroundcolor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::background_color(
   self : QCCompositionPickerView,
 ) -> @AppKit.NSColor? {
@@ -13776,9 +14216,10 @@ pub fn QCCompositionPickerView::background_color(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setdrawsbackground(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::set_draws_background(
   self : QCCompositionPickerView,
   flag : Bool,
@@ -13791,9 +14232,10 @@ pub fn QCCompositionPickerView::set_draws_background(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/drawsbackground()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::draws_background(
   self : QCCompositionPickerView,
 ) -> Bool {
@@ -13804,9 +14246,10 @@ pub fn QCCompositionPickerView::draws_background(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/numberofcolumns()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::number_of_columns(
   self : QCCompositionPickerView,
 ) -> UInt64 {
@@ -13817,9 +14260,10 @@ pub fn QCCompositionPickerView::number_of_columns(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setnumberofcolumns(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::set_number_of_columns(
   self : QCCompositionPickerView,
   columns : UInt64,
@@ -13832,9 +14276,10 @@ pub fn QCCompositionPickerView::set_number_of_columns(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/numberofrows()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::number_of_rows(
   self : QCCompositionPickerView,
 ) -> UInt64 {
@@ -13845,9 +14290,10 @@ pub fn QCCompositionPickerView::number_of_rows(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerview/setnumberofrows(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::set_number_of_rows(
   self : QCCompositionPickerView,
   rows : UInt64,
@@ -13860,7 +14306,8 @@ pub fn QCCompositionPickerView::set_number_of_rows(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::default_animation_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -13878,9 +14325,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::default_animation_fo
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(frame:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::init_with_frame(
   self : QCCompositionPickerView,
   frame_rect : @CoreFoundation.CGRect,
@@ -13902,9 +14350,10 @@ pub fn QCCompositionPickerView::init_with_frame(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(coder:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::init_with_coder(
   self : QCCompositionPickerView,
   coder : @Foundation.NSCoder,
@@ -13922,9 +14371,10 @@ pub fn QCCompositionPickerView::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/focusview
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::focus_view() -> @AppKit.NSView? {
   match
     @Objc2Runtime.msg_send_id(
@@ -13938,9 +14388,10 @@ pub fn QCCompositionPickerView::focus_view() -> @AppKit.NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultmenu
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::default_menu() -> @AppKit.NSMenu? {
   match
     @Objc2Runtime.msg_send_id(
@@ -13954,9 +14405,10 @@ pub fn QCCompositionPickerView::default_menu() -> @AppKit.NSMenu? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/iscompatiblewithresponsivescrolling
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::is_compatible_with_responsive_scrolling() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -13965,9 +14417,10 @@ pub fn QCCompositionPickerView::is_compatible_with_responsive_scrolling() -> Boo
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultfocusringtype
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::default_focus_ring_type() -> @AppKit.NSFocusRingType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -13979,9 +14432,10 @@ pub fn QCCompositionPickerView::default_focus_ring_type() -> @AppKit.NSFocusRing
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -13990,9 +14444,10 @@ pub fn QCCompositionPickerView::requires_constraint_based_layout() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::init(
   self : QCCompositionPickerView,
 ) -> QCCompositionPickerView {
@@ -14009,9 +14464,10 @@ pub fn QCCompositionPickerView::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -14029,9 +14485,10 @@ pub fn QCCompositionPickerView::restorable_state_key_paths() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -14050,9 +14507,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::allowed_classes_for_
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14061,9 +14519,10 @@ pub fn QCCompositionPickerView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14072,9 +14531,10 @@ pub fn QCCompositionPickerView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::new() -> QCCompositionPickerView {
   QCCompositionPickerView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14089,9 +14549,10 @@ pub fn QCCompositionPickerView::new() -> QCCompositionPickerView {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::alloc() -> QCCompositionPickerView {
   QCCompositionPickerView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14106,9 +14567,10 @@ pub fn QCCompositionPickerView::alloc() -> QCCompositionPickerView {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -14120,9 +14582,10 @@ pub fn QCCompositionPickerView::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -14134,9 +14597,10 @@ pub fn QCCompositionPickerView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -14153,9 +14617,10 @@ pub fn QCCompositionPickerView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14165,9 +14630,10 @@ pub fn QCCompositionPickerView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14177,9 +14643,10 @@ pub fn QCCompositionPickerView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14189,9 +14656,10 @@ pub fn QCCompositionPickerView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14200,9 +14668,10 @@ pub fn QCCompositionPickerView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14211,9 +14680,10 @@ pub fn QCCompositionPickerView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14222,9 +14692,10 @@ pub fn QCCompositionPickerView::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -14238,9 +14709,10 @@ pub fn QCCompositionPickerView::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -14254,9 +14726,10 @@ pub fn QCCompositionPickerView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14265,9 +14738,10 @@ pub fn QCCompositionPickerView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14277,9 +14751,10 @@ pub fn QCCompositionPickerView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -14303,9 +14778,10 @@ pub fn QCCompositionPickerView::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -14317,9 +14793,10 @@ pub fn QCCompositionPickerView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14328,9 +14805,10 @@ pub fn QCCompositionPickerView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14339,9 +14817,10 @@ pub fn QCCompositionPickerView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -14361,9 +14840,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::key_paths_for_values
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -14376,9 +14856,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::automatically_notifi
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -14396,9 +14877,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -14416,9 +14898,10 @@ pub fn QCCompositionPickerView::class_fallbacks_for_keyed_archiver() -> @Foundat
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerView"),
@@ -14430,6 +14913,7 @@ pub fn QCCompositionPickerView::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `QCCompositionPickerView::alloc()` then `QCCompositionPickerView::init_with_frame`.
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::new_with_frame(
   frame_rect : @CoreFoundation.CGRect,
 ) -> QCCompositionPickerView {
@@ -14443,6 +14927,7 @@ pub fn QCCompositionPickerView::new_with_frame(
 
 ///|
 /// `QCCompositionPickerView::alloc()` then `QCCompositionPickerView::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> QCCompositionPickerView? {
@@ -14453,9 +14938,10 @@ pub fn QCCompositionPickerView::new_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerpanel/shared()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::shared_composition_picker_panel() -> QCCompositionPickerPanel? {
   match
     @Objc2Runtime.msg_send_id(
@@ -14469,9 +14955,10 @@ pub fn QCCompositionPickerPanel::shared_composition_picker_panel() -> QCComposit
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qccompositionpickerpanel/compositionpickerview()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::composition_picker_view(
   self : QCCompositionPickerPanel,
 ) -> QCCompositionPickerView? {
@@ -14487,7 +14974,8 @@ pub fn QCCompositionPickerPanel::composition_picker_view(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::default_animation_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -14514,9 +15002,10 @@ extern "C" fn qccompositionpickerpanel_frameRectForContentRect_styleMask__pack(
 ) -> Double = "objc2_QCCompositionPickerPanel_frameRectForContentRect_styleMask__pack"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/framerect(forcontentrect:stylemask:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::frame_rect_for_content_rect(
   c_rect : @CoreFoundation.CGRect,
   style_mask~ : @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask] = @Objc2Runtime.Bitflags::empty(),
@@ -14549,9 +15038,10 @@ extern "C" fn qccompositionpickerpanel_contentRectForFrameRect_styleMask__pack(
 ) -> Double = "objc2_QCCompositionPickerPanel_contentRectForFrameRect_styleMask__pack"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/contentrect(forframerect:stylemask:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::content_rect_for_frame_rect(
   f_rect : @CoreFoundation.CGRect,
   style_mask~ : @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask] = @Objc2Runtime.Bitflags::empty(),
@@ -14575,9 +15065,10 @@ pub fn QCCompositionPickerPanel::content_rect_for_frame_rect(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/minframewidth(withtitle:stylemask:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::min_frame_width_with_title(
   title : S,
   style_mask~ : @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask] = @Objc2Runtime.Bitflags::empty(),
@@ -14593,9 +15084,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::min_frame_width_wit
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/defaultdepthlimit
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::default_depth_limit() -> @AppKit.NSWindowDepth {
   (
     @Objc2Runtime.enum_from_i32(
@@ -14620,9 +15112,10 @@ extern "C" fn qccompositionpickerpanel_initWithContentRect_styleMask_backing_def
 ) -> NullableObject = "objc2_QCCompositionPickerPanel_initWithContentRect_styleMask_backing_defer_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/init(contentrect:stylemask:backing:defer:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::init_with_content_rect_style_mask_backing_defer(
   self : QCCompositionPickerPanel,
   content_rect : @CoreFoundation.CGRect,
@@ -14662,9 +15155,10 @@ extern "C" fn qccompositionpickerpanel_initWithContentRect_styleMask_backing_def
 ) -> NullableObject = "objc2_QCCompositionPickerPanel_initWithContentRect_styleMask_backing_defer_screen_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/init(contentrect:stylemask:backing:defer:screen:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::init_with_content_rect(
   self : QCCompositionPickerPanel,
   content_rect : @CoreFoundation.CGRect,
@@ -14700,9 +15194,10 @@ pub fn QCCompositionPickerPanel::init_with_content_rect(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/removeframe(usingname:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::remove_frame_using_name(
   name : S,
 ) -> Unit {
@@ -14715,9 +15210,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::remove_frame_using_
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/standardwindowbutton(_:for:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::standard_window_button(
   b : @AppKit.NSWindowButton,
   for_style_mask~ : @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask] = @Objc2Runtime.Bitflags::empty(),
@@ -14737,9 +15233,10 @@ pub fn QCCompositionPickerPanel::standard_window_button(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/windownumbers(options:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::window_numbers_with_options(
   options : @Objc2Runtime.Bitflags[@AppKit.NSWindowNumberListOptions],
 ) -> @Foundation.NSArrayOf[@Foundation.NSNumber]? {
@@ -14764,9 +15261,10 @@ extern "C" fn qccompositionpickerpanel_windowNumberAtPoint_belowWindowWithWindow
 ) -> Int64 = "objc2_QCCompositionPickerPanel_windowNumberAtPoint_belowWindowWithWindowNumber_"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/windownumber(at:belowwindowwithwindownumber:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::window_number_at_point(
   point : @CoreFoundation.CGPoint,
   below_window_with_window_number~ : Int64,
@@ -14780,9 +15278,10 @@ pub fn QCCompositionPickerPanel::window_number_at_point(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/init(contentviewcontroller:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::window_with_content_view_controller(
   content_view_controller : @AppKit.NSViewController,
 ) -> QCCompositionPickerPanel {
@@ -14800,9 +15299,10 @@ pub fn QCCompositionPickerPanel::window_with_content_view_controller(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/allowsautomaticwindowtabbing
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::allows_automatic_window_tabbing() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -14811,9 +15311,10 @@ pub fn QCCompositionPickerPanel::allows_automatic_window_tabbing() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/allowsautomaticwindowtabbing
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::set_allows_automatic_window_tabbing(
   value : Bool,
 ) -> Unit {
@@ -14825,9 +15326,10 @@ pub fn QCCompositionPickerPanel::set_allows_automatic_window_tabbing(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/usertabbingpreference-swift.type.property
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::user_tabbing_preference() -> @AppKit.NSWindowUserTabbingPreference {
   (
     @Objc2Runtime.enum_from_i64(
@@ -14839,9 +15341,10 @@ pub fn QCCompositionPickerPanel::user_tabbing_preference() -> @AppKit.NSWindowUs
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/menuchanged(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::menu_changed(menu : @AppKit.NSMenu) -> Unit {
   @Objc2Runtime.msg_send_void_id_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -14851,9 +15354,10 @@ pub fn QCCompositionPickerPanel::menu_changed(menu : @AppKit.NSMenu) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::init(
   self : QCCompositionPickerPanel,
 ) -> QCCompositionPickerPanel {
@@ -14870,9 +15374,10 @@ pub fn QCCompositionPickerPanel::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init(coder:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::init_with_coder(
   self : QCCompositionPickerPanel,
   coder : @Foundation.NSCoder,
@@ -14890,9 +15395,10 @@ pub fn QCCompositionPickerPanel::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -14910,9 +15416,10 @@ pub fn QCCompositionPickerPanel::restorable_state_key_paths() -> @Foundation.NSA
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -14931,9 +15438,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::allowed_classes_for
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -14942,9 +15450,10 @@ pub fn QCCompositionPickerPanel::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -14953,9 +15462,10 @@ pub fn QCCompositionPickerPanel::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::new() -> QCCompositionPickerPanel {
   QCCompositionPickerPanel::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14970,9 +15480,10 @@ pub fn QCCompositionPickerPanel::new() -> QCCompositionPickerPanel {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::alloc() -> QCCompositionPickerPanel {
   QCCompositionPickerPanel::from_object(
     @Objc2Runtime.nonnull_result(
@@ -14987,9 +15498,10 @@ pub fn QCCompositionPickerPanel::alloc() -> QCCompositionPickerPanel {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -15001,9 +15513,10 @@ pub fn QCCompositionPickerPanel::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -15015,9 +15528,10 @@ pub fn QCCompositionPickerPanel::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -15034,9 +15548,10 @@ pub fn QCCompositionPickerPanel::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -15046,9 +15561,10 @@ pub fn QCCompositionPickerPanel::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -15058,9 +15574,10 @@ pub fn QCCompositionPickerPanel::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -15070,9 +15587,10 @@ pub fn QCCompositionPickerPanel::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -15081,9 +15599,10 @@ pub fn QCCompositionPickerPanel::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -15092,9 +15611,10 @@ pub fn QCCompositionPickerPanel::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -15103,9 +15623,10 @@ pub fn QCCompositionPickerPanel::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -15119,9 +15640,10 @@ pub fn QCCompositionPickerPanel::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -15135,9 +15657,10 @@ pub fn QCCompositionPickerPanel::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -15146,9 +15669,10 @@ pub fn QCCompositionPickerPanel::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -15158,9 +15682,10 @@ pub fn QCCompositionPickerPanel::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -15184,9 +15709,10 @@ pub fn QCCompositionPickerPanel::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -15198,9 +15724,10 @@ pub fn QCCompositionPickerPanel::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -15209,9 +15736,10 @@ pub fn QCCompositionPickerPanel::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -15220,9 +15748,10 @@ pub fn QCCompositionPickerPanel::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -15242,9 +15771,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::key_paths_for_value
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -15257,9 +15787,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::automatically_notif
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -15277,9 +15808,10 @@ pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -15297,9 +15829,10 @@ pub fn QCCompositionPickerPanel::class_fallbacks_for_keyed_archiver() -> @Founda
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCCompositionPickerPanel"),
@@ -15311,6 +15844,7 @@ pub fn QCCompositionPickerPanel::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `QCCompositionPickerPanel::alloc()` then `QCCompositionPickerPanel::init_with_content_rect_style_mask_backing_defer`.
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::new_with_content_rect_style_mask_backing_defer(
   content_rect : @CoreFoundation.CGRect,
   style : @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask],
@@ -15354,6 +15888,7 @@ pub fn QCCompositionPickerPanel::new_with_content_rect(
 
 ///|
 /// `QCCompositionPickerPanel::alloc()` then `QCCompositionPickerPanel::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCCompositionPickerPanel::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> QCCompositionPickerPanel? {
@@ -15364,9 +15899,10 @@ pub fn QCCompositionPickerPanel::new_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginviewcontroller/init(plugin:viewnibname:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugInViewController::init_with_plug_in(
   self : QCPlugInViewController,
   plug_in : QCPlugIn,
@@ -15389,9 +15925,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugInViewController::init_with_plug_in(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/qcpluginviewcontroller/plugin()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::plug_in(
   self : QCPlugInViewController,
 ) -> QCPlugIn? {
@@ -15407,9 +15944,10 @@ pub fn QCPlugInViewController::plug_in(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsviewcontroller/init(nibname:bundle:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::init_with_nib_name(
   self : QCPlugInViewController,
   nib_name_or_nil? : @Foundation.NSString,
@@ -15441,9 +15979,10 @@ pub fn QCPlugInViewController::init_with_nib_name(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsviewcontroller/init(coder:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::init_with_coder(
   self : QCPlugInViewController,
   coder : @Foundation.NSCoder,
@@ -15461,9 +16000,10 @@ pub fn QCPlugInViewController::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::init(
   self : QCPlugInViewController,
 ) -> QCPlugInViewController {
@@ -15480,9 +16020,10 @@ pub fn QCPlugInViewController::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -15500,9 +16041,10 @@ pub fn QCPlugInViewController::restorable_state_key_paths() -> @Foundation.NSArr
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugInViewController::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -15521,9 +16063,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugInViewController::allowed_classes_for_r
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15532,9 +16075,10 @@ pub fn QCPlugInViewController::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15543,9 +16087,10 @@ pub fn QCPlugInViewController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::new() -> QCPlugInViewController {
   QCPlugInViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -15560,9 +16105,10 @@ pub fn QCPlugInViewController::new() -> QCPlugInViewController {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::alloc() -> QCPlugInViewController {
   QCPlugInViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -15577,9 +16123,10 @@ pub fn QCPlugInViewController::alloc() -> QCPlugInViewController {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -15591,9 +16138,10 @@ pub fn QCPlugInViewController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -15605,9 +16153,10 @@ pub fn QCPlugInViewController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -15624,9 +16173,10 @@ pub fn QCPlugInViewController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15636,9 +16186,10 @@ pub fn QCPlugInViewController::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15648,9 +16199,10 @@ pub fn QCPlugInViewController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15660,9 +16212,10 @@ pub fn QCPlugInViewController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15671,9 +16224,10 @@ pub fn QCPlugInViewController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15682,9 +16236,10 @@ pub fn QCPlugInViewController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15693,9 +16248,10 @@ pub fn QCPlugInViewController::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -15709,9 +16265,10 @@ pub fn QCPlugInViewController::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -15725,9 +16282,10 @@ pub fn QCPlugInViewController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15736,9 +16294,10 @@ pub fn QCPlugInViewController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15748,9 +16307,10 @@ pub fn QCPlugInViewController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -15774,9 +16334,10 @@ pub fn QCPlugInViewController::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -15788,9 +16349,10 @@ pub fn QCPlugInViewController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15799,9 +16361,10 @@ pub fn QCPlugInViewController::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15810,9 +16373,10 @@ pub fn QCPlugInViewController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugInViewController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -15832,9 +16396,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugInViewController::key_paths_for_values_
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugInViewController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -15847,9 +16412,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugInViewController::automatically_notifie
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] QCPlugInViewController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -15867,9 +16433,10 @@ pub fn[S : @Foundation.ToNSString] QCPlugInViewController::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -15887,9 +16454,10 @@ pub fn QCPlugInViewController::class_fallbacks_for_keyed_archiver() -> @Foundati
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"QCPlugInViewController"),
@@ -15934,6 +16502,7 @@ pub fn QCPlugInViewController::new_with_nib_name(
 
 ///|
 /// `QCPlugInViewController::alloc()` then `QCPlugInViewController::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn QCPlugInViewController::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> QCPlugInViewController? {
@@ -17409,9 +17978,10 @@ pub fn QuartzFilterManager::class_for_keyed_unarchiver() -> Class {
 ///|
 /// The receiver's data source. the data source is not retained by the receiver.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/datasource
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::data_source(
   self : IKImageBrowserView,
 ) -> @Foundation.NSObject? {
@@ -17429,9 +17999,10 @@ pub fn IKImageBrowserView::data_source(
 ///|
 /// The receiver's data source. the data source is not retained by the receiver.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/datasource
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_data_source(
   self : IKImageBrowserView,
   value : @Foundation.NSObject,
@@ -17446,9 +18017,10 @@ pub fn IKImageBrowserView::set_data_source(
 ///|
 /// Marks the receiver as needing redisplay, so it will reload the data and draw the new values.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/reloaddata()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::reload_data(self : IKImageBrowserView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -17459,9 +18031,10 @@ pub fn IKImageBrowserView::reload_data(self : IKImageBrowserView) -> Unit {
 ///|
 /// The receiver's delegate. aDelegate is expected to implement the IKImageBrowserDelegate informal protocol.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/delegate
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::delegate(
   self : IKImageBrowserView,
 ) -> @Foundation.NSObject? {
@@ -17479,9 +18052,10 @@ pub fn IKImageBrowserView::delegate(
 ///|
 /// The receiver's delegate. aDelegate is expected to implement the IKImageBrowserDelegate informal protocol.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/delegate
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_delegate(
   self : IKImageBrowserView,
   value : @Foundation.NSObject,
@@ -17501,9 +18075,10 @@ pub fn IKImageBrowserView::set_delegate(
 ///
 /// mask can be specified by combining any of the options below using the C bitwise OR operator
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setcellsstylemask(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_cells_style_mask(
   self : IKImageBrowserView,
   mask : UInt64,
@@ -17518,9 +18093,10 @@ pub fn IKImageBrowserView::set_cells_style_mask(
 ///|
 /// Return the cells appearance style mask.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/cellsstylemask()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::cells_style_mask(
   self : IKImageBrowserView,
 ) -> UInt64 {
@@ -17533,9 +18109,10 @@ pub fn IKImageBrowserView::cells_style_mask(
 ///|
 /// Sets whether the receiver constraints the cells's image to their original size. Default is NO.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setconstrainstooriginalsize(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_constrains_to_original_size(
   self : IKImageBrowserView,
   flag : Bool,
@@ -17550,9 +18127,10 @@ pub fn IKImageBrowserView::set_constrains_to_original_size(
 ///|
 /// Returns whether the receiver constraints the cells's image to their original size.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/constrainstooriginalsize()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::constrains_to_original_size(
   self : IKImageBrowserView,
 ) -> Bool {
@@ -17565,9 +18143,10 @@ pub fn IKImageBrowserView::constrains_to_original_size(
 ///|
 /// Specifies the receiverճ background layer.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setbackgroundlayer(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_background_layer(
   self : IKImageBrowserView,
   a_layer : @QuartzCore.CALayer,
@@ -17582,9 +18161,10 @@ pub fn IKImageBrowserView::set_background_layer(
 ///|
 /// Provides the receiverճ background layer.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/backgroundlayer()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::background_layer(
   self : IKImageBrowserView,
 ) -> @QuartzCore.CALayer? {
@@ -17602,9 +18182,10 @@ pub fn IKImageBrowserView::background_layer(
 ///|
 /// Specifies the receiverճ foreground layer.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setforegroundlayer(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_foreground_layer(
   self : IKImageBrowserView,
   a_layer : @QuartzCore.CALayer,
@@ -17619,9 +18200,10 @@ pub fn IKImageBrowserView::set_foreground_layer(
 ///|
 /// Provides the receiverճ foreground layer.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/foregroundlayer()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::foreground_layer(
   self : IKImageBrowserView,
 ) -> @QuartzCore.CALayer? {
@@ -17644,9 +18226,10 @@ pub fn IKImageBrowserView::foreground_layer(
 ///
 /// Subclasses can override this method to customize the appearance of the cell that will represent "anItem".
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/newcell(forrepresenteditem:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::new_cell_for_represented_item(
   self : IKImageBrowserView,
   an_item : @Foundation.NSObject,
@@ -17668,9 +18251,10 @@ pub fn IKImageBrowserView::new_cell_for_represented_item(
 ///
 /// Subclasses must not override this method.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/cellforitem(at:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::cell_for_item_at_index(
   self : IKImageBrowserView,
   index : UInt64,
@@ -17692,9 +18276,10 @@ pub fn IKImageBrowserView::cell_for_item_at_index(
 ///
 /// This value should be greater or equal to zero and less or equal than one. A zoom value of zero corresponds to the minimum size (40x40 pixels), A zoom value of one means images fit the browser bounds. Other values are interpolated.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setzoomvalue(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_zoom_value(
   self : IKImageBrowserView,
   a_value : Double,
@@ -17709,9 +18294,10 @@ pub fn IKImageBrowserView::set_zoom_value(
 ///|
 /// Returns the current zoom value.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/zoomvalue()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::zoom_value(self : IKImageBrowserView) -> Double {
   @Objc2Runtime.msg_send_f32(
     self.as_object(),
@@ -17724,9 +18310,10 @@ pub fn IKImageBrowserView::zoom_value(self : IKImageBrowserView) -> Double {
 ///
 /// mask can be specified by combining any of the following options using the C bitwise OR operator:NSViewWidthSizable NSViewHeightSizable, other values are ignored.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setcontentresizingmask(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_content_resizing_mask(
   self : IKImageBrowserView,
   mask : UInt64,
@@ -17741,9 +18328,10 @@ pub fn IKImageBrowserView::set_content_resizing_mask(
 ///|
 /// Returns the receiverճ content resizing mask, which determines how itճ content is resized while zooming.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/contentresizingmask()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::content_resizing_mask(
   self : IKImageBrowserView,
 ) -> UInt64 {
@@ -17756,9 +18344,10 @@ pub fn IKImageBrowserView::content_resizing_mask(
 ///|
 /// Scrolls the receiver so the item at the specified index is visible.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/scrollindextovisible(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::scroll_index_to_visible(
   self : IKImageBrowserView,
   index : Int64,
@@ -17773,9 +18362,10 @@ pub fn IKImageBrowserView::scroll_index_to_visible(
 ///|
 /// sets the size of the cells to size
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setcellsize(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_cell_size(
   self : IKImageBrowserView,
   size : @CoreFoundation.CGSize,
@@ -17791,9 +18381,10 @@ pub fn IKImageBrowserView::set_cell_size(
 ///|
 /// Returns the size of the cells
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/cellsize()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::cell_size(
   self : IKImageBrowserView,
 ) -> @CoreFoundation.CGSize {
@@ -17807,9 +18398,10 @@ pub fn IKImageBrowserView::cell_size(
 ///|
 /// Returns the spacing between cells in the image browser.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/intercellspacing()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::intercell_spacing(
   self : IKImageBrowserView,
 ) -> @CoreFoundation.CGSize {
@@ -17826,9 +18418,10 @@ pub fn IKImageBrowserView::intercell_spacing(
 /// Parameters:
 /// - `aSize`: The vertical and horizontal spacing to use between cells in the receiver. By default, both values are 10.0 in the receiverճ coordinate system.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setintercellspacing(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_intercell_spacing(
   self : IKImageBrowserView,
   a_size : @CoreFoundation.CGSize,
@@ -17844,9 +18437,10 @@ pub fn IKImageBrowserView::set_intercell_spacing(
 ///|
 /// Returns the item at the specified location or NSNotFound if no item at this location.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/indexofitem(at:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::index_of_item_at_point(
   self : IKImageBrowserView,
   point : @CoreFoundation.CGPoint,
@@ -17869,9 +18463,10 @@ extern "C" fn ikimagebrowserview_itemFrameAtIndex__pack(
 ///|
 /// Returns the frame rectangle of the item that would be drawn at the specified location.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/itemframe(at:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::item_frame_at_index(
   self : IKImageBrowserView,
   index : Int64,
@@ -17893,9 +18488,10 @@ pub fn IKImageBrowserView::item_frame_at_index(
 ///|
 /// Returns indexes of the receiverճ currently visible items.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/visibleitemindexes()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::visible_item_indexes(
   self : IKImageBrowserView,
 ) -> @Foundation.NSIndexSet? {
@@ -17913,9 +18509,10 @@ pub fn IKImageBrowserView::visible_item_indexes(
 ///|
 /// Returns the indexes of the receiverճ rows that intersect the specified rectangle.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/rowindexes(in:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::row_indexes_in_rect(
   self : IKImageBrowserView,
   rect : @CoreFoundation.CGRect,
@@ -17938,9 +18535,10 @@ pub fn IKImageBrowserView::row_indexes_in_rect(
 ///|
 /// Returns the indexes of the receiverճ columns that intersect the specified rectangle.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/columnindexes(in:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::column_indexes_in_rect(
   self : IKImageBrowserView,
   rect : @CoreFoundation.CGRect,
@@ -17973,9 +18571,10 @@ extern "C" fn ikimagebrowserview_rectOfColumn__pack(
 /// Parameters:
 /// - `columnIndex`: The index of a column in the receiver.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/rect(ofcolumn:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::rect_of_column(
   self : IKImageBrowserView,
   column_index : UInt64,
@@ -18007,9 +18606,10 @@ extern "C" fn ikimagebrowserview_rectOfRow__pack(
 /// Parameters:
 /// - `rowIndex`: The index of a row in the receiver.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/rect(ofrow:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::rect_of_row(
   self : IKImageBrowserView,
   row_index : UInt64,
@@ -18031,9 +18631,10 @@ pub fn IKImageBrowserView::rect_of_row(
 ///|
 /// Returns the number of rows in the receiver.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/numberofrows()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::number_of_rows(self : IKImageBrowserView) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -18044,9 +18645,10 @@ pub fn IKImageBrowserView::number_of_rows(self : IKImageBrowserView) -> UInt64 {
 ///|
 /// Returns the number of columns in the receiver.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/numberofcolumns()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::number_of_columns(
   self : IKImageBrowserView,
 ) -> UInt64 {
@@ -18064,9 +18666,10 @@ pub fn IKImageBrowserView::number_of_columns(
 ///
 /// default value is NO. IKImageBrowserView's datasource items should provide file paths or URLs as their representation (see IKImageBrowserItem protocol).
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setcancontrolquicklookpanel(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_can_control_quick_look_panel(
   self : IKImageBrowserView,
   flag : Bool,
@@ -18081,9 +18684,10 @@ pub fn IKImageBrowserView::set_can_control_quick_look_panel(
 ///|
 /// Returns a Boolean value that indicates whether the receiver can automatically take control of the Quick Look panel.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/cancontrolquicklookpanel()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::can_control_quick_look_panel(
   self : IKImageBrowserView,
 ) -> Bool {
@@ -18096,9 +18700,10 @@ pub fn IKImageBrowserView::can_control_quick_look_panel(
 ///|
 /// Returns the indexes of the selected cells
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/selectionindexes()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::selection_indexes(
   self : IKImageBrowserView,
 ) -> @Foundation.NSIndexSet? {
@@ -18116,9 +18721,10 @@ pub fn IKImageBrowserView::selection_indexes(
 ///|
 /// Selects cells at indexes <i>indexes</i>. If <i>extendSelection</i> is YES it extends the current selection, otherwise it replaces the current selection.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setselectionindexes(_:byextendingselection:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_selection_indexes(
   self : IKImageBrowserView,
   indexes : @Foundation.NSIndexSet,
@@ -18136,9 +18742,10 @@ pub fn IKImageBrowserView::set_selection_indexes(
 ///|
 /// Controls whether the user can select more than one cell at a time.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setallowsmultipleselection(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_allows_multiple_selection(
   self : IKImageBrowserView,
   flag : Bool,
@@ -18153,9 +18760,10 @@ pub fn IKImageBrowserView::set_allows_multiple_selection(
 ///|
 /// Returns YES if the receiver allows the user to select more than one cell at a time, NO otherwise.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/allowsmultipleselection()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::allows_multiple_selection(
   self : IKImageBrowserView,
 ) -> Bool {
@@ -18168,9 +18776,10 @@ pub fn IKImageBrowserView::allows_multiple_selection(
 ///|
 /// Controls whether the receiver allows zero cell to be selected.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setallowsemptyselection(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_allows_empty_selection(
   self : IKImageBrowserView,
   flag : Bool,
@@ -18185,9 +18794,10 @@ pub fn IKImageBrowserView::set_allows_empty_selection(
 ///|
 /// Returns YES if the receiver allows the user to select zero cell, NO otherwise.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/allowsemptyselection()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::allows_empty_selection(
   self : IKImageBrowserView,
 ) -> Bool {
@@ -18200,9 +18810,10 @@ pub fn IKImageBrowserView::allows_empty_selection(
 ///|
 /// Controls whether the user can reorder items.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setallowsreordering(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_allows_reordering(
   self : IKImageBrowserView,
   flag : Bool,
@@ -18217,9 +18828,10 @@ pub fn IKImageBrowserView::set_allows_reordering(
 ///|
 /// Returns YES if the receiver allows the user to reorder items, NO otherwise.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/allowsreordering()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::allows_reordering(self : IKImageBrowserView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -18230,9 +18842,10 @@ pub fn IKImageBrowserView::allows_reordering(self : IKImageBrowserView) -> Bool 
 ///|
 /// Controls whether the receiver animate reordering and changes of the data source.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setanimates(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_animates(
   self : IKImageBrowserView,
   flag : Bool,
@@ -18247,9 +18860,10 @@ pub fn IKImageBrowserView::set_animates(
 ///|
 /// Returns YES if the receiver animate changes of the data source, NO otherwise.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/animates()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::animates(self : IKImageBrowserView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -18260,9 +18874,10 @@ pub fn IKImageBrowserView::animates(self : IKImageBrowserView) -> Bool {
 ///|
 /// Expands group at index 'index' if it is not already expanded; otherwise, does nothing.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/expandgroup(at:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::expand_group_at_index(
   self : IKImageBrowserView,
   index : UInt64,
@@ -18277,9 +18892,10 @@ pub fn IKImageBrowserView::expand_group_at_index(
 ///|
 /// Collapse group at index 'index' if it is expanded; otherwise, does nothing.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/collapsegroup(at:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::collapse_group_at_index(
   self : IKImageBrowserView,
   index : UInt64,
@@ -18294,9 +18910,10 @@ pub fn IKImageBrowserView::collapse_group_at_index(
 ///|
 /// Returns YES if the group at index 'index' is expanded.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/isgroupexpanded(at:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::is_group_expanded_at_index(
   self : IKImageBrowserView,
   index : UInt64,
@@ -18311,9 +18928,10 @@ pub fn IKImageBrowserView::is_group_expanded_at_index(
 ///|
 /// Sets the receiver's dragging destination delegate to <i>delegate</i>.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setdraggingdestinationdelegate(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_dragging_destination_delegate(
   self : IKImageBrowserView,
   delegate : @Foundation.NSObject,
@@ -18328,9 +18946,10 @@ pub fn IKImageBrowserView::set_dragging_destination_delegate(
 ///|
 /// Returns the receiver's dragging destination delegate.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/draggingdestinationdelegate()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::dragging_destination_delegate(
   self : IKImageBrowserView,
 ) -> @Foundation.NSObject? {
@@ -18348,9 +18967,10 @@ pub fn IKImageBrowserView::dragging_destination_delegate(
 ///|
 /// Returns the index of the cell where the drop operation occured. This index is valid when a drop occurred and until next drop.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/indexatlocationofdroppeditem()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::index_at_location_of_dropped_item(
   self : IKImageBrowserView,
 ) -> UInt64 {
@@ -18366,9 +18986,10 @@ pub fn IKImageBrowserView::index_at_location_of_dropped_item(
 /// Returns IKImageBrowserDropOn if the drop occurs on an item. Returns IKImageBrowserDropBefore otherwise.
 /// In drag and drop, used to specify a dropOperation.  For example, given a browser with N cells (numbered with cell 0 at the top left visually), a cell of N-1 and operation of IKImageBrowserDropOn would specify a drop on the last cell.  To specify a drop after the last cell, one would use an index of N and IKImageBrowserDropBefore for the operation.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/dropoperation()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::drop_operation(
   self : IKImageBrowserView,
 ) -> IKImageBrowserDropOperation {
@@ -18384,9 +19005,10 @@ pub fn IKImageBrowserView::drop_operation(
 ///|
 /// Controls whether the user can drop on items. Default is NO.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setallowsdroppingonitems(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_allows_dropping_on_items(
   self : IKImageBrowserView,
   flag : Bool,
@@ -18401,9 +19023,10 @@ pub fn IKImageBrowserView::set_allows_dropping_on_items(
 ///|
 /// Returns YES if the receiver allows the user to drop on items, NO otherwise.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/allowsdroppingonitems()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::allows_dropping_on_items(
   self : IKImageBrowserView,
 ) -> Bool {
@@ -18426,9 +19049,10 @@ extern "C" fn ikimagebrowserview_setDropIndex_dropOperation_(
 ///
 /// To specify a drop on the second item, one would specify index as 1, and operation as IKImageBrowserDropOn. To specify a drop after the last item, one would specify index as the number of items and operation as IKImageBrowserDropBefore. Passing a value of б for index, and IKImageBrowserDropOn as the operation causes the entire browser view to be highlighted rather than a specific item. This is useful if the data displayed by the receiver does not allow the user to drop items at a specific item location.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartz/ikimagebrowserview/setdrop(_:dropoperation:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_drop_index(
   self : IKImageBrowserView,
   index : Int64,
@@ -18443,7 +19067,8 @@ pub fn IKImageBrowserView::set_drop_index(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn[S : @Foundation.ToNSString] IKImageBrowserView::default_animation_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -18461,9 +19086,10 @@ pub fn[S : @Foundation.ToNSString] IKImageBrowserView::default_animation_for_key
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(coder:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::init_with_coder(
   self : IKImageBrowserView,
   coder : @Foundation.NSCoder,
@@ -18481,9 +19107,10 @@ pub fn IKImageBrowserView::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/focusview
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::focus_view() -> @AppKit.NSView? {
   match
     @Objc2Runtime.msg_send_id(
@@ -18497,9 +19124,10 @@ pub fn IKImageBrowserView::focus_view() -> @AppKit.NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultmenu
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::default_menu() -> @AppKit.NSMenu? {
   match
     @Objc2Runtime.msg_send_id(
@@ -18513,9 +19141,10 @@ pub fn IKImageBrowserView::default_menu() -> @AppKit.NSMenu? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/iscompatiblewithresponsivescrolling
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::is_compatible_with_responsive_scrolling() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18524,9 +19153,10 @@ pub fn IKImageBrowserView::is_compatible_with_responsive_scrolling() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultfocusringtype
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::default_focus_ring_type() -> @AppKit.NSFocusRingType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -18538,9 +19168,10 @@ pub fn IKImageBrowserView::default_focus_ring_type() -> @AppKit.NSFocusRingType 
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18549,9 +19180,10 @@ pub fn IKImageBrowserView::requires_constraint_based_layout() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::init(
   self : IKImageBrowserView,
 ) -> IKImageBrowserView {
@@ -18568,9 +19200,10 @@ pub fn IKImageBrowserView::init(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -18588,9 +19221,10 @@ pub fn IKImageBrowserView::restorable_state_key_paths() -> @Foundation.NSArrayOf
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn[S : @Foundation.ToNSString] IKImageBrowserView::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -18609,9 +19243,10 @@ pub fn[S : @Foundation.ToNSString] IKImageBrowserView::allowed_classes_for_resto
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18620,9 +19255,10 @@ pub fn IKImageBrowserView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18631,9 +19267,10 @@ pub fn IKImageBrowserView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::new() -> IKImageBrowserView {
   IKImageBrowserView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -18648,9 +19285,10 @@ pub fn IKImageBrowserView::new() -> IKImageBrowserView {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::alloc() -> IKImageBrowserView {
   IKImageBrowserView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -18665,9 +19303,10 @@ pub fn IKImageBrowserView::alloc() -> IKImageBrowserView {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -18679,9 +19318,10 @@ pub fn IKImageBrowserView::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -18693,9 +19333,10 @@ pub fn IKImageBrowserView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -18712,9 +19353,10 @@ pub fn IKImageBrowserView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18724,9 +19366,10 @@ pub fn IKImageBrowserView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18736,9 +19379,10 @@ pub fn IKImageBrowserView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18748,9 +19392,10 @@ pub fn IKImageBrowserView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18759,9 +19404,10 @@ pub fn IKImageBrowserView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18770,9 +19416,10 @@ pub fn IKImageBrowserView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18781,9 +19428,10 @@ pub fn IKImageBrowserView::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -18797,9 +19445,10 @@ pub fn IKImageBrowserView::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -18813,9 +19462,10 @@ pub fn IKImageBrowserView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18824,9 +19474,10 @@ pub fn IKImageBrowserView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18836,9 +19487,10 @@ pub fn IKImageBrowserView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -18862,9 +19514,10 @@ pub fn IKImageBrowserView::cancel_previous_perform_requests_with_target_selector
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -18876,9 +19529,10 @@ pub fn IKImageBrowserView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18887,9 +19541,10 @@ pub fn IKImageBrowserView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18898,9 +19553,10 @@ pub fn IKImageBrowserView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn[S : @Foundation.ToNSString] IKImageBrowserView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -18920,9 +19576,10 @@ pub fn[S : @Foundation.ToNSString] IKImageBrowserView::key_paths_for_values_affe
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn[S : @Foundation.ToNSString] IKImageBrowserView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -18935,9 +19592,10 @@ pub fn[S : @Foundation.ToNSString] IKImageBrowserView::automatically_notifies_ob
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn[S : @Foundation.ToNSString] IKImageBrowserView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -18955,9 +19613,10 @@ pub fn[S : @Foundation.ToNSString] IKImageBrowserView::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -18975,9 +19634,10 @@ pub fn IKImageBrowserView::class_fallbacks_for_keyed_archiver() -> @Foundation.N
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Deprecated - Please use NSCollectionView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"IKImageBrowserView"),
@@ -18989,6 +19649,7 @@ pub fn IKImageBrowserView::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `IKImageBrowserView::alloc()` then `IKImageBrowserView::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.14. Deprecated - Please use NSCollectionView instead.")
 pub fn IKImageBrowserView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> IKImageBrowserView? {
@@ -28654,9 +29315,10 @@ pub fn IKScannerDeviceView::new_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/compositionparameterview(_:shoulddisplayparameterwithkey:attributes:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] ns_object_composition_parameter_view_should_display_parameter_with_key_attributes(
   objc2_self : @Foundation.NSObject,
   parameter_view : QCCompositionParameterView,
@@ -28676,9 +29338,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_composition_parameter_view_should_d
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/compositionparameterview(_:didchangeparameterwithkey:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] ns_object_composition_parameter_view_did_change_parameter_with_key(
   objc2_self : @Foundation.NSObject,
   parameter_view : QCCompositionParameterView,
@@ -28696,9 +29359,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_composition_parameter_view_did_chan
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/compositionpickerview(_:didselect:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn ns_object_composition_picker_view_did_select_composition(
   objc2_self : @Foundation.NSObject,
   picker_view : QCCompositionPickerView,
@@ -28713,9 +29377,10 @@ pub fn ns_object_composition_picker_view_did_select_composition(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/compositionpickerviewdidstartanimating(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn ns_object_composition_picker_view_did_start_animating(
   objc2_self : @Foundation.NSObject,
   picker_view : QCCompositionPickerView,
@@ -28728,9 +29393,10 @@ pub fn ns_object_composition_picker_view_did_start_animating(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/compositionpickerviewwillstopanimating(_:)
+#deprecated("Apple SDK: macOS 10.15. QuartzComposer API deprecated. (Define QC_SILENCE_DEPRECATION to silence these warnings).")
 pub fn ns_object_composition_picker_view_will_stop_animating(
   objc2_self : @Foundation.NSObject,
   picker_view : QCCompositionPickerView,

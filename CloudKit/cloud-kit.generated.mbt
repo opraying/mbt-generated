@@ -4739,6 +4739,8 @@ pub impl @Foundation.IsNSObject for CKAcceptSharesOperation with fn as_nsobject(
 ///         if let error = error {
 /// …
 ///
+/// Deprecated in the SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
+///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveralluseridentitiesoperation
 pub struct CKDiscoverAllUserIdentitiesOperation(Object)
 
@@ -4935,6 +4937,8 @@ pub impl @Foundation.IsNSObject for CKDiscoverAllUserIdentitiesOperation with fn
 ///     // Otherwise, return the array of discovered user identities.
 ///     operation.discoverUserIdentitiesCompletionBlock = { error in
 /// …
+///
+/// Deprecated in the SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveruseridentitiesoperation
 pub struct CKDiscoverUserIdentitiesOperation(Object)
@@ -5461,6 +5465,8 @@ pub impl @Foundation.IsNSObject for CKFetchNotificationChangesOperation with fn 
 /// The blocks you assign to process the fetched records execute serially on an internal queue that the operation manages. You must provide blocks capable of executing on a background thread, so any tasks that require access to the main thread must redirect accordingly.
 ///
 /// If you assign a completion block to the <doc://com.apple.documentation/documentation/foundation/operation/completionblock> property of the operation object, the system calls the completion block after the operation executes and returns its results to you. You can use a completion block to perform housekeeping tasks for the operation, but don't use it to process the results of the operation. Any completion block you specify should handle the failure of the operation to complete its task, whether due to an error or an explicit cancellation.
+///
+/// Deprecated in the SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation
 pub struct CKFetchRecordChangesOperation(Object)
@@ -6144,6 +6150,8 @@ pub impl @Foundation.IsNSObject for CKFetchRecordZoneChangesConfiguration with f
 /// {
 ///     Use ``CKFetchRecordZoneChangesOperation/ZoneConfiguration`` instead.
 /// }
+///
+/// Deprecated in the SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/zoneoptions
 pub struct CKFetchRecordZoneChangesOptions(Object)
@@ -15805,9 +15813,10 @@ pub fn CKSubscription::class_for_keyed_unarchiver() -> Class {
 ///
 /// The subscription that this method returns is a query-based subscription with a scope that includes all of the user's record zones. When CloudKit modifies a record that matches the specified type and predicate, it uses `querySubscriptionOptions` to determine whether to send a push notification.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckquerysubscription/initwithrecordtype:predicate:options:
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] CKQuerySubscription::init_with_record_type(
   self : CKQuerySubscription,
   record_type : S,
@@ -16409,9 +16418,10 @@ pub fn CKQuerySubscription::new_with_coder(
 ///
 /// The subscription that this method returns is a zone-based subscription that generates push notifications when CloudKit changes any of the specified record zone's records.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckrecordzonesubscription/init(zoneid:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.")
 pub fn CKRecordZoneSubscription::init_with_zone_id(
   self : CKRecordZoneSubscription,
   zone_id : CKRecordZoneID,
@@ -16894,6 +16904,7 @@ pub fn CKRecordZoneSubscription::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `CKRecordZoneSubscription::alloc()` then `CKRecordZoneSubscription::init_with_zone_id`.
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.")
 pub fn CKRecordZoneSubscription::new_with_zone_id(
   zone_id : CKRecordZoneID,
 ) -> CKRecordZoneSubscription {
@@ -16935,9 +16946,10 @@ pub fn CKRecordZoneSubscription::new_with_coder(
 ///|
 /// Creates an empty database subscription.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdatabasesubscription/init()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 6.0, visionOS 1.0.")
 pub fn CKDatabaseSubscription::init(
   self : CKDatabaseSubscription,
 ) -> CKDatabaseSubscription {
@@ -19937,9 +19949,10 @@ pub fn CKOperation::set_long_lived_operation_was_persisted_block_raw(
 ///
 /// If you execute the operation yourself, either directly or using a custom operation queue, set the value of this property explicitly. If the value is `nil` when you execute an operation, the operation implicitly executes in your app's default container.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckoperation/container
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.")
 pub fn CKOperation::container(self : CKOperation) -> CKContainer? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -19963,9 +19976,10 @@ pub fn CKOperation::container(self : CKOperation) -> CKContainer? {
 ///
 /// If you execute the operation yourself, either directly or using a custom operation queue, set the value of this property explicitly. If the value is `nil` when you execute an operation, the operation implicitly executes in your app's default container.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckoperation/container
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.")
 pub fn CKOperation::set_container(
   self : CKOperation,
   value : CKContainer?,
@@ -19993,9 +20007,10 @@ pub fn CKOperation::set_container(
 ///
 /// When this property is <doc://com.apple.documentation/documentation/swift/false>, the operation fails if Wi-Fi isn't available.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckoperation/allowscellularaccess
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.")
 pub fn CKOperation::allows_cellular_access(self : CKOperation) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -20014,9 +20029,10 @@ pub fn CKOperation::allows_cellular_access(self : CKOperation) -> Bool {
 ///
 /// When this property is <doc://com.apple.documentation/documentation/swift/false>, the operation fails if Wi-Fi isn't available.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckoperation/allowscellularaccess
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.")
 pub fn CKOperation::set_allows_cellular_access(
   self : CKOperation,
   value : Bool,
@@ -20039,9 +20055,10 @@ pub fn CKOperation::set_allows_cellular_access(
 ///
 /// For more information, see <doc:CKOperation#Long-Lived-Operations>.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckoperation/islonglived
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.")
 pub fn CKOperation::is_long_lived(self : CKOperation) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -20060,9 +20077,10 @@ pub fn CKOperation::is_long_lived(self : CKOperation) -> Bool {
 ///
 /// For more information, see <doc:CKOperation#Long-Lived-Operations>.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckoperation/islonglived
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.")
 pub fn CKOperation::set_long_lived(self : CKOperation, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -20082,9 +20100,10 @@ pub fn CKOperation::set_long_lived(self : CKOperation, value : Bool) -> Unit {
 ///
 /// The default value is `60`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckoperation/timeoutintervalforrequest
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.")
 pub fn CKOperation::timeout_interval_for_request(self : CKOperation) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -20103,9 +20122,10 @@ pub fn CKOperation::timeout_interval_for_request(self : CKOperation) -> Double {
 ///
 /// The default value is `60`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckoperation/timeoutintervalforrequest
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.")
 pub fn CKOperation::set_timeout_interval_for_request(
   self : CKOperation,
   value : Double,
@@ -20128,9 +20148,10 @@ pub fn CKOperation::set_timeout_interval_for_request(
 ///
 /// The default value is `604800`, the number of seconds in 7 days.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckoperation/timeoutintervalforresource
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.")
 pub fn CKOperation::timeout_interval_for_resource(self : CKOperation) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -20149,9 +20170,10 @@ pub fn CKOperation::timeout_interval_for_resource(self : CKOperation) -> Double 
 ///
 /// The default value is `604800`, the number of seconds in 7 days.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckoperation/timeoutintervalforresource
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0. Use CKOperationConfiguration.")
 pub fn CKOperation::set_timeout_interval_for_resource(
   self : CKOperation,
   value : Double,
@@ -21245,9 +21267,10 @@ pub fn CKContainer::account_status_raw(
 ///
 /// Use this method to determine the extra capabilities that the user grants to your app. If your app doesn't have a specific permission, calling this method yields ``CKContainer/ApplicationPermissionStatus/initialState``. In response, call the ``CKContainer/requestApplicationPermission:completionHandler:`` method to prompt the user to provide their permission.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/status(forapplicationpermission:completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKContainer::status_for_application_permission(
   self : CKContainer,
   application_permission : @Objc2Runtime.Bitflags[CKApplicationPermissions],
@@ -21299,9 +21322,10 @@ pub fn CKContainer::status_for_application_permission_raw(
 ///
 /// This method runs asynchronously, and the system calls your completion handler on an arbitrary queue and provides the outcome.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/requestapplicationpermission(_:completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKContainer::request_application_permission(
   self : CKContainer,
   application_permission : @Objc2Runtime.Bitflags[CKApplicationPermissions],
@@ -21400,9 +21424,10 @@ pub fn CKContainer::fetch_user_record_id_raw(
 ///
 /// This method searches for the users asynchronously and with a low priority. If you want the task to execute with a higher priority, create an instance of ``CKDiscoverAllUserIdentitiesOperation`` and configure it to use the necessary priority.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/discoverallidentities(completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKContainer::discover_all_identities(
   self : CKContainer,
   completion_handler : (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -21450,9 +21475,10 @@ pub fn CKContainer::discover_all_identities_raw(
 ///
 /// This method searches for the user asynchronously and with a low priority. If you want the task to execute the request with a higher priority, create an instance of ``CKDiscoverUserIdentitiesOperation`` and configure it to use the necessary priority.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/discoveruseridentity(withemailaddress:completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn[S : @Foundation.ToNSString] CKContainer::discover_user_identity_with_email_address(
   self : CKContainer,
   email : S,
@@ -21508,9 +21534,10 @@ pub fn[S : @Foundation.ToNSString] CKContainer::discover_user_identity_with_emai
 ///
 /// This method searches for the user asynchronously and with a low priority. If you want the task to execute the request with a higher priority, create an instance of ``CKDiscoverUserIdentitiesOperation`` and configure it to use the necessary priority.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/discoveruseridentity(withphonenumber:completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn[S : @Foundation.ToNSString] CKContainer::discover_user_identity_with_phone_number(
   self : CKContainer,
   phone_number : S,
@@ -21566,9 +21593,10 @@ pub fn[S : @Foundation.ToNSString] CKContainer::discover_user_identity_with_phon
 ///
 /// This method searches for the user asynchronously and with a low priority. If you want the task to execute the request with a higher priority, create an instance of ``CKDiscoverUserIdentitiesOperation`` and configure it to use the necessary priority.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/discoveruseridentity(withuserrecordid:completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKContainer::discover_user_identity_with_user_record_id(
   self : CKContainer,
   user_record_id : CKRecordID,
@@ -22285,9 +22313,10 @@ pub async fn CKContainer::account_status_async(
 ///
 /// Use this method to determine the extra capabilities that the user grants to your app. If your app doesn't have a specific permission, calling this method yields ``CKContainer/ApplicationPermissionStatus/initialState``. In response, call the ``CKContainer/requestApplicationPermission:completionHandler:`` method to prompt the user to provide their permission.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/status(forapplicationpermission:completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub async fn CKContainer::status_for_application_permission_async(
   self : CKContainer,
   application_permission : @Objc2Runtime.Bitflags[CKApplicationPermissions],
@@ -22315,9 +22344,10 @@ pub async fn CKContainer::status_for_application_permission_async(
 ///
 /// This method runs asynchronously, and the system calls your completion handler on an arbitrary queue and provides the outcome.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/requestapplicationpermission(_:completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub async fn CKContainer::request_application_permission_async(
   self : CKContainer,
   application_permission : @Objc2Runtime.Bitflags[CKApplicationPermissions],
@@ -22375,9 +22405,10 @@ pub async fn CKContainer::fetch_user_record_id_async(
 ///
 /// This method searches for the users asynchronously and with a low priority. If you want the task to execute with a higher priority, create an instance of ``CKDiscoverAllUserIdentitiesOperation`` and configure it to use the necessary priority.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/discoverallidentities(completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub async fn CKContainer::discover_all_identities_async(
   self : CKContainer,
 ) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError {
@@ -22408,7 +22439,7 @@ pub async fn CKContainer::discover_all_identities_async(
 ///
 /// This method searches for the user asynchronously and with a low priority. If you want the task to execute the request with a higher priority, create an instance of ``CKDiscoverUserIdentitiesOperation`` and configure it to use the necessary priority.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/discoveruseridentity(withemailaddress:completionhandler:)
 pub async fn[S : @Foundation.ToNSString] CKContainer::discover_user_identity_with_email_address_async(
@@ -22447,7 +22478,7 @@ pub async fn[S : @Foundation.ToNSString] CKContainer::discover_user_identity_wit
 ///
 /// This method searches for the user asynchronously and with a low priority. If you want the task to execute the request with a higher priority, create an instance of ``CKDiscoverUserIdentitiesOperation`` and configure it to use the necessary priority.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/discoveruseridentity(withphonenumber:completionhandler:)
 pub async fn[S : @Foundation.ToNSString] CKContainer::discover_user_identity_with_phone_number_async(
@@ -22486,9 +22517,10 @@ pub async fn[S : @Foundation.ToNSString] CKContainer::discover_user_identity_wit
 ///
 /// This method searches for the user asynchronously and with a low priority. If you want the task to execute the request with a higher priority, create an instance of ``CKDiscoverUserIdentitiesOperation`` and configure it to use the necessary priority.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckcontainer/discoveruseridentity(withuserrecordid:completionhandler:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub async fn CKContainer::discover_user_identity_with_user_record_id_async(
   self : CKContainer,
   user_record_id : CKRecordID,
@@ -23922,9 +23954,10 @@ pub fn CKNotification::subscription_id(self : CKNotification) -> String? {
 ///
 /// This property contains the nonlocalized text that the notification's alert displays.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/alertbody
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::alert_body(self : CKNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -23938,9 +23971,10 @@ pub fn CKNotification::alert_body(self : CKNotification) -> String? {
 ///
 /// When the system delivers a push notification to your app, it gets the text for the alert body by looking up the specified key in your app's `Localizable.strings` file. CloudKit ignores the value in ``CKNotification/alertBody`` if you set this property.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/alertlocalizationkey
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::alert_localization_key(self : CKNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -23956,9 +23990,10 @@ pub fn CKNotification::alert_localization_key(self : CKNotification) -> String? 
 ///
 /// If you use `%@` for your substitution variables, CloudKit replaces those variables by traversing the array in order. If you use variables of the form `%n$@`, where `n` is an integer, `n` represents the index (starting at 1) of the item in the array to use. So, the first item in the array replaces the variable `%1$@`, the second item replaces the variable `%2$@`, and so on. You can use indexed substitution variables to change the order of items in the resulting string, which might be necessary when you localize your app's content.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/alertlocalizationargs
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::alert_localization_args(
   self : CKNotification,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString]? {
@@ -23979,9 +24014,10 @@ pub fn CKNotification::alert_localization_args(
 ///
 /// The system ignores this property if ``CKNotification/titleLocalizationKey`` has a value.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/title
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::title(self : CKNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -23995,9 +24031,10 @@ pub fn CKNotification::title(self : CKNotification) -> String? {
 ///
 /// This property takes precedence over ``CKNotification/title``.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/titlelocalizationkey
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::title_localization_key(self : CKNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -24013,9 +24050,10 @@ pub fn CKNotification::title_localization_key(self : CKNotification) -> String? 
 ///
 /// If you use `%@` for your substitution variables, CloudKit replaces those variables by traversing the array in order. If you use variables of the form `%n$@`, where `n` is an integer, `n` represents the index (starting at 1) of the item in the array to use. So, the first item in the array replaces the variable `%1$@`, the second item replaces the variable `%2$@`, and so on. You can use indexed substitution variables to change the order of items in the resulting string, which might be necessary when you localize your app's content.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/titlelocalizationargs
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::title_localization_args(
   self : CKNotification,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString]? {
@@ -24036,9 +24074,10 @@ pub fn CKNotification::title_localization_args(
 ///
 /// The system ignores this property if ``CKNotification/subtitleLocalizationKey`` has a value.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/subtitle
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::subtitle(self : CKNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -24052,9 +24091,10 @@ pub fn CKNotification::subtitle(self : CKNotification) -> String? {
 ///
 /// This property takes precedence over ``CKNotification/subtitle``.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/subtitlelocalizationkey
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::subtitle_localization_key(
   self : CKNotification,
 ) -> String? {
@@ -24072,9 +24112,10 @@ pub fn CKNotification::subtitle_localization_key(
 ///
 /// If you use `%@` for your substitution variables, CloudKit replaces those variables by traversing the array in order. If you use variables of the form `%n$@`, where `n` is an integer, `n` represents the index (starting at 1) of the item in the array to use. So, the first item in the array replaces the variable `%1$@`, the second item replaces the variable `%2$@`, and so on. You can use indexed substitution variables to change the order of items in the resulting string, which might be necessary when you localize your app's content.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/subtitlelocalizationargs
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::subtitle_localization_args(
   self : CKNotification,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString]? {
@@ -24097,9 +24138,10 @@ pub fn CKNotification::subtitle_localization_args(
 ///
 /// If this property's value is `nil`, the system displays a single button to dismiss the alert.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/alertactionlocalizationkey
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::alert_action_localization_key(
   self : CKNotification,
 ) -> String? {
@@ -24115,9 +24157,10 @@ pub fn CKNotification::alert_action_localization_key(
 ///
 /// The system uses this property's value to locate an image in the app's bundle, and displays it as a launch image when the user launches the app after receiving a push notification.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/alertlaunchimage
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::alert_launch_image(self : CKNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -24129,9 +24172,10 @@ pub fn CKNotification::alert_launch_image(self : CKNotification) -> String? {
 ///|
 /// The value that the app icon's badge displays.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/badge
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::badge(self : CKNotification) -> @Foundation.NSNumber? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -24149,9 +24193,10 @@ pub fn CKNotification::badge(self : CKNotification) -> @Foundation.NSNumber? {
 ///
 /// The system uses this property's value to locate a sound file in the app's bundle. The sound plays when the system receives a push notification. If the system can't find the specified file, or if the property's value is the string `default`, the system plays the default sound.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/soundname
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::sound_name(self : CKNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -24165,9 +24210,10 @@ pub fn CKNotification::sound_name(self : CKNotification) -> String? {
 ///
 /// Categories allow you to present custom actions to the user on your push notifications. For more information, see <doc://com.apple.documentation/documentation/uikit/uimutableusernotificationcategory>.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/cknotification/category
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Interact with UI elements of a CloudKit-server-generated push message via UserNotifications.framework.")
 pub fn CKNotification::category(self : CKNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -28296,7 +28342,8 @@ pub fn CKShareParticipant::set_role(
 ///
 /// The property controls the participant type for the share. For a list of possible values, see ``CKShareParticipantType``.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKShareParticipant::type_(
   self : CKShareParticipant,
 ) -> CKShareParticipantType {
@@ -28314,7 +28361,8 @@ pub fn CKShareParticipant::type_(
 ///
 /// The property controls the participant type for the share. For a list of possible values, see ``CKShareParticipantType``.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKShareParticipant::set_type(
   self : CKShareParticipant,
   value : CKShareParticipantType,
@@ -30958,7 +31006,8 @@ pub fn CKShareMetadata::root_record(self : CKShareMetadata) -> CKRecord? {
 ///|
 /// The share's participation type for the user who retrieves the metadata.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKShareMetadata::participant_type(
   self : CKShareMetadata,
 ) -> CKShareParticipantType {
@@ -30980,9 +31029,10 @@ pub fn CKShareMetadata::participant_type(
 ///
 /// CloudKit populates this property only for metadata that belongs to a shared record hierarchy. If the metadata is part of a shared record zone, the property returns `nil`. This is because, unlike a shared record hierarchy, a shared record zone doesn't have a nominated root record.
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckshare/metadata/rootrecordid
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0.")
 pub fn CKShareMetadata::root_record_id(self : CKShareMetadata) -> CKRecordID {
   CKRecordID::from_object(
     @Objc2Runtime.nonnull_result(
@@ -31388,7 +31438,10 @@ pub fn CKUserIdentity::hasi_cloud_account(self : CKUserIdentity) -> Bool {
 ///
 /// To transform these identifiers into an array of unified contact identifiers, create a predicate by calling the <doc://com.apple.documentation/documentation/contacts/cncontact/predicateforcontacts(withidentifiers:)> method, and then pass that predicate to the <doc://com.apple.documentation/documentation/contacts/cncontactstore/unifiedcontacts(matching:keystofetch:)> method.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
+///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckuseridentity/contactidentifiers
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKUserIdentity::contact_identifiers(
   self : CKUserIdentity,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -32858,9 +32911,10 @@ pub fn CKAcceptSharesOperation::new_with_share_metadatas(
 ///
 /// You can use the operation only once. Create a new operation for each subsequent search.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveralluseridentitiesoperation/init()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::init(
   self : CKDiscoverAllUserIdentitiesOperation,
 ) -> CKDiscoverAllUserIdentitiesOperation {
@@ -32887,9 +32941,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::init(
 ///
 /// If you intend to use this closure to process results, set it before you execute the operation or add the operation to a queue.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveralluseridentitiesoperation/useridentitydiscoveredblock
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::user_identity_discovered_block(
   self : CKDiscoverAllUserIdentitiesOperation,
 ) -> @Objc2Runtime.Block? {
@@ -32910,9 +32965,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::user_identity_discovered_block(
 ///
 /// If you intend to use this closure to process results, set it before you execute the operation or add the operation to a queue.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveralluseridentitiesoperation/useridentitydiscoveredblock
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::set_user_identity_discovered_block(
   self : CKDiscoverAllUserIdentitiesOperation,
   value : (CKUserIdentity) -> Unit,
@@ -32948,9 +33004,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::set_user_identity_discovered_block_
 ///
 /// This closure executes only once, after all of the individual discovery closures finish. The closure executes serially with respect to the operation's other closures. If you intend to use this closure to process results, update the property's value before you execute the operation or submit it to a queue.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveralluseridentitiesoperation/discoveralluseridentitiescompletionblock
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::discover_all_user_identities_completion_block(
   self : CKDiscoverAllUserIdentitiesOperation,
 ) -> @Objc2Runtime.Block? {
@@ -32969,9 +33026,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::discover_all_user_identities_comple
 ///
 /// This closure executes only once, after all of the individual discovery closures finish. The closure executes serially with respect to the operation's other closures. If you intend to use this closure to process results, update the property's value before you execute the operation or submit it to a queue.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveralluseridentitiesoperation/discoveralluseridentitiescompletionblock
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::set_discover_all_user_identities(
   self : CKDiscoverAllUserIdentitiesOperation,
   value : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -32999,9 +33057,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::set_discover_all_user_identities_ra
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CKDiscoverAllUserIdentitiesOperation"),
@@ -33010,9 +33069,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CKDiscoverAllUserIdentitiesOperation"),
@@ -33021,9 +33081,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::new() -> CKDiscoverAllUserIdentitiesOperation {
   CKDiscoverAllUserIdentitiesOperation::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33038,9 +33099,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::new() -> CKDiscoverAllUserIdentitie
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::alloc() -> CKDiscoverAllUserIdentitiesOperation {
   CKDiscoverAllUserIdentitiesOperation::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33055,9 +33117,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::alloc() -> CKDiscoverAllUserIdentit
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -33069,9 +33132,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -33083,9 +33147,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -33102,9 +33167,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::instance_method_signature_for_selec
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -33116,9 +33182,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -33130,9 +33197,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::resolve_class_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -33144,9 +33212,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CKDiscoverAllUserIdentitiesOperation"),
@@ -33155,9 +33224,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKDiscoverAllUserIdentitiesOperation"),
@@ -33166,9 +33236,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKDiscoverAllUserIdentitiesOperation"),
@@ -33177,9 +33248,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -33193,9 +33265,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -33209,9 +33282,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CKDiscoverAllUserIdentitiesOperation"),
@@ -33220,9 +33294,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -33234,9 +33309,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::set_version(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -33260,9 +33336,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::cancel_previous_perform_requests_wi
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -33274,9 +33351,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::cancel_previous_perform_requests_wi
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CKDiscoverAllUserIdentitiesOperation"),
@@ -33285,9 +33363,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::access_instance_variables_directly(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CKDiscoverAllUserIdentitiesOperation"),
@@ -33296,9 +33375,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn[S : @Foundation.ToNSString] CKDiscoverAllUserIdentitiesOperation::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -33318,9 +33398,10 @@ pub fn[S : @Foundation.ToNSString] CKDiscoverAllUserIdentitiesOperation::key_pat
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn[S : @Foundation.ToNSString] CKDiscoverAllUserIdentitiesOperation::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -33333,9 +33414,10 @@ pub fn[S : @Foundation.ToNSString] CKDiscoverAllUserIdentitiesOperation::automat
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn[S : @Foundation.ToNSString] CKDiscoverAllUserIdentitiesOperation::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -33353,9 +33435,10 @@ pub fn[S : @Foundation.ToNSString] CKDiscoverAllUserIdentitiesOperation::set_key
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -33373,9 +33456,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::class_fallbacks_for_keyed_archiver(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverAllUserIdentitiesOperation::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKDiscoverAllUserIdentitiesOperation"),
@@ -33388,9 +33472,10 @@ pub fn CKDiscoverAllUserIdentitiesOperation::class_for_keyed_unarchiver() -> Cla
 ///
 /// You can use the operation only once. Create a new operation for each subsequent search.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveruseridentitiesoperation/init()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::init(
   self : CKDiscoverUserIdentitiesOperation,
 ) -> CKDiscoverUserIdentitiesOperation {
@@ -33414,9 +33499,10 @@ pub fn CKDiscoverUserIdentitiesOperation::init(
 ///
 /// After you create the operation, assign a handler to ``CKDiscoverUserIdentitiesOperation/discoverUserIdentitiesCompletionBlock`` so that you can process the search results.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveruseridentitiesoperation/init(useridentitylookupinfos:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::init_with_user_identity_lookup_infos(
   self : CKDiscoverUserIdentitiesOperation,
   user_identity_lookup_infos : @Foundation.NSArrayOf[CKUserIdentityLookupInfo],
@@ -33440,9 +33526,10 @@ pub fn CKDiscoverUserIdentitiesOperation::init_with_user_identity_lookup_infos(
 ///
 /// Use this property to view or change the lookup info that CloudKit uses to discover user identities. If you intend to modify this property's value, do so before you execute the operation or submit it to a queue.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveruseridentitiesoperation/useridentitylookupinfos
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::user_identity_lookup_infos(
   self : CKDiscoverUserIdentitiesOperation,
 ) -> @Foundation.NSArrayOf[CKUserIdentityLookupInfo] {
@@ -33464,9 +33551,10 @@ pub fn CKDiscoverUserIdentitiesOperation::user_identity_lookup_infos(
 ///
 /// Use this property to view or change the lookup info that CloudKit uses to discover user identities. If you intend to modify this property's value, do so before you execute the operation or submit it to a queue.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveruseridentitiesoperation/useridentitylookupinfos
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::set_user_identity_lookup_infos(
   self : CKDiscoverUserIdentitiesOperation,
   value : @Foundation.NSArrayOf[CKUserIdentityLookupInfo],
@@ -33491,9 +33579,10 @@ pub fn CKDiscoverUserIdentitiesOperation::set_user_identity_lookup_infos(
 ///
 /// If you intend to use this closure to process results, set it before you execute the operation or add the operation to a queue.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveruseridentitiesoperation/useridentitydiscoveredblock
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::user_identity_discovered_block(
   self : CKDiscoverUserIdentitiesOperation,
 ) -> @Objc2Runtime.Block? {
@@ -33515,9 +33604,10 @@ pub fn CKDiscoverUserIdentitiesOperation::user_identity_discovered_block(
 ///
 /// If you intend to use this closure to process results, set it before you execute the operation or add the operation to a queue.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveruseridentitiesoperation/useridentitydiscoveredblock
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::set_user_identity_discovered_block(
   self : CKDiscoverUserIdentitiesOperation,
   value : (CKUserIdentity, CKUserIdentityLookupInfo) -> Unit,
@@ -33556,9 +33646,10 @@ pub fn CKDiscoverUserIdentitiesOperation::set_user_identity_discovered_block_raw
 ///
 /// This closure executes only once, after all of the individual discovery closures finish. The closure executes serially with respect to the operation's other closures. If you intend to use this closure to process results, update the property's value before you execute the operation or submit it to a queue.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveruseridentitiesoperation/discoveruseridentitiescompletionblock
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::discover_user_identities_completion_block(
   self : CKDiscoverUserIdentitiesOperation,
 ) -> @Objc2Runtime.Block? {
@@ -33577,9 +33668,10 @@ pub fn CKDiscoverUserIdentitiesOperation::discover_user_identities_completion_bl
 ///
 /// This closure executes only once, after all of the individual discovery closures finish. The closure executes serially with respect to the operation's other closures. If you intend to use this closure to process results, update the property's value before you execute the operation or submit it to a queue.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckdiscoveruseridentitiesoperation/discoveruseridentitiescompletionblock
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::set_discover_user_identities(
   self : CKDiscoverUserIdentitiesOperation,
   value : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -33607,9 +33699,10 @@ pub fn CKDiscoverUserIdentitiesOperation::set_discover_user_identities_raw(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CKDiscoverUserIdentitiesOperation"),
@@ -33618,9 +33711,10 @@ pub fn CKDiscoverUserIdentitiesOperation::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CKDiscoverUserIdentitiesOperation"),
@@ -33629,9 +33723,10 @@ pub fn CKDiscoverUserIdentitiesOperation::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::new() -> CKDiscoverUserIdentitiesOperation {
   CKDiscoverUserIdentitiesOperation::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33646,9 +33741,10 @@ pub fn CKDiscoverUserIdentitiesOperation::new() -> CKDiscoverUserIdentitiesOpera
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::alloc() -> CKDiscoverUserIdentitiesOperation {
   CKDiscoverUserIdentitiesOperation::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33663,9 +33759,10 @@ pub fn CKDiscoverUserIdentitiesOperation::alloc() -> CKDiscoverUserIdentitiesOpe
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -33677,9 +33774,10 @@ pub fn CKDiscoverUserIdentitiesOperation::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -33691,9 +33789,10 @@ pub fn CKDiscoverUserIdentitiesOperation::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -33710,9 +33809,10 @@ pub fn CKDiscoverUserIdentitiesOperation::instance_method_signature_for_selector
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -33724,9 +33824,10 @@ pub fn CKDiscoverUserIdentitiesOperation::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::resolve_class_method(
   sel : Sel,
 ) -> Bool {
@@ -33738,9 +33839,10 @@ pub fn CKDiscoverUserIdentitiesOperation::resolve_class_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -33752,9 +33854,10 @@ pub fn CKDiscoverUserIdentitiesOperation::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CKDiscoverUserIdentitiesOperation"),
@@ -33763,9 +33866,10 @@ pub fn CKDiscoverUserIdentitiesOperation::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKDiscoverUserIdentitiesOperation"),
@@ -33774,9 +33878,10 @@ pub fn CKDiscoverUserIdentitiesOperation::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKDiscoverUserIdentitiesOperation"),
@@ -33785,9 +33890,10 @@ pub fn CKDiscoverUserIdentitiesOperation::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -33801,9 +33907,10 @@ pub fn CKDiscoverUserIdentitiesOperation::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -33817,9 +33924,10 @@ pub fn CKDiscoverUserIdentitiesOperation::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CKDiscoverUserIdentitiesOperation"),
@@ -33828,9 +33936,10 @@ pub fn CKDiscoverUserIdentitiesOperation::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::set_version(
   a_version : Int64,
 ) -> Unit {
@@ -33842,9 +33951,10 @@ pub fn CKDiscoverUserIdentitiesOperation::set_version(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -33868,9 +33978,10 @@ pub fn CKDiscoverUserIdentitiesOperation::cancel_previous_perform_requests_with_
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -33882,9 +33993,10 @@ pub fn CKDiscoverUserIdentitiesOperation::cancel_previous_perform_requests_with_
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CKDiscoverUserIdentitiesOperation"),
@@ -33893,9 +34005,10 @@ pub fn CKDiscoverUserIdentitiesOperation::access_instance_variables_directly() -
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CKDiscoverUserIdentitiesOperation"),
@@ -33904,9 +34017,10 @@ pub fn CKDiscoverUserIdentitiesOperation::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn[S : @Foundation.ToNSString] CKDiscoverUserIdentitiesOperation::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -33926,9 +34040,10 @@ pub fn[S : @Foundation.ToNSString] CKDiscoverUserIdentitiesOperation::key_paths_
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn[S : @Foundation.ToNSString] CKDiscoverUserIdentitiesOperation::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -33941,9 +34056,10 @@ pub fn[S : @Foundation.ToNSString] CKDiscoverUserIdentitiesOperation::automatica
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn[S : @Foundation.ToNSString] CKDiscoverUserIdentitiesOperation::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -33961,9 +34077,10 @@ pub fn[S : @Foundation.ToNSString] CKDiscoverUserIdentitiesOperation::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -33981,9 +34098,10 @@ pub fn CKDiscoverUserIdentitiesOperation::class_fallbacks_for_keyed_archiver() -
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKDiscoverUserIdentitiesOperation"),
@@ -33995,6 +34113,7 @@ pub fn CKDiscoverUserIdentitiesOperation::class_for_keyed_unarchiver() -> Class 
 
 ///|
 /// `CKDiscoverUserIdentitiesOperation::alloc()` then `CKDiscoverUserIdentitiesOperation::init_with_user_identity_lookup_infos`.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.")
 pub fn CKDiscoverUserIdentitiesOperation::new_with_user_identity_lookup_infos(
   user_identity_lookup_infos : @Foundation.NSArrayOf[CKUserIdentityLookupInfo],
 ) -> CKDiscoverUserIdentitiesOperation {
@@ -35183,9 +35302,10 @@ pub fn CKFetchNotificationChangesOperation::class_for_keyed_unarchiver() -> Clas
 ///|
 /// Creates an empty fetch record changes operation.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/init()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::init(
   self : CKFetchRecordChangesOperation,
 ) -> CKFetchRecordChangesOperation {
@@ -35216,9 +35336,10 @@ pub fn CKFetchRecordChangesOperation::init(
 ///
 /// After initializing the operation, associate at least one progress block with the operation object (excluding the completion block) to process the results.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/init(recordzoneid:previousserverchangetoken:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::init_with_record_zone_id(
   self : CKFetchRecordChangesOperation,
   record_zone_id : CKRecordZoneID,
@@ -35250,9 +35371,10 @@ pub fn CKFetchRecordChangesOperation::init_with_record_zone_id(
 ///
 /// Typically, you set the value of this property when you initialize the operation object. If you intend to change the record zone, update the value before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/recordzoneid
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::record_zone_id(
   self : CKFetchRecordChangesOperation,
 ) -> CKRecordZoneID? {
@@ -35272,9 +35394,10 @@ pub fn CKFetchRecordChangesOperation::record_zone_id(
 ///
 /// Typically, you set the value of this property when you initialize the operation object. If you intend to change the record zone, update the value before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/recordzoneid
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::set_record_zone_id(
   self : CKFetchRecordChangesOperation,
   value : CKRecordZoneID?,
@@ -35298,9 +35421,10 @@ pub fn CKFetchRecordChangesOperation::set_record_zone_id(
 ///
 /// Typically, you set the value of this property when you initialize the operation object. If you intend to change the record zone, update the value of the property before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/previousserverchangetoken
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::previous_server_change_token(
   self : CKFetchRecordChangesOperation,
 ) -> CKServerChangeToken? {
@@ -35322,9 +35446,10 @@ pub fn CKFetchRecordChangesOperation::previous_server_change_token(
 ///
 /// Typically, you set the value of this property when you initialize the operation object. If you intend to change the record zone, update the value of the property before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/previousserverchangetoken
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::set_previous_server_change_token(
   self : CKFetchRecordChangesOperation,
   value : CKServerChangeToken?,
@@ -35348,9 +35473,10 @@ pub fn CKFetchRecordChangesOperation::set_previous_server_change_token(
 ///
 /// When the number of returned results exceeds the results limit, the operation object sets the ``CKFetchRecordChangesOperation/moreComing`` property to <doc://com.apple.documentation/documentation/swift/true> before executing the block in the ``CKFetchRecordChangesOperation/fetchRecordChangesCompletionBlock`` property. In your block, check the value of that property, and if it's <doc://com.apple.documentation/documentation/swift/true>, create a new ``CKFetchRecordChangesOperation`` object to fetch more results.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/resultslimit
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::results_limit(
   self : CKFetchRecordChangesOperation,
 ) -> UInt64 {
@@ -35367,9 +35493,10 @@ pub fn CKFetchRecordChangesOperation::results_limit(
 ///
 /// When the number of returned results exceeds the results limit, the operation object sets the ``CKFetchRecordChangesOperation/moreComing`` property to <doc://com.apple.documentation/documentation/swift/true> before executing the block in the ``CKFetchRecordChangesOperation/fetchRecordChangesCompletionBlock`` property. In your block, check the value of that property, and if it's <doc://com.apple.documentation/documentation/swift/true>, create a new ``CKFetchRecordChangesOperation`` object to fetch more results.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/resultslimit
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::set_results_limit(
   self : CKFetchRecordChangesOperation,
   value : UInt64,
@@ -35390,9 +35517,10 @@ pub fn CKFetchRecordChangesOperation::set_results_limit(
 ///
 /// If you intend to specify the desired set of keys, set the value of this property before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/desiredkeys
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::desired_keys(
   self : CKFetchRecordChangesOperation,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString]? {
@@ -35417,9 +35545,10 @@ pub fn CKFetchRecordChangesOperation::desired_keys(
 ///
 /// If you intend to specify the desired set of keys, set the value of this property before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/desiredkeys
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::set_desired_keys(
   self : CKFetchRecordChangesOperation,
   value : @Foundation.NSArrayOf[@Foundation.NSString]?,
@@ -35448,9 +35577,10 @@ pub fn CKFetchRecordChangesOperation::set_desired_keys(
 ///
 /// If you intend to use this block to process results, set it before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/recordchangedblock
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::record_changed_block(
   self : CKFetchRecordChangesOperation,
 ) -> @Objc2Runtime.Block? {
@@ -35471,9 +35601,10 @@ pub fn CKFetchRecordChangesOperation::record_changed_block(
 ///
 /// If you intend to use this block to process results, set it before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/recordchangedblock
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::set_record_changed_block(
   self : CKFetchRecordChangesOperation,
   value : (CKRecord) -> Unit,
@@ -35511,9 +35642,10 @@ pub fn CKFetchRecordChangesOperation::set_record_changed_block_raw(
 ///
 /// If you intend to use this block to process results, set it before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/recordwithidwasdeletedblock
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::record_with_id_was_deleted_block(
   self : CKFetchRecordChangesOperation,
 ) -> @Objc2Runtime.Block? {
@@ -35534,9 +35666,10 @@ pub fn CKFetchRecordChangesOperation::record_with_id_was_deleted_block(
 ///
 /// If you intend to use this block to process results, set it before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/recordwithidwasdeletedblock
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::set_record_with_id_was_deleted_block(
   self : CKFetchRecordChangesOperation,
   value : (CKRecordID) -> Unit,
@@ -35568,9 +35701,10 @@ pub fn CKFetchRecordChangesOperation::set_record_with_id_was_deleted_block_raw(
 ///
 /// If the server is unable to deliver all of the changed results with this operation object, it sets this property to <doc://com.apple.documentation/documentation/swift/true> before executing the block in the ``CKFetchRecordChangesOperation/fetchRecordChangesCompletionBlock`` property. To fetch the remaining changes, create a new ``CKFetchRecordChangesOperation`` object using the change token that the server returns.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/morecoming
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::more_coming(
   self : CKFetchRecordChangesOperation,
 ) -> Bool {
@@ -35595,9 +35729,10 @@ pub fn CKFetchRecordChangesOperation::more_coming(
 ///
 /// If you intend to use this block to process results, set it before executing the operation or submitting the operation object to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/fetchrecordchangescompletionblock
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::fetch_record_changes_completion_block(
   self : CKFetchRecordChangesOperation,
 ) -> @Objc2Runtime.Block? {
@@ -35622,9 +35757,10 @@ pub fn CKFetchRecordChangesOperation::fetch_record_changes_completion_block(
 ///
 /// If you intend to use this block to process results, set it before executing the operation or submitting the operation object to a queue.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordchangesoperation/fetchrecordchangescompletionblock
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::set_fetch_record_changes(
   self : CKFetchRecordChangesOperation,
   value : (CKServerChangeToken?, @Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -35656,9 +35792,10 @@ pub fn CKFetchRecordChangesOperation::set_fetch_record_changes_raw(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CKFetchRecordChangesOperation"),
@@ -35667,9 +35804,10 @@ pub fn CKFetchRecordChangesOperation::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CKFetchRecordChangesOperation"),
@@ -35678,9 +35816,10 @@ pub fn CKFetchRecordChangesOperation::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::new() -> CKFetchRecordChangesOperation {
   CKFetchRecordChangesOperation::from_object(
     @Objc2Runtime.nonnull_result(
@@ -35695,9 +35834,10 @@ pub fn CKFetchRecordChangesOperation::new() -> CKFetchRecordChangesOperation {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::alloc() -> CKFetchRecordChangesOperation {
   CKFetchRecordChangesOperation::from_object(
     @Objc2Runtime.nonnull_result(
@@ -35712,9 +35852,10 @@ pub fn CKFetchRecordChangesOperation::alloc() -> CKFetchRecordChangesOperation {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -35726,9 +35867,10 @@ pub fn CKFetchRecordChangesOperation::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -35740,9 +35882,10 @@ pub fn CKFetchRecordChangesOperation::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -35759,9 +35902,10 @@ pub fn CKFetchRecordChangesOperation::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -35773,9 +35917,10 @@ pub fn CKFetchRecordChangesOperation::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CKFetchRecordChangesOperation"),
@@ -35785,9 +35930,10 @@ pub fn CKFetchRecordChangesOperation::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -35799,9 +35945,10 @@ pub fn CKFetchRecordChangesOperation::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CKFetchRecordChangesOperation"),
@@ -35810,9 +35957,10 @@ pub fn CKFetchRecordChangesOperation::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKFetchRecordChangesOperation"),
@@ -35821,9 +35969,10 @@ pub fn CKFetchRecordChangesOperation::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKFetchRecordChangesOperation"),
@@ -35832,9 +35981,10 @@ pub fn CKFetchRecordChangesOperation::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -35848,9 +35998,10 @@ pub fn CKFetchRecordChangesOperation::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -35864,9 +36015,10 @@ pub fn CKFetchRecordChangesOperation::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CKFetchRecordChangesOperation"),
@@ -35875,9 +36027,10 @@ pub fn CKFetchRecordChangesOperation::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"CKFetchRecordChangesOperation"),
@@ -35887,9 +36040,10 @@ pub fn CKFetchRecordChangesOperation::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -35913,9 +36067,10 @@ pub fn CKFetchRecordChangesOperation::cancel_previous_perform_requests_with_targ
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -35927,9 +36082,10 @@ pub fn CKFetchRecordChangesOperation::cancel_previous_perform_requests_with_targ
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CKFetchRecordChangesOperation"),
@@ -35938,9 +36094,10 @@ pub fn CKFetchRecordChangesOperation::access_instance_variables_directly() -> Bo
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CKFetchRecordChangesOperation"),
@@ -35949,9 +36106,10 @@ pub fn CKFetchRecordChangesOperation::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] CKFetchRecordChangesOperation::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -35971,9 +36129,10 @@ pub fn[S : @Foundation.ToNSString] CKFetchRecordChangesOperation::key_paths_for_
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] CKFetchRecordChangesOperation::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -35986,9 +36145,10 @@ pub fn[S : @Foundation.ToNSString] CKFetchRecordChangesOperation::automatically_
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] CKFetchRecordChangesOperation::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -36006,9 +36166,10 @@ pub fn[S : @Foundation.ToNSString] CKFetchRecordChangesOperation::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -36026,9 +36187,10 @@ pub fn CKFetchRecordChangesOperation::class_fallbacks_for_keyed_archiver() -> @F
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn CKFetchRecordChangesOperation::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKFetchRecordChangesOperation"),
@@ -36962,9 +37124,10 @@ pub fn CKFetchRecordZoneChangesOperation::set_fetch_all_changes(
 ///
 /// Set this property before you execute the operation or submit it to a queue.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use recordWasChangedBlock instead, which surfaces per-record errors.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/recordchangedblock
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use recordWasChangedBlock instead, which surfaces per-record errors.")
 pub fn CKFetchRecordZoneChangesOperation::record_changed_block(
   self : CKFetchRecordZoneChangesOperation,
 ) -> @Objc2Runtime.Block? {
@@ -36985,9 +37148,10 @@ pub fn CKFetchRecordZoneChangesOperation::record_changed_block(
 ///
 /// Set this property before you execute the operation or submit it to a queue.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use recordWasChangedBlock instead, which surfaces per-record errors.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/recordchangedblock
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use recordWasChangedBlock instead, which surfaces per-record errors.")
 pub fn CKFetchRecordZoneChangesOperation::set_record_changed_block(
   self : CKFetchRecordZoneChangesOperation,
   value : (CKRecord) -> Unit,
@@ -37368,9 +37532,10 @@ pub fn CKFetchRecordZoneChangesOperation::set_fetch_record_zone_changes_raw(
 ///
 /// CloudKit configures the operation for retrieving all of the record zones that you specify. If you want to reduce the amount of data that CloudKit returns, provide zone options for each record zone.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/init(recordzoneids:optionsbyrecordzoneid:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOperation::init_with_record_zone_ids_options_by_record_zone_id(
   self : CKFetchRecordZoneChangesOperation,
   record_zone_ids : @Foundation.NSArrayOf[CKRecordZoneID],
@@ -37416,9 +37581,10 @@ pub fn CKFetchRecordZoneChangesOperation::init_with_record_zone_ids_options_by_r
 ///
 /// You can associate each record zone ID with options that define what CloudKit fetches for that record zone.  See ``CKFetchRecordZoneChangesOperation/ZoneOptions`` for more information.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/optionsbyrecordzoneid
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOperation::options_by_record_zone_id(
   self : CKFetchRecordZoneChangesOperation,
 ) -> @Foundation.NSDictionaryOf[CKRecordZoneID, CKFetchRecordZoneChangesOptions]? {
@@ -37443,9 +37609,10 @@ pub fn CKFetchRecordZoneChangesOperation::options_by_record_zone_id(
 ///
 /// You can associate each record zone ID with options that define what CloudKit fetches for that record zone.  See ``CKFetchRecordZoneChangesOperation/ZoneOptions`` for more information.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/optionsbyrecordzoneid
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOperation::set_options_by_record_zone_id(
   self : CKFetchRecordZoneChangesOperation,
   value : @Foundation.NSDictionaryOf[
@@ -37823,6 +37990,7 @@ pub fn CKFetchRecordZoneChangesOperation::new_with_record_zone_ids_configuration
 
 ///|
 /// `CKFetchRecordZoneChangesOperation::alloc()` then `CKFetchRecordZoneChangesOperation::init_with_record_zone_ids_options_by_record_zone_id`.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOperation::new_with_record_zone_ids_options_by_record_zone_id(
   record_zone_ids : @Foundation.NSArrayOf[CKRecordZoneID],
   options_by_record_zone_id? : @Foundation.NSDictionaryOf[
@@ -38326,9 +38494,10 @@ pub fn CKFetchRecordZoneChangesConfiguration::class_for_keyed_unarchiver() -> Cl
 ///
 /// Each fetch request returns a unique token in addition to any changes. CloudKit passes the token to your ``CKFetchRecordZoneChangesOperation/recordZoneFetchCompletionBlock`` handler. During a subsequent fetch request, providing the previous token causes the server to return only the changes since the previous fetch request. Tokens are opaque values that you can write to disk safely and reuse later.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/zoneoptions/previousserverchangetoken
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::previous_server_change_token(
   self : CKFetchRecordZoneChangesOptions,
 ) -> CKServerChangeToken? {
@@ -38348,9 +38517,10 @@ pub fn CKFetchRecordZoneChangesOptions::previous_server_change_token(
 ///
 /// Each fetch request returns a unique token in addition to any changes. CloudKit passes the token to your ``CKFetchRecordZoneChangesOperation/recordZoneFetchCompletionBlock`` handler. During a subsequent fetch request, providing the previous token causes the server to return only the changes since the previous fetch request. Tokens are opaque values that you can write to disk safely and reuse later.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/zoneoptions/previousserverchangetoken
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::set_previous_server_change_token(
   self : CKFetchRecordZoneChangesOptions,
   value : CKServerChangeToken?,
@@ -38374,9 +38544,10 @@ pub fn CKFetchRecordZoneChangesOptions::set_previous_server_change_token(
 ///
 /// When the number of records that CloudKit returns exceeds this limit, the operation sets the `moreComing` property to <doc://com.apple.documentation/documentation/swift/true> when executing the ``CKFetchRecordZoneChangesOperation/recordZoneFetchCompletionBlock`` handler.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/zoneoptions/resultslimit
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::results_limit(
   self : CKFetchRecordZoneChangesOptions,
 ) -> UInt64 {
@@ -38393,9 +38564,10 @@ pub fn CKFetchRecordZoneChangesOptions::results_limit(
 ///
 /// When the number of records that CloudKit returns exceeds this limit, the operation sets the `moreComing` property to <doc://com.apple.documentation/documentation/swift/true> when executing the ``CKFetchRecordZoneChangesOperation/recordZoneFetchCompletionBlock`` handler.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/zoneoptions/resultslimit
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::set_results_limit(
   self : CKFetchRecordZoneChangesOptions,
   value : UInt64,
@@ -38416,9 +38588,10 @@ pub fn CKFetchRecordZoneChangesOptions::set_results_limit(
 ///
 /// If you intend to specify the desired set of keys, set the value of this property before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/zoneoptions/desiredkeys
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::desired_keys(
   self : CKFetchRecordZoneChangesOptions,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString]? {
@@ -38443,9 +38616,10 @@ pub fn CKFetchRecordZoneChangesOptions::desired_keys(
 ///
 /// If you intend to specify the desired set of keys, set the value of this property before executing the operation or submitting it to a queue.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchrecordzonechangesoperation/zoneoptions/desiredkeys
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::set_desired_keys(
   self : CKFetchRecordZoneChangesOptions,
   value : @Foundation.NSArrayOf[@Foundation.NSString]?,
@@ -38464,7 +38638,8 @@ pub fn CKFetchRecordZoneChangesOptions::set_desired_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -38473,9 +38648,10 @@ pub fn CKFetchRecordZoneChangesOptions::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -38484,9 +38660,10 @@ pub fn CKFetchRecordZoneChangesOptions::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -38495,9 +38672,10 @@ pub fn CKFetchRecordZoneChangesOptions::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::init(
   self : CKFetchRecordZoneChangesOptions,
 ) -> CKFetchRecordZoneChangesOptions {
@@ -38514,9 +38692,10 @@ pub fn CKFetchRecordZoneChangesOptions::init(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::new() -> CKFetchRecordZoneChangesOptions {
   CKFetchRecordZoneChangesOptions::from_object(
     @Objc2Runtime.nonnull_result(
@@ -38531,9 +38710,10 @@ pub fn CKFetchRecordZoneChangesOptions::new() -> CKFetchRecordZoneChangesOptions
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::alloc() -> CKFetchRecordZoneChangesOptions {
   CKFetchRecordZoneChangesOptions::from_object(
     @Objc2Runtime.nonnull_result(
@@ -38548,9 +38728,10 @@ pub fn CKFetchRecordZoneChangesOptions::alloc() -> CKFetchRecordZoneChangesOptio
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -38562,9 +38743,10 @@ pub fn CKFetchRecordZoneChangesOptions::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -38576,9 +38758,10 @@ pub fn CKFetchRecordZoneChangesOptions::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -38595,9 +38778,10 @@ pub fn CKFetchRecordZoneChangesOptions::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -38609,9 +38793,10 @@ pub fn CKFetchRecordZoneChangesOptions::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -38621,9 +38806,10 @@ pub fn CKFetchRecordZoneChangesOptions::resolve_class_method(sel : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -38635,9 +38821,10 @@ pub fn CKFetchRecordZoneChangesOptions::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -38646,9 +38833,10 @@ pub fn CKFetchRecordZoneChangesOptions::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -38657,9 +38845,10 @@ pub fn CKFetchRecordZoneChangesOptions::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -38668,9 +38857,10 @@ pub fn CKFetchRecordZoneChangesOptions::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -38684,9 +38874,10 @@ pub fn CKFetchRecordZoneChangesOptions::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -38700,9 +38891,10 @@ pub fn CKFetchRecordZoneChangesOptions::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -38711,9 +38903,10 @@ pub fn CKFetchRecordZoneChangesOptions::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -38723,9 +38916,10 @@ pub fn CKFetchRecordZoneChangesOptions::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -38749,9 +38943,10 @@ pub fn CKFetchRecordZoneChangesOptions::cancel_previous_perform_requests_with_ta
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -38763,9 +38958,10 @@ pub fn CKFetchRecordZoneChangesOptions::cancel_previous_perform_requests_with_ta
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -38774,9 +38970,10 @@ pub fn CKFetchRecordZoneChangesOptions::access_instance_variables_directly() -> 
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -38785,9 +38982,10 @@ pub fn CKFetchRecordZoneChangesOptions::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] CKFetchRecordZoneChangesOptions::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -38807,9 +39005,10 @@ pub fn[S : @Foundation.ToNSString] CKFetchRecordZoneChangesOptions::key_paths_fo
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] CKFetchRecordZoneChangesOptions::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -38822,9 +39021,10 @@ pub fn[S : @Foundation.ToNSString] CKFetchRecordZoneChangesOptions::automaticall
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] CKFetchRecordZoneChangesOptions::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -38842,9 +39042,10 @@ pub fn[S : @Foundation.ToNSString] CKFetchRecordZoneChangesOptions::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -38862,9 +39063,10 @@ pub fn CKFetchRecordZoneChangesOptions::class_fallbacks_for_keyed_archiver() -> 
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0.")
 pub fn CKFetchRecordZoneChangesOptions::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CKFetchRecordZoneChangesOptions"),
@@ -40219,9 +40421,10 @@ pub fn CKFetchShareParticipantsOperation::set_user_identity_lookup_infos(
 ///
 /// If you intend to use this closure to process results, set it before you execute the operation or submit the operation to a queue.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use perShareParticipantCompletionBlock instead, which surfaces per-share-participant errors.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchshareparticipantsoperation/shareparticipantfetchedblock
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use perShareParticipantCompletionBlock instead, which surfaces per-share-participant errors.")
 pub fn CKFetchShareParticipantsOperation::share_participant_fetched_block(
   self : CKFetchShareParticipantsOperation,
 ) -> @Objc2Runtime.Block? {
@@ -40242,9 +40445,10 @@ pub fn CKFetchShareParticipantsOperation::share_participant_fetched_block(
 ///
 /// If you intend to use this closure to process results, set it before you execute the operation or submit the operation to a queue.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use perShareParticipantCompletionBlock instead, which surfaces per-share-participant errors.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckfetchshareparticipantsoperation/shareparticipantfetchedblock
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use perShareParticipantCompletionBlock instead, which surfaces per-share-participant errors.")
 pub fn CKFetchShareParticipantsOperation::set_share_participant_fetched_block(
   self : CKFetchShareParticipantsOperation,
   value : (CKShareParticipant) -> Unit,
@@ -42883,9 +43087,10 @@ pub fn CKModifyRecordsOperation::set_per_record_progress_block_raw(
 ///
 /// If you intend to use this closure to process results, set it before you execute the operation or submit the operation to a queue.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckmodifyrecordsoperation/perrecordcompletionblock
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn CKModifyRecordsOperation::per_record_completion_block(
   self : CKModifyRecordsOperation,
 ) -> @Objc2Runtime.Block? {
@@ -42907,9 +43112,10 @@ pub fn CKModifyRecordsOperation::per_record_completion_block(
 ///
 /// If you intend to use this closure to process results, set it before you execute the operation or submit the operation to a queue.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckmodifyrecordsoperation/perrecordcompletionblock
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn CKModifyRecordsOperation::set_per_record(
   self : CKModifyRecordsOperation,
   value : (CKRecord, @Objc2Runtime.CocoaError?) -> Unit,
@@ -46093,9 +46299,10 @@ pub fn CKQueryOperation::set_desired_keys(
 ///
 /// - Warning: Query indexes update asynchronously so they aren't always current. If you query for records that you recently changed and don't allow enough time for those changes to process, the query's results may be incorrect. The results may not contain the correct records, and the records may be out of order.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use recordMatchedBlock instead, which surfaces per-record errors.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckqueryoperation/recordfetchedblock
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use recordMatchedBlock instead, which surfaces per-record errors.")
 pub fn CKQueryOperation::record_fetched_block(
   self : CKQueryOperation,
 ) -> @Objc2Runtime.Block? {
@@ -46118,9 +46325,10 @@ pub fn CKQueryOperation::record_fetched_block(
 ///
 /// - Warning: Query indexes update asynchronously so they aren't always current. If you query for records that you recently changed and don't allow enough time for those changes to process, the query's results may be incorrect. The results may not contain the correct records, and the records may be out of order.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use recordMatchedBlock instead, which surfaces per-record errors.
 ///
 /// Docs: https://developer.apple.com/documentation/cloudkit/ckqueryoperation/recordfetchedblock
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use recordMatchedBlock instead, which surfaces per-record errors.")
 pub fn CKQueryOperation::set_record_fetched_block(
   self : CKQueryOperation,
   value : (CKRecord) -> Unit,

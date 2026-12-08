@@ -2,20 +2,25 @@
 // Object / NullableObject come from opraying/objc2/Objc2Runtime.
 
 ///|
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessiondelegate
 pub struct MCSessionDelegate(Object)
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::from_object(obj : Object) -> MCSessionDelegate {
   MCSessionDelegate(obj)
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::as_object(self : MCSessionDelegate) -> Object {
   self.0
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::adopt(p : NullableObject) -> MCSessionDelegate? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -24,11 +29,13 @@ pub fn MCSessionDelegate::adopt(p : NullableObject) -> MCSessionDelegate? {
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MCSessionDelegate"))
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] MCSessionDelegate::cast(
   x : S,
 ) -> MCSessionDelegate? {
@@ -93,10 +100,13 @@ pub impl IsMCSessionDelegate for MCSessionDelegate with fn as_mcsessiondelegate(
 pub extend MCSessionDelegate with IsMCSessionDelegate::{as_mcsessiondelegate}
 
 ///|
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiserdelegate
 pub struct MCNearbyServiceAdvertiserDelegate(Object)
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiserDelegate::from_object(
   obj : Object,
 ) -> MCNearbyServiceAdvertiserDelegate {
@@ -104,6 +114,7 @@ pub fn MCNearbyServiceAdvertiserDelegate::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiserDelegate::as_object(
   self : MCNearbyServiceAdvertiserDelegate,
 ) -> Object {
@@ -111,6 +122,7 @@ pub fn MCNearbyServiceAdvertiserDelegate::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiserDelegate::adopt(
   p : NullableObject,
 ) -> MCNearbyServiceAdvertiserDelegate? {
@@ -121,6 +133,7 @@ pub fn MCNearbyServiceAdvertiserDelegate::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiserDelegate::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiserDelegate"),
@@ -128,6 +141,7 @@ pub fn MCNearbyServiceAdvertiserDelegate::static_class() -> @Objc2Runtime.Class?
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] MCNearbyServiceAdvertiserDelegate::cast(
   x : S,
 ) -> MCNearbyServiceAdvertiserDelegate? {
@@ -203,10 +217,13 @@ pub extend MCNearbyServiceAdvertiserDelegate with IsMCNearbyServiceAdvertiserDel
 }
 
 ///|
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowserdelegate
 pub struct MCNearbyServiceBrowserDelegate(Object)
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowserDelegate::from_object(
   obj : Object,
 ) -> MCNearbyServiceBrowserDelegate {
@@ -214,6 +231,7 @@ pub fn MCNearbyServiceBrowserDelegate::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowserDelegate::as_object(
   self : MCNearbyServiceBrowserDelegate,
 ) -> Object {
@@ -221,6 +239,7 @@ pub fn MCNearbyServiceBrowserDelegate::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowserDelegate::adopt(
   p : NullableObject,
 ) -> MCNearbyServiceBrowserDelegate? {
@@ -231,6 +250,7 @@ pub fn MCNearbyServiceBrowserDelegate::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowserDelegate::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowserDelegate"),
@@ -238,6 +258,7 @@ pub fn MCNearbyServiceBrowserDelegate::static_class() -> @Objc2Runtime.Class? {
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] MCNearbyServiceBrowserDelegate::cast(
   x : S,
 ) -> MCNearbyServiceBrowserDelegate? {
@@ -311,10 +332,13 @@ pub extend MCNearbyServiceBrowserDelegate with IsMCNearbyServiceBrowserDelegate:
 }
 
 ///|
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistantdelegate
 pub struct MCAdvertiserAssistantDelegate(Object)
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistantDelegate::from_object(
   obj : Object,
 ) -> MCAdvertiserAssistantDelegate {
@@ -322,6 +346,7 @@ pub fn MCAdvertiserAssistantDelegate::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistantDelegate::as_object(
   self : MCAdvertiserAssistantDelegate,
 ) -> Object {
@@ -329,6 +354,7 @@ pub fn MCAdvertiserAssistantDelegate::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistantDelegate::adopt(
   p : NullableObject,
 ) -> MCAdvertiserAssistantDelegate? {
@@ -339,6 +365,7 @@ pub fn MCAdvertiserAssistantDelegate::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistantDelegate::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistantDelegate"),
@@ -346,6 +373,7 @@ pub fn MCAdvertiserAssistantDelegate::static_class() -> @Objc2Runtime.Class? {
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] MCAdvertiserAssistantDelegate::cast(
   x : S,
 ) -> MCAdvertiserAssistantDelegate? {
@@ -419,10 +447,13 @@ pub extend MCAdvertiserAssistantDelegate with IsMCAdvertiserAssistantDelegate::{
 }
 
 ///|
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontrollerdelegate
 pub struct MCBrowserViewControllerDelegate(Object)
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewControllerDelegate::from_object(
   obj : Object,
 ) -> MCBrowserViewControllerDelegate {
@@ -430,6 +461,7 @@ pub fn MCBrowserViewControllerDelegate::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewControllerDelegate::as_object(
   self : MCBrowserViewControllerDelegate,
 ) -> Object {
@@ -437,6 +469,7 @@ pub fn MCBrowserViewControllerDelegate::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewControllerDelegate::adopt(
   p : NullableObject,
 ) -> MCBrowserViewControllerDelegate? {
@@ -447,6 +480,7 @@ pub fn MCBrowserViewControllerDelegate::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewControllerDelegate::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(
     @Objc2Runtime.class_get(b"MCBrowserViewControllerDelegate"),
@@ -454,6 +488,7 @@ pub fn MCBrowserViewControllerDelegate::static_class() -> @Objc2Runtime.Class? {
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] MCBrowserViewControllerDelegate::cast(
   x : S,
 ) -> MCBrowserViewControllerDelegate? {
@@ -527,25 +562,31 @@ pub extend MCBrowserViewControllerDelegate with IsMCBrowserViewControllerDelegat
 }
 
 ///|
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcpeerid
 pub struct MCPeerID(Object)
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCPeerID::from_object(obj : Object) -> MCPeerID {
   MCPeerID(obj)
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCPeerID::as_object(self : MCPeerID) -> Object {
   self.0
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCPeerID::as_nsobject(self : MCPeerID) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCPeerID::as_nssecurecoding(
   self : MCPeerID,
 ) -> @Foundation.NSSecureCoding {
@@ -553,6 +594,7 @@ pub fn MCPeerID::as_nssecurecoding(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCPeerID::adopt(p : NullableObject) -> MCPeerID? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -561,11 +603,13 @@ pub fn MCPeerID::adopt(p : NullableObject) -> MCPeerID? {
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCPeerID::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MCPeerID"))
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] MCPeerID::cast(x : S) -> MCPeerID? {
   @Objc2Runtime.cast(x)
 }
@@ -631,25 +675,31 @@ pub impl @Foundation.IsNSObject for MCPeerID with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession
 pub struct MCSession(Object)
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSession::from_object(obj : Object) -> MCSession {
   MCSession(obj)
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSession::as_object(self : MCSession) -> Object {
   self.0
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSession::as_nsobject(self : MCSession) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSession::adopt(p : NullableObject) -> MCSession? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -658,11 +708,13 @@ pub fn MCSession::adopt(p : NullableObject) -> MCSession? {
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSession::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MCSession"))
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] MCSession::cast(x : S) -> MCSession? {
   @Objc2Runtime.cast(x)
 }
@@ -728,10 +780,13 @@ pub impl @Foundation.IsNSObject for MCSession with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiser
 pub struct MCNearbyServiceAdvertiser(Object)
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiser::from_object(
   obj : Object,
 ) -> MCNearbyServiceAdvertiser {
@@ -739,6 +794,7 @@ pub fn MCNearbyServiceAdvertiser::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiser::as_object(
   self : MCNearbyServiceAdvertiser,
 ) -> Object {
@@ -746,6 +802,7 @@ pub fn MCNearbyServiceAdvertiser::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiser::as_nsobject(
   self : MCNearbyServiceAdvertiser,
 ) -> @Foundation.NSObject {
@@ -753,6 +810,7 @@ pub fn MCNearbyServiceAdvertiser::as_nsobject(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiser::adopt(
   p : NullableObject,
 ) -> MCNearbyServiceAdvertiser? {
@@ -763,6 +821,7 @@ pub fn MCNearbyServiceAdvertiser::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiser::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -770,6 +829,7 @@ pub fn MCNearbyServiceAdvertiser::static_class() -> @Objc2Runtime.Class? {
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] MCNearbyServiceAdvertiser::cast(
   x : S,
 ) -> MCNearbyServiceAdvertiser? {
@@ -847,10 +907,13 @@ pub impl @Foundation.IsNSObject for MCNearbyServiceAdvertiser with fn as_nsobjec
 }
 
 ///|
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowser
 pub struct MCNearbyServiceBrowser(Object)
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowser::from_object(
   obj : Object,
 ) -> MCNearbyServiceBrowser {
@@ -858,6 +921,7 @@ pub fn MCNearbyServiceBrowser::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowser::as_object(
   self : MCNearbyServiceBrowser,
 ) -> Object {
@@ -865,6 +929,7 @@ pub fn MCNearbyServiceBrowser::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowser::as_nsobject(
   self : MCNearbyServiceBrowser,
 ) -> @Foundation.NSObject {
@@ -872,6 +937,7 @@ pub fn MCNearbyServiceBrowser::as_nsobject(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowser::adopt(
   p : NullableObject,
 ) -> MCNearbyServiceBrowser? {
@@ -882,11 +948,13 @@ pub fn MCNearbyServiceBrowser::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowser::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MCNearbyServiceBrowser"))
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] MCNearbyServiceBrowser::cast(
   x : S,
 ) -> MCNearbyServiceBrowser? {
@@ -964,10 +1032,13 @@ pub impl @Foundation.IsNSObject for MCNearbyServiceBrowser with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistant
 pub struct MCAdvertiserAssistant(Object)
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistant::from_object(
   obj : Object,
 ) -> MCAdvertiserAssistant {
@@ -975,11 +1046,13 @@ pub fn MCAdvertiserAssistant::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistant::as_object(self : MCAdvertiserAssistant) -> Object {
   self.0
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistant::as_nsobject(
   self : MCAdvertiserAssistant,
 ) -> @Foundation.NSObject {
@@ -987,6 +1060,7 @@ pub fn MCAdvertiserAssistant::as_nsobject(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistant::adopt(
   p : NullableObject,
 ) -> MCAdvertiserAssistant? {
@@ -997,11 +1071,13 @@ pub fn MCAdvertiserAssistant::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistant::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MCAdvertiserAssistant"))
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] MCAdvertiserAssistant::cast(
   x : S,
 ) -> MCAdvertiserAssistant? {
@@ -1079,10 +1155,13 @@ pub impl @Foundation.IsNSObject for MCAdvertiserAssistant with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontroller
 pub struct MCBrowserViewController(Object)
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::from_object(
   obj : Object,
 ) -> MCBrowserViewController {
@@ -1090,6 +1169,7 @@ pub fn MCBrowserViewController::from_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::as_object(
   self : MCBrowserViewController,
 ) -> Object {
@@ -1097,6 +1177,7 @@ pub fn MCBrowserViewController::as_object(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::as_nsviewcontroller(
   self : MCBrowserViewController,
 ) -> @AppKit.NSViewController {
@@ -1104,6 +1185,7 @@ pub fn MCBrowserViewController::as_nsviewcontroller(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::as_nsresponder(
   self : MCBrowserViewController,
 ) -> @AppKit.NSResponder {
@@ -1111,6 +1193,7 @@ pub fn MCBrowserViewController::as_nsresponder(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::as_nsobject(
   self : MCBrowserViewController,
 ) -> @Foundation.NSObject {
@@ -1118,6 +1201,7 @@ pub fn MCBrowserViewController::as_nsobject(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::as_uiviewcontroller(
   self : MCBrowserViewController,
 ) -> @UIKit.UIViewController {
@@ -1125,6 +1209,7 @@ pub fn MCBrowserViewController::as_uiviewcontroller(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::as_uiresponder(
   self : MCBrowserViewController,
 ) -> @UIKit.UIResponder {
@@ -1132,6 +1217,7 @@ pub fn MCBrowserViewController::as_uiresponder(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::as_mcnearbyservicebrowserdelegate(
   self : MCBrowserViewController,
 ) -> MCNearbyServiceBrowserDelegate {
@@ -1139,6 +1225,7 @@ pub fn MCBrowserViewController::as_mcnearbyservicebrowserdelegate(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::adopt(
   p : NullableObject,
 ) -> MCBrowserViewController? {
@@ -1149,11 +1236,13 @@ pub fn MCBrowserViewController::adopt(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MCBrowserViewController"))
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Objc2Runtime.ObjCObject] MCBrowserViewController::cast(
   x : S,
 ) -> MCBrowserViewController? {
@@ -1217,6 +1306,7 @@ pub impl @Objc2Runtime.MainThreadOnly for MCBrowserViewController with fn mtm(
 pub extend MCBrowserViewController with @Objc2Runtime.MainThreadOnly::{mtm}
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::new_on_main(
   mtm : @Objc2Runtime.MainThreadMarker,
 ) -> MCBrowserViewController {
@@ -1227,6 +1317,7 @@ pub fn MCBrowserViewController::new_on_main(
 }
 
 ///|
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::alloc_on_main(
   mtm : @Objc2Runtime.MainThreadMarker,
 ) -> MCBrowserViewController {
@@ -1272,7 +1363,10 @@ pub impl @Foundation.IsNSObject for MCBrowserViewController with fn as_nsobject(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessiondelegate/session(_:peer:didchange:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSessionDelegate::session_peer(
   self : MCSessionDelegate,
   session : MCSession,
@@ -1290,7 +1384,10 @@ pub fn MCSessionDelegate::session_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessiondelegate/session(_:didreceive:frompeer:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSessionDelegate::session_did_receive_data(
   self : MCSessionDelegate,
   session : MCSession,
@@ -1308,7 +1405,10 @@ pub fn MCSessionDelegate::session_did_receive_data(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessiondelegate/session(_:didreceive:withname:frompeer:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCSessionDelegate::session_did_receive_stream(
   self : MCSessionDelegate,
   session : MCSession,
@@ -1330,7 +1430,10 @@ pub fn[S : @Foundation.ToNSString] MCSessionDelegate::session_did_receive_stream
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessiondelegate/session(_:didstartreceivingresourcewithname:frompeer:with:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCSessionDelegate::session_did_start_receiving_resource_with_name(
   self : MCSessionDelegate,
   session : MCSession,
@@ -1354,7 +1457,10 @@ pub fn[S : @Foundation.ToNSString] MCSessionDelegate::session_did_start_receivin
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessiondelegate/session(_:didfinishreceivingresourcewithname:frompeer:at:witherror:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCSessionDelegate::session_did_finish_receiving_resource_with_name(
   self : MCSessionDelegate,
   session : MCSession,
@@ -1391,7 +1497,10 @@ pub fn[S : @Foundation.ToNSString] MCSessionDelegate::session_did_finish_receivi
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessiondelegate/session(_:didreceivecertificate:frompeer:certificatehandler:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSessionDelegate::session_did_receive_certificate(
   self : MCSessionDelegate,
   session : MCSession,
@@ -1412,6 +1521,7 @@ pub fn MCSessionDelegate::session_did_receive_certificate(
 ///|
 /// Raw form of `session_did_receive_certificate_from_peer_certificate_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::session_did_receive_certificate_from_peer_certificate_handler_raw(
   self : MCSessionDelegate,
   session : MCSession,
@@ -1442,6 +1552,7 @@ pub fn MCSessionDelegate::session_did_receive_certificate_from_peer_certificate_
 /// Create an anonymous `NSObject` conforming to `MCSessionDelegate` configured with
 /// `MCSessionDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
 /// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> MCSessionDelegate {
@@ -1462,6 +1573,7 @@ pub fn MCSessionDelegate::implement(
 /// Implement `-session:peer:didChangeState:` (protocol `MCSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::on_peer(
   decl : @Objc2Runtime.ClassDecl,
   f : (MCSessionDelegate, MCSession, MCPeerID, MCSessionState) -> Unit,
@@ -1488,6 +1600,7 @@ pub fn MCSessionDelegate::on_peer(
 /// Implement `-session:didReceiveData:fromPeer:` (protocol `MCSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::on_did_receive_data(
   decl : @Objc2Runtime.ClassDecl,
   f : (MCSessionDelegate, MCSession, @Foundation.NSData, MCPeerID) -> Unit,
@@ -1515,6 +1628,7 @@ pub fn MCSessionDelegate::on_did_receive_data(
 /// Implement `-session:didReceiveStream:withName:fromPeer:` (protocol `MCSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::on_did_receive_stream(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -1552,6 +1666,7 @@ pub fn MCSessionDelegate::on_did_receive_stream(
 /// Implement `-session:didStartReceivingResourceWithName:fromPeer:withProgress:` (protocol `MCSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::on_did_start_receiving_resource_with_name(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -1589,6 +1704,7 @@ pub fn MCSessionDelegate::on_did_start_receiving_resource_with_name(
 /// Implement `-session:didFinishReceivingResourceWithName:fromPeer:atURL:withError:` (protocol `MCSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::on_did_finish_receiving_resource_with_name(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -1631,6 +1747,7 @@ pub fn MCSessionDelegate::on_did_finish_receiving_resource_with_name(
 /// Implement `-session:didReceiveCertificate:fromPeer:certificateHandler:` (protocol `MCSessionDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionDelegate::on_did_receive_certificate(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -1665,7 +1782,10 @@ pub fn MCSessionDelegate::on_did_receive_certificate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiserdelegate/advertiser(_:didreceiveinvitationfrompeer:withcontext:invitationhandler:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiserDelegate::advertiser_did_receive_invitation_from_peer(
   self : MCNearbyServiceAdvertiserDelegate,
   advertiser : MCNearbyServiceAdvertiser,
@@ -1691,6 +1811,7 @@ pub fn MCNearbyServiceAdvertiserDelegate::advertiser_did_receive_invitation_from
 ///|
 /// Raw form of `advertiser_did_receive_invitation_from_peer_with_context_invitation_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiserDelegate::advertiser_did_receive_invitation_from_peer_with_context_invitation_handler_raw(
   self : MCNearbyServiceAdvertiserDelegate,
   advertiser : MCNearbyServiceAdvertiser,
@@ -1716,7 +1837,10 @@ pub fn MCNearbyServiceAdvertiserDelegate::advertiser_did_receive_invitation_from
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiserdelegate/advertiser(_:didnotstartadvertisingpeer:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiserDelegate::advertiser(
   self : MCNearbyServiceAdvertiserDelegate,
   advertiser : MCNearbyServiceAdvertiser,
@@ -1737,6 +1861,7 @@ pub fn MCNearbyServiceAdvertiserDelegate::advertiser(
 /// Create an anonymous `NSObject` conforming to `MCNearbyServiceAdvertiserDelegate` configured with
 /// `MCNearbyServiceAdvertiserDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
 /// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiserDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> MCNearbyServiceAdvertiserDelegate {
@@ -1759,6 +1884,7 @@ pub fn MCNearbyServiceAdvertiserDelegate::implement(
 /// Implement `-advertiser:didReceiveInvitationFromPeer:withContext:invitationHandler:` (protocol `MCNearbyServiceAdvertiserDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@@@@?`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiserDelegate::on_did_receive_invitation_from_peer(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -1805,6 +1931,7 @@ pub fn MCNearbyServiceAdvertiserDelegate::on_did_receive_invitation_from_peer(
 /// Implement `-advertiser:didNotStartAdvertisingPeer:` (protocol `MCNearbyServiceAdvertiserDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceAdvertiserDelegate::on_did_not_start_advertising_peer(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -1829,7 +1956,10 @@ pub fn MCNearbyServiceAdvertiserDelegate::on_did_not_start_advertising_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowserdelegate/browser(_:foundpeer:withdiscoveryinfo:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowserDelegate::browser_found_peer(
   self : MCNearbyServiceBrowserDelegate,
   browser : MCNearbyServiceBrowser,
@@ -1856,7 +1986,10 @@ pub fn MCNearbyServiceBrowserDelegate::browser_found_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowserdelegate/browser(_:lostpeer:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowserDelegate::browser_lost_peer(
   self : MCNearbyServiceBrowserDelegate,
   browser : MCNearbyServiceBrowser,
@@ -1871,7 +2004,10 @@ pub fn MCNearbyServiceBrowserDelegate::browser_lost_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowserdelegate/browser(_:didnotstartbrowsingforpeers:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowserDelegate::browser_did_not_start_browsing_for_peers(
   self : MCNearbyServiceBrowserDelegate,
   browser : MCNearbyServiceBrowser,
@@ -1891,6 +2027,7 @@ pub fn MCNearbyServiceBrowserDelegate::browser_did_not_start_browsing_for_peers(
 /// Create an anonymous `NSObject` conforming to `MCNearbyServiceBrowserDelegate` configured with
 /// `MCNearbyServiceBrowserDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
 /// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowserDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> MCNearbyServiceBrowserDelegate {
@@ -1913,6 +2050,7 @@ pub fn MCNearbyServiceBrowserDelegate::implement(
 /// Implement `-browser:foundPeer:withDiscoveryInfo:` (protocol `MCNearbyServiceBrowserDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowserDelegate::on_found_peer(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -1949,6 +2087,7 @@ pub fn MCNearbyServiceBrowserDelegate::on_found_peer(
 /// Implement `-browser:lostPeer:` (protocol `MCNearbyServiceBrowserDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowserDelegate::on_lost_peer(
   decl : @Objc2Runtime.ClassDecl,
   f : (MCNearbyServiceBrowserDelegate, MCNearbyServiceBrowser, MCPeerID) -> Unit,
@@ -1974,6 +2113,7 @@ pub fn MCNearbyServiceBrowserDelegate::on_lost_peer(
 /// Implement `-browser:didNotStartBrowsingForPeers:` (protocol `MCNearbyServiceBrowserDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCNearbyServiceBrowserDelegate::on_did_not_start_browsing_for_peers(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -1998,7 +2138,10 @@ pub fn MCNearbyServiceBrowserDelegate::on_did_not_start_browsing_for_peers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistantdelegate/advertiserassistantwillpresentinvitation(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistantDelegate::advertiser_assistant_will_present_invitation(
   self : MCAdvertiserAssistantDelegate,
   advertiser_assistant : MCAdvertiserAssistant,
@@ -2011,7 +2154,10 @@ pub fn MCAdvertiserAssistantDelegate::advertiser_assistant_will_present_invitati
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistantdelegate/advertiserassistantdiddismissinvitation(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistantDelegate::advertiser_assistant_did_dismiss_invitation(
   self : MCAdvertiserAssistantDelegate,
   advertiser_assistant : MCAdvertiserAssistant,
@@ -2029,6 +2175,7 @@ pub fn MCAdvertiserAssistantDelegate::advertiser_assistant_did_dismiss_invitatio
 /// Create an anonymous `NSObject` conforming to `MCAdvertiserAssistantDelegate` configured with
 /// `MCAdvertiserAssistantDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
 /// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistantDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> MCAdvertiserAssistantDelegate {
@@ -2051,6 +2198,7 @@ pub fn MCAdvertiserAssistantDelegate::implement(
 /// Implement `-advertiserAssistantWillPresentInvitation:` (protocol `MCAdvertiserAssistantDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistantDelegate::on_advertiser_assistant_will_present_invitation(
   decl : @Objc2Runtime.ClassDecl,
   f : (MCAdvertiserAssistantDelegate, MCAdvertiserAssistant) -> Unit,
@@ -2074,6 +2222,7 @@ pub fn MCAdvertiserAssistantDelegate::on_advertiser_assistant_will_present_invit
 /// Implement `-advertiserAssistantDidDismissInvitation:` (protocol `MCAdvertiserAssistantDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCAdvertiserAssistantDelegate::on_advertiser_assistant_did_dismiss_invitation(
   decl : @Objc2Runtime.ClassDecl,
   f : (MCAdvertiserAssistantDelegate, MCAdvertiserAssistant) -> Unit,
@@ -2092,7 +2241,10 @@ pub fn MCAdvertiserAssistantDelegate::on_advertiser_assistant_did_dismiss_invita
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontrollerdelegate/browserviewcontrollerdidfinish(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewControllerDelegate::browser_view_controller_did_finish(
   self : MCBrowserViewControllerDelegate,
   browser_view_controller : MCBrowserViewController,
@@ -2105,7 +2257,10 @@ pub fn MCBrowserViewControllerDelegate::browser_view_controller_did_finish(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontrollerdelegate/browserviewcontrollerwascancelled(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewControllerDelegate::browser_view_controller_was_cancelled(
   self : MCBrowserViewControllerDelegate,
   browser_view_controller : MCBrowserViewController,
@@ -2118,7 +2273,10 @@ pub fn MCBrowserViewControllerDelegate::browser_view_controller_was_cancelled(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontrollerdelegate/browserviewcontroller(_:shouldpresentnearbypeer:withdiscoveryinfo:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewControllerDelegate::browser_view_controller(
   self : MCBrowserViewControllerDelegate,
   browser_view_controller : MCBrowserViewController,
@@ -2153,6 +2311,7 @@ pub fn MCBrowserViewControllerDelegate::browser_view_controller(
 /// Create an anonymous `NSObject` conforming to `MCBrowserViewControllerDelegate` configured with
 /// `MCBrowserViewControllerDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
 /// class (exact `-respondsToSelector:` with zero per-instance class allocation).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewControllerDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> MCBrowserViewControllerDelegate {
@@ -2175,6 +2334,7 @@ pub fn MCBrowserViewControllerDelegate::implement(
 /// Implement `-browserViewControllerDidFinish:` (protocol `MCBrowserViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewControllerDelegate::on_browser_view_controller_did_finish(
   decl : @Objc2Runtime.ClassDecl,
   f : (MCBrowserViewControllerDelegate, MCBrowserViewController) -> Unit,
@@ -2198,6 +2358,7 @@ pub fn MCBrowserViewControllerDelegate::on_browser_view_controller_did_finish(
 /// Implement `-browserViewControllerWasCancelled:` (protocol `MCBrowserViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewControllerDelegate::on_browser_view_controller_was_cancelled(
   decl : @Objc2Runtime.ClassDecl,
   f : (MCBrowserViewControllerDelegate, MCBrowserViewController) -> Unit,
@@ -2221,6 +2382,7 @@ pub fn MCBrowserViewControllerDelegate::on_browser_view_controller_was_cancelled
 /// Implement `-browserViewController:shouldPresentNearbyPeer:withDiscoveryInfo:` (protocol `MCBrowserViewControllerDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@@@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewControllerDelegate::on_should_present_nearby_peer(
   decl : @Objc2Runtime.ClassDecl,
   f : (
@@ -2252,7 +2414,10 @@ pub fn MCBrowserViewControllerDelegate::on_should_present_nearby_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcpeerid/init(displayname:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCPeerID::init_with_display_name(
   self : MCPeerID,
   my_display_name : S,
@@ -2272,7 +2437,10 @@ pub fn[S : @Foundation.ToNSString] MCPeerID::init_with_display_name(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcpeerid/displayname
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::display_name(self : MCPeerID) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -2283,6 +2451,8 @@ pub fn MCPeerID::display_name(self : MCPeerID) -> String {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2291,7 +2461,10 @@ pub fn MCPeerID::supports_secure_coding() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2300,7 +2473,10 @@ pub fn MCPeerID::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2309,7 +2485,10 @@ pub fn MCPeerID::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::init(self : MCPeerID) -> MCPeerID {
   MCPeerID::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2324,7 +2503,10 @@ pub fn MCPeerID::init(self : MCPeerID) -> MCPeerID {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::new() -> MCPeerID {
   MCPeerID::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2339,7 +2521,10 @@ pub fn MCPeerID::new() -> MCPeerID {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::alloc() -> MCPeerID {
   MCPeerID::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2354,7 +2539,10 @@ pub fn MCPeerID::alloc() -> MCPeerID {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2364,7 +2552,10 @@ pub fn MCPeerID::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2374,7 +2565,10 @@ pub fn MCPeerID::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -2391,7 +2585,10 @@ pub fn MCPeerID::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2401,7 +2598,10 @@ pub fn MCPeerID::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2411,7 +2611,10 @@ pub fn MCPeerID::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2421,7 +2624,10 @@ pub fn MCPeerID::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2430,7 +2636,10 @@ pub fn MCPeerID::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2439,7 +2648,10 @@ pub fn MCPeerID::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2448,7 +2660,10 @@ pub fn MCPeerID::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2462,7 +2677,10 @@ pub fn MCPeerID::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2476,7 +2694,10 @@ pub fn MCPeerID::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2485,7 +2706,10 @@ pub fn MCPeerID::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2495,7 +2719,10 @@ pub fn MCPeerID::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -2519,7 +2746,10 @@ pub fn MCPeerID::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -2531,7 +2761,10 @@ pub fn MCPeerID::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2540,7 +2773,10 @@ pub fn MCPeerID::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2549,7 +2785,10 @@ pub fn MCPeerID::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCPeerID::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -2569,7 +2808,10 @@ pub fn[S : @Foundation.ToNSString] MCPeerID::key_paths_for_values_affecting_valu
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCPeerID::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -2582,7 +2824,10 @@ pub fn[S : @Foundation.ToNSString] MCPeerID::automatically_notifies_observers_fo
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCPeerID::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -2600,7 +2845,10 @@ pub fn[S : @Foundation.ToNSString] MCPeerID::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -2618,7 +2866,10 @@ pub fn MCPeerID::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCPeerID::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCPeerID"),
@@ -2630,6 +2881,7 @@ pub fn MCPeerID::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MCPeerID::alloc()` then `MCPeerID::init_with_display_name`.
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCPeerID::new_with_display_name(
   my_display_name : S,
 ) -> MCPeerID {
@@ -2638,7 +2890,10 @@ pub fn[S : @Foundation.ToNSString] MCPeerID::new_with_display_name(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/init(peer:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::init_with_peer(
   self : MCSession,
   my_peer_id : MCPeerID,
@@ -2657,7 +2912,10 @@ pub fn MCSession::init_with_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/init(peer:securityidentity:encryptionpreference:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::init_with_peer_security_identity(
   self : MCSession,
   my_peer_id : MCPeerID,
@@ -2687,7 +2945,10 @@ pub fn MCSession::init_with_peer_security_identity(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/send(_:topeers:with:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::send_data(
   self : MCSession,
   data : @Foundation.NSData,
@@ -2710,7 +2971,10 @@ pub fn MCSession::send_data(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/disconnect()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::disconnect(self : MCSession) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -2719,7 +2983,10 @@ pub fn MCSession::disconnect(self : MCSession) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/sendresource(at:withname:topeer:withcompletionhandler:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCSession::send_resource_at_url(
   self : MCSession,
   resource_url : @Foundation.NSURL,
@@ -2745,6 +3012,7 @@ pub fn[S : @Foundation.ToNSString] MCSession::send_resource_at_url(
 ///|
 /// Raw form of `send_resource_at_url_with_name_to_peer_with_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Foundation.ToNSString] MCSession::send_resource_at_url_raw(
   self : MCSession,
   resource_url : @Foundation.NSURL,
@@ -2774,7 +3042,10 @@ pub fn[S : @Foundation.ToNSString] MCSession::send_resource_at_url_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/startstream(withname:topeer:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCSession::start_stream_with_name(
   self : MCSession,
   stream_name : S,
@@ -2798,7 +3069,10 @@ pub fn[S : @Foundation.ToNSString] MCSession::start_stream_with_name(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/delegate
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::delegate(self : MCSession) -> MCSessionDelegate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -2812,7 +3086,10 @@ pub fn MCSession::delegate(self : MCSession) -> MCSessionDelegate? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/delegate
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::set_delegate(
   self : MCSession,
   value : MCSessionDelegate?,
@@ -2830,7 +3107,10 @@ pub fn MCSession::set_delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/mypeerid
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::my_peer_id(self : MCSession) -> MCPeerID {
   MCPeerID::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2845,7 +3125,10 @@ pub fn MCSession::my_peer_id(self : MCSession) -> MCPeerID {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/securityidentity
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::security_identity(self : MCSession) -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -2859,7 +3142,10 @@ pub fn MCSession::security_identity(self : MCSession) -> @Foundation.NSArray? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/encryptionpreference
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::encryption_preference(
   self : MCSession,
 ) -> MCEncryptionPreference {
@@ -2873,7 +3159,10 @@ pub fn MCSession::encryption_preference(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/connectedpeers
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::connected_peers(
   self : MCSession,
 ) -> @Foundation.NSArrayOf[MCPeerID] {
@@ -2891,7 +3180,10 @@ pub fn MCSession::connected_peers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/nearbyconnectiondata(forpeer:withcompletionhandler:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::nearby_connection_data_for_peer(
   self : MCSession,
   peer_id : MCPeerID,
@@ -2912,6 +3204,7 @@ pub fn MCSession::nearby_connection_data_for_peer(
 ///|
 /// Raw form of `nearby_connection_data_for_peer_with_completion_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSession::nearby_connection_data_for_peer_raw(
   self : MCSession,
   peer_id : MCPeerID,
@@ -2928,7 +3221,10 @@ pub fn MCSession::nearby_connection_data_for_peer_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/connectpeer(_:withnearbyconnectiondata:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::connect_peer(
   self : MCSession,
   peer_id : MCPeerID,
@@ -2944,7 +3240,10 @@ pub fn MCSession::connect_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/cancelconnectpeer(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::cancel_connect_peer(
   self : MCSession,
   peer_id : MCPeerID,
@@ -2957,7 +3256,10 @@ pub fn MCSession::cancel_connect_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -2966,7 +3268,10 @@ pub fn MCSession::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -2975,7 +3280,10 @@ pub fn MCSession::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::init(self : MCSession) -> MCSession {
   MCSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2990,7 +3298,10 @@ pub fn MCSession::init(self : MCSession) -> MCSession {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::new() -> MCSession {
   MCSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -3005,7 +3316,10 @@ pub fn MCSession::new() -> MCSession {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::alloc() -> MCSession {
   MCSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -3020,7 +3334,10 @@ pub fn MCSession::alloc() -> MCSession {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3030,7 +3347,10 @@ pub fn MCSession::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3040,7 +3360,10 @@ pub fn MCSession::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool 
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -3057,7 +3380,10 @@ pub fn MCSession::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3067,7 +3393,10 @@ pub fn MCSession::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3077,7 +3406,10 @@ pub fn MCSession::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3087,7 +3419,10 @@ pub fn MCSession::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3096,7 +3431,10 @@ pub fn MCSession::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3105,7 +3443,10 @@ pub fn MCSession::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3114,7 +3455,10 @@ pub fn MCSession::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3128,7 +3472,10 @@ pub fn MCSession::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3142,7 +3489,10 @@ pub fn MCSession::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3151,7 +3501,10 @@ pub fn MCSession::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3161,7 +3514,10 @@ pub fn MCSession::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -3185,7 +3541,10 @@ pub fn MCSession::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -3197,7 +3556,10 @@ pub fn MCSession::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3206,7 +3568,10 @@ pub fn MCSession::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3215,7 +3580,10 @@ pub fn MCSession::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCSession::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -3235,7 +3603,10 @@ pub fn[S : @Foundation.ToNSString] MCSession::key_paths_for_values_affecting_val
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCSession::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -3248,7 +3619,10 @@ pub fn[S : @Foundation.ToNSString] MCSession::automatically_notifies_observers_f
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCSession::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -3266,7 +3640,10 @@ pub fn[S : @Foundation.ToNSString] MCSession::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -3284,7 +3661,10 @@ pub fn MCSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCSession"),
@@ -3293,6 +3673,8 @@ pub fn MCSession::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/sendresource(at:withname:topeer:withcompletionhandler:)
 pub async fn[S : @Foundation.ToNSString] MCSession::send_resource_at_url_async(
   self : MCSession,
@@ -3320,7 +3702,10 @@ pub async fn[S : @Foundation.ToNSString] MCSession::send_resource_at_url_async(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsession/nearbyconnectiondata(forpeer:withcompletionhandler:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub async fn MCSession::nearby_connection_data_for_peer_async(
   self : MCSession,
   peer_id : MCPeerID,
@@ -3342,6 +3727,7 @@ pub async fn MCSession::nearby_connection_data_for_peer_async(
 
 ///|
 /// `MCSession::alloc()` then `MCSession::init_with_peer`.
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCSession::new_with_peer(my_peer_id : MCPeerID) -> MCSession {
   MCSession::init_with_peer(MCSession::alloc(), my_peer_id)
 }
@@ -3350,6 +3736,7 @@ pub fn MCSession::new_with_peer(my_peer_id : MCPeerID) -> MCSession {
 
 ///|
 /// `MCSession::alloc()` then `MCSession::init_with_peer_security_identity_encryption_preference`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSession::new_with_peer_security_identity(
   my_peer_id : MCPeerID,
   identity : @Foundation.NSArray?,
@@ -3364,7 +3751,10 @@ pub fn MCSession::new_with_peer_security_identity(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiser/init(peer:discoveryinfo:servicetype:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::init_with_peer(
   self : MCNearbyServiceAdvertiser,
   my_peer_id : MCPeerID,
@@ -3398,7 +3788,10 @@ pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::init_with_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiser/startadvertisingpeer()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::start_advertising_peer(
   self : MCNearbyServiceAdvertiser,
 ) -> Unit {
@@ -3409,7 +3802,10 @@ pub fn MCNearbyServiceAdvertiser::start_advertising_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiser/stopadvertisingpeer()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::stop_advertising_peer(
   self : MCNearbyServiceAdvertiser,
 ) -> Unit {
@@ -3420,7 +3816,10 @@ pub fn MCNearbyServiceAdvertiser::stop_advertising_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiser/delegate
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::delegate(
   self : MCNearbyServiceAdvertiser,
 ) -> MCNearbyServiceAdvertiserDelegate? {
@@ -3436,7 +3835,10 @@ pub fn MCNearbyServiceAdvertiser::delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiser/delegate
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::set_delegate(
   self : MCNearbyServiceAdvertiser,
   value : MCNearbyServiceAdvertiserDelegate?,
@@ -3454,7 +3856,10 @@ pub fn MCNearbyServiceAdvertiser::set_delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiser/mypeerid
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::my_peer_id(
   self : MCNearbyServiceAdvertiser,
 ) -> MCPeerID {
@@ -3471,7 +3876,10 @@ pub fn MCNearbyServiceAdvertiser::my_peer_id(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiser/discoveryinfo
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::discovery_info(
   self : MCNearbyServiceAdvertiser,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]? {
@@ -3488,7 +3896,10 @@ pub fn MCNearbyServiceAdvertiser::discovery_info(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyserviceadvertiser/servicetype
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::service_type(
   self : MCNearbyServiceAdvertiser,
 ) -> String {
@@ -3501,7 +3912,10 @@ pub fn MCNearbyServiceAdvertiser::service_type(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3510,7 +3924,10 @@ pub fn MCNearbyServiceAdvertiser::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3519,7 +3936,10 @@ pub fn MCNearbyServiceAdvertiser::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::init(
   self : MCNearbyServiceAdvertiser,
 ) -> MCNearbyServiceAdvertiser {
@@ -3536,7 +3956,10 @@ pub fn MCNearbyServiceAdvertiser::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::new() -> MCNearbyServiceAdvertiser {
   MCNearbyServiceAdvertiser::from_object(
     @Objc2Runtime.nonnull_result(
@@ -3551,7 +3974,10 @@ pub fn MCNearbyServiceAdvertiser::new() -> MCNearbyServiceAdvertiser {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::alloc() -> MCNearbyServiceAdvertiser {
   MCNearbyServiceAdvertiser::from_object(
     @Objc2Runtime.nonnull_result(
@@ -3566,7 +3992,10 @@ pub fn MCNearbyServiceAdvertiser::alloc() -> MCNearbyServiceAdvertiser {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -3578,7 +4007,10 @@ pub fn MCNearbyServiceAdvertiser::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -3590,7 +4022,10 @@ pub fn MCNearbyServiceAdvertiser::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -3607,7 +4042,10 @@ pub fn MCNearbyServiceAdvertiser::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3617,7 +4055,10 @@ pub fn MCNearbyServiceAdvertiser::is_subclass_of_class(a_class : Class) -> Bool 
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3627,7 +4068,10 @@ pub fn MCNearbyServiceAdvertiser::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3637,7 +4081,10 @@ pub fn MCNearbyServiceAdvertiser::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3646,7 +4093,10 @@ pub fn MCNearbyServiceAdvertiser::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3655,7 +4105,10 @@ pub fn MCNearbyServiceAdvertiser::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3664,7 +4117,10 @@ pub fn MCNearbyServiceAdvertiser::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3678,7 +4134,10 @@ pub fn MCNearbyServiceAdvertiser::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3692,7 +4151,10 @@ pub fn MCNearbyServiceAdvertiser::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3701,7 +4163,10 @@ pub fn MCNearbyServiceAdvertiser::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3711,7 +4176,10 @@ pub fn MCNearbyServiceAdvertiser::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -3735,7 +4203,10 @@ pub fn MCNearbyServiceAdvertiser::cancel_previous_perform_requests_with_target_s
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -3747,7 +4218,10 @@ pub fn MCNearbyServiceAdvertiser::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3756,7 +4230,10 @@ pub fn MCNearbyServiceAdvertiser::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3765,7 +4242,10 @@ pub fn MCNearbyServiceAdvertiser::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -3785,7 +4265,10 @@ pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::key_paths_for_valu
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -3798,7 +4281,10 @@ pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::automatically_noti
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -3816,7 +4302,10 @@ pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -3834,7 +4323,10 @@ pub fn MCNearbyServiceAdvertiser::class_fallbacks_for_keyed_archiver() -> @Found
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceAdvertiser::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceAdvertiser"),
@@ -3846,6 +4338,7 @@ pub fn MCNearbyServiceAdvertiser::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MCNearbyServiceAdvertiser::alloc()` then `MCNearbyServiceAdvertiser::init_with_peer_discovery_info_service_type`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::new_with_peer(
   my_peer_id : MCPeerID,
   discovery_info~ : @Foundation.NSDictionaryOf[
@@ -3865,7 +4358,10 @@ pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::new_with_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowser/init(peer:servicetype:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::init_with_peer(
   self : MCNearbyServiceBrowser,
   my_peer_id : MCPeerID,
@@ -3887,7 +4383,10 @@ pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::init_with_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowser/startbrowsingforpeers()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::start_browsing_for_peers(
   self : MCNearbyServiceBrowser,
 ) -> Unit {
@@ -3898,7 +4397,10 @@ pub fn MCNearbyServiceBrowser::start_browsing_for_peers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowser/stopbrowsingforpeers()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::stop_browsing_for_peers(
   self : MCNearbyServiceBrowser,
 ) -> Unit {
@@ -3919,7 +4421,10 @@ extern "C" fn mcnearbyservicebrowser_invitePeer_toSession_withContext_timeout_(
 ) -> Unit = "objc2_MCNearbyServiceBrowser_invitePeer_toSession_withContext_timeout_"
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowser/invitepeer(_:to:withcontext:timeout:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::invite_peer(
   self : MCNearbyServiceBrowser,
   peer_id : MCPeerID,
@@ -3944,7 +4449,10 @@ pub fn MCNearbyServiceBrowser::invite_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowser/delegate
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::delegate(
   self : MCNearbyServiceBrowser,
 ) -> MCNearbyServiceBrowserDelegate? {
@@ -3960,7 +4468,10 @@ pub fn MCNearbyServiceBrowser::delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowser/delegate
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::set_delegate(
   self : MCNearbyServiceBrowser,
   value : MCNearbyServiceBrowserDelegate?,
@@ -3978,7 +4489,10 @@ pub fn MCNearbyServiceBrowser::set_delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowser/mypeerid
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::my_peer_id(
   self : MCNearbyServiceBrowser,
 ) -> MCPeerID {
@@ -3995,7 +4509,10 @@ pub fn MCNearbyServiceBrowser::my_peer_id(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcnearbyservicebrowser/servicetype
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::service_type(
   self : MCNearbyServiceBrowser,
 ) -> String {
@@ -4008,7 +4525,10 @@ pub fn MCNearbyServiceBrowser::service_type(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4017,7 +4537,10 @@ pub fn MCNearbyServiceBrowser::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4026,7 +4549,10 @@ pub fn MCNearbyServiceBrowser::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::init(
   self : MCNearbyServiceBrowser,
 ) -> MCNearbyServiceBrowser {
@@ -4043,7 +4569,10 @@ pub fn MCNearbyServiceBrowser::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::new() -> MCNearbyServiceBrowser {
   MCNearbyServiceBrowser::from_object(
     @Objc2Runtime.nonnull_result(
@@ -4058,7 +4587,10 @@ pub fn MCNearbyServiceBrowser::new() -> MCNearbyServiceBrowser {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::alloc() -> MCNearbyServiceBrowser {
   MCNearbyServiceBrowser::from_object(
     @Objc2Runtime.nonnull_result(
@@ -4073,7 +4605,10 @@ pub fn MCNearbyServiceBrowser::alloc() -> MCNearbyServiceBrowser {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -4085,7 +4620,10 @@ pub fn MCNearbyServiceBrowser::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -4097,7 +4635,10 @@ pub fn MCNearbyServiceBrowser::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -4114,7 +4655,10 @@ pub fn MCNearbyServiceBrowser::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4124,7 +4668,10 @@ pub fn MCNearbyServiceBrowser::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4134,7 +4681,10 @@ pub fn MCNearbyServiceBrowser::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4144,7 +4694,10 @@ pub fn MCNearbyServiceBrowser::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4153,7 +4706,10 @@ pub fn MCNearbyServiceBrowser::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4162,7 +4718,10 @@ pub fn MCNearbyServiceBrowser::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4171,7 +4730,10 @@ pub fn MCNearbyServiceBrowser::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -4185,7 +4747,10 @@ pub fn MCNearbyServiceBrowser::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -4199,7 +4764,10 @@ pub fn MCNearbyServiceBrowser::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4208,7 +4776,10 @@ pub fn MCNearbyServiceBrowser::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4218,7 +4789,10 @@ pub fn MCNearbyServiceBrowser::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -4242,7 +4816,10 @@ pub fn MCNearbyServiceBrowser::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -4254,7 +4831,10 @@ pub fn MCNearbyServiceBrowser::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4263,7 +4843,10 @@ pub fn MCNearbyServiceBrowser::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4272,7 +4855,10 @@ pub fn MCNearbyServiceBrowser::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -4292,7 +4878,10 @@ pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::key_paths_for_values_
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -4305,7 +4894,10 @@ pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::automatically_notifie
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -4323,7 +4915,10 @@ pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -4341,7 +4936,10 @@ pub fn MCNearbyServiceBrowser::class_fallbacks_for_keyed_archiver() -> @Foundati
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCNearbyServiceBrowser::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCNearbyServiceBrowser"),
@@ -4353,6 +4951,7 @@ pub fn MCNearbyServiceBrowser::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MCNearbyServiceBrowser::alloc()` then `MCNearbyServiceBrowser::init_with_peer_service_type`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::new_with_peer(
   my_peer_id : MCPeerID,
   service_type~ : S,
@@ -4366,7 +4965,10 @@ pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::new_with_peer(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistant/init(servicetype:discoveryinfo:session:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::init_with_service_type(
   self : MCAdvertiserAssistant,
   service_type : S,
@@ -4402,7 +5004,10 @@ pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::init_with_service_type
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistant/start()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::start(self : MCAdvertiserAssistant) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -4411,7 +5016,10 @@ pub fn MCAdvertiserAssistant::start(self : MCAdvertiserAssistant) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistant/stop()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::stop(self : MCAdvertiserAssistant) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -4420,7 +5028,10 @@ pub fn MCAdvertiserAssistant::stop(self : MCAdvertiserAssistant) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistant/delegate
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::delegate(
   self : MCAdvertiserAssistant,
 ) -> MCAdvertiserAssistantDelegate? {
@@ -4436,7 +5047,10 @@ pub fn MCAdvertiserAssistant::delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistant/delegate
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::set_delegate(
   self : MCAdvertiserAssistant,
   value : MCAdvertiserAssistantDelegate?,
@@ -4454,7 +5068,10 @@ pub fn MCAdvertiserAssistant::set_delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistant/session
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::session(
   self : MCAdvertiserAssistant,
 ) -> MCSession {
@@ -4471,7 +5088,10 @@ pub fn MCAdvertiserAssistant::session(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistant/discoveryinfo
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::discovery_info(
   self : MCAdvertiserAssistant,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]? {
@@ -4488,7 +5108,10 @@ pub fn MCAdvertiserAssistant::discovery_info(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcadvertiserassistant/servicetype
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::service_type(
   self : MCAdvertiserAssistant,
 ) -> String {
@@ -4501,7 +5124,10 @@ pub fn MCAdvertiserAssistant::service_type(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4510,7 +5136,10 @@ pub fn MCAdvertiserAssistant::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4519,7 +5148,10 @@ pub fn MCAdvertiserAssistant::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::init(
   self : MCAdvertiserAssistant,
 ) -> MCAdvertiserAssistant {
@@ -4536,7 +5168,10 @@ pub fn MCAdvertiserAssistant::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::new() -> MCAdvertiserAssistant {
   MCAdvertiserAssistant::from_object(
     @Objc2Runtime.nonnull_result(
@@ -4551,7 +5186,10 @@ pub fn MCAdvertiserAssistant::new() -> MCAdvertiserAssistant {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::alloc() -> MCAdvertiserAssistant {
   MCAdvertiserAssistant::from_object(
     @Objc2Runtime.nonnull_result(
@@ -4566,7 +5204,10 @@ pub fn MCAdvertiserAssistant::alloc() -> MCAdvertiserAssistant {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -4578,7 +5219,10 @@ pub fn MCAdvertiserAssistant::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -4590,7 +5234,10 @@ pub fn MCAdvertiserAssistant::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -4607,7 +5254,10 @@ pub fn MCAdvertiserAssistant::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4617,7 +5267,10 @@ pub fn MCAdvertiserAssistant::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4627,7 +5280,10 @@ pub fn MCAdvertiserAssistant::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4637,7 +5293,10 @@ pub fn MCAdvertiserAssistant::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4646,7 +5305,10 @@ pub fn MCAdvertiserAssistant::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4655,7 +5317,10 @@ pub fn MCAdvertiserAssistant::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4664,7 +5329,10 @@ pub fn MCAdvertiserAssistant::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -4678,7 +5346,10 @@ pub fn MCAdvertiserAssistant::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -4692,7 +5363,10 @@ pub fn MCAdvertiserAssistant::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4701,7 +5375,10 @@ pub fn MCAdvertiserAssistant::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4711,7 +5388,10 @@ pub fn MCAdvertiserAssistant::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -4735,7 +5415,10 @@ pub fn MCAdvertiserAssistant::cancel_previous_perform_requests_with_target_selec
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -4747,7 +5430,10 @@ pub fn MCAdvertiserAssistant::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4756,7 +5442,10 @@ pub fn MCAdvertiserAssistant::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4765,7 +5454,10 @@ pub fn MCAdvertiserAssistant::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -4785,7 +5477,10 @@ pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::key_paths_for_values_a
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -4798,7 +5493,10 @@ pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::automatically_notifies
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -4816,7 +5514,10 @@ pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -4834,7 +5535,10 @@ pub fn MCAdvertiserAssistant::class_fallbacks_for_keyed_archiver() -> @Foundatio
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCAdvertiserAssistant::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCAdvertiserAssistant"),
@@ -4846,6 +5550,7 @@ pub fn MCAdvertiserAssistant::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MCAdvertiserAssistant::alloc()` then `MCAdvertiserAssistant::init_with_service_type_discovery_info_session`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::new_with_service_type(
   service_type : S,
   discovery_info~ : @Foundation.NSDictionaryOf[
@@ -4865,7 +5570,10 @@ pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::new_with_service_type(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontroller/init(servicetype:session:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCBrowserViewController::init_with_service_type(
   self : MCBrowserViewController,
   service_type : S,
@@ -4887,7 +5595,10 @@ pub fn[S : @Foundation.ToNSString] MCBrowserViewController::init_with_service_ty
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontroller/init(browser:session:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::init_with_browser(
   self : MCBrowserViewController,
   browser : MCNearbyServiceBrowser,
@@ -4908,7 +5619,10 @@ pub fn MCBrowserViewController::init_with_browser(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontroller/delegate
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::delegate(
   self : MCBrowserViewController,
 ) -> MCBrowserViewControllerDelegate? {
@@ -4924,7 +5638,10 @@ pub fn MCBrowserViewController::delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontroller/delegate
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::set_delegate(
   self : MCBrowserViewController,
   value : MCBrowserViewControllerDelegate?,
@@ -4942,7 +5659,10 @@ pub fn MCBrowserViewController::set_delegate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontroller/browser
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::browser(
   self : MCBrowserViewController,
 ) -> MCNearbyServiceBrowser? {
@@ -4958,7 +5678,10 @@ pub fn MCBrowserViewController::browser(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontroller/session
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::session(
   self : MCBrowserViewController,
 ) -> MCSession {
@@ -4975,7 +5698,10 @@ pub fn MCBrowserViewController::session(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontroller/minimumnumberofpeers
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::minimum_number_of_peers(
   self : MCBrowserViewController,
 ) -> UInt64 {
@@ -4986,7 +5712,10 @@ pub fn MCBrowserViewController::minimum_number_of_peers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontroller/minimumnumberofpeers
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::set_minimum_number_of_peers(
   self : MCBrowserViewController,
   value : UInt64,
@@ -4999,7 +5728,10 @@ pub fn MCBrowserViewController::set_minimum_number_of_peers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontroller/maximumnumberofpeers
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::maximum_number_of_peers(
   self : MCBrowserViewController,
 ) -> UInt64 {
@@ -5010,7 +5742,10 @@ pub fn MCBrowserViewController::maximum_number_of_peers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcbrowserviewcontroller/maximumnumberofpeers
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::set_maximum_number_of_peers(
   self : MCBrowserViewController,
   value : UInt64,
@@ -5023,7 +5758,10 @@ pub fn MCBrowserViewController::set_maximum_number_of_peers(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsviewcontroller/init(nibname:bundle:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::init_with_nib_name(
   self : MCBrowserViewController,
   nib_name_or_nil? : @Foundation.NSString,
@@ -5055,7 +5793,10 @@ pub fn MCBrowserViewController::init_with_nib_name(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsviewcontroller/init(coder:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::init_with_coder(
   self : MCBrowserViewController,
   coder : @Foundation.NSCoder,
@@ -5073,7 +5814,10 @@ pub fn MCBrowserViewController::init_with_coder(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::init(
   self : MCBrowserViewController,
 ) -> MCBrowserViewController {
@@ -5090,7 +5834,10 @@ pub fn MCBrowserViewController::init(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -5108,7 +5855,10 @@ pub fn MCBrowserViewController::restorable_state_key_paths() -> @Foundation.NSAr
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCBrowserViewController::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -5127,7 +5877,10 @@ pub fn[S : @Foundation.ToNSString] MCBrowserViewController::allowed_classes_for_
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5136,7 +5889,10 @@ pub fn MCBrowserViewController::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5145,7 +5901,10 @@ pub fn MCBrowserViewController::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::new() -> MCBrowserViewController {
   MCBrowserViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -5160,7 +5919,10 @@ pub fn MCBrowserViewController::new() -> MCBrowserViewController {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::alloc() -> MCBrowserViewController {
   MCBrowserViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -5175,7 +5937,10 @@ pub fn MCBrowserViewController::alloc() -> MCBrowserViewController {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -5187,7 +5952,10 @@ pub fn MCBrowserViewController::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -5199,7 +5967,10 @@ pub fn MCBrowserViewController::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -5216,7 +5987,10 @@ pub fn MCBrowserViewController::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5226,7 +6000,10 @@ pub fn MCBrowserViewController::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5236,7 +6013,10 @@ pub fn MCBrowserViewController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5246,7 +6026,10 @@ pub fn MCBrowserViewController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5255,7 +6038,10 @@ pub fn MCBrowserViewController::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5264,7 +6050,10 @@ pub fn MCBrowserViewController::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5273,7 +6062,10 @@ pub fn MCBrowserViewController::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -5287,7 +6079,10 @@ pub fn MCBrowserViewController::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -5301,7 +6096,10 @@ pub fn MCBrowserViewController::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5310,7 +6108,10 @@ pub fn MCBrowserViewController::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5320,7 +6121,10 @@ pub fn MCBrowserViewController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -5344,7 +6148,10 @@ pub fn MCBrowserViewController::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -5356,7 +6163,10 @@ pub fn MCBrowserViewController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5365,7 +6175,10 @@ pub fn MCBrowserViewController::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5374,7 +6187,10 @@ pub fn MCBrowserViewController::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCBrowserViewController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -5394,7 +6210,10 @@ pub fn[S : @Foundation.ToNSString] MCBrowserViewController::key_paths_for_values
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCBrowserViewController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -5407,7 +6226,10 @@ pub fn[S : @Foundation.ToNSString] MCBrowserViewController::automatically_notifi
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn[S : @Foundation.ToNSString] MCBrowserViewController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -5425,7 +6247,10 @@ pub fn[S : @Foundation.ToNSString] MCBrowserViewController::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -5443,7 +6268,10 @@ pub fn MCBrowserViewController::class_fallbacks_for_keyed_archiver() -> @Foundat
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MCBrowserViewController"),
@@ -5455,6 +6283,7 @@ pub fn MCBrowserViewController::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MCBrowserViewController::alloc()` then `MCBrowserViewController::init_with_service_type_session`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn[S : @Foundation.ToNSString] MCBrowserViewController::new_with_service_type(
   service_type : S,
   session~ : MCSession,
@@ -5471,6 +6300,7 @@ pub fn[S : @Foundation.ToNSString] MCBrowserViewController::new_with_service_typ
 
 ///|
 /// `MCBrowserViewController::alloc()` then `MCBrowserViewController::init_with_browser_session`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::new_with_browser(
   browser : MCNearbyServiceBrowser,
   session~ : MCSession,
@@ -5486,6 +6316,7 @@ pub fn MCBrowserViewController::new_with_browser(
 
 ///|
 /// `MCBrowserViewController::alloc()` then `MCBrowserViewController::init_with_nib_name_bundle`.
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCBrowserViewController::new_with_nib_name(
   nib_name_or_nil? : @Foundation.NSString,
   bundle? : @Foundation.NSBundle,
@@ -5502,6 +6333,7 @@ pub fn MCBrowserViewController::new_with_nib_name(
 
 ///|
 /// `MCBrowserViewController::alloc()` then `MCBrowserViewController::init_with_coder`.
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use Network Framework instead.")
 pub fn MCBrowserViewController::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> MCBrowserViewController? {
@@ -5689,6 +6521,7 @@ pub extend MCEncryptionPreference with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcerror/code/unknown
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCErrorCode::unknown() -> MCErrorCode {
   MCErrorCode(MCErrorUnknown)
 }
@@ -5699,6 +6532,7 @@ pub const MCErrorUnknown : Int64 = 0L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcerror/code/notconnected
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCErrorCode::not_connected() -> MCErrorCode {
   MCErrorCode(MCErrorNotConnected)
 }
@@ -5709,6 +6543,7 @@ pub const MCErrorNotConnected : Int64 = 1L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcerror/code/invalidparameter
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCErrorCode::invalid_parameter() -> MCErrorCode {
   MCErrorCode(MCErrorInvalidParameter)
 }
@@ -5719,6 +6554,7 @@ pub const MCErrorInvalidParameter : Int64 = 2L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcerror/code/unsupported
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCErrorCode::unsupported() -> MCErrorCode {
   MCErrorCode(MCErrorUnsupported)
 }
@@ -5729,6 +6565,7 @@ pub const MCErrorUnsupported : Int64 = 3L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcerror/code/timedout
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCErrorCode::timed_out() -> MCErrorCode {
   MCErrorCode(MCErrorTimedOut)
 }
@@ -5739,6 +6576,7 @@ pub const MCErrorTimedOut : Int64 = 4L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcerror/code/cancelled
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCErrorCode::cancelled() -> MCErrorCode {
   MCErrorCode(MCErrorCancelled)
 }
@@ -5749,6 +6587,7 @@ pub const MCErrorCancelled : Int64 = 5L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcerror/code/unavailable
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCErrorCode::unavailable() -> MCErrorCode {
   MCErrorCode(MCErrorUnavailable)
 }
@@ -5759,6 +6598,7 @@ pub const MCErrorUnavailable : Int64 = 6L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessionsenddatamode/reliable
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionSendDataMode::reliable() -> MCSessionSendDataMode {
   MCSessionSendDataMode(MCSessionSendDataReliable)
 }
@@ -5769,6 +6609,7 @@ pub const MCSessionSendDataReliable : Int64 = 0L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessionsenddatamode/unreliable
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionSendDataMode::unreliable() -> MCSessionSendDataMode {
   MCSessionSendDataMode(MCSessionSendDataUnreliable)
 }
@@ -5779,6 +6620,7 @@ pub const MCSessionSendDataUnreliable : Int64 = 1L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessionstate/notconnected
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionState::not_connected() -> MCSessionState {
   MCSessionState(MCSessionStateNotConnected)
 }
@@ -5789,6 +6631,7 @@ pub const MCSessionStateNotConnected : Int64 = 0L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessionstate/connecting
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionState::connecting() -> MCSessionState {
   MCSessionState(MCSessionStateConnecting)
 }
@@ -5799,6 +6642,7 @@ pub const MCSessionStateConnecting : Int64 = 1L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcsessionstate/connected
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCSessionState::connected() -> MCSessionState {
   MCSessionState(MCSessionStateConnected)
 }
@@ -5809,6 +6653,7 @@ pub const MCSessionStateConnected : Int64 = 2L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcencryptionpreference/optional
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCEncryptionPreference::optional() -> MCEncryptionPreference {
   MCEncryptionPreference(MCEncryptionOptional)
 }
@@ -5819,6 +6664,7 @@ pub const MCEncryptionOptional : Int64 = 0L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcencryptionpreference/required
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCEncryptionPreference::required() -> MCEncryptionPreference {
   MCEncryptionPreference(MCEncryptionRequired)
 }
@@ -5829,6 +6675,7 @@ pub const MCEncryptionRequired : Int64 = 1L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcencryptionpreference/none
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn MCEncryptionPreference::none() -> MCEncryptionPreference {
   MCEncryptionPreference(MCEncryptionNone)
 }
@@ -5839,6 +6686,7 @@ pub const MCEncryptionNone : Int64 = 2L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/mcerrordomain
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn mc_error_domain() -> String? {
   @Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MCErrorDomain")).map(fn(
       objc2_s,
@@ -5850,12 +6698,14 @@ pub fn mc_error_domain() -> String? {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/kmcsessionminimumnumberofpeers
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn k_mc_session_minimum_number_of_peers() -> Int64 {
   @Objc2Runtime.symbol_int(b"kMCSessionMinimumNumberOfPeers", 'Q'.to_int())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/multipeerconnectivity/kmcsessionmaximumnumberofpeers
+#deprecated("Apple SDK: macOS / iOS / tvOS 27.0. Use the Network framework instead.")
 pub fn k_mc_session_maximum_number_of_peers() -> Int64 {
   @Objc2Runtime.symbol_int(b"kMCSessionMaximumNumberOfPeers", 'Q'.to_int())
 }

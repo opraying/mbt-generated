@@ -986,7 +986,10 @@ pub fn PGDisplay::new_frame_event_handler(
 ///
 /// Deprecated: The legacy cursor glyph handler is no longer available.
 ///
+/// Deprecated (SDK): macOS 27.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/paravirtualizedgraphics/pgdisplay/cursorglyphhandler
+#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn PGDisplay::cursor_glyph_handler(
   self : PGDisplay,
 ) -> @Objc2Runtime.Block? {
@@ -2094,7 +2097,10 @@ pub fn PGDisplayDescriptor::set_new_frame_event_handler_raw(
 ///
 /// Deprecated: The legacy cursor glyph handler is no longer available.
 ///
+/// Deprecated (SDK): macOS 27.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/paravirtualizedgraphics/pgdisplaydescriptor/cursorglyphhandler
+#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn PGDisplayDescriptor::cursor_glyph_handler(
   self : PGDisplayDescriptor,
 ) -> @Objc2Runtime.Block? {
@@ -2111,7 +2117,10 @@ pub fn PGDisplayDescriptor::cursor_glyph_handler(
 ///
 /// Deprecated: The legacy cursor glyph handler is no longer available.
 ///
+/// Deprecated (SDK): macOS 27.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/paravirtualizedgraphics/pgdisplaydescriptor/cursorglyphhandler
+#deprecated("Apple SDK: macOS 27.0. No longer supported.")
 pub fn PGDisplayDescriptor::set_cursor_glyph_handler(
   self : PGDisplayDescriptor,
   value : (@AppKit.NSBitmapImageRep, (UInt16, UInt16)) -> Unit,
@@ -3146,7 +3155,10 @@ extern "C" fn objc2_ffi_pg_new_device_with_descriptor(
 ///
 /// Deprecated: Use PGCreateDeviceWithDescriptor instead as it's annotated correctly for ARC.
 ///
+/// Deprecated (SDK): macOS 15.2.
+///
 /// Docs: https://developer.apple.com/documentation/paravirtualizedgraphics/pgnewdevicewithdescriptor
+#deprecated("Apple SDK: macOS 15.2.")
 pub fn pg_new_device_with_descriptor(
   descriptor : PGDeviceDescriptor,
 ) -> PGDevice? raise @Objc2Runtime.CocoaError {
@@ -3222,7 +3234,10 @@ extern "C" fn objc2_ffi_pg_copy_option_romurl() -> NullableObject = "objc2_PGCop
 ///
 /// Deprecated: The Option ROM is no longer used.
 ///
+/// Deprecated (SDK): macOS 27.0. Deprecated.
+///
 /// Docs: https://developer.apple.com/documentation/paravirtualizedgraphics/pgcopyoptionromurl()
+#deprecated("Apple SDK: macOS 27.0. Deprecated.")
 pub fn pg_copy_option_romurl() -> @Foundation.NSURL raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("pg_copy_option_romurl", b"PGCopyOptionROMURL")
   @Foundation.NSURL::from_object(

@@ -4146,6 +4146,8 @@ pub impl IsNSObject for NSBundle with fn as_nsobject(self) {
 /// > Important:
 /// > An ``NSBundleResourceRequest`` object can only be used for one successful resource request.
 ///
+/// Deprecated in the SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest
 pub struct NSBundleResourceRequest(Object)
 
@@ -13476,6 +13478,8 @@ pub impl IsNSObject for NSPipe with fn as_nsobject(self) {
 ///
 /// ``NSURLHandleClient`` is deprecated in macOS 10.4 and later. Applications that are intended for deployment in macOS 10.3 or later should use ``NSURLConnection`` or ``NSURLDownload`` instead; see <doc:url-loading-system>.
 ///
+/// Deprecated in the SDK: macOS 10.4.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandleclient
 pub struct NSURLHandleClient(Object)
 
@@ -17773,6 +17777,8 @@ pub impl IsNSObject for NSMorphologyPronoun with fn as_nsobject(self) {
 
 ///|
 /// A custom pronoun behavior for use in a specific language.
+///
+/// Deprecated in the SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun
 pub struct NSMorphologyCustomPronoun(Object)
@@ -31188,6 +31194,8 @@ pub impl IsNSObject for NSAppleScript with fn as_nsobject(self) {
 ///     Use ``NSKeyedArchiver`` instead.
 /// }
 ///
+/// Deprecated in the SDK: macOS 10.13. Use NSKeyedArchiver instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsarchiver
 pub struct NSArchiver(Object)
 
@@ -31304,6 +31312,8 @@ pub impl IsNSObject for NSArchiver with fn as_nsobject(self) {
 /// {
 ///     Use ``NSKeyedUnarchiver`` instead.
 /// }
+///
+/// Deprecated in the SDK: macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsunarchiver
 pub struct NSUnarchiver(Object)
@@ -31580,6 +31590,8 @@ pub impl IsNSObject for NSBackgroundActivityScheduler with fn as_nsobject(self) 
 /// Use ``NSDate`` and ``NSCalendar`` instead.
 /// }
 ///
+/// Deprecated in the SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate
 pub struct NSCalendarDate(Object)
 
@@ -31706,6 +31718,8 @@ pub impl IsNSObject for NSCalendarDate with fn as_nsobject(self) {
 ///
 /// A single connection object may be shared by multiple threads and used to access a vended object.
 ///
+/// Deprecated in the SDK: macOS 10.13. Use NSXPCConnection instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection
 pub struct NSConnection(Object)
 
@@ -31811,6 +31825,8 @@ pub impl IsNSObject for NSConnection with fn as_nsobject(self) {
 ///
 /// The ``NSConnectionDelegate`` protocol defines the optional methods implemented by delegates of ``NSConnection`` objects.
 ///
+/// Deprecated in the SDK: macOS 10.13. Use NSXPCConnection instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnectiondelegate
 pub struct NSConnectionDelegate(Object)
 
@@ -31915,6 +31931,8 @@ pub extend NSConnectionDelegate with IsNSConnectionDelegate::{
 /// An object used by the distributed objects system to help handle invocations between different processes.
 ///
 /// Do not create ``NSDistantObjectRequest`` objects directly. Unless you are getting involved with the low-level details of distributed objects, there should never be a need to access an ``NSDistantObjectRequest``. To intercept and possibly process requests yourself, implement the ``NSConnection`` delegate method ``NSConnectionDelegate/connection:handleRequest:``.
+///
+/// Deprecated in the SDK: macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobjectrequest
 pub struct NSDistantObjectRequest(Object)
@@ -32045,6 +32063,8 @@ pub impl IsNSObject for NSDistantObjectRequest with fn as_nsobject(self) {
 ///
 /// > Important:
 /// > ``NSDistantObject`` conforms to the ``NSCoding`` protocol, but only supports coding by an ``NSPortCoder``. ``NSDistantObject`` and its subclasses do not support archiving.
+///
+/// Deprecated in the SDK: macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobject
 pub struct NSDistantObject(Object)
@@ -32317,6 +32337,8 @@ pub impl IsNSObject for NSDistributedNotificationCenter with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.13. Use NSXPCConnection instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportcoder
 pub struct NSPortCoder(Object)
 
@@ -32535,6 +32557,8 @@ pub impl IsNSObject for NSPortMessage with fn as_nsobject(self) {
 ///|
 /// An object-oriented interface to the port registration service used by the distributed objects system.
 ///
+/// Deprecated in the SDK: macOS 10.13. Use NSXPCConnection instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportnameserver
 pub struct NSPortNameServer(Object)
 
@@ -32643,6 +32667,8 @@ pub impl IsNSObject for NSPortNameServer with fn as_nsobject(self) {
 /// A port name server that takes and returns Mach port objects.
 ///
 /// Port removal functionality is not supported in ``NSMachBootstrapServer``; if you want to cancel a service, you have to destroy the port (invalidate the ``NSMachPort`` given to ``registerPort:name:``).
+///
+/// Deprecated in the SDK: macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmachbootstrapserver
 pub struct NSMachBootstrapServer(Object)
@@ -32778,6 +32804,8 @@ pub impl IsNSObject for NSMachBootstrapServer with fn as_nsobject(self) {
 /// A server takes and returns message ports.
 ///
 /// This port name server takes and returns instances of ``MessagePort``. Port removal functionality is not supported in ``NSMessagePortNameServer``; if you want to cancel a service, you have to destroy the port (invalidate the ``MessagePort`` object given to ``NSPortNameServer/registerPort:name:``).
+///
+/// Deprecated in the SDK: macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmessageportnameserver
 pub struct NSMessagePortNameServer(Object)
@@ -32922,6 +32950,8 @@ pub impl IsNSObject for NSMessagePortNameServer with fn as_nsobject(self) {
 ///
 /// > Note:
 /// > Prior to OS X 10.2, ``NSSocketPortNameServer`` was inoperable.
+///
+/// Deprecated in the SDK: macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nssocketportnameserver
 pub struct NSSocketPortNameServer(Object)
@@ -34610,6 +34640,8 @@ pub impl IsNSObject for NSDistributedLock with fn as_nsobject(self) {
 /// A convenient interface to the garbage collection system.
 ///
 /// > Important: Garbage collection is deprecated in OS X 10.8. Use ARC instead.
+///
+/// Deprecated in the SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsgarbagecollector
 pub struct NSGarbageCollector(Object)
@@ -38840,6 +38872,8 @@ pub extend NSSpellServerDelegate with IsNSSpellServerDelegate::{
 ///
 /// The ``NSUserNotificationCenter`` class and the `NSUserNotification` class are both thread safe.
 ///
+/// Deprecated in the SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification
 pub struct NSUserNotification(Object)
 
@@ -38950,6 +38984,8 @@ pub impl IsNSObject for NSUserNotification with fn as_nsobject(self) {
 /// }
 ///
 /// User notifications can specify one or more actions to show to the user by using the ``NSUserNotification/additionalActivationAction`` or ``NSUserNotification/additionalActions`` properties. ``NSUserNotificationAction`` objects contain the localized title shown to the user and an identifier used to differentiate between presented actions.
+///
+/// Deprecated in the SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationaction
 pub struct NSUserNotificationAction(Object)
@@ -39093,6 +39129,8 @@ pub impl IsNSObject for NSUserNotificationAction with fn as_nsobject(self) {
 /// ### Threading Information
 ///
 /// The `NSUserNotificationCenter` class and the ``NSUserNotification`` class are both thread safe.
+///
+/// Deprecated in the SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter
 pub struct NSUserNotificationCenter(Object)
@@ -40110,7 +40148,10 @@ pub fn NSObject::dealloc(self : NSObject) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS, iOS, tvOS, watchOS, visionOS. Objective-C garbage collection is no longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/finalize()
+#deprecated("Apple SDK: macOS, iOS, tvOS, watchOS, visionOS. Objective-C garbage collection is no longer supported.")
 pub fn NSObject::finalize(self : NSObject) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -40574,9 +40615,10 @@ pub fn NSObject::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use NSURLConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/url:resourcedatadidbecomeavailable:
+#deprecated("Apple SDK: macOS 10.4. Use NSURLConnection instead.")
 pub fn NSObject::url_resource_data_did_become_available(
   self : NSObject,
   sender : NSURL,
@@ -40591,9 +40633,10 @@ pub fn NSObject::url_resource_data_did_become_available(
 }
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use NSURLConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/urlresourcedidfinishloading:
+#deprecated("Apple SDK: macOS 10.4. Use NSURLConnection instead.")
 pub fn NSObject::url_resource_did_finish_loading(
   self : NSObject,
   sender : NSURL,
@@ -40606,9 +40649,10 @@ pub fn NSObject::url_resource_did_finish_loading(
 }
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use NSURLConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/urlresourcedidcancelloading:
+#deprecated("Apple SDK: macOS 10.4. Use NSURLConnection instead.")
 pub fn NSObject::url_resource_did_cancel_loading(
   self : NSObject,
   sender : NSURL,
@@ -40621,9 +40665,10 @@ pub fn NSObject::url_resource_did_cancel_loading(
 }
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use NSURLConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/url:resourcedidfailloadingwithreason:
+#deprecated("Apple SDK: macOS 10.4. Use NSURLConnection instead.")
 pub fn[S : ToNSString] NSObject::url_resource_did_fail_loading_with_reason(
   self : NSObject,
   sender : NSURL,
@@ -40639,9 +40684,10 @@ pub fn[S : ToNSString] NSObject::url_resource_did_fail_loading_with_reason(
 }
 
 ///|
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Handler API no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/filemanager(_:shouldproceedaftererror:)
+#deprecated("Apple SDK: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Handler API no longer supported.")
 pub fn NSObject::file_manager_should_proceed_after_error(
   self : NSObject,
   fm : NSFileManager,
@@ -40656,9 +40702,10 @@ pub fn NSObject::file_manager_should_proceed_after_error(
 }
 
 ///|
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Handler API no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/filemanager(_:willprocesspath:)
+#deprecated("Apple SDK: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Handler API no longer supported.")
 pub fn[S : ToNSString] NSObject::file_manager_will_process_path(
   self : NSObject,
   fm : NSFileManager,
@@ -41035,9 +41082,10 @@ pub fn NSObject::set_values_for_keys_with_dictionary(
 }
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.")
 pub fn NSObject::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSObject"),
@@ -41046,9 +41094,10 @@ pub fn NSObject::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/storedvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.")
 pub fn[S : ToNSString] NSObject::stored_value_for_key(
   self : NSObject,
   key : S,
@@ -41067,9 +41116,10 @@ pub fn[S : ToNSString] NSObject::stored_value_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/takestoredvalue(_:forkey:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.")
 pub fn[S : ToNSString] NSObject::take_stored_value(
   self : NSObject,
   value : NSObject?,
@@ -41091,9 +41141,10 @@ pub fn[S : ToNSString] NSObject::take_stored_value(
 }
 
 ///|
-/// Deprecated: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/takevalue(_:forkey:)
+#deprecated("Apple SDK: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.")
 pub fn[S : ToNSString] NSObject::take_value_for_key(
   self : NSObject,
   value : NSObject?,
@@ -41114,9 +41165,10 @@ pub fn[S : ToNSString] NSObject::take_value_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/takevalue(_:forkeypath:)
+#deprecated("Apple SDK: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.")
 pub fn[S : ToNSString] NSObject::take_value_for_key_path(
   self : NSObject,
   value : NSObject?,
@@ -41137,9 +41189,10 @@ pub fn[S : ToNSString] NSObject::take_value_for_key_path(
 }
 
 ///|
-/// Deprecated: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/handlequery(withunboundkey:)
+#deprecated("Apple SDK: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.")
 pub fn[S : ToNSString] NSObject::handle_query_with_unbound_key(
   self : NSObject,
   key : S,
@@ -41158,9 +41211,10 @@ pub fn[S : ToNSString] NSObject::handle_query_with_unbound_key(
 }
 
 ///|
-/// Deprecated: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/handletakevalue(_:forunboundkey:)
+#deprecated("Apple SDK: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.")
 pub fn[S : ToNSString] NSObject::handle_take_value(
   self : NSObject,
   value : NSObject?,
@@ -41182,9 +41236,10 @@ pub fn[S : ToNSString] NSObject::handle_take_value(
 }
 
 ///|
-/// Deprecated: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/unabletosetnil(forkey:)
+#deprecated("Apple SDK: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.")
 pub fn[S : ToNSString] NSObject::unable_to_set_nil_for_key(
   self : NSObject,
   key : S,
@@ -41198,9 +41253,10 @@ pub fn[S : ToNSString] NSObject::unable_to_set_nil_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/values(forkeys:)
+#deprecated("Apple SDK: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.")
 pub fn NSObject::values_for_keys(
   self : NSObject,
   keys : NSArray,
@@ -41219,9 +41275,10 @@ pub fn NSObject::values_for_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/takevalues(from:)
+#deprecated("Apple SDK: macOS 10.3, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Legacy KVC API.")
 pub fn NSObject::take_values_from_dictionary(
   self : NSObject,
   properties : NSDictionary,
@@ -41513,9 +41570,10 @@ pub fn NSObject::set_observation_info(self : NSObject, value : Bytes) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Use +keyPathsForValuesAffectingValueForKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.5. Use +keyPathsForValuesAffectingValueForKey instead.")
 pub fn[S : ToNSString] NSObject::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -41810,9 +41868,10 @@ pub fn NSObject::class_for_archiver(self : NSObject) -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/replacementobject(for:)-8ih2x
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn NSObject::replacement_object_for_archiver(
   self : NSObject,
   archiver : NSArchiver,
@@ -41830,9 +41889,10 @@ pub fn NSObject::replacement_object_for_archiver(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforportcoder
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSObject::class_for_port_coder(self : NSObject) -> Class {
   @Objc2Runtime.msg_send_class(
     self.as_object(),
@@ -41841,9 +41901,10 @@ pub fn NSObject::class_for_port_coder(self : NSObject) -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/replacementobjectforportcoder:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSObject::replacement_object_for_port_coder(
   self : NSObject,
   coder : NSPortCoder,
@@ -51827,9 +51888,10 @@ pub fn NSMutableArray::remove_object_identical_to(
 ///   - indices: A C array of the indices of the objects to remove from the receiving array.
 ///   - cnt: The number of objects to remove from the receiving array.
 ///
-/// Deprecated: macOS 10.6, iOS 4.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6, iOS 4.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmutablearray/removeobjects(fromindices:numindices:)
+#deprecated("Apple SDK: macOS 10.6, iOS 4.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not supported.")
 pub fn NSMutableArray::remove_objects_from_indices(
   self : NSMutableArray,
   indices : Bytes,
@@ -54205,7 +54267,10 @@ pub fn NSItemProvider::load_object_of_class_raw(
 ///   - typeIdentifier: A string that represents the UTI of the item. If `item` is not `nil`, this parameter must not be `nil`.
 /// - Returns: An item provider for the specified item.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use initWithObject: instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsitemprovider/init(item:typeidentifier:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use initWithObject: instead.")
 pub fn NSItemProvider::init_with_item(
   self : NSItemProvider,
   item? : NSObject,
@@ -54276,7 +54341,10 @@ pub fn NSItemProvider::init_with_contents_of_url(
 ///   - typeIdentifier: A string that represents the desired UTI.
 ///   - loadHandler: A block capable of returning the data item as the specified type.
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use registerObjectOfClass:visibility:loadHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsitemprovider/registeritem(fortypeidentifier:loadhandler:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use registerObjectOfClass:visibility:loadHandler: instead.")
 pub fn[S : ToNSString] NSItemProvider::register_item_for_type_identifier(
   self : NSItemProvider,
   type_identifier : S,
@@ -54292,7 +54360,10 @@ pub fn[S : ToNSString] NSItemProvider::register_item_for_type_identifier(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use loadObjectOfClass:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsitemprovider/loaditem(fortypeidentifier:options:completionhandler:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use loadObjectOfClass:completionHandler: instead.")
 pub fn[S : ToNSString] NSItemProvider::load_item_for_type_identifier(
   self : NSItemProvider,
   type_identifier : S,
@@ -54818,6 +54889,8 @@ pub async fn NSItemProvider::load_object_of_class_async(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use loadObjectOfClass:completionHandler: instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsitemprovider/loaditem(fortypeidentifier:options:completionhandler:)
 pub async fn[S : ToNSString] NSItemProvider::load_item_for_type_identifier_async(
   self : NSItemProvider,
@@ -58064,9 +58137,10 @@ pub fn NSString::property_list_from_strings_file_format(
 ///
 /// Deprecated: Use @c cStringUsingEncoding: instead.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -cStringUsingEncoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/cstring()
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -cStringUsingEncoding: instead.")
 pub fn NSString::c_string(self : NSString) -> Bytes {
   @Objc2Runtime.msg_send_cstr(
     self.as_object(),
@@ -58079,9 +58153,10 @@ pub fn NSString::c_string(self : NSString) -> Bytes {
 ///
 /// Deprecated: Use @c cStringUsingEncoding: instead.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -cStringUsingEncoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/lossycstring()
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -cStringUsingEncoding: instead.")
 pub fn NSString::lossy_c_string(self : NSString) -> Bytes {
   @Objc2Runtime.msg_send_cstr(
     self.as_object(),
@@ -58094,9 +58169,10 @@ pub fn NSString::lossy_c_string(self : NSString) -> Bytes {
 ///
 /// Deprecated: Use @c lengthOfBytesUsingEncoding: instead.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -lengthOfBytesUsingEncoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/cstringlength()
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -lengthOfBytesUsingEncoding: instead.")
 pub fn NSString::c_string_length(self : NSString) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -58113,9 +58189,10 @@ extern "C" fn nsstring_getCString_(obj : Object, bytes : Bytes) -> Unit = "objc2
 ///
 /// Deprecated: Use @c getCString:maxLength:encoding: instead.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -getCString:maxLength:encoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/getcstring(_:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -getCString:maxLength:encoding: instead.")
 pub fn NSString::get_c_string(self : NSString, bytes : Bytes) -> Unit {
   nsstring_getCString_(self.as_object(), bytes)
 }
@@ -58129,9 +58206,10 @@ extern "C" fn nsstring_getCString_maxLength_(
 ) -> Unit = "objc2_NSString_getCString_maxLength_"
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -getCString:maxLength:encoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/getcstring(_:maxlength:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -getCString:maxLength:encoding: instead.")
 pub fn NSString::get_c_string_max_length(
   self : NSString,
   bytes : Bytes,
@@ -58155,9 +58233,10 @@ extern "C" fn nsstring_getCString_maxLength_range_remainingRange_(
 ) -> Unit = "objc2_NSString_getCString_maxLength_range_remainingRange_"
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -getCString:maxLength:encoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/getcstring(_:maxlength:range:remaining:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -getCString:maxLength:encoding: instead.")
 pub fn NSString::get_c_string_max_length_range_remaining_range(
   self : NSString,
   bytes : Bytes,
@@ -58186,9 +58265,10 @@ pub fn NSString::get_c_string_max_length_range_remaining_range(
 ///
 /// Deprecated: Use @c writeToFile:atomically:encoding:error: instead.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -writeToFile:atomically:encoding:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/write(tofile:atomically:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -writeToFile:atomically:encoding:error: instead.")
 pub fn[S : ToNSString] NSString::write_to_file(
   self : NSString,
   path : S,
@@ -58209,9 +58289,10 @@ pub fn[S : ToNSString] NSString::write_to_file(
 ///
 /// Deprecated: Use @c writeToURL:atomically:encoding:error: instead.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -writeToURL:atomically:encoding:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/write(to:atomically:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -writeToURL:atomically:encoding:error: instead.")
 pub fn NSString::write_to_url(
   self : NSString,
   url : NSURL,
@@ -58230,9 +58311,10 @@ pub fn NSString::write_to_url(
 ///
 /// Deprecated: Use @c initWithContentsOfFile:encoding:error: instead.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithContentsOfFile:encoding:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/init(contentsoffile:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithContentsOfFile:encoding:error: instead.")
 pub fn[S : ToNSString] NSString::init_with_contents_of_file(
   self : NSString,
   path : S,
@@ -58255,9 +58337,10 @@ pub fn[S : ToNSString] NSString::init_with_contents_of_file(
 ///
 /// Deprecated: Use @c initWithContentsOfURL:encoding:error: instead.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithContentsOfURL:encoding:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/init(contentsof:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithContentsOfURL:encoding:error: instead.")
 pub fn NSString::init_with_contents_of_url(
   self : NSString,
   url : NSURL,
@@ -58275,9 +58358,10 @@ pub fn NSString::init_with_contents_of_url(
 }
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use +stringWithContentsOfFile:encoding:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/string(withcontentsoffile:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use +stringWithContentsOfFile:encoding:error: instead.")
 pub fn[S : ToNSString] NSString::string_with_contents_of_file(
   path : S,
 ) -> NSObject? {
@@ -58295,9 +58379,10 @@ pub fn[S : ToNSString] NSString::string_with_contents_of_file(
 }
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use +stringWithContentsOfURL:encoding:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/string(withcontentsof:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use +stringWithContentsOfURL:encoding:error: instead.")
 pub fn NSString::string_with_contents_of_url(url : NSURL) -> NSObject? {
   match
     @Objc2Runtime.msg_send_id_id_class(
@@ -58321,9 +58406,10 @@ extern "C" fn nsstring_initWithCStringNoCopy_length_freeWhenDone_(
 ) -> NullableObject = "objc2_NSString_initWithCStringNoCopy_length_freeWhenDone_"
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithCString:encoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/init(cstringnocopy:length:freewhendone:)-7ssxw
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithCString:encoding: instead.")
 pub fn NSString::init_with_c_string_no_copy(
   self : NSString,
   bytes : Bytes,
@@ -58350,9 +58436,10 @@ extern "C" fn nsstring_initWithCString_length_(
 ) -> NullableObject = "objc2_NSString_initWithCString_length_"
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithCString:encoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/init(cstring:length:)-4bbpi
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithCString:encoding: instead.")
 pub fn NSString::init_with_c_string_length(
   self : NSString,
   bytes : Bytes,
@@ -58375,9 +58462,10 @@ extern "C" fn nsstring_initWithCString_(
 ) -> NullableObject = "objc2_NSString_initWithCString_"
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithCString:encoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/init(cstring:)-5mpk8
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithCString:encoding: instead.")
 pub fn NSString::init_with_c_string(
   self : NSString,
   bytes : String,
@@ -58388,9 +58476,10 @@ pub fn NSString::init_with_c_string(
 }
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use +stringWithCString:encoding:.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/string(withcstring:length:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use +stringWithCString:encoding:.")
 pub fn NSString::string_with_c_string_length(
   bytes : Bytes,
   length : UInt64,
@@ -58409,9 +58498,10 @@ pub fn NSString::string_with_c_string_length(
 }
 
 ///|
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use +stringWithCString:encoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/string(withcstring:)
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use +stringWithCString:encoding: instead.")
 pub fn NSString::string_with_c_string(bytes : String) -> NSObject? {
   match
     @Objc2Runtime.msg_send_id_cstr(
@@ -58955,9 +59045,10 @@ pub fn NSString::string_by_removing_percent_encoding(
 /// - Parameter enc: The encoding to use for the returned string. If you are uncertain of the correct encoding you should use `NSUTF8StringEncoding`.
 /// - Returns: A representation of the receiver using `enc` to determine the percent escapes necessary to convert the receiver into a legal URL string. Returns `nil` if `enc` cannot encode a particular character.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -stringByAddingPercentEncodingWithAllowedCharacters: instead, which always uses the recommended UTF-8 encoding, and which encodes for a specific URL component or subcomponent since each URL component or subcomponent has different rules for what characters are valid.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/addingpercentescapes(using:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -stringByAddingPercentEncodingWithAllowedCharacters: instead, which always uses the recommended UTF-8 encoding, and which encodes for a specific URL component or subcomponent since each URL component or subcomponent has different rules for what characters are valid.")
 pub fn NSString::string_by_adding_percent_escapes_using_encoding(
   self : NSString,
   enc : NSStringEncoding,
@@ -58984,9 +59075,10 @@ pub fn NSString::string_by_adding_percent_escapes_using_encoding(
 /// - Parameter enc: The encoding to use for the returned string.
 /// - Returns: A new string made by replacing in the receiver all percent escapes with the matching characters as determined by `enc`. Returns `nil` if the transformation is not possible, for example, the percent escapes give a byte sequence not legal in `enc`.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -stringByRemovingPercentEncoding instead, which always uses the recommended UTF-8 encoding.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsstring/replacingpercentescapes(using:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -stringByRemovingPercentEncoding instead, which always uses the recommended UTF-8 encoding.")
 pub fn NSString::string_by_replacing_percent_escapes_using_encoding(
   self : NSString,
   enc : NSStringEncoding,
@@ -59765,6 +59857,7 @@ pub fn[S : ToNSString] NSString::new_with_contents_of_file_used_encoding(
 
 ///|
 /// `NSString::alloc()` then `NSString::init_with_contents_of_file`.
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithContentsOfFile:encoding:error: instead.")
 pub fn[S : ToNSString] NSString::new_with_contents_of_file(
   path : S,
 ) -> NSString? {
@@ -59776,6 +59869,7 @@ pub fn[S : ToNSString] NSString::new_with_contents_of_file(
 
 ///|
 /// `NSString::alloc()` then `NSString::init_with_contents_of_url`.
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithContentsOfURL:encoding:error: instead.")
 pub fn NSString::new_with_contents_of_url(url : NSURL) -> NSString? {
   NSString::init_with_contents_of_url(NSString::alloc(), url)
 }
@@ -59802,6 +59896,7 @@ pub fn NSString::new_with_c_string_no_copy(
 
 ///|
 /// `NSString::alloc()` then `NSString::init_with_c_string_length`.
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithCString:encoding: instead.")
 pub fn NSString::new_with_c_string_length(
   bytes : Bytes,
   length : UInt64,
@@ -59813,6 +59908,7 @@ pub fn NSString::new_with_c_string_length(
 
 ///|
 /// `NSString::alloc()` then `NSString::init_with_c_string`.
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithCString:encoding: instead.")
 pub fn NSString::new_with_c_string(bytes : String) -> NSString? {
   NSString::init_with_c_string(NSString::alloc(), bytes)
 }
@@ -75345,7 +75441,10 @@ pub fn NSBundle::executable_architectures(
 /// - `priority`: A number specifying the relative priority of preserving the resources. Possible values are between @c 0.0 and @c 1.0. The default is @c 0.0.
 /// - `tags`: A set of tag names specifying resources stored in the bundle. Must not be @c nil.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/bundle/setpreservationpriority(_:fortags:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundle::set_preservation_priority(
   self : NSBundle,
   priority : Double,
@@ -75369,7 +75468,10 @@ pub fn NSBundle::set_preservation_priority(
 ///
 /// Returns: The preservation priority for the specified @c tag. Possible values are between @c 0.0 and @c 1.0.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/bundle/preservationpriority(fortag:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn[S : ToNSString] NSBundle::preservation_priority_for_tag(
   self : NSBundle,
   tag : S,
@@ -75729,7 +75831,10 @@ pub fn NSBundle::new_with_url(url : NSURL) -> NSBundle? {
 ///
 /// Resources are looked up in the main bundle.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/init(tags:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::init_with_tags(
   self : NSBundleResourceRequest,
   tags : NSSetOf[NSString],
@@ -75751,7 +75856,10 @@ pub fn NSBundleResourceRequest::init_with_tags(
 ///|
 /// Creates a resource request with the specified tags and bundle.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/init(tags:bundle:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::init_with_tags_bundle(
   self : NSBundleResourceRequest,
   tags : NSSetOf[NSString],
@@ -75777,7 +75885,10 @@ pub fn NSBundleResourceRequest::init_with_tags_bundle(
 ///
 /// Values are limited to between `0` and `1`, with `1` being the highest priority. The default priority is `0.5`.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/loadingpriority
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::loading_priority(
   self : NSBundleResourceRequest,
 ) -> Double {
@@ -75792,7 +75903,10 @@ pub fn NSBundleResourceRequest::loading_priority(
 ///
 /// Values are limited to between `0` and `1`, with `1` being the highest priority. The default priority is `0.5`.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/loadingpriority
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::set_loading_priority(
   self : NSBundleResourceRequest,
   value : Double,
@@ -75807,7 +75921,10 @@ pub fn NSBundleResourceRequest::set_loading_priority(
 ///|
 /// The tags managed by this request.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/tags
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::tags(
   self : NSBundleResourceRequest,
 ) -> NSSetOf[NSString] {
@@ -75827,7 +75944,10 @@ pub fn NSBundleResourceRequest::tags(
 ///|
 /// The bundle object that will hold the requested resources.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/bundle
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::bundle(
   self : NSBundleResourceRequest,
 ) -> NSBundle {
@@ -75848,7 +75968,10 @@ pub fn NSBundleResourceRequest::bundle(
 ///
 /// Resources will not be purged while in use. When you are finished with the resources, invoke `-endAccessingResources`. The completion block will be invoked on a non-main serial queue when the resources are available or an error has occurred.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/beginaccessingresources(completionhandler:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::begin_accessing_resources(
   self : NSBundleResourceRequest,
   completion_handler : (@Objc2Runtime.CocoaError?) -> Unit,
@@ -75880,7 +76003,10 @@ pub fn NSBundleResourceRequest::begin_accessing_resources_raw(
 ///
 /// The completion handler will be invoked with `YES` if the resources are available. If so, you must invoke `-endAccessingResources` when done. Otherwise, use `-beginAccessingResourcesWithCompletionHandler:` to initiate a download.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/conditionallybeginaccessingresources(completionhandler:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::conditionally_begin_accessing_resources(
   self : NSBundleResourceRequest,
   completion_handler : (Bool) -> Unit,
@@ -75910,7 +76036,10 @@ pub fn NSBundleResourceRequest::conditionally_begin_accessing_resources_raw(
 ///|
 /// Informs the system that you are finished with the resources that were part of the tag set in this request.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/endaccessingresources()
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::end_accessing_resources(
   self : NSBundleResourceRequest,
 ) -> Unit {
@@ -75925,7 +76054,10 @@ pub fn NSBundleResourceRequest::end_accessing_resources(
 ///
 /// The progress object will be valid at initialization and begin updating after `-beginAccessingResourcesWithCompletionHandler:` is called.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/progress
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::progress(
   self : NSBundleResourceRequest,
 ) -> NSProgress {
@@ -75942,7 +76074,10 @@ pub fn NSBundleResourceRequest::progress(
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -75951,7 +76086,10 @@ pub fn NSBundleResourceRequest::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -75960,7 +76098,10 @@ pub fn NSBundleResourceRequest::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::new() -> NSBundleResourceRequest {
   NSBundleResourceRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -75975,7 +76116,10 @@ pub fn NSBundleResourceRequest::new() -> NSBundleResourceRequest {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::alloc() -> NSBundleResourceRequest {
   NSBundleResourceRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -75990,7 +76134,10 @@ pub fn NSBundleResourceRequest::alloc() -> NSBundleResourceRequest {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -76002,7 +76149,10 @@ pub fn NSBundleResourceRequest::instances_respond_to_selector(
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::conforms_to_protocol(
   protocol : NSObject,
 ) -> Bool {
@@ -76014,7 +76164,10 @@ pub fn NSBundleResourceRequest::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -76031,7 +76184,10 @@ pub fn NSBundleResourceRequest::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76041,7 +76197,10 @@ pub fn NSBundleResourceRequest::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76051,7 +76210,10 @@ pub fn NSBundleResourceRequest::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76061,7 +76223,10 @@ pub fn NSBundleResourceRequest::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76070,7 +76235,10 @@ pub fn NSBundleResourceRequest::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76079,7 +76247,10 @@ pub fn NSBundleResourceRequest::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76088,7 +76259,10 @@ pub fn NSBundleResourceRequest::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -76102,7 +76276,10 @@ pub fn NSBundleResourceRequest::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -76116,7 +76293,10 @@ pub fn NSBundleResourceRequest::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76125,7 +76305,10 @@ pub fn NSBundleResourceRequest::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76135,7 +76318,10 @@ pub fn NSBundleResourceRequest::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -76159,7 +76345,10 @@ pub fn NSBundleResourceRequest::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -76171,7 +76360,10 @@ pub fn NSBundleResourceRequest::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76180,7 +76372,10 @@ pub fn NSBundleResourceRequest::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76189,7 +76384,10 @@ pub fn NSBundleResourceRequest::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn[S : ToNSString] NSBundleResourceRequest::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -76209,7 +76407,10 @@ pub fn[S : ToNSString] NSBundleResourceRequest::key_paths_for_values_affecting_v
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn[S : ToNSString] NSBundleResourceRequest::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -76222,7 +76423,10 @@ pub fn[S : ToNSString] NSBundleResourceRequest::automatically_notifies_observers
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn[S : ToNSString] NSBundleResourceRequest::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -76240,7 +76444,10 @@ pub fn[S : ToNSString] NSBundleResourceRequest::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -76258,7 +76465,10 @@ pub fn NSBundleResourceRequest::class_fallbacks_for_keyed_archiver() -> NSArrayO
 }
 
 ///|
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSBundleResourceRequest"),
@@ -76271,7 +76481,10 @@ pub fn NSBundleResourceRequest::class_for_keyed_unarchiver() -> Class {
 ///
 /// Resources will not be purged while in use. When you are finished with the resources, invoke `-endAccessingResources`. The completion block will be invoked on a non-main serial queue when the resources are available or an error has occurred.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/beginaccessingresources(completionhandler:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub async fn NSBundleResourceRequest::begin_accessing_resources_async(
   self : NSBundleResourceRequest,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -76289,7 +76502,10 @@ pub async fn NSBundleResourceRequest::begin_accessing_resources_async(
 ///
 /// The completion handler will be invoked with `YES` if the resources are available. If so, you must invoke `-endAccessingResources` when done. Otherwise, use `-beginAccessingResourcesWithCompletionHandler:` to initiate a download.
 ///
+/// Deprecated (SDK): iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsbundleresourcerequest/conditionallybeginaccessingresources(completionhandler:)
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub async fn NSBundleResourceRequest::conditionally_begin_accessing_resources_async(
   self : NSBundleResourceRequest,
 ) -> Bool raise @Objc2Runtime.CocoaError {
@@ -76306,6 +76522,7 @@ pub async fn NSBundleResourceRequest::conditionally_begin_accessing_resources_as
 
 ///|
 /// `NSBundleResourceRequest::alloc()` then `NSBundleResourceRequest::init_with_tags`.
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::new_with_tags(
   tags : NSSetOf[NSString],
 ) -> NSBundleResourceRequest {
@@ -76319,6 +76536,7 @@ pub fn NSBundleResourceRequest::new_with_tags(
 
 ///|
 /// `NSBundleResourceRequest::alloc()` then `NSBundleResourceRequest::init_with_tags_bundle`.
+#deprecated("Apple SDK: iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use Background Assets instead.")
 pub fn NSBundleResourceRequest::new_with_tags_bundle(
   tags : NSSetOf[NSString],
   bundle : NSBundle,
@@ -76456,9 +76674,10 @@ pub fn NSDate::time_interval_since1970(self : NSDate) -> Double {
 /// - Parameter seconds: The number of seconds to add to the receiver. Use a negative value for seconds to have the returned object specify a date before the receiver.
 /// - Returns: A new `NSDate` object that is set to `seconds` seconds relative to the receiver. The date returned might have a representation different from the receiver's.
 ///
-/// Deprecated: macOS 10.6, iOS 4.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6, iOS 4.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use dateByAddingTimeInterval instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/addtimeinterval(_:)
+#deprecated("Apple SDK: macOS 10.6, iOS 4.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use dateByAddingTimeInterval instead.")
 pub fn NSDate::add_time_interval(self : NSDate, seconds : Double) -> NSObject {
   NSObject::from_object(
     @Objc2Runtime.nonnull_result(
@@ -76912,9 +77131,10 @@ pub fn NSDate::init_with_time_interval(
 ///   - locale: An `NSDictionary` object containing locale data. To use the user's preferences, you can use `[[NSUserDefaults standardUserDefaults] dictionaryRepresentation]`. If you pass `nil` or an instance of `NSLocale`, `NSDate` uses the system default locale---this is not the same as the current user's locale.
 /// - Returns: A new `NSDate` object set to the date and time specified by `string` as interpreted according to `locale`.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Create an NSDateFormatter with `init` and set the dateFormat property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/date(withnaturallanguagestring:locale:)
+#deprecated("Apple SDK: macOS 10.10. Create an NSDateFormatter with `init` and set the dateFormat property instead.")
 pub fn[S : ToNSString] NSDate::date_with_natural_language_string_locale(
   string : S,
   locale? : NSObject,
@@ -76948,9 +77168,10 @@ pub fn[S : ToNSString] NSDate::date_with_natural_language_string_locale(
 /// - Parameter string: A string that contains a colloquial specification of a date, such as "last Tuesday at dinner," "3pm December 31, 2001," "12/31/01," or "31/12/01."
 /// - Returns: A new `NSDate` object set to the current date and time specified by `string`.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Create an NSDateFormatter with `init` and set the dateFormat property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/date(withnaturallanguagestring:)
+#deprecated("Apple SDK: macOS 10.10. Create an NSDateFormatter with `init` and set the dateFormat property instead.")
 pub fn[S : ToNSString] NSDate::date_with_natural_language_string(
   string : S,
 ) -> NSObject? {
@@ -76975,9 +77196,10 @@ pub fn[S : ToNSString] NSDate::date_with_natural_language_string(
 /// - Parameter aString: A string that specifies a date and time value in the international string representation format---`YYYY-MM-DD HH:MM:SS ±HHMM`, where `±HHMM` is a time zone offset in hours and minutes from UTC (for example, "`2001-03-24 10:45:32 +0600`"). You must specify all fields of the format string, including the time zone offset, which must have a plus or minus sign prefix.
 /// - Returns: An `NSDate` object with a date and time value specified by `aString`.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/date(with:)
+#deprecated("Apple SDK: macOS 10.10. Use NSDateFormatter instead.")
 pub fn[S : ToNSString] NSDate::date_with_string(a_string : S) -> NSObject {
   let a_string = a_string.to_nsstring()
   NSObject::from_object(
@@ -77005,9 +77227,10 @@ pub fn[S : ToNSString] NSDate::date_with_string(a_string : S) -> NSObject {
 ///   - aTimeZone: The time zone for the new calendar date. Pass `nil` to use the default time zone.
 /// - Returns: A new `NSCalendarDate` object bound to `format` and the time zone `aTimeZone`.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/date(withcalendarformat:timezone:)
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn NSDate::date_with_calendar_format(
   self : NSDate,
   format? : NSString,
@@ -77041,9 +77264,10 @@ pub fn NSDate::date_with_calendar_format(
 ///|
 /// Returns a string representation of the date formatted as specified by given conversion specifiers.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/description(withcalendarformat:timezone:locale:)
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn NSDate::description_with_calendar_format(
   self : NSDate,
   format? : NSString,
@@ -77093,9 +77317,10 @@ pub fn NSDate::description_with_calendar_format(
 ///     You must specify all fields of the format string, including the time zone offset, which must have a plus or minus sign prefix.
 /// - Returns: An `NSDate` object initialized with a date and time value specified by `description`.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/init(string:)
+#deprecated("Apple SDK: macOS 10.10. Use NSDateFormatter instead.")
 pub fn[S : ToNSString] NSDate::init_with_string(
   self : NSDate,
   description : S,
@@ -77480,6 +77705,7 @@ pub fn NSDate::new_with_time_interval(
 
 ///|
 /// `NSDate::alloc()` then `NSDate::init_with_string`.
+#deprecated("Apple SDK: macOS 10.10. Use NSDateFormatter instead.")
 pub fn[S : ToNSString] NSDate::new_with_string(description : S) -> NSDate? {
   let description = description.to_nsstring()
   NSDate::init_with_string(NSDate::alloc(), description)
@@ -80152,9 +80378,10 @@ pub fn NSDateComponents::date(self : NSDateComponents) -> NSDate? {
 }
 
 ///|
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -weekOfMonth or -weekOfYear, depending on which you mean.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdatecomponents/week()
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -weekOfMonth or -weekOfYear, depending on which you mean.")
 pub fn NSDateComponents::week(self : NSDateComponents) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -80163,9 +80390,10 @@ pub fn NSDateComponents::week(self : NSDateComponents) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -setWeekOfMonth: or -setWeekOfYear:, depending on which you mean.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdatecomponents/setweek(_:)
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -setWeekOfMonth: or -setWeekOfYear:, depending on which you mean.")
 pub fn NSDateComponents::set_week(self : NSDateComponents, v : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -83861,9 +84089,10 @@ pub fn NSCoder::error(self : NSCoder) -> NSError? {
 ///
 /// No sharing is done across separate ``encodeNXObject:`` invocations. Callers must have implemented an ``NSCoding/encode(with:)``, which parallels the `write:` methods, on all of their classes that may be touched by this operation.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscoder/encodenxobject:
+#deprecated("Apple SDK: macOS 10.5. Not supported.")
 pub fn NSCoder::encode_nx_object(self : NSCoder, object : NSObject) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -83881,9 +84110,10 @@ pub fn NSCoder::encode_nx_object(self : NSCoder, object : NSObject) -> Unit {
 ///
 /// No sharing is done across separate ``decodeNXObject`` invocations. Callers must have implemented an ``NSCoding/init(coder:)``, which parallels the `read:` methods, on all of their classes that may be touched by this operation. The returned object is autoreleased.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscoder/decodenxobject
+#deprecated("Apple SDK: macOS 10.5. Not supported.")
 pub fn NSCoder::decode_nx_object(self : NSCoder) -> NSObject? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -85551,9 +85781,10 @@ pub fn NSData::compressed_data_using_algorithm(
 /// You can see a sample using this method in [Working With Binary Data](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/BinaryData/Tasks/WorkingBinaryData.html#//apple_ref/doc/uid/20000717).
 /// - Parameter buffer: A buffer into which to copy the receiver's data. The buffer must be at least ``NSData/length`` bytes.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. This method is unsafe because it could potentially cause buffer overruns. Use -getBytes:length: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdata/getbytes(_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. This method is unsafe because it could potentially cause buffer overruns. Use -getBytes:length: instead.")
 pub fn NSData::get_bytes(self : NSData, buffer : Bytes) -> Unit {
   @Objc2Runtime.msg_send_void_ptr(
     self.as_object(),
@@ -85572,9 +85803,10 @@ pub fn NSData::get_bytes(self : NSData, buffer : Bytes) -> Unit {
 /// This methods assumes mapped files are available from the underlying operating system. A mapped file uses virtual memory techniques to avoid copying pages of the file into memory until they are actually needed.
 /// - Parameter path: The absolute path of the file from which to read data.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use +dataWithContentsOfURL:options:error: and NSDataReadingMappedIfSafe or NSDataReadingMappedAlways instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdata/datawithcontentsofmappedfile(_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use +dataWithContentsOfURL:options:error: and NSDataReadingMappedIfSafe or NSDataReadingMappedAlways instead.")
 pub fn[S : ToNSString] NSData::data_with_contents_of_mapped_file(
   path : S,
 ) -> NSObject? {
@@ -85597,9 +85829,10 @@ pub fn[S : ToNSString] NSData::data_with_contents_of_mapped_file(
 /// - Parameter path: The absolute path of the file from which to read data.
 /// - Returns: A data object initialized by reading into it the mapped file specified by `path`.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithContentsOfURL:options:error: and NSDataReadingMappedIfSafe or NSDataReadingMappedAlways instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdata/init(contentsofmappedfile:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithContentsOfURL:options:error: and NSDataReadingMappedIfSafe or NSDataReadingMappedAlways instead.")
 pub fn[S : ToNSString] NSData::init_with_contents_of_mapped_file(
   self : NSData,
   path : S,
@@ -85624,9 +85857,10 @@ pub fn[S : ToNSString] NSData::init_with_contents_of_mapped_file(
 /// - Parameter base64String: A Base-64 encoded string.
 /// - Returns: A data object built by Base-64 decoding the provided string. Returns `nil` if the data object could not be decoded.
 ///
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use initWithBase64EncodedString:options: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdata/init(base64encoding:)
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use initWithBase64EncodedString:options: instead.")
 pub fn[S : ToNSString] NSData::init_with_base64_encoding(
   self : NSData,
   base64_string : S,
@@ -85654,9 +85888,10 @@ pub fn[S : ToNSString] NSData::init_with_base64_encoding(
 /// Although this method was only introduced publicly for iOS 7, it has existed since iOS 4; you can use it if your application needs to target an operating system prior to iOS 7.
 /// - Returns: A Base-64 encoded string.
 ///
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use base64EncodedStringWithOptions: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdata/base64encoding()
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use base64EncodedStringWithOptions: instead.")
 pub fn NSData::base64_encoding(self : NSData) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -86151,6 +86386,7 @@ pub fn NSData::new_with_base64_encoded_data(
 
 ///|
 /// `NSData::alloc()` then `NSData::init_with_contents_of_mapped_file`.
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -initWithContentsOfURL:options:error: and NSDataReadingMappedIfSafe or NSDataReadingMappedAlways instead.")
 pub fn[S : ToNSString] NSData::new_with_contents_of_mapped_file(
   path : S,
 ) -> NSData? {
@@ -86162,6 +86398,7 @@ pub fn[S : ToNSString] NSData::new_with_contents_of_mapped_file(
 
 ///|
 /// `NSData::alloc()` then `NSData::init_with_base64_encoding`.
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use initWithBase64EncodedString:options: instead.")
 pub fn[S : ToNSString] NSData::new_with_base64_encoding(
   base64_string : S,
 ) -> NSData? {
@@ -95231,7 +95468,8 @@ pub fn NSDateFormatter::set_does_relative_date_formatting(
 /// > Important: You cannot use this method to initialize a formatter with the OS X 10.4
 /// > formatting behavior, you must use `init`.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Create an NSDateFormatter with `init` and set the dateFormat property instead.
+#deprecated("Apple SDK: macOS 10.9. Create an NSDateFormatter with `init` and set the dateFormat property instead.")
 pub fn[S : ToNSString] NSDateFormatter::init_with_date_format(
   self : NSDateFormatter,
   format : S,
@@ -95267,7 +95505,8 @@ pub fn[S : ToNSString] NSDateFormatter::init_with_date_format(
 /// > Note: This method is for use with formatters using `NSDateFormatterBehavior10_0`
 /// > behavior.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. There is no replacement.
+#deprecated("Apple SDK: macOS 10.9. There is no replacement.")
 pub fn NSDateFormatter::allows_natural_language(self : NSDateFormatter) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -124718,7 +124957,10 @@ pub fn NSDecimalNumberHandler::new_with_rounding_mode(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use -[NSError initWithDomain:code:userInfo:] to specify an error domain and code instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nserror/init()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use -[NSError initWithDomain:code:userInfo:] to specify an error domain and code instead.")
 pub fn NSError::init(self : NSError) -> NSError {
   NSError::from_object(
     @Objc2Runtime.nonnull_result(
@@ -125664,7 +125906,8 @@ pub fn[S : ToNSString] NSRunLoop::run_mode(
 ///|
 /// Deprecated. Does nothing.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Not supported.
+#deprecated("Apple SDK: macOS 10.5. Not supported.")
 pub fn NSRunLoop::configure_as_server(self : NSRunLoop) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -127952,9 +128195,10 @@ pub fn NSPipe::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Sent when new resource data becomes available.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandleclient/urlhandle:resourcedatadidbecomeavailable:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandleClient::url_handle_resource_data_did_become_available(
   self : NSURLHandleClient,
   sender : NSURLHandle,
@@ -127971,9 +128215,10 @@ pub fn NSURLHandleClient::url_handle_resource_data_did_become_available(
 ///|
 /// Sent when a resource begins loading.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandleclient/urlhandleresourcedidbeginloading:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandleClient::url_handle_resource_did_begin_loading(
   self : NSURLHandleClient,
   sender : NSURLHandle,
@@ -127988,9 +128233,10 @@ pub fn NSURLHandleClient::url_handle_resource_did_begin_loading(
 ///|
 /// Sent when a resource finishes loading.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandleclient/urlhandleresourcedidfinishloading:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandleClient::url_handle_resource_did_finish_loading(
   self : NSURLHandleClient,
   sender : NSURLHandle,
@@ -128005,9 +128251,10 @@ pub fn NSURLHandleClient::url_handle_resource_did_finish_loading(
 ///|
 /// Sent when a resource loading is canceled.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandleclient/urlhandleresourcedidcancelloading:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandleClient::url_handle_resource_did_cancel_loading(
   self : NSURLHandleClient,
   sender : NSURLHandle,
@@ -128022,9 +128269,10 @@ pub fn NSURLHandleClient::url_handle_resource_did_cancel_loading(
 ///|
 /// Sent when a resource fails to load.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandleclient/urlhandle:resourcedidfailloadingwithreason:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : ToNSString] NSURLHandleClient::url_handle_resource_did_fail_loading_with_reason(
   self : NSURLHandleClient,
   sender : NSURLHandle,
@@ -128183,9 +128431,10 @@ pub fn NSURLHandleClient::on_resource_did_fail_loading_with_reason(
 /// - Parameters:
 ///   - anURLHandleSubclass: The new subclass to register as an available subclass.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/registerurlhandleclass:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::register_url_handle_class(
   an_url_handle_subclass : Class,
 ) -> Unit {
@@ -128205,9 +128454,10 @@ pub fn NSURLHandle::register_url_handle_class(
 ///
 /// Subclasses of `NSURLHandle` must be registered via `+registerURLHandleClass:`. The subclass is determined by asking the list of registered subclasses if it `+canInitWithURL:`; the first class to respond `YES` is selected.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/urlhandleclassforurl:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::url_handle_class_for_url(an_url : NSURL) -> Class {
   @Objc2Runtime.msg_send_cls_id_class(
     @Objc2Runtime.class_get(b"NSURLHandle"),
@@ -128221,9 +128471,10 @@ pub fn NSURLHandle::url_handle_class_for_url(an_url : NSURL) -> Class {
 ///
 /// - Returns: The status of the receiver, as an `NSURLHandleStatus` value.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/status-c.method
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::status(self : NSURLHandle) -> NSURLHandleStatus {
   (
     @Objc2Runtime.enum_from_i64(
@@ -128239,9 +128490,10 @@ pub fn NSURLHandle::status(self : NSURLHandle) -> NSURLHandleStatus {
 ///
 /// - Returns: A string describing the reason a load failed. If the load has not failed, returns `nil`.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/failurereason
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::failure_reason(self : NSURLHandle) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -128256,9 +128508,10 @@ pub fn NSURLHandle::failure_reason(self : NSURLHandle) -> String? {
 /// - Parameters:
 ///   - client: An object conforming to the `NSURLHandleClient` protocol.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/addclient:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::add_client(
   self : NSURLHandle,
   client : NSURLHandleClient,
@@ -128276,9 +128529,10 @@ pub fn NSURLHandle::add_client(
 /// - Parameters:
 ///   - client: An object conforming to the `NSURLHandleClient` protocol.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/removeclient:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::remove_client(
   self : NSURLHandle,
   client : NSURLHandleClient,
@@ -128295,9 +128549,10 @@ pub fn NSURLHandle::remove_client(
 ///
 /// Each subclass determines its own loading policy. Clients should not assume that multiple background loads can proceed simultaneously.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/loadinbackground
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::load_in_background(self : NSURLHandle) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -128310,9 +128565,10 @@ pub fn NSURLHandle::load_in_background(self : NSURLHandle) -> Unit {
 ///
 /// This method is provided mainly for subclasses that wish to take some action before a background load is canceled. This method should invoke `super`'s implementation before returning.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/cancelloadinbackground
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::cancel_load_in_background(self : NSURLHandle) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -128327,9 +128583,10 @@ pub fn NSURLHandle::cancel_load_in_background(self : NSURLHandle) -> Unit {
 ///
 /// Blocks until all data is available.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/resourcedata
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::resource_data(self : NSURLHandle) -> NSData? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -128347,9 +128604,10 @@ pub fn NSURLHandle::resource_data(self : NSURLHandle) -> NSData? {
 ///
 /// - Returns: The currently available resource data managed by the URL handle. Returns `nil` if a previous attempt to load the data failed.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/availableresourcedata
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::available_resource_data(self : NSURLHandle) -> NSData? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -128369,9 +128627,10 @@ pub fn NSURLHandle::available_resource_data(self : NSURLHandle) -> NSData? {
 ///
 /// This information can be queried before all the data has arrived.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/expectedresourcedatasize
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::expected_resource_data_size(self : NSURLHandle) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -128382,9 +128641,10 @@ pub fn NSURLHandle::expected_resource_data_size(self : NSURLHandle) -> Int64 {
 ///|
 /// Flushes any cached data for the URL served by this URL handle.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/flushcacheddata
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::flush_cached_data(self : NSURLHandle) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -128400,9 +128660,10 @@ pub fn NSURLHandle::flush_cached_data(self : NSURLHandle) -> Unit {
 ///
 /// This method is provided mainly for subclasses that wish to take some action before passing along the failure notification to the URL client. This method should invoke `super`'s implementation before returning.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/backgroundloaddidfailwithreason:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : ToNSString] NSURLHandle::background_load_did_fail_with_reason(
   self : NSURLHandle,
   reason : S,
@@ -128424,9 +128685,10 @@ pub fn[S : ToNSString] NSURLHandle::background_load_did_fail_with_reason(
 ///
 /// You should call this method when loading the resource data in the background.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/didloadbytes:loadcomplete:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::did_load_bytes(
   self : NSURLHandle,
   new_bytes : NSData,
@@ -128450,9 +128712,10 @@ pub fn NSURLHandle::did_load_bytes(
 ///
 /// Subclasses of `NSURLHandle` must override this method to identify which URLs they can service.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/caninitwithurl:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::can_init_with_url(an_url : NSURL) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSURLHandle"),
@@ -128470,9 +128733,10 @@ pub fn NSURLHandle::can_init_with_url(an_url : NSURL) -> Bool {
 ///
 /// Subclasses of `NSURLHandle` must override this method.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/cachedhandleforurl:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::cached_handle_for_url(an_url : NSURL) -> NSURLHandle? {
   match
     @Objc2Runtime.msg_send_id_id_class(
@@ -128495,9 +128759,10 @@ pub fn NSURLHandle::cached_handle_for_url(an_url : NSURL) -> NSURLHandle? {
 ///
 /// Subclasses of `NSURLHandle` must override this method.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/initwithurl:cached:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::init_with_url(
   self : NSURLHandle,
   an_url : NSURL,
@@ -128527,9 +128792,10 @@ pub fn NSURLHandle::init_with_url(
 ///
 /// Subclasses of `NSURLHandle` must override this method.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/propertyforkey:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : ToNSString] NSURLHandle::property_for_key(
   self : NSURLHandle,
   property_key : S,
@@ -128554,9 +128820,10 @@ pub fn[S : ToNSString] NSURLHandle::property_for_key(
 ///   - propertyKey: The key of the desired property.
 /// - Returns: The value associated with `propertyKey`. Returns `nil` if there is no such key or if the client would have to do work to fetch the property.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/propertyforkeyifavailable:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : ToNSString] NSURLHandle::property_for_key_if_available(
   self : NSURLHandle,
   property_key : S,
@@ -128584,9 +128851,10 @@ pub fn[S : ToNSString] NSURLHandle::property_for_key_if_available(
 ///
 /// Must be overridden by subclasses.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/writeproperty:forkey:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : ToNSString] NSURLHandle::write_property(
   self : NSURLHandle,
   property_value : NSObject,
@@ -128611,9 +128879,10 @@ pub fn[S : ToNSString] NSURLHandle::write_property(
 ///
 /// Must be overridden by subclasses.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/writedata:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::write_data(self : NSURLHandle, data : NSData) -> Bool {
   @Objc2Runtime.msg_send_bool_id(
     self.as_object(),
@@ -128629,9 +128898,10 @@ pub fn NSURLHandle::write_data(self : NSURLHandle, data : NSData) -> Bool {
 ///
 /// Called by `-resourceData`. Subclasses of `NSURLHandle` must override this method.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/loadinforeground
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::load_in_foreground(self : NSURLHandle) -> NSData? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -128649,9 +128919,10 @@ pub fn NSURLHandle::load_in_foreground(self : NSURLHandle) -> NSData? {
 ///
 /// This method is provided mainly for subclasses that wish to take advantage of the superclass failure-reporting mechanism.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/beginloadinbackground
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::begin_load_in_background(self : NSURLHandle) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -128664,9 +128935,10 @@ pub fn NSURLHandle::begin_load_in_background(self : NSURLHandle) -> Unit {
 ///
 /// This method is called by `-cancelLoadInBackground`.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlhandle/endloadinbackground
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSURLHandle::end_load_in_background(self : NSURLHandle) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -129023,9 +129295,10 @@ pub fn NSURLHandle::new_with_url(an_url : NSURL, cached~ : Bool) -> NSURLHandle 
 /// This method percent-encodes both the host and path, so this cannot be used to set a username/password or port
 /// in the hostname part or with a IPv6 `[...]` type address. Use `NSURLComponents` for IPv6 addresses.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use NSURLComponents instead, which lets you create a valid URL with any valid combination of URL components and subcomponents (not just scheme, host and path), and lets you set components and subcomponents with either percent-encoded or un-percent-encoded strings.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurl/init(scheme:host:path:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use NSURLComponents instead, which lets you create a valid URL with any valid combination of URL components and subcomponents (not just scheme, host and path), and lets you set components and subcomponents with either percent-encoded or un-percent-encoded strings.")
 pub fn[S : ToNSString, S2 : ToNSString] NSURL::init_with_scheme(
   self : NSURL,
   scheme : S,
@@ -129817,9 +130090,10 @@ pub fn NSURL::fragment(self : NSURL) -> String? {
 ///|
 /// The parameter string of the URL.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. The parameterString method is deprecated. Post deprecation for applications linked with or after the macOS 10.15, and for all iOS, watchOS, and tvOS applications, parameterString will always return nil, and the path method will return the complete path including the semicolon separator and params component if the URL string contains them.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurl/parameterstring
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. The parameterString method is deprecated. Post deprecation for applications linked with or after the macOS 10.15, and for all iOS, watchOS, and tvOS applications, parameterString will always return nil, and the path method will return the complete path including the semicolon separator and params component if the URL string contains them.")
 pub fn NSURL::parameter_string(self : NSURL) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -130907,9 +131181,10 @@ pub fn NSURL::url_by_resolving_symlinks_in_path(self : NSURL) -> NSURL? {
 ///   If `NO`, the data is always loaded directly.
 /// - Returns: The receiver's resource data.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use NSURLConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurl/resourcedatausingcache:
+#deprecated("Apple SDK: macOS 10.4. Use NSURLConnection instead.")
 pub fn NSURL::resource_data_using_cache(
   self : NSURL,
   should_use_cache : Bool,
@@ -130938,9 +131213,10 @@ pub fn NSURL::resource_data_using_cache(
 ///   - shouldUseCache: Whether the URL should use cached resource data. If `YES`, the cache is consulted.
 ///     If `NO`, the data is always loaded directly.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use NSURLConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurl/loadresourcedatanotifyingclient:usingcache:
+#deprecated("Apple SDK: macOS 10.4. Use NSURLConnection instead.")
 pub fn NSURL::load_resource_data_notifying_client(
   self : NSURL,
   client : NSObject,
@@ -130963,9 +131239,10 @@ pub fn NSURL::load_resource_data_notifying_client(
 /// - Parameter propertyKey: The key of the desired property.
 /// - Returns: The value of the property, or `nil` if there is no such key.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use NSURLConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurl/propertyforkey:
+#deprecated("Apple SDK: macOS 10.4. Use NSURLConnection instead.")
 pub fn[S : ToNSString] NSURL::property_for_key(
   self : NSURL,
   property_key : S,
@@ -130993,9 +131270,10 @@ pub fn[S : ToNSString] NSURL::property_for_key(
 /// - Parameter data: The data to set for the URL.
 /// - Returns: `YES` if successful, `NO` otherwise.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use NSURLConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurl/setresourcedata:
+#deprecated("Apple SDK: macOS 10.4. Use NSURLConnection instead.")
 pub fn NSURL::set_resource_data(self : NSURL, data : NSData) -> Bool {
   @Objc2Runtime.msg_send_bool_id(
     self.as_object(),
@@ -131014,9 +131292,10 @@ pub fn NSURL::set_resource_data(self : NSURL, data : NSData) -> Bool {
 ///   - propertyKey: The key of the desired property.
 /// - Returns: `YES` if the modification was successful, `NO` otherwise.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use NSURLConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurl/setproperty:forkey:
+#deprecated("Apple SDK: macOS 10.4. Use NSURLConnection instead.")
 pub fn[S : ToNSString] NSURL::set_property(
   self : NSURL,
   property : NSObject,
@@ -131043,9 +131322,10 @@ pub fn[S : ToNSString] NSURL::set_property(
 ///   that has serviced the receiver or another identical URL. If `NO`, a newly instantiated handle is returned.
 /// - Returns: A URL handle to service the receiver.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use NSURLConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurl/urlhandleusingcache:
+#deprecated("Apple SDK: macOS 10.4. Use NSURLConnection instead.")
 pub fn NSURL::url_handle_using_cache(
   self : NSURL,
   should_use_cache : Bool,
@@ -134958,9 +135238,10 @@ pub fn NSFileManager::trash_item_at_url(
 ///   - yorn: If `path` is not a symbolic link, this parameter has no effect. If `path` is a symbolic link, then: if `YES` the attributes of the linked-to file are returned, or if the link points to a nonexistent file the method returns `nil`; if `NO`, the attributes of the symbolic link are returned.
 /// - Returns: An `NSDictionary` object that describes the POSIX attributes of the file specified at `path`. The keys in the dictionary are described in `File Attribute Keys`. If there is no item at `path`, returns `nil`.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -attributesOfItemAtPath:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filemanager/fileattributes(atpath:traverselink:)
+#deprecated("Apple SDK: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -attributesOfItemAtPath:error: instead.")
 pub fn[S : ToNSString] NSFileManager::file_attributes_at_path(
   self : NSFileManager,
   path : S,
@@ -134991,9 +135272,10 @@ pub fn[S : ToNSString] NSFileManager::file_attributes_at_path(
 ///
 /// As in the POSIX standard, the app either must own the file or directory or must be running as superuser for attribute changes to take effect. The method attempts to make all changes specified in attributes and ignores any rejection of an attempted modification.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -setAttributes:ofItemAtPath:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filemanager/changefileattributes(_:atpath:)
+#deprecated("Apple SDK: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -setAttributes:ofItemAtPath:error: instead.")
 pub fn[S : ToNSString] NSFileManager::change_file_attributes(
   self : NSFileManager,
   attributes : NSDictionary,
@@ -135018,9 +135300,10 @@ pub fn[S : ToNSString] NSFileManager::change_file_attributes(
 ///
 /// The search is shallow, and therefore does not return the contents of any subdirectories and does not traverse symbolic links in the specified directory. This returned array does not contain strings for the current directory ("`.`"), parent directory ("`..`"), or resource forks (begin with "`._`").
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -contentsOfDirectoryAtPath:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filemanager/directorycontents(atpath:)
+#deprecated("Apple SDK: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -contentsOfDirectoryAtPath:error: instead.")
 pub fn[S : ToNSString] NSFileManager::directory_contents_at_path(
   self : NSFileManager,
   path : S,
@@ -135045,9 +135328,10 @@ pub fn[S : ToNSString] NSFileManager::directory_contents_at_path(
 ///   - path: Any pathname within the mounted file system.
 /// - Returns: An `NSDictionary` object that describes the attributes of the mounted file system on which `path` resides. See `File-System Attribute Keys` for a description of the keys available in the dictionary.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -attributesOfFileSystemForPath:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filemanager/filesystemattributes(atpath:)
+#deprecated("Apple SDK: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -attributesOfFileSystemForPath:error: instead.")
 pub fn[S : ToNSString] NSFileManager::file_system_attributes_at_path(
   self : NSFileManager,
   path : S,
@@ -135072,9 +135356,10 @@ pub fn[S : ToNSString] NSFileManager::file_system_attributes_at_path(
 ///   - path: The path of a symbolic link.
 /// - Returns: The path of the directory or file to which the symbolic link `path` refers, or `nil` upon failure. If the symbolic link is specified as a relative path, that relative path is returned.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -destinationOfSymbolicLinkAtPath:error:.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filemanager/pathcontentofsymboliclink(atpath:)
+#deprecated("Apple SDK: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -destinationOfSymbolicLinkAtPath:error:.")
 pub fn[S : ToNSString] NSFileManager::path_content_of_symbolic_link_at_path(
   self : NSFileManager,
   path : S,
@@ -135102,9 +135387,10 @@ pub fn[S : ToNSString] NSFileManager::path_content_of_symbolic_link_at_path(
 ///
 /// Creates a symbolic link identified by `path` that refers to the location `otherPath` in the file system.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -createSymbolicLinkAtPath:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filemanager/createsymboliclink(atpath:pathcontent:)
+#deprecated("Apple SDK: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -createSymbolicLinkAtPath:error: instead.")
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::create_symbolic_link_at_path_path_content(
   self : NSFileManager,
   path : S,
@@ -135128,9 +135414,10 @@ pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::create_symbolic_link_at_p
 ///   - attributes: The file attributes for the new directory. The attributes you can set are owner and group numbers, file permissions, and modification date. If you specify `nil` for `attributes`, default values for these attributes are set (particularly write access for the creator and read access for others). Some of the keys, such as `NSFileHFSCreatorCode` and `NSFileHFSTypeCode`, do not apply to directories.
 /// - Returns: `YES` if the operation was successful, otherwise `NO`.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -createDirectoryAtPath:withIntermediateDirectories:attributes:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filemanager/createdirectory(atpath:attributes:)
+#deprecated("Apple SDK: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -createDirectoryAtPath:withIntermediateDirectories:attributes:error: instead.")
 pub fn[S : ToNSString] NSFileManager::create_directory_at_path(
   self : NSFileManager,
   path : S,
@@ -135154,7 +135441,8 @@ pub fn[S : ToNSString] NSFileManager::create_directory_at_path(
 ///   - handler: An object that responds to the callback messages `fileManager:willProcessPath:` and `fileManager:shouldProceedAfterError:`. You can specify `nil` for `handler`; if you do so and an error occurs, the method automatically returns `NO`.
 /// - Returns: `YES` if the link operation is successful. If the operation is not successful, but the handler method `fileManager:shouldProceedAfterError:` returns `YES`, also returns `YES`. Otherwise returns `NO`.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Not supported.
+#deprecated("Apple SDK: macOS 10.5. Not supported.")
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::link_path(
   self : NSFileManager,
   src : S,
@@ -135189,7 +135477,8 @@ pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::link_path(
 ///
 /// If `source` is a file, the method creates a file at `destination` that holds the exact contents of the original file (this includes BSD special files). If `source` is a directory, the method creates a new directory at `destination` and recursively populates it with duplicates of the files and directories contained in `source`, preserving all links. The file specified in `source` must exist, while `destination` must not exist prior to the operation.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Not supported.
+#deprecated("Apple SDK: macOS 10.5. Not supported.")
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::copy_path(
   self : NSFileManager,
   src : S,
@@ -135224,7 +135513,8 @@ pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::copy_path(
 ///
 /// If `source` is a file, the method creates a file at `destination` that holds the exact contents of the original file and then deletes the original file. If `source` is a directory, the method creates a new directory at `destination` and recursively populates it with duplicates of the files and directories contained in `source`. It then deletes the old directory and its contents. Symbolic links are not traversed, however links are preserved.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Not supported.
+#deprecated("Apple SDK: macOS 10.5. Not supported.")
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::move_path(
   self : NSFileManager,
   src : S,
@@ -135258,7 +135548,8 @@ pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::move_path(
 ///
 /// Since the removal of directory contents is so thorough and final, be careful when using this method. If you specify "`.`" or "`..`" for `path` an `NSInvalidArgumentException` exception is raised. This method does not traverse symbolic links.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Not supported.
+#deprecated("Apple SDK: macOS 10.5. Not supported.")
 pub fn[S : ToNSString] NSFileManager::remove_file_at_path(
   self : NSFileManager,
   path : S,
@@ -139065,9 +139356,10 @@ pub fn NSPointerFunctions::set_acquire_function(
 ///
 /// If you use garbage collection, read and write barrier functions must be used when pointers are from memory scanned by the collector.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Garbage collection no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nspointerfunctions/usesstrongwritebarrier
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Garbage collection no longer supported.")
 pub fn NSPointerFunctions::uses_strong_write_barrier(
   self : NSPointerFunctions,
 ) -> Bool {
@@ -139082,9 +139374,10 @@ pub fn NSPointerFunctions::uses_strong_write_barrier(
 ///
 /// If you use garbage collection, read and write barrier functions must be used when pointers are from memory scanned by the collector.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Garbage collection no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nspointerfunctions/usesstrongwritebarrier
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Garbage collection no longer supported.")
 pub fn NSPointerFunctions::set_uses_strong_write_barrier(
   self : NSPointerFunctions,
   value : Bool,
@@ -139101,9 +139394,10 @@ pub fn NSPointerFunctions::set_uses_strong_write_barrier(
 ///
 /// If you use garbage collection, read and write barrier functions must be used when pointers are from memory scanned by the collector.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Garbage collection no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nspointerfunctions/usesweakreadandwritebarriers
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Garbage collection no longer supported.")
 pub fn NSPointerFunctions::uses_weak_read_and_write_barriers(
   self : NSPointerFunctions,
 ) -> Bool {
@@ -139118,9 +139412,10 @@ pub fn NSPointerFunctions::uses_weak_read_and_write_barriers(
 ///
 /// If you use garbage collection, read and write barrier functions must be used when pointers are from memory scanned by the collector.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Garbage collection no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nspointerfunctions/usesweakreadandwritebarriers
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Garbage collection no longer supported.")
 pub fn NSPointerFunctions::set_uses_weak_read_and_write_barriers(
   self : NSPointerFunctions,
   value : Bool,
@@ -139568,7 +139863,7 @@ pub fn NSHashTable::hash_table_with_options(
 ///
 /// This method is not supported under Automatic Reference Counting (ARC).
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated on macOS 10.8; still current on the other platforms. GC no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nshashtable/hashtablewithweakobjects
 pub fn NSHashTable::hash_table_with_weak_objects() -> NSObject {
@@ -149470,9 +149765,10 @@ extern "C" fn nspropertylistserialization_dataFromPropertyList_format_errorDescr
 ///     Use ``NSPropertyListSerialization/dataWithPropertyList:format:options:error:`` instead.
 /// }
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use dataWithPropertyList:format:options:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/propertylistserialization/datafrompropertylist(_:format:errordescription:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use dataWithPropertyList:format:options:error: instead.")
 pub fn NSPropertyListSerialization::data_from_property_list(
   plist : NSObject,
   format~ : NSPropertyListFormat,
@@ -149510,9 +149806,10 @@ extern "C" fn nspropertylistserialization_propertyListFromData_mutabilityOption_
 ///     Use ``NSPropertyListSerialization/propertyListWithData:options:format:error:`` instead.
 /// }
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use propertyListWithData:options:format:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistfromdata(_:mutabilityoption:format:errordescription:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use propertyListWithData:options:format:error: instead.")
 pub fn NSPropertyListSerialization::property_list_from_data(
   data : NSData,
   mutability_option~ : @Objc2Runtime.Bitflags[NSPropertyListMutabilityOptions],
@@ -149948,9 +150245,10 @@ pub fn NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(
 ///|
 /// Initialize the archiver with empty data, ready for writing.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use -initRequiringSecureCoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nskeyedarchiver/init()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use -initRequiringSecureCoding: instead.")
 pub fn NSKeyedArchiver::init(self : NSKeyedArchiver) -> NSKeyedArchiver {
   NSKeyedArchiver::from_object(
     @Objc2Runtime.nonnull_result(
@@ -149973,9 +150271,10 @@ pub fn NSKeyedArchiver::init(self : NSKeyedArchiver) -> NSKeyedArchiver {
 ///
 /// When you finish encoding data, you must invoke ``finishEncoding`` at which point `data` is filled. The format of the receiver is `NSPropertyListBinaryFormat_v1_0`.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use -initRequiringSecureCoding: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nskeyedarchiver/init(forwritingwith:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use -initRequiringSecureCoding: instead.")
 pub fn NSKeyedArchiver::init_for_writing_with_mutable_data(
   self : NSKeyedArchiver,
   data : NSMutableData,
@@ -150002,9 +150301,10 @@ pub fn NSKeyedArchiver::init_for_writing_with_mutable_data(
 ///
 /// The format of the archive is `NSPropertyListBinaryFormat_v1_0`.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use +archivedDataWithRootObject:requiringSecureCoding:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nskeyedarchiver/archiveddata(withrootobject:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use +archivedDataWithRootObject:requiringSecureCoding:error: instead.")
 pub fn NSKeyedArchiver::archived_data_with_root_object(
   root_object : NSObject,
 ) -> NSData {
@@ -150037,9 +150337,10 @@ extern "C" fn nskeyedarchiver_archiveRootObject_toFile_(
 ///
 /// This method archives the graph formed by the root object to a data object, then atomically writes it to the given path. The format of the archive is `NSPropertyListBinaryFormat_v1_0`.
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use +archivedDataWithRootObject:requiringSecureCoding:error: and -writeToURL:options:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nskeyedarchiver/archiverootobject(_:tofile:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use +archivedDataWithRootObject:requiringSecureCoding:error: and -writeToURL:options:error: instead.")
 pub fn[S : ToNSString] NSKeyedArchiver::archive_root_object(
   root_object : NSObject,
   to_file~ : S,
@@ -150821,6 +151122,7 @@ pub fn NSKeyedArchiver::new_requiring_secure_coding(
 
 ///|
 /// `NSKeyedArchiver::alloc()` then `NSKeyedArchiver::init_for_writing_with_mutable_data`.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use -initRequiringSecureCoding: instead.")
 pub fn NSKeyedArchiver::new_for_writing_with_mutable_data(
   data : NSMutableData,
 ) -> NSKeyedArchiver {
@@ -151051,9 +151353,10 @@ pub fn NSKeyedUnarchiver::unarchived_dictionary_with_keys_of_classes(
 ///     Use ``NSKeyedUnarchiver/initForReadingFromData:error:`` instead.
 /// }
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use -initForReadingFromData:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nskeyedunarchiver/init()
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use -initForReadingFromData:error: instead.")
 pub fn NSKeyedUnarchiver::init(self : NSKeyedUnarchiver) -> NSKeyedUnarchiver {
   NSKeyedUnarchiver::from_object(
     @Objc2Runtime.nonnull_result(
@@ -151074,9 +151377,10 @@ pub fn NSKeyedUnarchiver::init(self : NSKeyedUnarchiver) -> NSKeyedUnarchiver {
 ///     Use ``NSKeyedUnarchiver/initForReadingFromData:error:`` instead.
 /// }
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use -initForReadingFromData:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nskeyedunarchiver/init(forreadingwith:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use -initForReadingFromData:error: instead.")
 pub fn NSKeyedUnarchiver::init_for_reading_with_data(
   self : NSKeyedUnarchiver,
   data : NSData,
@@ -151101,9 +151405,10 @@ pub fn NSKeyedUnarchiver::init_for_reading_with_data(
 ///     Use ``NSKeyedUnarchiver/unarchivedObjectOfClass:fromData:error:`` instead.
 /// }
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use +unarchivedObjectOfClass:fromData:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchiveobject(with:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use +unarchivedObjectOfClass:fromData:error: instead.")
 pub fn NSKeyedUnarchiver::unarchive_object_with_data(
   data : NSData,
 ) -> NSObject? {
@@ -151128,9 +151433,10 @@ pub fn NSKeyedUnarchiver::unarchive_object_with_data(
 ///     Use ``NSKeyedUnarchiver/unarchivedObjectOfClass:fromData:error:`` instead.
 /// }
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use +unarchivedObjectOfClass:fromData:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchivetoplevelobjectwithdata:error:
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use +unarchivedObjectOfClass:fromData:error: instead.")
 pub fn NSKeyedUnarchiver::unarchive_top_level_object_with_data(
   data : NSData,
 ) -> NSObject raise @Objc2Runtime.CocoaError {
@@ -151155,9 +151461,10 @@ pub fn NSKeyedUnarchiver::unarchive_top_level_object_with_data(
 ///     Use ``NSKeyedUnarchiver/unarchivedObjectOfClass:fromData:error:`` instead.
 /// }
 ///
-/// Deprecated: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use +unarchivedObjectOfClass:fromData:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchiveobject(withfile:)
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use +unarchivedObjectOfClass:fromData:error: instead.")
 pub fn[S : ToNSString] NSKeyedUnarchiver::unarchive_object_with_file(
   path : S,
 ) -> NSObject? {
@@ -151883,6 +152190,7 @@ pub fn NSKeyedUnarchiver::new_for_reading_from_data(
 
 ///|
 /// `NSKeyedUnarchiver::alloc()` then `NSKeyedUnarchiver::init_for_reading_with_data`.
+#deprecated("Apple SDK: macOS 10.14, iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0. Use -initForReadingFromData:error: instead.")
 pub fn NSKeyedUnarchiver::new_for_reading_with_data(
   data : NSData,
 ) -> NSKeyedUnarchiver {
@@ -154189,7 +154497,7 @@ pub fn NSMapTable::map_table_with_key_options(
 ///
 /// Use ``strongToStrongObjectsMapTable`` instead.
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated on macOS 10.8; still current on the other platforms. GC no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmaptable/maptablewithstrongtostrongobjects
 pub fn NSMapTable::map_table_with_strong_to_strong_objects() -> NSObject {
@@ -154212,7 +154520,7 @@ pub fn NSMapTable::map_table_with_strong_to_strong_objects() -> NSObject {
 ///
 /// `NSMapTable` objects created using this method do not support weak references under Automatic Reference Counting (ARC).
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated on macOS 10.8; still current on the other platforms. GC no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmaptable/maptablewithweaktostrongobjects
 pub fn NSMapTable::map_table_with_weak_to_strong_objects() -> NSObject {
@@ -154235,7 +154543,7 @@ pub fn NSMapTable::map_table_with_weak_to_strong_objects() -> NSObject {
 ///
 /// `NSMapTable` objects created using this method do not support weak references under Automatic Reference Counting (ARC).
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated on macOS 10.8; still current on the other platforms. GC no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmaptable/maptablewithstrongtoweakobjects
 pub fn NSMapTable::map_table_with_strong_to_weak_objects() -> NSObject {
@@ -154258,7 +154566,7 @@ pub fn NSMapTable::map_table_with_strong_to_weak_objects() -> NSObject {
 ///
 /// `NSMapTable` objects created using this method do not support weak references under Automatic Reference Counting (ARC).
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated on macOS 10.8; still current on the other platforms. GC no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmaptable/maptablewithweaktoweakobjects
 pub fn NSMapTable::map_table_with_weak_to_weak_objects() -> NSObject {
@@ -155593,9 +155901,10 @@ pub fn NSMorphology::set_definiteness(
 ///|
 /// Returns the custom pronoun behavior for the specified language.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphology/custompronounforlanguage:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn[S : ToNSString] NSMorphology::custom_pronoun_for_language(
   self : NSMorphology,
   language : S,
@@ -155616,9 +155925,10 @@ pub fn[S : ToNSString] NSMorphology::custom_pronoun_for_language(
 ///|
 /// Sets the custom pronoun behavior for the specified language.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphology/setcustompronoun:forlanguage:error:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn[S : ToNSString] NSMorphology::set_custom_pronoun(
   self : NSMorphology,
   features : NSMorphologyCustomPronoun?,
@@ -156424,9 +156734,10 @@ pub fn[S : ToNSString] NSMorphologyPronoun::new_with_pronoun(
 ///|
 /// Returns a Boolean value that indicates whether custom pronouns are supported for the specified language.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/issupportedforlanguage:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn[S : ToNSString] NSMorphologyCustomPronoun::is_supported_for_language(
   language : S,
 ) -> Bool {
@@ -156441,9 +156752,10 @@ pub fn[S : ToNSString] NSMorphologyCustomPronoun::is_supported_for_language(
 ///|
 /// Returns the list of pronoun form keys required for the specified language.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/requiredkeysforlanguage:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn[S : ToNSString] NSMorphologyCustomPronoun::required_keys_for_language(
   language : S,
 ) -> NSArrayOf[NSString] {
@@ -156465,9 +156777,10 @@ pub fn[S : ToNSString] NSMorphologyCustomPronoun::required_keys_for_language(
 ///|
 /// The subject pronoun form.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/subjectform
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::subject_form(
   self : NSMorphologyCustomPronoun,
 ) -> String? {
@@ -156481,9 +156794,10 @@ pub fn NSMorphologyCustomPronoun::subject_form(
 ///|
 /// The subject pronoun form.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/subjectform
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::set_subject_form(
   self : NSMorphologyCustomPronoun,
   value : NSString?,
@@ -156503,9 +156817,10 @@ pub fn NSMorphologyCustomPronoun::set_subject_form(
 ///|
 /// The object pronoun form.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/objectform
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::object_form(
   self : NSMorphologyCustomPronoun,
 ) -> String? {
@@ -156519,9 +156834,10 @@ pub fn NSMorphologyCustomPronoun::object_form(
 ///|
 /// The object pronoun form.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/objectform
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::set_object_form(
   self : NSMorphologyCustomPronoun,
   value : NSString?,
@@ -156541,9 +156857,10 @@ pub fn NSMorphologyCustomPronoun::set_object_form(
 ///|
 /// The possessive pronoun form.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/possessiveform
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::possessive_form(
   self : NSMorphologyCustomPronoun,
 ) -> String? {
@@ -156557,9 +156874,10 @@ pub fn NSMorphologyCustomPronoun::possessive_form(
 ///|
 /// The possessive pronoun form.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/possessiveform
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::set_possessive_form(
   self : NSMorphologyCustomPronoun,
   value : NSString?,
@@ -156579,9 +156897,10 @@ pub fn NSMorphologyCustomPronoun::set_possessive_form(
 ///|
 /// The possessive adjective form.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/possessiveadjectiveform
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::possessive_adjective_form(
   self : NSMorphologyCustomPronoun,
 ) -> String? {
@@ -156595,9 +156914,10 @@ pub fn NSMorphologyCustomPronoun::possessive_adjective_form(
 ///|
 /// The possessive adjective form.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/possessiveadjectiveform
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::set_possessive_adjective_form(
   self : NSMorphologyCustomPronoun,
   value : NSString?,
@@ -156617,9 +156937,10 @@ pub fn NSMorphologyCustomPronoun::set_possessive_adjective_form(
 ///|
 /// The reflexive pronoun form.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/reflexiveform
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::reflexive_form(
   self : NSMorphologyCustomPronoun,
 ) -> String? {
@@ -156633,9 +156954,10 @@ pub fn NSMorphologyCustomPronoun::reflexive_form(
 ///|
 /// The reflexive pronoun form.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmorphologycustompronoun/reflexiveform
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::set_reflexive_form(
   self : NSMorphologyCustomPronoun,
   value : NSString?,
@@ -156653,7 +156975,8 @@ pub fn NSMorphologyCustomPronoun::set_reflexive_form(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156662,9 +156985,10 @@ pub fn NSMorphologyCustomPronoun::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156673,9 +156997,10 @@ pub fn NSMorphologyCustomPronoun::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156684,9 +157009,10 @@ pub fn NSMorphologyCustomPronoun::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::init(
   self : NSMorphologyCustomPronoun,
 ) -> NSMorphologyCustomPronoun {
@@ -156703,9 +157029,10 @@ pub fn NSMorphologyCustomPronoun::init(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::new() -> NSMorphologyCustomPronoun {
   NSMorphologyCustomPronoun::from_object(
     @Objc2Runtime.nonnull_result(
@@ -156720,9 +157047,10 @@ pub fn NSMorphologyCustomPronoun::new() -> NSMorphologyCustomPronoun {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::alloc() -> NSMorphologyCustomPronoun {
   NSMorphologyCustomPronoun::from_object(
     @Objc2Runtime.nonnull_result(
@@ -156737,9 +157065,10 @@ pub fn NSMorphologyCustomPronoun::alloc() -> NSMorphologyCustomPronoun {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -156751,9 +157080,10 @@ pub fn NSMorphologyCustomPronoun::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::conforms_to_protocol(
   protocol : NSObject,
 ) -> Bool {
@@ -156765,9 +157095,10 @@ pub fn NSMorphologyCustomPronoun::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -156784,9 +157115,10 @@ pub fn NSMorphologyCustomPronoun::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156796,9 +157128,10 @@ pub fn NSMorphologyCustomPronoun::is_subclass_of_class(a_class : Class) -> Bool 
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156808,9 +157141,10 @@ pub fn NSMorphologyCustomPronoun::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156820,9 +157154,10 @@ pub fn NSMorphologyCustomPronoun::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156831,9 +157166,10 @@ pub fn NSMorphologyCustomPronoun::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156842,9 +157178,10 @@ pub fn NSMorphologyCustomPronoun::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156853,9 +157190,10 @@ pub fn NSMorphologyCustomPronoun::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -156869,9 +157207,10 @@ pub fn NSMorphologyCustomPronoun::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -156885,9 +157224,10 @@ pub fn NSMorphologyCustomPronoun::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156896,9 +157236,10 @@ pub fn NSMorphologyCustomPronoun::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156908,9 +157249,10 @@ pub fn NSMorphologyCustomPronoun::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -156934,9 +157276,10 @@ pub fn NSMorphologyCustomPronoun::cancel_previous_perform_requests_with_target_s
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -156948,9 +157291,10 @@ pub fn NSMorphologyCustomPronoun::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156959,9 +157303,10 @@ pub fn NSMorphologyCustomPronoun::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -156970,9 +157315,10 @@ pub fn NSMorphologyCustomPronoun::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn[S : ToNSString] NSMorphologyCustomPronoun::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -156992,9 +157338,10 @@ pub fn[S : ToNSString] NSMorphologyCustomPronoun::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn[S : ToNSString] NSMorphologyCustomPronoun::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -157007,9 +157354,10 @@ pub fn[S : ToNSString] NSMorphologyCustomPronoun::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn[S : ToNSString] NSMorphologyCustomPronoun::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -157027,9 +157375,10 @@ pub fn[S : ToNSString] NSMorphologyCustomPronoun::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -157047,9 +157396,10 @@ pub fn NSMorphologyCustomPronoun::class_fallbacks_for_keyed_archiver() -> NSArra
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0. Use NSTermOfAddress instead.")
 pub fn NSMorphologyCustomPronoun::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMorphologyCustomPronoun"),
@@ -159216,9 +159566,10 @@ pub fn NSOperation::wait_until_finished(self : NSOperation) -> Unit {
 ///
 /// Use `qualityOfService` instead.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/operation/threadpriority
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not supported.")
 pub fn NSOperation::thread_priority(self : NSOperation) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -159231,9 +159582,10 @@ pub fn NSOperation::thread_priority(self : NSOperation) -> Double {
 ///
 /// Use `qualityOfService` instead.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/operation/threadpriority
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not supported.")
 pub fn NSOperation::set_thread_priority(
   self : NSOperation,
   value : Double,
@@ -162238,9 +162590,10 @@ pub fn NSPointerArray::set_count(self : NSPointerArray, value : UInt64) -> Unit 
 ///
 /// Use the `strongObjects()` class method.
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. GC no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nspointerarray/pointerarraywithstrongobjects
+#deprecated("Apple SDK: macOS 10.8. GC no longer supported.")
 pub fn NSPointerArray::pointer_array_with_strong_objects() -> NSObject {
   NSObject::from_object(
     @Objc2Runtime.nonnull_result(
@@ -162259,9 +162612,10 @@ pub fn NSPointerArray::pointer_array_with_strong_objects() -> NSObject {
 ///
 /// Use the `weakObjects()` class method.
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. GC no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nspointerarray/pointerarraywithweakobjects
+#deprecated("Apple SDK: macOS 10.8. GC no longer supported.")
 pub fn NSPointerArray::pointer_array_with_weak_objects() -> NSObject {
   NSObject::from_object(
     @Objc2Runtime.nonnull_result(
@@ -162906,7 +163260,8 @@ pub fn NSPort::send_before_date_msgid(
 ///|
 /// Adds a given connection to the receiver in a given run loop mode.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPort::add_connection(
   self : NSPort,
   conn : NSConnection,
@@ -162928,7 +163283,8 @@ pub fn[S : ToNSString] NSPort::add_connection(
 ///|
 /// Removes a given connection from the receiver in a given run loop mode.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPort::remove_connection(
   self : NSPort,
   conn : NSConnection,
@@ -165073,9 +165429,10 @@ pub fn NSProcessInfo::globally_unique_string(self : NSProcessInfo) -> String {
 ///
 /// - Returns: Operating system identifier. In macOS, it's `NSMACHOperatingSystem`.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. -operatingSystem always returns NSMACHOperatingSystem, use -operatingSystemVersion or -isOperatingSystemAtLeastVersion: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/processinfo/operatingsystem()
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. -operatingSystem always returns NSMACHOperatingSystem, use -operatingSystemVersion or -isOperatingSystemAtLeastVersion: instead.")
 pub fn NSProcessInfo::operating_system(self : NSProcessInfo) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -165092,9 +165449,10 @@ pub fn NSProcessInfo::operating_system(self : NSProcessInfo) -> UInt64 {
 ///
 /// - Returns: Operating system name. In macOS, it's `@"NSMACHOperatingSystem"`.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. -operatingSystemName always returns NSMACHOperatingSystem, use -operatingSystemVersionString instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/processinfo/operatingsystemname()
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. -operatingSystemName always returns NSMACHOperatingSystem, use -operatingSystemVersionString instead.")
 pub fn NSProcessInfo::operating_system_name(self : NSProcessInfo) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -169597,9 +169955,10 @@ extern "C" fn nsstream_getStreamsToHost_port_inputStream_outputStream_(
 ///   - inputStream: Upon return, contains the input stream. If `nil` is passed, the stream object is not created.
 ///   - outputStream: Upon return, contains the output stream. If `nil` is passed, the stream object is not created.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use nw_connection_t in Network framework instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/stream/getstreamsto(_:port:inputstream:outputstream:)
+#deprecated("Apple SDK: macOS 10.10. Use nw_connection_t in Network framework instead.")
 pub fn NSStream::get_streams_to_host(
   host : NSHost,
   port~ : Int64,
@@ -176412,9 +176771,10 @@ pub fn NSURLCache::new_with_memory_capacity_disk_capacity_directory_url(
 ///|
 /// The designated initializer.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession (see NSURLSession.h).
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlconnection/init(request:delegate:startimmediately:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession (see NSURLSession.h).")
 pub fn NSURLConnection::init_with_request_delegate_start_immediately(
   self : NSURLConnection,
   request : NSURLRequest,
@@ -176443,9 +176803,10 @@ pub fn NSURLConnection::init_with_request_delegate_start_immediately(
 ///|
 /// Creates and returns a URL connection and begins loading the data for the URL request.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession (see NSURLSession.h).
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlconnection/init(request:delegate:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession (see NSURLSession.h).")
 pub fn NSURLConnection::init_with_request(
   self : NSURLConnection,
   request : NSURLRequest,
@@ -176472,9 +176833,10 @@ pub fn NSURLConnection::init_with_request(
 ///|
 /// Returns a URL connection that loads the data for a URL request and begins loading the data, if specified.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession (see NSURLSession.h).
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlconnection/connectionwithrequest:delegate:
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession (see NSURLSession.h).")
 pub fn NSURLConnection::connection_with_request(
   request : NSURLRequest,
   delegate? : NSObject,
@@ -176664,9 +177026,10 @@ extern "C" fn nsurlconnection_sendSynchronousRequest_returningResponse_error_(
 ///   - error: Out parameter used if an error occurs while processing the request. May be `NULL`.
 /// - Returns: The downloaded data for the URL request. Returns `nil` if a connection could not be created or if the download fails.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use [NSURLSession dataTaskWithRequest:completionHandler:] (see NSURLSession.h.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlconnection/sendsynchronousrequest(_:returning:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use [NSURLSession dataTaskWithRequest:completionHandler:] (see NSURLSession.h.")
 pub fn NSURLConnection::send_synchronous_request(
   request : NSURLRequest,
   returning_response~ : @Objc2Runtime.Out[NSURLResponse],
@@ -176712,9 +177075,10 @@ pub fn NSURLConnection::send_synchronous_request(
 ///
 ///      handler   A block which receives the results of the resource load.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use [NSURLSession dataTaskWithRequest:completionHandler:] (see NSURLSession.h.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlconnection/sendasynchronousrequest(_:queue:completionhandler:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use [NSURLSession dataTaskWithRequest:completionHandler:] (see NSURLSession.h.")
 pub fn NSURLConnection::send_asynchronous_request(
   request : NSURLRequest,
   queue~ : NSOperationQueue,
@@ -177119,9 +177483,10 @@ pub fn NSURLConnection::class_for_keyed_unarchiver() -> Class {
 ///
 ///      handler   A block which receives the results of the resource load.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use [NSURLSession dataTaskWithRequest:completionHandler:] (see NSURLSession.h.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlconnection/sendasynchronousrequest(_:queue:completionhandler:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use [NSURLSession dataTaskWithRequest:completionHandler:] (see NSURLSession.h.")
 pub async fn NSURLConnection::send_asynchronous_request_async(
   request : NSURLRequest,
   queue~ : NSOperationQueue,
@@ -177149,6 +177514,7 @@ pub async fn NSURLConnection::send_asynchronous_request_async(
 
 ///|
 /// `NSURLConnection::alloc()` then `NSURLConnection::init_with_request_delegate_start_immediately`.
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0. Use NSURLSession (see NSURLSession.h).")
 pub fn NSURLConnection::new_with_request_delegate_start_immediately(
   request : NSURLRequest,
   delegate : NSObject?,
@@ -177231,9 +177597,10 @@ pub fn NSURLConnectionDelegate::connection_will_send_request_for_authentication_
 ///|
 /// Sent to determine whether the delegate is able to respond to a protection space's form of authentication.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -connection:willSendRequestForAuthenticationChallenge: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlconnectiondelegate/connection(_:canauthenticateagainstprotectionspace:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -connection:willSendRequestForAuthenticationChallenge: instead.")
 pub fn NSURLConnectionDelegate::connection_can_authenticate_against_protection_space(
   self : NSURLConnectionDelegate,
   connection : NSURLConnection,
@@ -177252,9 +177619,10 @@ pub fn NSURLConnectionDelegate::connection_can_authenticate_against_protection_s
 ///|
 /// Sent when a connection receives an authentication challenge.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -connection:willSendRequestForAuthenticationChallenge: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlconnectiondelegate/connection(_:didreceive:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -connection:willSendRequestForAuthenticationChallenge: instead.")
 pub fn NSURLConnectionDelegate::connection_did_receive_authentication_challenge(
   self : NSURLConnectionDelegate,
   connection : NSURLConnection,
@@ -177271,9 +177639,10 @@ pub fn NSURLConnectionDelegate::connection_did_receive_authentication_challenge(
 ///|
 /// Sent when a connection cancels an authentication challenge.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -connection:willSendRequestForAuthenticationChallenge: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlconnectiondelegate/connection(_:didcancel:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -connection:willSendRequestForAuthenticationChallenge: instead.")
 pub fn NSURLConnectionDelegate::connection_did_cancel_authentication_challenge(
   self : NSURLConnectionDelegate,
   connection : NSURLConnection,
@@ -181533,7 +181902,10 @@ pub fn NSURLRequest::http_should_handle_cookies(self : NSURLRequest) -> Bool {
 ///|
 /// A Boolean value that indicates whether the request should not wait for the previous response before transmitting.
 ///
+/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurlrequest/httpshouldusepipelining
+#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.")
 pub fn NSURLRequest::http_should_use_pipelining(self : NSURLRequest) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -182654,7 +183026,10 @@ pub fn NSMutableURLRequest::set_http_should_handle_cookies(
 /// no effect if an HTTP proxy is configured, or if the HTTP request uses an unsafe request method (e.g., POST
 /// requests will not pipeline).
 ///
+/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmutableurlrequest/httpshouldusepipelining
+#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.")
 pub fn NSMutableURLRequest::http_should_use_pipelining(
   self : NSMutableURLRequest,
 ) -> Bool {
@@ -182670,6 +183045,9 @@ pub fn NSMutableURLRequest::http_should_use_pipelining(
 /// Calling this method with a `YES` value does not guarantee HTTP pipelining behavior. This method may have
 /// no effect if an HTTP proxy is configured, or if the HTTP request uses an unsafe request method (e.g., POST
 /// requests will not pipeline).
+///
+/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
+#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.")
 pub fn NSMutableURLRequest::set_http_should_use_pipelining(
   self : NSMutableURLRequest,
   value : Bool,
@@ -184296,9 +184674,10 @@ pub fn NSUserDefaults::init_with_suite_name(
 ///|
 /// Creates a user defaults object initialized with the defaults for the specified user account.
 ///
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -init instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/userdefaults/init(user:)
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -init instead.")
 pub fn[S : ToNSString] NSUserDefaults::init_with_user(
   self : NSUserDefaults,
   username : S,
@@ -184936,9 +185315,10 @@ pub fn[S : ToNSString] NSUserDefaults::remove_volatile_domain_for_name(
 ///     Track domains yourself; use ``UserDefaults/persistentDomain(forName:)`` instead.
 /// }
 ///
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not recommended.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/userdefaults/persistentdomainnames()
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not recommended.")
 pub fn NSUserDefaults::persistent_domain_names(
   self : NSUserDefaults,
 ) -> NSArray {
@@ -185419,6 +185799,7 @@ pub fn NSUserDefaults::new_with_suite_name(
 
 ///|
 /// `NSUserDefaults::alloc()` then `NSUserDefaults::init_with_user`.
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use -init instead.")
 pub fn[S : ToNSString] NSUserDefaults::new_with_user(
   username : S,
 ) -> NSUserDefaults? {
@@ -201666,9 +202047,10 @@ pub fn NSFileWrapper::symbolic_link_destination_url(
 /// - Parameter path: Pathname of the file-system node the file wrapper is to represent.
 /// - Returns: File wrapper for `node`.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -initWithURL:options:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filewrapper/init(path:)
+#deprecated("Apple SDK: macOS 10.10. Use -initWithURL:options:error: instead.")
 pub fn[S : ToNSString] NSFileWrapper::init_with_path(
   self : NSFileWrapper,
   path : S,
@@ -201696,9 +202078,10 @@ pub fn[S : ToNSString] NSFileWrapper::init_with_path(
 /// - Parameter path: Pathname the receiver is to represent.
 /// - Returns: Initialized symbolic-link file wrapper referencing `node`.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -initSymbolicLinkWithDestinationURL: and -setPreferredFileName:, if necessary, instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filewrapper/init(symboliclinkwithdestination:)
+#deprecated("Apple SDK: macOS 10.10. Use -initSymbolicLinkWithDestinationURL: and -setPreferredFileName:, if necessary, instead.")
 pub fn[S : ToNSString] NSFileWrapper::init_symbolic_link_with_destination(
   self : NSFileWrapper,
   path : S,
@@ -201725,9 +202108,10 @@ pub fn[S : ToNSString] NSFileWrapper::init_symbolic_link_with_destination(
 /// - Parameter path: File-system node with which to compare the file wrapper.
 /// - Returns: `YES` when the file wrapper needs to be updated to match `node`, `NO` otherwise.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -matchesContentsOfURL: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filewrapper/needstobeupdated(frompath:)
+#deprecated("Apple SDK: macOS 10.10. Use -matchesContentsOfURL: instead.")
 pub fn[S : ToNSString] NSFileWrapper::needs_to_be_updated_from_path(
   self : NSFileWrapper,
   path : S,
@@ -201749,9 +202133,10 @@ pub fn[S : ToNSString] NSFileWrapper::needs_to_be_updated_from_path(
 ///
 /// - Returns: `YES` if the update is carried out, `NO` if it isn't needed.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -readFromURL:options:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filewrapper/update(frompath:)
+#deprecated("Apple SDK: macOS 10.10. Use -readFromURL:options:error: instead.")
 pub fn[S : ToNSString] NSFileWrapper::update_from_path(
   self : NSFileWrapper,
   path : S,
@@ -201784,9 +202169,10 @@ extern "C" fn nsfilewrapper_writeToFile_atomically_updateFilenames_(
 ///   - updateFilenamesFlag: `YES` to update the receiver's filenames (its filename and -- for directory file wrappers -- the filenames of its sub-file wrappers) to the filenames of the corresponding nodes in the file system, after a successful write operation. `NO` to specify that the receiver's filenames not be updated.
 /// - Returns: `YES` when the write operation is successful, `NO` otherwise.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -writeToURL:options:originalContentsURL:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filewrapper/write(tofile:atomically:updatefilenames:)
+#deprecated("Apple SDK: macOS 10.10. Use -writeToURL:options:originalContentsURL:error: instead.")
 pub fn[S : ToNSString] NSFileWrapper::write_to_file(
   self : NSFileWrapper,
   path : S,
@@ -201814,9 +202200,10 @@ pub fn[S : ToNSString] NSFileWrapper::write_to_file(
 /// - Parameter path: File-system node from which to create the file wrapper to add to the directory.
 /// - Returns: Dictionary key used to store the new file wrapper in the directory's list of file wrappers.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Instantiate a new NSFileWrapper with -initWithURL:options:error:, send it -setPreferredFileName: if necessary, then use -addFileWrapper: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filewrapper/addfile(withpath:)
+#deprecated("Apple SDK: macOS 10.10. Instantiate a new NSFileWrapper with -initWithURL:options:error:, send it -setPreferredFileName: if necessary, then use -addFileWrapper: instead.")
 pub fn[S : ToNSString] NSFileWrapper::add_file_with_path(
   self : NSFileWrapper,
   path : S,
@@ -201850,9 +202237,10 @@ pub fn[S : ToNSString] NSFileWrapper::add_file_with_path(
 ///   - filename: Preferred filename for the new symbolic-link file wrapper.
 /// - Returns: Dictionary key used to store the new file wrapper in the directory's list of file wrappers.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Instantiate a new NSFileWrapper with -initWithSymbolicLinkDestinationURL:, send it -setPreferredFileName: if necessary, then use -addFileWrapper: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filewrapper/addsymboliclink(withdestination:preferredfilename:)
+#deprecated("Apple SDK: macOS 10.10. Instantiate a new NSFileWrapper with -initWithSymbolicLinkDestinationURL:, send it -setPreferredFileName: if necessary, then use -addFileWrapper: instead.")
 pub fn[S : ToNSString, S2 : ToNSString] NSFileWrapper::add_symbolic_link_with_destination(
   self : NSFileWrapper,
   path : S,
@@ -201890,9 +202278,10 @@ pub fn[S : ToNSString, S2 : ToNSString] NSFileWrapper::add_symbolic_link_with_de
 ///
 /// - Returns: Pathname the file wrapper references (the destination of the symbolic link the file wrapper represents).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -symbolicLinkDestinationURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/filewrapper/symboliclinkdestination()
+#deprecated("Apple SDK: macOS 10.10. Use -symbolicLinkDestinationURL instead.")
 pub fn NSFileWrapper::symbolic_link_destination(self : NSFileWrapper) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -202321,6 +202710,7 @@ pub fn NSFileWrapper::new_with_coder(in_coder : NSCoder) -> NSFileWrapper? {
 
 ///|
 /// `NSFileWrapper::alloc()` then `NSFileWrapper::init_with_path`.
+#deprecated("Apple SDK: macOS 10.10. Use -initWithURL:options:error: instead.")
 pub fn[S : ToNSString] NSFileWrapper::new_with_path(path : S) -> NSFileWrapper? {
   let path = path.to_nsstring()
   NSFileWrapper::init_with_path(NSFileWrapper::alloc(), path)
@@ -202330,6 +202720,7 @@ pub fn[S : ToNSString] NSFileWrapper::new_with_path(path : S) -> NSFileWrapper? 
 
 ///|
 /// `NSFileWrapper::alloc()` then `NSFileWrapper::init_symbolic_link_with_destination`.
+#deprecated("Apple SDK: macOS 10.10. Use -initSymbolicLinkWithDestinationURL: and -setPreferredFileName:, if necessary, instead.")
 pub fn[S : ToNSString] NSFileWrapper::new_symbolic_link_with_destination(
   path : S,
 ) -> NSFileWrapper {
@@ -206356,9 +206747,10 @@ pub fn NSNetService::publish_with_options(
 ///
 /// In OS X v10.4, this method calls `-resolveWithTimeout:` with a timeout value of `5`.
 ///
-/// Deprecated: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/netservice/resolve()
+#deprecated("Apple SDK: macOS 10.4, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not supported.")
 pub fn NSNetService::resolve(self : NSNetService) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -210908,9 +211300,10 @@ pub fn NSURLSession::web_socket_task_with_request(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use +[NSURLSession sessionWithConfiguration:] or other class methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsession/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use +[NSURLSession sessionWithConfiguration:] or other class methods to create instances.")
 pub fn NSURLSession::init(self : NSURLSession) -> NSURLSession {
   NSURLSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -210925,9 +211318,10 @@ pub fn NSURLSession::init(self : NSURLSession) -> NSURLSession {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use +[NSURLSession sessionWithConfiguration:] or other class methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsession/new()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use +[NSURLSession sessionWithConfiguration:] or other class methods to create instances.")
 pub fn NSURLSession::new() -> NSURLSession {
   NSURLSession::from_object(
     @Objc2Runtime.nonnull_result(
@@ -212650,9 +213044,10 @@ pub fn NSURLSessionTask::set_prefers_incremental_delivery(
 ///
 /// Don't use this initializer directly. Instead, create tasks from a ``NSURLSession``.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessiontask/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.")
 pub fn NSURLSessionTask::init(self : NSURLSessionTask) -> NSURLSessionTask {
   NSURLSessionTask::from_object(
     @Objc2Runtime.nonnull_result(
@@ -212671,9 +213066,10 @@ pub fn NSURLSessionTask::init(self : NSURLSessionTask) -> NSURLSessionTask {
 ///
 /// Don't call this method directly. Instead, create tasks from a ``NSURLSession``.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessiontask/new()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.")
 pub fn NSURLSessionTask::new() -> NSURLSessionTask {
   NSURLSessionTask::from_object(
     @Objc2Runtime.nonnull_result(
@@ -212996,9 +213392,10 @@ pub fn NSURLSessionTask::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession dataTaskWithRequest:] or other NSURLSession methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessiondatatask/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession dataTaskWithRequest:] or other NSURLSession methods to create instances.")
 pub fn NSURLSessionDataTask::init(
   self : NSURLSessionDataTask,
 ) -> NSURLSessionDataTask {
@@ -213015,9 +213412,10 @@ pub fn NSURLSessionDataTask::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession dataTaskWithRequest:] or other NSURLSession methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessiondatatask/new()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession dataTaskWithRequest:] or other NSURLSession methods to create instances.")
 pub fn NSURLSessionDataTask::new() -> NSURLSessionDataTask {
   NSURLSessionDataTask::from_object(
     @Objc2Runtime.nonnull_result(
@@ -213340,9 +213738,10 @@ pub fn NSURLSessionDataTask::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession uploadTaskWithStreamedRequest:] or other NSURLSession methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionuploadtask/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession uploadTaskWithStreamedRequest:] or other NSURLSession methods to create instances.")
 pub fn NSURLSessionUploadTask::init(
   self : NSURLSessionUploadTask,
 ) -> NSURLSessionUploadTask {
@@ -213359,9 +213758,10 @@ pub fn NSURLSessionUploadTask::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession uploadTaskWithStreamedRequest:] or other NSURLSession methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionuploadtask/new()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession uploadTaskWithStreamedRequest:] or other NSURLSession methods to create instances.")
 pub fn NSURLSessionUploadTask::new() -> NSURLSessionUploadTask {
   NSURLSessionUploadTask::from_object(
     @Objc2Runtime.nonnull_result(
@@ -213788,9 +214188,10 @@ pub fn NSURLSessionDownloadTask::cancel_by_producing_resume_data_raw(
 ///
 /// Don't use this initializer to manually create download tasks. Instead, use the factory methods on ``NSURLSession`` to add tasks to an existing URL session.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession downloadTaskWithRequest:] or other NSURLSession methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessiondownloadtask/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession downloadTaskWithRequest:] or other NSURLSession methods to create instances.")
 pub fn NSURLSessionDownloadTask::init(
   self : NSURLSessionDownloadTask,
 ) -> NSURLSessionDownloadTask {
@@ -213811,9 +214212,10 @@ pub fn NSURLSessionDownloadTask::init(
 ///
 /// Don't use this method to manually create download tasks. Instead, use the factory methods on ``NSURLSession`` to add tasks to an existing URL session.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession downloadTaskWithRequest:] or other NSURLSession methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessiondownloadtask/new()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession downloadTaskWithRequest:] or other NSURLSession methods to create instances.")
 pub fn NSURLSessionDownloadTask::new() -> NSURLSessionDownloadTask {
   NSURLSessionDownloadTask::from_object(
     @Objc2Runtime.nonnull_result(
@@ -214361,9 +214763,10 @@ pub fn NSURLSessionStreamTask::start_secure_connection(
 ///|
 /// Completes any enqueued reads and writes, and closes the secure connection.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. TLS cannot be disabled once it is enabled.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionstreamtask/stopsecureconnection()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. TLS cannot be disabled once it is enabled.")
 pub fn NSURLSessionStreamTask::stop_secure_connection(
   self : NSURLSessionStreamTask,
 ) -> Unit {
@@ -214374,9 +214777,10 @@ pub fn NSURLSessionStreamTask::stop_secure_connection(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession streamTaskWithHostName:port:] or other NSURLSession methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionstreamtask/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession streamTaskWithHostName:port:] or other NSURLSession methods to create instances.")
 pub fn NSURLSessionStreamTask::init(
   self : NSURLSessionStreamTask,
 ) -> NSURLSessionStreamTask {
@@ -214393,9 +214797,10 @@ pub fn NSURLSessionStreamTask::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession streamTaskWithHostName:port:] or other NSURLSession methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionstreamtask/new()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use -[NSURLSession streamTaskWithHostName:port:] or other NSURLSession methods to create instances.")
 pub fn NSURLSessionStreamTask::new() -> NSURLSessionStreamTask {
   NSURLSessionStreamTask::from_object(
     @Objc2Runtime.nonnull_result(
@@ -216449,7 +216854,10 @@ pub fn NSURLSessionConfiguration::set_connection_proxy_dictionary(
 ///
 /// The default value is `NO`.
 ///
+/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionconfiguration/httpshouldusepipelining
+#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.")
 pub fn NSURLSessionConfiguration::http_should_use_pipelining(
   self : NSURLSessionConfiguration,
 ) -> Bool {
@@ -216463,6 +216871,9 @@ pub fn NSURLSessionConfiguration::http_should_use_pipelining(
 /// A Boolean value that determines whether the session should use HTTP pipelining.
 ///
 /// The default value is `NO`.
+///
+/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.
+#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Only supported in the classic loader, please adopt HTTP/2 and HTTP/3 instead.")
 pub fn NSURLSessionConfiguration::set_http_should_use_pipelining(
   self : NSURLSessionConfiguration,
   value : Bool,
@@ -216773,7 +217184,10 @@ pub fn NSURLSessionConfiguration::set_url_cache(
 /// A Boolean value that indicates whether TCP connections should be kept open when the app
 /// moves to the background.
 ///
+/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Not supported.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionconfiguration/shoulduseextendedbackgroundidlemode
+#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Not supported.")
 pub fn NSURLSessionConfiguration::should_use_extended_background_idle_mode(
   self : NSURLSessionConfiguration,
 ) -> Bool {
@@ -216787,7 +217201,10 @@ pub fn NSURLSessionConfiguration::should_use_extended_background_idle_mode(
 /// A Boolean value that indicates whether TCP connections should be kept open when the app
 /// moves to the background.
 ///
+/// Deprecated (SDK): macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Not supported.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionconfiguration/shoulduseextendedbackgroundidlemode
+#deprecated("Apple SDK: macOS 15.4, iOS 18.4, tvOS 18.4, watchOS 11.4, visionOS 2.4. Not supported.")
 pub fn NSURLSessionConfiguration::set_should_use_extended_background_idle_mode(
   self : NSURLSessionConfiguration,
   value : Bool,
@@ -216932,9 +217349,10 @@ pub fn NSURLSessionConfiguration::set_enables_early_data(
 ///     Use ``NSURLSessionConfiguration/defaultSessionConfiguration`` or other class methods to create instances.
 /// }
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use NSURLSessionConfiguration.defaultSessionConfiguration or other class methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionconfiguration/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use NSURLSessionConfiguration.defaultSessionConfiguration or other class methods to create instances.")
 pub fn NSURLSessionConfiguration::init(
   self : NSURLSessionConfiguration,
 ) -> NSURLSessionConfiguration {
@@ -216951,9 +217369,10 @@ pub fn NSURLSessionConfiguration::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use NSURLSessionConfiguration.defaultSessionConfiguration or other class methods to create instances.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionconfiguration/new()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Please use NSURLSessionConfiguration.defaultSessionConfiguration or other class methods to create instances.")
 pub fn NSURLSessionConfiguration::new() -> NSURLSessionConfiguration {
   NSURLSessionConfiguration::from_object(
     @Objc2Runtime.nonnull_result(
@@ -216977,9 +217396,10 @@ pub fn NSURLSessionConfiguration::new() -> NSURLSessionConfiguration {
 /// - Parameter identifier: The unique identifier for the configuration object. This parameter must not be `nil` or an empty string.
 /// - Returns: A URL session configuration object that causes upload and download tasks to be performed by the system in a separate process.
 ///
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessionconfiguration/backgroundsessionconfiguration(_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0.")
 pub fn[S : ToNSString] NSURLSessionConfiguration::background_session_configuration(
   identifier : S,
 ) -> NSURLSessionConfiguration {
@@ -220117,9 +220537,10 @@ pub fn NSURLSessionTaskTransactionMetrics::domain_resolution_protocol(
 ///
 /// You should never need to create your own ``NSURLSessionTaskTransactionMetrics`` instances. The ``NSURLSession`` creates task transaction metrics as part of the ``NSURLSessionTaskMetrics`` instance that it delivers to the ``NSURLSessionTaskDelegate`` delegate.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessiontasktransactionmetrics/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.")
 pub fn NSURLSessionTaskTransactionMetrics::init(
   self : NSURLSessionTaskTransactionMetrics,
 ) -> NSURLSessionTaskTransactionMetrics {
@@ -220140,9 +220561,10 @@ pub fn NSURLSessionTaskTransactionMetrics::init(
 ///
 /// You should never need to create your own ``NSURLSessionTaskTransactionMetrics`` instances. The ``NSURLSession`` creates task transaction metrics as part of the ``NSURLSessionTaskMetrics`` instance that it delivers to the ``NSURLSessionTaskDelegate`` delegate.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessiontasktransactionmetrics/new()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.")
 pub fn NSURLSessionTaskTransactionMetrics::new() -> NSURLSessionTaskTransactionMetrics {
   NSURLSessionTaskTransactionMetrics::from_object(
     @Objc2Runtime.nonnull_result(
@@ -220535,9 +220957,10 @@ pub fn NSURLSessionTaskMetrics::redirect_count(
 ///
 /// You should never need to create your own ``NSURLSessionTaskMetrics`` instances. If you are interested in task metrics, implement the ``NSURLSessionTaskDelegate`` method `URLSession:task:didFinishCollectingMetrics:`. The ``NSURLSession`` will collect task metrics for you and deliver them to this method.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessiontaskmetrics/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.")
 pub fn NSURLSessionTaskMetrics::init(
   self : NSURLSessionTaskMetrics,
 ) -> NSURLSessionTaskMetrics {
@@ -220558,9 +220981,10 @@ pub fn NSURLSessionTaskMetrics::init(
 ///
 /// You should never need to create your own ``NSURLSessionTaskMetrics`` instances.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/urlsessiontaskmetrics/new()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Not supported.")
 pub fn NSURLSessionTaskMetrics::new() -> NSURLSessionTaskMetrics {
   NSURLSessionTaskMetrics::from_object(
     @Objc2Runtime.nonnull_result(
@@ -220916,9 +221340,10 @@ pub fn[S : ToNSString] NSUserActivity::init_with_activity_type(
 ///|
 /// Initializes and returns a newly created NSUserActivity with the first activity type from the @c NSUserActivityTypes key in the application’s @c Info.plist.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Use initWithActivityType: with a specific activity type string.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsuseractivity/init()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Use initWithActivityType: with a specific activity type string.")
 pub fn NSUserActivity::init(self : NSUserActivity) -> NSUserActivity {
   NSUserActivity::from_object(
     @Objc2Runtime.nonnull_result(
@@ -224109,9 +224534,10 @@ pub fn[S : ToNSString] NSAppleScript::new_with_source(
 ///
 /// Raises an `NSInvalidArgumentException` if `mdata` is `nil`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsarchiver/init(forwritingwith:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::init_for_writing_with_mutable_data(
   self : NSArchiver,
   mdata : NSMutableData,
@@ -224134,9 +224560,10 @@ pub fn NSArchiver::init_for_writing_with_mutable_data(
 ///
 /// The returned data object is the same one specified as the argument to ``NSArchiver/init(forWritingWith:)``. It contains whatever data has been encoded thus far by invocations of the various encoding methods. It is safest not to invoke this method until after ``NSArchiver/encodeRootObject(_:)`` has returned. In other words, although it is possible for a class to invoke this method from within its ``NSCoding/encode(with:)`` method, that method must not alter the data.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsarchiver/archiverdata
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::archiver_data(self : NSArchiver) -> NSMutableData {
   NSMutableData::from_object(
     @Objc2Runtime.nonnull_result(
@@ -224159,9 +224586,10 @@ pub fn NSArchiver::archiver_data(self : NSArchiver) -> NSMutableData {
 ///
 /// - Parameter rootObject: The root object of the object graph to archive.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsarchiver/encoderootobject(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::encode_root_object(
   self : NSArchiver,
   root_object : NSObject,
@@ -224182,9 +224610,10 @@ pub fn NSArchiver::encode_root_object(
 ///
 /// - Parameter object: The object to archive.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsarchiver/encodeconditionalobject(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::encode_conditional_object(
   self : NSArchiver,
   object : NSObject?,
@@ -224209,9 +224638,10 @@ pub fn NSArchiver::encode_conditional_object(
 /// - Parameter rootObject: The root object of the object graph to archive.
 /// - Returns: A data object containing the encoded form of the object graph whose root object is `rootObject`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsarchiver/archiveddata(withrootobject:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::archived_data_with_root_object(
   root_object : NSObject,
 ) -> NSData {
@@ -224247,9 +224677,10 @@ extern "C" fn nsarchiver_archiveRootObject_toFile_(
 ///   - path: The location of the file into which to write the archive.
 /// - Returns: `YES` if the archive was written successfully, otherwise `NO`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsarchiver/archiverootobject(_:tofile:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn[S : ToNSString] NSArchiver::archive_root_object(
   root_object : NSObject,
   to_file~ : S,
@@ -224271,9 +224702,10 @@ pub fn[S : ToNSString] NSArchiver::archive_root_object(
 ///   - trueName: The real name of a class in the object graph being archived.
 ///   - inArchiveName: The name of the class to use in the archive in place of `trueName`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsarchiver/encodeclassname(_:intoclassname:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn[S : ToNSString, S2 : ToNSString] NSArchiver::encode_class_name(
   self : NSArchiver,
   true_name : S,
@@ -224296,9 +224728,10 @@ pub fn[S : ToNSString, S2 : ToNSString] NSArchiver::encode_class_name(
 /// - Parameter trueName: The real name of an encoded class.
 /// - Returns: The name of the class used to archive instances of the class `trueName`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsarchiver/classnameencoded(fortrueclassname:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn[S : ToNSString] NSArchiver::class_name_encoded_for_true_class_name(
   self : NSArchiver,
   true_name : S,
@@ -224325,9 +224758,10 @@ pub fn[S : ToNSString] NSArchiver::class_name_encoded_for_true_class_name(
 ///   - object: An object in the object graph being archived.
 ///   - newObject: The object with which to replace `object` in the archive.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsarchiver/replace(_:with:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::replace_object(
   self : NSArchiver,
   object : NSObject,
@@ -224343,9 +224777,10 @@ pub fn NSArchiver::replace_object(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224354,9 +224789,10 @@ pub fn NSArchiver::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224365,9 +224801,10 @@ pub fn NSArchiver::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::init(self : NSArchiver) -> NSArchiver {
   NSArchiver::from_object(
     @Objc2Runtime.nonnull_result(
@@ -224382,9 +224819,10 @@ pub fn NSArchiver::init(self : NSArchiver) -> NSArchiver {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::new() -> NSArchiver {
   NSArchiver::from_object(
     @Objc2Runtime.nonnull_result(
@@ -224399,9 +224837,10 @@ pub fn NSArchiver::new() -> NSArchiver {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::alloc() -> NSArchiver {
   NSArchiver::from_object(
     @Objc2Runtime.nonnull_result(
@@ -224416,9 +224855,10 @@ pub fn NSArchiver::alloc() -> NSArchiver {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224428,9 +224868,10 @@ pub fn NSArchiver::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::conforms_to_protocol(protocol : NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224440,9 +224881,10 @@ pub fn NSArchiver::conforms_to_protocol(protocol : NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -224459,9 +224901,10 @@ pub fn NSArchiver::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224471,9 +224914,10 @@ pub fn NSArchiver::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224483,9 +224927,10 @@ pub fn NSArchiver::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224495,9 +224940,10 @@ pub fn NSArchiver::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224506,9 +224952,10 @@ pub fn NSArchiver::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224517,9 +224964,10 @@ pub fn NSArchiver::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224528,9 +224976,10 @@ pub fn NSArchiver::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -224544,9 +224993,10 @@ pub fn NSArchiver::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -224560,9 +225010,10 @@ pub fn NSArchiver::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224571,9 +225022,10 @@ pub fn NSArchiver::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224583,9 +225035,10 @@ pub fn NSArchiver::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -224609,9 +225062,10 @@ pub fn NSArchiver::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -224623,9 +225077,10 @@ pub fn NSArchiver::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224634,9 +225089,10 @@ pub fn NSArchiver::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224645,9 +225101,10 @@ pub fn NSArchiver::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn[S : ToNSString] NSArchiver::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -224667,9 +225124,10 @@ pub fn[S : ToNSString] NSArchiver::key_paths_for_values_affecting_value_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn[S : ToNSString] NSArchiver::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -224682,9 +225140,10 @@ pub fn[S : ToNSString] NSArchiver::automatically_notifies_observers_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn[S : ToNSString] NSArchiver::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -224702,9 +225161,10 @@ pub fn[S : ToNSString] NSArchiver::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString] {
   let objc2_untyped : NSArray = NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -224720,9 +225180,10 @@ pub fn NSArchiver::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString] {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedArchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSArchiver"),
@@ -224734,6 +225195,7 @@ pub fn NSArchiver::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `NSArchiver::alloc()` then `NSArchiver::init_for_writing_with_mutable_data`.
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedArchiver instead.")
 pub fn NSArchiver::new_for_writing_with_mutable_data(
   mdata : NSMutableData,
 ) -> NSArchiver {
@@ -224750,9 +225212,10 @@ pub fn NSArchiver::new_for_writing_with_mutable_data(
 /// - Parameter data: The archive data.
 /// - Returns: An `NSUnarchiver` object initialized to read an archive from `data`. Returns `nil` if `data` is not a valid archive.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsunarchiver/init(forreadingwith:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::init_for_reading_with_data(
   self : NSUnarchiver,
   data : NSData,
@@ -224774,9 +225237,10 @@ pub fn NSUnarchiver::init_for_reading_with_data(
 ///
 /// You can invoke this after invoking `decodeObject` to discover whether the archive contains extra data following the encoded object graph. If it does, you can either ignore this anomaly or consider it an error.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsunarchiver/isatend
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::is_at_end(self : NSUnarchiver) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -224789,9 +225253,10 @@ pub fn NSUnarchiver::is_at_end(self : NSUnarchiver) -> Bool {
 ///
 /// This information is available as soon as the receiver has been initialized.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsunarchiver/systemversion-swift.property
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::system_version(self : NSUnarchiver) -> UInt32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -224807,9 +225272,10 @@ pub fn NSUnarchiver::system_version(self : NSUnarchiver) -> UInt32 {
 /// - Parameter data: An `NSData` object that contains an archive created using `NSArchiver`.
 /// - Returns: The object, or object graph, that was archived in `data`. Returns `nil` if `data` cannot be unarchived.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsunarchiver/unarchiveobject(with:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::unarchive_object_with_data(data : NSData) -> NSObject? {
   match
     @Objc2Runtime.msg_send_id_id_class(
@@ -224831,9 +225297,10 @@ pub fn NSUnarchiver::unarchive_object_with_data(data : NSData) -> NSObject? {
 /// - Parameter path: The path to a file that contains an archive created using ``NSArchiver``.
 /// - Returns: The object, or object graph, that was archived in the file at `path`. Returns `nil` if the file at `path` cannot be unarchived.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsunarchiver/unarchiveobject(withfile:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn[S : ToNSString] NSUnarchiver::unarchive_object_with_file(
   path : S,
 ) -> NSObject? {
@@ -224861,9 +225328,10 @@ pub fn[S : ToNSString] NSUnarchiver::unarchive_object_with_file(
 ///   - inArchiveName: The ostensible name of a class in an archive.
 ///   - trueName: The name of the class to use when instantiating objects whose ostensible class, according to the archived data, is `inArchiveName`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsunarchiver/decodeclassname(_:asclassname:)-swift.type.method
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn[S : ToNSString, S2 : ToNSString] NSUnarchiver::decode_class_name_as_class_name_cls(
   in_archive_name : S,
   true_name : S2,
@@ -224889,9 +225357,10 @@ pub fn[S : ToNSString, S2 : ToNSString] NSUnarchiver::decode_class_name_as_class
 ///   - inArchiveName: The ostensible name of a class in an archive.
 ///   - trueName: The name of the class to use when instantiating objects whose ostensible class, according to the archived data, is `inArchiveName`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsunarchiver/decodeclassname(_:asclassname:)-swift.method
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn[S : ToNSString, S2 : ToNSString] NSUnarchiver::decode_class_name(
   self : NSUnarchiver,
   in_archive_name : S,
@@ -224918,9 +225387,10 @@ pub fn[S : ToNSString, S2 : ToNSString] NSUnarchiver::decode_class_name(
 /// - Parameter inArchiveName: The name of a class.
 /// - Returns: The name of the class used when instantiating objects whose ostensible class, according to the archived data, is `inArchiveName`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsunarchiver/classnamedecoded(forarchiveclassname:)-swift.type.method
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn[S : ToNSString] NSUnarchiver::class_name_decoded_for_archive_class_name_cls(
   in_archive_name : S,
 ) -> String {
@@ -224948,9 +225418,10 @@ pub fn[S : ToNSString] NSUnarchiver::class_name_decoded_for_archive_class_name_c
 /// - Parameter inArchiveName: The name of a class.
 /// - Returns: The name of the class used when instantiating objects whose ostensible class, according to the archived data, is `inArchiveName`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsunarchiver/classnamedecoded(forarchiveclassname:)-swift.method
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn[S : ToNSString] NSUnarchiver::class_name_decoded_for_archive_class_name(
   self : NSUnarchiver,
   in_archive_name : S,
@@ -224980,9 +225451,10 @@ pub fn[S : ToNSString] NSUnarchiver::class_name_decoded_for_archive_class_name(
 ///   - object: The archived object to replace.
 ///   - newObject: The object with which to replace `object`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsunarchiver/replace(_:with:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::replace_object(
   self : NSUnarchiver,
   object : NSObject,
@@ -224998,9 +225470,10 @@ pub fn NSUnarchiver::replace_object(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225009,9 +225482,10 @@ pub fn NSUnarchiver::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225020,9 +225494,10 @@ pub fn NSUnarchiver::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::init(self : NSUnarchiver) -> NSUnarchiver {
   NSUnarchiver::from_object(
     @Objc2Runtime.nonnull_result(
@@ -225037,9 +225512,10 @@ pub fn NSUnarchiver::init(self : NSUnarchiver) -> NSUnarchiver {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::new() -> NSUnarchiver {
   NSUnarchiver::from_object(
     @Objc2Runtime.nonnull_result(
@@ -225054,9 +225530,10 @@ pub fn NSUnarchiver::new() -> NSUnarchiver {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::alloc() -> NSUnarchiver {
   NSUnarchiver::from_object(
     @Objc2Runtime.nonnull_result(
@@ -225071,9 +225548,10 @@ pub fn NSUnarchiver::alloc() -> NSUnarchiver {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225083,9 +225561,10 @@ pub fn NSUnarchiver::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::conforms_to_protocol(protocol : NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225095,9 +225574,10 @@ pub fn NSUnarchiver::conforms_to_protocol(protocol : NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -225114,9 +225594,10 @@ pub fn NSUnarchiver::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225126,9 +225607,10 @@ pub fn NSUnarchiver::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225138,9 +225620,10 @@ pub fn NSUnarchiver::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225150,9 +225633,10 @@ pub fn NSUnarchiver::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225161,9 +225645,10 @@ pub fn NSUnarchiver::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225172,9 +225657,10 @@ pub fn NSUnarchiver::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225183,9 +225669,10 @@ pub fn NSUnarchiver::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -225199,9 +225686,10 @@ pub fn NSUnarchiver::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -225215,9 +225703,10 @@ pub fn NSUnarchiver::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225226,9 +225715,10 @@ pub fn NSUnarchiver::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225238,9 +225728,10 @@ pub fn NSUnarchiver::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -225264,9 +225755,10 @@ pub fn NSUnarchiver::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -225278,9 +225770,10 @@ pub fn NSUnarchiver::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225289,9 +225782,10 @@ pub fn NSUnarchiver::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225300,9 +225794,10 @@ pub fn NSUnarchiver::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn[S : ToNSString] NSUnarchiver::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -225322,9 +225817,10 @@ pub fn[S : ToNSString] NSUnarchiver::key_paths_for_values_affecting_value_for_ke
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn[S : ToNSString] NSUnarchiver::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -225337,9 +225833,10 @@ pub fn[S : ToNSString] NSUnarchiver::automatically_notifies_observers_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn[S : ToNSString] NSUnarchiver::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -225357,9 +225854,10 @@ pub fn[S : ToNSString] NSUnarchiver::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString] {
   let objc2_untyped : NSArray = NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -225375,9 +225873,10 @@ pub fn NSUnarchiver::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSKeyedUnarchiver instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUnarchiver"),
@@ -225389,6 +225888,7 @@ pub fn NSUnarchiver::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `NSUnarchiver::alloc()` then `NSUnarchiver::init_for_reading_with_data`.
+#deprecated("Apple SDK: macOS 10.13. Use NSKeyedUnarchiver instead.")
 pub fn NSUnarchiver::new_for_reading_with_data(data : NSData) -> NSUnarchiver? {
   NSUnarchiver::init_for_reading_with_data(NSUnarchiver::alloc(), data)
 }
@@ -225980,9 +226480,10 @@ pub fn[S : ToNSString] NSBackgroundActivityScheduler::new_with_identifier(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/calendardate
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar instead.")
 pub fn NSCalendarDate::calendar_date() -> NSObject {
   NSObject::from_object(
     @Objc2Runtime.nonnull_result(
@@ -225997,9 +226498,10 @@ pub fn NSCalendarDate::calendar_date() -> NSObject {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/datewithstring:calendarformat:locale:
+#deprecated("Apple SDK: macOS 10.10. Use NSDateFormatter instead.")
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::date_with_string_calendar_format_locale(
   description : S,
   format : S2,
@@ -226027,9 +226529,10 @@ pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::date_with_string_calenda
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/datewithstring:calendarformat:
+#deprecated("Apple SDK: macOS 10.10. Use NSDateFormatter instead.")
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::date_with_string_calendar_format(
   description : S,
   format : S2,
@@ -226062,9 +226565,10 @@ extern "C" fn nscalendardate_dateWithYear_month_day_hour_minute_second_timeZone_
 ) -> NullableObject = "objc2_NSCalendarDate_dateWithYear_month_day_hour_minute_second_timeZone_"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/datewithyear:month:day:hour:minute:second:timezone:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents instead.")
 pub fn NSCalendarDate::date_with_year(
   year : Int64,
   month~ : UInt64,
@@ -226109,9 +226613,10 @@ extern "C" fn nscalendardate_dateByAddingYears_months_days_hours_minutes_seconds
 ) -> NullableObject = "objc2_NSCalendarDate_dateByAddingYears_months_days_hours_minutes_seconds_"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/datebyaddingyears:months:days:hours:minutes:seconds:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar instead.")
 pub fn NSCalendarDate::date_by_adding_years(
   self : NSCalendarDate,
   year : Int64,
@@ -226143,9 +226648,10 @@ pub fn NSCalendarDate::date_by_adding_years(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/dayofcommonera
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::day_of_common_era(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226154,9 +226660,10 @@ pub fn NSCalendarDate::day_of_common_era(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/dayofmonth
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::day_of_month(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226165,9 +226672,10 @@ pub fn NSCalendarDate::day_of_month(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/dayofweek
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::day_of_week(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226176,9 +226684,10 @@ pub fn NSCalendarDate::day_of_week(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/dayofyear
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::day_of_year(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226187,9 +226696,10 @@ pub fn NSCalendarDate::day_of_year(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/hourofday
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::hour_of_day(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226198,9 +226708,10 @@ pub fn NSCalendarDate::hour_of_day(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/minuteofhour
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::minute_of_hour(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226209,9 +226720,10 @@ pub fn NSCalendarDate::minute_of_hour(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/monthofyear
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::month_of_year(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226220,9 +226732,10 @@ pub fn NSCalendarDate::month_of_year(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/secondofminute
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::second_of_minute(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226231,9 +226744,10 @@ pub fn NSCalendarDate::second_of_minute(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/yearofcommonera
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::year_of_common_era(self : NSCalendarDate) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -226242,9 +226756,10 @@ pub fn NSCalendarDate::year_of_common_era(self : NSCalendarDate) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/calendarformat
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::calendar_format(self : NSCalendarDate) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -226255,9 +226770,10 @@ pub fn NSCalendarDate::calendar_format(self : NSCalendarDate) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/descriptionwithcalendarformat:locale:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn[S : ToNSString] NSCalendarDate::description_with_calendar_format_locale(
   self : NSCalendarDate,
   format : S,
@@ -226286,9 +226802,10 @@ pub fn[S : ToNSString] NSCalendarDate::description_with_calendar_format_locale(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/descriptionwithcalendarformat:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn[S : ToNSString] NSCalendarDate::description_with_calendar_format(
   self : NSCalendarDate,
   format : S,
@@ -226310,9 +226827,10 @@ pub fn[S : ToNSString] NSCalendarDate::description_with_calendar_format(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/descriptionwithlocale:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::description_with_locale(
   self : NSCalendarDate,
   locale : NSObject?,
@@ -226338,9 +226856,10 @@ pub fn NSCalendarDate::description_with_locale(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/timezone
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::time_zone(self : NSCalendarDate) -> NSTimeZone {
   NSTimeZone::from_object(
     @Objc2Runtime.nonnull_result(
@@ -226355,9 +226874,10 @@ pub fn NSCalendarDate::time_zone(self : NSCalendarDate) -> NSTimeZone {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/initwithstring:calendarformat:locale:
+#deprecated("Apple SDK: macOS 10.10. Use NSDateFormatter instead.")
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::init_with_string_calendar_format_locale(
   self : NSCalendarDate,
   description : S,
@@ -226386,9 +226906,10 @@ pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::init_with_string_calenda
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/initwithstring:calendarformat:
+#deprecated("Apple SDK: macOS 10.10. Use NSDateFormatter instead.")
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::init_with_string_calendar_format(
   self : NSCalendarDate,
   description : S,
@@ -226410,9 +226931,10 @@ pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::init_with_string_calenda
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/initwithstring:
+#deprecated("Apple SDK: macOS 10.10. Use NSDateFormatter instead.")
 pub fn[S : ToNSString] NSCalendarDate::init_with_string(
   self : NSCalendarDate,
   description : S,
@@ -226444,9 +226966,10 @@ extern "C" fn nscalendardate_initWithYear_month_day_hour_minute_second_timeZone_
 ) -> NullableObject = "objc2_NSCalendarDate_initWithYear_month_day_hour_minute_second_timeZone_"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/initwithyear:month:day:hour:minute:second:timezone:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents instead.")
 pub fn NSCalendarDate::init_with_year(
   self : NSCalendarDate,
   year : Int64,
@@ -226481,9 +227004,10 @@ pub fn NSCalendarDate::init_with_year(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/setcalendarformat:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::set_calendar_format(
   self : NSCalendarDate,
   format : NSString?,
@@ -226501,9 +227025,10 @@ pub fn NSCalendarDate::set_calendar_format(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/settimezone:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::set_time_zone(
   self : NSCalendarDate,
   a_time_zone : NSTimeZone?,
@@ -226534,9 +227059,10 @@ extern "C" fn nscalendardate_years_months_days_hours_minutes_seconds_sinceDate_(
 ) -> Unit = "objc2_NSCalendarDate_years_months_days_hours_minutes_seconds_sinceDate_"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/years:months:days:hours:minutes:seconds:sincedate:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::years(
   self : NSCalendarDate,
   yp : Ref[Int64],
@@ -226578,9 +227104,10 @@ pub fn NSCalendarDate::years(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/distantfuture
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::distant_future() -> NSCalendarDate {
   NSCalendarDate::from_object(
     @Objc2Runtime.nonnull_result(
@@ -226595,9 +227122,10 @@ pub fn NSCalendarDate::distant_future() -> NSCalendarDate {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscalendardate/distantpast
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::distant_past() -> NSCalendarDate {
   NSCalendarDate::from_object(
     @Objc2Runtime.nonnull_result(
@@ -226612,7 +227140,8 @@ pub fn NSCalendarDate::distant_past() -> NSCalendarDate {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -226621,9 +227150,10 @@ pub fn NSCalendarDate::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/init()
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::init(self : NSCalendarDate) -> NSCalendarDate {
   NSCalendarDate::from_object(
     @Objc2Runtime.nonnull_result(
@@ -226638,9 +227168,10 @@ pub fn NSCalendarDate::init(self : NSCalendarDate) -> NSCalendarDate {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/init(timeintervalsincereferencedate:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::init_with_time_interval_since_reference_date(
   self : NSCalendarDate,
   ti : Double,
@@ -226659,9 +227190,10 @@ pub fn NSCalendarDate::init_with_time_interval_since_reference_date(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/init(coder:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::init_with_coder(
   self : NSCalendarDate,
   coder : NSCoder,
@@ -226679,9 +227211,10 @@ pub fn NSCalendarDate::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/timeintervalsincereferencedate-swift.property
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::time_interval_since_reference_date() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -226690,9 +227223,10 @@ pub fn NSCalendarDate::time_interval_since_reference_date() -> Double {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/date
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::date() -> NSCalendarDate {
   NSCalendarDate::from_object(
     @Objc2Runtime.nonnull_result(
@@ -226707,9 +227241,10 @@ pub fn NSCalendarDate::date() -> NSCalendarDate {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/datewithtimeintervalsincenow:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::date_with_time_interval_since_now(
   secs : Double,
 ) -> NSCalendarDate {
@@ -226727,9 +227262,10 @@ pub fn NSCalendarDate::date_with_time_interval_since_now(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/datewithtimeintervalsincereferencedate:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::date_with_time_interval_since_reference_date(
   ti : Double,
 ) -> NSCalendarDate {
@@ -226747,9 +227283,10 @@ pub fn NSCalendarDate::date_with_time_interval_since_reference_date(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/datewithtimeintervalsince1970:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::date_with_time_interval_since1970(
   secs : Double,
 ) -> NSCalendarDate {
@@ -226774,9 +227311,10 @@ extern "C" fn nscalendardate_dateWithTimeInterval_sinceDate_(
 ) -> NullableObject = "objc2_NSCalendarDate_dateWithTimeInterval_sinceDate_"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/datewithtimeinterval:sincedate:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::date_with_time_interval(
   secs_to_be_added : Double,
   since_date~ : NSDate,
@@ -226794,9 +227332,10 @@ pub fn NSCalendarDate::date_with_time_interval(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/now
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::now() -> NSDate {
   NSDate::from_object(
     @Objc2Runtime.nonnull_result(
@@ -226811,9 +227350,10 @@ pub fn NSCalendarDate::now() -> NSDate {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/init(timeintervalsincenow:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::init_with_time_interval_since_now(
   self : NSCalendarDate,
   secs : Double,
@@ -226832,9 +227372,10 @@ pub fn NSCalendarDate::init_with_time_interval_since_now(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/init(timeintervalsince1970:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::init_with_time_interval_since1970(
   self : NSCalendarDate,
   secs : Double,
@@ -226861,9 +227402,10 @@ extern "C" fn nscalendardate_initWithTimeInterval_sinceDate_(
 ) -> NullableObject = "objc2_NSCalendarDate_initWithTimeInterval_sinceDate_"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/init(timeinterval:since:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::init_with_time_interval(
   self : NSCalendarDate,
   secs_to_be_added : Double,
@@ -226883,9 +227425,10 @@ pub fn NSCalendarDate::init_with_time_interval(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/date(withnaturallanguagestring:locale:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn[S : ToNSString] NSCalendarDate::date_with_natural_language_string_locale(
   string : S,
   locale? : NSObject,
@@ -226910,9 +227453,10 @@ pub fn[S : ToNSString] NSCalendarDate::date_with_natural_language_string_locale(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/date(withnaturallanguagestring:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn[S : ToNSString] NSCalendarDate::date_with_natural_language_string(
   string : S,
 ) -> NSObject? {
@@ -226930,9 +227474,10 @@ pub fn[S : ToNSString] NSCalendarDate::date_with_natural_language_string(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/date(with:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn[S : ToNSString] NSCalendarDate::date_with_string(
   a_string : S,
 ) -> NSObject {
@@ -226951,9 +227496,10 @@ pub fn[S : ToNSString] NSCalendarDate::date_with_string(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -226962,9 +227508,10 @@ pub fn NSCalendarDate::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -226973,9 +227520,10 @@ pub fn NSCalendarDate::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::new() -> NSCalendarDate {
   NSCalendarDate::from_object(
     @Objc2Runtime.nonnull_result(
@@ -226990,9 +227538,10 @@ pub fn NSCalendarDate::new() -> NSCalendarDate {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::alloc() -> NSCalendarDate {
   NSCalendarDate::from_object(
     @Objc2Runtime.nonnull_result(
@@ -227007,9 +227556,10 @@ pub fn NSCalendarDate::alloc() -> NSCalendarDate {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227019,9 +227569,10 @@ pub fn NSCalendarDate::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::conforms_to_protocol(protocol : NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227031,9 +227582,10 @@ pub fn NSCalendarDate::conforms_to_protocol(protocol : NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -227050,9 +227602,10 @@ pub fn NSCalendarDate::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227062,9 +227615,10 @@ pub fn NSCalendarDate::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227074,9 +227628,10 @@ pub fn NSCalendarDate::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227086,9 +227641,10 @@ pub fn NSCalendarDate::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227097,9 +227653,10 @@ pub fn NSCalendarDate::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227108,9 +227665,10 @@ pub fn NSCalendarDate::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227119,9 +227677,10 @@ pub fn NSCalendarDate::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdate/description
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -227135,9 +227694,10 @@ pub fn NSCalendarDate::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -227151,9 +227711,10 @@ pub fn NSCalendarDate::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227162,9 +227723,10 @@ pub fn NSCalendarDate::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227174,9 +227736,10 @@ pub fn NSCalendarDate::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -227200,9 +227763,10 @@ pub fn NSCalendarDate::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -227214,9 +227778,10 @@ pub fn NSCalendarDate::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227225,9 +227790,10 @@ pub fn NSCalendarDate::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227236,9 +227802,10 @@ pub fn NSCalendarDate::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn[S : ToNSString] NSCalendarDate::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -227258,9 +227825,10 @@ pub fn[S : ToNSString] NSCalendarDate::key_paths_for_values_affecting_value_for_
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn[S : ToNSString] NSCalendarDate::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -227273,9 +227841,10 @@ pub fn[S : ToNSString] NSCalendarDate::automatically_notifies_observers_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn[S : ToNSString] NSCalendarDate::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -227293,9 +227862,10 @@ pub fn[S : ToNSString] NSCalendarDate::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -227313,9 +227883,10 @@ pub fn NSCalendarDate::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSCalendarDate"),
@@ -227327,6 +227898,7 @@ pub fn NSCalendarDate::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `NSCalendarDate::alloc()` then `NSCalendarDate::init_with_string_calendar_format_locale`.
+#deprecated("Apple SDK: macOS 10.10. Use NSDateFormatter instead.")
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::new_with_string_calendar_format_locale(
   description : S,
   format : S2,
@@ -227346,6 +227918,7 @@ pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::new_with_string_calendar
 
 ///|
 /// `NSCalendarDate::alloc()` then `NSCalendarDate::init_with_string_calendar_format`.
+#deprecated("Apple SDK: macOS 10.10. Use NSDateFormatter instead.")
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::new_with_string_calendar_format(
   description : S,
   format : S2,
@@ -227363,6 +227936,7 @@ pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::new_with_string_calendar
 
 ///|
 /// `NSCalendarDate::alloc()` then `NSCalendarDate::init_with_string`.
+#deprecated("Apple SDK: macOS 10.10. Use NSDateFormatter instead.")
 pub fn[S : ToNSString] NSCalendarDate::new_with_string(
   description : S,
 ) -> NSCalendarDate? {
@@ -227400,6 +227974,7 @@ pub fn NSCalendarDate::new_with_year(
 
 ///|
 /// `NSCalendarDate::alloc()` then `NSCalendarDate::init_with_time_interval_since_reference_date`.
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::new_with_time_interval_since_reference_date(
   ti : Double,
 ) -> NSCalendarDate {
@@ -227413,6 +227988,7 @@ pub fn NSCalendarDate::new_with_time_interval_since_reference_date(
 
 ///|
 /// `NSCalendarDate::alloc()` then `NSCalendarDate::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::new_with_coder(coder : NSCoder) -> NSCalendarDate? {
   NSCalendarDate::init_with_coder(NSCalendarDate::alloc(), coder)
 }
@@ -227421,6 +227997,7 @@ pub fn NSCalendarDate::new_with_coder(coder : NSCoder) -> NSCalendarDate? {
 
 ///|
 /// `NSCalendarDate::alloc()` then `NSCalendarDate::init_with_time_interval_since_now`.
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::new_with_time_interval_since_now(
   secs : Double,
 ) -> NSCalendarDate {
@@ -227434,6 +228011,7 @@ pub fn NSCalendarDate::new_with_time_interval_since_now(
 
 ///|
 /// `NSCalendarDate::alloc()` then `NSCalendarDate::init_with_time_interval_since1970`.
+#deprecated("Apple SDK: macOS 10.10. Use NSCalendar and NSDateComponents and NSDateFormatter instead.")
 pub fn NSCalendarDate::new_with_time_interval_since1970(
   secs : Double,
 ) -> NSCalendarDate {
@@ -227465,9 +228043,10 @@ pub fn NSCalendarDate::new_with_time_interval(
 /// An `NSDictionary` object containing various statistics for the receiver, such as the number of vended objects,
 /// the number of requests and replies, and so on. The statistics dictionary should be used only for debugging purposes.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/statistics-c.property
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::statistics(
   self : NSConnection,
 ) -> NSDictionaryOf[NSString, NSNumber] {
@@ -227487,9 +228066,10 @@ pub fn NSConnection::statistics(
 ///|
 /// Returns an array of all existing `NSConnection` objects.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/allconnections
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::all_connections() -> NSArrayOf[NSConnection] {
   let objc2_untyped : NSArray = NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -227507,9 +228087,10 @@ pub fn NSConnection::all_connections() -> NSArrayOf[NSConnection] {
 ///|
 /// Returns the default `NSConnection` object for the current thread.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/defaultconnection
+#deprecated("Apple SDK: macOS 10.6. Use NSXPCConnection instead.")
 pub fn NSConnection::default_connection() -> NSConnection {
   NSConnection::from_object(
     @Objc2Runtime.nonnull_result(
@@ -227526,9 +228107,10 @@ pub fn NSConnection::default_connection() -> NSConnection {
 ///|
 /// Returns an `NSConnection` object for the specified registered name and host.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/connectionwithregisteredname:host:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSConnection::connection_with_registered_name(
   name : S,
   host? : NSString,
@@ -227556,9 +228138,10 @@ pub fn[S : ToNSString] NSConnection::connection_with_registered_name(
 ///|
 /// Returns an `NSConnection` object for the specified registered name, host, and name server.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/connectionwithregisteredname:host:usingnameserver:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSConnection::connection_with_registered_name_host_using_name_server(
   name : S,
   host_name : NSString?,
@@ -227589,9 +228172,10 @@ pub fn[S : ToNSString] NSConnection::connection_with_registered_name_host_using_
 ///|
 /// Returns a proxy for the root object of the `NSConnection` object registered under the specified name and host.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/rootproxyforconnectionwithregisteredname:host:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSConnection::root_proxy_for_connection_with_registered_name(
   name : S,
   host? : NSString,
@@ -227621,9 +228205,10 @@ pub fn[S : ToNSString] NSConnection::root_proxy_for_connection_with_registered_n
 ///|
 /// Returns a proxy for the root object of the `NSConnection` object registered under the specified name, host, and name server.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/rootproxyforconnectionwithregisteredname:host:usingnameserver:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSConnection::root_proxy_for_connection_with_registered_name_host_using_name_server(
   name : S,
   host_name : NSString?,
@@ -227654,7 +228239,10 @@ pub fn[S : ToNSString] NSConnection::root_proxy_for_connection_with_registered_n
 ///|
 /// Returns an `NSConnection` object that both listens for contact from external clients and has a designated root object.
 ///
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/serviceconnectionwithname:rootobject:usingnameserver:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSConnection::service_connection_with_name_root_object_using_name_server(
   name : S,
   root : NSObject,
@@ -227680,7 +228268,10 @@ pub fn[S : ToNSString] NSConnection::service_connection_with_name_root_object_us
 ///|
 /// Returns an `NSConnection` object that both listens for contact from external clients and has a designated root object, using the default name server.
 ///
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/serviceconnectionwithname:rootobject:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSConnection::service_connection_with_name(
   name : S,
   root_object~ : NSObject,
@@ -227703,9 +228294,10 @@ pub fn[S : ToNSString] NSConnection::service_connection_with_name(
 ///|
 /// The timeout interval for outgoing requests.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/requesttimeout
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::request_timeout(self : NSConnection) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -227716,9 +228308,10 @@ pub fn NSConnection::request_timeout(self : NSConnection) -> Double {
 ///|
 /// The timeout interval for outgoing requests.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/requesttimeout
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::set_request_timeout(
   self : NSConnection,
   value : Double,
@@ -227733,9 +228326,10 @@ pub fn NSConnection::set_request_timeout(
 ///|
 /// The timeout interval for replies.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/replytimeout
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::reply_timeout(self : NSConnection) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -227746,9 +228340,10 @@ pub fn NSConnection::reply_timeout(self : NSConnection) -> Double {
 ///|
 /// The timeout interval for replies.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/replytimeout
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::set_reply_timeout(
   self : NSConnection,
   value : Double,
@@ -227763,9 +228358,10 @@ pub fn NSConnection::set_reply_timeout(
 ///|
 /// The object that the receiver makes available to other applications or threads.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/rootobject-c.property
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::root_object(self : NSConnection) -> NSObject? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -227781,9 +228377,10 @@ pub fn NSConnection::root_object(self : NSConnection) -> NSObject? {
 ///|
 /// The object that the receiver makes available to other applications or threads.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/rootobject-c.property
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::set_root_object(
   self : NSConnection,
   value : NSObject?,
@@ -227806,9 +228403,10 @@ pub fn NSConnection::set_root_object(
 /// A connection's delegate can process incoming messages itself instead of letting the `NSConnection` object handle them.
 /// The delegate can also authenticate messages and accept, deny, or modify new connections.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/delegate-c.property
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::delegate(self : NSConnection) -> NSConnectionDelegate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -227827,9 +228425,10 @@ pub fn NSConnection::delegate(self : NSConnection) -> NSConnectionDelegate? {
 /// A connection's delegate can process incoming messages itself instead of letting the `NSConnection` object handle them.
 /// The delegate can also authenticate messages and accept, deny, or modify new connections.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/delegate-c.property
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::set_delegate(
   self : NSConnection,
   value : NSConnectionDelegate?,
@@ -227849,9 +228448,10 @@ pub fn NSConnection::set_delegate(
 ///|
 /// A Boolean value that indicates whether the receiver handles requests atomically.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/independentconversationqueueing
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::independent_conversation_queueing(
   self : NSConnection,
 ) -> Bool {
@@ -227864,9 +228464,10 @@ pub fn NSConnection::independent_conversation_queueing(
 ///|
 /// A Boolean value that indicates whether the receiver handles requests atomically.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/independentconversationqueueing
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::set_independent_conversation_queueing(
   self : NSConnection,
   value : Bool,
@@ -227881,9 +228482,10 @@ pub fn NSConnection::set_independent_conversation_queueing(
 ///|
 /// A Boolean value that indicates whether the receiver is known to be valid.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/valid
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::is_valid(self : NSConnection) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -227899,9 +228501,10 @@ pub fn NSConnection::is_valid(self : NSConnection) -> Bool {
 /// > Note: If the `NSConnection` object uses separate send and receive ports and has no peer, when you invoke
 /// > `rootProxy` it will block for the duration of the reply timeout interval, waiting for a reply.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/rootproxy
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::root_proxy(self : NSConnection) -> NSDistantObject {
   NSDistantObject::from_object(
     @Objc2Runtime.nonnull_result(
@@ -227918,9 +228521,10 @@ pub fn NSConnection::root_proxy(self : NSConnection) -> NSDistantObject {
 ///|
 /// Invalidates the receiver.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/invalidate
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::invalidate(self : NSConnection) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -227933,9 +228537,10 @@ pub fn NSConnection::invalidate(self : NSConnection) -> Unit {
 ///
 /// The default input mode is `NSDefaultRunLoopMode`. See the `NSRunLoop` class specification for more information on input modes.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/addrequestmode:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSConnection::add_request_mode(
   self : NSConnection,
   rmode : S,
@@ -227951,9 +228556,10 @@ pub fn[S : ToNSString] NSConnection::add_request_mode(
 ///|
 /// Removes `rmode` from the set of run-loop input modes the receiver uses for connection requests.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/removerequestmode:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSConnection::remove_request_mode(
   self : NSConnection,
   rmode : S,
@@ -227969,9 +228575,10 @@ pub fn[S : ToNSString] NSConnection::remove_request_mode(
 ///|
 /// The set of request modes the receiver's receive port is registered for with its `NSRunLoop` object.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/requestmodes-c.property
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::request_modes(self : NSConnection) -> NSArrayOf[NSString] {
   let objc2_untyped : NSArray = NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -227989,9 +228596,10 @@ pub fn NSConnection::request_modes(self : NSConnection) -> NSArrayOf[NSString] {
 ///|
 /// Registers the receiver with the default `NSPortNameServer` under the given name.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/registername:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::register_name(
   self : NSConnection,
   name : NSString?,
@@ -228011,9 +228619,10 @@ pub fn NSConnection::register_name(
 ///|
 /// Registers the receiver with the given name server under the given name.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/registername:withnameserver:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::register_name_with_name_server(
   self : NSConnection,
   name : NSString?,
@@ -228035,9 +228644,10 @@ pub fn NSConnection::register_name_with_name_server(
 ///|
 /// Returns an `NSConnection` object initialized with the specified send and receive ports.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/connectionwithreceiveport:sendport:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::connection_with_receive_port(
   receive_port? : NSPort,
   send_port? : NSPort,
@@ -228068,9 +228678,10 @@ pub fn NSConnection::connection_with_receive_port(
 ///|
 /// Returns an object representing an ongoing conversation triggered by a received message.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/currentconversation
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::current_conversation() -> NSObject? {
   match
     @Objc2Runtime.msg_send_id(
@@ -228086,9 +228697,10 @@ pub fn NSConnection::current_conversation() -> NSObject? {
 ///|
 /// Initializes and returns an `NSConnection` object initialized with the specified send and receive ports.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/initwithreceiveport:sendport:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::init_with_receive_port(
   self : NSConnection,
   receive_port? : NSPort,
@@ -228120,9 +228732,10 @@ pub fn NSConnection::init_with_receive_port(
 ///|
 /// The port on which the receiver sends messages.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/sendport-c.property
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::send_port(self : NSConnection) -> NSPort {
   NSPort::from_object(
     @Objc2Runtime.nonnull_result(
@@ -228139,9 +228752,10 @@ pub fn NSConnection::send_port(self : NSConnection) -> NSPort {
 ///|
 /// The port on which the receiver receives messages.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/receiveport-c.property
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::receive_port(self : NSConnection) -> NSPort {
   NSPort::from_object(
     @Objc2Runtime.nonnull_result(
@@ -228158,9 +228772,10 @@ pub fn NSConnection::receive_port(self : NSConnection) -> NSPort {
 ///|
 /// Configures the receiver to allow requests from multiple threads to the remote object, without requiring each thread to maintain its own connection.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/enablemultiplethreads
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::enable_multiple_threads(self : NSConnection) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -228171,9 +228786,10 @@ pub fn NSConnection::enable_multiple_threads(self : NSConnection) -> Unit {
 ///|
 /// A Boolean value that indicates whether the receiver supports requests from multiple threads.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/multiplethreadsenabled
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::multiple_threads_enabled(self : NSConnection) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -228184,9 +228800,10 @@ pub fn NSConnection::multiple_threads_enabled(self : NSConnection) -> Bool {
 ///|
 /// Adds the specified run loop to the list of run loops on which the receiver listens for incoming messages.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/addrunloop:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::add_run_loop(
   self : NSConnection,
   runloop : NSRunLoop,
@@ -228201,9 +228818,10 @@ pub fn NSConnection::add_run_loop(
 ///|
 /// Removes the specified run loop from the list of run loops on which the receiver listens for incoming messages.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/removerunloop:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::remove_run_loop(
   self : NSConnection,
   runloop : NSRunLoop,
@@ -228218,9 +228836,10 @@ pub fn NSConnection::remove_run_loop(
 ///|
 /// Configures the receiver to use a new thread for its connection.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/runinnewthread
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::run_in_new_thread(self : NSConnection) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -228231,9 +228850,10 @@ pub fn NSConnection::run_in_new_thread(self : NSConnection) -> Unit {
 ///|
 /// The proxies for all remote objects that have been received over the connection but have not yet been deallocated.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/remoteobjects
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::remote_objects(self : NSConnection) -> NSArray {
   NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -228250,9 +228870,10 @@ pub fn NSConnection::remote_objects(self : NSConnection) -> NSArray {
 ///|
 /// All local objects that are being vended over the connection.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/localobjects
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::local_objects(self : NSConnection) -> NSArray {
   NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -228272,7 +228893,10 @@ pub fn NSConnection::local_objects(self : NSConnection) -> NSArray {
 /// NSPort subclasses should use this method to ask a connection object to dispatch Distributed Objects component data.
 /// This will decode the data, authenticate, and send the message.
 ///
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnection/dispatchwithcomponents:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::dispatch_with_components(
   self : NSConnection,
   components : NSArray,
@@ -228285,9 +228909,10 @@ pub fn NSConnection::dispatch_with_components(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228296,9 +228921,10 @@ pub fn NSConnection::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228307,9 +228933,10 @@ pub fn NSConnection::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::init(self : NSConnection) -> NSConnection {
   NSConnection::from_object(
     @Objc2Runtime.nonnull_result(
@@ -228324,9 +228951,10 @@ pub fn NSConnection::init(self : NSConnection) -> NSConnection {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::new() -> NSConnection {
   NSConnection::from_object(
     @Objc2Runtime.nonnull_result(
@@ -228341,9 +228969,10 @@ pub fn NSConnection::new() -> NSConnection {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::alloc() -> NSConnection {
   NSConnection::from_object(
     @Objc2Runtime.nonnull_result(
@@ -228358,9 +228987,10 @@ pub fn NSConnection::alloc() -> NSConnection {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228370,9 +229000,10 @@ pub fn NSConnection::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::conforms_to_protocol(protocol : NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228382,9 +229013,10 @@ pub fn NSConnection::conforms_to_protocol(protocol : NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -228401,9 +229033,10 @@ pub fn NSConnection::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228413,9 +229046,10 @@ pub fn NSConnection::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228425,9 +229059,10 @@ pub fn NSConnection::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228437,9 +229072,10 @@ pub fn NSConnection::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228448,9 +229084,10 @@ pub fn NSConnection::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228459,9 +229096,10 @@ pub fn NSConnection::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228470,9 +229108,10 @@ pub fn NSConnection::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -228486,9 +229125,10 @@ pub fn NSConnection::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -228502,9 +229142,10 @@ pub fn NSConnection::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228513,9 +229154,10 @@ pub fn NSConnection::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228525,9 +229167,10 @@ pub fn NSConnection::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -228551,9 +229194,10 @@ pub fn NSConnection::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -228565,9 +229209,10 @@ pub fn NSConnection::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228576,9 +229221,10 @@ pub fn NSConnection::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228587,9 +229233,10 @@ pub fn NSConnection::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSConnection::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -228609,9 +229256,10 @@ pub fn[S : ToNSString] NSConnection::key_paths_for_values_affecting_value_for_ke
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSConnection::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -228624,9 +229272,10 @@ pub fn[S : ToNSString] NSConnection::automatically_notifies_observers_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSConnection::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -228644,9 +229293,10 @@ pub fn[S : ToNSString] NSConnection::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString] {
   let objc2_untyped : NSArray = NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -228662,9 +229312,10 @@ pub fn NSConnection::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnection::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSConnection"),
@@ -228692,9 +229343,10 @@ pub fn NSConnection::new_with_receive_port(
 ///
 /// Use the `NSConnectionDidInitializeNotification` notification instead of this delegate method if possible.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnectiondelegate/makenewconnection:sender:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnectionDelegate::make_new_connection(
   self : NSConnectionDelegate,
   conn : NSConnection,
@@ -228714,9 +229366,10 @@ pub fn NSConnectionDelegate::make_new_connection(
 ///
 /// Use the `NSConnectionDidInitializeNotification` notification instead of this delegate method if possible.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnectiondelegate/connection:shouldmakenewconnection:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnectionDelegate::connection_should_make_new_connection(
   self : NSConnectionDelegate,
   ancestor : NSConnection,
@@ -228733,9 +229386,10 @@ pub fn NSConnectionDelegate::connection_should_make_new_connection(
 ///|
 /// Returns authentication data for the given components.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnectiondelegate/authenticationdataforcomponents:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnectionDelegate::authentication_data_for_components(
   self : NSConnectionDelegate,
   components : NSArray,
@@ -228759,9 +229413,10 @@ pub fn NSConnectionDelegate::authentication_data_for_components(
 /// Use this message for validation of incoming messages. An `NSConnection` object raises an
 /// `NSFailedAuthenticationException` on receipt of a remote message the delegate doesn't authenticate.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnectiondelegate/authenticatecomponents:withdata:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnectionDelegate::authenticate_components(
   self : NSConnectionDelegate,
   components : NSArray,
@@ -228779,9 +229434,10 @@ pub fn NSConnectionDelegate::authenticate_components(
 ///|
 /// Allows the delegate to create a new conversation object for the given connection.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnectiondelegate/createconversationforconnection:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnectionDelegate::create_conversation_for_connection(
   self : NSConnectionDelegate,
   conn : NSConnection,
@@ -228804,9 +229460,10 @@ pub fn NSConnectionDelegate::create_conversation_for_connection(
 ///
 /// - Returns: `YES` if the request was handled by the delegate, `NO` if the request should proceed as if the delegate did not intercept it.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsconnectiondelegate/connection:handlerequest:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSConnectionDelegate::connection_handle_request(
   self : NSConnectionDelegate,
   connection : NSConnection,
@@ -228992,9 +229649,10 @@ pub fn NSConnectionDelegate::on_handle_request(
 ///|
 /// The invocation object for the request.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobjectrequest/invocation
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::invocation(
   self : NSDistantObjectRequest,
 ) -> NSInvocation {
@@ -229013,9 +229671,10 @@ pub fn NSDistantObjectRequest::invocation(
 ///|
 /// The connection over which the request was received.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobjectrequest/connection
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::connection(
   self : NSDistantObjectRequest,
 ) -> NSConnection {
@@ -229034,9 +229693,10 @@ pub fn NSDistantObjectRequest::connection(
 ///|
 /// The token object representing the conversation in which the request was received.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobjectrequest/conversation
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::conversation(
   self : NSDistantObjectRequest,
 ) -> NSObject {
@@ -229055,9 +229715,10 @@ pub fn NSDistantObjectRequest::conversation(
 ///|
 /// Sends a reply back to the sender of the request, signaling an exception if one is provided.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobjectrequest/replywithexception:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::reply_with_exception(
   self : NSDistantObjectRequest,
   exception : NSException?,
@@ -229075,9 +229736,10 @@ pub fn NSDistantObjectRequest::reply_with_exception(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229086,9 +229748,10 @@ pub fn NSDistantObjectRequest::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229097,9 +229760,10 @@ pub fn NSDistantObjectRequest::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::init(
   self : NSDistantObjectRequest,
 ) -> NSDistantObjectRequest {
@@ -229116,9 +229780,10 @@ pub fn NSDistantObjectRequest::init(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::new() -> NSDistantObjectRequest {
   NSDistantObjectRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -229133,9 +229798,10 @@ pub fn NSDistantObjectRequest::new() -> NSDistantObjectRequest {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::alloc() -> NSDistantObjectRequest {
   NSDistantObjectRequest::from_object(
     @Objc2Runtime.nonnull_result(
@@ -229150,9 +229816,10 @@ pub fn NSDistantObjectRequest::alloc() -> NSDistantObjectRequest {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -229164,9 +229831,10 @@ pub fn NSDistantObjectRequest::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::conforms_to_protocol(
   protocol : NSObject,
 ) -> Bool {
@@ -229178,9 +229846,10 @@ pub fn NSDistantObjectRequest::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -229197,9 +229866,10 @@ pub fn NSDistantObjectRequest::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229209,9 +229879,10 @@ pub fn NSDistantObjectRequest::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229221,9 +229892,10 @@ pub fn NSDistantObjectRequest::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229233,9 +229905,10 @@ pub fn NSDistantObjectRequest::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229244,9 +229917,10 @@ pub fn NSDistantObjectRequest::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229255,9 +229929,10 @@ pub fn NSDistantObjectRequest::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229266,9 +229941,10 @@ pub fn NSDistantObjectRequest::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -229282,9 +229958,10 @@ pub fn NSDistantObjectRequest::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -229298,9 +229975,10 @@ pub fn NSDistantObjectRequest::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229309,9 +229987,10 @@ pub fn NSDistantObjectRequest::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229321,9 +230000,10 @@ pub fn NSDistantObjectRequest::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -229347,9 +230027,10 @@ pub fn NSDistantObjectRequest::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -229361,9 +230042,10 @@ pub fn NSDistantObjectRequest::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229372,9 +230054,10 @@ pub fn NSDistantObjectRequest::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229383,9 +230066,10 @@ pub fn NSDistantObjectRequest::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSDistantObjectRequest::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -229405,9 +230089,10 @@ pub fn[S : ToNSString] NSDistantObjectRequest::key_paths_for_values_affecting_va
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSDistantObjectRequest::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -229420,9 +230105,10 @@ pub fn[S : ToNSString] NSDistantObjectRequest::automatically_notifies_observers_
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSDistantObjectRequest::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -229440,9 +230126,10 @@ pub fn[S : ToNSString] NSDistantObjectRequest::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -229460,9 +230147,10 @@ pub fn NSDistantObjectRequest::class_fallbacks_for_keyed_archiver() -> NSArrayOf
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObjectRequest::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSDistantObjectRequest"),
@@ -229473,9 +230161,10 @@ pub fn NSDistantObjectRequest::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Returns a proxy for the specified target object accessible through the given connection.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobject/proxywithtarget:connection:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObject::proxy_with_target(
   target : NSObject,
   connection~ : NSConnection,
@@ -229496,9 +230185,10 @@ pub fn NSDistantObject::proxy_with_target(
 ///|
 /// Initializes the receiver as a proxy for the specified target object accessible through the given connection.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobject/initwithtarget:connection:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObject::init_with_target(
   self : NSDistantObject,
   target : NSObject,
@@ -229520,9 +230210,10 @@ pub fn NSDistantObject::init_with_target(
 ///|
 /// Returns a local proxy for the specified target object accessible through the given connection.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobject/proxywithlocal:connection:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObject::proxy_with_local(
   target : NSObject,
   connection~ : NSConnection,
@@ -229544,9 +230235,10 @@ pub fn NSDistantObject::proxy_with_local(
 ///|
 /// Initializes the receiver as a local proxy for the specified target object accessible through the given connection.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobject/initwithlocal:connection:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObject::init_with_local(
   self : NSDistantObject,
   target : NSObject,
@@ -229567,9 +230259,10 @@ pub fn NSDistantObject::init_with_local(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobject/initwithcoder:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObject::init_with_coder(
   self : NSDistantObject,
   in_coder : NSCoder,
@@ -229589,9 +230282,10 @@ pub fn NSDistantObject::init_with_coder(
 ///|
 /// Sets the protocol the receiver uses to determine which messages it can handle.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobject/setprotocolforproxy:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObject::set_protocol_for_proxy(
   self : NSDistantObject,
   proto : NSObject?,
@@ -229611,9 +230305,10 @@ pub fn NSDistantObject::set_protocol_for_proxy(
 ///|
 /// The connection object used by the receiver.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsdistantobject/connectionforproxy
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObject::connection_for_proxy(
   self : NSDistantObject,
 ) -> NSConnection {
@@ -229630,9 +230325,10 @@ pub fn NSDistantObject::connection_for_proxy(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsproxy/alloc()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObject::alloc() -> NSObject {
   NSObject::from_object(
     @Objc2Runtime.nonnull_result(
@@ -229647,9 +230343,10 @@ pub fn NSDistantObject::alloc() -> NSObject {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsproxy/class()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObject::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSDistantObject"),
@@ -229658,9 +230355,10 @@ pub fn NSDistantObject::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsproxy/responds(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSDistantObject::responds_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSDistantObject"),
@@ -230407,9 +231105,10 @@ pub fn NSDistributedNotificationCenter::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Returns a Boolean value that indicates whether the receiver has been told to encode objects by copying them.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportcoder/isbycopy
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::is_bycopy(self : NSPortCoder) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -230420,9 +231119,10 @@ pub fn NSPortCoder::is_bycopy(self : NSPortCoder) -> Bool {
 ///|
 /// Returns a Boolean value that indicates whether the receiver has been told to encode objects by reference.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportcoder/isbyref
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::is_byref(self : NSPortCoder) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -230433,9 +231133,10 @@ pub fn NSPortCoder::is_byref(self : NSPortCoder) -> Bool {
 ///|
 /// Encodes a given port so that a copy or proxy of it can be decoded in another process.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportcoder/encodeportobject:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::encode_port_object(
   self : NSPortCoder,
   aport : NSPort,
@@ -230450,9 +231151,10 @@ pub fn NSPortCoder::encode_port_object(
 ///|
 /// Decodes and returns a port that was previously encoded with `-encodePortObject:`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportcoder/decodeportobject
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::decode_port_object(self : NSPortCoder) -> NSPort? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -230468,9 +231170,10 @@ pub fn NSPortCoder::decode_port_object(self : NSPortCoder) -> NSPort? {
 ///|
 /// Returns the connection used by the receiver.
 ///
-/// Deprecated: macOS 10.7, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportcoder/connection
+#deprecated("Apple SDK: macOS 10.7. Use NSXPCConnection instead.")
 pub fn NSPortCoder::connection(self : NSPortCoder) -> NSConnection? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -230486,9 +231189,10 @@ pub fn NSPortCoder::connection(self : NSPortCoder) -> NSConnection? {
 ///|
 /// Returns an `NSPortCoder` instance initialized with the given ports and components.
 ///
-/// Deprecated: macOS 10.7, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportcoder/portcoderwithreceiveport:sendport:components:
+#deprecated("Apple SDK: macOS 10.7. Use NSXPCConnection instead.")
 pub fn NSPortCoder::port_coder_with_receive_port(
   rcv_port? : NSPort,
   send_port? : NSPort,
@@ -230531,9 +231235,10 @@ pub fn NSPortCoder::port_coder_with_receive_port(
 ///|
 /// Initializes and returns an `NSPortCoder` instance with the given ports and components.
 ///
-/// Deprecated: macOS 10.7, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportcoder/initwithreceiveport:sendport:components:
+#deprecated("Apple SDK: macOS 10.7. Use NSXPCConnection instead.")
 pub fn NSPortCoder::init_with_receive_port(
   self : NSPortCoder,
   rcv_port? : NSPort,
@@ -230575,9 +231280,10 @@ pub fn NSPortCoder::init_with_receive_port(
 ///|
 /// Processes the encoded message and delivers it to the intended receiver.
 ///
-/// Deprecated: macOS 10.7, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportcoder/dispatch
+#deprecated("Apple SDK: macOS 10.7. Use NSXPCConnection instead.")
 pub fn NSPortCoder::dispatch(self : NSPortCoder) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -230586,9 +231292,10 @@ pub fn NSPortCoder::dispatch(self : NSPortCoder) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230597,9 +231304,10 @@ pub fn NSPortCoder::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230608,9 +231316,10 @@ pub fn NSPortCoder::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::init(self : NSPortCoder) -> NSPortCoder {
   NSPortCoder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -230625,9 +231334,10 @@ pub fn NSPortCoder::init(self : NSPortCoder) -> NSPortCoder {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::new() -> NSPortCoder {
   NSPortCoder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -230642,9 +231352,10 @@ pub fn NSPortCoder::new() -> NSPortCoder {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::alloc() -> NSPortCoder {
   NSPortCoder::from_object(
     @Objc2Runtime.nonnull_result(
@@ -230659,9 +231370,10 @@ pub fn NSPortCoder::alloc() -> NSPortCoder {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230671,9 +231383,10 @@ pub fn NSPortCoder::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::conforms_to_protocol(protocol : NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230683,9 +231396,10 @@ pub fn NSPortCoder::conforms_to_protocol(protocol : NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -230702,9 +231416,10 @@ pub fn NSPortCoder::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230714,9 +231429,10 @@ pub fn NSPortCoder::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230726,9 +231442,10 @@ pub fn NSPortCoder::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230738,9 +231455,10 @@ pub fn NSPortCoder::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230749,9 +231467,10 @@ pub fn NSPortCoder::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230760,9 +231479,10 @@ pub fn NSPortCoder::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230771,9 +231491,10 @@ pub fn NSPortCoder::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -230787,9 +231508,10 @@ pub fn NSPortCoder::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -230803,9 +231525,10 @@ pub fn NSPortCoder::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230814,9 +231537,10 @@ pub fn NSPortCoder::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230826,9 +231550,10 @@ pub fn NSPortCoder::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -230852,9 +231577,10 @@ pub fn NSPortCoder::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -230866,9 +231592,10 @@ pub fn NSPortCoder::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230877,9 +231604,10 @@ pub fn NSPortCoder::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -230888,9 +231616,10 @@ pub fn NSPortCoder::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPortCoder::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -230910,9 +231639,10 @@ pub fn[S : ToNSString] NSPortCoder::key_paths_for_values_affecting_value_for_key
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPortCoder::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -230925,9 +231655,10 @@ pub fn[S : ToNSString] NSPortCoder::automatically_notifies_observers_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPortCoder::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -230945,9 +231676,10 @@ pub fn[S : ToNSString] NSPortCoder::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString] {
   let objc2_untyped : NSArray = NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -230963,9 +231695,10 @@ pub fn NSPortCoder::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString] 
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortCoder::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSPortCoder"),
@@ -231500,9 +232233,10 @@ pub fn NSPortMessage::new_with_send_port(
 ///|
 /// Returns the default system port name server.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportnameserver/systemdefaultportnameserver
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::system_default_port_name_server() -> NSPortNameServer {
   NSPortNameServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -231519,9 +232253,10 @@ pub fn NSPortNameServer::system_default_port_name_server() -> NSPortNameServer {
 ///|
 /// Looks up and returns the port registered under the specified name on the local host.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportnameserver/portforname:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPortNameServer::port_for_name(
   self : NSPortNameServer,
   name : S,
@@ -231542,9 +232277,10 @@ pub fn[S : ToNSString] NSPortNameServer::port_for_name(
 ///|
 /// Looks up and returns the port registered under the specified name on a given host.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportnameserver/portforname:host:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPortNameServer::port_for_name_host(
   self : NSPortNameServer,
   name : S,
@@ -231572,9 +232308,10 @@ pub fn[S : ToNSString] NSPortNameServer::port_for_name_host(
 ///|
 /// Registers a given port as a network service with the specified name.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportnameserver/registerport:name:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPortNameServer::register_port(
   self : NSPortNameServer,
   port : NSPort,
@@ -231592,9 +232329,10 @@ pub fn[S : ToNSString] NSPortNameServer::register_port(
 ///|
 /// Unregisters the port for a given name.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportnameserver/removeportforname:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPortNameServer::remove_port_for_name(
   self : NSPortNameServer,
   name : S,
@@ -231608,9 +232346,10 @@ pub fn[S : ToNSString] NSPortNameServer::remove_port_for_name(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231619,9 +232358,10 @@ pub fn NSPortNameServer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231630,9 +232370,10 @@ pub fn NSPortNameServer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::init(self : NSPortNameServer) -> NSPortNameServer {
   NSPortNameServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -231647,9 +232388,10 @@ pub fn NSPortNameServer::init(self : NSPortNameServer) -> NSPortNameServer {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::new() -> NSPortNameServer {
   NSPortNameServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -231664,9 +232406,10 @@ pub fn NSPortNameServer::new() -> NSPortNameServer {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::alloc() -> NSPortNameServer {
   NSPortNameServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -231681,9 +232424,10 @@ pub fn NSPortNameServer::alloc() -> NSPortNameServer {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -231695,9 +232439,10 @@ pub fn NSPortNameServer::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::conforms_to_protocol(protocol : NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231707,9 +232452,10 @@ pub fn NSPortNameServer::conforms_to_protocol(protocol : NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -231726,9 +232472,10 @@ pub fn NSPortNameServer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231738,9 +232485,10 @@ pub fn NSPortNameServer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231750,9 +232498,10 @@ pub fn NSPortNameServer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231762,9 +232511,10 @@ pub fn NSPortNameServer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231773,9 +232523,10 @@ pub fn NSPortNameServer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231784,9 +232535,10 @@ pub fn NSPortNameServer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231795,9 +232547,10 @@ pub fn NSPortNameServer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -231811,9 +232564,10 @@ pub fn NSPortNameServer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -231827,9 +232581,10 @@ pub fn NSPortNameServer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231838,9 +232593,10 @@ pub fn NSPortNameServer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231850,9 +232606,10 @@ pub fn NSPortNameServer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -231876,9 +232633,10 @@ pub fn NSPortNameServer::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -231890,9 +232648,10 @@ pub fn NSPortNameServer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231901,9 +232660,10 @@ pub fn NSPortNameServer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -231912,9 +232672,10 @@ pub fn NSPortNameServer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPortNameServer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -231934,9 +232695,10 @@ pub fn[S : ToNSString] NSPortNameServer::key_paths_for_values_affecting_value_fo
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPortNameServer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -231949,9 +232711,10 @@ pub fn[S : ToNSString] NSPortNameServer::automatically_notifies_observers_for_ke
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSPortNameServer::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -231969,9 +232732,10 @@ pub fn[S : ToNSString] NSPortNameServer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -231989,9 +232753,10 @@ pub fn NSPortNameServer::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSPortNameServer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSPortNameServer"),
@@ -232002,9 +232767,10 @@ pub fn NSPortNameServer::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Returns the shared instance of the Mach bootstrap server.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmachbootstrapserver/sharedinstance
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::shared_instance() -> NSObject {
   NSObject::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232021,9 +232787,10 @@ pub fn NSMachBootstrapServer::shared_instance() -> NSObject {
 ///|
 /// Looks up and returns the port registered under the specified name.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmachbootstrapserver/portforname:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMachBootstrapServer::port_for_name(
   self : NSMachBootstrapServer,
   name : S,
@@ -232046,9 +232813,10 @@ pub fn[S : ToNSString] NSMachBootstrapServer::port_for_name(
 ///
 /// The bootstrap server is a local-only server; the host parameter must be an empty string or `nil`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmachbootstrapserver/portforname:host:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMachBootstrapServer::port_for_name_host(
   self : NSMachBootstrapServer,
   name : S,
@@ -232076,9 +232844,10 @@ pub fn[S : ToNSString] NSMachBootstrapServer::port_for_name_host(
 ///|
 /// Registers a given port as a network service with the specified name.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmachbootstrapserver/registerport:name:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMachBootstrapServer::register_port(
   self : NSMachBootstrapServer,
   port : NSPort,
@@ -232096,7 +232865,10 @@ pub fn[S : ToNSString] NSMachBootstrapServer::register_port(
 ///|
 /// Returns the port for the specified service name, requesting the launch of the corresponding service if it is not already running.
 ///
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmachbootstrapserver/serviceportwithname:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMachBootstrapServer::service_port_with_name(
   self : NSMachBootstrapServer,
   name : S,
@@ -232115,9 +232887,10 @@ pub fn[S : ToNSString] NSMachBootstrapServer::service_port_with_name(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportnameserver/systemdefaultportnameserver
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::system_default_port_name_server() -> NSPortNameServer {
   NSPortNameServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232132,9 +232905,10 @@ pub fn NSMachBootstrapServer::system_default_port_name_server() -> NSPortNameSer
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232143,9 +232917,10 @@ pub fn NSMachBootstrapServer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232154,9 +232929,10 @@ pub fn NSMachBootstrapServer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::init(
   self : NSMachBootstrapServer,
 ) -> NSMachBootstrapServer {
@@ -232173,9 +232949,10 @@ pub fn NSMachBootstrapServer::init(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::new() -> NSMachBootstrapServer {
   NSMachBootstrapServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232190,9 +232967,10 @@ pub fn NSMachBootstrapServer::new() -> NSMachBootstrapServer {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::alloc() -> NSMachBootstrapServer {
   NSMachBootstrapServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232207,9 +232985,10 @@ pub fn NSMachBootstrapServer::alloc() -> NSMachBootstrapServer {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -232221,9 +233000,10 @@ pub fn NSMachBootstrapServer::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::conforms_to_protocol(protocol : NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232233,9 +233013,10 @@ pub fn NSMachBootstrapServer::conforms_to_protocol(protocol : NSObject) -> Bool 
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -232252,9 +233033,10 @@ pub fn NSMachBootstrapServer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232264,9 +233046,10 @@ pub fn NSMachBootstrapServer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232276,9 +233059,10 @@ pub fn NSMachBootstrapServer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232288,9 +233072,10 @@ pub fn NSMachBootstrapServer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232299,9 +233084,10 @@ pub fn NSMachBootstrapServer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232310,9 +233096,10 @@ pub fn NSMachBootstrapServer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232321,9 +233108,10 @@ pub fn NSMachBootstrapServer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -232337,9 +233125,10 @@ pub fn NSMachBootstrapServer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -232353,9 +233142,10 @@ pub fn NSMachBootstrapServer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232364,9 +233154,10 @@ pub fn NSMachBootstrapServer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232376,9 +233167,10 @@ pub fn NSMachBootstrapServer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -232402,9 +233194,10 @@ pub fn NSMachBootstrapServer::cancel_previous_perform_requests_with_target_selec
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -232416,9 +233209,10 @@ pub fn NSMachBootstrapServer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232427,9 +233221,10 @@ pub fn NSMachBootstrapServer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232438,9 +233233,10 @@ pub fn NSMachBootstrapServer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMachBootstrapServer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -232460,9 +233256,10 @@ pub fn[S : ToNSString] NSMachBootstrapServer::key_paths_for_values_affecting_val
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMachBootstrapServer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -232475,9 +233272,10 @@ pub fn[S : ToNSString] NSMachBootstrapServer::automatically_notifies_observers_f
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMachBootstrapServer::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -232495,9 +233293,10 @@ pub fn[S : ToNSString] NSMachBootstrapServer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -232515,9 +233314,10 @@ pub fn NSMachBootstrapServer::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMachBootstrapServer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMachBootstrapServer"),
@@ -232528,9 +233328,10 @@ pub fn NSMachBootstrapServer::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Returns the shared instance of the message port name server.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmessageportnameserver/sharedinstance
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::shared_instance() -> NSObject {
   NSObject::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232547,9 +233348,10 @@ pub fn NSMessagePortNameServer::shared_instance() -> NSObject {
 ///|
 /// Looks up and returns the port registered under the specified name.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmessageportnameserver/portforname:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMessagePortNameServer::port_for_name(
   self : NSMessagePortNameServer,
   name : S,
@@ -232572,9 +233374,10 @@ pub fn[S : ToNSString] NSMessagePortNameServer::port_for_name(
 ///
 /// This name server is a local-only server; the host parameter must be an empty string or `nil`.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsmessageportnameserver/portforname:host:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMessagePortNameServer::port_for_name_host(
   self : NSMessagePortNameServer,
   name : S,
@@ -232600,9 +233403,10 @@ pub fn[S : ToNSString] NSMessagePortNameServer::port_for_name_host(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportnameserver/systemdefaultportnameserver
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::system_default_port_name_server() -> NSPortNameServer {
   NSPortNameServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232617,9 +233421,10 @@ pub fn NSMessagePortNameServer::system_default_port_name_server() -> NSPortNameS
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232628,9 +233433,10 @@ pub fn NSMessagePortNameServer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232639,9 +233445,10 @@ pub fn NSMessagePortNameServer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::init(
   self : NSMessagePortNameServer,
 ) -> NSMessagePortNameServer {
@@ -232658,9 +233465,10 @@ pub fn NSMessagePortNameServer::init(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::new() -> NSMessagePortNameServer {
   NSMessagePortNameServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232675,9 +233483,10 @@ pub fn NSMessagePortNameServer::new() -> NSMessagePortNameServer {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::alloc() -> NSMessagePortNameServer {
   NSMessagePortNameServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -232692,9 +233501,10 @@ pub fn NSMessagePortNameServer::alloc() -> NSMessagePortNameServer {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -232706,9 +233516,10 @@ pub fn NSMessagePortNameServer::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::conforms_to_protocol(
   protocol : NSObject,
 ) -> Bool {
@@ -232720,9 +233531,10 @@ pub fn NSMessagePortNameServer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -232739,9 +233551,10 @@ pub fn NSMessagePortNameServer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232751,9 +233564,10 @@ pub fn NSMessagePortNameServer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232763,9 +233577,10 @@ pub fn NSMessagePortNameServer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232775,9 +233590,10 @@ pub fn NSMessagePortNameServer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232786,9 +233602,10 @@ pub fn NSMessagePortNameServer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232797,9 +233614,10 @@ pub fn NSMessagePortNameServer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232808,9 +233626,10 @@ pub fn NSMessagePortNameServer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -232824,9 +233643,10 @@ pub fn NSMessagePortNameServer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -232840,9 +233660,10 @@ pub fn NSMessagePortNameServer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232851,9 +233672,10 @@ pub fn NSMessagePortNameServer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232863,9 +233685,10 @@ pub fn NSMessagePortNameServer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -232889,9 +233712,10 @@ pub fn NSMessagePortNameServer::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -232903,9 +233727,10 @@ pub fn NSMessagePortNameServer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232914,9 +233739,10 @@ pub fn NSMessagePortNameServer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -232925,9 +233751,10 @@ pub fn NSMessagePortNameServer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMessagePortNameServer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -232947,9 +233774,10 @@ pub fn[S : ToNSString] NSMessagePortNameServer::key_paths_for_values_affecting_v
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMessagePortNameServer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -232962,9 +233790,10 @@ pub fn[S : ToNSString] NSMessagePortNameServer::automatically_notifies_observers
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSMessagePortNameServer::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -232982,9 +233811,10 @@ pub fn[S : ToNSString] NSMessagePortNameServer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -233002,9 +233832,10 @@ pub fn NSMessagePortNameServer::class_fallbacks_for_keyed_archiver() -> NSArrayO
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSMessagePortNameServer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMessagePortNameServer"),
@@ -233015,9 +233846,10 @@ pub fn NSMessagePortNameServer::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Returns the shared instance of the socket port name server.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nssocketportnameserver/sharedinstance
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::shared_instance() -> NSObject {
   NSObject::from_object(
     @Objc2Runtime.nonnull_result(
@@ -233034,9 +233866,10 @@ pub fn NSSocketPortNameServer::shared_instance() -> NSObject {
 ///|
 /// Looks up and returns the port registered under the specified name.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nssocketportnameserver/portforname:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSSocketPortNameServer::port_for_name(
   self : NSSocketPortNameServer,
   name : S,
@@ -233057,9 +233890,10 @@ pub fn[S : ToNSString] NSSocketPortNameServer::port_for_name(
 ///|
 /// Looks up and returns the port registered under the specified name on a given host.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nssocketportnameserver/portforname:host:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSSocketPortNameServer::port_for_name_host(
   self : NSSocketPortNameServer,
   name : S,
@@ -233087,9 +233921,10 @@ pub fn[S : ToNSString] NSSocketPortNameServer::port_for_name_host(
 ///|
 /// Registers a given port as a network service with the specified name.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nssocketportnameserver/registerport:name:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSSocketPortNameServer::register_port(
   self : NSSocketPortNameServer,
   port : NSPort,
@@ -233107,9 +233942,10 @@ pub fn[S : ToNSString] NSSocketPortNameServer::register_port(
 ///|
 /// Unregisters the port for a given name.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nssocketportnameserver/removeportforname:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSSocketPortNameServer::remove_port_for_name(
   self : NSSocketPortNameServer,
   name : S,
@@ -233134,9 +233970,10 @@ extern "C" fn nssocketportnameserver_portForName_host_nameServerPortNumber_(
 ///|
 /// Looks up and returns the port registered under the specified name on a given host, using the specified port number for the name server.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nssocketportnameserver/portforname:host:nameserverportnumber:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSSocketPortNameServer::port_for_name_host_name_server_port_number(
   self : NSSocketPortNameServer,
   name : S,
@@ -233171,9 +234008,10 @@ extern "C" fn nssocketportnameserver_registerPort_name_nameServerPortNumber_(
 ///|
 /// Registers a given port as a network service with the specified name and name server port number.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nssocketportnameserver/registerport:name:nameserverportnumber:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSSocketPortNameServer::register_port_name_name_server_port_number(
   self : NSSocketPortNameServer,
   port : NSPort,
@@ -233192,9 +234030,10 @@ pub fn[S : ToNSString] NSSocketPortNameServer::register_port_name_name_server_po
 ///|
 /// The default port number for the name server.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nssocketportnameserver/defaultnameserverportnumber
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::default_name_server_port_number(
   self : NSSocketPortNameServer,
 ) -> UInt16 {
@@ -233207,9 +234046,10 @@ pub fn NSSocketPortNameServer::default_name_server_port_number(
 ///|
 /// The default port number for the name server.
 ///
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nssocketportnameserver/defaultnameserverportnumber
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::set_default_name_server_port_number(
   self : NSSocketPortNameServer,
   value : UInt16,
@@ -233222,9 +234062,10 @@ pub fn NSSocketPortNameServer::set_default_name_server_port_number(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsportnameserver/systemdefaultportnameserver
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::system_default_port_name_server() -> NSPortNameServer {
   NSPortNameServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -233239,9 +234080,10 @@ pub fn NSSocketPortNameServer::system_default_port_name_server() -> NSPortNameSe
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233250,9 +234092,10 @@ pub fn NSSocketPortNameServer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233261,9 +234104,10 @@ pub fn NSSocketPortNameServer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::init(
   self : NSSocketPortNameServer,
 ) -> NSSocketPortNameServer {
@@ -233280,9 +234124,10 @@ pub fn NSSocketPortNameServer::init(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::new() -> NSSocketPortNameServer {
   NSSocketPortNameServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -233297,9 +234142,10 @@ pub fn NSSocketPortNameServer::new() -> NSSocketPortNameServer {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::alloc() -> NSSocketPortNameServer {
   NSSocketPortNameServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -233314,9 +234160,10 @@ pub fn NSSocketPortNameServer::alloc() -> NSSocketPortNameServer {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -233328,9 +234175,10 @@ pub fn NSSocketPortNameServer::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::conforms_to_protocol(
   protocol : NSObject,
 ) -> Bool {
@@ -233342,9 +234190,10 @@ pub fn NSSocketPortNameServer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -233361,9 +234210,10 @@ pub fn NSSocketPortNameServer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233373,9 +234223,10 @@ pub fn NSSocketPortNameServer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233385,9 +234236,10 @@ pub fn NSSocketPortNameServer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233397,9 +234249,10 @@ pub fn NSSocketPortNameServer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233408,9 +234261,10 @@ pub fn NSSocketPortNameServer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233419,9 +234273,10 @@ pub fn NSSocketPortNameServer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233430,9 +234285,10 @@ pub fn NSSocketPortNameServer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -233446,9 +234302,10 @@ pub fn NSSocketPortNameServer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -233462,9 +234319,10 @@ pub fn NSSocketPortNameServer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233473,9 +234331,10 @@ pub fn NSSocketPortNameServer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233485,9 +234344,10 @@ pub fn NSSocketPortNameServer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -233511,9 +234371,10 @@ pub fn NSSocketPortNameServer::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -233525,9 +234386,10 @@ pub fn NSSocketPortNameServer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233536,9 +234398,10 @@ pub fn NSSocketPortNameServer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -233547,9 +234410,10 @@ pub fn NSSocketPortNameServer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSSocketPortNameServer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -233569,9 +234433,10 @@ pub fn[S : ToNSString] NSSocketPortNameServer::key_paths_for_values_affecting_va
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSSocketPortNameServer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -233584,9 +234449,10 @@ pub fn[S : ToNSString] NSSocketPortNameServer::automatically_notifies_observers_
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn[S : ToNSString] NSSocketPortNameServer::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -233604,9 +234470,10 @@ pub fn[S : ToNSString] NSSocketPortNameServer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -233624,9 +234491,10 @@ pub fn NSSocketPortNameServer::class_fallbacks_for_keyed_archiver() -> NSArrayOf
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSXPCConnection instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.13. Use NSXPCConnection instead.")
 pub fn NSSocketPortNameServer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSSocketPortNameServer"),
@@ -241258,9 +242126,10 @@ pub fn[S : ToNSString] NSURLDownload::can_resume_download_decoded_with_encoding_
 ///   - delegate: The delegate of the download. The `NSURLDownload` class maintains a strong reference to this delegate object.
 /// - Returns: An initialized `NSURLDownload` object for `request`.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use NSURLSession downloadTask (see NSURLSession.h).
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurldownload/init(request:delegate:)
+#deprecated("Apple SDK: macOS 10.11. Use NSURLSession downloadTask (see NSURLSession.h).")
 pub fn NSURLDownload::init_with_request(
   self : NSURLDownload,
   request : NSURLRequest,
@@ -241296,9 +242165,10 @@ pub fn NSURLDownload::init_with_request(
 ///   - path: The location for the downloaded data.
 /// - Returns: An initialized `NSURLDownload` object.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use NSURLSession downloadTask (see NSURLSession.h).
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsurldownload/init(resumedata:delegate:path:)
+#deprecated("Apple SDK: macOS 10.11. Use NSURLSession downloadTask (see NSURLSession.h).")
 pub fn[S : ToNSString] NSURLDownload::init_with_resume_data(
   self : NSURLDownload,
   resume_data : NSData,
@@ -245758,9 +246628,10 @@ pub fn[S : ToNSString] NSDistributedLock::new_with_path(
 ///|
 /// Returns the default garbage collector.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsgarbagecollector/defaultcollector
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::default_collector() -> NSObject {
   NSObject::from_object(
     @Objc2Runtime.nonnull_result(
@@ -245777,9 +246648,10 @@ pub fn NSGarbageCollector::default_collector() -> NSObject {
 ///|
 /// Returns a Boolean value that indicates whether a collection is currently in progress.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsgarbagecollector/iscollecting
+#deprecated("Apple SDK: macOS 10.6. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::is_collecting(self : NSGarbageCollector) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -245790,9 +246662,10 @@ pub fn NSGarbageCollector::is_collecting(self : NSGarbageCollector) -> Bool {
 ///|
 /// Temporarily disables collections.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsgarbagecollector/disable
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::disable(self : NSGarbageCollector) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -245803,9 +246676,10 @@ pub fn NSGarbageCollector::disable(self : NSGarbageCollector) -> Unit {
 ///|
 /// Enables collections after a prior disabling.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsgarbagecollector/enable
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::enable(self : NSGarbageCollector) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -245816,9 +246690,10 @@ pub fn NSGarbageCollector::enable(self : NSGarbageCollector) -> Unit {
 ///|
 /// Returns a Boolean value that indicates whether garbage collection is currently enabled.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsgarbagecollector/isenabled
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::is_enabled(self : NSGarbageCollector) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -245829,9 +246704,10 @@ pub fn NSGarbageCollector::is_enabled(self : NSGarbageCollector) -> Bool {
 ///|
 /// Tells the receiver to collect if memory consumption thresholds have been exceeded.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsgarbagecollector/collectifneeded
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::collect_if_needed(self : NSGarbageCollector) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -245842,9 +246718,10 @@ pub fn NSGarbageCollector::collect_if_needed(self : NSGarbageCollector) -> Unit 
 ///|
 /// Tells the receiver to perform a full collection.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsgarbagecollector/collectexhaustively
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::collect_exhaustively(
   self : NSGarbageCollector,
 ) -> Unit {
@@ -245857,9 +246734,10 @@ pub fn NSGarbageCollector::collect_exhaustively(
 ///|
 /// Specifies that a given pointer will not be collected.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsgarbagecollector/disablecollectorforpointer:
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::disable_collector_for_pointer(
   self : NSGarbageCollector,
   ptr : Bytes,
@@ -245874,9 +246752,10 @@ pub fn NSGarbageCollector::disable_collector_for_pointer(
 ///|
 /// Specifies that a given pointer may be collected.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsgarbagecollector/enablecollectorforpointer:
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::enable_collector_for_pointer(
   self : NSGarbageCollector,
   ptr : Bytes,
@@ -245889,9 +246768,10 @@ pub fn NSGarbageCollector::enable_collector_for_pointer(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -245900,9 +246780,10 @@ pub fn NSGarbageCollector::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -245911,9 +246792,10 @@ pub fn NSGarbageCollector::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::init(
   self : NSGarbageCollector,
 ) -> NSGarbageCollector {
@@ -245930,9 +246812,10 @@ pub fn NSGarbageCollector::init(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::new() -> NSGarbageCollector {
   NSGarbageCollector::from_object(
     @Objc2Runtime.nonnull_result(
@@ -245947,9 +246830,10 @@ pub fn NSGarbageCollector::new() -> NSGarbageCollector {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::alloc() -> NSGarbageCollector {
   NSGarbageCollector::from_object(
     @Objc2Runtime.nonnull_result(
@@ -245964,9 +246848,10 @@ pub fn NSGarbageCollector::alloc() -> NSGarbageCollector {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -245978,9 +246863,10 @@ pub fn NSGarbageCollector::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::conforms_to_protocol(protocol : NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -245990,9 +246876,10 @@ pub fn NSGarbageCollector::conforms_to_protocol(protocol : NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -246009,9 +246896,10 @@ pub fn NSGarbageCollector::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -246021,9 +246909,10 @@ pub fn NSGarbageCollector::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -246033,9 +246922,10 @@ pub fn NSGarbageCollector::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -246045,9 +246935,10 @@ pub fn NSGarbageCollector::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -246056,9 +246947,10 @@ pub fn NSGarbageCollector::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -246067,9 +246959,10 @@ pub fn NSGarbageCollector::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -246078,9 +246971,10 @@ pub fn NSGarbageCollector::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -246094,9 +246988,10 @@ pub fn NSGarbageCollector::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -246110,9 +247005,10 @@ pub fn NSGarbageCollector::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -246121,9 +247017,10 @@ pub fn NSGarbageCollector::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -246133,9 +247030,10 @@ pub fn NSGarbageCollector::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -246159,9 +247057,10 @@ pub fn NSGarbageCollector::cancel_previous_perform_requests_with_target_selector
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -246173,9 +247072,10 @@ pub fn NSGarbageCollector::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -246184,9 +247084,10 @@ pub fn NSGarbageCollector::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -246195,9 +247096,10 @@ pub fn NSGarbageCollector::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn[S : ToNSString] NSGarbageCollector::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -246217,9 +247119,10 @@ pub fn[S : ToNSString] NSGarbageCollector::key_paths_for_values_affecting_value_
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn[S : ToNSString] NSGarbageCollector::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -246232,9 +247135,10 @@ pub fn[S : ToNSString] NSGarbageCollector::automatically_notifies_observers_for_
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn[S : ToNSString] NSGarbageCollector::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -246252,9 +247156,10 @@ pub fn[S : ToNSString] NSGarbageCollector::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -246272,9 +247177,10 @@ pub fn NSGarbageCollector::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Building Garbage Collected apps is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.10. Building Garbage Collected apps is no longer supported.")
 pub fn NSGarbageCollector::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSGarbageCollector"),
@@ -246452,7 +247358,8 @@ pub fn NSHost::localized_name(self : NSHost) -> String? {
 ///|
 /// Sets whether the host cache is enabled.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Caching no longer supported.
+#deprecated("Apple SDK: macOS 10.7. Caching no longer supported.")
 pub fn NSHost::set_host_cache_enabled(flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool_class(
     @Objc2Runtime.class_get(b"NSHost"),
@@ -246464,7 +247371,8 @@ pub fn NSHost::set_host_cache_enabled(flag : Bool) -> Unit {
 ///|
 /// Returns whether the host cache is enabled.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Caching no longer supported.
+#deprecated("Apple SDK: macOS 10.7. Caching no longer supported.")
 pub fn NSHost::is_host_cache_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSHost"),
@@ -246475,7 +247383,8 @@ pub fn NSHost::is_host_cache_enabled() -> Bool {
 ///|
 /// Clears the host cache.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Caching no longer supported.
+#deprecated("Apple SDK: macOS 10.7. Caching no longer supported.")
 pub fn NSHost::flush_host_cache() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSHost"),
@@ -247246,9 +248155,10 @@ pub fn[S : ToNSString] NSScriptClassDescription::has_writable_property_for_key(
 /// - Parameter key: The identifying key for a property of the receiver.
 /// - Returns: `true` if the property specified by `key` exists in the receiver or in the `NSScriptClassDescription` for any superclass, and is read only; otherwise, `false`.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsscriptclassdescription/isreadonlykey:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn[S : ToNSString] NSScriptClassDescription::is_read_only_key(
   self : NSScriptClassDescription,
   key : S,
@@ -263668,9 +264578,10 @@ pub fn NSSpellServerDelegate::on_record_response(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/init()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::init(
   self : NSUserNotification,
 ) -> NSUserNotification {
@@ -263691,9 +264602,10 @@ pub fn NSUserNotification::init(
 ///
 /// This value should be localized because it is presented to the user. The string is truncated to a length appropriate for display and the property is modified to reflect the truncation.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/title
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::title(self : NSUserNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -263707,9 +264619,10 @@ pub fn NSUserNotification::title(self : NSUserNotification) -> String? {
 ///
 /// This value should be localized because it is presented to the user. The string is truncated to a length appropriate for display and the property is modified to reflect the truncation.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/title
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_title(
   self : NSUserNotification,
   value : NSString?,
@@ -263731,9 +264644,10 @@ pub fn NSUserNotification::set_title(
 ///
 /// This value should be localized as it is presented to the user. The string is truncated to a length appropriate for display and the property is modified to reflect the truncation.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/subtitle
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::subtitle(self : NSUserNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -263747,9 +264661,10 @@ pub fn NSUserNotification::subtitle(self : NSUserNotification) -> String? {
 ///
 /// This value should be localized as it is presented to the user. The string is truncated to a length appropriate for display and the property is modified to reflect the truncation.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/subtitle
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_subtitle(
   self : NSUserNotification,
   value : NSString?,
@@ -263771,9 +264686,10 @@ pub fn NSUserNotification::set_subtitle(
 ///
 /// This value should be localized as it is presented to the user. The string is truncated to a length appropriate for display and the property is modified to reflect the truncation.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/informativetext
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::informative_text(
   self : NSUserNotification,
 ) -> String? {
@@ -263789,9 +264705,10 @@ pub fn NSUserNotification::informative_text(
 ///
 /// This value should be localized as it is presented to the user. The string is truncated to a length appropriate for display and the property is modified to reflect the truncation.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/informativetext
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_informative_text(
   self : NSUserNotification,
   value : NSString?,
@@ -263813,9 +264730,10 @@ pub fn NSUserNotification::set_informative_text(
 ///
 /// This value should be localized as it is presented to the user. The string is truncated to a length appropriate for display and the property is modified to reflect the truncation.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/actionbuttontitle
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::action_button_title(
   self : NSUserNotification,
 ) -> String {
@@ -263832,9 +264750,10 @@ pub fn NSUserNotification::action_button_title(
 ///
 /// This value should be localized as it is presented to the user. The string is truncated to a length appropriate for display and the property is modified to reflect the truncation.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/actionbuttontitle
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn[S : ToNSString] NSUserNotification::set_action_button_title(
   self : NSUserNotification,
   value : S,
@@ -263854,9 +264773,10 @@ pub fn[S : ToNSString] NSUserNotification::set_action_button_title(
 ///
 /// The `userInfo` content must be of reasonable serialized size (less than 1KB) or an exception is thrown.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/userinfo
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::user_info(
   self : NSUserNotification,
 ) -> NSDictionaryOf[NSString, NSObject]? {
@@ -263879,9 +264799,10 @@ pub fn NSUserNotification::user_info(
 ///
 /// The `userInfo` content must be of reasonable serialized size (less than 1KB) or an exception is thrown.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/userinfo
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_user_info(
   self : NSUserNotification,
   value : NSDictionary?,
@@ -263905,9 +264826,10 @@ pub fn NSUserNotification::set_user_info(
 ///
 /// After a notification is delivered, it may be presented to the user.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/deliverydate
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::delivery_date(self : NSUserNotification) -> NSDate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -263927,9 +264849,10 @@ pub fn NSUserNotification::delivery_date(self : NSUserNotification) -> NSDate? {
 ///
 /// After a notification is delivered, it may be presented to the user.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/deliverydate
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_delivery_date(
   self : NSUserNotification,
   value : NSDate?,
@@ -263953,9 +264876,10 @@ pub fn NSUserNotification::set_delivery_date(
 ///
 /// If a notification should be delivered at a time in a specific time zone (regardless of whether the user switches time zones), set this value to the specific time zone, for example the current time zone.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/deliverytimezone
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::delivery_time_zone(
   self : NSUserNotification,
 ) -> NSTimeZone? {
@@ -263977,9 +264901,10 @@ pub fn NSUserNotification::delivery_time_zone(
 ///
 /// If a notification should be delivered at a time in a specific time zone (regardless of whether the user switches time zones), set this value to the specific time zone, for example the current time zone.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/deliverytimezone
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_delivery_time_zone(
   self : NSUserNotification,
   value : NSTimeZone?,
@@ -264007,9 +264932,10 @@ pub fn NSUserNotification::set_delivery_time_zone(
 ///
 /// This value is ignored unless the user notification is scheduled with the `NSUserNotificationCenter` object.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/deliveryrepeatinterval
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::delivery_repeat_interval(
   self : NSUserNotification,
 ) -> NSDateComponents? {
@@ -264035,9 +264961,10 @@ pub fn NSUserNotification::delivery_repeat_interval(
 ///
 /// This value is ignored unless the user notification is scheduled with the `NSUserNotificationCenter` object.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/deliveryrepeatinterval
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_delivery_repeat_interval(
   self : NSUserNotification,
   value : NSDateComponents?,
@@ -264063,9 +264990,10 @@ pub fn NSUserNotification::set_delivery_repeat_interval(
 ///
 /// This value is used to sort the list of notifications in the user interface.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/actualdeliverydate
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::actual_delivery_date(
   self : NSUserNotification,
 ) -> NSDate? {
@@ -264085,9 +265013,10 @@ pub fn NSUserNotification::actual_delivery_date(
 ///
 /// In some cases, for example when your application is frontmost, the notification center may decide not to actually present a delivered notification. In that case, the value of this property is `NO`. It is set to `YES` if the notification was presented according to user preferences.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/ispresented
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::is_presented(self : NSUserNotification) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -264100,9 +265029,10 @@ pub fn NSUserNotification::is_presented(self : NSUserNotification) -> Bool {
 ///
 /// If this property is `YES` then the user notification was generated by a push notification (that is, remotely); if `NO` it was generated locally.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/isremote
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::is_remote(self : NSUserNotification) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -264117,9 +265047,10 @@ pub fn NSUserNotification::is_remote(self : NSUserNotification) -> Bool {
 ///
 /// A value of `nil` means no sound is played.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/soundname
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::sound_name(self : NSUserNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -264135,9 +265066,10 @@ pub fn NSUserNotification::sound_name(self : NSUserNotification) -> String? {
 ///
 /// A value of `nil` means no sound is played.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/soundname
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_sound_name(
   self : NSUserNotification,
   value : NSString?,
@@ -264159,9 +265091,10 @@ pub fn NSUserNotification::set_sound_name(
 ///
 /// Set to `NO` if the notification has no action button. This is the case for notifications that are purely for information and have no user action. The default value is `YES`.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/hasactionbutton
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::has_action_button(self : NSUserNotification) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -264174,9 +265107,10 @@ pub fn NSUserNotification::has_action_button(self : NSUserNotification) -> Bool 
 ///
 /// Set to `NO` if the notification has no action button. This is the case for notifications that are purely for information and have no user action. The default value is `YES`.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/hasactionbutton
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_has_action_button(
   self : NSUserNotification,
   value : Bool,
@@ -264193,9 +265127,10 @@ pub fn NSUserNotification::set_has_action_button(
 ///
 /// This property specifies why the user notification was sent to the `NSUserNotificationCenterDelegate` method `userNotificationCenter:didActivateNotification:`. The supported values are described in `NSUserNotificationActivationType`.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/activationtype-swift.property
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::activation_type(
   self : NSUserNotification,
 ) -> NSUserNotificationActivationType {
@@ -264215,9 +265150,10 @@ pub fn NSUserNotification::activation_type(
 ///
 /// An empty string will cause the default localized text to be used. A `nil` value is invalid.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/otherbuttontitle
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::other_button_title(
   self : NSUserNotification,
 ) -> String {
@@ -264236,9 +265172,10 @@ pub fn NSUserNotification::other_button_title(
 ///
 /// An empty string will cause the default localized text to be used. A `nil` value is invalid.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/otherbuttontitle
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn[S : ToNSString] NSUserNotification::set_other_button_title(
   self : NSUserNotification,
   value : S,
@@ -264256,7 +265193,10 @@ pub fn[S : ToNSString] NSUserNotification::set_other_button_title(
 ///
 /// The identifier is unique to a notification. A notification delivered with the same identifier as an existing notification replaces the existing notification rather than causing the display of a new notification.
 ///
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/identifier
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::identifier(self : NSUserNotification) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -264270,7 +265210,10 @@ pub fn NSUserNotification::identifier(self : NSUserNotification) -> String? {
 ///
 /// The identifier is unique to a notification. A notification delivered with the same identifier as an existing notification replaces the existing notification rather than causing the display of a new notification.
 ///
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/identifier
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_identifier(
   self : NSUserNotification,
   value : NSString?,
@@ -264292,7 +265235,10 @@ pub fn NSUserNotification::set_identifier(
 ///
 /// Set to `YES` if the notification has a reply button. The default value is `NO`. If this property and `hasActionButton` are both `YES`, the reply button is shown.
 ///
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/hasreplybutton
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::has_reply_button(self : NSUserNotification) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -264305,7 +265251,10 @@ pub fn NSUserNotification::has_reply_button(self : NSUserNotification) -> Bool {
 ///
 /// Set to `YES` if the notification has a reply button. The default value is `NO`. If this property and `hasActionButton` are both `YES`, the reply button is shown.
 ///
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/hasreplybutton
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_has_reply_button(
   self : NSUserNotification,
   value : Bool,
@@ -264320,7 +265269,10 @@ pub fn NSUserNotification::set_has_reply_button(
 ///|
 /// Optional placeholder string for inline reply field.
 ///
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/responseplaceholder
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::response_placeholder(
   self : NSUserNotification,
 ) -> String? {
@@ -264334,7 +265286,10 @@ pub fn NSUserNotification::response_placeholder(
 ///|
 /// Optional placeholder string for inline reply field.
 ///
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/responseplaceholder
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_response_placeholder(
   self : NSUserNotification,
   value : NSString?,
@@ -264356,7 +265311,10 @@ pub fn NSUserNotification::set_response_placeholder(
 ///
 /// When the user responds to a notification, the `NSUserNotificationCenterDelegate` method `userNotificationCenter:didActivateNotification:` is called with the notification, the `activationType` property set to `NSUserNotificationActivationTypeReplied`, and this property is set with the user's response.
 ///
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/response
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::response(
   self : NSUserNotification,
 ) -> NSAttributedString? {
@@ -264376,7 +265334,10 @@ pub fn NSUserNotification::response(
 ///
 /// This array contains `NSUserNotificationAction` objects that describe the different actions for a notification in addition to the default action described by `actionButtonTitle`.
 ///
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/additionalactions
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::additional_actions(
   self : NSUserNotification,
 ) -> NSArrayOf[NSUserNotificationAction]? {
@@ -264397,7 +265358,10 @@ pub fn NSUserNotification::additional_actions(
 ///
 /// This array contains `NSUserNotificationAction` objects that describe the different actions for a notification in addition to the default action described by `actionButtonTitle`.
 ///
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/additionalactions
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_additional_actions(
   self : NSUserNotification,
   value : NSArrayOf[NSUserNotificationAction]?,
@@ -264420,7 +265384,10 @@ pub fn NSUserNotification::set_additional_actions(
 ///
 /// This property specifies an additional action selected by the user when the user notification is sent to the `NSUserNotificationCenterDelegate` method `userNotificationCenter:didActivateNotification:`.
 ///
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
+///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotification/additionalactivationaction
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::additional_activation_action(
   self : NSUserNotification,
 ) -> NSUserNotificationAction? {
@@ -264436,9 +265403,10 @@ pub fn NSUserNotification::additional_activation_action(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264447,9 +265415,10 @@ pub fn NSUserNotification::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264458,9 +265427,10 @@ pub fn NSUserNotification::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::new() -> NSUserNotification {
   NSUserNotification::from_object(
     @Objc2Runtime.nonnull_result(
@@ -264475,9 +265445,10 @@ pub fn NSUserNotification::new() -> NSUserNotification {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::alloc() -> NSUserNotification {
   NSUserNotification::from_object(
     @Objc2Runtime.nonnull_result(
@@ -264492,9 +265463,10 @@ pub fn NSUserNotification::alloc() -> NSUserNotification {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -264506,9 +265478,10 @@ pub fn NSUserNotification::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::conforms_to_protocol(protocol : NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264518,9 +265491,10 @@ pub fn NSUserNotification::conforms_to_protocol(protocol : NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -264537,9 +265511,10 @@ pub fn NSUserNotification::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264549,9 +265524,10 @@ pub fn NSUserNotification::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264561,9 +265537,10 @@ pub fn NSUserNotification::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264573,9 +265550,10 @@ pub fn NSUserNotification::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264584,9 +265562,10 @@ pub fn NSUserNotification::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264595,9 +265574,10 @@ pub fn NSUserNotification::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264606,9 +265586,10 @@ pub fn NSUserNotification::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -264622,9 +265603,10 @@ pub fn NSUserNotification::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -264638,9 +265620,10 @@ pub fn NSUserNotification::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264649,9 +265632,10 @@ pub fn NSUserNotification::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264661,9 +265645,10 @@ pub fn NSUserNotification::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -264687,9 +265672,10 @@ pub fn NSUserNotification::cancel_previous_perform_requests_with_target_selector
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -264701,9 +265687,10 @@ pub fn NSUserNotification::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264712,9 +265699,10 @@ pub fn NSUserNotification::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264723,9 +265711,10 @@ pub fn NSUserNotification::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn[S : ToNSString] NSUserNotification::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -264745,9 +265734,10 @@ pub fn[S : ToNSString] NSUserNotification::key_paths_for_values_affecting_value_
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn[S : ToNSString] NSUserNotification::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -264760,9 +265750,10 @@ pub fn[S : ToNSString] NSUserNotification::automatically_notifies_observers_for_
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn[S : ToNSString] NSUserNotification::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -264780,9 +265771,10 @@ pub fn[S : ToNSString] NSUserNotification::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -264800,9 +265792,10 @@ pub fn NSUserNotification::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotification::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotification"),
@@ -264817,9 +265810,10 @@ pub fn NSUserNotification::class_for_keyed_unarchiver() -> Class {
 ///   - identifier: The identifier for the action.
 ///   - title: A localized string suitable for display to the user.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationaction/init(identifier:title:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::action_with_identifier(
   identifier? : NSString,
   title? : NSString,
@@ -264851,9 +265845,10 @@ pub fn NSUserNotificationAction::action_with_identifier(
 ///|
 /// The identifier for the user notification action.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationaction/identifier
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::identifier(
   self : NSUserNotificationAction,
 ) -> String? {
@@ -264867,9 +265862,10 @@ pub fn NSUserNotificationAction::identifier(
 ///|
 /// The localized title shown to the user.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationaction/title
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::title(
   self : NSUserNotificationAction,
 ) -> String? {
@@ -264881,9 +265877,10 @@ pub fn NSUserNotificationAction::title(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -264892,9 +265889,10 @@ pub fn NSUserNotificationAction::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -264903,9 +265901,10 @@ pub fn NSUserNotificationAction::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::init(
   self : NSUserNotificationAction,
 ) -> NSUserNotificationAction {
@@ -264922,9 +265921,10 @@ pub fn NSUserNotificationAction::init(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::new() -> NSUserNotificationAction {
   NSUserNotificationAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -264939,9 +265939,10 @@ pub fn NSUserNotificationAction::new() -> NSUserNotificationAction {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::alloc() -> NSUserNotificationAction {
   NSUserNotificationAction::from_object(
     @Objc2Runtime.nonnull_result(
@@ -264956,9 +265957,10 @@ pub fn NSUserNotificationAction::alloc() -> NSUserNotificationAction {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -264970,9 +265972,10 @@ pub fn NSUserNotificationAction::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::conforms_to_protocol(
   protocol : NSObject,
 ) -> Bool {
@@ -264984,9 +265987,10 @@ pub fn NSUserNotificationAction::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -265003,9 +266007,10 @@ pub fn NSUserNotificationAction::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -265015,9 +266020,10 @@ pub fn NSUserNotificationAction::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -265027,9 +266033,10 @@ pub fn NSUserNotificationAction::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -265039,9 +266046,10 @@ pub fn NSUserNotificationAction::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -265050,9 +266058,10 @@ pub fn NSUserNotificationAction::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -265061,9 +266070,10 @@ pub fn NSUserNotificationAction::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -265072,9 +266082,10 @@ pub fn NSUserNotificationAction::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -265088,9 +266099,10 @@ pub fn NSUserNotificationAction::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -265104,9 +266116,10 @@ pub fn NSUserNotificationAction::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -265115,9 +266128,10 @@ pub fn NSUserNotificationAction::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -265127,9 +266141,10 @@ pub fn NSUserNotificationAction::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -265153,9 +266168,10 @@ pub fn NSUserNotificationAction::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -265167,9 +266183,10 @@ pub fn NSUserNotificationAction::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -265178,9 +266195,10 @@ pub fn NSUserNotificationAction::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -265189,9 +266207,10 @@ pub fn NSUserNotificationAction::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn[S : ToNSString] NSUserNotificationAction::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -265211,9 +266230,10 @@ pub fn[S : ToNSString] NSUserNotificationAction::key_paths_for_values_affecting_
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn[S : ToNSString] NSUserNotificationAction::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -265226,9 +266246,10 @@ pub fn[S : ToNSString] NSUserNotificationAction::automatically_notifies_observer
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn[S : ToNSString] NSUserNotificationAction::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -265246,9 +266267,10 @@ pub fn[S : ToNSString] NSUserNotificationAction::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -265266,9 +266288,10 @@ pub fn NSUserNotificationAction::class_fallbacks_for_keyed_archiver() -> NSArray
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationAction::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotificationAction"),
@@ -265279,9 +266302,10 @@ pub fn NSUserNotificationAction::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Returns the default user notification center.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter/default
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::default_user_notification_center() -> NSUserNotificationCenter {
   NSUserNotificationCenter::from_object(
     @Objc2Runtime.nonnull_result(
@@ -265300,9 +266324,10 @@ pub fn NSUserNotificationCenter::default_user_notification_center() -> NSUserNot
 ///
 /// The delegate must conform to the `NSUserNotificationCenterDelegate` protocol.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter/delegate
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::delegate(
   self : NSUserNotificationCenter,
 ) -> NSUserNotificationCenterDelegate? {
@@ -265322,9 +266347,10 @@ pub fn NSUserNotificationCenter::delegate(
 ///
 /// The delegate must conform to the `NSUserNotificationCenterDelegate` protocol.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter/delegate
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::set_delegate(
   self : NSUserNotificationCenter,
   value : NSUserNotificationCenterDelegate?,
@@ -265346,9 +266372,10 @@ pub fn NSUserNotificationCenter::set_delegate(
 ///
 /// Newly scheduled notifications are added to the end of the array. You may also bulk-schedule notifications by setting this array. Bulk setting new scheduled notifications unschedules existing notifications.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter/schedulednotifications
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::scheduled_notifications(
   self : NSUserNotificationCenter,
 ) -> NSArrayOf[NSUserNotification] {
@@ -265370,9 +266397,10 @@ pub fn NSUserNotificationCenter::scheduled_notifications(
 ///
 /// Newly scheduled notifications are added to the end of the array. You may also bulk-schedule notifications by setting this array. Bulk setting new scheduled notifications unschedules existing notifications.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter/schedulednotifications
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::set_scheduled_notifications(
   self : NSUserNotificationCenter,
   value : NSArrayOf[NSUserNotification],
@@ -265393,9 +266421,10 @@ pub fn NSUserNotificationCenter::set_scheduled_notifications(
 ///
 /// Scheduled notifications are added to the end of the notification queue.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter/schedulenotification(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::schedule_notification(
   self : NSUserNotificationCenter,
   notification : NSUserNotification,
@@ -265417,9 +266446,10 @@ pub fn NSUserNotificationCenter::schedule_notification(
 ///
 /// If the notification is not in the scheduled list, nothing happens.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter/removeschedulednotification(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::remove_scheduled_notification(
   self : NSUserNotificationCenter,
   notification : NSUserNotification,
@@ -265438,9 +266468,10 @@ pub fn NSUserNotificationCenter::remove_scheduled_notification(
 ///
 /// Note that these may or may not have been actually presented to the user. See the `presented` property in the `NSUserNotification` class.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter/deliverednotifications
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::delivered_notifications(
   self : NSUserNotificationCenter,
 ) -> NSArrayOf[NSUserNotification] {
@@ -265465,9 +266496,10 @@ pub fn NSUserNotificationCenter::delivered_notifications(
 ///
 /// The notification will be presented to the user (subject to the user's preferences). The `presented` property of the `NSUserNotification` object will always be set to `YES` if a notification is delivered using this method.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter/deliver(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::deliver_notification(
   self : NSUserNotificationCenter,
   notification : NSUserNotification,
@@ -265487,9 +266519,10 @@ pub fn NSUserNotificationCenter::deliver_notification(
 ///
 /// If the user notification is not in the delivered notifications list, nothing happens.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter/removedeliverednotification(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::remove_delivered_notification(
   self : NSUserNotificationCenter,
   notification : NSUserNotification,
@@ -265504,9 +266537,10 @@ pub fn NSUserNotificationCenter::remove_delivered_notification(
 ///|
 /// Remove all delivered user notifications from the user notification center.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenter/removealldeliverednotifications()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::remove_all_delivered_notifications(
   self : NSUserNotificationCenter,
 ) -> Unit {
@@ -265517,9 +266551,10 @@ pub fn NSUserNotificationCenter::remove_all_delivered_notifications(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265528,9 +266563,10 @@ pub fn NSUserNotificationCenter::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265539,9 +266575,10 @@ pub fn NSUserNotificationCenter::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::init(
   self : NSUserNotificationCenter,
 ) -> NSUserNotificationCenter {
@@ -265558,9 +266595,10 @@ pub fn NSUserNotificationCenter::init(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::new() -> NSUserNotificationCenter {
   NSUserNotificationCenter::from_object(
     @Objc2Runtime.nonnull_result(
@@ -265575,9 +266613,10 @@ pub fn NSUserNotificationCenter::new() -> NSUserNotificationCenter {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::alloc() -> NSUserNotificationCenter {
   NSUserNotificationCenter::from_object(
     @Objc2Runtime.nonnull_result(
@@ -265592,9 +266631,10 @@ pub fn NSUserNotificationCenter::alloc() -> NSUserNotificationCenter {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -265606,9 +266646,10 @@ pub fn NSUserNotificationCenter::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::conforms_to_protocol(
   protocol : NSObject,
 ) -> Bool {
@@ -265620,9 +266661,10 @@ pub fn NSUserNotificationCenter::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> NSMethodSignature? {
@@ -265639,9 +266681,10 @@ pub fn NSUserNotificationCenter::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265651,9 +266694,10 @@ pub fn NSUserNotificationCenter::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265663,9 +266707,10 @@ pub fn NSUserNotificationCenter::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265675,9 +266720,10 @@ pub fn NSUserNotificationCenter::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265686,9 +266732,10 @@ pub fn NSUserNotificationCenter::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265697,9 +266744,10 @@ pub fn NSUserNotificationCenter::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265708,9 +266756,10 @@ pub fn NSUserNotificationCenter::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -265724,9 +266773,10 @@ pub fn NSUserNotificationCenter::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -265740,9 +266790,10 @@ pub fn NSUserNotificationCenter::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265751,9 +266802,10 @@ pub fn NSUserNotificationCenter::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265763,9 +266815,10 @@ pub fn NSUserNotificationCenter::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::cancel_previous_perform_requests_with_target_selector(
   a_target : NSObject,
   a_selector : Sel,
@@ -265789,9 +266842,10 @@ pub fn NSUserNotificationCenter::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::cancel_previous_perform_requests_with_target(
   a_target : NSObject,
 ) -> Unit {
@@ -265803,9 +266857,10 @@ pub fn NSUserNotificationCenter::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265814,9 +266869,10 @@ pub fn NSUserNotificationCenter::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265825,9 +266881,10 @@ pub fn NSUserNotificationCenter::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn[S : ToNSString] NSUserNotificationCenter::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> NSSetOf[NSString] {
@@ -265847,9 +266904,10 @@ pub fn[S : ToNSString] NSUserNotificationCenter::key_paths_for_values_affecting_
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn[S : ToNSString] NSUserNotificationCenter::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -265862,9 +266920,10 @@ pub fn[S : ToNSString] NSUserNotificationCenter::automatically_notifies_observer
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn[S : ToNSString] NSUserNotificationCenter::set_keys(
   keys : NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -265882,9 +266941,10 @@ pub fn[S : ToNSString] NSUserNotificationCenter::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::class_fallbacks_for_keyed_archiver() -> NSArrayOf[
   NSString,
 ] {
@@ -265902,9 +266962,10 @@ pub fn NSUserNotificationCenter::class_fallbacks_for_keyed_archiver() -> NSArray
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenter::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSUserNotificationCenter"),
@@ -265923,9 +266984,10 @@ pub fn NSUserNotificationCenter::class_for_keyed_unarchiver() -> Class {
 ///
 /// This delegate method is invoked before the `userNotificationCenter:shouldPresentNotification:` delegate method.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenterdelegate/usernotificationcenter(_:diddeliver:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenterDelegate::user_notification_center_did_deliver_notification(
   self : NSUserNotificationCenterDelegate,
   center : NSUserNotificationCenter,
@@ -265952,9 +267014,10 @@ pub fn NSUserNotificationCenterDelegate::user_notification_center_did_deliver_no
 ///
 /// To take an action when your application is launched as a result of a user clicking on a notification, be sure to implement the `applicationDidFinishLaunching:` method in the application class that implements the `NSApplicationDelegate` protocol. The notification parameter to that method has a `userInfo` dictionary, and if that dictionary has the `NSApplicationLaunchUserNotificationKey` key, the value of that key is the `NSUserNotification` object that caused the application to launch.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenterdelegate/usernotificationcenter(_:didactivate:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenterDelegate::user_notification_center_did_activate_notification(
   self : NSUserNotificationCenterDelegate,
   center : NSUserNotificationCenter,
@@ -265978,9 +267041,10 @@ pub fn NSUserNotificationCenterDelegate::user_notification_center_did_activate_n
 ///   - notification: The user notification object.
 /// - Returns: `YES` if the user notification should be displayed regardless; `NO` otherwise.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsusernotificationcenterdelegate/usernotificationcenter(_:shouldpresent:)
+#deprecated("Apple SDK: macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API.")
 pub fn NSUserNotificationCenterDelegate::user_notification_center_should_present_notification(
   self : NSUserNotificationCenterDelegate,
   center : NSUserNotificationCenter,
@@ -285234,9 +286298,10 @@ pub fn ns_copy_memory_pages(
 extern "C" fn objc2_ffi_ns_real_memory_available() -> Int64 = "NSRealMemoryAvailable"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use NSProcessInfo instead.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nsrealmemoryavailable()
+#deprecated("Apple SDK: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use NSProcessInfo instead.")
 pub fn ns_real_memory_available() -> UInt64 {
   objc2_ffi_ns_real_memory_available().reinterpret_as_uint64()
 }
@@ -285279,9 +286344,10 @@ extern "C" fn objc2_ffi_ns_copy_object(
 ///|
 /// Creates an exact copy of an object.
 ///
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nscopyobject
+#deprecated("Apple SDK: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Not supported.")
 pub fn[S : @Objc2Runtime.IsCFType] ns_copy_object(
   object : Object,
   extra_bytes : UInt64,
@@ -286307,9 +287373,10 @@ extern "C" fn objc2_ffi_nx_read_ns_object_from_coder(
 /// - Parameter decoder: The coder from which to read the object.
 /// - Returns: The next object from the coder.
 ///
-/// Deprecated: macOS 10.5, iOS 2.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/foundation/nxreadnsobjectfromcoder
+#deprecated("Apple SDK: macOS 10.5. Not supported.")
 pub fn nx_read_ns_object_from_coder(
   decoder : NSCoder,
 ) -> NSObject? raise @Objc2Runtime.CocoaError {

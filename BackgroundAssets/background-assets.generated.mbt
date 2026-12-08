@@ -1445,9 +1445,10 @@ pub fn BADownloaderExtension::background_download_finished_with_file_url(
 /// This method is advisory only, there will be instances where the extension is terminated before this method is invoked.
 /// Do not rely on this method being invoked before the extension is terminated.
 ///
-/// Deprecated: macOS 13.3, iOS 16.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.3, iOS 16.4. extensionWillTerminate will not be invoked in all applicable circumstances and should not be relied upon.
 ///
 /// Docs: https://developer.apple.com/documentation/backgroundassets/badownloaderextension-zuvm/extensionwillterminate
+#deprecated("Apple SDK: macOS 13.3, iOS 16.4. extensionWillTerminate will not be invoked in all applicable circumstances and should not be relied upon.")
 pub fn BADownloaderExtension::extension_will_terminate(
   self : BADownloaderExtension,
 ) -> Unit {
@@ -4357,9 +4358,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAURLDownload::i
 /// - `request`: The request used to perform the download. The URL provided inside of the request must be a https scheme.
 /// - `applicationGroupIdentifier`: The identifier of the application group that should used to store the finished download.
 ///
-/// Deprecated: macOS 13.3, iOS 16.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.3, iOS 16.4.
 ///
 /// Docs: https://developer.apple.com/documentation/backgroundassets/baurldownload/init(identifier:request:applicationgroupidentifier:)
+#deprecated("Apple SDK: macOS 13.3, iOS 16.4.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAURLDownload::init_with_identifier(
   self : BAURLDownload,
   identifier : S,
@@ -4394,9 +4396,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAURLDownload::i
 /// - `priority`: A priority between @c BADownloaderPriorityMin - @c BADownloaderPriorityMax which is used to order the downloads for this process.
 ///   It is recommended to use  @c BADownloaderPriorityDefault if download priority does not matter.
 ///
-/// Deprecated: macOS 13.3, iOS 16.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.3, iOS 16.4.
 ///
 /// Docs: https://developer.apple.com/documentation/backgroundassets/baurldownload/init(identifier:request:applicationgroupidentifier:priority:)
+#deprecated("Apple SDK: macOS 13.3, iOS 16.4.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAURLDownload::init_with_identifier_request_application_group_identifier_priority(
   self : BAURLDownload,
   identifier : S,
@@ -7212,7 +7215,10 @@ pub fn[S : @Foundation.ToNSString] BAAssetPackManager::remove_asset_pack_with_id
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Send -getManifestWithCompletionHandler: to obtain a manifest, and send -assetPacks to that manifest to obtain the set of asset packs.
+///
 /// Docs: https://developer.apple.com/documentation/backgroundassets/baassetpackmanager/getallassetpackswithcompletionhandler:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Send -getManifestWithCompletionHandler: to obtain a manifest, and send -assetPacks to that manifest to obtain the set of asset packs.")
 pub fn BAAssetPackManager::get_all_asset_packs(
   self : BAAssetPackManager,
   completion_handler : (@Foundation.NSSet?, @Objc2Runtime.CocoaError?) -> Unit,
@@ -7256,7 +7262,10 @@ pub fn BAAssetPackManager::get_all_asset_packs_raw(
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Send -getManifestWithCompletionHandler: to obtain a manifest, and send -assetPackWithIdentifier: to that manifest to obtain an asset pack.
+///
 /// Docs: https://developer.apple.com/documentation/backgroundassets/baassetpackmanager/getassetpackwithidentifier:completionhandler:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Send -getManifestWithCompletionHandler: to obtain a manifest, and send -assetPackWithIdentifier: to that manifest to obtain an asset pack.")
 pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_asset_pack_with_identifier(
   self : BAAssetPackManager,
   asset_pack_identifier : S,
@@ -7306,7 +7315,10 @@ pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_asset_pack_with_ident
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 26.4, iOS 26.4, visionOS 26.4.
+///
 /// Docs: https://developer.apple.com/documentation/backgroundassets/baassetpackmanager/getstatusofassetpackwithidentifier:completionhandler:
+#deprecated("Apple SDK: macOS 26.4, iOS 26.4, visionOS 26.4.")
 pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_status_of_asset_pack_with_identifier(
   self : BAAssetPackManager,
   asset_pack_identifier : S,
@@ -8158,7 +8170,10 @@ pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::remove_asset_pack_w
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Send -getManifestWithCompletionHandler: to obtain a manifest, and send -assetPacks to that manifest to obtain the set of asset packs.
+///
 /// Docs: https://developer.apple.com/documentation/backgroundassets/baassetpackmanager/getallassetpackswithcompletionhandler:
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, visionOS 27.0. Send -getManifestWithCompletionHandler: to obtain a manifest, and send -assetPacks to that manifest to obtain the set of asset packs.")
 pub async fn BAAssetPackManager::get_all_asset_packs_async(
   self : BAAssetPackManager,
 ) -> @Foundation.NSSet? raise @Objc2Runtime.CocoaError {
@@ -8184,6 +8199,8 @@ pub async fn BAAssetPackManager::get_all_asset_packs_async(
 ///   - completionHandler: A block that receives the asset pack or an error if one occurs.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
+///
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, visionOS 27.0. Send -getManifestWithCompletionHandler: to obtain a manifest, and send -assetPackWithIdentifier: to that manifest to obtain an asset pack.
 ///
 /// Docs: https://developer.apple.com/documentation/backgroundassets/baassetpackmanager/getassetpackwithidentifier:completionhandler:
 pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::get_asset_pack_with_identifier_async(
@@ -8217,6 +8234,8 @@ pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::get_asset_pack_with
 ///   - completionHandler: A block that receives the asset pack’s status or an error if one occurs.
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
+///
+/// Deprecated (SDK): macOS 26.4, iOS 26.4, visionOS 26.4.
 ///
 /// Docs: https://developer.apple.com/documentation/backgroundassets/baassetpackmanager/getstatusofassetpackwithidentifier:completionhandler:
 pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::get_status_of_asset_pack_with_identifier_async(

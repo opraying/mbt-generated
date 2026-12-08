@@ -2684,6 +2684,8 @@ pub fn EKAlarm::set_sound_name(
 ///             Trying to save or modify a procedure alarm will result in a save error.
 ///             Editing other aspects of events or reminders that have existing procedure alarms is allowed as long as the alarm isn't modified.
 ///
+/// Deprecated on macOS 10.9; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/eventkit/ekalarm/url
 pub fn EKAlarm::url(self : EKAlarm) -> @Foundation.NSURL? {
   match
@@ -2705,6 +2707,8 @@ pub fn EKAlarm::url(self : EKAlarm) -> @Foundation.NSURL? {
 ///             Note: Starting with OS X 10.9, it is not possible to create new procedure alarms or view URLs for existing procedure alarms.
 ///             Trying to save or modify a procedure alarm will result in a save error.
 ///             Editing other aspects of events or reminders that have existing procedure alarms is allowed as long as the alarm isn't modified.
+///
+/// Deprecated on macOS 10.9; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/eventkit/ekalarm/url
 pub fn EKAlarm::set_url(self : EKAlarm, value : @Foundation.NSURL?) -> Unit {
@@ -3089,6 +3093,8 @@ pub fn EKEventStore::authorization_status_for_entity_type(
 /// Parameters:
 /// - `entityTypes`: A bit mask of entity types to which you want access
 ///
+/// Deprecated on macOS 10.9; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/eventkit/ekeventstore/initwithaccesstoentitytypes:
 pub fn EKEventStore::init_with_access_to_entity_types(
   self : EKEventStore,
@@ -3232,9 +3238,10 @@ pub fn EKEventStore::request_full_access_to_reminders_raw(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use -requestFullAccessToEventsWithCompletion:, -requestWriteOnlyAccessToEventsWithCompletion:, or -requestFullAccessToRemindersWithCompletion:.
 ///
 /// Docs: https://developer.apple.com/documentation/eventkit/ekeventstore/requestaccess(to:completion:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use -requestFullAccessToEventsWithCompletion:, -requestWriteOnlyAccessToEventsWithCompletion:, or -requestFullAccessToRemindersWithCompletion:.")
 pub fn EKEventStore::request_access_to_entity_type(
   self : EKEventStore,
   entity_type : EKEntityType,
@@ -4155,7 +4162,10 @@ pub fn EKEventStore::refresh_sources_if_necessary(self : EKEventStore) -> Unit {
 ///              and only returns calendars that support events. If you want reminder calendars
 ///              you should use calendarsForEntityType:
 ///
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/eventkit/ekeventstore/calendars
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0.")
 pub fn EKEventStore::calendars(
   self : EKEventStore,
 ) -> @Foundation.NSArrayOf[EKCalendar] {
@@ -4538,9 +4548,10 @@ pub async fn EKEventStore::request_full_access_to_reminders_async(
 }
 
 ///|
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use -requestFullAccessToEventsWithCompletion:, -requestWriteOnlyAccessToEventsWithCompletion:, or -requestFullAccessToRemindersWithCompletion:.
 ///
 /// Docs: https://developer.apple.com/documentation/eventkit/ekeventstore/requestaccess(to:completion:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use -requestFullAccessToEventsWithCompletion:, -requestWriteOnlyAccessToEventsWithCompletion:, or -requestFullAccessToRemindersWithCompletion:.")
 pub async fn EKEventStore::request_access_to_entity_type_async(
   self : EKEventStore,
   entity_type : EKEntityType,
@@ -4839,7 +4850,10 @@ pub fn EKCalendar::allowed_entity_types(
 }
 
 ///|
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/eventkit/ekcalendar/init(eventstore:)
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0.")
 pub fn EKCalendar::calendar_with_event_store(
   event_store : EKEventStore,
 ) -> EKCalendar {
@@ -5662,7 +5676,10 @@ pub fn EKCalendarItem::remove_recurrence_rule(
 ///|
 /// This is now deprecated; use calendarItemIdentifier instead.
 ///
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/eventkit/ekcalendaritem/uuid
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0.")
 pub fn EKCalendarItem::uuid(self : EKCalendarItem) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -6376,6 +6393,8 @@ pub fn EKEvent::birthday_contact_identifier(self : EKEvent) -> String? {
 ///             the Address Book unique ID of the person this event was created for. For any other type of event,
 ///             this property returns nil.
 ///
+/// Deprecated on macOS 10.11; still current on the other platforms. Use birthdayContactIdentifier instead.
+///
 /// Docs: https://developer.apple.com/documentation/eventkit/ekevent/birthdaypersonuniqueid
 pub fn EKEvent::birthday_person_unique_id(self : EKEvent) -> String? {
   @Objc2Runtime.msg_send_str(
@@ -6392,7 +6411,10 @@ pub fn EKEvent::birthday_person_unique_id(self : EKEvent) -> String? {
 ///             the Address Book ID of the person this event was created for. For any other type of event,
 ///             this property returns -1.
 ///
+/// Deprecated (SDK): iOS 9.0, watchOS 2.0. Use birthdayContactIdentifier instead.
+///
 /// Docs: https://developer.apple.com/documentation/eventkit/ekevent/birthdaypersonid
+#deprecated("Apple SDK: iOS 9.0, watchOS 2.0. Use birthdayContactIdentifier instead.")
 pub fn EKEvent::birthday_person_id(self : EKEvent) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -9498,7 +9520,10 @@ pub fn EKSource::is_delegate(self : EKSource) -> Bool {
 ///|
 /// This is now deprecated in favor of -[EKSource calendarsForEntityType:]
 ///
+/// Deprecated (SDK): iOS 6.0, watchOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/eventkit/eksource/calendars
+#deprecated("Apple SDK: iOS 6.0, watchOS 2.0.")
 pub fn EKSource::calendars(self : EKSource) -> @Foundation.NSSetOf[EKCalendar] {
   let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
     @Objc2Runtime.nonnull_result(

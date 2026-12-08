@@ -3122,7 +3122,10 @@ pub fn QLThumbnailGenerator::save_best_representation_for_request_to_file_at_url
 /// - `completionHandler`
 ///   Always called when the thumbnail generation is over. Will contain an error if the thumbnail could not be successfully saved to disk at fileURL.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/quicklookthumbnailing/qlthumbnailgenerator/savebestrepresentation(for:to:contenttype:completion:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, visionOS 2.0.")
 pub fn[S : @Foundation.ToNSString] QLThumbnailGenerator::save_best_representation_for_request_to_file_at_url_with_content_type(
   self : QLThumbnailGenerator,
   request : QLThumbnailGenerationRequest,
@@ -3571,6 +3574,8 @@ pub async fn QLThumbnailGenerator::save_best_representation_for_request_to_file_
 /// - `contentType`: An image content type to save the thumbnail as, supported by CGImageDestination, such as kUTTypePNG or kUTTypeJPEG
 /// - `completionHandler`
 ///   Always called when the thumbnail generation is over. Will contain an error if the thumbnail could not be successfully saved to disk at fileURL.
+///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, visionOS 2.0.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklookthumbnailing/qlthumbnailgenerator/savebestrepresentation(for:to:contenttype:completion:)
 pub async fn[S : @Foundation.ToNSString] QLThumbnailGenerator::save_best_representation_for_request_to_file_at_url_with_content_type_async(

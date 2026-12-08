@@ -9211,9 +9211,10 @@ extern "C" fn objc2_ffi_cf_gregorian_date_is_valid(
 ) -> Bool = "objc2_CFGregorianDateIsValid"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfgregoriandateisvalid(_:_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.")
 pub fn cf_gregorian_date_is_valid(
   gdate : (Int32, Int32, Int32, Int32, Int32, Double),
   unit_flags : UInt64,
@@ -9242,9 +9243,10 @@ extern "C" fn objc2_ffi_cf_gregorian_date_get_absolute_time(
 ) -> Double = "objc2_CFGregorianDateGetAbsoluteTime"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfgregoriandategetabsolutetime(_:_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.")
 pub fn cf_gregorian_date_get_absolute_time(
   gdate : (Int32, Int32, Int32, Int32, Int32, Double),
   tz : CFTimeZone,
@@ -9268,9 +9270,10 @@ extern "C" fn objc2_pack_cf_absolute_time_get_gregorian_date(
 ) -> Int32 = "objc2_CFAbsoluteTimeGetGregorianDate_pack"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfabsolutetimegetgregoriandate(_:_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.")
 pub fn cf_absolute_time_get_gregorian_date(
   at : Double,
   tz : CFTimeZone,
@@ -9300,9 +9303,10 @@ extern "C" fn objc2_ffi_cf_absolute_time_add_gregorian_units(
 ) -> Double = "objc2_CFAbsoluteTimeAddGregorianUnits"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfabsolutetimeaddgregorianunits(_:_:_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.")
 pub fn cf_absolute_time_add_gregorian_units(
   at : Double,
   tz : CFTimeZone,
@@ -9330,9 +9334,10 @@ extern "C" fn objc2_pack_cf_absolute_time_get_difference_as_gregorian_units(
 ) -> Int32 = "objc2_CFAbsoluteTimeGetDifferenceAsGregorianUnits_pack"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfabsolutetimegetdifferenceasgregorianunits(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.")
 pub fn cf_absolute_time_get_difference_as_gregorian_units(
   at1 : Double,
   at2 : Double,
@@ -9356,30 +9361,33 @@ pub fn cf_absolute_time_get_difference_as_gregorian_units(
 }
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfabsolutetimegetdayofweek(_:_:)
 #borrow(tz)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.")
 pub extern "C" fn cf_absolute_time_get_day_of_week(
   at : Double,
   tz : CFTimeZone,
 ) -> Int32 = "CFAbsoluteTimeGetDayOfWeek"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfabsolutetimegetdayofyear(_:_:)
 #borrow(tz)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.")
 pub extern "C" fn cf_absolute_time_get_day_of_year(
   at : Double,
   tz : CFTimeZone,
 ) -> Int32 = "CFAbsoluteTimeGetDayOfYear"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfabsolutetimegetweekofyear(_:_:)
 #borrow(tz)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFCalendar or NSCalendar API instead.")
 pub extern "C" fn cf_absolute_time_get_week_of_year(
   at : Double,
   tz : CFTimeZone,
@@ -13952,9 +13960,10 @@ extern "C" fn objc2_ffi_cf_preferences_copy_application_list(
 ) -> CFArray = "CFPreferencesCopyApplicationList"
 
 ///|
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Unsupported API.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpreferencescopyapplicationlist(_:_:)
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Unsupported API.")
 pub fn[S : AsCFString, S2 : AsCFString] cf_preferences_copy_application_list(
   user_name : S,
   host_name : S2,
@@ -14443,9 +14452,10 @@ extern "C" fn objc2_ffi_cfurl_copy_parameter_string(
 ) -> CFString = "CFURLCopyParameterString"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. The CFURLCopyParameterString function is deprecated. Post deprecation for applications linked with or after the macOS 10.15, and for all iOS, watchOS, and tvOS applications, CFURLCopyParameterString will always return NULL, and the CFURLCopyPath(), CFURLCopyStrictPath(), and CFURLCopyFileSystemPath() functions will return the complete path including the semicolon separator and params component if the URL string contains them.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcopyparameterstring(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. The CFURLCopyParameterString function is deprecated. Post deprecation for applications linked with or after the macOS 10.15, and for all iOS, watchOS, and tvOS applications, CFURLCopyParameterString will always return NULL, and the CFURLCopyPath(), CFURLCopyStrictPath(), and CFURLCopyFileSystemPath() functions will return the complete path including the semicolon separator and params component if the URL string contains them.")
 pub fn[S : AsCFString] cfurl_copy_parameter_string(
   an_url : CFURL,
   characters_to_leave_escaped : S,
@@ -14692,9 +14702,10 @@ extern "C" fn objc2_ffi_cfurl_create_string_by_replacing_percent_escapes_using_e
 ) -> CFString = "CFURLCreateStringByReplacingPercentEscapesUsingEncoding"
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use [NSString stringByRemovingPercentEncoding] or CFURLCreateStringByReplacingPercentEscapes() instead, which always uses the recommended UTF-8 encoding.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatestringbyreplacingpercentescapesusingencoding(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use [NSString stringByRemovingPercentEncoding] or CFURLCreateStringByReplacingPercentEscapes() instead, which always uses the recommended UTF-8 encoding.")
 pub fn[S : AsCFString, S2 : AsCFString] cfurl_create_string_by_replacing_percent_escapes_using_encoding(
   allocator? : CFAllocator,
   orig_string : S,
@@ -14728,9 +14739,10 @@ extern "C" fn objc2_ffi_cfurl_create_string_by_adding_percent_escapes(
 ) -> CFString = "CFURLCreateStringByAddingPercentEscapes"
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use [NSString stringByAddingPercentEncodingWithAllowedCharacters:] instead, which always uses the recommended UTF-8 encoding, and which encodes for a specific URL component or subcomponent (since each URL component or subcomponent has different rules for what characters are valid).
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatestringbyaddingpercentescapes(_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use [NSString stringByAddingPercentEncodingWithAllowedCharacters:] instead, which always uses the recommended UTF-8 encoding, and which encodes for a specific URL component or subcomponent (since each URL component or subcomponent has different rules for what characters are valid).")
 pub fn[S : AsCFString, S2 : AsCFString, S3 : AsCFString] cfurl_create_string_by_adding_percent_escapes(
   allocator? : CFAllocator,
   original_string : S,
@@ -15250,7 +15262,7 @@ extern "C" fn objc2_ffi_cfurl_create_bookmark_data_from_alias_record(
 ) -> CFData = "objc2_CFURLCreateBookmarkDataFromAliasRecord"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated on macOS 11.0; still current on the other platforms. The Carbon Alias Manager is deprecated. This function should only be used to convert Carbon AliasRecords to bookmark data.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatebookmarkdatafromaliasrecord(_:_:)
 pub fn[S : AsCFData] cfurl_create_bookmark_data_from_alias_record(
@@ -17230,9 +17242,10 @@ extern "C" fn objc2_ffi_cf_property_list_create_from_xml_data(
 ) -> CFType = "objc2_CFPropertyListCreateFromXMLData"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFPropertyListCreateWithData instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatefromxmldata(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFPropertyListCreateWithData instead.")
 pub fn[S : AsCFData] cf_property_list_create_from_xml_data(
   allocator? : CFAllocator,
   xml_data : S,
@@ -17260,9 +17273,10 @@ extern "C" fn objc2_ffi_cf_property_list_create_xml_data(
 ) -> CFData = "CFPropertyListCreateXMLData"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFPropertyListCreateData instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatexmldata(_:_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFPropertyListCreateData instead.")
 pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_xml_data(
   allocator? : CFAllocator,
   property_list : S,
@@ -17334,9 +17348,10 @@ extern "C" fn objc2_ffi_cf_property_list_write_to_stream(
 ) -> Int64 = "objc2_CFPropertyListWriteToStream"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFPropertyListWrite instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistwritetostream(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFPropertyListWrite instead.")
 pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_write_to_stream(
   property_list : S,
   stream : CFWriteStream,
@@ -17361,9 +17376,10 @@ extern "C" fn objc2_ffi_cf_property_list_create_from_stream(
 ) -> CFType = "objc2_CFPropertyListCreateFromStream"
 
 ///|
-/// Deprecated: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFPropertyListCreateWithStream instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfpropertylistcreatefromstream(_:_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10, iOS 8.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFPropertyListCreateWithStream instead.")
 pub fn cf_property_list_create_from_stream(
   allocator? : CFAllocator,
   stream : CFReadStream,
@@ -18545,9 +18561,10 @@ extern "C" fn objc2_lane_cfurl_create_data_and_properties_from_resource_1(
 ) -> CFDictionary = "objc2_lane_ptr"
 
 ///|
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. For resource data, use the CFReadStream API. For file resource properties, use CFURLCopyResourcePropertiesForKeys.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatedataandpropertiesfromresource(_:_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. For resource data, use the CFReadStream API. For file resource properties, use CFURLCopyResourcePropertiesForKeys.")
 pub fn[S : AsCFArray] cfurl_create_data_and_properties_from_resource(
   allocator? : CFAllocator,
   url : CFURL,
@@ -18585,9 +18602,10 @@ extern "C" fn objc2_ffi_cfurl_write_data_and_properties_to_resource(
 ) -> Bool = "objc2_CFURLWriteDataAndPropertiesToResource"
 
 ///|
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. For resource data, use the CFWriteStream API. For file resource properties, use CFURLSetResourcePropertiesForKeys.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlwritedataandpropertiestoresource(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. For resource data, use the CFWriteStream API. For file resource properties, use CFURLSetResourcePropertiesForKeys.")
 pub fn[S : AsCFData, S2 : AsCFDictionary] cfurl_write_data_and_properties_to_resource(
   url : CFURL,
   data_to_write : S,
@@ -18611,9 +18629,10 @@ extern "C" fn objc2_ffi_cfurl_destroy_resource(
 ) -> Bool = "objc2_CFURLDestroyResource"
 
 ///|
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFURLGetFileSystemRepresentation and removefile(3) instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurldestroyresource(_:_:)
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFURLGetFileSystemRepresentation and removefile(3) instead.")
 pub fn cfurl_destroy_resource(url : CFURL, error_code : Ref[Int32]) -> Bool {
   let objc2_error_code_buf = @Objc2Runtime.ref_i32_buf(error_code)
   defer @Objc2Runtime.ref_i32_back(objc2_error_code_buf, error_code)
@@ -18630,9 +18649,10 @@ extern "C" fn objc2_ffi_cfurl_create_property_from_resource(
 ) -> CFType = "objc2_CFURLCreatePropertyFromResource"
 
 ///|
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. For file resource properties, use CFURLCopyResourcePropertyForKey.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcreatepropertyfromresource(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. For file resource properties, use CFURLCopyResourcePropertyForKey.")
 pub fn[S : AsCFString] cfurl_create_property_from_resource(
   allocator? : CFAllocator,
   url : CFURL,
@@ -19775,7 +19795,7 @@ pub extern "C" fn cf_bundle_is_architecture_loadable(arch : Int32) -> Bool = "ob
 pub extern "C" fn cf_bundle_get_plug_in(bundle : CFBundle) -> CFPlugIn = "CFBundleGetPlugIn"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms. The Carbon Resource Manager is deprecated. This should only be used to access Resource Manager-style resources in old bundles.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbundleopenbundleresourcemap(_:)
 #borrow(bundle)
@@ -19790,7 +19810,7 @@ extern "C" fn objc2_ffi_cf_bundle_open_bundle_resource_files(
 ) -> Int32 = "objc2_CFBundleOpenBundleResourceFiles"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms. The Carbon Resource Manager is deprecated. This should only be used to access Resource Manager-style resources in old bundles.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbundleopenbundleresourcefiles(_:_:_:)
 pub fn cf_bundle_open_bundle_resource_files(
@@ -19804,7 +19824,7 @@ pub fn cf_bundle_open_bundle_resource_files(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms. The Carbon Resource Manager is deprecated. This should only be used to access Resource Manager-style resources in old bundles.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbundleclosebundleresourcemap(_:_:)
 #borrow(bundle)
@@ -20184,7 +20204,10 @@ extern "C" fn objc2_cfp_cf_plug_in_instance_get_interface_function_table(
 ) -> @Objc2Runtime.Ptr = "objc2_CFPlugInInstanceGetInterfaceFunctionTable"
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetinterfacefunctiontable(_:_:_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub fn[S : AsCFString] cf_plug_in_instance_get_interface_function_table(
   instance : CFPlugInInstance,
   interface_name : S,
@@ -20202,7 +20225,10 @@ extern "C" fn objc2_ffi_cf_plug_in_instance_get_factory_name(
 ) -> CFString = "CFPlugInInstanceGetFactoryName"
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetfactoryname(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub fn cf_plug_in_instance_get_factory_name(
   instance : CFPlugInInstance,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
@@ -20212,8 +20238,11 @@ pub fn cf_plug_in_instance_get_factory_name(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetinstancedata(_:)
 #borrow(instance)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub extern "C" fn cf_plug_in_instance_get_instance_data(
   instance : CFPlugInInstance,
 ) -> @Objc2Runtime.Ptr = "CFPlugInInstanceGetInstanceData"
@@ -20222,7 +20251,10 @@ pub extern "C" fn cf_plug_in_instance_get_instance_data(
 extern "C" fn objc2_ffi_cf_plug_in_instance_get_type_id() -> Int64 = "CFPlugInInstanceGetTypeID"
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegettypeid()
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub fn cf_plug_in_instance_get_type_id() -> UInt64 {
   objc2_ffi_cf_plug_in_instance_get_type_id().reinterpret_as_uint64()
 }
@@ -20238,7 +20270,10 @@ extern "C" fn objc2_ffi_cf_plug_in_instance_create_with_instance_data_size(
 ) -> CFPlugInInstance = "CFPlugInInstanceCreateWithInstanceDataSize"
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancecreatewithinstancedatasize(_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub fn[S : AsCFString] cf_plug_in_instance_create_with_instance_data_size(
   allocator? : CFAllocator,
   instance_data_size : Int64,
@@ -21063,10 +21098,11 @@ pub extern "C" fn cfurl_enumerator_get_descendent_level(
 ) -> Int64 = "CFURLEnumeratorGetDescendentLevel"
 
 ///|
-/// Deprecated: macOS 10.7, iOS 5.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7, iOS 5.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use File System Events API instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlenumeratorgetsourcedidchange(_:)
 #borrow(enumerator)
+#deprecated("Apple SDK: macOS 10.7, iOS 5.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use File System Events API instead.")
 pub extern "C" fn cfurl_enumerator_get_source_did_change(
   enumerator : CFURLEnumerator,
 ) -> Bool = "CFURLEnumeratorGetSourceDidChange"
@@ -21985,9 +22021,10 @@ pub fn[
 extern "C" fn objc2_ffi_cfxml_node_get_type_id() -> Int64 = "objc2_CFXMLNodeGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlnodegettypeid
+#deprecated("Apple SDK: macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn cfxml_node_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cfxml_node_get_type_id", b"CFXMLNodeGetTypeID")
   objc2_ffi_cfxml_node_get_type_id().reinterpret_as_uint64()
@@ -22004,9 +22041,10 @@ extern "C" fn objc2_ffi_cfxml_node_create(
 ) -> CFXMLNode = "objc2_CFXMLNodeCreate"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlnodecreate
+#deprecated("Apple SDK: macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn[S : AsCFString] cfxml_node_create(
   allocator? : CFAllocator,
   xml_type : CFXMLNodeTypeCode,
@@ -22039,9 +22077,10 @@ extern "C" fn objc2_ffi_cfxml_node_create_copy(
 ) -> CFXMLNode = "objc2_CFXMLNodeCreateCopy"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlnodecreatecopy
+#deprecated("Apple SDK: macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn cfxml_node_create_copy(
   allocator? : CFAllocator,
   orig_node : CFXMLNode,
@@ -22061,9 +22100,10 @@ pub fn cfxml_node_create_copy(
 extern "C" fn objc2_ffi_cfxml_node_get_type_code(node : CFXMLNode) -> Int64 = "objc2_CFXMLNodeGetTypeCode"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlnodegettypecode
+#deprecated("Apple SDK: macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn cfxml_node_get_type_code(
   node : CFXMLNode,
 ) -> CFXMLNodeTypeCode raise @Objc2Runtime.CocoaError {
@@ -22076,26 +22116,29 @@ pub fn cfxml_node_get_type_code(
 }
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlnodegetstring
 #borrow(node)
+#deprecated("Apple SDK: macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_node_get_string(node : CFXMLNode) -> CFString = "objc2_CFXMLNodeGetString"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlnodegetinfoptr
 #borrow(node)
+#deprecated("Apple SDK: macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_node_get_info_ptr(
   node : CFXMLNode,
 ) -> @Objc2Runtime.Ptr = "objc2_CFXMLNodeGetInfoPtr"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlnodegetversion
 #borrow(node)
+#deprecated("Apple SDK: macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_node_get_version(node : CFXMLNode) -> Int64 = "objc2_CFXMLNodeGetVersion"
 
 ///|
@@ -22106,9 +22149,10 @@ extern "C" fn objc2_ffi_cfxml_tree_create_with_node(
 ) -> CFXMLTree = "objc2_CFXMLTreeCreateWithNode"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmltreecreatewithnode
+#deprecated("Apple SDK: macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn cfxml_tree_create_with_node(
   allocator? : CFAllocator,
   node : CFXMLNode,
@@ -22126,19 +22170,21 @@ pub fn cfxml_tree_create_with_node(
 }
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmltreegetnode
 #borrow(xml_tree)
+#deprecated("Apple SDK: macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_tree_get_node(xml_tree : CFXMLTree) -> CFXMLNode = "objc2_CFXMLTreeGetNode"
 
 ///|
 extern "C" fn objc2_ffi_cfxml_parser_get_type_id() -> Int64 = "objc2_CFXMLParserGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsergettypeid
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn cfxml_parser_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cfxml_parser_get_type_id", b"CFXMLParserGetTypeID",
@@ -22159,9 +22205,10 @@ extern "C" fn objc2_ffi_cfxml_parser_create(
 ) -> CFXMLParser = "objc2_CFXMLParserCreate"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsercreate
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn[S : AsCFData] cfxml_parser_create(
   allocator? : CFAllocator,
   xml_data : S,
@@ -22202,9 +22249,10 @@ extern "C" fn objc2_ffi_cfxml_parser_create_with_data_from_url(
 ) -> CFXMLParser = "objc2_CFXMLParserCreateWithDataFromURL"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsercreatewithdatafromurl
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn cfxml_parser_create_with_data_from_url(
   allocator? : CFAllocator,
   data_source : CFURL,
@@ -22233,60 +22281,67 @@ pub fn cfxml_parser_create_with_data_from_url(
 }
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsergetcontext
 #borrow(parser, context)
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_parser_get_context(
   parser : CFXMLParser,
   context : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_CFXMLParserGetContext"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsergetcallbacks
 #borrow(parser, call_backs)
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_parser_get_call_backs(
   parser : CFXMLParser,
   call_backs : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_CFXMLParserGetCallBacks"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsergetsourceurl
 #borrow(parser)
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_parser_get_source_url(parser : CFXMLParser) -> CFURL = "objc2_CFXMLParserGetSourceURL"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsergetlocation
 #borrow(parser)
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_parser_get_location(parser : CFXMLParser) -> Int64 = "objc2_CFXMLParserGetLocation"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsergetlinenumber
 #borrow(parser)
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_parser_get_line_number(parser : CFXMLParser) -> Int64 = "objc2_CFXMLParserGetLineNumber"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsergetdocument
 #borrow(parser)
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_parser_get_document(
   parser : CFXMLParser,
 ) -> @Objc2Runtime.Ptr = "objc2_CFXMLParserGetDocument"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsergetstatuscode
 #borrow(parser)
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_parser_get_status_code(parser : CFXMLParser) -> Int64 = "objc2_CFXMLParserGetStatusCode"
 
 ///|
@@ -22296,9 +22351,10 @@ extern "C" fn objc2_ffi_cfxml_parser_copy_error_description(
 ) -> CFString = "objc2_CFXMLParserCopyErrorDescription"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsercopyerrordescription
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn cfxml_parser_copy_error_description(
   parser : CFXMLParser,
 ) -> @Objc2Runtime.CFRetained[CFString]? raise @Objc2Runtime.CocoaError {
@@ -22319,9 +22375,10 @@ extern "C" fn objc2_ffi_cfxml_parser_abort(
 ) -> Unit = "objc2_CFXMLParserAbort"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparserabort
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn[S : AsCFString] cfxml_parser_abort(
   parser : CFXMLParser,
   error_code : @Objc2Runtime.Bitflags[CFXMLParserStatusCode],
@@ -22333,10 +22390,11 @@ pub fn[S : AsCFString] cfxml_parser_abort(
 }
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparserparse
 #borrow(parser)
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub extern "C" fn cfxml_parser_parse(parser : CFXMLParser) -> Bool = "objc2_CFXMLParserParse"
 
 ///|
@@ -22350,9 +22408,10 @@ extern "C" fn objc2_ffi_cfxml_tree_create_from_data(
 ) -> CFXMLTree = "objc2_CFXMLTreeCreateFromData"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmltreecreatefromdata
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn[S : AsCFData] cfxml_tree_create_from_data(
   allocator? : CFAllocator,
   xml_data : S,
@@ -22390,9 +22449,10 @@ extern "C" fn objc2_ffi_cfxml_tree_create_from_data_with_error(
 ) -> CFXMLTree = "objc2_CFXMLTreeCreateFromDataWithError"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmltreecreatefromdatawitherror
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn[S : AsCFData] cfxml_tree_create_from_data_with_error(
   allocator? : CFAllocator,
   xml_data : S,
@@ -22429,9 +22489,10 @@ extern "C" fn objc2_ffi_cfxml_tree_create_with_data_from_url(
 ) -> CFXMLTree = "objc2_CFXMLTreeCreateWithDataFromURL"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmltreecreatewithdatafromurl
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn cfxml_tree_create_with_data_from_url(
   allocator? : CFAllocator,
   data_source : CFURL,
@@ -22463,9 +22524,10 @@ extern "C" fn objc2_ffi_cfxml_tree_create_xml_data(
 ) -> CFData = "objc2_CFXMLTreeCreateXMLData"
 
 ///|
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmltreecreatexmldata
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn cfxml_tree_create_xml_data(
   allocator? : CFAllocator,
   xml_tree : CFXMLTree,
@@ -27815,9 +27877,10 @@ pub fn CFURL::copy_password(
 
 ///|
 /// Method form of `cfurl_copy_parameter_string`.
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. The CFURLCopyParameterString function is deprecated. Post deprecation for applications linked with or after the macOS 10.15, and for all iOS, watchOS, and tvOS applications, CFURLCopyParameterString will always return NULL, and the CFURLCopyPath(), CFURLCopyStrictPath(), and CFURLCopyFileSystemPath() functions will return the complete path including the semicolon separator and params component if the URL string contains them.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlcopyparameterstring(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. The CFURLCopyParameterString function is deprecated. Post deprecation for applications linked with or after the macOS 10.15, and for all iOS, watchOS, and tvOS applications, CFURLCopyParameterString will always return NULL, and the CFURLCopyPath(), CFURLCopyStrictPath(), and CFURLCopyFileSystemPath() functions will return the complete path including the semicolon separator and params component if the URL string contains them.")
 pub fn[S : AsCFString] CFURL::copy_parameter_string(
   self : CFURL,
   characters_to_leave_escaped : S,
@@ -28860,9 +28923,10 @@ pub fn CFTree::sort_children(
 
 ///|
 /// Method form of `cfurl_write_data_and_properties_to_resource`.
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. For resource data, use the CFWriteStream API. For file resource properties, use CFURLSetResourcePropertiesForKeys.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurlwritedataandpropertiestoresource(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. For resource data, use the CFWriteStream API. For file resource properties, use CFURLSetResourcePropertiesForKeys.")
 pub fn[S : AsCFData, S2 : AsCFDictionary] CFURL::write_data_and_properties_to_resource(
   self : CFURL,
   data_to_write : S,
@@ -28878,9 +28942,10 @@ pub fn[S : AsCFData, S2 : AsCFDictionary] CFURL::write_data_and_properties_to_re
 
 ///|
 /// Method form of `cfurl_destroy_resource`.
-/// Deprecated: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFURLGetFileSystemRepresentation and removefile(3) instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfurldestroyresource(_:_:)
+#deprecated("Apple SDK: macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CFURLGetFileSystemRepresentation and removefile(3) instead.")
 pub fn CFURL::destroy_resource(self : CFURL, error_code : Ref[Int32]) -> Bool {
   cfurl_destroy_resource(self, error_code)
 }
@@ -29265,7 +29330,7 @@ pub fn CFBundle::open_bundle_resource_map(self : CFBundle) -> Int32 {
 
 ///|
 /// Method form of `cf_bundle_open_bundle_resource_files`.
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms. The Carbon Resource Manager is deprecated. This should only be used to access Resource Manager-style resources in old bundles.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfbundleopenbundleresourcefiles(_:_:_:)
 pub fn CFBundle::open_bundle_resource_files(
@@ -29400,7 +29465,10 @@ pub fn[S : AsCFString] CFPlugInInstance::interface_function_table(
 
 ///|
 /// Method form of `cf_plug_in_instance_get_factory_name`.
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.
+///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfplugininstancegetfactoryname(_:)
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0. Use UUID-based plugins instead.")
 pub fn CFPlugInInstance::factory_name(
   self : CFPlugInInstance,
 ) -> @Objc2Runtime.CFRetained[CFString]? {
@@ -29918,9 +29986,10 @@ pub fn CFUserNotification::cancel(self : CFUserNotification) -> Int32 {
 
 ///|
 /// Method form of `cfxml_node_get_type_code`.
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlnodegettypecode
+#deprecated("Apple SDK: macOS 10.8. CFXMLNode is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn CFXMLNode::type_code(
   self : CFXMLNode,
 ) -> CFXMLNodeTypeCode raise @Objc2Runtime.CocoaError {
@@ -30001,9 +30070,10 @@ pub fn CFXMLParser::status_code(self : CFXMLParser) -> Int64 {
 
 ///|
 /// Method form of `cfxml_parser_copy_error_description`.
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparsercopyerrordescription
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn CFXMLParser::copy_error_description(
   self : CFXMLParser,
 ) -> @Objc2Runtime.CFRetained[CFString]? raise @Objc2Runtime.CocoaError {
@@ -30012,9 +30082,10 @@ pub fn CFXMLParser::copy_error_description(
 
 ///|
 /// Method form of `cfxml_parser_abort`.
-/// Deprecated: macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corefoundation/cfxmlparserabort
+#deprecated("Apple SDK: macOS 10.8. CFXMLParser is deprecated, use NSXMLParser, NSXMLDocument or libxml2 library instead.")
 pub fn[S : AsCFString] CFXMLParser::abort(
   self : CFXMLParser,
   error_code : @Objc2Runtime.Bitflags[CFXMLParserStatusCode],

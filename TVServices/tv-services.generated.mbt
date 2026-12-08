@@ -14,6 +14,8 @@
 ///                for the display of the content items are given by the
 ///                TVTopShelfContentStyle enumeration.
 ///
+/// Deprecated in the SDK: tvOS 13.0. TVTopShelfProvider has been replaced by TVTopShelfContentProvider.
+///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvtopshelfprovider
 pub struct TVTopShelfProvider(Object)
 
@@ -123,6 +125,8 @@ pub extend TVTopShelfProvider with IsTVTopShelfProvider::{as_tvtopshelfprovider}
 ///                themselves unique. However, developers should then be careful to not
 ///                be confused by equal identifier strings in content identifiers with
 ///                different container hierarchies.
+///
+/// Deprecated in the SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentidentifier
 pub struct TVContentIdentifier(Object)
@@ -248,6 +252,8 @@ pub impl @Foundation.IsNSObject for TVContentIdentifier with fn as_nsobject(
 ///                will not apply to all individual items or groups or types
 ///                of content.
 ///
+/// Deprecated in the SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
+///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem
 pub struct TVContentItem(Object)
 
@@ -355,6 +361,8 @@ pub impl @Foundation.IsNSObject for TVContentItem with fn as_nsobject(self) {
 
 ///|
 /// A simple model object that describes a profile within an app that has multiple user profiles.
+///
+/// Deprecated in the SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvappprofiledescriptor
 pub struct TVAppProfileDescriptor(Object)
@@ -1948,9 +1956,10 @@ pub impl @Foundation.IsNSObject for TVTopShelfSectionedContent with fn as_nsobje
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVTopShelfProvider has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvtopshelfprovider/topshelfstyle
+#deprecated("Apple SDK: tvOS 13.0. TVTopShelfProvider has been replaced by TVTopShelfContentProvider.")
 pub fn TVTopShelfProvider::top_shelf_style(
   self : TVTopShelfProvider,
 ) -> TVTopShelfContentStyle {
@@ -1964,9 +1973,10 @@ pub fn TVTopShelfProvider::top_shelf_style(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVTopShelfProvider has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvtopshelfprovider/topshelfitems
+#deprecated("Apple SDK: tvOS 13.0. TVTopShelfProvider has been replaced by TVTopShelfContentProvider.")
 pub fn TVTopShelfProvider::top_shelf_items(
   self : TVTopShelfProvider,
 ) -> @Foundation.NSArrayOf[TVContentItem] {
@@ -2046,9 +2056,10 @@ pub fn TVTopShelfProvider::on_top_shelf_items(
 ///
 /// Any internal format or structure within the string is up to the application.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentidentifier/identifier
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::identifier(self : TVContentIdentifier) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -2068,9 +2079,10 @@ pub fn TVContentIdentifier::identifier(self : TVContentIdentifier) -> String {
 ///                would be part of the entire podcast series; all three of those layers –
 ///                episodes, seasons, and the series – would need their own unique identifiers.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentidentifier/container
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::container(
   self : TVContentIdentifier,
 ) -> TVContentIdentifier? {
@@ -2086,9 +2098,10 @@ pub fn TVContentIdentifier::container(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentidentifier/init(identifier:container:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn[S : @Foundation.ToNSString] TVContentIdentifier::init_with_identifier(
   self : TVContentIdentifier,
   identifier : S,
@@ -2115,9 +2128,10 @@ pub fn[S : @Foundation.ToNSString] TVContentIdentifier::init_with_identifier(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentidentifier/init(coder:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::init_with_coder(
   self : TVContentIdentifier,
   coder : @Foundation.NSCoder,
@@ -2135,7 +2149,8 @@ pub fn TVContentIdentifier::init_with_coder(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2144,9 +2159,10 @@ pub fn TVContentIdentifier::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2155,9 +2171,10 @@ pub fn TVContentIdentifier::load() -> Unit {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2166,9 +2183,10 @@ pub fn TVContentIdentifier::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::new() -> TVContentIdentifier {
   TVContentIdentifier::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2183,9 +2201,10 @@ pub fn TVContentIdentifier::new() -> TVContentIdentifier {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::alloc() -> TVContentIdentifier {
   TVContentIdentifier::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2200,9 +2219,10 @@ pub fn TVContentIdentifier::alloc() -> TVContentIdentifier {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -2214,9 +2234,10 @@ pub fn TVContentIdentifier::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -2228,9 +2249,10 @@ pub fn TVContentIdentifier::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -2247,9 +2269,10 @@ pub fn TVContentIdentifier::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2259,9 +2282,10 @@ pub fn TVContentIdentifier::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2271,9 +2295,10 @@ pub fn TVContentIdentifier::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2283,9 +2308,10 @@ pub fn TVContentIdentifier::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2294,9 +2320,10 @@ pub fn TVContentIdentifier::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2305,9 +2332,10 @@ pub fn TVContentIdentifier::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2316,9 +2344,10 @@ pub fn TVContentIdentifier::class() -> Class {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2332,9 +2361,10 @@ pub fn TVContentIdentifier::description() -> String? {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2348,9 +2378,10 @@ pub fn TVContentIdentifier::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2359,9 +2390,10 @@ pub fn TVContentIdentifier::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2371,9 +2403,10 @@ pub fn TVContentIdentifier::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -2397,9 +2430,10 @@ pub fn TVContentIdentifier::cancel_previous_perform_requests_with_target_selecto
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -2411,9 +2445,10 @@ pub fn TVContentIdentifier::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2422,9 +2457,10 @@ pub fn TVContentIdentifier::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2433,9 +2469,10 @@ pub fn TVContentIdentifier::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn[S : @Foundation.ToNSString] TVContentIdentifier::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -2455,9 +2492,10 @@ pub fn[S : @Foundation.ToNSString] TVContentIdentifier::key_paths_for_values_aff
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn[S : @Foundation.ToNSString] TVContentIdentifier::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -2470,9 +2508,10 @@ pub fn[S : @Foundation.ToNSString] TVContentIdentifier::automatically_notifies_o
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -2490,9 +2529,10 @@ pub fn TVContentIdentifier::class_fallbacks_for_keyed_archiver() -> @Foundation.
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"TVContentIdentifier"),
@@ -2520,6 +2560,7 @@ pub fn[S : @Foundation.ToNSString] TVContentIdentifier::new_with_identifier(
 
 ///|
 /// `TVContentIdentifier::alloc()` then `TVContentIdentifier::init_with_coder`.
+#deprecated("Apple SDK: tvOS 13.0. TVContentIdentifier has been replaced by TVTopShelfContentProvider.")
 pub fn TVContentIdentifier::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> TVContentIdentifier? {
@@ -2529,9 +2570,10 @@ pub fn TVContentIdentifier::new_with_coder(
 ///|
 /// The unique content identifier of this item.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/contentidentifier
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::content_identifier(
   self : TVContentItem,
 ) -> TVContentIdentifier {
@@ -2556,9 +2598,10 @@ pub fn TVContentItem::content_identifier(
 ///                property will be used as a last resort, for backwards
 ///                compatibility with older tvOS.
 ///
-/// Deprecated: tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 11.0. Use setImageURL:forTraits: to set image URLs into TVContentItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/imageurl
+#deprecated("Apple SDK: tvOS 11.0. Use setImageURL:forTraits: to set image URLs into TVContentItem.")
 pub fn TVContentItem::image_url(self : TVContentItem) -> @Foundation.NSURL? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -2580,9 +2623,10 @@ pub fn TVContentItem::image_url(self : TVContentItem) -> @Foundation.NSURL? {
 ///                property will be used as a last resort, for backwards
 ///                compatibility with older tvOS.
 ///
-/// Deprecated: tvOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 11.0. Use setImageURL:forTraits: to set image URLs into TVContentItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/imageurl
+#deprecated("Apple SDK: tvOS 11.0. Use setImageURL:forTraits: to set image URLs into TVContentItem.")
 pub fn TVContentItem::set_image_url(
   self : TVContentItem,
   value : @Foundation.NSURL?,
@@ -2605,7 +2649,10 @@ pub fn TVContentItem::set_image_url(
 /// Returns nil if no URL has been set for the given combination
 ///                of trait options.
 ///
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
+///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/imageurl(fortraits:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::image_url_for_traits(
   self : TVContentItem,
   traits : @Objc2Runtime.Bitflags[TVContentItemImageTrait],
@@ -2628,7 +2675,10 @@ pub fn TVContentItem::image_url_for_traits(
 /// The aURL parameter can be nil to remove a previously set
 ///                value for the given trait combination.
 ///
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
+///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/setimageurl(_:fortraits:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_image_url_for_traits(
   self : TVContentItem,
   a_url? : @Foundation.NSURL,
@@ -2664,9 +2714,10 @@ pub fn TVContentItem::set_image_url_for_traits(
 ///                When the value of this property is not valid for the Top Shelf style,
 ///                the system reserves the right to scale the image in any way.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/imageshape
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::image_shape(
   self : TVContentItem,
 ) -> TVContentItemImageShape {
@@ -2696,9 +2747,10 @@ pub fn TVContentItem::image_shape(
 ///                When the value of this property is not valid for the Top Shelf style,
 ///                the system reserves the right to scale the image in any way.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/imageshape
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_image_shape(
   self : TVContentItem,
   value : TVContentItemImageShape,
@@ -2717,9 +2769,10 @@ pub fn TVContentItem::set_image_shape(
 ///                This is the only property, other than topShelfItems, which is
 ///                used from a TVContentItem representing a section.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/title
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::title(self : TVContentItem) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -2735,9 +2788,10 @@ pub fn TVContentItem::title(self : TVContentItem) -> String? {
 ///                This is the only property, other than topShelfItems, which is
 ///                used from a TVContentItem representing a section.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/title
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_title(
   self : TVContentItem,
   value : @Foundation.NSString?,
@@ -2763,9 +2817,10 @@ pub fn TVContentItem::set_title(
 ///                represents a group of items), for content types where "playing"
 ///                applies. This should not be when the user just looked at an item.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/lastaccesseddate
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::last_accessed_date(
   self : TVContentItem,
 ) -> @Foundation.NSDate? {
@@ -2789,9 +2844,10 @@ pub fn TVContentItem::last_accessed_date(
 ///                represents a group of items), for content types where "playing"
 ///                applies. This should not be when the user just looked at an item.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/lastaccesseddate
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_last_accessed_date(
   self : TVContentItem,
   value : @Foundation.NSDate?,
@@ -2811,9 +2867,10 @@ pub fn TVContentItem::set_last_accessed_date(
 ///|
 /// Date at which the user will no longer be able to access the item.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/expirationdate
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::expiration_date(
   self : TVContentItem,
 ) -> @Foundation.NSDate? {
@@ -2831,9 +2888,10 @@ pub fn TVContentItem::expiration_date(
 ///|
 /// Date at which the user will no longer be able to access the item.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/expirationdate
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_expiration_date(
   self : TVContentItem,
   value : @Foundation.NSDate?,
@@ -2854,9 +2912,10 @@ pub fn TVContentItem::set_expiration_date(
 /// Date at which the content item was created, or was first
 ///                broadcast, or other such kind of origination date.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/creationdate
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::creation_date(
   self : TVContentItem,
 ) -> @Foundation.NSDate? {
@@ -2875,9 +2934,10 @@ pub fn TVContentItem::creation_date(
 /// Date at which the content item was created, or was first
 ///                broadcast, or other such kind of origination date.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/creationdate
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_creation_date(
   self : TVContentItem,
   value : @Foundation.NSDate?,
@@ -2900,9 +2960,10 @@ pub fn TVContentItem::set_creation_date(
 /// The number is interpreted as a positive integer. Not all UI uses
 ///                of content items display badges.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/badgecount
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::badge_count(
   self : TVContentItem,
 ) -> @Foundation.NSNumber? {
@@ -2923,9 +2984,10 @@ pub fn TVContentItem::badge_count(
 /// The number is interpreted as a positive integer. Not all UI uses
 ///                of content items display badges.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/badgecount
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_badge_count(
   self : TVContentItem,
   value : @Foundation.NSNumber?,
@@ -2947,9 +3009,10 @@ pub fn TVContentItem::set_badge_count(
 ///
 /// The number is interpreted as a double number of seconds.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/duration
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::duration(self : TVContentItem) -> @Foundation.NSNumber? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -2967,9 +3030,10 @@ pub fn TVContentItem::duration(self : TVContentItem) -> @Foundation.NSNumber? {
 ///
 /// The number is interpreted as a double number of seconds.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/duration
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_duration(
   self : TVContentItem,
   value : @Foundation.NSNumber?,
@@ -2991,9 +3055,10 @@ pub fn TVContentItem::set_duration(
 ///
 /// The number is interpreted as a double number of seconds.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/currentposition
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::current_position(
   self : TVContentItem,
 ) -> @Foundation.NSNumber? {
@@ -3013,9 +3078,10 @@ pub fn TVContentItem::current_position(
 ///
 /// The number is interpreted as a double number of seconds.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/currentposition
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_current_position(
   self : TVContentItem,
   value : @Foundation.NSNumber?,
@@ -3038,9 +3104,10 @@ pub fn TVContentItem::set_current_position(
 ///
 /// The number is interpreted as a boolean.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/hasplayedtoend
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::has_played_to_end(
   self : TVContentItem,
 ) -> @Foundation.NSNumber? {
@@ -3061,9 +3128,10 @@ pub fn TVContentItem::has_played_to_end(
 ///
 /// The number is interpreted as a boolean.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/hasplayedtoend
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_has_played_to_end(
   self : TVContentItem,
   value : @Foundation.NSNumber?,
@@ -3090,9 +3158,10 @@ pub fn TVContentItem::set_has_played_to_end(
 ///                prompting for other information or confirmation panels or other
 ///                UI, if at all possible.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/playurl
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::play_url(self : TVContentItem) -> @Foundation.NSURL? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -3115,9 +3184,10 @@ pub fn TVContentItem::play_url(self : TVContentItem) -> @Foundation.NSURL? {
 ///                prompting for other information or confirmation panels or other
 ///                UI, if at all possible.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/playurl
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_play_url(
   self : TVContentItem,
   value : @Foundation.NSURL?,
@@ -3144,9 +3214,10 @@ pub fn TVContentItem::set_play_url(
 ///                description of the item without any prompting for other information
 ///                or confirmation panels or other UI, if at all possible.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/displayurl
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::display_url(self : TVContentItem) -> @Foundation.NSURL? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -3169,9 +3240,10 @@ pub fn TVContentItem::display_url(self : TVContentItem) -> @Foundation.NSURL? {
 ///                description of the item without any prompting for other information
 ///                or confirmation panels or other UI, if at all possible.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/displayurl
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_display_url(
   self : TVContentItem,
   value : @Foundation.NSURL?,
@@ -3196,9 +3268,10 @@ pub fn TVContentItem::set_display_url(
 ///                other interesting property in that case, though other properties
 ///                of this item may be also interpreted by the system in the future.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/topshelfitems
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::top_shelf_items(
   self : TVContentItem,
 ) -> @Foundation.NSArrayOf[TVContentItem]? {
@@ -3222,9 +3295,10 @@ pub fn TVContentItem::top_shelf_items(
 ///                other interesting property in that case, though other properties
 ///                of this item may be also interpreted by the system in the future.
 ///
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/topshelfitems
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_top_shelf_items(
   self : TVContentItem,
   value : @Foundation.NSArrayOf[TVContentItem]?,
@@ -3243,9 +3317,10 @@ pub fn TVContentItem::set_top_shelf_items(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/init(contentidentifier:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::init_with_content_identifier(
   self : TVContentItem,
   ident : TVContentIdentifier,
@@ -3264,9 +3339,10 @@ pub fn TVContentItem::init_with_content_identifier(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvcontentitem/init(coder:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::init_with_coder(
   self : TVContentItem,
   coder : @Foundation.NSCoder,
@@ -3284,7 +3360,8 @@ pub fn TVContentItem::init_with_coder(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3293,9 +3370,10 @@ pub fn TVContentItem::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3304,9 +3382,10 @@ pub fn TVContentItem::load() -> Unit {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3315,9 +3394,10 @@ pub fn TVContentItem::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::new() -> TVContentItem {
   TVContentItem::from_object(
     @Objc2Runtime.nonnull_result(
@@ -3332,9 +3412,10 @@ pub fn TVContentItem::new() -> TVContentItem {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::alloc() -> TVContentItem {
   TVContentItem::from_object(
     @Objc2Runtime.nonnull_result(
@@ -3349,9 +3430,10 @@ pub fn TVContentItem::alloc() -> TVContentItem {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3361,9 +3443,10 @@ pub fn TVContentItem::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -3375,9 +3458,10 @@ pub fn TVContentItem::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -3394,9 +3478,10 @@ pub fn TVContentItem::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3406,9 +3491,10 @@ pub fn TVContentItem::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3418,9 +3504,10 @@ pub fn TVContentItem::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3430,9 +3517,10 @@ pub fn TVContentItem::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3441,9 +3529,10 @@ pub fn TVContentItem::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3452,9 +3541,10 @@ pub fn TVContentItem::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3463,9 +3553,10 @@ pub fn TVContentItem::class() -> Class {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3479,9 +3570,10 @@ pub fn TVContentItem::description() -> String? {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3495,9 +3587,10 @@ pub fn TVContentItem::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3506,9 +3599,10 @@ pub fn TVContentItem::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3518,9 +3612,10 @@ pub fn TVContentItem::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -3544,9 +3639,10 @@ pub fn TVContentItem::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -3558,9 +3654,10 @@ pub fn TVContentItem::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3569,9 +3666,10 @@ pub fn TVContentItem::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3580,9 +3678,10 @@ pub fn TVContentItem::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn[S : @Foundation.ToNSString] TVContentItem::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -3602,9 +3701,10 @@ pub fn[S : @Foundation.ToNSString] TVContentItem::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn[S : @Foundation.ToNSString] TVContentItem::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -3617,9 +3717,10 @@ pub fn[S : @Foundation.ToNSString] TVContentItem::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -3637,9 +3738,10 @@ pub fn TVContentItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
-/// Deprecated: tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"TVContentItem"),
@@ -3651,6 +3753,7 @@ pub fn TVContentItem::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `TVContentItem::alloc()` then `TVContentItem::init_with_content_identifier`.
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::new_with_content_identifier(
   ident : TVContentIdentifier,
 ) -> TVContentItem {
@@ -3661,6 +3764,7 @@ pub fn TVContentItem::new_with_content_identifier(
 
 ///|
 /// `TVContentItem::alloc()` then `TVContentItem::init_with_coder`.
+#deprecated("Apple SDK: tvOS 13.0. TVContentItem has been replaced by TVTopShelfItem.")
 pub fn TVContentItem::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> TVContentItem? {
@@ -3670,9 +3774,10 @@ pub fn TVContentItem::new_with_coder(
 ///|
 /// Initializes a new descriptor with a name.
 ///
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvappprofiledescriptor/init(name:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::init_with_name(
   self : TVAppProfileDescriptor,
   name : S,
@@ -3694,9 +3799,10 @@ pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::init_with_name(
 ///|
 /// The user visible label of the profile.
 ///
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvappprofiledescriptor/name
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::name(self : TVAppProfileDescriptor) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -3709,9 +3815,10 @@ pub fn TVAppProfileDescriptor::name(self : TVAppProfileDescriptor) -> String {
 ///|
 /// The user visible label of the profile.
 ///
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvappprofiledescriptor/name
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::set_name(
   self : TVAppProfileDescriptor,
   value : S,
@@ -3725,7 +3832,8 @@ pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::set_name(
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -3734,9 +3842,10 @@ pub fn TVAppProfileDescriptor::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -3745,9 +3854,10 @@ pub fn TVAppProfileDescriptor::load() -> Unit {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -3756,9 +3866,10 @@ pub fn TVAppProfileDescriptor::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::init(
   self : TVAppProfileDescriptor,
 ) -> TVAppProfileDescriptor {
@@ -3775,9 +3886,10 @@ pub fn TVAppProfileDescriptor::init(
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::new() -> TVAppProfileDescriptor {
   TVAppProfileDescriptor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -3792,9 +3904,10 @@ pub fn TVAppProfileDescriptor::new() -> TVAppProfileDescriptor {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::alloc() -> TVAppProfileDescriptor {
   TVAppProfileDescriptor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -3809,9 +3922,10 @@ pub fn TVAppProfileDescriptor::alloc() -> TVAppProfileDescriptor {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -3823,9 +3937,10 @@ pub fn TVAppProfileDescriptor::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -3837,9 +3952,10 @@ pub fn TVAppProfileDescriptor::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -3856,9 +3972,10 @@ pub fn TVAppProfileDescriptor::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -3868,9 +3985,10 @@ pub fn TVAppProfileDescriptor::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -3880,9 +3998,10 @@ pub fn TVAppProfileDescriptor::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -3892,9 +4011,10 @@ pub fn TVAppProfileDescriptor::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -3903,9 +4023,10 @@ pub fn TVAppProfileDescriptor::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -3914,9 +4035,10 @@ pub fn TVAppProfileDescriptor::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -3925,9 +4047,10 @@ pub fn TVAppProfileDescriptor::class() -> Class {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3941,9 +4064,10 @@ pub fn TVAppProfileDescriptor::description() -> String? {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3957,9 +4081,10 @@ pub fn TVAppProfileDescriptor::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -3968,9 +4093,10 @@ pub fn TVAppProfileDescriptor::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -3980,9 +4106,10 @@ pub fn TVAppProfileDescriptor::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -4006,9 +4133,10 @@ pub fn TVAppProfileDescriptor::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -4020,9 +4148,10 @@ pub fn TVAppProfileDescriptor::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -4031,9 +4160,10 @@ pub fn TVAppProfileDescriptor::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -4042,9 +4172,10 @@ pub fn TVAppProfileDescriptor::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -4064,9 +4195,10 @@ pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::key_paths_for_values_
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -4079,9 +4211,10 @@ pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::automatically_notifie
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -4099,9 +4232,10 @@ pub fn TVAppProfileDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundati
 }
 
 ///|
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVAppProfileDescriptor::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"TVAppProfileDescriptor"),
@@ -4113,6 +4247,7 @@ pub fn TVAppProfileDescriptor::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `TVAppProfileDescriptor::alloc()` then `TVAppProfileDescriptor::init_with_name`.
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::new_with_name(
   name : S,
 ) -> TVAppProfileDescriptor {
@@ -4156,9 +4291,10 @@ pub fn TVUserManager::should_store_preferences_for_current_user(
 /// This value may be nil if no value is available to the application.  When this is nil or the application has no existing mapping from the user to a preferred profile, the application can put up its profile picker or adopt some other appropriate behavior. For users which are part of the Home this Apple TV is in, this value is the same on all the Apple TVs that are part of that Home.
 /// This property is KVO-observable, to watch for changes.  You will need to hold onto a TVUserManager instance to observe this property on it.
 ///
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvusermanager/currentuseridentifier
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVUserManager::current_user_identifier(self : TVUserManager) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -4173,9 +4309,10 @@ pub fn TVUserManager::current_user_identifier(self : TVUserManager) -> String? {
 /// The value should be an NSArray with the system user identifiers that prefer the current profile in the application. An application which is maintaining system user identifer to profile mappings should write a new value to this set whenever the user changes the current profile within the application. The value of this property can be read, but it simply contains the last value stored in it, and starts empty when an application launches.
 /// This property is KVO-observable, to watch for changes.  You will need to hold onto a TVUserManager instance to observe this property on it.
 ///
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvusermanager/useridentifiersforcurrentprofile
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVUserManager::user_identifiers_for_current_profile(
   self : TVUserManager,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -4198,9 +4335,10 @@ pub fn TVUserManager::user_identifiers_for_current_profile(
 /// The value should be an NSArray with the system user identifiers that prefer the current profile in the application. An application which is maintaining system user identifer to profile mappings should write a new value to this set whenever the user changes the current profile within the application. The value of this property can be read, but it simply contains the last value stored in it, and starts empty when an application launches.
 /// This property is KVO-observable, to watch for changes.  You will need to hold onto a TVUserManager instance to observe this property on it.
 ///
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvusermanager/useridentifiersforcurrentprofile
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVUserManager::set_user_identifiers_for_current_profile(
   self : TVUserManager,
   value : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -4225,9 +4363,10 @@ pub fn TVUserManager::set_user_identifiers_for_current_profile(
 /// The completion block is executed on an arbitrary dispatch queue / thread.
 /// If invoked from within an extension, no UI will be presented and the dictionary parameter to the callback will be empty.
 ///
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvusermanager/presentprofilepreferencepanel(currentsettings:availableprofiles:completion:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVUserManager::present_profile_preference_panel_with_current_settings(
   self : TVUserManager,
   current_settings : @Foundation.NSDictionaryOf[
@@ -4283,9 +4422,10 @@ pub fn TVUserManager::present_profile_preference_panel_with_current_settings_raw
 /// The completion block is executed on an arbitrary dispatch queue / thread.
 /// If invoked from within an extension, no UI will be presented and the result will always be NO.
 ///
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvusermanager/shouldstorepreferenceforcurrentuser(to:completion:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub fn TVUserManager::should_store_preference_for_current_user_to_profile(
   self : TVUserManager,
   profile : TVAppProfileDescriptor,
@@ -4648,9 +4788,10 @@ pub fn TVUserManager::class_for_keyed_unarchiver() -> Class {
 /// The completion block is executed on an arbitrary dispatch queue / thread.
 /// If invoked from within an extension, no UI will be presented and the dictionary parameter to the callback will be empty.
 ///
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvusermanager/presentprofilepreferencepanel(currentsettings:availableprofiles:completion:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub async fn TVUserManager::present_profile_preference_panel_with_current_settings_async(
   self : TVUserManager,
   current_settings : @Foundation.NSDictionaryOf[
@@ -4684,9 +4825,10 @@ pub async fn TVUserManager::present_profile_preference_panel_with_current_settin
 /// The completion block is executed on an arbitrary dispatch queue / thread.
 /// If invoked from within an extension, no UI will be presented and the result will always be NO.
 ///
-/// Deprecated: tvOS 16.0 (at or below the minimum OS).
+/// Deprecated (SDK): tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.
 ///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvusermanager/shouldstorepreferenceforcurrentuser(to:completion:)
+#deprecated("Apple SDK: tvOS 16.0. User Management capability get-current-user is no longer supported. Please use runs-as-current-user-with-user-independent-keychain and kSecUseUserIndependentKeychain for sharing keychain items across users.")
 pub async fn TVUserManager::should_store_preference_for_current_user_to_profile_async(
   self : TVUserManager,
   profile : TVAppProfileDescriptor,
@@ -9769,7 +9911,10 @@ extern "C" fn objc2_pack_tv_top_shelf_image_size_for_shape(
 ///
 /// For shapes not supported in the given style, returns CGSizeZero.
 ///
+/// Deprecated (SDK): tvOS 13.0. TVTopShelfImageSizeForShape has been replaced by [TVTopShelfSectionedContent imageSizeForImageShape:] and [TVTopShelfInsetContent imageSize].
+///
 /// Docs: https://developer.apple.com/documentation/tvservices/tvtopshelfimagesize(shape:style:)
+#deprecated("Apple SDK: tvOS 13.0. TVTopShelfImageSizeForShape has been replaced by [TVTopShelfSectionedContent imageSizeForImageShape:] and [TVTopShelfInsetContent imageSize].")
 pub fn tv_top_shelf_image_size_for_shape(
   shape : TVContentItemImageShape,
   style : TVTopShelfContentStyle,

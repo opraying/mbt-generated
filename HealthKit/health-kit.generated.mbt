@@ -7681,6 +7681,8 @@ pub impl @Foundation.IsNSObject for HKCumulativeQuantitySample with fn as_nsobje
 }
 
 ///|
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkcumulativequantityseriessample
 pub struct HKCumulativeQuantitySeriesSample(Object)
 
@@ -15653,6 +15655,8 @@ pub fn HKObject::uuid(self : HKObject) -> @Foundation.NSUUID {
 }
 
 ///|
+/// Deprecated on iOS 9.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkobject/source
 pub fn HKObject::source(self : HKObject) -> HKSource {
   HKSource::from_object(
@@ -18700,6 +18704,8 @@ pub fn HKWorkoutEvent::type_(self : HKWorkoutEvent) -> HKWorkoutEventType {
 }
 
 ///|
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkoutevent/date
 pub fn HKWorkoutEvent::date(self : HKWorkoutEvent) -> @Foundation.NSDate {
   @Foundation.NSDate::from_object(
@@ -18759,6 +18765,8 @@ pub fn HKWorkoutEvent::metadata(
 }
 
 ///|
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkoutevent/init(type:date:)
 pub fn HKWorkoutEvent::workout_event_with_type(
   type_ : HKWorkoutEventType,
@@ -18779,6 +18787,8 @@ pub fn HKWorkoutEvent::workout_event_with_type(
 }
 
 ///|
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkoutevent/init(type:date:metadata:)
 pub fn HKWorkoutEvent::workout_event_with_type_date_metadata(
   type_ : HKWorkoutEventType,
@@ -19249,7 +19259,10 @@ pub fn HKWorkout::duration(self : HKWorkout) -> Double {
 /// This metric should represent the total active energy burned during the course of the workout. It should be a
 ///                quantity with a unit representing energy.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierActiveEnergyBurned.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/totalenergyburned
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierActiveEnergyBurned.")
 pub fn HKWorkout::total_energy_burned(self : HKWorkout) -> HKQuantity? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -19287,7 +19300,10 @@ pub fn HKWorkout::total_distance(self : HKWorkout) -> HKQuantity? {
 /// This metric should represent the total count of swimming strokes accumulated during the course of the
 ///                workout. It should be a quantity with a unit representing count.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierSwimmingStrokeCount.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/totalswimmingstrokecount
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierSwimmingStrokeCount.")
 pub fn HKWorkout::total_swimming_stroke_count(self : HKWorkout) -> HKQuantity? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -19306,7 +19322,10 @@ pub fn HKWorkout::total_swimming_stroke_count(self : HKWorkout) -> HKQuantity? {
 /// This metric should represent the total count of flights accumulated during the course of the
 ///                workout. It should be a quantity with a unit representing count.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierFlightClimbed.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/totalflightsclimbed
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use statisticsForType: passing the HKQuantityType for HKQuantityTypeIdentifierFlightClimbed.")
 pub fn HKWorkout::total_flights_climbed(self : HKWorkout) -> HKQuantity? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -19372,9 +19391,10 @@ pub fn HKWorkout::statistics_for_type(
 /// - `startDate`: The point in time that the workout was started
 /// - `endDate`: The point in time that the workout was ended
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/init(activitytype:start:end:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.")
 pub fn HKWorkout::workout_with_activity_type(
   workout_activity_type : HKWorkoutActivityType,
   start_date~ : @Foundation.NSDate,
@@ -19422,9 +19442,10 @@ extern "C" fn hkworkout_workoutWithActivityType_startDate_endDate_workoutEvents_
 /// - `totalDistance`: The total distance that was traveled during the workout. (Optional)
 /// - `metadata`: Metadata for the workout. (Optional)
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/init(activitytype:start:end:workoutevents:totalenergyburned:totaldistance:metadata:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.")
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_workout_events_total_energy_burned_total_distance_metadata(
   workout_activity_type : HKWorkoutActivityType,
   start_date : @Foundation.NSDate,
@@ -19500,9 +19521,10 @@ extern "C" fn hkworkout_workoutWithActivityType_startDate_endDate_workoutEvents_
 /// - `device`: The HKDevice associated with the workout. (Optional)
 /// - `metadata`: Metadata for the workout. (Optional)
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/init(activitytype:start:end:workoutevents:totalenergyburned:totaldistance:device:metadata:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.")
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_workout_events_total_energy_burned_total_distance_device_metadata(
   workout_activity_type : HKWorkoutActivityType,
   start_date : @Foundation.NSDate,
@@ -19583,9 +19605,10 @@ extern "C" fn hkworkout_workoutWithActivityType_startDate_endDate_duration_total
 /// - `totalDistance`: The total distance that was traveled during the workout. (Optional)
 /// - `metadata`: Metadata for the workout. (Optional)
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/init(activitytype:start:end:duration:totalenergyburned:totaldistance:metadata:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.")
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_duration_total_energy_burned_total_distance_metadata(
   workout_activity_type : HKWorkoutActivityType,
   start_date : @Foundation.NSDate,
@@ -19653,9 +19676,10 @@ extern "C" fn hkworkout_workoutWithActivityType_startDate_endDate_duration_total
 /// - `device`: The HKDevice associated with the workout. (Optional)
 /// - `metadata`: Metadata for the workout. (Optional)
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/init(activitytype:start:end:duration:totalenergyburned:totaldistance:device:metadata:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.")
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_duration_total_energy_burned_total_distance_device_metadata(
   workout_activity_type : HKWorkoutActivityType,
   start_date : @Foundation.NSDate,
@@ -19732,9 +19756,10 @@ extern "C" fn hkworkout_workoutWithActivityType_startDate_endDate_workoutEvents_
 /// - `device`: The HKDevice associated with the workout. (Optional)
 /// - `metadata`: Metadata for the workout. (Optional)
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/init(activitytype:start:end:workoutevents:totalenergyburned:totaldistance:totalswimmingstrokecount:device:metadata:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.")
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_workout_events_total_energy_burned_total_distance_total_swimming_stroke_count_device_metadata(
   workout_activity_type : HKWorkoutActivityType,
   start_date : @Foundation.NSDate,
@@ -19827,9 +19852,10 @@ extern "C" fn hkworkout_workoutWithActivityType_startDate_endDate_workoutEvents_
 /// - `device`: The HKDevice associated with the workout. (Optional)
 /// - `metadata`: Metadata for the workout. (Optional)
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkout/init(activitytype:start:end:workoutevents:totalenergyburned:totaldistance:totalflightsclimbed:device:metadata:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.")
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_workout_events_total_energy_burned_total_distance_total_flights_climbed_device_metadata(
   workout_activity_type : HKWorkoutActivityType,
   start_date : @Foundation.NSDate,
@@ -20251,6 +20277,8 @@ pub fn HKQuery::object_type(self : HKQuery) -> HKObjectType? {
 }
 
 ///|
+/// Deprecated on iOS 9.3, watchOS 2.2, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquery/sampletype
 pub fn HKQuery::sample_type(self : HKQuery) -> HKSampleType? {
   match
@@ -20863,7 +20891,10 @@ pub fn HKQuery::predicate_for_workouts_with_operator_type_duration(
 /// - `totalEnergyBurned`: The value that the workout's totalEnergyBurned is being compared to. It is the right hand side of the
 ///   expression. The unit for this value should be of type Energy.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierActiveEnergyBurned.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquery/predicateforworkouts(with:totalenergyburned:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierActiveEnergyBurned.")
 pub fn HKQuery::predicate_for_workouts_with_operator_type_total_energy_burned(
   operator_type : @Foundation.NSPredicateOperatorType,
   total_energy_burned : HKQuantity,
@@ -20926,7 +20957,10 @@ pub fn HKQuery::predicate_for_workouts_with_operator_type_total_distance(
 ///   It is the right hand side of the expression. The unit for this value should
 ///   be of type Count.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierSwimmingStrokeCount.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquery/predicateforworkouts(with:totalswimmingstrokecount:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierSwimmingStrokeCount.")
 pub fn HKQuery::predicate_for_workouts_with_operator_type_total_swimming_stroke_count(
   operator_type : @Foundation.NSPredicateOperatorType,
   total_swimming_stroke_count : HKQuantity,
@@ -20958,7 +20992,10 @@ pub fn HKQuery::predicate_for_workouts_with_operator_type_total_swimming_stroke_
 ///   It is the right hand side of the expression. The unit for this value should
 ///   be of type Count.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierFlightsClimbed.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquery/predicateforworkouts(with:totalflightsclimbed:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, watchOS 11.0, visionOS 2.0. Use predicateForWorkoutsWithOperatorType:quantityType:sumQuantity: passing the HKQuantityType for HKQuantityTypeIdentifierFlightsClimbed.")
 pub fn HKQuery::predicate_for_workouts_with_operator_type_total_flights_climbed(
   operator_type : @Foundation.NSPredicateOperatorType,
   total_flights_climbed : HKQuantity,
@@ -36650,6 +36687,8 @@ pub fn HKAnchoredObjectQuery::init_with_type_predicate_anchor_limit_results_hand
 }
 
 ///|
+/// Deprecated on iOS 9.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkanchoredobjectquery/init(type:predicate:anchor:limit:completionhandler:)
 pub fn HKAnchoredObjectQuery::init_with_type_predicate_anchor_limit(
   self : HKAnchoredObjectQuery,
@@ -40127,6 +40166,8 @@ pub fn HKAudiogramSample::sensitivity_points(
 ///
 /// Returns: A new instance of an audiogram sample.
 ///
+/// Deprecated on iOS 18.1, watchOS 11.1, visionOS 2.1; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkaudiogramsample/init(sensitivitypoints:start:end:metadata:)
 pub fn HKAudiogramSample::audiogram_sample_with_sensitivity_points(
   sensitivity_points : @Foundation.NSArrayOf[HKAudiogramSensitivityPoint],
@@ -40584,6 +40625,8 @@ pub fn HKAudiogramSensitivityPoint::frequency(
 ///|
 /// The unit of measurement is `HKUnit.decibelHearingLevelUnit` or "dBHL".
 ///
+/// Deprecated on iOS 18.1, watchOS 11.1, visionOS 2.1; still current on the other platforms. Use tests object which will contain a value for left ear.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkaudiogramsensitivitypoint/leftearsensitivity
 pub fn HKAudiogramSensitivityPoint::left_ear_sensitivity(
   self : HKAudiogramSensitivityPoint,
@@ -40601,6 +40644,8 @@ pub fn HKAudiogramSensitivityPoint::left_ear_sensitivity(
 
 ///|
 /// The unit of measurement is `HKUnit.decibelHearingLevelUnit` or "dBHL".
+///
+/// Deprecated on iOS 18.1, watchOS 11.1, visionOS 2.1; still current on the other platforms. Use tests object which will contain a value for right ear.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkaudiogramsensitivitypoint/rightearsensitivity
 pub fn HKAudiogramSensitivityPoint::right_ear_sensitivity(
@@ -40657,6 +40702,8 @@ pub fn HKAudiogramSensitivityPoint::tests(
 /// Returns: New instance of a sensitivity point or nil if there were problems
 ///                            creating the instance.  Errors may include incorrect quantity units
 ///                            or data that is out of an expected range.
+///
+/// Deprecated on iOS 18.1, watchOS 11.1, visionOS 2.1; still current on the other platforms. Use +[HKAudiogramSensitivityPoint sensitivityPointWithFrequency:tests:error:].
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkaudiogramsensitivitypoint/init(frequency:leftearsensitivity:rightearsensitivity:)
 pub fn HKAudiogramSensitivityPoint::sensitivity_point_with_frequency_left_ear_sensitivity(
@@ -52387,7 +52434,7 @@ pub fn HKCumulativeQuantitySample::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkcumulativequantityseriessample/sum
 pub fn HKCumulativeQuantitySeriesSample::sum(
@@ -52406,7 +52453,7 @@ pub fn HKCumulativeQuantitySeriesSample::sum(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 pub fn HKCumulativeQuantitySeriesSample::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"HKCumulativeQuantitySeriesSample"),
@@ -52415,7 +52462,7 @@ pub fn HKCumulativeQuantitySeriesSample::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquantitysample/init(type:quantity:start:end:)
 pub fn HKCumulativeQuantitySeriesSample::quantity_sample_with_type(
@@ -52443,7 +52490,7 @@ pub fn HKCumulativeQuantitySeriesSample::quantity_sample_with_type(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquantitysample/init(type:quantity:start:end:metadata:)
 pub fn HKCumulativeQuantitySeriesSample::quantity_sample_with_type_quantity(
@@ -52489,7 +52536,7 @@ extern "C" fn hkcumulativequantityseriessample_quantitySampleWithType_quantity_s
 ) -> NullableObject = "objc2_HKCumulativeQuantitySeriesSample_quantitySampleWithType_quantity_startDate_endDate_device_metadata_"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquantitysample/init(type:quantity:start:end:device:metadata:)
 pub fn HKCumulativeQuantitySeriesSample::quantity_sample_with_type_quantity_start_date(
@@ -52526,7 +52573,7 @@ pub fn HKCumulativeQuantitySeriesSample::quantity_sample_with_type_quantity_star
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn HKCumulativeQuantitySeriesSample::load() -> Unit {
@@ -52537,7 +52584,7 @@ pub fn HKCumulativeQuantitySeriesSample::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn HKCumulativeQuantitySeriesSample::initialize() -> Unit {
@@ -52548,7 +52595,7 @@ pub fn HKCumulativeQuantitySeriesSample::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn HKCumulativeQuantitySeriesSample::init(
@@ -52567,7 +52614,7 @@ pub fn HKCumulativeQuantitySeriesSample::init(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn HKCumulativeQuantitySeriesSample::new() -> HKCumulativeQuantitySeriesSample {
@@ -52584,7 +52631,7 @@ pub fn HKCumulativeQuantitySeriesSample::new() -> HKCumulativeQuantitySeriesSamp
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn HKCumulativeQuantitySeriesSample::alloc() -> HKCumulativeQuantitySeriesSample {
@@ -52601,7 +52648,7 @@ pub fn HKCumulativeQuantitySeriesSample::alloc() -> HKCumulativeQuantitySeriesSa
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn HKCumulativeQuantitySeriesSample::instances_respond_to_selector(
@@ -52615,7 +52662,7 @@ pub fn HKCumulativeQuantitySeriesSample::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn HKCumulativeQuantitySeriesSample::conforms_to_protocol(
@@ -52629,7 +52676,7 @@ pub fn HKCumulativeQuantitySeriesSample::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
 pub fn HKCumulativeQuantitySeriesSample::instance_method_signature_for_selector(
@@ -52648,7 +52695,7 @@ pub fn HKCumulativeQuantitySeriesSample::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn HKCumulativeQuantitySeriesSample::is_subclass_of_class(
@@ -52662,7 +52709,7 @@ pub fn HKCumulativeQuantitySeriesSample::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn HKCumulativeQuantitySeriesSample::resolve_class_method(
@@ -52676,7 +52723,7 @@ pub fn HKCumulativeQuantitySeriesSample::resolve_class_method(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn HKCumulativeQuantitySeriesSample::resolve_instance_method(
@@ -52690,7 +52737,7 @@ pub fn HKCumulativeQuantitySeriesSample::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn HKCumulativeQuantitySeriesSample::hash() -> UInt64 {
@@ -52701,7 +52748,7 @@ pub fn HKCumulativeQuantitySeriesSample::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn HKCumulativeQuantitySeriesSample::superclass() -> Class {
@@ -52712,7 +52759,7 @@ pub fn HKCumulativeQuantitySeriesSample::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn HKCumulativeQuantitySeriesSample::class() -> Class {
@@ -52723,7 +52770,7 @@ pub fn HKCumulativeQuantitySeriesSample::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn HKCumulativeQuantitySeriesSample::description() -> String? {
@@ -52739,7 +52786,7 @@ pub fn HKCumulativeQuantitySeriesSample::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn HKCumulativeQuantitySeriesSample::debug_description() -> String? {
@@ -52755,7 +52802,7 @@ pub fn HKCumulativeQuantitySeriesSample::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn HKCumulativeQuantitySeriesSample::version() -> Int64 {
@@ -52766,7 +52813,7 @@ pub fn HKCumulativeQuantitySeriesSample::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn HKCumulativeQuantitySeriesSample::set_version(a_version : Int64) -> Unit {
@@ -52778,7 +52825,7 @@ pub fn HKCumulativeQuantitySeriesSample::set_version(a_version : Int64) -> Unit 
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
 pub fn HKCumulativeQuantitySeriesSample::cancel_previous_perform_requests_with_target_selector(
@@ -52804,7 +52851,7 @@ pub fn HKCumulativeQuantitySeriesSample::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
 pub fn HKCumulativeQuantitySeriesSample::cancel_previous_perform_requests_with_target(
@@ -52818,7 +52865,7 @@ pub fn HKCumulativeQuantitySeriesSample::cancel_previous_perform_requests_with_t
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn HKCumulativeQuantitySeriesSample::access_instance_variables_directly() -> Bool {
@@ -52829,7 +52876,7 @@ pub fn HKCumulativeQuantitySeriesSample::access_instance_variables_directly() ->
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn HKCumulativeQuantitySeriesSample::use_stored_accessor() -> Bool {
@@ -52840,7 +52887,7 @@ pub fn HKCumulativeQuantitySeriesSample::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
 pub fn[S : @Foundation.ToNSString] HKCumulativeQuantitySeriesSample::key_paths_for_values_affecting_value_for_key(
@@ -52862,7 +52909,7 @@ pub fn[S : @Foundation.ToNSString] HKCumulativeQuantitySeriesSample::key_paths_f
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
 pub fn[S : @Foundation.ToNSString] HKCumulativeQuantitySeriesSample::automatically_notifies_observers_for_key(
@@ -52877,7 +52924,7 @@ pub fn[S : @Foundation.ToNSString] HKCumulativeQuantitySeriesSample::automatical
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
 pub fn[S : @Foundation.ToNSString] HKCumulativeQuantitySeriesSample::set_keys(
@@ -52897,7 +52944,7 @@ pub fn[S : @Foundation.ToNSString] HKCumulativeQuantitySeriesSample::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
 pub fn HKCumulativeQuantitySeriesSample::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
@@ -52917,7 +52964,7 @@ pub fn HKCumulativeQuantitySeriesSample::class_fallbacks_for_keyed_archiver() ->
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn HKCumulativeQuantitySeriesSample::class_for_keyed_unarchiver() -> Class {
@@ -61840,6 +61887,8 @@ pub fn HKHealthStore::stop_query(self : HKHealthStore, query : HKQuery) -> Unit 
 ///                their basal metabolic rate. If the application does not have authorization to access these characteristics
 ///                or if the user has not entered their data then this method uses builtin default values.
 ///
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkhealthstore/splittotalenergy(_:start:end:resultshandler:)
 pub fn HKHealthStore::split_total_energy(
   self : HKHealthStore,
@@ -61890,6 +61939,8 @@ pub fn HKHealthStore::split_total_energy_raw(
 }
 
 ///|
+/// Deprecated on iOS 10.0, watchOS 3.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkhealthstore/dateofbirth()
 pub fn HKHealthStore::date_of_birth_with(
   self : HKHealthStore,
@@ -62109,9 +62160,10 @@ pub fn HKHealthStore::set_workout_session_mirroring_start_handler_raw(
 ///
 ///                The workout provided must be one that has already been saved to HealthKit.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkhealthstore/add(_:to:completion:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.")
 pub fn HKHealthStore::add_samples(
   self : HKHealthStore,
   samples : @Foundation.NSArrayOf[HKSample],
@@ -62156,6 +62208,8 @@ pub fn HKHealthStore::add_samples_raw(
 ///                will transition to HKWorkoutSessionStatePaused. An HKWorkoutEventTypePause will be generated and
 ///                delivered to the workout session's delegate.
 ///
+/// Deprecated on watchOS 5.0; still current on the other platforms. Use HKWorkoutSession's pause method.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkhealthstore/pause(_:)
 pub fn HKHealthStore::pause_workout_session(
   self : HKHealthStore,
@@ -62174,6 +62228,8 @@ pub fn HKHealthStore::pause_workout_session(
 /// This method will resume the given session if it is currently paused. The state of the workout session
 ///                will transition to HKWorkoutSessionStateRunning. An HKWorkoutEventTypeResume will be generated and
 ///                delivered to the workout session's delegate.
+///
+/// Deprecated on watchOS 5.0; still current on the other platforms. Use HKWorkoutSession's resume method.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkhealthstore/resumeworkoutsession(_:)
 pub fn HKHealthStore::resume_workout_session(
@@ -62603,7 +62659,7 @@ pub fn HKHealthStore::recover_active_workout_session_raw(
 /// This method will asynchronously begin a workout session. The methods on the session's delegate will be
 ///                called when the session has successfully started or fails to start.
 ///
-/// Deprecated: watchOS 5.0 (at or below the minimum OS).
+/// Deprecated on watchOS 5.0; still current on the other platforms. Use HKWorkoutSession's start method.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkhealthstore/start(_:)
 pub fn HKHealthStore::start_workout_session(
@@ -62624,7 +62680,7 @@ pub fn HKHealthStore::start_workout_session(
 ///                transition to HKWorkoutSessionStateEnded. Once a workout session is ended, it cannot be reused to start
 ///                a new workout session.
 ///
-/// Deprecated: watchOS 5.0 (at or below the minimum OS).
+/// Deprecated on watchOS 5.0; still current on the other platforms. Use HKWorkoutSession's end method.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkhealthstore/end(_:)
 pub fn HKHealthStore::end_workout_session(
@@ -63224,9 +63280,10 @@ pub async fn HKHealthStore::delete_objects_async(
 ///
 ///                The workout provided must be one that has already been saved to HealthKit.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkhealthstore/add(_:to:completion:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, watchOS 10.0, visionOS 1.0. Use HKWorkoutBuilder.")
 pub async fn HKHealthStore::add_samples_async(
   self : HKHealthStore,
   samples : @Foundation.NSArrayOf[HKSample],
@@ -73733,6 +73790,8 @@ pub fn HKQuantitySeriesSampleQuery::init_with_quantity_type_raw(
 }
 
 ///|
+/// Deprecated on iOS 13.0, watchOS 6.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkquantityseriessamplequery/init(sample:quantityhandler:)
 pub fn HKQuantitySeriesSampleQuery::init_with_sample(
   self : HKQuantitySeriesSampleQuery,
@@ -85205,6 +85264,8 @@ pub fn HKUnit::large_calorie_unit() -> HKUnit {
 }
 
 ///|
+/// Deprecated on iOS 11.0, watchOS 4.0, visionOS 1.0; still current on the other platforms. Use smallCalorieUnit or largeCalorieUnit, depending on which you mean.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkunit/calorie()
 pub fn HKUnit::calorie_unit() -> HKUnit {
   HKUnit::from_object(
@@ -88887,6 +88948,8 @@ pub fn HKVerifiableClinicalRecord::data_representation(
 
 ///|
 /// The record's entirety as JSON Web Signature (JWS) data.
+///
+/// Deprecated on iOS 15.4, watchOS 8.5, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkverifiableclinicalrecord/jwsrepresentation
 pub fn HKVerifiableClinicalRecord::jws_representation(
@@ -98505,6 +98568,8 @@ pub fn HKWorkoutRouteQuery::new_with_route_date_interval_data_handler_raw(
 ///|
 /// Indicates the type of workout that will be performed during the session.
 ///
+/// Deprecated on watchOS 3.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkoutsession/activitytype
 pub fn HKWorkoutSession::activity_type(
   self : HKWorkoutSession,
@@ -98522,6 +98587,8 @@ pub fn HKWorkoutSession::activity_type(
 /// Indicates the type of location (indoors vs. outdoors) where the workout will take place.
 ///
 /// Knowing the location type allows for more accurate measurements and better performance.
+///
+/// Deprecated on watchOS 3.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkoutsession/locationtype
 pub fn HKWorkoutSession::location_type(
@@ -99052,9 +99119,10 @@ pub fn HKWorkoutSession::stop_mirroring_to_companion_device_raw(
 /// - `activityType`: The activity type of the workout session.
 /// - `locationType`: The type of location where the workout will be performed.
 ///
-/// Deprecated: watchOS 3.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 3.0.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkoutsession/init(activitytype:locationtype:)
+#deprecated("Apple SDK: watchOS 3.0.")
 pub fn HKWorkoutSession::init_with_activity_type(
   self : HKWorkoutSession,
   activity_type : HKWorkoutActivityType,
@@ -99080,9 +99148,10 @@ pub fn HKWorkoutSession::init_with_activity_type(
 /// - `error`: If the configuration does not specify valid configuration properties, an
 ///   an NSError describing the error is set and nil is returned.
 ///
-/// Deprecated: watchOS 5.0 (at or below the minimum OS).
+/// Deprecated (SDK): watchOS 5.0.
 ///
 /// Docs: https://developer.apple.com/documentation/healthkit/hkworkoutsession/init(configuration:)
+#deprecated("Apple SDK: watchOS 5.0.")
 pub fn HKWorkoutSession::init_with_configuration(
   self : HKWorkoutSession,
   workout_configuration : HKWorkoutConfiguration,
@@ -99538,6 +99607,7 @@ pub fn HKWorkoutSession::new_with_activity_type(
 
 ///|
 /// `HKWorkoutSession::alloc()` then `HKWorkoutSession::init_with_configuration`.
+#deprecated("Apple SDK: watchOS 5.0.")
 pub fn HKWorkoutSession::new_with_configuration(
   workout_configuration : HKWorkoutConfiguration,
 ) -> HKWorkoutSession raise @Objc2Runtime.CocoaError {

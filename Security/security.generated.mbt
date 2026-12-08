@@ -16680,7 +16680,7 @@ extern "C" fn objc2_ffi_sec_certificate_create_from_data(
 ///
 /// This API is deprecated in 10.7  Please use the SecCertificateCreateWithData API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecreatefromdata
 fn objc2_st_sec_certificate_create_from_data(
@@ -16724,11 +16724,12 @@ pub fn sec_certificate_create_from_data_status(
 ///
 /// This API is deprecated in 10.7  Please use the SecCertificateCreateWithData API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecreatefromdata
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_certificate_create_from_data_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_certificate_create_from_data(
   data : @Objc2Runtime.Ptr,
   type_ : UInt32,
@@ -16817,10 +16818,11 @@ pub fn sec_certificate_add_to_keychain(
 ///
 /// This API is deprecated in 10.7. Please use the SecCertificateCopyData API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificategetdata
 #borrow(certificate, data)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn sec_certificate_get_data_status(
   certificate : SecCertificate,
   data : @Objc2Runtime.Ptr,
@@ -16859,9 +16861,10 @@ extern "C" fn objc2_ffi_sec_certificate_get_type(
 ///
 /// This API is deprecated in 10.7. Please use the SecCertificateCopyValues API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificategettype
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_certificate_get_type_status(
   certificate : SecCertificate,
   certificate_type : Ref[UInt32],
@@ -16885,11 +16888,12 @@ pub fn sec_certificate_get_type_status(
 ///
 /// This API is deprecated in 10.7. Please use the SecCertificateCopyValues API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificategettype
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_certificate_get_type_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_certificate_get_type(
   certificate : SecCertificate,
   certificate_type : Ref[UInt32],
@@ -16921,10 +16925,11 @@ pub fn sec_certificate_get_type(
 ///        }
 ///       This API is deprecated in 10.7. Please use the SecCertificateCopyValues API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificategetsubject
 #borrow(certificate, subject)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn sec_certificate_get_subject_status(
   certificate : SecCertificate,
   subject : @Objc2Runtime.Ptr,
@@ -16963,10 +16968,11 @@ pub fn sec_certificate_get_subject(
 ///        }
 ///        This API is deprecated in 10.7. Please use the SecCertificateCopyValues API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificategetissuer
 #borrow(certificate, issuer)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn sec_certificate_get_issuer_status(
   certificate : SecCertificate,
   issuer : @Objc2Runtime.Ptr,
@@ -17005,9 +17011,10 @@ extern "C" fn objc2_ffi_sec_certificate_get_cl_handle(
 ///
 /// This API is deprecated in 10.7. Please use the SecCertificateCopyValues API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificategetclhandle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_certificate_get_cl_handle_status(
   certificate : SecCertificate,
   cl_handle : Ref[Int64],
@@ -17031,11 +17038,12 @@ pub fn sec_certificate_get_cl_handle_status(
 ///
 /// This API is deprecated in 10.7. Please use the SecCertificateCopyValues API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificategetclhandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_certificate_get_cl_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_certificate_get_cl_handle(
   certificate : SecCertificate,
   cl_handle : Ref[Int64],
@@ -17059,10 +17067,11 @@ pub fn sec_certificate_get_cl_handle(
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 /// discussion This API is deprecated in 10.7. Please use the SecCertificateCopyValues API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificategetalgorithmid
 #borrow(certificate, algid)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn sec_certificate_get_algorithm_id_status(
   certificate : SecCertificate,
   algid : @Objc2Runtime.Ptr,
@@ -17103,7 +17112,7 @@ extern "C" fn objc2_ffi_sec_certificate_copy_preference(
 /// This function will typically be used to obtain the preferred encryption certificate for an email recipient.
 /// This API is deprecated in 10.7. Please use the SecCertificateCopyPreferred API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopypreference
 fn objc2_st_sec_certificate_copy_preference(
@@ -17145,11 +17154,12 @@ pub fn[S : @CoreFoundation.AsCFString] sec_certificate_copy_preference_status(
 /// This function will typically be used to obtain the preferred encryption certificate for an email recipient.
 /// This API is deprecated in 10.7. Please use the SecCertificateCopyPreferred API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopypreference
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_certificate_copy_preference_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFString] sec_certificate_copy_preference(
   name : S,
   key_usage : UInt32,
@@ -17225,9 +17235,10 @@ extern "C" fn objc2_ffi_sec_certificate_set_preference(
 /// This function will typically be used to set the preferred encryption certificate for an email recipient, either manually (when encrypting email to a recipient) or automatically upon receipt of encrypted email.
 /// This API is deprecated in 10.7. Plese use the SecCertificateSetPreferred API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatesetpreference
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFString] sec_certificate_set_preference_status(
   certificate : SecCertificate,
   name : S,
@@ -17264,11 +17275,12 @@ pub fn[S : @CoreFoundation.AsCFString] sec_certificate_set_preference_status(
 /// This function will typically be used to set the preferred encryption certificate for an email recipient, either manually (when encrypting email to a recipient) or automatically upon receipt of encrypted email.
 /// This API is deprecated in 10.7. Plese use the SecCertificateSetPreferred API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatesetpreference
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_certificate_set_preference_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFString] sec_certificate_set_preference(
   certificate : SecCertificate,
   name : S,
@@ -17625,7 +17637,7 @@ extern "C" fn objc2_ffi_sec_certificate_copy_normalized_issuer_content(
 ///                     call SecCertificateCopyValues. The caller must CFRelease
 ///                     the value returned.
 ///
-/// Deprecated: macOS 10.12.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.4. SecCertificateCopyNormalizedIssuerContent is deprecated. Use SecCertificateCopyNormalizedIssuerSequence instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopynormalizedissuercontent(_:_:)
 fn objc2_ce_sec_certificate_copy_normalized_issuer_content(
@@ -17651,11 +17663,12 @@ fn objc2_ce_sec_certificate_copy_normalized_issuer_content(
 ///                     call SecCertificateCopyValues. The caller must CFRelease
 ///                     the value returned.
 ///
-/// Deprecated: macOS 10.12.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.4. SecCertificateCopyNormalizedIssuerContent is deprecated. Use SecCertificateCopyNormalizedIssuerSequence instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopynormalizedissuercontent(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.12.4. SecCertificateCopyNormalizedIssuerContent is deprecated. Use SecCertificateCopyNormalizedIssuerSequence instead.")
 pub fn sec_certificate_copy_normalized_issuer_content(
   certificate : SecCertificate,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
@@ -17690,7 +17703,7 @@ extern "C" fn objc2_ffi_sec_certificate_copy_normalized_subject_content(
 ///                     call SecCertificateCopyValues. The caller must CFRelease
 ///                     the value returned.
 ///
-/// Deprecated: macOS 10.12.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.4. SecCertificateCopyNormalizedSubjectContent is deprecated. Use SecCertificateCopyNormalizedSubjectSequence instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopynormalizedsubjectcontent(_:_:)
 fn objc2_ce_sec_certificate_copy_normalized_subject_content(
@@ -17716,11 +17729,12 @@ fn objc2_ce_sec_certificate_copy_normalized_subject_content(
 ///                     call SecCertificateCopyValues. The caller must CFRelease
 ///                     the value returned.
 ///
-/// Deprecated: macOS 10.12.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.4. SecCertificateCopyNormalizedSubjectContent is deprecated. Use SecCertificateCopyNormalizedSubjectSequence instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopynormalizedsubjectcontent(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.12.4. SecCertificateCopyNormalizedSubjectContent is deprecated. Use SecCertificateCopyNormalizedSubjectSequence instead.")
 pub fn sec_certificate_copy_normalized_subject_content(
   certificate : SecCertificate,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
@@ -17994,7 +18008,7 @@ extern "C" fn objc2_ffi_sec_identity_copy_preference(
 ///
 /// This API is deprecated in 10.7. Please use the SecIdentityCopyPreferred API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitycopypreference
 fn objc2_st_sec_identity_copy_preference(
@@ -18045,11 +18059,12 @@ pub fn[S : @CoreFoundation.AsCFString] sec_identity_copy_preference_status(
 ///
 /// This API is deprecated in 10.7. Please use the SecIdentityCopyPreferred API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitycopypreference
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_identity_copy_preference_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFString] sec_identity_copy_preference(
   name : S,
   key_usage : CSSM_KEYUSE,
@@ -18131,9 +18146,10 @@ extern "C" fn objc2_ffi_sec_identity_set_preference(
 ///
 /// This API is deprecated in 10.7. Please use the SecIdentitySetPreferred API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitysetpreference
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFString] sec_identity_set_preference_status(
   identity : SecIdentity,
   name : S,
@@ -18162,11 +18178,12 @@ pub fn[S : @CoreFoundation.AsCFString] sec_identity_set_preference_status(
 ///
 /// This API is deprecated in 10.7. Please use the SecIdentitySetPreferred API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitysetpreference
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_identity_set_preference_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFString] sec_identity_set_preference(
   identity : SecIdentity,
   name : S,
@@ -18779,9 +18796,10 @@ extern "C" fn objc2_ffi_sec_access_get_type_id() -> Int64 = "objc2_SecAccessGetT
 ///
 /// Returns: The CFTypeID of SecAccess instances.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccessgettypeid()
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_access_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sec_access_get_type_id", b"SecAccessGetTypeID")
   objc2_ffi_sec_access_get_type_id().reinterpret_as_uint64()
@@ -18809,7 +18827,7 @@ extern "C" fn objc2_ffi_sec_access_create(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscreate(_:_:_:)
 fn objc2_st_sec_access_create(
@@ -18852,11 +18870,12 @@ pub fn[S : @CoreFoundation.AsCFString] sec_access_create_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscreate(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_access_create_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @CoreFoundation.AsCFString] sec_access_create(
   descriptor : S,
   trustedlist : @CoreFoundation.CFArray?,
@@ -18889,7 +18908,7 @@ extern "C" fn objc2_ffi_sec_access_create_from_owner_and_acl(
 ///
 /// For 10.7 and later please use the SecAccessCreateWithOwnerAndACL API
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscreatefromownerandacl
 fn objc2_st_sec_access_create_from_owner_and_acl(
@@ -18935,11 +18954,12 @@ pub fn sec_access_create_from_owner_and_acl_status(
 ///
 /// For 10.7 and later please use the SecAccessCreateWithOwnerAndACL API
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscreatefromownerandacl
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_access_create_from_owner_and_acl_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_access_create_from_owner_and_acl(
   owner : @Objc2Runtime.Ptr,
   acl_count : UInt32,
@@ -18976,7 +18996,7 @@ extern "C" fn objc2_ffi_sec_access_create_with_owner_and_acl(
 ///
 /// Returns: A pointer to the new access reference.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscreatewithownerandacl(_:_:_:_:_:)
 fn objc2_ce_sec_access_create_with_owner_and_acl(
@@ -19011,11 +19031,12 @@ fn objc2_ce_sec_access_create_with_owner_and_acl(
 ///
 /// Returns: A pointer to the new access reference.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscreatewithownerandacl(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_access_create_with_owner_and_acl(
   user_id : UInt32,
   group_id : UInt32,
@@ -19057,9 +19078,10 @@ extern "C" fn objc2_lane_sec_access_get_owner_and_acl_1(
 ///
 /// For 10.7 and later please use the SecAccessCopyOwnerAndACL API
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccessgetownerandacl
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_access_get_owner_and_acl(
   access_ref : SecAccess,
   acl_count : Ref[UInt32],
@@ -19093,7 +19115,7 @@ extern "C" fn objc2_ffi_sec_access_copy_owner_and_acl(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscopyownerandacl(_:_:_:_:_:)
 fn objc2_st_sec_access_copy_owner_and_acl(
@@ -19132,11 +19154,12 @@ pub fn sec_access_copy_owner_and_acl_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscopyownerandacl(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_access_copy_owner_and_acl_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_access_copy_owner_and_acl(
   access_ref : SecAccess,
 ) -> (@CoreFoundation.CFArray, UInt32, UInt32, UInt32) raise {
@@ -19163,7 +19186,7 @@ extern "C" fn objc2_ffi_sec_access_copy_acl_list(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscopyacllist(_:_:)
 fn objc2_st_sec_access_copy_acl_list(
@@ -19195,11 +19218,12 @@ pub fn sec_access_copy_acl_list_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscopyacllist(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_access_copy_acl_list_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_access_copy_acl_list(
   access_ref : SecAccess,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise {
@@ -19230,7 +19254,7 @@ extern "C" fn objc2_ffi_sec_access_copy_selected_acl_list(
 ///
 /// For 10.7 and later please use the SecAccessCopyMatchingACLList API
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscopyselectedacllist
 fn objc2_st_sec_access_copy_selected_acl_list(
@@ -19267,11 +19291,12 @@ pub fn sec_access_copy_selected_acl_list_status(
 ///
 /// For 10.7 and later please use the SecAccessCopyMatchingACLList API
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscopyselectedacllist
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_access_copy_selected_acl_list_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_access_copy_selected_acl_list(
   access_ref : SecAccess,
   action : Int32,
@@ -19302,9 +19327,10 @@ extern "C" fn objc2_ffi_sec_access_copy_matching_acl_list(
 ///
 /// Returns: A pointer to the selected access control lists.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscopymatchingacllist(_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @Objc2Runtime.IsCFType] sec_access_copy_matching_acl_list(
   access_ref : SecAccess,
   authorization_tag : S,
@@ -19368,9 +19394,10 @@ extern "C" fn objc2_lane_sec_key_create_pair_1(idx : Int32) -> SecKey = "objc2_l
 ///
 /// This API is deprecated for 10.7. Please use the SecKeyGeneratePair API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeycreatepair
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_key_create_pair(
   keychain_ref : SecKeychain?,
   algorithm : UInt32,
@@ -19437,7 +19464,7 @@ extern "C" fn objc2_ffi_sec_key_generate(
 ///
 /// This API is deprecated for 10.7.  Please use the SecKeyGenerateSymmetric API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygenerate
 fn objc2_st_sec_key_generate(
@@ -19504,11 +19531,12 @@ pub fn sec_key_generate_status(
 ///
 /// This API is deprecated for 10.7.  Please use the SecKeyGenerateSymmetric API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygenerate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_generate_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_key_generate(
   keychain_ref : SecKeychain?,
   algorithm : UInt32,
@@ -19538,10 +19566,11 @@ pub fn sec_key_generate(
 ///
 /// The CSSM_KEY is valid until the key item reference is released. This API is deprecated in 10.7. Its use should no longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygetcssmkey
 #borrow(key, cssm_key)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn sec_key_get_cssm_key_status(
   key : SecKey,
   cssm_key : @Objc2Runtime.Ptr,
@@ -19578,9 +19607,10 @@ extern "C" fn objc2_ffi_sec_key_get_csp_handle(
 ///
 /// This API is deprecated in 10.7. Its use should no longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygetcsphandle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_key_get_csp_handle_status(
   key_ref : SecKey,
   csp_handle : Ref[Int64],
@@ -19604,11 +19634,12 @@ pub fn sec_key_get_csp_handle_status(
 ///
 /// This API is deprecated in 10.7. Its use should no longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygetcsphandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_get_csp_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_key_get_csp_handle(
   key_ref : SecKey,
   csp_handle : Ref[Int64],
@@ -19640,9 +19671,10 @@ extern "C" fn objc2_ffi_sec_key_get_credentials(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygetcredentials
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_key_get_credentials_status(
   key_ref : SecKey,
   operation : Int32,
@@ -19671,11 +19703,12 @@ pub fn sec_key_get_credentials_status(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygetcredentials
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_get_credentials_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_key_get_credentials(
   key_ref : SecKey,
   operation : Int32,
@@ -19741,7 +19774,7 @@ extern "C" fn objc2_ffi_sec_key_generate_symmetric(
 /// kSecAttrCanWrap (defaults to true if not explicitly specified)
 /// kSecAttrCanUnwrap (defaults to true if not explicitly specified)
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygeneratesymmetric(_:_:)
 fn objc2_ce_sec_key_generate_symmetric(
@@ -19794,11 +19827,12 @@ fn objc2_ce_sec_key_generate_symmetric(
 /// kSecAttrCanWrap (defaults to true if not explicitly specified)
 /// kSecAttrCanUnwrap (defaults to true if not explicitly specified)
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygeneratesymmetric(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 12.0. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFDictionary] sec_key_generate_symmetric(
   parameters : S,
 ) -> @Objc2Runtime.CFRetained[SecKey]? raise @Objc2Runtime.CocoaError {
@@ -19842,7 +19876,7 @@ extern "C" fn objc2_ffi_sec_key_create_from_data(
 /// kSecAttrCanWrap (defaults to true if not explicitly specified)
 /// kSecAttrCanUnwrap (defaults to true if not explicitly specified)
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeycreatefromdata(_:_:_:)
 fn objc2_ce_sec_key_create_from_data(
@@ -19878,11 +19912,12 @@ fn objc2_ce_sec_key_create_from_data(
 /// kSecAttrCanWrap (defaults to true if not explicitly specified)
 /// kSecAttrCanUnwrap (defaults to true if not explicitly specified)
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeycreatefromdata(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 12.0. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFData] sec_key_create_from_data(
   parameters : S,
   key_data : S2,
@@ -19932,7 +19967,7 @@ extern "C" fn objc2_ffi_sec_key_derive_from_password(
 /// Returns: On success a SecKeyRef is returned.  On failure this result is NULL and the
 /// error parameter contains the reason.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyderivefrompassword(_:_:_:)
 fn objc2_ce_sec_key_derive_from_password(
@@ -19972,11 +20007,12 @@ fn objc2_ce_sec_key_derive_from_password(
 /// Returns: On success a SecKeyRef is returned.  On failure this result is NULL and the
 /// error parameter contains the reason.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyderivefrompassword(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 12.0. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sec_key_derive_from_password(
   password : S,
   parameters : S2,
@@ -20014,7 +20050,7 @@ extern "C" fn objc2_ffi_sec_key_wrap_symmetric(
 /// In order to wrap a key the parameters dictionary may contain the following key:
 /// kSecSalt - a CFData for the salt value for the encrypt.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeywrapsymmetric(_:_:_:_:)
 fn objc2_ce_sec_key_wrap_symmetric(
@@ -20047,11 +20083,12 @@ fn objc2_ce_sec_key_wrap_symmetric(
 /// In order to wrap a key the parameters dictionary may contain the following key:
 /// kSecSalt - a CFData for the salt value for the encrypt.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeywrapsymmetric(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 12.0. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFDictionary] sec_key_wrap_symmetric(
   key_to_wrap : SecKey,
   wrapping_key : SecKey,
@@ -20081,7 +20118,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] sec_key_wrap_symmetric(
 /// In order to unwrap a key the parameters dictionary may contain the following key:
 /// kSecSalt - a CFData for the salt value for the decrypt.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyunwrapsymmetric(_:_:_:_:)
 #borrow(unwrapping_key, parameters)
@@ -20157,9 +20194,10 @@ extern "C" fn objc2_lane_sec_key_generate_pair_1(idx : Int32) -> SecKey = "objc2
 /// kSecAttrCanDerive default true
 /// …
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateRandomKey.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygeneratepair(_:_:_:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateRandomKey.")
 pub fn[S : @CoreFoundation.AsCFDictionary] sec_key_generate_pair(
   parameters : S,
 ) -> (SecKey, SecKey) {
@@ -21000,9 +21038,10 @@ extern "C" fn objc2_ffi_sec_policy_create_with_oid(
 /// use SecPolicyCreateWithProperties (or a more specific policy creation
 /// function) instead.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicycreatewithoid
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @Objc2Runtime.IsCFType] sec_policy_create_with_oid(
   policy_oid : S,
 ) -> @Objc2Runtime.CFRetained[SecPolicy]? raise @Objc2Runtime.CocoaError {
@@ -21027,10 +21066,11 @@ pub fn[S : @Objc2Runtime.IsCFType] sec_policy_create_with_oid(
 /// This function is deprecated in Mac OS X 10.7 and later;
 /// use SecPolicyCopyProperties instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicygetoid
 #borrow(policy_ref, oid)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn sec_policy_get_oid_status(
   policy_ref : SecPolicy,
   oid : @Objc2Runtime.Ptr,
@@ -21061,10 +21101,11 @@ pub fn sec_policy_get_oid(
 /// This function is deprecated in Mac OS X 10.7 and later;
 /// use SecPolicyCopyProperties instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicygetvalue
 #borrow(policy_ref, value)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn sec_policy_get_value_status(
   policy_ref : SecPolicy,
   value : @Objc2Runtime.Ptr,
@@ -21098,10 +21139,11 @@ pub fn sec_policy_get_value(
 /// consider changing properties of a policy, it should instead create a new
 /// policy instance with the desired properties.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicysetvalue
 #borrow(policy_ref, value)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn sec_policy_set_value_status(
   policy_ref : SecPolicy,
   value : @Objc2Runtime.Ptr,
@@ -21144,9 +21186,10 @@ extern "C" fn objc2_cfp_sec_policy_set_properties_status(
 /// consider changing properties of a policy, it should instead create a new
 /// policy instance with the desired properties.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicysetproperties
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @CoreFoundation.AsCFDictionary] sec_policy_set_properties_status(
   policy_ref : SecPolicy,
   properties : S,
@@ -21189,9 +21232,10 @@ extern "C" fn objc2_ffi_sec_policy_get_tp_handle(
 ///
 /// This function is deprecated in Mac OS X 10.7 and later.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicygettphandle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_policy_get_tp_handle_status(
   policy_ref : SecPolicy,
   tp_handle : Ref[Int64],
@@ -21215,11 +21259,12 @@ pub fn sec_policy_get_tp_handle_status(
 ///
 /// This function is deprecated in Mac OS X 10.7 and later.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicygettphandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_policy_get_tp_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_policy_get_tp_handle(
   policy_ref : SecPolicy,
   tp_handle : Ref[Int64],
@@ -21330,9 +21375,10 @@ extern "C" fn objc2_ffi_sec_keychain_get_type_id() -> Int64 = "objc2_SecKeychain
 ///
 /// Returns: The CFTypeID of SecKeychain instances.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingettypeid()
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_keychain_get_type_id", b"SecKeychainGetTypeID",
@@ -21348,10 +21394,11 @@ pub fn sec_keychain_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetversion(_:)
 #borrow(return_vers)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub extern "C" fn sec_keychain_get_version_status(return_vers : Bytes) -> Int32 = "objc2_SecKeychainGetVersion"
 
 ///|
@@ -21381,7 +21428,7 @@ extern "C" fn objc2_ffi_sec_keychain_open(path_name : Bytes) -> SecKeychain = "o
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if the keychain parameter is invalid (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainopen(_:_:)
 fn objc2_st_sec_keychain_open(path_name : String) -> SecKeychain {
@@ -21409,11 +21456,12 @@ pub fn sec_keychain_open_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if the keychain parameter is invalid (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainopen(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_open_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_open(path_name : String) -> SecKeychain raise {
   @Objc2Runtime.require_symbol("sec_keychain_open", b"SecKeychainOpen")
   let (objc2_s, objc2_v) = sec_keychain_open_status(path_name)
@@ -21444,7 +21492,7 @@ extern "C" fn objc2_ffi_sec_keychain_create(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if the keychain parameter is invalid (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincreate(_:_:_:_:_:_:)
 fn objc2_st_sec_keychain_create(
@@ -21500,11 +21548,12 @@ pub fn sec_keychain_create_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if the keychain parameter is invalid (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincreate(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_create_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_create(
   path_name : Bytes,
   password_length : UInt32,
@@ -21534,9 +21583,10 @@ extern "C" fn objc2_ffi_sec_keychain_delete(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecInvalidKeychain (-25295) may be returned if the keychain parameter is invalid (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaindelete(_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_delete_status(
   keychain_or_array : SecKeychain?,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -21558,11 +21608,12 @@ pub fn sec_keychain_delete_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecInvalidKeychain (-25295) may be returned if the keychain parameter is invalid (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaindelete(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_delete_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_delete(keychain_or_array : SecKeychain?) -> Unit raise {
   @Objc2Runtime.require_symbol("sec_keychain_delete", b"SecKeychainDelete")
   @Objc2Runtime.check_status(
@@ -21587,9 +21638,10 @@ extern "C" fn objc2_ffi_sec_keychain_set_settings(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetsettings(_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_set_settings_status(
   keychain : SecKeychain?,
   new_settings : @Objc2Runtime.Ptr,
@@ -21613,11 +21665,12 @@ pub fn sec_keychain_set_settings_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetsettings(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_set_settings_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_set_settings(
   keychain : SecKeychain?,
   new_settings : @Objc2Runtime.Ptr,
@@ -21647,9 +21700,10 @@ extern "C" fn objc2_ffi_sec_keychain_copy_settings(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopysettings(_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_copy_settings_status(
   keychain : SecKeychain?,
   out_settings : @Objc2Runtime.Ptr,
@@ -21673,11 +21727,12 @@ pub fn sec_keychain_copy_settings_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopysettings(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_copy_settings_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_copy_settings(
   keychain : SecKeychain?,
   out_settings : @Objc2Runtime.Ptr,
@@ -21713,9 +21768,10 @@ extern "C" fn objc2_ffi_sec_keychain_unlock(
 ///
 /// In most cases, your application does not need to call the SecKeychainUnlock function directly, since most Keychain Manager functions that require an unlocked keychain call SecKeychainUnlock automatically. If your application needs to verify that a keychain is unlocked, call the function SecKeychainGetStatus.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainunlock(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_unlock_status(
   keychain : SecKeychain?,
   password_length : UInt32,
@@ -21750,11 +21806,12 @@ pub fn sec_keychain_unlock_status(
 ///
 /// In most cases, your application does not need to call the SecKeychainUnlock function directly, since most Keychain Manager functions that require an unlocked keychain call SecKeychainUnlock automatically. If your application needs to verify that a keychain is unlocked, call the function SecKeychainGetStatus.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainunlock(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_unlock_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_unlock(
   keychain : SecKeychain?,
   password_length : UInt32,
@@ -21782,9 +21839,10 @@ extern "C" fn objc2_ffi_sec_keychain_lock(keychain : SecKeychain) -> Int32 = "ob
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainlock(_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_lock_status(
   keychain : SecKeychain?,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -21804,11 +21862,12 @@ pub fn sec_keychain_lock_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainlock(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_lock_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_lock(keychain : SecKeychain?) -> Unit raise {
   @Objc2Runtime.require_symbol("sec_keychain_lock", b"SecKeychainLock")
   @Objc2Runtime.check_status(
@@ -21822,9 +21881,10 @@ pub fn sec_keychain_lock(keychain : SecKeychain?) -> Unit raise {
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainlockall()
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub extern "C" fn sec_keychain_lock_all_status() -> Int32 = "objc2_SecKeychainLockAll"
 
 ///|
@@ -21832,11 +21892,12 @@ pub extern "C" fn sec_keychain_lock_all_status() -> Int32 = "objc2_SecKeychainLo
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainlockall()
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_lock_all_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_lock_all() -> Unit raise {
   @Objc2Runtime.require_symbol("sec_keychain_lock_all", b"SecKeychainLockAll")
   @Objc2Runtime.check_status(
@@ -21856,7 +21917,7 @@ extern "C" fn objc2_ffi_sec_keychain_copy_default() -> SecKeychain = "objc2_SecK
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopydefault(_:)
 fn objc2_st_sec_keychain_copy_default() -> @Objc2Runtime.CFRetained[SecKeychain]? {
@@ -21884,11 +21945,12 @@ pub fn sec_keychain_copy_default_status() -> (
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopydefault(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_copy_default_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_copy_default() -> @Objc2Runtime.CFRetained[SecKeychain]? raise {
   @Objc2Runtime.require_symbol(
     "sec_keychain_copy_default", b"SecKeychainCopyDefault",
@@ -21912,9 +21974,10 @@ extern "C" fn objc2_ffi_sec_keychain_set_default(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if the keychain parameter is invalid (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetdefault(_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_set_default_status(
   keychain : SecKeychain?,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -21936,11 +21999,12 @@ pub fn sec_keychain_set_default_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if the keychain parameter is invalid (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetdefault(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_set_default_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_set_default(keychain : SecKeychain?) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "sec_keychain_set_default", b"SecKeychainSetDefault",
@@ -21962,7 +22026,7 @@ extern "C" fn objc2_ffi_sec_keychain_copy_search_list() -> @CoreFoundation.CFArr
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if the keychain list is not specified (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopysearchlist(_:)
 fn objc2_st_sec_keychain_copy_search_list() -> @Objc2Runtime.CFRetained[
@@ -21992,11 +22056,12 @@ pub fn sec_keychain_copy_search_list_status() -> (
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if the keychain list is not specified (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopysearchlist(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_copy_search_list_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_copy_search_list() -> @Objc2Runtime.CFRetained[
   @CoreFoundation.CFArray,
 ]? raise {
@@ -22022,9 +22087,10 @@ extern "C" fn objc2_cfp_sec_keychain_set_search_list_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if the keychain list is not specified (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetsearchlist(_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @CoreFoundation.AsCFArray] sec_keychain_set_search_list_status(
   search_list : S,
 ) -> Int32 {
@@ -22053,7 +22119,7 @@ extern "C" fn objc2_ffi_sec_keychain_copy_domain_default(
 ) -> SecKeychain = "objc2_SecKeychainCopyDomainDefault"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopydomaindefault(_:_:)
 fn objc2_st_sec_keychain_copy_domain_default(
@@ -22079,11 +22145,12 @@ pub fn sec_keychain_copy_domain_default_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopydomaindefault(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_copy_domain_default_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_copy_domain_default(
   domain : SecPreferencesDomain,
 ) -> @Objc2Runtime.CFRetained[SecKeychain]? raise {
@@ -22103,9 +22170,10 @@ extern "C" fn objc2_ffi_sec_keychain_set_domain_default(
 ) -> Int32 = "objc2_SecKeychainSetDomainDefault"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetdomaindefault(_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_set_domain_default_status(
   domain : SecPreferencesDomain,
   keychain : SecKeychain?,
@@ -22124,11 +22192,12 @@ pub fn sec_keychain_set_domain_default_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetdomaindefault(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_set_domain_default_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_set_domain_default(
   domain : SecPreferencesDomain,
   keychain : SecKeychain?,
@@ -22148,7 +22217,7 @@ extern "C" fn objc2_ffi_sec_keychain_copy_domain_search_list(
 ) -> @CoreFoundation.CFArray = "objc2_SecKeychainCopyDomainSearchList"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopydomainsearchlist(_:_:)
 fn objc2_st_sec_keychain_copy_domain_search_list(
@@ -22174,11 +22243,12 @@ pub fn sec_keychain_copy_domain_search_list_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopydomainsearchlist(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_copy_domain_search_list_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_copy_domain_search_list(
   domain : SecPreferencesDomain,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise {
@@ -22198,9 +22268,10 @@ extern "C" fn objc2_ffi_sec_keychain_set_domain_search_list(
 ) -> Int32 = "objc2_SecKeychainSetDomainSearchList"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetdomainsearchlist(_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @CoreFoundation.AsCFArray] sec_keychain_set_domain_search_list_status(
   domain : SecPreferencesDomain,
   search_list : S,
@@ -22216,11 +22287,12 @@ pub fn[S : @CoreFoundation.AsCFArray] sec_keychain_set_domain_search_list_status
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetdomainsearchlist(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_set_domain_search_list_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @CoreFoundation.AsCFArray] sec_keychain_set_domain_search_list(
   domain : SecPreferencesDomain,
   search_list : S,
@@ -22241,9 +22313,10 @@ extern "C" fn objc2_ffi_sec_keychain_set_preference_domain(
 ) -> Int32 = "objc2_SecKeychainSetPreferenceDomain"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetpreferencedomain(_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_set_preference_domain_status(
   domain : SecPreferencesDomain,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -22256,11 +22329,12 @@ pub fn sec_keychain_set_preference_domain_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetpreferencedomain(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_set_preference_domain_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_set_preference_domain(
   domain : SecPreferencesDomain,
 ) -> Unit raise {
@@ -22280,9 +22354,10 @@ extern "C" fn objc2_ffi_sec_keychain_get_preference_domain(
 ) -> Int32 = "objc2_SecKeychainGetPreferenceDomain"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetpreferencedomain(_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_get_preference_domain_status(
   domain : Ref[SecPreferencesDomain],
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -22301,11 +22376,12 @@ pub fn sec_keychain_get_preference_domain_status(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetpreferencedomain(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_get_preference_domain_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_get_preference_domain(
   domain : Ref[SecPreferencesDomain],
 ) -> Unit raise {
@@ -22334,9 +22410,10 @@ extern "C" fn objc2_ffi_sec_keychain_get_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetstatus(_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_get_status_status(
   keychain : SecKeychain?,
   keychain_status : Ref[UInt32],
@@ -22364,11 +22441,12 @@ pub fn sec_keychain_get_status_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetstatus(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_get_status_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_get_status(
   keychain : SecKeychain?,
   keychain_status : Ref[UInt32],
@@ -22400,9 +22478,10 @@ extern "C" fn objc2_ffi_sec_keychain_get_path(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetpath(_:_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_get_path_status(
   keychain : SecKeychain?,
   io_path_length : Ref[UInt32],
@@ -22432,11 +22511,12 @@ pub fn sec_keychain_get_path_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetpath(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_get_path_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_get_path(
   keychain : SecKeychain?,
   io_path_length : Ref[UInt32],
@@ -22468,7 +22548,7 @@ extern "C" fn objc2_ffi_sec_keychain_attribute_info_for_item_id(
 ///
 /// Warning, this call returns more attributes than are support by the old style Keychain API and passing them into older calls will yield an invalid attribute error. The recommended call to retrieve the attribute values is the SecKeychainItemCopyAttributesAndData function.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainattributeinfoforitemid(_:_:_:)
 fn objc2_st_sec_keychain_attribute_info_for_item_id(
@@ -22512,11 +22592,12 @@ pub fn sec_keychain_attribute_info_for_item_id_status(
 ///
 /// Warning, this call returns more attributes than are support by the old style Keychain API and passing them into older calls will yield an invalid attribute error. The recommended call to retrieve the attribute values is the SecKeychainItemCopyAttributesAndData function.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainattributeinfoforitemid(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_attribute_info_for_item_id_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_attribute_info_for_item_id(
   keychain : SecKeychain?,
   item_id : UInt32,
@@ -22539,10 +22620,11 @@ pub fn sec_keychain_attribute_info_for_item_id(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if not enough valid parameters were supplied (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainfreeattributeinfo(_:)
 #borrow(info)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub extern "C" fn sec_keychain_free_attribute_info_status(
   info : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_SecKeychainFreeAttributeInfo"
@@ -22577,9 +22659,10 @@ extern "C" fn objc2_ffi_sec_keychain_add_callback(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainaddcallback(_:_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_add_callback_status(
   callback_function : @Objc2Runtime.Ptr,
   event_mask : @Objc2Runtime.Bitflags[SecKeychainEventMask],
@@ -22605,11 +22688,12 @@ pub fn sec_keychain_add_callback_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainaddcallback(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_add_callback_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_add_callback(
   callback_function : @Objc2Runtime.Ptr,
   event_mask : @Objc2Runtime.Bitflags[SecKeychainEventMask],
@@ -22634,10 +22718,11 @@ pub fn sec_keychain_add_callback(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainremovecallback(_:)
 #borrow(callback_function)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub extern "C" fn sec_keychain_remove_callback_status(
   callback_function : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_SecKeychainRemoveCallback"
@@ -22699,7 +22784,7 @@ extern "C" fn objc2_ffi_sec_keychain_add_internet_password(
 ///
 /// The SecKeychainAddInternetPassword function adds a new Internet server password to the specified keychain. Required parameters to identify the password are serverName and accountName (you cannot pass NULL for both parameters). In addition, some protocols may require an optional securityDomain when authentication is requested. SecKeychainAddInternetPassword optionally returns a reference to the newly added item.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainaddinternetpassword(_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 fn objc2_st_sec_keychain_add_internet_password(
@@ -22793,11 +22878,12 @@ pub fn sec_keychain_add_internet_password_status(
 ///
 /// The SecKeychainAddInternetPassword function adds a new Internet server password to the specified keychain. Required parameters to identify the password are serverName and accountName (you cannot pass NULL for both parameters). In addition, some protocols may require an optional securityDomain when authentication is requested. SecKeychainAddInternetPassword optionally returns a reference to the newly added item.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainaddinternetpassword(_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_add_internet_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_add_internet_password(
   keychain : SecKeychain?,
   server_name_length : UInt32,
@@ -22873,9 +22959,10 @@ extern "C" fn objc2_lane_sec_keychain_find_internet_password_1(
 ///
 /// The SecKeychainFindInternetPassword function finds the first Internet password item which matches the attributes you provide. Most attributes are optional; you should pass only as many as you need to narrow the search sufficiently for your application's intended use. SecKeychainFindInternetPassword optionally returns a reference to the found item.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainfindinternetpassword(_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_find_internet_password(
   keychain_or_array : CFType?,
   server_name_length : UInt32,
@@ -22949,7 +23036,7 @@ extern "C" fn objc2_ffi_sec_keychain_add_generic_password(
 ///
 /// The SecKeychainAddGenericPassword function adds a new generic password to the default keychain. Required parameters to identify the password are serviceName and accountName, which are application-defined strings. SecKeychainAddGenericPassword optionally returns a reference to the newly added item.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainaddgenericpassword(_:_:_:_:_:_:_:_:)
 fn objc2_st_sec_keychain_add_generic_password(
@@ -23014,11 +23101,12 @@ pub fn sec_keychain_add_generic_password_status(
 ///
 /// The SecKeychainAddGenericPassword function adds a new generic password to the default keychain. Required parameters to identify the password are serviceName and accountName, which are application-defined strings. SecKeychainAddGenericPassword optionally returns a reference to the newly added item.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainaddgenericpassword(_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_add_generic_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_add_generic_password(
   keychain : SecKeychain?,
   service_name_length : UInt32,
@@ -23072,9 +23160,10 @@ extern "C" fn objc2_lane_sec_keychain_find_generic_password_1(
 ///
 /// The SecKeychainFindGenericPassword function finds the first generic password item which matches the attributes you provide. Most attributes are optional; you should pass only as many as you need to narrow the search sufficiently for your application's intended use. SecKeychainFindGenericPassword optionally returns a reference to the found item.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainfindgenericpassword(_:_:_:_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_find_generic_password(
   keychain_or_array : CFType?,
   service_name_length : UInt32,
@@ -23113,9 +23202,10 @@ pub fn sec_keychain_find_generic_password(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetuserinteractionallowed(_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub extern "C" fn sec_keychain_set_user_interaction_allowed_status(
   state : Bool,
 ) -> Int32 = "objc2_SecKeychainSetUserInteractionAllowed"
@@ -23128,11 +23218,12 @@ pub extern "C" fn sec_keychain_set_user_interaction_allowed_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetuserinteractionallowed(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_set_user_interaction_allowed_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_set_user_interaction_allowed(state : Bool) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "sec_keychain_set_user_interaction_allowed", b"SecKeychainSetUserInteractionAllowed",
@@ -23154,9 +23245,10 @@ extern "C" fn objc2_ffi_sec_keychain_get_user_interaction_allowed() -> Int32 = "
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetuserinteractionallowed(_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_get_user_interaction_allowed_status() -> (Int32, Bool) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_keychain_get_user_interaction_allowed_status", b"SecKeychainGetUserInteractionAllowed",
@@ -23173,11 +23265,12 @@ pub fn sec_keychain_get_user_interaction_allowed_status() -> (Int32, Bool) raise
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetuserinteractionallowed(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_get_user_interaction_allowed_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_get_user_interaction_allowed() -> Bool raise {
   @Objc2Runtime.require_symbol(
     "sec_keychain_get_user_interaction_allowed", b"SecKeychainGetUserInteractionAllowed",
@@ -23205,9 +23298,10 @@ extern "C" fn objc2_ffi_sec_keychain_get_csp_handle(
 ///
 /// This API is deprecated for 10.7. It should nho longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetcsphandle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_keychain_get_csp_handle_status(
   keychain : SecKeychain?,
   csp_handle : Ref[Int64],
@@ -23237,11 +23331,12 @@ pub fn sec_keychain_get_csp_handle_status(
 ///
 /// This API is deprecated for 10.7. It should nho longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetcsphandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_get_csp_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_keychain_get_csp_handle(
   keychain : SecKeychain?,
   csp_handle : Ref[Int64],
@@ -23272,9 +23367,10 @@ extern "C" fn objc2_ffi_sec_keychain_get_dldb_handle(
 ///
 /// This API is deprecated for 10.7. It should nho longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetdldbhandle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_keychain_get_dldb_handle_status(
   keychain : SecKeychain?,
 ) -> (Int32, (Int64, Int64)) raise @Objc2Runtime.CocoaError {
@@ -23300,11 +23396,12 @@ pub fn sec_keychain_get_dldb_handle_status(
 ///
 /// This API is deprecated for 10.7. It should nho longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetdldbhandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_get_dldb_handle_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_keychain_get_dldb_handle(
   keychain : SecKeychain?,
 ) -> (Int64, Int64) raise {
@@ -23331,7 +23428,7 @@ extern "C" fn objc2_ffi_sec_keychain_copy_access(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopyaccess(_:_:)
 fn objc2_st_sec_keychain_copy_access(
@@ -23367,11 +23464,12 @@ pub fn sec_keychain_copy_access_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopyaccess(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_copy_access_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_copy_access(
   keychain : SecKeychain?,
 ) -> @Objc2Runtime.CFRetained[SecAccess]? raise {
@@ -23399,9 +23497,10 @@ extern "C" fn objc2_ffi_sec_keychain_set_access(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetaccess(_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_set_access_status(
   keychain : SecKeychain?,
   access : SecAccess,
@@ -23425,11 +23524,12 @@ pub fn sec_keychain_set_access_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetaccess(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_set_access_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_set_access(
   keychain : SecKeychain?,
   access : SecAccess,
@@ -23453,7 +23553,7 @@ extern "C" fn objc2_ffi_sec_keychain_item_export(
 ) -> @CoreFoundation.CFData = "objc2_SecKeychainItemExport"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemexport
 fn objc2_st_sec_keychain_item_export(
@@ -23489,11 +23589,12 @@ pub fn[S : @Objc2Runtime.IsCFType] sec_keychain_item_export_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemexport
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_export_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @Objc2Runtime.IsCFType] sec_keychain_item_export(
   keychain_item_or_array : S,
   output_format : SecExternalFormat,
@@ -23584,7 +23685,7 @@ extern "C" fn objc2_ffi_sec_keychain_item_import(
 ) -> @CoreFoundation.CFArray = "objc2_SecKeychainItemImport"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemimport
 fn objc2_st_sec_keychain_item_import(
@@ -23666,11 +23767,12 @@ pub fn[S : @CoreFoundation.AsCFData] sec_keychain_item_import_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemimport
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_import_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFData] sec_keychain_item_import(
   imported_data : S,
   file_name_or_extension : @CoreFoundation.CFString?,
@@ -24376,9 +24478,10 @@ extern "C" fn objc2_ffi_sec_trust_evaluate(
 /// dispatch queue, or in a separate thread from your application's main
 /// run loop. Alternatively, you can use the SecTrustEvaluateAsync function.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustevaluate(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
 pub fn sec_trust_evaluate_status(
   trust : SecTrust,
   result : Ref[SecTrustResultType],
@@ -24413,11 +24516,12 @@ pub fn sec_trust_evaluate_status(
 /// dispatch queue, or in a separate thread from your application's main
 /// run loop. Alternatively, you can use the SecTrustEvaluateAsync function.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustevaluate(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_evaluate_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
 pub fn sec_trust_evaluate(
   trust : SecTrust,
   result : Ref[SecTrustResultType],
@@ -24545,9 +24649,10 @@ extern "C" fn objc2_ffi_sec_trust_copy_public_key(trust : SecTrust) -> SecKey = 
 /// supported).  The caller is responsible for calling CFRelease on the
 /// returned key when it is no longer needed.
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustcopypublickey(_:)
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
 pub fn sec_trust_copy_public_key(
   trust : SecTrust,
 ) -> @Objc2Runtime.CFRetained[SecKey]? {
@@ -24614,10 +24719,11 @@ pub extern "C" fn sec_trust_get_certificate_count(trust : SecTrust) -> Int64 = "
 /// certificate chain as a thread is iterating through the certificate chain. The replacement function
 /// SecTrustCopyCertificateChain provides thread-safe results.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustgetcertificateatindex(_:_:)
 #borrow(trust)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub extern "C" fn sec_trust_get_certificate_at_index(
   trust : SecTrust,
   ix : Int64,
@@ -24726,9 +24832,10 @@ extern "C" fn objc2_ffi_sec_trust_copy_properties(
 /// The error information conveyed via this interface is also conveyed via the
 /// returned error of SecTrustEvaluateWithError.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustcopyproperties(_:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn sec_trust_copy_properties(
   trust : SecTrust,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
@@ -24992,9 +25099,10 @@ extern "C" fn objc2_ffi_sec_trust_set_parameters(
 /// trust results, and SecTrustSetNetworkFetchAllowed to specify whether missing
 /// CA certificates can be fetched from the network.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustsetparameters
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFData] sec_trust_set_parameters_status(
   trust_ref : SecTrust,
   action : CSSM_TP_ACTION,
@@ -25027,11 +25135,12 @@ pub fn[S : @CoreFoundation.AsCFData] sec_trust_set_parameters_status(
 /// trust results, and SecTrustSetNetworkFetchAllowed to specify whether missing
 /// CA certificates can be fetched from the network.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustsetparameters
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_set_parameters_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFData] sec_trust_set_parameters(
   trust_ref : SecTrust,
   action : CSSM_TP_ACTION,
@@ -25072,9 +25181,10 @@ extern "C" fn objc2_ffi_sec_trust_set_keychains(
 /// change the user's keychain search list.
 /// Note: this function was never applicable to iOS.
 ///
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustsetkeychains(_:_:)
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn sec_trust_set_keychains_status(
   trust : SecTrust,
   keychain_or_array : CFType?,
@@ -25107,11 +25217,12 @@ pub fn sec_trust_set_keychains_status(
 /// change the user's keychain search list.
 /// Note: this function was never applicable to iOS.
 ///
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustsetkeychains(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_set_keychains_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn sec_trust_set_keychains(
   trust : SecTrust,
   keychain_or_array : CFType?,
@@ -25157,9 +25268,10 @@ extern "C" fn objc2_lane_sec_trust_get_result_1(idx : Int32) -> CFType = "objc2_
 /// SecTrustCopyProperties. To get the overall trust result for the evaluation,
 /// use SecTrustGetTrustResult.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustgetresult
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_trust_get_result(
   trust_ref : SecTrust,
   result : Ref[SecTrustResultType]?,
@@ -25196,7 +25308,7 @@ pub fn sec_trust_get_result(
 /// SecTrustCopyProperties. To get the overall trust result for the evaluation,
 /// use SecTrustGetTrustResult.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustgetcssmresult
 #borrow(trust)
@@ -25256,9 +25368,10 @@ extern "C" fn objc2_ffi_sec_trust_get_cssm_result_code(
 /// SecTrustCopyProperties. To get the overall trust result for the evaluation,
 /// use SecTrustGetTrustResult.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustgetcssmresultcode
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_trust_get_cssm_result_code_status(
   trust : SecTrust,
   result_code : Ref[Int32],
@@ -25291,11 +25404,12 @@ pub fn sec_trust_get_cssm_result_code_status(
 /// SecTrustCopyProperties. To get the overall trust result for the evaluation,
 /// use SecTrustGetTrustResult.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustgetcssmresultcode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_get_cssm_result_code_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_trust_get_cssm_result_code(
   trust : SecTrust,
   result_code : Ref[Int32],
@@ -25327,9 +25441,10 @@ extern "C" fn objc2_ffi_sec_trust_get_tp_handle(
 ///
 /// This function is deprecated in OS X 10.7 and later.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustgettphandle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_trust_get_tp_handle_status(
   trust : SecTrust,
   handle : Ref[Int64],
@@ -25353,11 +25468,12 @@ pub fn sec_trust_get_tp_handle_status(
 ///
 /// This function is deprecated in OS X 10.7 and later.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustgettphandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_get_tp_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_trust_get_tp_handle(
   trust : SecTrust,
   handle : Ref[Int64],
@@ -25449,7 +25565,10 @@ pub fn sec_trust_copy_anchor_certificates() -> @Objc2Runtime.CFRetained[
 ///
 /// Note: since a request involving shared web credentials may potentially require user interaction or other verification to be approved, this function is dispatched asynchronously; your code provides a completion handler that will be called once the results (if any) are available.
 ///
+/// Deprecated (SDK): macOS 26.2, iOS 26.2, visionOS 26.2. Use ASCredentialDataManager.save(password:for:title:anchor:)  (AuthenticationServices framework).
+///
 /// Docs: https://developer.apple.com/documentation/security/secaddsharedwebcredential(_:_:_:_:)
+#deprecated("Apple SDK: macOS 26.2, iOS 26.2, visionOS 26.2. Use ASCredentialDataManager.save(password:for:title:anchor:)  (AuthenticationServices framework).")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sec_add_shared_web_credential(
   fqdn : S,
   account : S2,
@@ -25521,9 +25640,10 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sec_add_
 ///
 /// Note: since a request involving shared web credentials may potentially require user interaction or other verification to be approved, this function is dispatched asynchronously; your code provides a completion handler that will be called once the results (if any) are available.
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, visionOS 1.0. Use ASAuthorizationController to make an ASAuthorizationPasswordRequest (AuthenticationServices framework).
 ///
 /// Docs: https://developer.apple.com/documentation/security/secrequestsharedwebcredential(_:_:_:)
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, visionOS 1.0. Use ASAuthorizationController to make an ASAuthorizationPasswordRequest (AuthenticationServices framework).")
 pub fn sec_request_shared_web_credential(
   fqdn : @CoreFoundation.CFString?,
   account : @CoreFoundation.CFString?,
@@ -25819,8 +25939,11 @@ pub fn sec_certificate_copy_ref(
 ///
 /// Returns: A NULL-terminated string carrying the negotiated protocol.
 ///
+/// Deprecated (SDK): macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5.
+///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_protocol(_:)
 #borrow(metadata)
+#deprecated("Apple SDK: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5.")
 pub extern "C" fn sec_protocol_metadata_get_negotiated_protocol(
   metadata : Object,
 ) -> Bytes = "objc2_sec_protocol_metadata_get_negotiated_protocol"
@@ -25894,9 +26017,10 @@ extern "C" fn objc2_ffi_sec_protocol_metadata_get_negotiated_protocol_version(
 ///
 /// Returns: A SSLProtocol enum of the TLS version.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_protocol_version(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
 pub fn sec_protocol_metadata_get_negotiated_protocol_version(
   metadata : Object,
 ) -> SSLProtocol {
@@ -25943,9 +26067,10 @@ extern "C" fn objc2_ffi_sec_protocol_metadata_get_negotiated_ciphersuite(
 ///
 /// Returns: A SSLCipherSuite.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_ciphersuite(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
 pub fn sec_protocol_metadata_get_negotiated_ciphersuite(
   metadata : Object,
 ) -> UInt16 {
@@ -26047,8 +26172,11 @@ pub extern "C" fn sec_protocol_metadata_access_supported_signature_algorithms_ra
 /// Returns: Returns A NULL-terminated string carrying the server name, or NULL
 ///      if none was provided.
 ///
+/// Deprecated (SDK): macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5.
+///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_server_name(_:)
 #borrow(metadata)
+#deprecated("Apple SDK: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5.")
 pub extern "C" fn sec_protocol_metadata_get_server_name(
   metadata : Object,
 ) -> Bytes = "objc2_sec_protocol_metadata_get_server_name"
@@ -26212,9 +26340,10 @@ extern "C" fn objc2_ffi_sec_protocol_options_add_tls_ciphersuite(
 /// - `ciphersuite`
 ///   A SSLCipherSuite value.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use sec_protocol_options_append_tls_ciphersuite.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_add_tls_ciphersuite(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use sec_protocol_options_append_tls_ciphersuite.")
 pub fn sec_protocol_options_add_tls_ciphersuite(
   options : Object,
   ciphersuite : UInt16,
@@ -26270,9 +26399,10 @@ extern "C" fn objc2_ffi_sec_protocol_options_add_tls_ciphersuite_group(
 /// - `group`
 ///   A SSLCipherSuiteGroup value.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use sec_protocol_options_append_tls_ciphersuite_group.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_add_tls_ciphersuite_group(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0. Use sec_protocol_options_append_tls_ciphersuite_group.")
 pub fn sec_protocol_options_add_tls_ciphersuite_group(
   options : Object,
   group : SSLCiphersuiteGroup,
@@ -26300,9 +26430,10 @@ extern "C" fn objc2_ffi_sec_protocol_options_set_tls_min_version(
 /// - `version`
 ///   A SSLProtocol enum value.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_min_version(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
 pub fn sec_protocol_options_set_tls_min_version(
   options : Object,
   version : SSLProtocol,
@@ -26384,9 +26515,10 @@ extern "C" fn objc2_ffi_sec_protocol_options_set_tls_max_version(
 /// - `version`
 ///   A SSLProtocol enum value.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_max_version(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
 pub fn sec_protocol_options_set_tls_max_version(
   options : Object,
   version : SSLProtocol,
@@ -27256,7 +27388,7 @@ extern "C" fn objc2_ffi_authorization_copy_privileged_reference(
 /// Use a launchd-launched helper tool and/or the Service Mangement framework
 /// for this functionality.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/authorizationcopyprivilegedreference
 fn objc2_st_authorization_copy_privileged_reference(
@@ -27288,11 +27420,12 @@ pub fn authorization_copy_privileged_reference_status(
 /// Use a launchd-launched helper tool and/or the Service Mangement framework
 /// for this functionality.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/authorizationcopyprivilegedreference
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `authorization_copy_privileged_reference_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn authorization_copy_privileged_reference(
   flags : @Objc2Runtime.Bitflags[AuthorizationFlags],
 ) -> Authorization raise {
@@ -27493,9 +27626,10 @@ extern "C" fn objc2_ffi_cssm_init(
 ) -> Int32 = "objc2_CSSM_Init"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_init
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_init(
   version : (UInt32, UInt32),
   scope : CSSM_PRIVILEGE_SCOPE,
@@ -27541,9 +27675,10 @@ pub fn cssm_init(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_terminate
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_terminate() -> Int32 = "objc2_CSSM_Terminate"
 
 ///|
@@ -27566,9 +27701,10 @@ extern "C" fn objc2_ffi_cssm_module_load(
 ) -> Int32 = "objc2_CSSM_ModuleLoad"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_moduleload
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_module_load(
   module_guid : (
     UInt32,
@@ -27607,10 +27743,11 @@ pub fn cssm_module_load(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_moduleunload
 #borrow(app_notify_callback, app_notify_callback_ctx)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_module_unload(
   module_guid_f0 : Int32,
   module_guid_f1 : Int32,
@@ -27644,9 +27781,10 @@ extern "C" fn objc2_ffi_cssm_introduce(
 ) -> Int32 = "objc2_CSSM_Introduce"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_introduce
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_introduce(
   module_id : (
     UInt32,
@@ -27681,9 +27819,10 @@ pub fn cssm_introduce(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_unintroduce
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_unintroduce(
   module_id_f0 : Int32,
   module_id_f1 : Int32,
@@ -27726,9 +27865,10 @@ extern "C" fn objc2_ffi_cssm_module_attach(
 ) -> Int32 = "objc2_CSSM_ModuleAttach"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_moduleattach
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_module_attach(
   module_guid : (
     UInt32,
@@ -27786,18 +27926,20 @@ pub fn cssm_module_attach(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_moduledetach
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_module_detach(module_handle : Int64) -> Int32 = "objc2_CSSM_ModuleDetach"
 
 ///|
 extern "C" fn objc2_ffi_cssm_set_privilege(privilege : Int64) -> Int32 = "objc2_CSSM_SetPrivilege"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_setprivilege
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_set_privilege(
   privilege : UInt64,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -27810,9 +27952,10 @@ pub fn cssm_set_privilege(
 extern "C" fn objc2_ffi_cssm_get_privilege(privilege : Bytes) -> Int32 = "objc2_CSSM_GetPrivilege"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_getprivilege
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_get_privilege(
   privilege : Ref[UInt64],
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -27823,20 +27966,22 @@ pub fn cssm_get_privilege(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_getmoduleguidfromhandle
 #borrow(module_guid)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_get_module_guid_from_handle(
   module_handle : Int64,
   module_guid : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_CSSM_GetModuleGUIDFromHandle"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_getsubserviceuidfromhandle
 #borrow(subservice_uid)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_get_subservice_uid_from_handle(
   module_handle : Int64,
   subservice_uid : @Objc2Runtime.Ptr,
@@ -27850,9 +27995,10 @@ extern "C" fn objc2_ffi_cssm_list_attached_module_managers(
 ) -> Int32 = "objc2_CSSM_ListAttachedModuleManagers"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_listattachedmodulemanagers
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_list_attached_module_managers(
   number_of_module_managers : Ref[UInt32],
   module_manager_guids : @Objc2Runtime.Ptr,
@@ -27872,10 +28018,11 @@ pub fn cssm_list_attached_module_managers(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_getapimemoryfunctions
 #borrow(app_memory_funcs)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_get_api_memory_functions(
   add_in_handle : Int64,
   app_memory_funcs : @Objc2Runtime.Ptr,
@@ -27892,9 +28039,10 @@ extern "C" fn objc2_ffi_cssm_csp_create_signature_context(
 ) -> Int32 = "objc2_CSSM_CSP_CreateSignatureContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_createsignaturecontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_csp_create_signature_context(
   csp_handle : Int64,
   algorithm_id : UInt32,
@@ -27935,9 +28083,10 @@ extern "C" fn objc2_ffi_cssm_csp_create_symmetric_context(
 ) -> Int32 = "objc2_CSSM_CSP_CreateSymmetricContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_createsymmetriccontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_csp_create_symmetric_context(
   csp_handle : Int64,
   algorithm_id : UInt32,
@@ -27980,9 +28129,10 @@ extern "C" fn objc2_ffi_cssm_csp_create_digest_context(
 ) -> Int32 = "objc2_CSSM_CSP_CreateDigestContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_createdigestcontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_csp_create_digest_context(
   csp_handle : Int64,
   algorithm_id : UInt32,
@@ -28014,9 +28164,10 @@ extern "C" fn objc2_ffi_cssm_csp_create_mac_context(
 ) -> Int32 = "objc2_CSSM_CSP_CreateMacContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_createmaccontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_csp_create_mac_context(
   csp_handle : Int64,
   algorithm_id : UInt32,
@@ -28051,9 +28202,10 @@ extern "C" fn objc2_ffi_cssm_csp_create_random_gen_context(
 ) -> Int32 = "objc2_CSSM_CSP_CreateRandomGenContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_createrandomgencontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_csp_create_random_gen_context(
   csp_handle : Int64,
   algorithm_id : UInt32,
@@ -28085,9 +28237,10 @@ extern "C" fn objc2_ffi_cssm_csp_create_asymmetric_context(
 ) -> Int32 = "objc2_CSSM_CSP_CreateAsymmetricContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_createasymmetriccontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_csp_create_asymmetric_context(
   csp_handle : Int64,
   algorithm_id : UInt32,
@@ -28131,9 +28284,10 @@ extern "C" fn objc2_ffi_cssm_csp_create_derive_key_context(
 ) -> Int32 = "objc2_CSSM_CSP_CreateDeriveKeyContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_createderivekeycontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_csp_create_derive_key_context(
   csp_handle : Int64,
   algorithm_id : UInt32,
@@ -28198,9 +28352,10 @@ extern "C" fn objc2_ffi_cssm_csp_create_key_gen_context(
 ) -> Int32 = "objc2_CSSM_CSP_CreateKeyGenContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_createkeygencontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_csp_create_key_gen_context(
   csp_handle : Int64,
   algorithm_id : UInt32,
@@ -28257,9 +28412,10 @@ extern "C" fn objc2_ffi_cssm_csp_create_pass_through_context(
 ) -> Int32 = "objc2_CSSM_CSP_CreatePassThroughContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_createpassthroughcontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_csp_create_pass_through_context(
   csp_handle : Int64,
   key : @Objc2Runtime.Ptr,
@@ -28285,9 +28441,10 @@ extern "C" fn objc2_ffi_cssm_get_context(
 ) -> @Objc2Runtime.CSSMCONTEXTPTR = "objc2_CSSM_GetContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_getcontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_get_context(
   cc_handle : UInt64,
 ) -> @Objc2Runtime.CSSMCONTEXTPTR raise @Objc2Runtime.CocoaError {
@@ -28296,10 +28453,11 @@ pub fn cssm_get_context(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_freecontext
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_free_context(context : @Objc2Runtime.Ptr) -> Int32 = "objc2_CSSM_FreeContext"
 
 ///|
@@ -28310,9 +28468,10 @@ extern "C" fn objc2_ffi_cssm_set_context(
 ) -> Int32 = "objc2_CSSM_SetContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_setcontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_set_context(
   cc_handle : UInt64,
   context : @Objc2Runtime.Ptr,
@@ -28325,9 +28484,10 @@ pub fn cssm_set_context(
 extern "C" fn objc2_ffi_cssm_delete_context(cc_handle : Int64) -> Int32 = "objc2_CSSM_DeleteContext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_deletecontext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_delete_context(
   cc_handle : UInt64,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -28343,9 +28503,10 @@ extern "C" fn objc2_ffi_cssm_get_context_attribute(
 ) -> @Objc2Runtime.CSSMCONTEXTATTRIBUTEPTR = "objc2_CSSM_GetContextAttribute"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_getcontextattribute
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_get_context_attribute(
   context : @Objc2Runtime.Ptr,
   attribute_type : UInt32,
@@ -28368,9 +28529,10 @@ extern "C" fn objc2_ffi_cssm_update_context_attributes(
 ) -> Int32 = "objc2_CSSM_UpdateContextAttributes"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_updatecontextattributes
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_update_context_attributes(
   cc_handle : UInt64,
   number_of_attributes : UInt32,
@@ -28395,9 +28557,10 @@ extern "C" fn objc2_ffi_cssm_delete_context_attributes(
 ) -> Int32 = "objc2_CSSM_DeleteContextAttributes"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_deletecontextattributes
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_delete_context_attributes(
   cc_handle : UInt64,
   number_of_attributes : UInt32,
@@ -28414,10 +28577,11 @@ pub fn cssm_delete_context_attributes(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_login
 #borrow(access_cred, login_name, reserved)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_csp_login(
   csp_handle : Int64,
   access_cred : @Objc2Runtime.Ptr,
@@ -28426,9 +28590,10 @@ pub extern "C" fn cssm_csp_login(
 ) -> Int32 = "objc2_CSSM_CSP_Login"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_logout
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_csp_logout(csp_handle : Int64) -> Int32 = "objc2_CSSM_CSP_Logout"
 
 ///|
@@ -28440,9 +28605,10 @@ extern "C" fn objc2_ffi_cssm_csp_get_login_acl(
 ) -> @Objc2Runtime.CSSMACLENTRYINFOPTR = "objc2_CSSM_CSP_GetLoginAcl"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_getloginacl
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_csp_get_login_acl(
   csp_handle : Int64,
   selection_tag : @Objc2Runtime.Ptr,
@@ -28463,10 +28629,11 @@ pub fn cssm_csp_get_login_acl(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_changeloginacl
 #borrow(access_cred, acl_edit)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_csp_change_login_acl(
   csp_handle : Int64,
   access_cred : @Objc2Runtime.Ptr,
@@ -28483,9 +28650,10 @@ extern "C" fn objc2_ffi_cssm_get_key_acl(
 ) -> @Objc2Runtime.CSSMACLENTRYINFOPTR = "objc2_CSSM_GetKeyAcl"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_getkeyacl
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_get_key_acl(
   csp_handle : Int64,
   key : @Objc2Runtime.Ptr,
@@ -28505,10 +28673,11 @@ pub fn cssm_get_key_acl(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_changekeyacl
 #borrow(access_cred, acl_edit, key)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_change_key_acl(
   csp_handle : Int64,
   access_cred : @Objc2Runtime.Ptr,
@@ -28517,10 +28686,11 @@ pub extern "C" fn cssm_change_key_acl(
 ) -> Int32 = "objc2_CSSM_ChangeKeyAcl"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_getkeyowner
 #borrow(key, owner)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_get_key_owner(
   csp_handle : Int64,
   key : @Objc2Runtime.Ptr,
@@ -28528,10 +28698,11 @@ pub extern "C" fn cssm_get_key_owner(
 ) -> Int32 = "objc2_CSSM_GetKeyOwner"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_changekeyowner
 #borrow(access_cred, key, new_owner)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_change_key_owner(
   csp_handle : Int64,
   access_cred : @Objc2Runtime.Ptr,
@@ -28540,20 +28711,22 @@ pub extern "C" fn cssm_change_key_owner(
 ) -> Int32 = "objc2_CSSM_ChangeKeyOwner"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_getloginowner
 #borrow(owner)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_csp_get_login_owner(
   csp_handle : Int64,
   owner : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_CSSM_CSP_GetLoginOwner"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_changeloginowner
 #borrow(access_cred, new_owner)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_csp_change_login_owner(
   csp_handle : Int64,
   access_cred : @Objc2Runtime.Ptr,
@@ -28571,9 +28744,10 @@ extern "C" fn objc2_ffi_cssm_sign_data(
 ) -> Int32 = "objc2_CSSM_SignData"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_signdata
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_sign_data(
   cc_handle : UInt64,
   data_bufs : @Objc2Runtime.Ptr,
@@ -28595,9 +28769,10 @@ pub fn cssm_sign_data(
 extern "C" fn objc2_ffi_cssm_sign_data_init(cc_handle : Int64) -> Int32 = "objc2_CSSM_SignDataInit"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_signdatainit
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_sign_data_init(
   cc_handle : UInt64,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -28614,9 +28789,10 @@ extern "C" fn objc2_ffi_cssm_sign_data_update(
 ) -> Int32 = "objc2_CSSM_SignDataUpdate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_signdataupdate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_sign_data_update(
   cc_handle : UInt64,
   data_bufs : @Objc2Runtime.Ptr,
@@ -28638,9 +28814,10 @@ extern "C" fn objc2_ffi_cssm_sign_data_final(
 ) -> Int32 = "objc2_CSSM_SignDataFinal"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_signdatafinal
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_sign_data_final(
   cc_handle : UInt64,
   signature : @Objc2Runtime.Ptr,
@@ -28660,9 +28837,10 @@ extern "C" fn objc2_ffi_cssm_verify_data(
 ) -> Int32 = "objc2_CSSM_VerifyData"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_verifydata
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_verify_data(
   cc_handle : UInt64,
   data_bufs : @Objc2Runtime.Ptr,
@@ -28684,9 +28862,10 @@ pub fn cssm_verify_data(
 extern "C" fn objc2_ffi_cssm_verify_data_init(cc_handle : Int64) -> Int32 = "objc2_CSSM_VerifyDataInit"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_verifydatainit
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_verify_data_init(
   cc_handle : UInt64,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -28703,9 +28882,10 @@ extern "C" fn objc2_ffi_cssm_verify_data_update(
 ) -> Int32 = "objc2_CSSM_VerifyDataUpdate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_verifydataupdate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_verify_data_update(
   cc_handle : UInt64,
   data_bufs : @Objc2Runtime.Ptr,
@@ -28729,9 +28909,10 @@ extern "C" fn objc2_ffi_cssm_verify_data_final(
 ) -> Int32 = "objc2_CSSM_VerifyDataFinal"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_verifydatafinal
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_verify_data_final(
   cc_handle : UInt64,
   signature : @Objc2Runtime.Ptr,
@@ -28752,9 +28933,10 @@ extern "C" fn objc2_ffi_cssm_digest_data(
 ) -> Int32 = "objc2_CSSM_DigestData"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_digestdata
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_digest_data(
   cc_handle : UInt64,
   data_bufs : @Objc2Runtime.Ptr,
@@ -28774,9 +28956,10 @@ pub fn cssm_digest_data(
 extern "C" fn objc2_ffi_cssm_digest_data_init(cc_handle : Int64) -> Int32 = "objc2_CSSM_DigestDataInit"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_digestdatainit
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_digest_data_init(
   cc_handle : UInt64,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -28793,9 +28976,10 @@ extern "C" fn objc2_ffi_cssm_digest_data_update(
 ) -> Int32 = "objc2_CSSM_DigestDataUpdate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_digestdataupdate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_digest_data_update(
   cc_handle : UInt64,
   data_bufs : @Objc2Runtime.Ptr,
@@ -28819,9 +29003,10 @@ extern "C" fn objc2_ffi_cssm_digest_data_clone(
 ) -> Int32 = "objc2_CSSM_DigestDataClone"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_digestdataclone
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_digest_data_clone(
   cc_handle : UInt64,
   clonednew_cc_handle : Ref[UInt64],
@@ -28849,9 +29034,10 @@ extern "C" fn objc2_ffi_cssm_digest_data_final(
 ) -> Int32 = "objc2_CSSM_DigestDataFinal"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_digestdatafinal
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_digest_data_final(
   cc_handle : UInt64,
   digest : @Objc2Runtime.Ptr,
@@ -28872,9 +29058,10 @@ extern "C" fn objc2_ffi_cssm_generate_mac(
 ) -> Int32 = "objc2_CSSM_GenerateMac"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_generatemac
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_generate_mac(
   cc_handle : UInt64,
   data_bufs : @Objc2Runtime.Ptr,
@@ -28894,9 +29081,10 @@ pub fn cssm_generate_mac(
 extern "C" fn objc2_ffi_cssm_generate_mac_init(cc_handle : Int64) -> Int32 = "objc2_CSSM_GenerateMacInit"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_generatemacinit
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_generate_mac_init(
   cc_handle : UInt64,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -28915,9 +29103,10 @@ extern "C" fn objc2_ffi_cssm_generate_mac_update(
 ) -> Int32 = "objc2_CSSM_GenerateMacUpdate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_generatemacupdate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_generate_mac_update(
   cc_handle : UInt64,
   data_bufs : @Objc2Runtime.Ptr,
@@ -28941,9 +29130,10 @@ extern "C" fn objc2_ffi_cssm_generate_mac_final(
 ) -> Int32 = "objc2_CSSM_GenerateMacFinal"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_generatemacfinal
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_generate_mac_final(
   cc_handle : UInt64,
   mac : @Objc2Runtime.Ptr,
@@ -28964,9 +29154,10 @@ extern "C" fn objc2_ffi_cssm_verify_mac(
 ) -> Int32 = "objc2_CSSM_VerifyMac"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_verifymac
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_verify_mac(
   cc_handle : UInt64,
   data_bufs : @Objc2Runtime.Ptr,
@@ -28986,9 +29177,10 @@ pub fn cssm_verify_mac(
 extern "C" fn objc2_ffi_cssm_verify_mac_init(cc_handle : Int64) -> Int32 = "objc2_CSSM_VerifyMacInit"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_verifymacinit
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_verify_mac_init(
   cc_handle : UInt64,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -29005,9 +29197,10 @@ extern "C" fn objc2_ffi_cssm_verify_mac_update(
 ) -> Int32 = "objc2_CSSM_VerifyMacUpdate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_verifymacupdate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_verify_mac_update(
   cc_handle : UInt64,
   data_bufs : @Objc2Runtime.Ptr,
@@ -29031,9 +29224,10 @@ extern "C" fn objc2_ffi_cssm_verify_mac_final(
 ) -> Int32 = "objc2_CSSM_VerifyMacFinal"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_verifymacfinal
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_verify_mac_final(
   cc_handle : UInt64,
   mac : @Objc2Runtime.Ptr,
@@ -29052,9 +29246,10 @@ extern "C" fn objc2_ffi_cssm_query_size(
 ) -> Int32 = "objc2_CSSM_QuerySize"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_querysize
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_query_size(
   cc_handle : UInt64,
   encrypt : Int32,
@@ -29083,9 +29278,10 @@ extern "C" fn objc2_ffi_cssm_encrypt_data(
 ) -> Int32 = "objc2_CSSM_EncryptData"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_encryptdata
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_encrypt_data(
   cc_handle : UInt64,
   clear_bufs : @Objc2Runtime.Ptr,
@@ -29121,9 +29317,10 @@ extern "C" fn objc2_ffi_cssm_encrypt_data_p(
 ) -> Int32 = "objc2_CSSM_EncryptDataP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_encryptdatap
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_encrypt_data_p(
   cc_handle : UInt64,
   clear_bufs : @Objc2Runtime.Ptr,
@@ -29151,9 +29348,10 @@ pub fn cssm_encrypt_data_p(
 extern "C" fn objc2_ffi_cssm_encrypt_data_init(cc_handle : Int64) -> Int32 = "objc2_CSSM_EncryptDataInit"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_encryptdatainit
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_encrypt_data_init(
   cc_handle : UInt64,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -29170,9 +29368,10 @@ extern "C" fn objc2_ffi_cssm_encrypt_data_init_p(
 ) -> Int32 = "objc2_CSSM_EncryptDataInitP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_encryptdatainitp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_encrypt_data_init_p(
   cc_handle : UInt64,
   privilege : UInt64,
@@ -29198,9 +29397,10 @@ extern "C" fn objc2_ffi_cssm_encrypt_data_update(
 ) -> Int32 = "objc2_CSSM_EncryptDataUpdate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_encryptdataupdate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_encrypt_data_update(
   cc_handle : UInt64,
   clear_bufs : @Objc2Runtime.Ptr,
@@ -29230,9 +29430,10 @@ extern "C" fn objc2_ffi_cssm_encrypt_data_final(
 ) -> Int32 = "objc2_CSSM_EncryptDataFinal"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_encryptdatafinal
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_encrypt_data_final(
   cc_handle : UInt64,
   rem_data : @Objc2Runtime.Ptr,
@@ -29256,9 +29457,10 @@ extern "C" fn objc2_ffi_cssm_decrypt_data(
 ) -> Int32 = "objc2_CSSM_DecryptData"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_decryptdata
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_decrypt_data(
   cc_handle : UInt64,
   cipher_bufs : @Objc2Runtime.Ptr,
@@ -29294,9 +29496,10 @@ extern "C" fn objc2_ffi_cssm_decrypt_data_p(
 ) -> Int32 = "objc2_CSSM_DecryptDataP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_decryptdatap
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_decrypt_data_p(
   cc_handle : UInt64,
   cipher_bufs : @Objc2Runtime.Ptr,
@@ -29324,9 +29527,10 @@ pub fn cssm_decrypt_data_p(
 extern "C" fn objc2_ffi_cssm_decrypt_data_init(cc_handle : Int64) -> Int32 = "objc2_CSSM_DecryptDataInit"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_decryptdatainit
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_decrypt_data_init(
   cc_handle : UInt64,
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -29343,9 +29547,10 @@ extern "C" fn objc2_ffi_cssm_decrypt_data_init_p(
 ) -> Int32 = "objc2_CSSM_DecryptDataInitP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_decryptdatainitp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_decrypt_data_init_p(
   cc_handle : UInt64,
   privilege : UInt64,
@@ -29371,9 +29576,10 @@ extern "C" fn objc2_ffi_cssm_decrypt_data_update(
 ) -> Int32 = "objc2_CSSM_DecryptDataUpdate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_decryptdataupdate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_decrypt_data_update(
   cc_handle : UInt64,
   cipher_bufs : @Objc2Runtime.Ptr,
@@ -29403,9 +29609,10 @@ extern "C" fn objc2_ffi_cssm_decrypt_data_final(
 ) -> Int32 = "objc2_CSSM_DecryptDataFinal"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_decryptdatafinal
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_decrypt_data_final(
   cc_handle : UInt64,
   rem_data : @Objc2Runtime.Ptr,
@@ -29426,9 +29633,10 @@ extern "C" fn objc2_ffi_cssm_query_key_size_in_bits(
 ) -> Int32 = "objc2_CSSM_QueryKeySizeInBits"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_querykeysizeinbits
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_query_key_size_in_bits(
   csp_handle : Int64,
   cc_handle : UInt64,
@@ -29458,9 +29666,10 @@ extern "C" fn objc2_ffi_cssm_generate_key(
 ) -> Int32 = "objc2_CSSM_GenerateKey"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_generatekey
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_generate_key(
   cc_handle : UInt64,
   key_usage : UInt32,
@@ -29493,9 +29702,10 @@ extern "C" fn objc2_ffi_cssm_generate_key_p(
 ) -> Int32 = "objc2_CSSM_GenerateKeyP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_generatekeyp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_generate_key_p(
   cc_handle : UInt64,
   key_usage : UInt32,
@@ -29533,9 +29743,10 @@ extern "C" fn objc2_ffi_cssm_generate_key_pair(
 ) -> Int32 = "objc2_CSSM_GenerateKeyPair"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_generatekeypair
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_generate_key_pair(
   cc_handle : UInt64,
   public_key_usage : UInt32,
@@ -29582,9 +29793,10 @@ extern "C" fn objc2_ffi_cssm_generate_key_pair_p(
 ) -> Int32 = "objc2_CSSM_GenerateKeyPairP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_generatekeypairp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_generate_key_pair_p(
   cc_handle : UInt64,
   public_key_usage : UInt32,
@@ -29624,9 +29836,10 @@ extern "C" fn objc2_ffi_cssm_generate_random(
 ) -> Int32 = "objc2_CSSM_GenerateRandom"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_generaterandom
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_generate_random(
   cc_handle : UInt64,
   random_number : @Objc2Runtime.Ptr,
@@ -29639,10 +29852,11 @@ pub fn cssm_generate_random(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_obtainprivatekeyfrompublickey
 #borrow(public_key, private_key)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_csp_obtain_private_key_from_public_key(
   csp_handle : Int64,
   public_key : @Objc2Runtime.Ptr,
@@ -29660,9 +29874,10 @@ extern "C" fn objc2_ffi_cssm_wrap_key(
 ) -> Int32 = "objc2_CSSM_WrapKey"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_wrapkey
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_wrap_key(
   cc_handle : UInt64,
   access_cred : @Objc2Runtime.Ptr,
@@ -29695,9 +29910,10 @@ extern "C" fn objc2_ffi_cssm_unwrap_key(
 ) -> Int32 = "objc2_CSSM_UnwrapKey"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_unwrapkey
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_unwrap_key(
   cc_handle : UInt64,
   public_key : @Objc2Runtime.Ptr,
@@ -29735,9 +29951,10 @@ extern "C" fn objc2_ffi_cssm_wrap_key_p(
 ) -> Int32 = "objc2_CSSM_WrapKeyP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_wrapkeyp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_wrap_key_p(
   cc_handle : UInt64,
   access_cred : @Objc2Runtime.Ptr,
@@ -29773,9 +29990,10 @@ extern "C" fn objc2_ffi_cssm_unwrap_key_p(
 ) -> Int32 = "objc2_CSSM_UnwrapKeyP"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_unwrapkeyp
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_unwrap_key_p(
   cc_handle : UInt64,
   public_key : @Objc2Runtime.Ptr,
@@ -29816,9 +30034,10 @@ extern "C" fn objc2_ffi_cssm_derive_key(
 ) -> Int32 = "objc2_CSSM_DeriveKey"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_derivekey
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_derive_key(
   cc_handle : UInt64,
   param : @Objc2Runtime.Ptr,
@@ -29841,10 +30060,11 @@ pub fn cssm_derive_key(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_freekey
 #borrow(access_cred, key_ptr)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_free_key(
   csp_handle : Int64,
   access_cred : @Objc2Runtime.Ptr,
@@ -29861,9 +30081,10 @@ extern "C" fn objc2_ffi_cssm_generate_algorithm_params(
 ) -> Int32 = "objc2_CSSM_GenerateAlgorithmParams"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_generatealgorithmparams
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_generate_algorithm_params(
   cc_handle : UInt64,
   param_bits : UInt32,
@@ -29880,10 +30101,11 @@ pub fn cssm_generate_algorithm_params(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_getoperationalstatistics
 #borrow(statistics)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_csp_get_operational_statistics(
   csp_handle : Int64,
   statistics : @Objc2Runtime.Ptr,
@@ -29898,9 +30120,10 @@ extern "C" fn objc2_ffi_cssm_get_time_value(
 ) -> Int32 = "objc2_CSSM_GetTimeValue"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_gettimevalue
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_get_time_value(
   csp_handle : Int64,
   time_algorithm : UInt32,
@@ -29915,30 +30138,33 @@ pub fn cssm_get_time_value(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_retrieveuniqueid
 #borrow(unique_id)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_retrieve_unique_id(
   csp_handle : Int64,
   unique_id : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_CSSM_RetrieveUniqueId"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_retrievecounter
 #borrow(counter)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_retrieve_counter(
   csp_handle : Int64,
   counter : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_CSSM_RetrieveCounter"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_verifydevice
 #borrow(device_cert)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_verify_device(
   csp_handle : Int64,
   device_cert : @Objc2Runtime.Ptr,
@@ -29953,9 +30179,10 @@ extern "C" fn objc2_ffi_cssm_csp_pass_through(
 ) -> @Objc2Runtime.Ptr = "objc2_CSSM_CSP_PassThrough"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_csp_passthrough
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_csp_pass_through(
   cc_handle : UInt64,
   pass_through_id : UInt32,
@@ -29982,9 +30209,10 @@ extern "C" fn objc2_ffi_cssm_tp_submit_cred_request(
 ) -> Int32 = "objc2_CSSM_TP_SubmitCredRequest"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_submitcredrequest
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_submit_cred_request(
   tp_handle : Int64,
   preferred_authority : @Objc2Runtime.Ptr,
@@ -30019,9 +30247,10 @@ extern "C" fn objc2_ffi_cssm_tp_retrieve_cred_result(
 ) -> @Objc2Runtime.CSSMTPRESULTSETPTR = "objc2_CSSM_TP_RetrieveCredResult"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_retrievecredresult
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_retrieve_cred_result(
   tp_handle : Int64,
   reference_identifier : @Objc2Runtime.Ptr,
@@ -30037,10 +30266,11 @@ pub fn cssm_tp_retrieve_cred_result(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_confirmcredresult
 #borrow(reference_identifier, caller_auth_credentials, responses, preferred_authority)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_tp_confirm_cred_result(
   tp_handle : Int64,
   reference_identifier : @Objc2Runtime.Ptr,
@@ -30058,9 +30288,10 @@ extern "C" fn objc2_ffi_cssm_tp_receive_confirmation(
 ) -> @Objc2Runtime.CSSMTPCONFIRMRESPONSEPTR = "objc2_CSSM_TP_ReceiveConfirmation"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_receiveconfirmation
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_receive_confirmation(
   tp_handle : Int64,
   reference_identifier : @Objc2Runtime.Ptr,
@@ -30088,9 +30319,10 @@ extern "C" fn objc2_ffi_cssm_tp_cert_reclaim_key(
 ) -> Int32 = "objc2_CSSM_TP_CertReclaimKey"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_certreclaimkey
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_cert_reclaim_key(
   tp_handle : Int64,
   cert_group : @Objc2Runtime.Ptr,
@@ -30119,9 +30351,10 @@ extern "C" fn objc2_ffi_cssm_tp_cert_reclaim_abort(
 ) -> Int32 = "objc2_CSSM_TP_CertReclaimAbort"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_certreclaimabort
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_cert_reclaim_abort(
   tp_handle : Int64,
   key_cache_handle : UInt64,
@@ -30145,9 +30378,10 @@ extern "C" fn objc2_ffi_cssm_tp_form_request(
 ) -> Int32 = "objc2_CSSM_TP_FormRequest"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_formrequest
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_form_request(
   tp_handle : Int64,
   preferred_authority : @Objc2Runtime.Ptr,
@@ -30175,9 +30409,10 @@ extern "C" fn objc2_ffi_cssm_tp_form_submit(
 ) -> Int32 = "objc2_CSSM_TP_FormSubmit"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_formsubmit
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_form_submit(
   tp_handle : Int64,
   form_type : CSSM_TP_FORM_TYPE,
@@ -30198,10 +30433,11 @@ pub fn cssm_tp_form_submit(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_certgroupverify
 #borrow(cert_group_to_be_verified, verify_context, verify_context_result)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_tp_cert_group_verify(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30222,9 +30458,10 @@ extern "C" fn objc2_ffi_cssm_tp_cert_create_template(
 ) -> Int32 = "objc2_CSSM_TP_CertCreateTemplate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_certcreatetemplate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_cert_create_template(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30254,9 +30491,10 @@ extern "C" fn objc2_ffi_cssm_tp_cert_get_all_template_fields(
 ) -> @Objc2Runtime.CSSMFIELDPTR = "objc2_CSSM_TP_CertGetAllTemplateFields"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_certgetalltemplatefields
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_cert_get_all_template_fields(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30287,9 +30525,10 @@ extern "C" fn objc2_ffi_cssm_tp_cert_sign(
 ) -> Int32 = "objc2_CSSM_TP_CertSign"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_certsign
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_cert_sign(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30314,10 +30553,11 @@ pub fn cssm_tp_cert_sign(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_crlverify
 #borrow(crl_to_be_verified, signer_cert_group, verify_context, revoker_verify_result)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_tp_crl_verify(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30339,9 +30579,10 @@ extern "C" fn objc2_ffi_cssm_tp_crl_create_template(
 ) -> Int32 = "objc2_CSSM_TP_CrlCreateTemplate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_crlcreatetemplate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_crl_create_template(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30377,9 +30618,10 @@ extern "C" fn objc2_ffi_cssm_tp_cert_revoke(
 ) -> Int32 = "objc2_CSSM_TP_CertRevoke"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_certrevoke
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_cert_revoke(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30408,10 +30650,11 @@ pub fn cssm_tp_cert_revoke(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_certremovefromcrltemplate
 #borrow(old_crl_template, cert_group_to_be_removed, revoker_cert_group, revoker_verify_context, revoker_verify_result, new_crl_template)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_tp_cert_remove_from_crl_template(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30438,9 +30681,10 @@ extern "C" fn objc2_ffi_cssm_tp_crl_sign(
 ) -> Int32 = "objc2_CSSM_TP_CrlSign"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_crlsign
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_crl_sign(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30465,10 +30709,11 @@ pub fn cssm_tp_crl_sign(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_applycrltodb
 #borrow(crl_to_be_applied, signer_cert_group, apply_crl_verify_context, apply_crl_verify_result)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_tp_apply_crl_to_db(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30480,10 +30725,11 @@ pub extern "C" fn cssm_tp_apply_crl_to_db(
 ) -> Int32 = "objc2_CSSM_TP_ApplyCrlToDb"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_certgroupconstruct
 #borrow(db_list, construct_params, cert_group_frag)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_tp_cert_group_construct(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30494,10 +30740,11 @@ pub extern "C" fn cssm_tp_cert_group_construct(
 ) -> @Objc2Runtime.CSSMCERTGROUPPTR = "objc2_CSSM_TP_CertGroupConstruct"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_certgroupprune
 #borrow(db_list, ordered_cert_group)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_tp_cert_group_prune(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30506,10 +30753,11 @@ pub extern "C" fn cssm_tp_cert_group_prune(
 ) -> @Objc2Runtime.CSSMCERTGROUPPTR = "objc2_CSSM_TP_CertGroupPrune"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_certgrouptotuplegroup
 #borrow(cert_group)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_tp_cert_group_to_tuple_group(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30517,10 +30765,11 @@ pub extern "C" fn cssm_tp_cert_group_to_tuple_group(
 ) -> @Objc2Runtime.CSSMTUPLEGROUPPTR = "objc2_CSSM_TP_CertGroupToTupleGroup"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_tuplegrouptocertgroup
 #borrow(tuple_group)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_tp_tuple_group_to_cert_group(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30539,9 +30788,10 @@ extern "C" fn objc2_ffi_cssm_tp_pass_through(
 ) -> @Objc2Runtime.Ptr = "objc2_CSSM_TP_PassThrough"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_tp_passthrough
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_tp_pass_through(
   tp_handle : Int64,
   cl_handle : Int64,
@@ -30575,9 +30825,10 @@ extern "C" fn objc2_ffi_cssm_ac_auth_compute(
 ) -> Int32 = "objc2_CSSM_AC_AuthCompute"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_ac_authcompute
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_ac_auth_compute(
   ac_handle : Int64,
   base_authorizations : @Objc2Runtime.Ptr,
@@ -30614,9 +30865,10 @@ extern "C" fn objc2_ffi_cssm_ac_pass_through(
 ) -> @Objc2Runtime.Ptr = "objc2_CSSM_AC_PassThrough"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_ac_passthrough
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_ac_pass_through(
   ac_handle : Int64,
   tp_handle : Int64,
@@ -30648,9 +30900,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_create_template(
 ) -> Int32 = "objc2_CSSM_CL_CertCreateTemplate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certcreatetemplate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_create_template(
   cl_handle : Int64,
   number_of_fields : UInt32,
@@ -30677,9 +30930,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_get_all_template_fields(
 ) -> @Objc2Runtime.CSSMFIELDPTR = "objc2_CSSM_CL_CertGetAllTemplateFields"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certgetalltemplatefields
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_get_all_template_fields(
   cl_handle : Int64,
   cert_template : @Objc2Runtime.Ptr,
@@ -30707,9 +30961,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_sign(
 ) -> Int32 = "objc2_CSSM_CL_CertSign"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certsign
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_sign(
   cl_handle : Int64,
   cc_handle : UInt64,
@@ -30741,9 +30996,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_verify(
 ) -> Int32 = "objc2_CSSM_CL_CertVerify"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certverify
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_verify(
   cl_handle : Int64,
   cc_handle : UInt64,
@@ -30772,9 +31028,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_verify_with_key(
 ) -> Int32 = "objc2_CSSM_CL_CertVerifyWithKey"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certverifywithkey
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_verify_with_key(
   cl_handle : Int64,
   cc_handle : UInt64,
@@ -30801,9 +31058,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_get_first_field_value(
 ) -> @Objc2Runtime.CSSMDATAPTR = "objc2_CSSM_CL_CertGetFirstFieldValue"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certgetfirstfieldvalue
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_get_first_field_value(
   cl_handle : Int64,
   cert : @Objc2Runtime.Ptr,
@@ -30828,28 +31086,31 @@ pub fn cssm_cl_cert_get_first_field_value(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certgetnextfieldvalue
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_cl_cert_get_next_field_value(
   cl_handle : Int64,
   results_handle : Int64,
 ) -> @Objc2Runtime.CSSMDATAPTR = "objc2_CSSM_CL_CertGetNextFieldValue"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certabortquery
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_cl_cert_abort_query(
   cl_handle : Int64,
   results_handle : Int64,
 ) -> Int32 = "objc2_CSSM_CL_CertAbortQuery"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certgetkeyinfo
 #borrow(cert)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_cl_cert_get_key_info(
   cl_handle : Int64,
   cert : @Objc2Runtime.Ptr,
@@ -30864,9 +31125,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_get_all_fields(
 ) -> @Objc2Runtime.CSSMFIELDPTR = "objc2_CSSM_CL_CertGetAllFields"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certgetallfields
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_get_all_fields(
   cl_handle : Int64,
   cert : @Objc2Runtime.Ptr,
@@ -30889,9 +31151,10 @@ extern "C" fn objc2_ffi_cssm_cl_free_fields(
 ) -> @Objc2Runtime.CSSMFIELDPTR = "objc2_CSSM_CL_FreeFields"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_freefields
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_free_fields(
   cl_handle : Int64,
   number_of_fields : UInt32,
@@ -30904,10 +31167,11 @@ pub fn cssm_cl_free_fields(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_freefieldvalue
 #borrow(cert_or_crl_oid, value)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_cl_free_field_value(
   cl_handle : Int64,
   cert_or_crl_oid : @Objc2Runtime.Ptr,
@@ -30923,9 +31187,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_cache(
 ) -> Int32 = "objc2_CSSM_CL_CertCache"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certcache
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_cache(
   cl_handle : Int64,
   cert : @Objc2Runtime.Ptr,
@@ -30948,9 +31213,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_get_first_cached_field_value(
 ) -> @Objc2Runtime.CSSMDATAPTR = "objc2_CSSM_CL_CertGetFirstCachedFieldValue"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certgetfirstcachedfieldvalue
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_get_first_cached_field_value(
   cl_handle : Int64,
   cert_handle : Int64,
@@ -30975,18 +31241,20 @@ pub fn cssm_cl_cert_get_first_cached_field_value(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certgetnextcachedfieldvalue
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_cl_cert_get_next_cached_field_value(
   cl_handle : Int64,
   results_handle : Int64,
 ) -> @Objc2Runtime.CSSMDATAPTR = "objc2_CSSM_CL_CertGetNextCachedFieldValue"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certabortcache
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_cl_cert_abort_cache(
   cl_handle : Int64,
   cert_handle : Int64,
@@ -31004,9 +31272,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_group_to_signed_bundle(
 ) -> Int32 = "objc2_CSSM_CL_CertGroupToSignedBundle"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certgrouptosignedbundle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_group_to_signed_bundle(
   cl_handle : Int64,
   cc_handle : UInt64,
@@ -31037,9 +31306,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_group_from_verified_bundle(
 ) -> @Objc2Runtime.CSSMCERTGROUPPTR = "objc2_CSSM_CL_CertGroupFromVerifiedBundle"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certgroupfromverifiedbundle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_group_from_verified_bundle(
   cl_handle : Int64,
   cc_handle : UInt64,
@@ -31065,9 +31335,10 @@ extern "C" fn objc2_ffi_cssm_cl_cert_describe_format(
 ) -> @Objc2Runtime.CSSMOIDPTR = "objc2_CSSM_CL_CertDescribeFormat"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_certdescribeformat
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_cert_describe_format(
   cl_handle : Int64,
   number_of_fields : Ref[UInt32],
@@ -31090,9 +31361,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_create_template(
 ) -> Int32 = "objc2_CSSM_CL_CrlCreateTemplate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlcreatetemplate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_create_template(
   cl_handle : Int64,
   number_of_fields : UInt32,
@@ -31121,9 +31393,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_set_fields(
 ) -> Int32 = "objc2_CSSM_CL_CrlSetFields"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlsetfields
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_set_fields(
   cl_handle : Int64,
   number_of_fields : UInt32,
@@ -31156,9 +31429,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_add_cert(
 ) -> Int32 = "objc2_CSSM_CL_CrlAddCert"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crladdcert
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_add_cert(
   cl_handle : Int64,
   cc_handle : UInt64,
@@ -31181,10 +31455,11 @@ pub fn cssm_cl_crl_add_cert(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlremovecert
 #borrow(cert, old_crl, new_crl)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_cl_crl_remove_cert(
   cl_handle : Int64,
   cert : @Objc2Runtime.Ptr,
@@ -31204,9 +31479,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_sign(
 ) -> Int32 = "objc2_CSSM_CL_CrlSign"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlsign
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_sign(
   cl_handle : Int64,
   cc_handle : UInt64,
@@ -31238,9 +31514,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_verify(
 ) -> Int32 = "objc2_CSSM_CL_CrlVerify"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlverify
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_verify(
   cl_handle : Int64,
   cc_handle : UInt64,
@@ -31269,9 +31546,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_verify_with_key(
 ) -> Int32 = "objc2_CSSM_CL_CrlVerifyWithKey"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlverifywithkey
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_verify_with_key(
   cl_handle : Int64,
   cc_handle : UInt64,
@@ -31297,9 +31575,10 @@ extern "C" fn objc2_ffi_cssm_cl_is_cert_in_crl(
 ) -> Int32 = "objc2_CSSM_CL_IsCertInCrl"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_iscertincrl
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_is_cert_in_crl(
   cl_handle : Int64,
   cert : @Objc2Runtime.Ptr,
@@ -31323,9 +31602,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_get_first_field_value(
 ) -> @Objc2Runtime.CSSMDATAPTR = "objc2_CSSM_CL_CrlGetFirstFieldValue"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlgetfirstfieldvalue
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_get_first_field_value(
   cl_handle : Int64,
   crl : @Objc2Runtime.Ptr,
@@ -31350,18 +31630,20 @@ pub fn cssm_cl_crl_get_first_field_value(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlgetnextfieldvalue
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_cl_crl_get_next_field_value(
   cl_handle : Int64,
   results_handle : Int64,
 ) -> @Objc2Runtime.CSSMDATAPTR = "objc2_CSSM_CL_CrlGetNextFieldValue"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlabortquery
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_cl_crl_abort_query(
   cl_handle : Int64,
   results_handle : Int64,
@@ -31376,9 +31658,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_get_all_fields(
 ) -> @Objc2Runtime.CSSMFIELDPTR = "objc2_CSSM_CL_CrlGetAllFields"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlgetallfields
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_get_all_fields(
   cl_handle : Int64,
   crl : @Objc2Runtime.Ptr,
@@ -31407,9 +31690,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_cache(
 ) -> Int32 = "objc2_CSSM_CL_CrlCache"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlcache
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_cache(
   cl_handle : Int64,
   crl : @Objc2Runtime.Ptr,
@@ -31432,9 +31716,10 @@ extern "C" fn objc2_ffi_cssm_cl_is_cert_in_cached_crl(
 ) -> Int32 = "objc2_CSSM_CL_IsCertInCachedCrl"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_iscertincachedcrl
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_is_cert_in_cached_crl(
   cl_handle : Int64,
   cert : @Objc2Runtime.Ptr,
@@ -31464,9 +31749,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_get_first_cached_field_value(
 ) -> @Objc2Runtime.CSSMDATAPTR = "objc2_CSSM_CL_CrlGetFirstCachedFieldValue"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlgetfirstcachedfieldvalue
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_get_first_cached_field_value(
   cl_handle : Int64,
   crl_handle : Int64,
@@ -31493,9 +31779,10 @@ pub fn cssm_cl_crl_get_first_cached_field_value(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlgetnextcachedfieldvalue
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_cl_crl_get_next_cached_field_value(
   cl_handle : Int64,
   results_handle : Int64,
@@ -31511,9 +31798,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_get_all_cached_record_fields(
 ) -> @Objc2Runtime.CSSMFIELDPTR = "objc2_CSSM_CL_CrlGetAllCachedRecordFields"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlgetallcachedrecordfields
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_get_all_cached_record_fields(
   cl_handle : Int64,
   crl_handle : Int64,
@@ -31531,9 +31819,10 @@ pub fn cssm_cl_crl_get_all_cached_record_fields(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crlabortcache
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_cl_crl_abort_cache(
   cl_handle : Int64,
   crl_handle : Int64,
@@ -31547,9 +31836,10 @@ extern "C" fn objc2_ffi_cssm_cl_crl_describe_format(
 ) -> @Objc2Runtime.CSSMOIDPTR = "objc2_CSSM_CL_CrlDescribeFormat"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_crldescribeformat
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_crl_describe_format(
   cl_handle : Int64,
   number_of_fields : Ref[UInt32],
@@ -31572,9 +31862,10 @@ extern "C" fn objc2_ffi_cssm_cl_pass_through(
 ) -> @Objc2Runtime.Ptr = "objc2_CSSM_CL_PassThrough"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_cl_passthrough
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_cl_pass_through(
   cl_handle : Int64,
   cc_handle : UInt64,
@@ -31603,9 +31894,10 @@ extern "C" fn objc2_ffi_cssm_dl_db_open(
 ) -> Int32 = "objc2_CSSM_DL_DbOpen"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_dbopen
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_db_open(
   dl_handle : Int64,
   db_name : String,
@@ -31636,9 +31928,10 @@ extern "C" fn objc2_ffi_cssm_dl_db_close(
 ) -> Int32 = "objc2_CSSM_DL_DbClose"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_dbclose
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_db_close(
   dldb_handle : (Int64, Int64),
 ) -> Int32 raise @Objc2Runtime.CocoaError {
@@ -31660,9 +31953,10 @@ extern "C" fn objc2_ffi_cssm_dl_db_create(
 ) -> Int32 = "objc2_CSSM_DL_DbCreate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_dbcreate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_db_create(
   dl_handle : Int64,
   db_name : String,
@@ -31698,9 +31992,10 @@ extern "C" fn objc2_ffi_cssm_dl_db_delete(
 ) -> Int32 = "objc2_CSSM_DL_DbDelete"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_dbdelete
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_db_delete(
   dl_handle : Int64,
   db_name : String,
@@ -31733,9 +32028,10 @@ extern "C" fn objc2_ffi_cssm_dl_create_relation(
 ) -> Int32 = "objc2_CSSM_DL_CreateRelation"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_createrelation
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_create_relation(
   dldb_handle : (Int64, Int64),
   relation_id : CSSM_DB_RECORDTYPE,
@@ -31771,9 +32067,10 @@ extern "C" fn objc2_ffi_cssm_dl_destroy_relation(
 ) -> Int32 = "objc2_CSSM_DL_DestroyRelation"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_destroyrelation
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_destroy_relation(
   dldb_handle : (Int64, Int64),
   relation_id : CSSM_DB_RECORDTYPE,
@@ -31798,9 +32095,10 @@ extern "C" fn objc2_ffi_cssm_dl_authenticate(
 ) -> Int32 = "objc2_CSSM_DL_Authenticate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_authenticate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_authenticate(
   dldb_handle : (Int64, Int64),
   access_request : UInt32,
@@ -31825,9 +32123,10 @@ extern "C" fn objc2_ffi_cssm_dl_get_db_acl(
 ) -> @Objc2Runtime.CSSMACLENTRYINFOPTR = "objc2_CSSM_DL_GetDbAcl"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_getdbacl
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_get_db_acl(
   dldb_handle : (Int64, Int64),
   selection_tag : @Objc2Runtime.Ptr,
@@ -31858,9 +32157,10 @@ extern "C" fn objc2_ffi_cssm_dl_change_db_acl(
 ) -> Int32 = "objc2_CSSM_DL_ChangeDbAcl"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_changedbacl
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_change_db_acl(
   dldb_handle : (Int64, Int64),
   access_cred : @Objc2Runtime.Ptr,
@@ -31884,9 +32184,10 @@ extern "C" fn objc2_ffi_cssm_dl_get_db_owner(
 ) -> Int32 = "objc2_CSSM_DL_GetDbOwner"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_getdbowner
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_get_db_owner(
   dldb_handle : (Int64, Int64),
   owner : @Objc2Runtime.Ptr,
@@ -31905,9 +32206,10 @@ extern "C" fn objc2_ffi_cssm_dl_change_db_owner(
 ) -> Int32 = "objc2_CSSM_DL_ChangeDbOwner"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_changedbowner
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_change_db_owner(
   dldb_handle : (Int64, Int64),
   access_cred : @Objc2Runtime.Ptr,
@@ -31925,9 +32227,10 @@ pub fn cssm_dl_change_db_owner(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_getdbnames
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_dl_get_db_names(
   dl_handle : Int64,
 ) -> @Objc2Runtime.CSSMNAMELISTPTR = "objc2_CSSM_DL_GetDbNames"
@@ -31941,9 +32244,10 @@ extern "C" fn objc2_ffi_cssm_dl_get_db_name_from_handle(
 ) -> Int32 = "objc2_CSSM_DL_GetDbNameFromHandle"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_getdbnamefromhandle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_get_db_name_from_handle(
   dldb_handle : (Int64, Int64),
   db_name : @Objc2Runtime.Ptr,
@@ -31959,10 +32263,11 @@ pub fn cssm_dl_get_db_name_from_handle(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_freenamelist
 #borrow(name_list)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cssm_dl_free_name_list(
   dl_handle : Int64,
   name_list : @Objc2Runtime.Ptr,
@@ -31979,9 +32284,10 @@ extern "C" fn objc2_ffi_cssm_dl_data_insert(
 ) -> @Objc2Runtime.CSSMDBUNIQUERECORDPTR = "objc2_CSSM_DL_DataInsert"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_datainsert
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_data_insert(
   dldb_handle : (Int64, Int64),
   record_type : CSSM_DB_RECORDTYPE,
@@ -32007,9 +32313,10 @@ extern "C" fn objc2_ffi_cssm_dl_data_delete(
 ) -> Int32 = "objc2_CSSM_DL_DataDelete"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_datadelete
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_data_delete(
   dldb_handle : (Int64, Int64),
   unique_record_identifier : @Objc2Runtime.Ptr,
@@ -32035,9 +32342,10 @@ extern "C" fn objc2_ffi_cssm_dl_data_modify(
 ) -> Int32 = "objc2_CSSM_DL_DataModify"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_datamodify
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_data_modify(
   dldb_handle : (Int64, Int64),
   record_type : CSSM_DB_RECORDTYPE,
@@ -32070,9 +32378,10 @@ extern "C" fn objc2_ffi_cssm_dl_data_get_first(
 ) -> @Objc2Runtime.CSSMDBUNIQUERECORDPTR = "objc2_CSSM_DL_DataGetFirst"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_datagetfirst
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_data_get_first(
   dldb_handle : (Int64, Int64),
   query : @Objc2Runtime.Ptr,
@@ -32106,9 +32415,10 @@ extern "C" fn objc2_ffi_cssm_dl_data_get_next(
 ) -> @Objc2Runtime.CSSMDBUNIQUERECORDPTR = "objc2_CSSM_DL_DataGetNext"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_datagetnext
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_data_get_next(
   dldb_handle : (Int64, Int64),
   results_handle : Int64,
@@ -32133,9 +32443,10 @@ extern "C" fn objc2_ffi_cssm_dl_data_abort_query(
 ) -> Int32 = "objc2_CSSM_DL_DataAbortQuery"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_dataabortquery
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_data_abort_query(
   dldb_handle : (Int64, Int64),
   results_handle : Int64,
@@ -32161,9 +32472,10 @@ extern "C" fn objc2_ffi_cssm_dl_data_get_from_unique_record_id(
 ) -> Int32 = "objc2_CSSM_DL_DataGetFromUniqueRecordId"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_datagetfromuniquerecordid
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_data_get_from_unique_record_id(
   dldb_handle : (Int64, Int64),
   unique_record : @Objc2Runtime.Ptr,
@@ -32191,9 +32503,10 @@ extern "C" fn objc2_ffi_cssm_dl_free_unique_record(
 ) -> Int32 = "objc2_CSSM_DL_FreeUniqueRecord"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_freeuniquerecord
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_free_unique_record(
   dldb_handle : (Int64, Int64),
   unique_record : @Objc2Runtime.Ptr,
@@ -32218,9 +32531,10 @@ extern "C" fn objc2_ffi_cssm_dl_pass_through(
 ) -> @Objc2Runtime.Ptr = "objc2_CSSM_DL_PassThrough"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cssm_dl_passthrough
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cssm_dl_pass_through(
   dldb_handle : (Int64, Int64),
   pass_through_id : UInt32,
@@ -32236,10 +32550,11 @@ pub fn cssm_dl_pass_through(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/mds_initialize
 #borrow(p_memory_functions, p_dl_functions, h_mds)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn mds_initialize(
   p_caller_guid_f0 : Int32,
   p_caller_guid_f1 : Int32,
@@ -32258,21 +32573,24 @@ pub extern "C" fn mds_initialize(
 ) -> Int32 = "objc2_MDS_Initialize"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/mds_terminate
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn mds_terminate(mds_handle : Int64) -> Int32 = "objc2_MDS_Terminate"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/mds_install
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn mds_install(mds_handle : Int64) -> Int32 = "objc2_MDS_Install"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/mds_uninstall
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn mds_uninstall(mds_handle : Int64) -> Int32 = "objc2_MDS_Uninstall"
 
 ///|
@@ -32283,9 +32601,10 @@ extern "C" fn objc2_ffi_sec_acl_get_type_id() -> Int64 = "objc2_SecACLGetTypeID"
 ///
 /// Returns: The CFTypeID of SecACL instances.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclgettypeid()
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_acl_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sec_acl_get_type_id", b"SecACLGetTypeID")
   objc2_ffi_sec_acl_get_type_id().reinterpret_as_uint64()
@@ -32316,7 +32635,7 @@ extern "C" fn objc2_ffi_sec_acl_create_from_simple_contents(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLCreateWithSimpleContents instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcreatefromsimplecontents
 fn objc2_st_sec_acl_create_from_simple_contents(
@@ -32373,11 +32692,12 @@ pub fn[S : @CoreFoundation.AsCFString] sec_acl_create_from_simple_contents_statu
 /// This function is deprecated in 10.7 and later;
 /// use SecACLCreateWithSimpleContents instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcreatefromsimplecontents
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_create_from_simple_contents_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_create_from_simple_contents(
   access : SecAccess,
   application_list : @CoreFoundation.CFArray?,
@@ -32416,7 +32736,7 @@ extern "C" fn objc2_ffi_sec_acl_create_with_simple_contents(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcreatewithsimplecontents(_:_:_:_:_:)
 fn objc2_st_sec_acl_create_with_simple_contents(
@@ -32469,11 +32789,12 @@ pub fn[S : @CoreFoundation.AsCFString] sec_acl_create_with_simple_contents_statu
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcreatewithsimplecontents(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_create_with_simple_contents_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_create_with_simple_contents(
   access : SecAccess,
   application_list : @CoreFoundation.CFArray?,
@@ -32499,10 +32820,11 @@ pub fn[S : @CoreFoundation.AsCFString] sec_acl_create_with_simple_contents(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclremove(_:)
 #borrow(acl_ref)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub extern "C" fn sec_acl_remove_status(acl_ref : SecACL) -> Int32 = "objc2_SecACLRemove"
 
 ///|
@@ -32535,7 +32857,7 @@ extern "C" fn objc2_ffi_sec_acl_copy_simple_contents(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLCopyContents instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcopysimplecontents
 fn objc2_st_sec_acl_copy_simple_contents(
@@ -32577,11 +32899,12 @@ pub fn sec_acl_copy_simple_contents_status(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLCopyContents instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcopysimplecontents
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_copy_simple_contents_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_acl_copy_simple_contents(
   acl : SecACL,
 ) -> (@CoreFoundation.CFArray, (UInt16, UInt16)) raise {
@@ -32611,7 +32934,7 @@ extern "C" fn objc2_ffi_sec_acl_copy_contents(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcopycontents(_:_:_:_:)
 fn objc2_st_sec_acl_copy_contents(
@@ -32661,11 +32984,12 @@ pub fn sec_acl_copy_contents_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcopycontents(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_copy_contents_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_acl_copy_contents(
   acl : SecACL,
   prompt_selector : Ref[@Objc2Runtime.Bitflags[SecKeychainPromptSelector]],
@@ -32700,9 +33024,10 @@ extern "C" fn objc2_ffi_sec_acl_set_simple_contents(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLSetContents instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclsetsimplecontents
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_set_simple_contents_status(
   acl : SecACL,
   application_list : @CoreFoundation.CFArray?,
@@ -32740,11 +33065,12 @@ pub fn[S : @CoreFoundation.AsCFString] sec_acl_set_simple_contents_status(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLSetContents instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclsetsimplecontents
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_set_simple_contents_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_set_simple_contents(
   acl : SecACL,
   application_list : @CoreFoundation.CFArray?,
@@ -32783,9 +33109,10 @@ extern "C" fn objc2_ffi_sec_acl_set_contents(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclsetcontents(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_set_contents_status(
   acl : SecACL,
   application_list : @CoreFoundation.CFArray?,
@@ -32819,11 +33146,12 @@ pub fn[S : @CoreFoundation.AsCFString] sec_acl_set_contents_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclsetcontents(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_set_contents_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_set_contents(
   acl : SecACL,
   application_list : @CoreFoundation.CFArray?,
@@ -32861,9 +33189,10 @@ extern "C" fn objc2_ffi_sec_acl_get_authorizations(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLCopyAuthorizations instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclgetauthorizations
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_acl_get_authorizations_status(
   acl : SecACL,
   tags : Bytes,
@@ -32890,11 +33219,12 @@ pub fn sec_acl_get_authorizations_status(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLCopyAuthorizations instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclgetauthorizations
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_get_authorizations_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_acl_get_authorizations(
   acl : SecACL,
   tags : Bytes,
@@ -32923,9 +33253,10 @@ extern "C" fn objc2_ffi_sec_acl_copy_authorizations(
 ///
 /// Returns: On return, a CFArrayRef of the authorizations for this ACL.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcopyauthorizations(_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_acl_copy_authorizations(
   acl : SecACL,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
@@ -32956,9 +33287,10 @@ extern "C" fn objc2_ffi_sec_acl_set_authorizations(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLUpdateAuthorizations instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclsetauthorizations
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_acl_set_authorizations_status(
   acl : SecACL,
   tags : Bytes,
@@ -32987,11 +33319,12 @@ pub fn sec_acl_set_authorizations_status(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLUpdateAuthorizations instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclsetauthorizations
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_set_authorizations_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_acl_set_authorizations(
   acl : SecACL,
   tags : Bytes,
@@ -33022,9 +33355,10 @@ extern "C" fn objc2_cfp_sec_acl_update_authorizations_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclupdateauthorizations(_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @CoreFoundation.AsCFArray] sec_acl_update_authorizations_status(
   acl : SecACL,
   authorizations : S,
@@ -33059,9 +33393,10 @@ extern "C" fn objc2_ffi_sec_identity_search_get_type_id() -> Int64 = "objc2_SecI
 ///
 /// This API is deprecated in 10.7. The SecIdentitySearchRef type is no longer used.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitysearchgettypeid
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_identity_search_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_identity_search_get_type_id", b"SecIdentitySearchGetTypeID",
@@ -33089,7 +33424,7 @@ extern "C" fn objc2_ffi_sec_identity_search_create(
 /// You can set values for key usage, and one or more keychains, to control the search for identities. You can use the returned search reference to obtain the remaining identities in subsequent calls to the SecIentitySearchCopyNext function. You must release the identity search reference by calling the CFRelease function.
 /// This function is deprecated in Mac OS X 10.7 and later; to find identities which match a given key usage or other attributes, please use the SecItemCopyMatching API (see SecItem.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitysearchcreate
 fn objc2_st_sec_identity_search_create(
@@ -33136,11 +33471,12 @@ pub fn sec_identity_search_create_status(
 /// You can set values for key usage, and one or more keychains, to control the search for identities. You can use the returned search reference to obtain the remaining identities in subsequent calls to the SecIentitySearchCopyNext function. You must release the identity search reference by calling the CFRelease function.
 /// This function is deprecated in Mac OS X 10.7 and later; to find identities which match a given key usage or other attributes, please use the SecItemCopyMatching API (see SecItem.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitysearchcreate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_identity_search_create_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_identity_search_create(
   keychain_or_array : CFType?,
   key_usage : CSSM_KEYUSE,
@@ -33172,7 +33508,7 @@ extern "C" fn objc2_ffi_sec_identity_search_copy_next(
 ///
 /// This function is deprecated in Mac OS X 10.7 and later; to find identities which match specified attributes, please use the SecItemCopyMatching API (see SecItem.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitysearchcopynext
 fn objc2_st_sec_identity_search_copy_next(
@@ -33206,11 +33542,12 @@ pub fn sec_identity_search_copy_next_status(
 ///
 /// This function is deprecated in Mac OS X 10.7 and later; to find identities which match specified attributes, please use the SecItemCopyMatching API (see SecItem.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitysearchcopynext
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_identity_search_copy_next_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_identity_search_copy_next(
   search_ref : SecIdentitySearch,
 ) -> @Objc2Runtime.CFRetained[SecIdentity]? raise {
@@ -33230,9 +33567,10 @@ extern "C" fn objc2_ffi_sec_keychain_item_get_type_id() -> Int64 = "objc2_SecKey
 ///
 /// Returns: The CFTypeID of SecKeychainItem instances.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemgettypeid()
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_keychain_item_get_type_id", b"SecKeychainItemGetTypeID",
@@ -33262,9 +33600,10 @@ extern "C" fn objc2_ffi_sec_keychain_item_modify_attributes_and_data(
 ///
 /// The keychain item is written to the keychain's permanent data store. If the keychain item has not previously been added to a keychain, a call to the SecKeychainItemModifyContent function does nothing and returns errSecSuccess.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemmodifyattributesanddata(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_modify_attributes_and_data_status(
   item_ref : SecKeychainItem,
   attr_list : @Objc2Runtime.Ptr,
@@ -33295,11 +33634,12 @@ pub fn sec_keychain_item_modify_attributes_and_data_status(
 ///
 /// The keychain item is written to the keychain's permanent data store. If the keychain item has not previously been added to a keychain, a call to the SecKeychainItemModifyContent function does nothing and returns errSecSuccess.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemmodifyattributesanddata(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_modify_attributes_and_data_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_modify_attributes_and_data(
   item_ref : SecKeychainItem,
   attr_list : @Objc2Runtime.Ptr,
@@ -33342,7 +33682,7 @@ extern "C" fn objc2_ffi_sec_keychain_item_create_from_content(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if not enough valid parameters are supplied, or errSecAllocate (-108) if there is not enough memory in the current heap zone to create the object.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcreatefromcontent(_:_:_:_:_:_:_:)
 fn objc2_st_sec_keychain_item_create_from_content(
@@ -33406,11 +33746,12 @@ pub fn sec_keychain_item_create_from_content_status(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if not enough valid parameters are supplied, or errSecAllocate (-108) if there is not enough memory in the current heap zone to create the object.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcreatefromcontent(_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_create_from_content_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_create_from_content(
   item_class : SecItemClass,
   attr_list : @Objc2Runtime.Ptr,
@@ -33449,9 +33790,10 @@ extern "C" fn objc2_ffi_sec_keychain_item_modify_content(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemmodifycontent(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_modify_content_status(
   item_ref : SecKeychainItem,
   attr_list : @Objc2Runtime.Ptr,
@@ -33480,11 +33822,12 @@ pub fn sec_keychain_item_modify_content_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemmodifycontent(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_modify_content_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_modify_content(
   item_ref : SecKeychainItem,
   attr_list : @Objc2Runtime.Ptr,
@@ -33521,7 +33864,7 @@ extern "C" fn objc2_ffi_sec_keychain_item_copy_content(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if not enough valid parameters are supplied.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopycontent(_:_:_:_:_:)
 fn objc2_st_sec_keychain_item_copy_content(
@@ -33580,11 +33923,12 @@ pub fn sec_keychain_item_copy_content_status(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if not enough valid parameters are supplied.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopycontent(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_copy_content_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_copy_content(
   item_ref : SecKeychainItem,
   item_class : Ref[SecItemClass]?,
@@ -33608,10 +33952,11 @@ pub fn sec_keychain_item_copy_content(
 /// - `attrList`: A pointer to the attribute list to release. Pass NULL to ignore this parameter.
 /// - `data`: A pointer to the data buffer to release. Pass NULL to ignore this parameter.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemfreecontent(_:_:)
 #borrow(attr_list, data)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub extern "C" fn sec_keychain_item_free_content_status(
   attr_list : @Objc2Runtime.Ptr,
   data : Bytes,
@@ -33659,9 +34004,10 @@ extern "C" fn objc2_lane_sec_keychain_item_copy_attributes_and_data_1(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if not enough valid parameters are supplied.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopyattributesanddata(_:_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_copy_attributes_and_data(
   item_ref : SecKeychainItem,
   info : @Objc2Runtime.Ptr,
@@ -33702,10 +34048,11 @@ pub fn sec_keychain_item_copy_attributes_and_data(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemfreeattributesanddata(_:_:)
 #borrow(attr_list, data)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub extern "C" fn sec_keychain_item_free_attributes_and_data_status(
   attr_list : @Objc2Runtime.Ptr,
   data : Bytes,
@@ -33736,10 +34083,11 @@ pub fn sec_keychain_item_free_attributes_and_data(
 ///
 /// If itemRef has not previously been added to the keychain, SecKeychainItemDelete does nothing and returns errSecSuccess. IMPORTANT: SecKeychainItemDelete does not dispose the memory occupied by the item reference itself; use the CFRelease function when you are completely finished with an item.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemdelete(_:)
 #borrow(item_ref)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub extern "C" fn sec_keychain_item_delete_status(
   item_ref : SecKeychainItem,
 ) -> Int32 = "objc2_SecKeychainItemDelete"
@@ -33771,7 +34119,7 @@ extern "C" fn objc2_ffi_sec_keychain_item_copy_keychain(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopykeychain(_:_:)
 fn objc2_st_sec_keychain_item_copy_keychain(
@@ -33803,11 +34151,12 @@ pub fn sec_keychain_item_copy_keychain_status(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopykeychain(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_copy_keychain_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_copy_keychain(
   item_ref : SecKeychainItem,
 ) -> @Objc2Runtime.CFRetained[SecKeychain]? raise {
@@ -33838,7 +34187,7 @@ extern "C" fn objc2_ffi_sec_keychain_item_create_copy(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcreatecopy(_:_:_:_:)
 fn objc2_st_sec_keychain_item_create_copy(
@@ -33888,11 +34237,12 @@ pub fn sec_keychain_item_create_copy_status(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcreatecopy(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_create_copy_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_create_copy(
   item_ref : SecKeychainItem,
   dest_keychain_ref : SecKeychain?,
@@ -33923,7 +34273,7 @@ extern "C" fn objc2_ffi_sec_keychain_item_create_persistent_reference(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcreatepersistentreference(_:_:)
 fn objc2_st_sec_keychain_item_create_persistent_reference(
@@ -33955,11 +34305,12 @@ pub fn sec_keychain_item_create_persistent_reference_status(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcreatepersistentreference(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_create_persistent_reference_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_create_persistent_reference(
   item_ref : SecKeychainItem,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise {
@@ -33988,7 +34339,7 @@ extern "C" fn objc2_ffi_sec_keychain_item_copy_from_persistent_reference(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopyfrompersistentreference(_:_:)
 fn objc2_st_sec_keychain_item_copy_from_persistent_reference(
@@ -34025,11 +34376,12 @@ pub fn[S : @CoreFoundation.AsCFData] sec_keychain_item_copy_from_persistent_refe
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopyfrompersistentreference(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_copy_from_persistent_reference_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @CoreFoundation.AsCFData] sec_keychain_item_copy_from_persistent_reference(
   persistent_item_ref : S,
 ) -> @Objc2Runtime.CFRetained[SecKeychainItem]? raise {
@@ -34061,9 +34413,10 @@ extern "C" fn objc2_ffi_sec_keychain_item_get_dldb_handle(
 ///
 /// This API is deprecated for 10.7. It should no longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemgetdldbhandle
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_keychain_item_get_dldb_handle_status(
   key_item_ref : SecKeychainItem,
 ) -> (Int32, (Int64, Int64)) raise @Objc2Runtime.CocoaError {
@@ -34085,11 +34438,12 @@ pub fn sec_keychain_item_get_dldb_handle_status(
 ///
 /// This API is deprecated for 10.7. It should no longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemgetdldbhandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_get_dldb_handle_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn sec_keychain_item_get_dldb_handle(
   key_item_ref : SecKeychainItem,
 ) -> (Int64, Int64) raise {
@@ -34114,10 +34468,11 @@ pub fn sec_keychain_item_get_dldb_handle(
 ///
 /// This API is deprecated for 10.7. It should no longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemgetuniquerecordid
 #borrow(item_ref, unique_record_id)
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub extern "C" fn sec_keychain_item_get_unique_record_id_status(
   item_ref : SecKeychainItem,
   unique_record_id : @Objc2Runtime.Ptr,
@@ -34153,7 +34508,7 @@ extern "C" fn objc2_ffi_sec_keychain_item_copy_access(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopyaccess(_:_:)
 fn objc2_st_sec_keychain_item_copy_access(
@@ -34185,11 +34540,12 @@ pub fn sec_keychain_item_copy_access_status(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopyaccess(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_copy_access_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_keychain_item_copy_access(
   item_ref : SecKeychainItem,
 ) -> @Objc2Runtime.CFRetained[SecAccess]? raise {
@@ -34210,10 +34566,11 @@ pub fn sec_keychain_item_copy_access(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemsetaccess(_:_:)
 #borrow(item_ref, access)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub extern "C" fn sec_keychain_item_set_access_status(
   item_ref : SecKeychainItem,
   access : SecAccess,
@@ -34244,9 +34601,10 @@ extern "C" fn objc2_ffi_sec_keychain_search_get_type_id() -> Int64 = "objc2_SecK
 ///
 /// This API is deprecated in 10.7. The SecKeychainSearchRef type is no longer used.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. SecKeychainSearch is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsearchgettypeid
+#deprecated("Apple SDK: macOS 10.7. SecKeychainSearch is not supported.")
 pub fn sec_keychain_search_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_keychain_search_get_type_id", b"SecKeychainSearchGetTypeID",
@@ -34275,7 +34633,7 @@ extern "C" fn objc2_ffi_sec_keychain_search_create_from_attributes(
 ///
 /// This function is deprecated in Mac OS X 10.7 and later; to find keychain items which match specified attributes, please use the SecItemCopyMatching API (see SecItem.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. SecKeychainSearch is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsearchcreatefromattributes
 fn objc2_st_sec_keychain_search_create_from_attributes(
@@ -34325,11 +34683,12 @@ pub fn sec_keychain_search_create_from_attributes_status(
 ///
 /// This function is deprecated in Mac OS X 10.7 and later; to find keychain items which match specified attributes, please use the SecItemCopyMatching API (see SecItem.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. SecKeychainSearch is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsearchcreatefromattributes
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_search_create_from_attributes_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. SecKeychainSearch is not supported.")
 pub fn sec_keychain_search_create_from_attributes(
   keychain_or_array : CFType?,
   item_class : SecItemClass,
@@ -34362,7 +34721,7 @@ extern "C" fn objc2_ffi_sec_keychain_search_copy_next(
 ///
 /// This function is deprecated in Mac OS X 10.7 and later; to find keychain items which match specified attributes, please use the SecItemCopyMatching API (see SecItem.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. SecKeychainSearch is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsearchcopynext
 fn objc2_st_sec_keychain_search_copy_next(
@@ -34396,11 +34755,12 @@ pub fn sec_keychain_search_copy_next_status(
 ///
 /// This function is deprecated in Mac OS X 10.7 and later; to find keychain items which match specified attributes, please use the SecItemCopyMatching API (see SecItem.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. SecKeychainSearch is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsearchcopynext
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_search_copy_next_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. SecKeychainSearch is not supported.")
 pub fn sec_keychain_search_copy_next(
   search_ref : SecKeychainSearch,
 ) -> @Objc2Runtime.CFRetained[SecKeychainItem]? raise {
@@ -34422,9 +34782,10 @@ extern "C" fn objc2_ffi_sec_policy_search_get_type_id() -> Int64 = "objc2_SecPol
 ///
 /// This API is deprecated in 10.7. The SecPolicySearchRef type is no longer used.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicysearchgettypeid
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_policy_search_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_policy_search_get_type_id", b"SecPolicySearchGetTypeID",
@@ -34453,7 +34814,7 @@ extern "C" fn objc2_ffi_sec_policy_search_create(
 ///
 /// This function is deprecated in 10.7. To create a SecPolicyRef, use one of the SecPolicyCreate functions in SecPolicy.h.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicysearchcreate
 fn objc2_st_sec_policy_search_create(
@@ -34497,11 +34858,12 @@ pub fn sec_policy_search_create_status(
 ///
 /// This function is deprecated in 10.7. To create a SecPolicyRef, use one of the SecPolicyCreate functions in SecPolicy.h.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicysearchcreate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_policy_search_create_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_policy_search_create(
   cert_type : UInt32,
   policy_oid : @Objc2Runtime.Ptr,
@@ -34534,7 +34896,7 @@ extern "C" fn objc2_ffi_sec_policy_search_copy_next(
 ///
 /// This function is deprecated in 10.7. To create a SecPolicyRef, use one of the SecPolicyCreate functions in SecPolicy.h.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicysearchcopynext
 fn objc2_st_sec_policy_search_copy_next(
@@ -34568,11 +34930,12 @@ pub fn sec_policy_search_copy_next_status(
 ///
 /// This function is deprecated in 10.7. To create a SecPolicyRef, use one of the SecPolicyCreate functions in SecPolicy.h.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicysearchcopynext
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_policy_search_copy_next_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn sec_policy_search_copy_next(
   search_ref : SecPolicySearch,
 ) -> @Objc2Runtime.CFRetained[SecPolicy]? raise {
@@ -34592,9 +34955,10 @@ extern "C" fn objc2_ffi_sec_trusted_application_get_type_id() -> Int64 = "objc2_
 ///
 /// Returns: The CFTypeID of SecTrustedApplication instances.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustedapplicationgettypeid()
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_trusted_application_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_trusted_application_get_type_id", b"SecTrustedApplicationGetTypeID",
@@ -34619,7 +34983,7 @@ extern "C" fn objc2_ffi_sec_trusted_application_create_from_path(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustedapplicationcreatefrompath(_:_:)
 fn objc2_st_sec_trusted_application_create_from_path(
@@ -34653,11 +35017,12 @@ pub fn sec_trusted_application_create_from_path_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustedapplicationcreatefrompath(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trusted_application_create_from_path_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_trusted_application_create_from_path(
   path : Bytes,
 ) -> @Objc2Runtime.CFRetained[SecTrustedApplication]? raise {
@@ -34684,7 +35049,7 @@ extern "C" fn objc2_ffi_sec_trusted_application_copy_data(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustedapplicationcopydata(_:_:)
 fn objc2_st_sec_trusted_application_copy_data(
@@ -34716,11 +35081,12 @@ pub fn sec_trusted_application_copy_data_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustedapplicationcopydata(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trusted_application_copy_data_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn sec_trusted_application_copy_data(
   app_ref : SecTrustedApplication,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise {
@@ -34748,9 +35114,10 @@ extern "C" fn objc2_cfp_sec_trusted_application_set_data_status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustedapplicationsetdata(_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @CoreFoundation.AsCFData] sec_trusted_application_set_data_status(
   app_ref : SecTrustedApplication,
   data : S,
@@ -36308,9 +36675,10 @@ extern "C" fn objc2_ffi_sec_host_create_guest(
 ) -> Int32 = "objc2_SecHostCreateGuest"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostcreateguest
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_create_guest_status(
   host : UInt32,
   status : UInt32,
@@ -36339,11 +36707,12 @@ pub fn sec_host_create_guest_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostcreateguest
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_host_create_guest_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_create_guest(
   host : UInt32,
   status : UInt32,
@@ -36369,9 +36738,10 @@ extern "C" fn objc2_ffi_sec_host_remove_guest(
 ) -> Int32 = "objc2_SecHostRemoveGuest"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostremoveguest
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_remove_guest_status(
   host : UInt32,
   guest : UInt32,
@@ -36388,11 +36758,12 @@ pub fn sec_host_remove_guest_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostremoveguest
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_host_remove_guest_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_remove_guest(
   host : UInt32,
   guest : UInt32,
@@ -36412,9 +36783,10 @@ extern "C" fn objc2_ffi_sec_host_select_guest(
 ) -> Int32 = "objc2_SecHostSelectGuest"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostselectguest
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_select_guest_status(
   guest_ref : UInt32,
   flags : @Objc2Runtime.Bitflags[SecCSFlags],
@@ -36429,11 +36801,12 @@ pub fn sec_host_select_guest_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostselectguest
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_host_select_guest_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_select_guest(
   guest_ref : UInt32,
   flags : @Objc2Runtime.Bitflags[SecCSFlags],
@@ -36453,9 +36826,10 @@ extern "C" fn objc2_ffi_sec_host_selected_guest(
 ) -> Int32 = "objc2_SecHostSelectedGuest"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostselectedguest
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_selected_guest_status(
   flags : @Objc2Runtime.Bitflags[SecCSFlags],
   guest_ref : Bytes,
@@ -36467,11 +36841,12 @@ pub fn sec_host_selected_guest_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostselectedguest
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_host_selected_guest_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_selected_guest(
   flags : @Objc2Runtime.Bitflags[SecCSFlags],
   guest_ref : Bytes,
@@ -36495,9 +36870,10 @@ extern "C" fn objc2_ffi_sec_host_set_guest_status(
 ) -> Int32 = "objc2_SecHostSetGuestStatus"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostsetgueststatus
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_set_guest_status_status(
   guest_ref : UInt32,
   status : UInt32,
@@ -36520,11 +36896,12 @@ pub fn sec_host_set_guest_status_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostsetgueststatus
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_host_set_guest_status_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_set_guest_status(
   guest_ref : UInt32,
   status : UInt32,
@@ -36547,9 +36924,10 @@ extern "C" fn objc2_ffi_sec_host_set_hosting_port(
 ) -> Int32 = "objc2_SecHostSetHostingPort"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostsethostingport
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_set_hosting_port_status(
   hosting_port : UInt32,
   flags : @Objc2Runtime.Bitflags[SecCSFlags],
@@ -36564,11 +36942,12 @@ pub fn sec_host_set_hosting_port_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sechostsethostingport
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_host_set_hosting_port_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn sec_host_set_hosting_port(
   hosting_port : UInt32,
   flags : @Objc2Runtime.Bitflags[SecCSFlags],
@@ -37615,9 +37994,10 @@ extern "C" fn objc2_cfp_cms_decoder_set_search_keychain_status(
 ) -> Int32 = "objc2_CMSDecoderSetSearchKeychain"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cmsdecodersetsearchkeychain(_:_:)
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn[S : @Objc2Runtime.IsCFType] cms_decoder_set_search_keychain_status(
   cms_decoder : CMSDecoder,
   keychain_or_array : S,
@@ -38511,10 +38891,11 @@ pub fn cms_encoder_get_has_detached_content(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cmsencodersetencapsulatedcontenttype
 #borrow(cms_encoder, e_content_type)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn cms_encoder_set_encapsulated_content_type_status(
   cms_encoder : CMSEncoder,
   e_content_type : @Objc2Runtime.Ptr,
@@ -38925,7 +39306,7 @@ extern "C" fn objc2_ffi_cms_encode(
 ) -> @CoreFoundation.CFData = "objc2_CMSEncode"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cmsencode
 fn objc2_st_cms_encode(
@@ -38976,11 +39357,12 @@ pub fn cms_encode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/cmsencode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cms_encode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn cms_encode(
   signers : CFType?,
   recipients : CFType?,
@@ -39192,9 +39574,10 @@ pub fn cms_encoder_copy_signer_timestamp_with_policy(
 extern "C" fn objc2_ffi_ssl_context_get_type_id() -> Int64 = "objc2_SSLContextGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcontextgettypeid()
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_context_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ssl_context_get_type_id", b"SSLContextGetTypeID",
@@ -39211,9 +39594,10 @@ extern "C" fn objc2_ffi_ssl_create_context(
 ) -> SSLContext = "objc2_SSLCreateContext"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcreatecontext(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_create_context(
   allocator? : @CoreFoundation.CFAllocator,
   protocol_side : SSLProtocolSide,
@@ -39234,7 +39618,7 @@ pub fn ssl_create_context(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslnewcontext
 extern "C" fn objc2_st_ssl_new_context(is_server : Bool) -> SSLContext = "objc2_SSLNewContext"
@@ -39250,11 +39634,12 @@ pub fn ssl_new_context_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslnewcontext
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_new_context_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_new_context(is_server : Bool) -> SSLContext raise {
   @Objc2Runtime.require_symbol("ssl_new_context", b"SSLNewContext")
   let (objc2_s, objc2_v) = ssl_new_context_status(is_server)
@@ -39263,10 +39648,11 @@ pub fn ssl_new_context(is_server : Bool) -> SSLContext raise {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/ssldisposecontext
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_dispose_context_status(context : SSLContext) -> Int32 = "objc2_SSLDisposeContext"
 
 ///|
@@ -39287,9 +39673,10 @@ extern "C" fn objc2_ffi_ssl_get_session_state(
 ) -> Int32 = "objc2_SSLGetSessionState"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetsessionstate(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_session_state_status(
   context : SSLContext,
   state : Ref[SSLSessionState],
@@ -39309,11 +39696,12 @@ pub fn ssl_get_session_state_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetsessionstate(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_session_state_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_session_state(
   context : SSLContext,
   state : Ref[SSLSessionState],
@@ -39334,9 +39722,10 @@ extern "C" fn objc2_ffi_ssl_set_session_option(
 ) -> Int32 = "objc2_SSLSetSessionOption"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetsessionoption(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_session_option_status(
   context : SSLContext,
   option : SSLSessionOption,
@@ -39353,11 +39742,12 @@ pub fn ssl_set_session_option_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetsessionoption(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_session_option_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_session_option(
   context : SSLContext,
   option : SSLSessionOption,
@@ -39378,9 +39768,10 @@ extern "C" fn objc2_ffi_ssl_get_session_option(
 ) -> Int32 = "objc2_SSLGetSessionOption"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetsessionoption(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_session_option_status(
   context : SSLContext,
   option : SSLSessionOption,
@@ -39396,11 +39787,12 @@ pub fn ssl_get_session_option_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetsessionoption(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_session_option_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_session_option(
   context : SSLContext,
   option : SSLSessionOption,
@@ -39412,10 +39804,11 @@ pub fn ssl_get_session_option(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetiofuncs(_:_:_:)
 #borrow(context, read_func, write_func)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_set_io_funcs_status(
   context : SSLContext,
   read_func : @Objc2Runtime.Ptr,
@@ -39444,9 +39837,10 @@ extern "C" fn objc2_cfp_ssl_set_session_config_status(
 ) -> Int32 = "objc2_SSLSetSessionConfig"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetsessionconfig(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn[S : @CoreFoundation.AsCFString] ssl_set_session_config_status(
   context : SSLContext,
   config : S,
@@ -39477,9 +39871,10 @@ extern "C" fn objc2_ffi_ssl_set_protocol_version_min(
 ) -> Int32 = "objc2_SSLSetProtocolVersionMin"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetprotocolversionmin(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_protocol_version_min_status(
   context : SSLContext,
   min_version : SSLProtocol,
@@ -39494,11 +39889,12 @@ pub fn ssl_set_protocol_version_min_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetprotocolversionmin(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_protocol_version_min_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_protocol_version_min(
   context : SSLContext,
   min_version : SSLProtocol,
@@ -39520,9 +39916,10 @@ extern "C" fn objc2_ffi_ssl_get_protocol_version_min(
 ) -> Int32 = "objc2_SSLGetProtocolVersionMin"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetprotocolversionmin(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_protocol_version_min_status(
   context : SSLContext,
   min_version : Ref[SSLProtocol],
@@ -39544,11 +39941,12 @@ pub fn ssl_get_protocol_version_min_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetprotocolversionmin(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_protocol_version_min_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_protocol_version_min(
   context : SSLContext,
   min_version : Ref[SSLProtocol],
@@ -39570,9 +39968,10 @@ extern "C" fn objc2_ffi_ssl_set_protocol_version_max(
 ) -> Int32 = "objc2_SSLSetProtocolVersionMax"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetprotocolversionmax(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_protocol_version_max_status(
   context : SSLContext,
   max_version : SSLProtocol,
@@ -39587,11 +39986,12 @@ pub fn ssl_set_protocol_version_max_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetprotocolversionmax(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_protocol_version_max_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_protocol_version_max(
   context : SSLContext,
   max_version : SSLProtocol,
@@ -39613,9 +40013,10 @@ extern "C" fn objc2_ffi_ssl_get_protocol_version_max(
 ) -> Int32 = "objc2_SSLGetProtocolVersionMax"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetprotocolversionmax(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_protocol_version_max_status(
   context : SSLContext,
   max_version : Ref[SSLProtocol],
@@ -39637,11 +40038,12 @@ pub fn ssl_get_protocol_version_max_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetprotocolversionmax(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_protocol_version_max_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_protocol_version_max(
   context : SSLContext,
   max_version : Ref[SSLProtocol],
@@ -39664,9 +40066,10 @@ extern "C" fn objc2_ffi_ssl_set_protocol_version_enabled(
 ) -> Int32 = "objc2_SSLSetProtocolVersionEnabled"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetprotocolversionenabled
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_set_protocol_version_enabled_status(
   context : SSLContext,
   protocol : SSLProtocol,
@@ -39683,11 +40086,12 @@ pub fn ssl_set_protocol_version_enabled_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetprotocolversionenabled
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_protocol_version_enabled_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_set_protocol_version_enabled(
   context : SSLContext,
   protocol : SSLProtocol,
@@ -39710,9 +40114,10 @@ extern "C" fn objc2_ffi_ssl_get_protocol_version_enabled(
 ) -> Int32 = "objc2_SSLGetProtocolVersionEnabled"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetprotocolversionenabled
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_protocol_version_enabled_status(
   context : SSLContext,
   protocol : SSLProtocol,
@@ -39728,11 +40133,12 @@ pub fn ssl_get_protocol_version_enabled_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetprotocolversionenabled
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_protocol_version_enabled_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_protocol_version_enabled(
   context : SSLContext,
   protocol : SSLProtocol,
@@ -39755,9 +40161,10 @@ extern "C" fn objc2_ffi_ssl_set_protocol_version(
 ) -> Int32 = "objc2_SSLSetProtocolVersion"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetprotocolversion
+#deprecated("Apple SDK: macOS 10.8. No longer supported. Use Network.framework.")
 pub fn ssl_set_protocol_version_status(
   context : SSLContext,
   version : SSLProtocol,
@@ -39772,11 +40179,12 @@ pub fn ssl_set_protocol_version_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetprotocolversion
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_protocol_version_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. No longer supported. Use Network.framework.")
 pub fn ssl_set_protocol_version(
   context : SSLContext,
   version : SSLProtocol,
@@ -39798,9 +40206,10 @@ extern "C" fn objc2_ffi_ssl_get_protocol_version(
 ) -> Int32 = "objc2_SSLGetProtocolVersion"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetprotocolversion
+#deprecated("Apple SDK: macOS 10.8. No longer supported. Use Network.framework.")
 pub fn ssl_get_protocol_version_status(
   context : SSLContext,
   protocol : Ref[SSLProtocol],
@@ -39820,11 +40229,12 @@ pub fn ssl_get_protocol_version_status(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetprotocolversion
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_protocol_version_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.8. No longer supported. Use Network.framework.")
 pub fn ssl_get_protocol_version(
   context : SSLContext,
   protocol : Ref[SSLProtocol],
@@ -39846,9 +40256,10 @@ extern "C" fn objc2_ffi_ssl_set_certificate(
 ) -> Int32 = "objc2_SSLSetCertificate"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetcertificate(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_certificate_status(
   context : SSLContext,
   cert_refs : @CoreFoundation.CFArray?,
@@ -39864,11 +40275,12 @@ pub fn ssl_set_certificate_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetcertificate(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_certificate_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_certificate(
   context : SSLContext,
   cert_refs : @CoreFoundation.CFArray?,
@@ -39888,9 +40300,10 @@ extern "C" fn objc2_ffi_ssl_set_connection(
 ) -> Int32 = "objc2_SSLSetConnection"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetconnection(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_connection_status(
   context : SSLContext,
   connection : SSLConnection?,
@@ -39904,11 +40317,12 @@ pub fn ssl_set_connection_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetconnection(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_connection_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_connection(
   context : SSLContext,
   connection : SSLConnection?,
@@ -39921,7 +40335,7 @@ pub fn ssl_set_connection(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetconnection(_:_:)
 #borrow(context)
@@ -39957,9 +40371,10 @@ extern "C" fn objc2_ffi_ssl_set_peer_domain_name(
 ) -> Int32 = "objc2_SSLSetPeerDomainName"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetpeerdomainname(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_peer_domain_name_status(
   context : SSLContext,
   peer_name : Bytes,
@@ -39976,11 +40391,12 @@ pub fn ssl_set_peer_domain_name_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetpeerdomainname(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_peer_domain_name_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_peer_domain_name(
   context : SSLContext,
   peer_name : Bytes,
@@ -40003,9 +40419,10 @@ extern "C" fn objc2_ffi_ssl_get_peer_domain_name_length(
 ) -> Int32 = "objc2_SSLGetPeerDomainNameLength"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetpeerdomainnamelength(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_peer_domain_name_length_status(
   context : SSLContext,
   peer_name_len : Ref[UInt64],
@@ -40019,11 +40436,12 @@ pub fn ssl_get_peer_domain_name_length_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetpeerdomainnamelength(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_peer_domain_name_length_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_peer_domain_name_length(
   context : SSLContext,
   peer_name_len : Ref[UInt64],
@@ -40046,9 +40464,10 @@ extern "C" fn objc2_ffi_ssl_get_peer_domain_name(
 ) -> Int32 = "objc2_SSLGetPeerDomainName"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetpeerdomainname(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_peer_domain_name_status(
   context : SSLContext,
   peer_name : Bytes,
@@ -40065,11 +40484,12 @@ pub fn ssl_get_peer_domain_name_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetpeerdomainname(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_peer_domain_name_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_peer_domain_name(
   context : SSLContext,
   peer_name : Bytes,
@@ -40092,9 +40512,10 @@ extern "C" fn objc2_ffi_ssl_copy_requested_peer_name_length(
 ) -> Int32 = "objc2_SSLCopyRequestedPeerNameLength"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopyrequestedpeernamelength(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_copy_requested_peer_name_length_status(
   ctx : SSLContext,
   peer_name_len : Ref[UInt64],
@@ -40108,11 +40529,12 @@ pub fn ssl_copy_requested_peer_name_length_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopyrequestedpeernamelength(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_copy_requested_peer_name_length_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_copy_requested_peer_name_length(
   ctx : SSLContext,
   peer_name_len : Ref[UInt64],
@@ -40135,9 +40557,10 @@ extern "C" fn objc2_ffi_ssl_copy_requested_peer_name(
 ) -> Int32 = "objc2_SSLCopyRequestedPeerName"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopyrequestedpeername(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_copy_requested_peer_name_status(
   context : SSLContext,
   peer_name : Bytes,
@@ -40154,11 +40577,12 @@ pub fn ssl_copy_requested_peer_name_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopyrequestedpeername(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_copy_requested_peer_name_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_copy_requested_peer_name(
   context : SSLContext,
   peer_name : Bytes,
@@ -40182,9 +40606,10 @@ extern "C" fn objc2_ffi_ssl_set_datagram_hello_cookie(
 ) -> Int32 = "objc2_SSLSetDatagramHelloCookie"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetdatagramhellocookie(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_datagram_hello_cookie_status(
   dtls_context : SSLContext,
   cookie : @Objc2Runtime.Ptr,
@@ -40201,11 +40626,12 @@ pub fn ssl_set_datagram_hello_cookie_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetdatagramhellocookie(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_datagram_hello_cookie_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_datagram_hello_cookie(
   dtls_context : SSLContext,
   cookie : @Objc2Runtime.Ptr,
@@ -40228,9 +40654,10 @@ extern "C" fn objc2_ffi_ssl_set_max_datagram_record_size(
 ) -> Int32 = "objc2_SSLSetMaxDatagramRecordSize"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetmaxdatagramrecordsize(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_max_datagram_record_size_status(
   dtls_context : SSLContext,
   max_size : UInt64,
@@ -40245,11 +40672,12 @@ pub fn ssl_set_max_datagram_record_size_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetmaxdatagramrecordsize(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_max_datagram_record_size_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_max_datagram_record_size(
   dtls_context : SSLContext,
   max_size : UInt64,
@@ -40271,9 +40699,10 @@ extern "C" fn objc2_ffi_ssl_get_max_datagram_record_size(
 ) -> Int32 = "objc2_SSLGetMaxDatagramRecordSize"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetmaxdatagramrecordsize(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_max_datagram_record_size_status(
   dtls_context : SSLContext,
   max_size : Ref[UInt64],
@@ -40287,11 +40716,12 @@ pub fn ssl_get_max_datagram_record_size_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetmaxdatagramrecordsize(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_max_datagram_record_size_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_max_datagram_record_size(
   dtls_context : SSLContext,
   max_size : Ref[UInt64],
@@ -40313,9 +40743,10 @@ extern "C" fn objc2_ffi_ssl_get_negotiated_protocol_version(
 ) -> Int32 = "objc2_SSLGetNegotiatedProtocolVersion"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetnegotiatedprotocolversion(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_negotiated_protocol_version_status(
   context : SSLContext,
   protocol : Ref[SSLProtocol],
@@ -40335,11 +40766,12 @@ pub fn ssl_get_negotiated_protocol_version_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetnegotiatedprotocolversion(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_negotiated_protocol_version_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_negotiated_protocol_version(
   context : SSLContext,
   protocol : Ref[SSLProtocol],
@@ -40361,9 +40793,10 @@ extern "C" fn objc2_ffi_ssl_get_number_supported_ciphers(
 ) -> Int32 = "objc2_SSLGetNumberSupportedCiphers"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetnumbersupportedciphers(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_number_supported_ciphers_status(
   context : SSLContext,
   num_ciphers : Ref[UInt64],
@@ -40377,11 +40810,12 @@ pub fn ssl_get_number_supported_ciphers_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetnumbersupportedciphers(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_number_supported_ciphers_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_number_supported_ciphers(
   context : SSLContext,
   num_ciphers : Ref[UInt64],
@@ -40404,9 +40838,10 @@ extern "C" fn objc2_ffi_ssl_get_supported_ciphers(
 ) -> Int32 = "objc2_SSLGetSupportedCiphers"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetsupportedciphers(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_supported_ciphers_status(
   context : SSLContext,
   ciphers : Bytes,
@@ -40421,11 +40856,12 @@ pub fn ssl_get_supported_ciphers_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetsupportedciphers(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_supported_ciphers_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_supported_ciphers(
   context : SSLContext,
   ciphers : Bytes,
@@ -40448,9 +40884,10 @@ extern "C" fn objc2_ffi_ssl_get_number_enabled_ciphers(
 ) -> Int32 = "objc2_SSLGetNumberEnabledCiphers"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetnumberenabledciphers(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_number_enabled_ciphers_status(
   context : SSLContext,
   num_ciphers : Ref[UInt64],
@@ -40464,11 +40901,12 @@ pub fn ssl_get_number_enabled_ciphers_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetnumberenabledciphers(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_number_enabled_ciphers_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_number_enabled_ciphers(
   context : SSLContext,
   num_ciphers : Ref[UInt64],
@@ -40493,9 +40931,10 @@ extern "C" fn objc2_ffi_ssl_set_enabled_ciphers(
 ) -> Int32 = "objc2_SSLSetEnabledCiphers"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetenabledciphers(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_enabled_ciphers_status(
   context : SSLContext,
   ciphers : ArrayView[Int32],
@@ -40525,11 +40964,12 @@ pub fn ssl_set_enabled_ciphers_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetenabledciphers(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_enabled_ciphers_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_enabled_ciphers(
   context : SSLContext,
   ciphers : ArrayView[Int32],
@@ -40552,9 +40992,10 @@ extern "C" fn objc2_ffi_ssl_get_enabled_ciphers(
 ) -> Int32 = "objc2_SSLGetEnabledCiphers"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetenabledciphers(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_enabled_ciphers_status(
   context : SSLContext,
   ciphers : Bytes,
@@ -40569,11 +41010,12 @@ pub fn ssl_get_enabled_ciphers_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetenabledciphers(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_enabled_ciphers_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_enabled_ciphers(
   context : SSLContext,
   ciphers : Bytes,
@@ -40589,10 +41031,11 @@ pub fn ssl_get_enabled_ciphers(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetsessionticketsenabled(_:_:)
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_set_session_tickets_enabled_status(
   context : SSLContext,
   enabled : Bool,
@@ -40614,10 +41057,11 @@ pub fn ssl_set_session_tickets_enabled(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetenablecertverify
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_set_enable_cert_verify_status(
   context : SSLContext,
   enable_verify : Bool,
@@ -40645,9 +41089,10 @@ extern "C" fn objc2_ffi_ssl_get_enable_cert_verify(
 ) -> Int32 = "objc2_SSLGetEnableCertVerify"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetenablecertverify
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_enable_cert_verify_status(
   context : SSLContext,
 ) -> (Int32, Bool) raise @Objc2Runtime.CocoaError {
@@ -40659,11 +41104,12 @@ pub fn ssl_get_enable_cert_verify_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetenablecertverify
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_enable_cert_verify_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_enable_cert_verify(context : SSLContext) -> Bool raise {
   @Objc2Runtime.require_symbol(
     "ssl_get_enable_cert_verify", b"SSLGetEnableCertVerify",
@@ -40674,10 +41120,11 @@ pub fn ssl_get_enable_cert_verify(context : SSLContext) -> Bool raise {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetallowsexpiredcerts
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_set_allows_expired_certs_status(
   context : SSLContext,
   allows_expired : Bool,
@@ -40705,9 +41152,10 @@ extern "C" fn objc2_ffi_ssl_get_allows_expired_certs(
 ) -> Int32 = "objc2_SSLGetAllowsExpiredCerts"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetallowsexpiredcerts
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_allows_expired_certs_status(
   context : SSLContext,
 ) -> (Int32, Bool) raise @Objc2Runtime.CocoaError {
@@ -40719,11 +41167,12 @@ pub fn ssl_get_allows_expired_certs_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetallowsexpiredcerts
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_allows_expired_certs_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_allows_expired_certs(context : SSLContext) -> Bool raise {
   @Objc2Runtime.require_symbol(
     "ssl_get_allows_expired_certs", b"SSLGetAllowsExpiredCerts",
@@ -40734,10 +41183,11 @@ pub fn ssl_get_allows_expired_certs(context : SSLContext) -> Bool raise {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetallowsexpiredroots
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_set_allows_expired_roots_status(
   context : SSLContext,
   allows_expired : Bool,
@@ -40765,9 +41215,10 @@ extern "C" fn objc2_ffi_ssl_get_allows_expired_roots(
 ) -> Int32 = "objc2_SSLGetAllowsExpiredRoots"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetallowsexpiredroots
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_allows_expired_roots_status(
   context : SSLContext,
 ) -> (Int32, Bool) raise @Objc2Runtime.CocoaError {
@@ -40779,11 +41230,12 @@ pub fn ssl_get_allows_expired_roots_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetallowsexpiredroots
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_allows_expired_roots_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_allows_expired_roots(context : SSLContext) -> Bool raise {
   @Objc2Runtime.require_symbol(
     "ssl_get_allows_expired_roots", b"SSLGetAllowsExpiredRoots",
@@ -40794,10 +41246,11 @@ pub fn ssl_get_allows_expired_roots(context : SSLContext) -> Bool raise {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetallowsanyroot
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_set_allows_any_root_status(
   context : SSLContext,
   any_root : Bool,
@@ -40823,9 +41276,10 @@ pub fn ssl_set_allows_any_root(
 extern "C" fn objc2_ffi_ssl_get_allows_any_root(context : SSLContext) -> Int32 = "objc2_SSLGetAllowsAnyRoot"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetallowsanyroot
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_allows_any_root_status(
   context : SSLContext,
 ) -> (Int32, Bool) raise @Objc2Runtime.CocoaError {
@@ -40837,11 +41291,12 @@ pub fn ssl_get_allows_any_root_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetallowsanyroot
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_allows_any_root_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_allows_any_root(context : SSLContext) -> Bool raise {
   @Objc2Runtime.require_symbol(
     "ssl_get_allows_any_root", b"SSLGetAllowsAnyRoot",
@@ -40860,9 +41315,10 @@ extern "C" fn objc2_cfp_ssl_set_trusted_roots_status(
 ) -> Int32 = "objc2_SSLSetTrustedRoots"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsettrustedroots
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn[S : @CoreFoundation.AsCFArray] ssl_set_trusted_roots_status(
   context : SSLContext,
   trusted_roots : S,
@@ -40896,7 +41352,7 @@ extern "C" fn objc2_ffi_ssl_copy_trusted_roots(
 ) -> @CoreFoundation.CFArray = "objc2_SSLCopyTrustedRoots"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopytrustedroots
 fn objc2_st_ssl_copy_trusted_roots(
@@ -40918,11 +41374,12 @@ pub fn ssl_copy_trusted_roots_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopytrustedroots
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_copy_trusted_roots_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_copy_trusted_roots(
   context : SSLContext,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise {
@@ -40939,7 +41396,7 @@ extern "C" fn objc2_ffi_ssl_copy_peer_certificates(
 ) -> @CoreFoundation.CFArray = "objc2_SSLCopyPeerCertificates"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopypeercertificates
 fn objc2_st_ssl_copy_peer_certificates(
@@ -40961,11 +41418,12 @@ pub fn ssl_copy_peer_certificates_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopypeercertificates
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_copy_peer_certificates_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_copy_peer_certificates(
   context : SSLContext,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise {
@@ -40982,7 +41440,7 @@ pub fn ssl_copy_peer_certificates(
 extern "C" fn objc2_ffi_ssl_copy_peer_trust(context : SSLContext) -> SecTrust = "objc2_SSLCopyPeerTrust"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopypeertrust(_:_:)
 fn objc2_st_ssl_copy_peer_trust(
@@ -41004,11 +41462,12 @@ pub fn ssl_copy_peer_trust_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopypeertrust(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_copy_peer_trust_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_copy_peer_trust(
   context : SSLContext,
 ) -> @Objc2Runtime.CFRetained[SecTrust]? raise {
@@ -41027,9 +41486,10 @@ extern "C" fn objc2_ffi_ssl_set_peer_id(
 ) -> Int32 = "objc2_SSLSetPeerID"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetpeerid(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_peer_id_status(
   context : SSLContext,
   peer_id : @Objc2Runtime.Ptr,
@@ -41044,11 +41504,12 @@ pub fn ssl_set_peer_id_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetpeerid(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_peer_id_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_peer_id(
   context : SSLContext,
   peer_id : @Objc2Runtime.Ptr,
@@ -41070,9 +41531,10 @@ extern "C" fn objc2_ffi_ssl_get_peer_id(
 ) -> Int32 = "objc2_SSLGetPeerID"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetpeerid(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_peer_id_status(
   context : SSLContext,
   peer_id : @Objc2Runtime.Ptr,
@@ -41085,11 +41547,12 @@ pub fn ssl_get_peer_id_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetpeerid(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_peer_id_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_peer_id(
   context : SSLContext,
   peer_id : @Objc2Runtime.Ptr,
@@ -41110,9 +41573,10 @@ extern "C" fn objc2_ffi_ssl_get_negotiated_cipher(
 ) -> Int32 = "objc2_SSLGetNegotiatedCipher"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetnegotiatedcipher(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_negotiated_cipher_status(
   context : SSLContext,
   cipher_suite : Ref[UInt16],
@@ -41126,11 +41590,12 @@ pub fn ssl_get_negotiated_cipher_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetnegotiatedcipher(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_negotiated_cipher_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_negotiated_cipher(
   context : SSLContext,
   cipher_suite : Ref[UInt16],
@@ -41152,9 +41617,10 @@ extern "C" fn objc2_cfp_ssl_set_alpn_protocols_status(
 ) -> Int32 = "objc2_SSLSetALPNProtocols"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetalpnprotocols(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn[S : @CoreFoundation.AsCFArray] ssl_set_alpn_protocols_status(
   context : SSLContext,
   protocols : S,
@@ -41184,7 +41650,7 @@ extern "C" fn objc2_ffi_ssl_copy_alpn_protocols(
 ) -> @CoreFoundation.CFArray = "objc2_SSLCopyALPNProtocols"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopyalpnprotocols(_:_:)
 fn objc2_st_ssl_copy_alpn_protocols(
@@ -41206,11 +41672,12 @@ pub fn ssl_copy_alpn_protocols_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopyalpnprotocols(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_copy_alpn_protocols_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_copy_alpn_protocols(
   context : SSLContext,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise {
@@ -41230,9 +41697,10 @@ extern "C" fn objc2_cfp_ssl_set_ocsp_response_status(
 ) -> Int32 = "objc2_SSLSetOCSPResponse"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetocspresponse(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn[S : @CoreFoundation.AsCFData] ssl_set_ocsp_response_status(
   context : SSLContext,
   response : S,
@@ -41263,9 +41731,10 @@ extern "C" fn objc2_cfp_ssl_set_encryption_certificate_status(
 ) -> Int32 = "objc2_SSLSetEncryptionCertificate"
 
 ///|
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetencryptioncertificate(_:_:)
+#deprecated("Apple SDK: macOS 10.11. No longer supported. Use Network.framework.")
 pub fn[S : @CoreFoundation.AsCFArray] ssl_set_encryption_certificate_status(
   context : SSLContext,
   cert_refs : S,
@@ -41298,9 +41767,10 @@ extern "C" fn objc2_ffi_ssl_set_client_side_authenticate(
 ) -> Int32 = "objc2_SSLSetClientSideAuthenticate"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetclientsideauthenticate(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_client_side_authenticate_status(
   context : SSLContext,
   auth : SSLAuthenticate,
@@ -41315,11 +41785,12 @@ pub fn ssl_set_client_side_authenticate_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetclientsideauthenticate(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_client_side_authenticate_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_client_side_authenticate(
   context : SSLContext,
   auth : SSLAuthenticate,
@@ -41342,9 +41813,10 @@ extern "C" fn objc2_ffi_ssl_add_distinguished_name(
 ) -> Int32 = "objc2_SSLAddDistinguishedName"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/ssladddistinguishedname(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_add_distinguished_name_status(
   context : SSLContext,
   der_dn : @Objc2Runtime.Ptr,
@@ -41361,11 +41833,12 @@ pub fn ssl_add_distinguished_name_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/ssladddistinguishedname(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_add_distinguished_name_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_add_distinguished_name(
   context : SSLContext,
   der_dn : @Objc2Runtime.Ptr,
@@ -41389,9 +41862,10 @@ extern "C" fn objc2_cfp_ssl_set_certificate_authorities_status(
 ) -> Int32 = "objc2_SSLSetCertificateAuthorities"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetcertificateauthorities(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn[S : @Objc2Runtime.IsCFType] ssl_set_certificate_authorities_status(
   context : SSLContext,
   certificate_or_array : S,
@@ -41429,7 +41903,7 @@ extern "C" fn objc2_ffi_ssl_copy_certificate_authorities(
 ) -> @CoreFoundation.CFArray = "objc2_SSLCopyCertificateAuthorities"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopycertificateauthorities(_:_:)
 fn objc2_st_ssl_copy_certificate_authorities(
@@ -41453,11 +41927,12 @@ pub fn ssl_copy_certificate_authorities_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopycertificateauthorities(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_copy_certificate_authorities_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_copy_certificate_authorities(
   context : SSLContext,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise {
@@ -41476,7 +41951,7 @@ extern "C" fn objc2_ffi_ssl_copy_distinguished_names(
 ) -> @CoreFoundation.CFArray = "objc2_SSLCopyDistinguishedNames"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopydistinguishednames(_:_:)
 fn objc2_st_ssl_copy_distinguished_names(
@@ -41500,11 +41975,12 @@ pub fn ssl_copy_distinguished_names_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslcopydistinguishednames(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_copy_distinguished_names_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_copy_distinguished_names(
   context : SSLContext,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise {
@@ -41524,9 +42000,10 @@ extern "C" fn objc2_ffi_ssl_get_client_certificate_state(
 ) -> Int32 = "objc2_SSLGetClientCertificateState"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetclientcertificatestate(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_client_certificate_state_status(
   context : SSLContext,
   client_state : Ref[SSLClientCertificateState],
@@ -41550,11 +42027,12 @@ pub fn ssl_get_client_certificate_state_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetclientcertificatestate(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_client_certificate_state_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_client_certificate_state(
   context : SSLContext,
   client_state : Ref[SSLClientCertificateState],
@@ -41577,9 +42055,10 @@ extern "C" fn objc2_ffi_ssl_set_diffie_hellman_params(
 ) -> Int32 = "objc2_SSLSetDiffieHellmanParams"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetdiffiehellmanparams(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_diffie_hellman_params_status(
   context : SSLContext,
   dh_params : @Objc2Runtime.Ptr,
@@ -41596,11 +42075,12 @@ pub fn ssl_set_diffie_hellman_params_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetdiffiehellmanparams(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_set_diffie_hellman_params_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_set_diffie_hellman_params(
   context : SSLContext,
   dh_params : @Objc2Runtime.Ptr,
@@ -41624,9 +42104,10 @@ extern "C" fn objc2_ffi_ssl_get_diffie_hellman_params(
 ) -> Int32 = "objc2_SSLGetDiffieHellmanParams"
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetdiffiehellmanparams(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_diffie_hellman_params_status(
   context : SSLContext,
   dh_params : @Objc2Runtime.Ptr,
@@ -41643,11 +42124,12 @@ pub fn ssl_get_diffie_hellman_params_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetdiffiehellmanparams(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_diffie_hellman_params_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_diffie_hellman_params(
   context : SSLContext,
   dh_params : @Objc2Runtime.Ptr,
@@ -41663,10 +42145,11 @@ pub fn ssl_get_diffie_hellman_params(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslsetrsablinding
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_set_rsa_blinding_status(
   context : SSLContext,
   blinding : Bool,
@@ -41690,9 +42173,10 @@ pub fn ssl_set_rsa_blinding(
 extern "C" fn objc2_ffi_ssl_get_rsa_blinding(context : SSLContext) -> Int32 = "objc2_SSLGetRsaBlinding"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetrsablinding
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_rsa_blinding_status(
   context : SSLContext,
 ) -> (Int32, Bool) raise @Objc2Runtime.CocoaError {
@@ -41704,11 +42188,12 @@ pub fn ssl_get_rsa_blinding_status(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetrsablinding
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_rsa_blinding_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.9. No longer supported. Use Network.framework.")
 pub fn ssl_get_rsa_blinding(context : SSLContext) -> Bool raise {
   @Objc2Runtime.require_symbol("ssl_get_rsa_blinding", b"SSLGetRsaBlinding")
   let (objc2_s, objc2_r0) = ssl_get_rsa_blinding_status(context)
@@ -41717,10 +42202,11 @@ pub fn ssl_get_rsa_blinding(context : SSLContext) -> Bool raise {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslhandshake(_:)
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_handshake_status(context : SSLContext) -> Int32 = "objc2_SSLHandshake"
 
 ///|
@@ -41734,10 +42220,11 @@ pub fn ssl_handshake(context : SSLContext) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslrehandshake(_:)
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_re_handshake_status(context : SSLContext) -> Int32 = "objc2_SSLReHandshake"
 
 ///|
@@ -41760,9 +42247,10 @@ extern "C" fn objc2_ffi_ssl_write(
 ) -> Int32 = "objc2_SSLWrite"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslwrite(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_write_status(
   context : SSLContext,
   data : Bytes,
@@ -41779,11 +42267,12 @@ pub fn ssl_write_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslwrite(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_write_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_write(
   context : SSLContext,
   data : Bytes,
@@ -41807,9 +42296,10 @@ extern "C" fn objc2_ffi_ssl_read(
 ) -> Int32 = "objc2_SSLRead"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslread(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_read_status(
   context : SSLContext,
   data : Bytes,
@@ -41826,11 +42316,12 @@ pub fn ssl_read_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslread(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_read_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_read(
   context : SSLContext,
   data : Bytes,
@@ -41852,9 +42343,10 @@ extern "C" fn objc2_ffi_ssl_get_buffered_read_size(
 ) -> Int32 = "objc2_SSLGetBufferedReadSize"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetbufferedreadsize(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_buffered_read_size_status(
   context : SSLContext,
   buffer_size : Ref[UInt64],
@@ -41868,11 +42360,12 @@ pub fn ssl_get_buffered_read_size_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetbufferedreadsize(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_buffered_read_size_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_buffered_read_size(
   context : SSLContext,
   buffer_size : Ref[UInt64],
@@ -41894,9 +42387,10 @@ extern "C" fn objc2_ffi_ssl_get_datagram_write_size(
 ) -> Int32 = "objc2_SSLGetDatagramWriteSize"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetdatagramwritesize(_:_:)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_datagram_write_size_status(
   dtls_context : SSLContext,
   buf_size : Ref[UInt64],
@@ -41910,11 +42404,12 @@ pub fn ssl_get_datagram_write_size_status(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslgetdatagramwritesize(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ssl_get_datagram_write_size_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub fn ssl_get_datagram_write_size(
   dtls_context : SSLContext,
   buf_size : Ref[UInt64],
@@ -41929,10 +42424,11 @@ pub fn ssl_get_datagram_write_size(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslclose(_:)
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_close_status(context : SSLContext) -> Int32 = "objc2_SSLClose"
 
 ///|
@@ -41946,10 +42442,11 @@ pub fn ssl_close(context : SSLContext) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. No longer supported. Use Network.framework.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sslseterror(_:_:)
 #borrow(context)
+#deprecated("Apple SDK: macOS 10.15. No longer supported. Use Network.framework.")
 pub extern "C" fn ssl_set_error_status(
   context : SSLContext,
   status : Int32,
@@ -41973,9 +42470,10 @@ extern "C" fn objc2_ffi_sec_transform_get_type_id() -> Int64 = "objc2_SecTransfo
 ///
 /// Returns: The CFTypeID
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformgettypeid()
+#deprecated("Apple SDK: macOS 12.0. SecTransform is no longer supported.")
 pub fn sec_transform_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_transform_get_type_id", b"SecTransformGetTypeID",
@@ -41991,9 +42489,10 @@ extern "C" fn objc2_ffi_sec_group_transform_get_type_id() -> Int64 = "objc2_SecG
 ///
 /// Returns: The CFTypeID
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secgrouptransformgettypeid()
+#deprecated("Apple SDK: macOS 12.0. SecTransform is no longer supported.")
 pub fn sec_group_transform_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_group_transform_get_type_id", b"SecGroupTransformGetTypeID",
@@ -42024,7 +42523,7 @@ extern "C" fn objc2_ffi_sec_transform_create_from_external_representation(
 ///           initialization, and if the error parameter
 ///           is non-null, it contains the specific error data.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformcreatefromexternalrepresentation(_:_:)
 fn objc2_ce_sec_transform_create_from_external_representation(
@@ -42052,11 +42551,12 @@ fn objc2_ce_sec_transform_create_from_external_representation(
 ///           initialization, and if the error parameter
 ///           is non-null, it contains the specific error data.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformcreatefromexternalrepresentation(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 12.0. SecTransform is no longer supported.")
 pub fn[S : @CoreFoundation.AsCFDictionary] sec_transform_create_from_external_representation(
   dictionary : S,
 ) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError {
@@ -42094,9 +42594,10 @@ extern "C" fn objc2_ffi_sec_transform_copy_external_representation(
 ///
 /// http://developer.apple.com/mac/library/documentation/CoreFoundation/Conceptual/CFPropertyLists/Articles/Saving.html
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformcopyexternalrepresentation(_:)
+#deprecated("Apple SDK: macOS 12.0. SecTransform is no longer supported.")
 pub fn sec_transform_copy_external_representation(
   transform_ref : SecTransform,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -42130,9 +42631,10 @@ extern "C" fn objc2_ffi_sec_transform_create_group_transform() -> SecGroupTransf
 ///           SecTransformSetAttribute and
 ///           SecTransformGetAttribute is undefined.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformcreategrouptransform()
+#deprecated("Apple SDK: macOS 12.0. SecTransform is no longer supported.")
 pub fn sec_transform_create_group_transform() -> @Objc2Runtime.CFRetained[
   SecGroupTransform,
 ]? raise @Objc2Runtime.CocoaError {
@@ -42187,7 +42689,7 @@ pub fn sec_transform_create_group_transform() -> @Objc2Runtime.CFRetained[
 /// <pre>
 /// …
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformconnecttransforms(_:_:_:_:_:_:)
 #borrow(source_transform_ref, source_attribute_name, destination_transform_ref, destination_attribute_name, group)
@@ -42248,7 +42750,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sec_tran
 ///           named attribute will not be changed if SecTransformExecute
 ///           has been called on the transform.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformsetattribute(_:_:_:_:)
 #borrow(transform_ref, key, value)
@@ -42298,9 +42800,10 @@ extern "C" fn objc2_ffi_sec_transform_get_attribute(
 ///
 /// This may be called after SecTransformExecute.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformgetattribute(_:_:)
+#deprecated("Apple SDK: macOS 12.0. SecTransform is no longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_get_attribute(
   transform_ref : SecTransform,
   key : S,
@@ -42342,9 +42845,10 @@ extern "C" fn objc2_cfp_sec_transform_find_by_name(
 /// Returns: The transform group member, or NULL if the member
 ///           was not found.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformfindbyname(_:_:)
+#deprecated("Apple SDK: macOS 12.0. SecTransform is no longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_find_by_name(
   transform : SecGroupTransform,
   name : S,
@@ -42393,7 +42897,7 @@ extern "C" fn objc2_ffi_sec_transform_execute(
 ///           returned and the appropriate error will be placed in the
 ///           error parameter if it is not NULL.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformexecute(_:_:)
 fn objc2_ce_sec_transform_execute(
@@ -42438,11 +42942,12 @@ fn objc2_ce_sec_transform_execute(
 ///           returned and the appropriate error will be placed in the
 ///           error parameter if it is not NULL.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformexecute(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 12.0. SecTransform is no longer supported.")
 pub fn sec_transform_execute(
   transform_ref : SecTransform,
 ) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
@@ -42495,9 +43000,10 @@ pub fn sec_transform_execute(
 /// Returns: A CFErrorRef if an error occured NULL otherwise.
 /// …
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformsetattributeaction(_:_:_:_:)
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_set_attribute_action(
   ref_ : SecTransformImplementation,
   action : S,
@@ -42595,9 +43101,10 @@ pub fn[S : @CoreFoundation.AsCFString] sec_transform_set_attribute_action_raw(
 ///                 if the action parameter is kSecTransformActionInternalizeExtraData then
 /// …
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformsetdataaction(_:_:_:)
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_set_data_action(
   ref_ : SecTransformImplementation,
   action : S,
@@ -42645,9 +43152,10 @@ pub fn[S : @CoreFoundation.AsCFString] sec_transform_set_data_action_raw(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformsettransformaction(_:_:_:)
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_set_transform_action(
   ref_ : SecTransformImplementation,
   action : S,
@@ -42718,9 +43226,10 @@ extern "C" fn objc2_ffi_sec_transform_custom_get_attribute(
 ///
 /// Returns: The value of the attribute.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformcustomgetattribute(_:_:_:)
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn sec_transform_custom_get_attribute(
   ref_ : SecTransformImplementation,
   attribute : SecTransformStringOrAttribute,
@@ -42773,9 +43282,10 @@ extern "C" fn objc2_ffi_sec_transform_custom_set_attribute(
 ///                 values are limited to the custom transform instance that
 ///                 is bound to the ref parameter.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformcustomsetattribute(_:_:_:_:)
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn sec_transform_custom_set_attribute(
   ref_ : SecTransformImplementation,
   attribute : SecTransformStringOrAttribute,
@@ -42828,9 +43338,10 @@ extern "C" fn objc2_ffi_sec_transform_pushback_attribute(
 ///
 /// Returns: A CFErrorRef if an error occured , NULL otherwise.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformpushbackattribute(_:_:_:)
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn[S : @Objc2Runtime.IsCFType] sec_transform_pushback_attribute(
   ref_ : SecTransformImplementation,
   attribute : SecTransformStringOrAttribute,
@@ -42871,7 +43382,7 @@ pub fn[S : @Objc2Runtime.IsCFType] sec_transform_pushback_attribute(
 ///
 /// Returns: True if the custom transform was registered false otherwise
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformregister(_:_:_:)
 #borrow(unique_name, create_transform_function)
@@ -42919,7 +43430,7 @@ extern "C" fn objc2_ffi_sec_transform_create(
 ///                released with CFRelease when you are done with it.  This
 ///                function returns NULL if an error occurred.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformcreate(_:_:)
 fn objc2_ce_sec_transform_create(
@@ -42944,11 +43455,12 @@ fn objc2_ce_sec_transform_create(
 ///                released with CFRelease when you are done with it.  This
 ///                function returns NULL if an error occurred.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformcreate(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_create(
   name : S,
 ) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError {
@@ -42982,9 +43494,10 @@ pub fn[S : @CoreFoundation.AsCFString] sec_transform_create(
 ///                 SecTransformNoData(), which informs the transform system
 ///                 that there is no data to pass on to the next transform.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformnodata()
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub extern "C" fn sec_transform_no_data() -> CFType = "objc2_SecTransformNoData"
 
 ///|
@@ -43012,7 +43525,7 @@ extern "C" fn objc2_ffi_sec_encode_transform_create(
 /// This function creates a transform which computes an
 /// encode.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secencodetransformcreate(_:_:)
 fn objc2_ce_sec_encode_transform_create(
@@ -43042,11 +43555,12 @@ fn objc2_ce_sec_encode_transform_create(
 /// This function creates a transform which computes an
 /// encode.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secencodetransformcreate(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn[S : @Objc2Runtime.IsCFType] sec_encode_transform_create(
   encode_type : S,
 ) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError {
@@ -43084,7 +43598,7 @@ extern "C" fn objc2_ffi_sec_decode_transform_create(
 /// This function creates a transform which computes a
 /// decode.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secdecodetransformcreate(_:_:)
 fn objc2_ce_sec_decode_transform_create(
@@ -43114,11 +43628,12 @@ fn objc2_ce_sec_decode_transform_create(
 /// This function creates a transform which computes a
 /// decode.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secdecodetransformcreate(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn[S : @Objc2Runtime.IsCFType] sec_decode_transform_create(
   decode_type : S,
 ) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError {
@@ -43161,7 +43676,7 @@ extern "C" fn objc2_ffi_sec_digest_transform_create(
 /// This function creates a transform which computes a
 ///           cryptographic digest.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secdigesttransformcreate(_:_:_:)
 fn objc2_ce_sec_digest_transform_create(
@@ -43200,11 +43715,12 @@ fn objc2_ce_sec_digest_transform_create(
 /// This function creates a transform which computes a
 ///           cryptographic digest.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secdigesttransformcreate(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn sec_digest_transform_create(
   digest_type : CFType?,
   digest_length : Int64,
@@ -43225,9 +43741,10 @@ extern "C" fn objc2_ffi_sec_digest_transform_get_type_id() -> Int64 = "objc2_Sec
 ///
 /// Returns: The CFTypeID
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secdigesttransformgettypeid()
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn sec_digest_transform_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_digest_transform_get_type_id", b"SecDigestTransformGetTypeID",
@@ -43257,7 +43774,7 @@ extern "C" fn objc2_ffi_sec_encrypt_transform_create(
 ///
 /// This function creates a transform which encrypts data.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secencrypttransformcreate(_:_:)
 fn objc2_ce_sec_encrypt_transform_create(
@@ -43284,11 +43801,12 @@ fn objc2_ce_sec_encrypt_transform_create(
 ///
 /// This function creates a transform which encrypts data.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secencrypttransformcreate(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn sec_encrypt_transform_create(
   key_ref : SecKey,
 ) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError {
@@ -43322,7 +43840,7 @@ extern "C" fn objc2_ffi_sec_decrypt_transform_create(
 ///
 /// This function creates a transform which encrypts data.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secdecrypttransformcreate(_:_:)
 fn objc2_ce_sec_decrypt_transform_create(
@@ -43349,11 +43867,12 @@ fn objc2_ce_sec_decrypt_transform_create(
 ///
 /// This function creates a transform which encrypts data.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secdecrypttransformcreate(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn sec_decrypt_transform_create(
   key_ref : SecKey,
 ) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError {
@@ -43373,9 +43892,10 @@ extern "C" fn objc2_ffi_sec_decrypt_transform_get_type_id() -> Int64 = "objc2_Se
 ///
 /// Returns: the CFTypeID
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secdecrypttransformgettypeid()
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn sec_decrypt_transform_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_decrypt_transform_get_type_id", b"SecDecryptTransformGetTypeID",
@@ -43391,9 +43911,10 @@ extern "C" fn objc2_ffi_sec_encrypt_transform_get_type_id() -> Int64 = "objc2_Se
 ///
 /// Returns: the CFTypeID
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secencrypttransformgettypeid()
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn sec_encrypt_transform_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_encrypt_transform_get_type_id", b"SecEncryptTransformGetTypeID",
@@ -43424,7 +43945,7 @@ extern "C" fn objc2_ffi_sec_sign_transform_create(key : SecKey) -> SecTransform 
 /// and the DigestType and DigestLength default to something appropriate for
 /// the type of key you have supplied.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secsigntransformcreate(_:_:)
 fn objc2_ce_sec_sign_transform_create(
@@ -43452,11 +43973,12 @@ fn objc2_ce_sec_sign_transform_create(
 /// and the DigestType and DigestLength default to something appropriate for
 /// the type of key you have supplied.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secsigntransformcreate(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn sec_sign_transform_create(
   key : SecKey,
 ) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError {
@@ -43497,7 +44019,7 @@ extern "C" fn objc2_ffi_sec_verify_transform_create(
 /// and the DigestType and DigestLength default to something appropriate for
 /// the type of key you have supplied.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secverifytransformcreate(_:_:_:)
 fn objc2_ce_sec_verify_transform_create(
@@ -43535,11 +44057,12 @@ fn objc2_ce_sec_verify_transform_create(
 /// and the DigestType and DigestLength default to something appropriate for
 /// the type of key you have supplied.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secverifytransformcreate(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn sec_verify_transform_create(
   key : SecKey,
   signature : @CoreFoundation.CFData?,
@@ -43565,9 +44088,10 @@ extern "C" fn objc2_ffi_sec_transform_create_read_transform_with_read_stream(
 /// - `inputStream`: The stream that is to be opened and read from when
 ///   the chain executes.
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformcreatereadtransformwithreadstream(_:)
+#deprecated("Apple SDK: macOS 13.0. SecTransform is no longer supported.")
 pub fn sec_transform_create_read_transform_with_read_stream(
   input_stream : @CoreFoundation.CFReadStream,
 ) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError {
@@ -43621,9 +44145,10 @@ extern "C" fn objc2_ffi_sec_key_raw_sign(
 /// of the digest type - and the dataToSign is a SHA1 digest - use
 /// kSecPaddingPKCS1SHA1.
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateSignature.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyrawsign(_:_:_:_:_:_:)
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateSignature.")
 pub fn sec_key_raw_sign_status(
   key : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],
@@ -43676,11 +44201,12 @@ pub fn sec_key_raw_sign_status(
 /// of the digest type - and the dataToSign is a SHA1 digest - use
 /// kSecPaddingPKCS1SHA1.
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateSignature.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyrawsign(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_raw_sign_status` returns the raw code.
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateSignature.")
 pub fn sec_key_raw_sign(
   key : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],
@@ -43732,9 +44258,10 @@ extern "C" fn objc2_ffi_sec_key_raw_verify(
 /// of the digest type - and the signedData is a SHA1 digest - use
 /// kSecPaddingPKCS1SHA1.
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyVerifySignature.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyrawverify(_:_:_:_:_:_:)
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyVerifySignature.")
 pub fn sec_key_raw_verify_status(
   key : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],
@@ -43777,11 +44304,12 @@ pub fn sec_key_raw_verify_status(
 /// of the digest type - and the signedData is a SHA1 digest - use
 /// kSecPaddingPKCS1SHA1.
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyVerifySignature.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyrawverify(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_raw_verify_status` returns the raw code.
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyVerifySignature.")
 pub fn sec_key_raw_verify(
   key : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],
@@ -43837,9 +44365,10 @@ extern "C" fn objc2_ffi_sec_key_encrypt(
 /// When memory usage is a critical issue, note that the input buffer
 /// (plainText) can be the same as the output buffer (cipherText).
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateEncryptedData.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyencrypt(_:_:_:_:_:_:)
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateEncryptedData.")
 pub fn sec_key_encrypt_status(
   key : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],
@@ -43888,11 +44417,12 @@ pub fn sec_key_encrypt_status(
 /// When memory usage is a critical issue, note that the input buffer
 /// (plainText) can be the same as the output buffer (cipherText).
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateEncryptedData.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyencrypt(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_encrypt_status` returns the raw code.
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateEncryptedData.")
 pub fn sec_key_encrypt(
   key : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],
@@ -43943,9 +44473,10 @@ extern "C" fn objc2_ffi_sec_key_decrypt(
 /// When memory usage is a critical issue, note that the input buffer
 /// (plainText) can be the same as the output buffer (cipherText).
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateDecryptedData.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeydecrypt(_:_:_:_:_:_:)
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateDecryptedData.")
 pub fn sec_key_decrypt_status(
   key : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],
@@ -43989,11 +44520,12 @@ pub fn sec_key_decrypt_status(
 /// When memory usage is a critical issue, note that the input buffer
 /// (plainText) can be the same as the output buffer (cipherText).
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateDecryptedData.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeydecrypt(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_decrypt_status` returns the raw code.
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateDecryptedData.")
 pub fn sec_key_decrypt(
   key : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],
@@ -50884,11 +51416,12 @@ pub fn SecCertificate::data(
 ///
 /// This API is deprecated in 10.7. Please use the SecCertificateCopyValues API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificategettype
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_certificate_get_type_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecCertificate::get_type(
   self : SecCertificate,
   certificate_type : Ref[UInt32],
@@ -50928,11 +51461,12 @@ pub fn SecCertificate::issuer(
 ///
 /// This API is deprecated in 10.7. Please use the SecCertificateCopyValues API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificategetclhandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_certificate_get_cl_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecCertificate::cl_handle(
   self : SecCertificate,
   cl_handle : Ref[Int64],
@@ -50965,11 +51499,12 @@ pub fn SecCertificate::algorithm_id(
 /// This function will typically be used to set the preferred encryption certificate for an email recipient, either manually (when encrypting email to a recipient) or automatically upon receipt of encrypted email.
 /// This API is deprecated in 10.7. Plese use the SecCertificateSetPreferred API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatesetpreference
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_certificate_set_preference_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFString] SecCertificate::set_preference(
   self : SecCertificate,
   name : S,
@@ -51058,11 +51593,12 @@ pub fn SecCertificate::copy_values(
 ///                     call SecCertificateCopyValues. The caller must CFRelease
 ///                     the value returned.
 ///
-/// Deprecated: macOS 10.12.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.4. SecCertificateCopyNormalizedIssuerContent is deprecated. Use SecCertificateCopyNormalizedIssuerSequence instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopynormalizedissuercontent(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.12.4. SecCertificateCopyNormalizedIssuerContent is deprecated. Use SecCertificateCopyNormalizedIssuerSequence instead.")
 pub fn SecCertificate::copy_normalized_issuer_content(
   self : SecCertificate,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
@@ -51085,11 +51621,12 @@ pub fn SecCertificate::copy_normalized_issuer_content(
 ///                     call SecCertificateCopyValues. The caller must CFRelease
 ///                     the value returned.
 ///
-/// Deprecated: macOS 10.12.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.4. SecCertificateCopyNormalizedSubjectContent is deprecated. Use SecCertificateCopyNormalizedSubjectSequence instead.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seccertificatecopynormalizedsubjectcontent(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.12.4. SecCertificateCopyNormalizedSubjectContent is deprecated. Use SecCertificateCopyNormalizedSubjectSequence instead.")
 pub fn SecCertificate::copy_normalized_subject_content(
   self : SecCertificate,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
@@ -51152,11 +51689,12 @@ pub fn SecIdentity::copy_private_key(
 ///
 /// This API is deprecated in 10.7. Please use the SecIdentitySetPreferred API instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitysetpreference
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_identity_set_preference_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFString] SecIdentity::set_preference(
   self : SecIdentity,
   name : S,
@@ -51205,9 +51743,10 @@ pub fn[S : @CoreFoundation.AsCFString] SecIdentity::set_preferred(
 ///
 /// For 10.7 and later please use the SecAccessCopyOwnerAndACL API
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccessgetownerandacl
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn SecAccess::owner_and_acl(
   self : SecAccess,
   acl_count : Ref[UInt32],
@@ -51228,11 +51767,12 @@ pub fn SecAccess::owner_and_acl(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscopyownerandacl(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_access_copy_owner_and_acl_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecAccess::copy_owner_and_acl(
   self : SecAccess,
 ) -> (@CoreFoundation.CFArray, UInt32, UInt32, UInt32) raise {
@@ -51249,11 +51789,12 @@ pub fn SecAccess::copy_owner_and_acl(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscopyacllist(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_access_copy_acl_list_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecAccess::copy_acl_list(
   self : SecAccess,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise {
@@ -51273,11 +51814,12 @@ pub fn SecAccess::copy_acl_list(
 ///
 /// For 10.7 and later please use the SecAccessCopyMatchingACLList API
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscopyselectedacllist
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_access_copy_selected_acl_list_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn SecAccess::copy_selected_acl_list(
   self : SecAccess,
   action : Int32,
@@ -51295,9 +51837,10 @@ pub fn SecAccess::copy_selected_acl_list(
 ///
 /// Returns: A pointer to the selected access control lists.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaccesscopymatchingacllist(_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @Objc2Runtime.IsCFType] SecAccess::copy_matching_acl_list(
   self : SecAccess,
   authorization_tag : S,
@@ -51328,11 +51871,12 @@ pub fn SecKey::cssm_key(
 ///
 /// This API is deprecated in 10.7. Its use should no longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygetcsphandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_get_csp_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecKey::csp_handle(self : SecKey, csp_handle : Ref[Int64]) -> Unit raise {
   sec_key_get_csp_handle(self, csp_handle)
 }
@@ -51349,11 +51893,12 @@ pub fn SecKey::csp_handle(self : SecKey, csp_handle : Ref[Int64]) -> Unit raise 
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeygetcredentials
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_get_credentials_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecKey::credentials(
   self : SecKey,
   operation : Int32,
@@ -51379,11 +51924,12 @@ pub fn SecKey::credentials(
 /// In order to wrap a key the parameters dictionary may contain the following key:
 /// kSecSalt - a CFData for the salt value for the encrypt.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeywrapsymmetric(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 12.0. No longer supported.")
 pub fn[S : @CoreFoundation.AsCFDictionary] SecKey::wrap_symmetric(
   self : SecKey,
   wrapping_key : SecKey,
@@ -51714,11 +52260,12 @@ pub fn[S : @CoreFoundation.AsCFDictionary] SecPolicy::set_properties(
 ///
 /// This function is deprecated in Mac OS X 10.7 and later.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicygettphandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_policy_get_tp_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecPolicy::tp_handle(
   self : SecPolicy,
   tp_handle : Ref[Int64],
@@ -51764,11 +52311,12 @@ pub fn SecRandom::copy_bytes(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecInvalidKeychain (-25295) may be returned if the keychain parameter is invalid (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaindelete(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_delete_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::delete(self : SecKeychain) -> Unit raise {
   sec_keychain_delete(Some(self))
 }
@@ -51783,11 +52331,12 @@ pub fn SecKeychain::delete(self : SecKeychain) -> Unit raise {
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetsettings(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_set_settings_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::set_settings(
   self : SecKeychain,
   new_settings : @Objc2Runtime.Ptr,
@@ -51805,11 +52354,12 @@ pub fn SecKeychain::set_settings(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopysettings(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_copy_settings_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::copy_settings(
   self : SecKeychain,
   out_settings : @Objc2Runtime.Ptr,
@@ -51831,11 +52381,12 @@ pub fn SecKeychain::copy_settings(
 ///
 /// In most cases, your application does not need to call the SecKeychainUnlock function directly, since most Keychain Manager functions that require an unlocked keychain call SecKeychainUnlock automatically. If your application needs to verify that a keychain is unlocked, call the function SecKeychainGetStatus.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainunlock(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_unlock_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::unlock(
   self : SecKeychain,
   password_length : UInt32,
@@ -51854,11 +52405,12 @@ pub fn SecKeychain::unlock(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainlock(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_lock_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::lock(self : SecKeychain) -> Unit raise {
   sec_keychain_lock(Some(self))
 }
@@ -51872,11 +52424,12 @@ pub fn SecKeychain::lock(self : SecKeychain) -> Unit raise {
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if the keychain parameter is invalid (NULL).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetdefault(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_set_default_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::set_default(self : SecKeychain) -> Unit raise {
   sec_keychain_set_default(Some(self))
 }
@@ -51891,11 +52444,12 @@ pub fn SecKeychain::set_default(self : SecKeychain) -> Unit raise {
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetstatus(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_get_status_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::status(
   self : SecKeychain,
   keychain_status : Ref[UInt32],
@@ -51914,11 +52468,12 @@ pub fn SecKeychain::status(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetpath(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_get_path_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::path(
   self : SecKeychain,
   io_path_length : Ref[UInt32],
@@ -51940,11 +52495,12 @@ pub fn SecKeychain::path(
 ///
 /// Warning, this call returns more attributes than are support by the old style Keychain API and passing them into older calls will yield an invalid attribute error. The recommended call to retrieve the attribute values is the SecKeychainItemCopyAttributesAndData function.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainattributeinfoforitemid(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_attribute_info_for_item_id_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::attribute_info_for_item_id(
   self : SecKeychain,
   item_id : UInt32,
@@ -51977,11 +52533,12 @@ pub fn SecKeychain::attribute_info_for_item_id(
 ///
 /// The SecKeychainAddInternetPassword function adds a new Internet server password to the specified keychain. Required parameters to identify the password are serverName and accountName (you cannot pass NULL for both parameters). In addition, some protocols may require an optional securityDomain when authentication is requested. SecKeychainAddInternetPassword optionally returns a reference to the newly added item.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainaddinternetpassword(_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_add_internet_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::add_internet_password(
   self : SecKeychain,
   server_name_length : UInt32,
@@ -52034,11 +52591,12 @@ pub fn SecKeychain::add_internet_password(
 ///
 /// The SecKeychainAddGenericPassword function adds a new generic password to the default keychain. Required parameters to identify the password are serviceName and accountName, which are application-defined strings. SecKeychainAddGenericPassword optionally returns a reference to the newly added item.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainaddgenericpassword(_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_add_generic_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::add_generic_password(
   self : SecKeychain,
   service_name_length : UInt32,
@@ -52071,11 +52629,12 @@ pub fn SecKeychain::add_generic_password(
 ///
 /// This API is deprecated for 10.7. It should nho longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetcsphandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_get_csp_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecKeychain::csp_handle(
   self : SecKeychain,
   csp_handle : Ref[Int64],
@@ -52095,11 +52654,12 @@ pub fn SecKeychain::csp_handle(
 ///
 /// This API is deprecated for 10.7. It should nho longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaingetdldbhandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_get_dldb_handle_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecKeychain::dldb_handle(self : SecKeychain) -> (Int64, Int64) raise {
   sec_keychain_get_dldb_handle(Some(self))
 }
@@ -52114,11 +52674,12 @@ pub fn SecKeychain::dldb_handle(self : SecKeychain) -> (Int64, Int64) raise {
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychaincopyaccess(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_copy_access_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::copy_access(
   self : SecKeychain,
 ) -> @Objc2Runtime.CFRetained[SecAccess]? raise {
@@ -52135,11 +52696,12 @@ pub fn SecKeychain::copy_access(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsetaccess(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_set_access_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychain::set_access(
   self : SecKeychain,
   access : SecAccess,
@@ -52303,11 +52865,12 @@ pub fn SecTrust::verify_time(self : SecTrust) -> Double {
 /// dispatch queue, or in a separate thread from your application's main
 /// run loop. Alternatively, you can use the SecTrustEvaluateAsync function.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustevaluate(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_evaluate_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
 pub fn SecTrust::evaluate(
   self : SecTrust,
   result : Ref[SecTrustResultType],
@@ -52360,9 +52923,10 @@ pub fn SecTrust::trust_result(
 /// supported).  The caller is responsible for calling CFRelease on the
 /// returned key when it is no longer needed.
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustcopypublickey(_:)
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0.")
 pub fn SecTrust::copy_public_key(
   self : SecTrust,
 ) -> @Objc2Runtime.CFRetained[SecKey]? {
@@ -52487,9 +53051,10 @@ pub fn SecTrust::set_exceptions(
 /// The error information conveyed via this interface is also conveyed via the
 /// returned error of SecTrustEvaluateWithError.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustcopyproperties(_:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn SecTrust::copy_properties(
   self : SecTrust,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
@@ -52627,11 +53192,12 @@ pub fn SecTrust::set_options(
 /// trust results, and SecTrustSetNetworkFetchAllowed to specify whether missing
 /// CA certificates can be fetched from the network.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustsetparameters
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_set_parameters_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @CoreFoundation.AsCFData] SecTrust::set_parameters(
   self : SecTrust,
   action : CSSM_TP_ACTION,
@@ -52660,11 +53226,12 @@ pub fn[S : @CoreFoundation.AsCFData] SecTrust::set_parameters(
 /// change the user's keychain search list.
 /// Note: this function was never applicable to iOS.
 ///
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustsetkeychains(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_set_keychains_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn SecTrust::set_keychains(
   self : SecTrust,
   keychain_or_array : CFType?,
@@ -52695,9 +53262,10 @@ pub fn SecTrust::set_keychains(
 /// SecTrustCopyProperties. To get the overall trust result for the evaluation,
 /// use SecTrustGetTrustResult.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustgetresult
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecTrust::result(
   self : SecTrust,
   result : Ref[SecTrustResultType]?,
@@ -52735,11 +53303,12 @@ pub fn SecTrust::cssm_result(
 /// SecTrustCopyProperties. To get the overall trust result for the evaluation,
 /// use SecTrustGetTrustResult.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustgetcssmresultcode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_get_cssm_result_code_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecTrust::cssm_result_code(
   self : SecTrust,
   result_code : Ref[Int32],
@@ -52759,11 +53328,12 @@ pub fn SecTrust::cssm_result_code(
 ///
 /// This function is deprecated in OS X 10.7 and later.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustgettphandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trust_get_tp_handle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecTrust::tp_handle(self : SecTrust, handle : Ref[Int64]) -> Unit raise {
   sec_trust_get_tp_handle(self, handle)
 }
@@ -52985,11 +53555,12 @@ pub fn SecACL::remove(self : SecACL) -> Unit raise {
 /// This function is deprecated in 10.7 and later;
 /// use SecACLCopyContents instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcopysimplecontents
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_copy_simple_contents_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn SecACL::copy_simple_contents(
   self : SecACL,
 ) -> (@CoreFoundation.CFArray, (UInt16, UInt16)) raise {
@@ -53008,11 +53579,12 @@ pub fn SecACL::copy_simple_contents(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcopycontents(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_copy_contents_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecACL::copy_contents(
   self : SecACL,
   prompt_selector : Ref[@Objc2Runtime.Bitflags[SecKeychainPromptSelector]],
@@ -53035,11 +53607,12 @@ pub fn SecACL::copy_contents(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLSetContents instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclsetsimplecontents
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_set_simple_contents_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn[S : @CoreFoundation.AsCFString] SecACL::set_simple_contents(
   self : SecACL,
   application_list : @CoreFoundation.CFArray?,
@@ -53064,11 +53637,12 @@ pub fn[S : @CoreFoundation.AsCFString] SecACL::set_simple_contents(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclsetcontents(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_set_contents_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn[S : @CoreFoundation.AsCFString] SecACL::set_contents(
   self : SecACL,
   application_list : @CoreFoundation.CFArray?,
@@ -53093,11 +53667,12 @@ pub fn[S : @CoreFoundation.AsCFString] SecACL::set_contents(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLCopyAuthorizations instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclgetauthorizations
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_get_authorizations_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn SecACL::authorizations(
   self : SecACL,
   tags : Bytes,
@@ -53115,9 +53690,10 @@ pub fn SecACL::authorizations(
 ///
 /// Returns: On return, a CFArrayRef of the authorizations for this ACL.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclcopyauthorizations(_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecACL::copy_authorizations(
   self : SecACL,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
@@ -53138,11 +53714,12 @@ pub fn SecACL::copy_authorizations(
 /// This function is deprecated in 10.7 and later;
 /// use SecACLUpdateAuthorizations instead.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secaclsetauthorizations
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_acl_set_authorizations_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn SecACL::set_authorizations(
   self : SecACL,
   tags : Bytes,
@@ -53174,11 +53751,12 @@ pub fn[S : @CoreFoundation.AsCFArray] SecACL::update_authorizations(
 ///
 /// This function is deprecated in Mac OS X 10.7 and later; to find identities which match specified attributes, please use the SecItemCopyMatching API (see SecItem.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secidentitysearchcopynext
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_identity_search_copy_next_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecIdentitySearch::copy_next(
   self : SecIdentitySearch,
 ) -> @Objc2Runtime.CFRetained[SecIdentity]? raise {
@@ -53199,11 +53777,12 @@ pub fn SecIdentitySearch::copy_next(
 ///
 /// The keychain item is written to the keychain's permanent data store. If the keychain item has not previously been added to a keychain, a call to the SecKeychainItemModifyContent function does nothing and returns errSecSuccess.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemmodifyattributesanddata(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_modify_attributes_and_data_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychainItem::modify_attributes_and_data(
   self : SecKeychainItem,
   attr_list : @Objc2Runtime.Ptr,
@@ -53225,11 +53804,12 @@ pub fn SecKeychainItem::modify_attributes_and_data(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemmodifycontent(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_modify_content_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychainItem::modify_content(
   self : SecKeychainItem,
   attr_list : @Objc2Runtime.Ptr,
@@ -53252,11 +53832,12 @@ pub fn SecKeychainItem::modify_content(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if not enough valid parameters are supplied.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopycontent(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_copy_content_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychainItem::copy_content(
   self : SecKeychainItem,
   item_class : Ref[SecItemClass]?,
@@ -53280,9 +53861,10 @@ pub fn SecKeychainItem::copy_content(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h). In addition, errSecParam (-50) may be returned if not enough valid parameters are supplied.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopyattributesanddata(_:_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychainItem::copy_attributes_and_data(
   self : SecKeychainItem,
   info : @Objc2Runtime.Ptr,
@@ -53309,11 +53891,12 @@ pub fn SecKeychainItem::delete(self : SecKeychainItem) -> Unit raise {
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopykeychain(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_copy_keychain_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychainItem::copy_keychain(
   self : SecKeychainItem,
 ) -> @Objc2Runtime.CFRetained[SecKeychain]? raise {
@@ -53332,11 +53915,12 @@ pub fn SecKeychainItem::copy_keychain(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcreatecopy(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_create_copy_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychainItem::create_copy(
   self : SecKeychainItem,
   dest_keychain_ref : SecKeychain?,
@@ -53355,11 +53939,12 @@ pub fn SecKeychainItem::create_copy(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcreatepersistentreference(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_create_persistent_reference_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychainItem::create_persistent_reference(
   self : SecKeychainItem,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise {
@@ -53378,11 +53963,12 @@ pub fn SecKeychainItem::create_persistent_reference(
 ///
 /// This API is deprecated for 10.7. It should no longer be needed.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. CSSM is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemgetdldbhandle
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_get_dldb_handle_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.7. CSSM is not supported.")
 pub fn SecKeychainItem::dldb_handle(
   self : SecKeychainItem,
 ) -> (Int64, Int64) raise {
@@ -53409,11 +53995,12 @@ pub fn SecKeychainItem::unique_record_id(
 ///
 /// Returns: A result code. See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainitemcopyaccess(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_item_copy_access_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecKeychainItem::copy_access(
   self : SecKeychainItem,
 ) -> @Objc2Runtime.CFRetained[SecAccess]? raise {
@@ -53442,11 +54029,12 @@ pub fn SecKeychainItem::set_access(
 ///
 /// This function is deprecated in Mac OS X 10.7 and later; to find keychain items which match specified attributes, please use the SecItemCopyMatching API (see SecItem.h).
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. SecKeychainSearch is not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeychainsearchcopynext
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_keychain_search_copy_next_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7. SecKeychainSearch is not supported.")
 pub fn SecKeychainSearch::copy_next(
   self : SecKeychainSearch,
 ) -> @Objc2Runtime.CFRetained[SecKeychainItem]? raise {
@@ -53465,11 +54053,12 @@ pub fn SecKeychainSearch::copy_next(
 ///
 /// This function is deprecated in 10.7. To create a SecPolicyRef, use one of the SecPolicyCreate functions in SecPolicy.h.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/security/secpolicysearchcopynext
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_policy_search_copy_next_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn SecPolicySearch::copy_next(
   self : SecPolicySearch,
 ) -> @Objc2Runtime.CFRetained[SecPolicy]? raise {
@@ -53486,11 +54075,12 @@ pub fn SecPolicySearch::copy_next(
 ///
 /// Returns: A result code.  See "Security Error Codes" (SecBase.h).
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. SecKeychain is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectrustedapplicationcopydata(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_trusted_application_copy_data_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.10. SecKeychain is deprecated.")
 pub fn SecTrustedApplication::copy_data(
   self : SecTrustedApplication,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise {
@@ -54337,9 +54927,10 @@ pub fn CMSEncoder::copy_signer_timestamp_with_policy(
 ///
 /// http://developer.apple.com/mac/library/documentation/CoreFoundation/Conceptual/CFPropertyLists/Articles/Saving.html
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformcopyexternalrepresentation(_:)
+#deprecated("Apple SDK: macOS 12.0. SecTransform is no longer supported.")
 pub fn SecTransform::copy_external_representation(
   self : SecTransform,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -54394,9 +54985,10 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SecTransform
 ///
 /// This may be called after SecTransformExecute.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformgetattribute(_:_:)
+#deprecated("Apple SDK: macOS 12.0. SecTransform is no longer supported.")
 pub fn[S : @CoreFoundation.AsCFString] SecTransform::attribute(
   self : SecTransform,
   key : S,
@@ -54440,11 +55032,12 @@ pub fn[S : @CoreFoundation.AsCFString] SecTransform::attribute(
 ///           returned and the appropriate error will be placed in the
 ///           error parameter if it is not NULL.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. SecTransform is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sectransformexecute(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 12.0. SecTransform is no longer supported.")
 pub fn SecTransform::execute(
   self : SecTransform,
 ) -> @Objc2Runtime.CFRetained[CFType]? raise @Objc2Runtime.CocoaError {
@@ -54483,11 +55076,12 @@ pub fn SecTransform::execute(
 /// of the digest type - and the dataToSign is a SHA1 digest - use
 /// kSecPaddingPKCS1SHA1.
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateSignature.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyrawsign(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_raw_sign_status` returns the raw code.
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateSignature.")
 pub fn SecKey::raw_sign(
   self : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],
@@ -54523,11 +55117,12 @@ pub fn SecKey::raw_sign(
 /// of the digest type - and the signedData is a SHA1 digest - use
 /// kSecPaddingPKCS1SHA1.
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyVerifySignature.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyrawverify(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_raw_verify_status` returns the raw code.
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyVerifySignature.")
 pub fn SecKey::raw_verify(
   self : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],
@@ -54567,11 +55162,12 @@ pub fn SecKey::raw_verify(
 /// When memory usage is a critical issue, note that the input buffer
 /// (plainText) can be the same as the output buffer (cipherText).
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateEncryptedData.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeyencrypt(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_encrypt_status` returns the raw code.
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateEncryptedData.")
 pub fn SecKey::encrypt(
   self : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],
@@ -54608,11 +55204,12 @@ pub fn SecKey::encrypt(
 /// When memory usage is a critical issue, note that the input buffer
 /// (plainText) can be the same as the output buffer (cipherText).
 ///
-/// Deprecated: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateDecryptedData.
 ///
 /// Docs: https://developer.apple.com/documentation/security/seckeydecrypt(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `sec_key_decrypt_status` returns the raw code.
+#deprecated("Apple SDK: iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0. Use SecKeyCreateDecryptedData.")
 pub fn SecKey::decrypt(
   self : SecKey,
   padding : @Objc2Runtime.Bitflags[SecPadding],

@@ -19340,69 +19340,79 @@ pub extern "C" fn hi_object_get_event_handler_object(
 ) -> HIObject = "objc2_HIObjectGetEventHandlerObject"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_theme_tab_title_draw_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewThemeTabTitleDrawUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_theme_erase_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewThemeEraseUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_theme_button_draw_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewThemeButtonDrawUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_window_title_drawing_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewWindowTitleDrawingUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_theme_iterator_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewThemeIteratorUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_theme_tab_title_draw_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeThemeTabTitleDrawUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_theme_erase_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeThemeEraseUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_theme_button_draw_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeThemeButtonDrawUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_window_title_drawing_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeWindowTitleDrawingUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_theme_iterator_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeThemeIteratorUPP"
@@ -19420,7 +19430,8 @@ extern "C" fn objc2_ffi_invoke_theme_tab_title_draw_upp(
 ) -> Unit = "objc2_InvokeThemeTabTitleDrawUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn invoke_theme_tab_title_draw_upp(
   bounds : @Objc2Runtime.Ptr,
   style : UInt16,
@@ -19445,8 +19456,9 @@ pub fn invoke_theme_tab_title_draw_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(bounds, erase_data, user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn invoke_theme_erase_upp(
   bounds : @Objc2Runtime.Ptr,
   erase_data : @Objc2Runtime.Ptr,
@@ -19470,7 +19482,8 @@ extern "C" fn objc2_ffi_invoke_theme_button_draw_upp(
 ) -> Unit = "objc2_InvokeThemeButtonDrawUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn invoke_theme_button_draw_upp(
   bounds : @Objc2Runtime.Ptr,
   kind : UInt16,
@@ -19497,8 +19510,9 @@ pub fn invoke_theme_button_draw_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(bounds, user_data, user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn invoke_window_title_drawing_upp(
   bounds : @Objc2Runtime.Ptr,
   depth : Int32,
@@ -19508,8 +19522,9 @@ pub extern "C" fn invoke_window_title_drawing_upp(
 ) -> Unit = "objc2_InvokeWindowTitleDrawingUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(in_file_name, in_theme_settings, in_user_data, user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn invoke_theme_iterator_upp(
   in_file_name : Bytes,
   res_id : Int32,
@@ -19519,36 +19534,41 @@ pub extern "C" fn invoke_theme_iterator_upp(
 ) -> Bool = "objc2_InvokeThemeIteratorUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_menu_title_drawing_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewMenuTitleDrawingUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_menu_item_drawing_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewMenuItemDrawingUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_menu_title_drawing_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeMenuTitleDrawingUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_menu_item_drawing_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeMenuItemDrawingUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(in_bounds, in_user_data, user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn invoke_menu_title_drawing_upp(
   in_bounds : @Objc2Runtime.Ptr,
   in_depth : Int32,
@@ -19558,8 +19578,9 @@ pub extern "C" fn invoke_menu_title_drawing_upp(
 ) -> Unit = "objc2_InvokeMenuTitleDrawingUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(in_bounds, in_user_data, user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn invoke_menu_item_drawing_upp(
   in_bounds : @Objc2Runtime.Ptr,
   in_depth : Int32,
@@ -19569,7 +19590,8 @@ pub extern "C" fn invoke_menu_item_drawing_upp(
 ) -> Unit = "objc2_InvokeMenuItemDrawingUPP"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn button() -> Bool = "objc2_Button"
 
 ///|
@@ -19583,7 +19605,8 @@ extern "C" fn objc2_ffi_flush_events(
 ) -> Unit = "objc2_FlushEvents"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn flush_events(
   which_mask : UInt16,
   stop_mask : UInt16,
@@ -19593,7 +19616,8 @@ pub fn flush_events(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn is_cmd_char(
   event_f0 : Int32,
   event_f1 : Int64,
@@ -19693,162 +19717,187 @@ pub extern "C" fn cm_plugin_post_menu_cleanup(
 ) -> Unit = "objc2_CMPluginPostMenuCleanup"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_high_hook_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewHighHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_eol_hook_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewEOLHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_caret_hook_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewCaretHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_width_hook_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewWidthHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_text_width_hook_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewTextWidthHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_n_width_hook_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewNWidthHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_draw_hook_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewDrawHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_hit_test_hook_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewHitTestHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_te_find_word_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewTEFindWordUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_te_recalc_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewTERecalcUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_te_do_text_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewTEDoTextUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_te_click_loop_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewTEClickLoopUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_high_hook_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeHighHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_eol_hook_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeEOLHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_caret_hook_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeCaretHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_width_hook_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeWidthHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_text_width_hook_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeTextWidthHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_n_width_hook_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeNWidthHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_draw_hook_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeDrawHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_hit_test_hook_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeHitTestHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_te_find_word_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeTEFindWordUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_te_recalc_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeTERecalcUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_te_do_text_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeTEDoTextUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_te_click_loop_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeTEClickLoopUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(p_te, user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn invoke_high_hook_upp(
   r_f0 : Int32,
   r_f1 : Int32,
@@ -19868,7 +19917,8 @@ extern "C" fn objc2_cfp_invoke_eol_hook_upp(
 ) -> Bool = "objc2_InvokeEOLHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Objc2Runtime.IsCFType] invoke_eol_hook_upp(
   the_char : Int32,
   p_te : @Objc2Runtime.Ptr,
@@ -19880,8 +19930,9 @@ pub fn[S : @Objc2Runtime.IsCFType] invoke_eol_hook_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(p_te, user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn invoke_caret_hook_upp(
   r_f0 : Int32,
   r_f1 : Int32,
@@ -19903,7 +19954,8 @@ extern "C" fn objc2_ffi_invoke_width_hook_upp(
 ) -> Int32 = "objc2_InvokeWidthHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Objc2Runtime.IsCFType] invoke_width_hook_upp(
   text_len : UInt16,
   text_offset : UInt16,
@@ -19936,7 +19988,8 @@ extern "C" fn objc2_ffi_invoke_text_width_hook_upp(
 ) -> Int32 = "objc2_InvokeTextWidthHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Objc2Runtime.IsCFType] invoke_text_width_hook_upp(
   text_len : UInt16,
   text_offset : UInt16,
@@ -19974,7 +20027,8 @@ extern "C" fn objc2_ffi_invoke_n_width_hook_upp(
 ) -> Int32 = "objc2_InvokeNWidthHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Objc2Runtime.IsCFType] invoke_n_width_hook_upp(
   style_run_len : UInt16,
   style_run_offset : UInt16,
@@ -20017,7 +20071,8 @@ extern "C" fn objc2_ffi_invoke_draw_hook_upp(
 ) -> Unit = "objc2_InvokeDrawHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Objc2Runtime.IsCFType] invoke_draw_hook_upp(
   text_offset : UInt16,
   draw_len : UInt16,
@@ -20054,7 +20109,8 @@ extern "C" fn objc2_ffi_invoke_hit_test_hook_upp(
 ) -> Bool = "objc2_InvokeHitTestHookUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Objc2Runtime.IsCFType] invoke_hit_test_hook_upp(
   style_run_len : UInt16,
   style_run_offset : UInt16,
@@ -20102,7 +20158,8 @@ extern "C" fn objc2_ffi_invoke_te_find_word_upp(
 ) -> Unit = "objc2_InvokeTEFindWordUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Objc2Runtime.IsCFType] invoke_te_find_word_upp(
   current_pos : UInt16,
   caller : Int32,
@@ -20143,7 +20200,8 @@ extern "C" fn objc2_ffi_invoke_te_recalc_upp(
 ) -> Unit = "objc2_InvokeTERecalcUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn invoke_te_recalc_upp(
   p_te : @Objc2Runtime.Ptr,
   change_length : UInt16,
@@ -20179,7 +20237,8 @@ extern "C" fn objc2_ffi_invoke_te_do_text_upp(
 ) -> @ApplicationServices.GrafPtr = "objc2_InvokeTEDoTextUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn invoke_te_do_text_upp(
   p_te : @Objc2Runtime.Ptr,
   first_char : UInt16,
@@ -20202,8 +20261,9 @@ pub fn invoke_te_do_text_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(p_te, user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn invoke_te_click_loop_upp(
   p_te : @Objc2Runtime.Ptr,
   user_upp : @Objc2Runtime.Ptr,
@@ -20261,57 +20321,65 @@ pub fn invoke_drag_input_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_drag_send_data_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewDragSendDataUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_drag_tracking_handler_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewDragTrackingHandlerUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_drag_receive_handler_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewDragReceiveHandlerUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_drag_drawing_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewDragDrawingUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_drag_send_data_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeDragSendDataUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_drag_tracking_handler_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeDragTrackingHandlerUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_drag_receive_handler_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeDragReceiveHandlerUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_drag_drawing_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeDragDrawingUPP"
@@ -20327,7 +20395,8 @@ extern "C" fn objc2_ffi_invoke_drag_send_data_upp(
 ) -> Int32 = "objc2_InvokeDragSendDataUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn invoke_drag_send_data_upp_status(
   the_type : FlavorType,
   drag_send_ref_con : @Objc2Runtime.Ptr,
@@ -20348,9 +20417,10 @@ pub fn invoke_drag_send_data_upp_status(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `invoke_drag_send_data_upp_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn invoke_drag_send_data_upp(
   the_type : FlavorType,
   drag_send_ref_con : @Objc2Runtime.Ptr,
@@ -20370,8 +20440,9 @@ pub fn invoke_drag_send_data_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(the_window, handler_ref_con, the_drag, user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn invoke_drag_tracking_handler_upp_status(
   message : Int32,
   the_window : @ApplicationServices.Window,
@@ -20401,8 +20472,9 @@ pub fn invoke_drag_tracking_handler_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(the_window, handler_ref_con, the_drag, user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn invoke_drag_receive_handler_upp_status(
   the_window : @ApplicationServices.Window,
   handler_ref_con : @Objc2Runtime.Ptr,
@@ -20445,7 +20517,8 @@ extern "C" fn objc2_ffi_invoke_drag_drawing_upp(
 ) -> Int32 = "objc2_InvokeDragDrawingUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn invoke_drag_drawing_upp_status(
   message : Int32,
   show_region : @ApplicationServices.RgnHandle,
@@ -20474,9 +20547,10 @@ pub fn invoke_drag_drawing_upp_status(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `invoke_drag_drawing_upp_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn invoke_drag_drawing_upp(
   message : Int32,
   show_region : @ApplicationServices.RgnHandle,
@@ -20562,15 +20636,17 @@ pub fn invoke_control_key_filter_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_window_paint_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewWindowPaintUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_window_paint_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeWindowPaintUPP"
@@ -20588,7 +20664,8 @@ extern "C" fn objc2_cfp_invoke_window_paint_upp_status(
 ) -> Int32 = "objc2_InvokeWindowPaintUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn[S : @Objc2Runtime.IsCFType] invoke_window_paint_upp_status(
   device : S,
   qd_context : @ApplicationServices.GrafPtr,
@@ -24557,15 +24634,17 @@ pub fn tsm_remove_document_property(
 pub extern "C" fn tsm_get_active_document() -> TSMDocumentID = "objc2_TSMGetActiveDocument"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_scrap_promise_keeper_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewScrapPromiseKeeperUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_scrap_promise_keeper_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeScrapPromiseKeeperUPP"
@@ -24580,7 +24659,8 @@ extern "C" fn objc2_ffi_invoke_scrap_promise_keeper_upp(
 ) -> Int32 = "objc2_InvokeScrapPromiseKeeperUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn invoke_scrap_promise_keeper_upp_status(
   scrap : Scrap,
   flavor_type : ScrapFlavorType,
@@ -24599,9 +24679,10 @@ pub fn invoke_scrap_promise_keeper_upp_status(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `invoke_scrap_promise_keeper_upp_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn invoke_scrap_promise_keeper_upp(
   scrap : Scrap,
   flavor_type : ScrapFlavorType,
@@ -24823,15 +24904,17 @@ pub fn invoke_txn_scroll_info_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_txn_action_key_mapper_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewTXNActionKeyMapperUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_txn_action_key_mapper_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeTXNActionKeyMapperUPP"
@@ -24845,7 +24928,8 @@ extern "C" fn objc2_ffi_invoke_txn_action_key_mapper_upp(
 ) -> @CoreFoundation.CFString = "objc2_InvokeTXNActionKeyMapperUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn invoke_txn_action_key_mapper_upp(
   action_key : UInt32,
   command_id : UInt32,
@@ -26220,46 +26304,53 @@ pub fn[S : @Objc2Runtime.IsCFType] invoke_edit_unicode_post_update_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_list_search_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewListSearchUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_list_click_loop_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewListClickLoopUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn new_list_def_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewListDefUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_list_search_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeListSearchUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_list_click_loop_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeListClickLoopUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn dispose_list_def_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeListDefUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(a_ptr, b_ptr, user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn invoke_list_search_upp(
   a_ptr : Bytes,
   b_ptr : Bytes,
@@ -26269,8 +26360,9 @@ pub extern "C" fn invoke_list_search_upp(
 ) -> Int32 = "objc2_InvokeListSearchUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn invoke_list_click_loop_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Bool = "objc2_InvokeListClickLoopUPP"
@@ -26289,7 +26381,8 @@ extern "C" fn objc2_ffi_invoke_list_def_upp(
 ) -> Unit = "objc2_InvokeListDefUPP"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn[S : @Objc2Runtime.IsCFType] invoke_list_def_upp(
   l_message : Int32,
   l_select : Bool,
@@ -26320,15 +26413,17 @@ pub fn[S : @Objc2Runtime.IsCFType] invoke_list_def_upp(
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.3.")
 pub extern "C" fn new_get_scrap_data_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewGetScrapDataUPP"
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.3.")
 pub extern "C" fn dispose_get_scrap_data_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeGetScrapDataUPP"
@@ -26343,7 +26438,8 @@ extern "C" fn objc2_ffi_invoke_get_scrap_data_upp(
 ) -> Int32 = "objc2_InvokeGetScrapDataUPP"
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn invoke_get_scrap_data_upp_status(
   requested_format : UInt32,
   data_h : @Objc2Runtime.Ptr,
@@ -26362,9 +26458,10 @@ pub fn invoke_get_scrap_data_upp_status(
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `invoke_get_scrap_data_upp_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn invoke_get_scrap_data_upp(
   requested_format : UInt32,
   data_h : @Objc2Runtime.Ptr,
@@ -26819,29 +26916,33 @@ pub fn imk_text_orientation_name() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_tsmte_pre_update_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewTSMTEPreUpdateUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_tsmte_post_update_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewTSMTEPostUpdateUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_tsmte_pre_update_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeTSMTEPreUpdateUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_tsmte_post_update_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeTSMTEPostUpdateUPP"
@@ -26855,7 +26956,8 @@ extern "C" fn objc2_cfp_invoke_tsmte_pre_update_upp(
 ) -> Unit = "objc2_InvokeTSMTEPreUpdateUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Objc2Runtime.IsCFType] invoke_tsmte_pre_update_upp(
   text_h : S,
   ref_con : Int64,
@@ -26879,7 +26981,8 @@ extern "C" fn objc2_cfp_invoke_tsmte_post_update_upp(
 ) -> Unit = "objc2_InvokeTSMTEPostUpdateUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Objc2Runtime.IsCFType] invoke_tsmte_post_update_upp(
   text_h : S,
   fix_len : Int64,
@@ -28267,7 +28370,8 @@ extern "C" fn objc2_cfp_as_set_source_styles(
 /// ************************************************************************
 /// Source Styles
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn[S : @Objc2Runtime.IsCFType] as_set_source_styles(
   scripting_component : @Objc2Runtime.Ptr,
   source_styles : S,
@@ -28277,8 +28381,9 @@ pub fn[S : @Objc2Runtime.IsCFType] as_set_source_styles(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 #borrow(scripting_component)
+#deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn as_get_source_styles(
   scripting_component : @Objc2Runtime.Ptr,
 ) -> CFType = "objc2_ASGetSourceStyles"
@@ -28996,22 +29101,25 @@ pub fn[S : @CoreFoundation.AsCFString] fc_font_descriptor_create_with_name(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn new_sr_call_back_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewSRCallBackUPP"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn dispose_sr_call_back_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeSRCallBackUPP"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(param, user_upp)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn invoke_sr_call_back_upp(
   param : @Objc2Runtime.Ptr,
   user_upp : @Objc2Runtime.Ptr,
@@ -29023,7 +29131,7 @@ extern "C" fn objc2_ffi_sr_open_recognition_system(
 ) -> SRRecognitionSystem = "objc2_SROpenRecognitionSystem"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 fn objc2_st_sr_open_recognition_system(
   system_id : UInt32,
 ) -> SRRecognitionSystem {
@@ -29043,9 +29151,10 @@ pub fn sr_open_recognition_system_status(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `sr_open_recognition_system_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub fn sr_open_recognition_system(
   system_id : UInt32,
 ) -> SRRecognitionSystem raise {
@@ -29058,8 +29167,9 @@ pub fn sr_open_recognition_system(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(system)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_close_recognition_system_status(
   system : SRRecognitionSystem,
 ) -> Int32 = "objc2_SRCloseRecognitionSystem"
@@ -29086,7 +29196,8 @@ extern "C" fn objc2_ffi_sr_set_property(
 ) -> Int32 = "objc2_SRSetProperty"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub fn sr_set_property_status(
   sr_object : SRSpeechObject,
   selector : UInt32,
@@ -29103,9 +29214,10 @@ pub fn sr_set_property_status(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `sr_set_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub fn sr_set_property(
   sr_object : SRSpeechObject,
   selector : UInt32,
@@ -29129,7 +29241,8 @@ extern "C" fn objc2_ffi_sr_get_property(
 ) -> Int32 = "objc2_SRGetProperty"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub fn sr_get_property_status(
   sr_object : SRSpeechObject,
   selector : UInt32,
@@ -29148,9 +29261,10 @@ pub fn sr_get_property_status(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `sr_get_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub fn sr_get_property(
   sr_object : SRSpeechObject,
   selector : UInt32,
@@ -29165,8 +29279,9 @@ pub fn sr_get_property(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(sr_object)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_release_object_status(sr_object : SRSpeechObject) -> Int32 = "objc2_SRReleaseObject"
 
 ///|
@@ -29180,7 +29295,7 @@ pub fn sr_release_object(sr_object : SRSpeechObject) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(sr_object)
 extern "C" fn objc2_st_sr_get_reference(
   sr_object : SRSpeechObject,
@@ -29213,7 +29328,7 @@ extern "C" fn objc2_ffi_sr_new_recognizer(
 ) -> SRRecognizer = "objc2_SRNewRecognizer"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 fn objc2_st_sr_new_recognizer(
   system : SRRecognitionSystem,
   source_id : UInt32,
@@ -29233,9 +29348,10 @@ pub fn sr_new_recognizer_status(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `sr_new_recognizer_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub fn sr_new_recognizer(
   system : SRRecognitionSystem,
   source_id : UInt32,
@@ -29247,8 +29363,9 @@ pub fn sr_new_recognizer(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_start_listening_status(recognizer : SRRecognizer) -> Int32 = "objc2_SRStartListening"
 
 ///|
@@ -29262,8 +29379,9 @@ pub fn sr_start_listening(recognizer : SRRecognizer) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_stop_listening_status(recognizer : SRRecognizer) -> Int32 = "objc2_SRStopListening"
 
 ///|
@@ -29277,8 +29395,9 @@ pub fn sr_stop_listening(recognizer : SRRecognizer) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer, language_model)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_set_language_model_status(
   recognizer : SRRecognizer,
   language_model : SRLanguageModel,
@@ -29298,7 +29417,7 @@ pub fn sr_set_language_model(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer)
 extern "C" fn objc2_st_sr_get_language_model(
   recognizer : SRRecognizer,
@@ -29328,8 +29447,9 @@ pub fn sr_get_language_model(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_continue_recognition_status(
   recognizer : SRRecognizer,
 ) -> Int32 = "objc2_SRContinueRecognition"
@@ -29347,8 +29467,9 @@ pub fn sr_continue_recognition(recognizer : SRRecognizer) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_cancel_recognition_status(
   recognizer : SRRecognizer,
 ) -> Int32 = "objc2_SRCancelRecognition"
@@ -29364,13 +29485,15 @@ pub fn sr_cancel_recognition(recognizer : SRRecognizer) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_idle_status() -> Int32 = "objc2_SRIdle"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `sr_idle_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub fn sr_idle() -> Unit raise {
   @Objc2Runtime.require_symbol("sr_idle", b"SRIdle")
   @Objc2Runtime.check_status(
@@ -29380,7 +29503,7 @@ pub fn sr_idle() -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(system, name)
 extern "C" fn objc2_st_sr_new_language_model(
   system : SRRecognitionSystem,
@@ -29418,7 +29541,7 @@ pub fn sr_new_language_model(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(system)
 extern "C" fn objc2_st_sr_new_path(system : SRRecognitionSystem) -> SRPath = "objc2_SRNewPath"
 
@@ -29442,7 +29565,7 @@ pub fn sr_new_path(system : SRRecognitionSystem) -> SRPath raise {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(system, text)
 extern "C" fn objc2_st_sr_new_phrase(
   system : SRRecognitionSystem,
@@ -29476,7 +29599,7 @@ pub fn sr_new_phrase(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(system, text)
 extern "C" fn objc2_st_sr_new_word(
   system : SRRecognitionSystem,
@@ -29510,8 +29633,9 @@ pub fn sr_new_word(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(language_object, lobj_handle)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_put_language_object_into_handle_status(
   language_object : SRLanguageObject,
   lobj_handle : @Objc2Runtime.Ptr,
@@ -29533,8 +29657,9 @@ pub fn sr_put_language_object_into_handle(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(language_object)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_put_language_object_into_data_file_status(
   language_object : SRLanguageObject,
   f_ref_num : Int32,
@@ -29556,7 +29681,7 @@ pub fn sr_put_language_object_into_data_file(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(system, l_obj_handle)
 extern "C" fn objc2_st_sr_new_language_object_from_handle(
   system : SRRecognitionSystem,
@@ -29595,7 +29720,7 @@ pub fn sr_new_language_object_from_handle(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(system)
 extern "C" fn objc2_st_sr_new_language_object_from_data_file(
   system : SRRecognitionSystem,
@@ -29634,8 +29759,9 @@ pub fn sr_new_language_object_from_data_file(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(language_object)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_empty_language_object_status(
   language_object : SRLanguageObject,
 ) -> Int32 = "objc2_SREmptyLanguageObject"
@@ -29655,8 +29781,9 @@ pub fn sr_empty_language_object(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(language_object, text)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_change_language_object_status(
   language_object : SRLanguageObject,
   text : @Objc2Runtime.Ptr,
@@ -29680,8 +29807,9 @@ pub fn sr_change_language_object(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(base, addon)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_add_language_object_status(
   base : SRLanguageObject,
   addon : SRLanguageObject,
@@ -29701,8 +29829,9 @@ pub fn sr_add_language_object(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(base, text, ref_con)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_add_text_status(
   base : SRLanguageObject,
   text : @Objc2Runtime.Ptr,
@@ -29726,8 +29855,9 @@ pub fn sr_add_text(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(base, to_remove)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_remove_language_object_status(
   base : SRLanguageObject,
   to_remove : SRLanguageObject,
@@ -29756,7 +29886,8 @@ extern "C" fn objc2_ffi_sr_count_items(
 ) -> Int32 = "objc2_SRCountItems"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub fn sr_count_items_status(
   container : SRSpeechObject,
   count : Ref[Int64],
@@ -29768,9 +29899,10 @@ pub fn sr_count_items_status(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `sr_count_items_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub fn sr_count_items(
   container : SRSpeechObject,
   count : Ref[Int64],
@@ -29783,7 +29915,7 @@ pub fn sr_count_items(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(container)
 extern "C" fn objc2_st_sr_get_indexed_item(
   container : SRSpeechObject,
@@ -29816,8 +29948,9 @@ pub fn sr_get_indexed_item(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(container, item)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_set_indexed_item_status(
   container : SRSpeechObject,
   item : SRSpeechObject,
@@ -29839,8 +29972,9 @@ pub fn sr_set_indexed_item(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(container)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_remove_indexed_item_status(
   container : SRSpeechObject,
   index : Int64,
@@ -29860,8 +29994,9 @@ pub fn sr_remove_indexed_item(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer, disp_text)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_draw_text_status(
   recognizer : SRRecognizer,
   disp_text : @Objc2Runtime.Ptr,
@@ -29883,8 +30018,9 @@ pub fn sr_draw_text(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer, disp_text)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_draw_recognized_text_status(
   recognizer : SRRecognizer,
   disp_text : @Objc2Runtime.Ptr,
@@ -29908,8 +30044,9 @@ pub fn sr_draw_recognized_text(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer, speak_text)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_speak_text_status(
   recognizer : SRRecognizer,
   speak_text : @Objc2Runtime.Ptr,
@@ -29931,8 +30068,9 @@ pub fn sr_speak_text(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer, text)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_speak_and_draw_text_status(
   recognizer : SRRecognizer,
   text : @Objc2Runtime.Ptr,
@@ -29954,8 +30092,9 @@ pub fn sr_speak_and_draw_text(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_stop_speech_status(recognizer : SRRecognizer) -> Int32 = "objc2_SRStopSpeech"
 
 ///|
@@ -29969,13 +30108,15 @@ pub fn sr_stop_speech(recognizer : SRRecognizer) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_speech_busy(recognizer : SRRecognizer) -> Bool = "objc2_SRSpeechBusy"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_process_begin_status(
   recognizer : SRRecognizer,
   failed : Bool,
@@ -29992,8 +30133,9 @@ pub fn sr_process_begin(recognizer : SRRecognizer, failed : Bool) -> Unit raise 
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Please use NSSpeechRecognizer class instead.
 #borrow(recognizer)
+#deprecated("Apple SDK: macOS 10.13. Please use NSSpeechRecognizer class instead.")
 pub extern "C" fn sr_process_end_status(
   recognizer : SRRecognizer,
   failed : Bool,
@@ -30022,7 +30164,7 @@ extern "C" fn objc2_ffi_kc_add_apple_share_password(
 ) -> @CoreServices.KCItem = "objc2_KCAddAppleSharePassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 fn objc2_st_kc_add_apple_share_password(
   server_signature : @Objc2Runtime.Ptr,
   server_address : Bytes,
@@ -30065,9 +30207,10 @@ pub fn kc_add_apple_share_password_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_add_apple_share_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kc_add_apple_share_password(
   server_signature : @Objc2Runtime.Ptr,
   server_address : Bytes,
@@ -30102,7 +30245,7 @@ extern "C" fn objc2_ffi_kc_add_internet_password(
 ) -> @CoreServices.KCItem = "objc2_KCAddInternetPassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 fn objc2_st_kc_add_internet_password(
   server_name : Bytes,
   security_domain : Bytes,
@@ -30148,9 +30291,10 @@ pub fn kc_add_internet_password_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_add_internet_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kc_add_internet_password(
   server_name : Bytes,
   security_domain : Bytes,
@@ -30187,7 +30331,7 @@ extern "C" fn objc2_ffi_kc_add_internet_password_with_path(
 ) -> @CoreServices.KCItem = "objc2_KCAddInternetPasswordWithPath"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 fn objc2_st_kc_add_internet_password_with_path(
   server_name : Bytes,
   security_domain : Bytes,
@@ -30236,9 +30380,10 @@ pub fn kc_add_internet_password_with_path_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_add_internet_password_with_path_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kc_add_internet_password_with_path(
   server_name : Bytes,
   security_domain : Bytes,
@@ -30271,7 +30416,7 @@ extern "C" fn objc2_ffi_kc_add_generic_password(
 ) -> @CoreServices.KCItem = "objc2_KCAddGenericPassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 fn objc2_st_kc_add_generic_password(
   service_name : Bytes,
   account_name : Bytes,
@@ -30304,9 +30449,10 @@ pub fn kc_add_generic_password_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_add_generic_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kc_add_generic_password(
   service_name : Bytes,
   account_name : Bytes,
@@ -30324,8 +30470,9 @@ pub fn kc_add_generic_password(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 #borrow(item)
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn kc_add_item_status(item : @CoreServices.KCItem) -> Int32 = "objc2_KCAddItem"
 
 ///|
@@ -30339,8 +30486,9 @@ pub fn kc_add_item(item : @CoreServices.KCItem) -> Unit raise {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 #borrow(keychain, password)
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn kc_unlock_status(
   keychain : @CoreServices.KCRef,
   password : Bytes,
@@ -30366,7 +30514,7 @@ extern "C" fn objc2_ffi_kc_create_keychain(
 ) -> @CoreServices.KCRef = "objc2_KCCreateKeychain"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 fn objc2_st_kc_create_keychain(
   password : Bytes,
 ) -> @Objc2Runtime.CFRetained[@CoreServices.KCRef]? {
@@ -30384,9 +30532,10 @@ pub fn kc_create_keychain_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_create_keychain_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kc_create_keychain(
   password : Bytes,
 ) -> @Objc2Runtime.CFRetained[@CoreServices.KCRef]? raise {
@@ -30397,8 +30546,9 @@ pub fn kc_create_keychain(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 #borrow(keychain)
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn kc_change_settings_status(
   keychain : @CoreServices.KCRef,
 ) -> Int32 = "objc2_KCChangeSettings"
@@ -30421,7 +30571,8 @@ extern "C" fn objc2_ffi_kcunlock(
 ) -> Int32 = "objc2_kcunlock"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kcunlock_status(
   keychain : @CoreServices.KCRef,
   password : String,
@@ -30431,9 +30582,10 @@ pub fn kcunlock_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kcunlock_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kcunlock(
   keychain : @CoreServices.KCRef,
   password : String,
@@ -30452,7 +30604,7 @@ extern "C" fn objc2_ffi_kccreatekeychain(
 ) -> @CoreServices.KCRef = "objc2_kccreatekeychain"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 fn objc2_st_kccreatekeychain(password : String) -> @CoreServices.KCRef {
   objc2_ffi_kccreatekeychain(@Objc2Runtime.cstring(password))
 }
@@ -30468,9 +30620,10 @@ pub fn kccreatekeychain_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kccreatekeychain_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kccreatekeychain(password : String) -> @CoreServices.KCRef raise {
   @Objc2Runtime.require_symbol("kccreatekeychain", b"kccreatekeychain")
   let (objc2_s, objc2_v) = kccreatekeychain_status(password)
@@ -30491,7 +30644,7 @@ extern "C" fn objc2_ffi_kcaddapplesharepassword(
 ) -> @CoreServices.KCItem = "objc2_kcaddapplesharepassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 fn objc2_st_kcaddapplesharepassword(
   server_signature : @Objc2Runtime.Ptr,
   server_address : String,
@@ -30534,9 +30687,10 @@ pub fn kcaddapplesharepassword_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kcaddapplesharepassword_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kcaddapplesharepassword(
   server_signature : @Objc2Runtime.Ptr,
   server_address : String,
@@ -30571,7 +30725,7 @@ extern "C" fn objc2_ffi_kcaddinternetpassword(
 ) -> @CoreServices.KCItem = "objc2_kcaddinternetpassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 fn objc2_st_kcaddinternetpassword(
   server_name : String,
   security_domain : String,
@@ -30617,9 +30771,10 @@ pub fn kcaddinternetpassword_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kcaddinternetpassword_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kcaddinternetpassword(
   server_name : String,
   security_domain : String,
@@ -30656,7 +30811,7 @@ extern "C" fn objc2_ffi_kcaddinternetpasswordwithpath(
 ) -> @CoreServices.KCItem = "objc2_kcaddinternetpasswordwithpath"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 fn objc2_st_kcaddinternetpasswordwithpath(
   server_name : String,
   security_domain : String,
@@ -30705,9 +30860,10 @@ pub fn kcaddinternetpasswordwithpath_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kcaddinternetpasswordwithpath_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kcaddinternetpasswordwithpath(
   server_name : String,
   security_domain : String,
@@ -30740,7 +30896,7 @@ extern "C" fn objc2_ffi_kcaddgenericpassword(
 ) -> @CoreServices.KCItem = "objc2_kcaddgenericpassword"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 fn objc2_st_kcaddgenericpassword(
   service_name : String,
   account_name : Bytes,
@@ -30773,9 +30929,10 @@ pub fn kcaddgenericpassword_status(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kcaddgenericpassword_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn kcaddgenericpassword(
   service_name : String,
   account_name : Bytes,
@@ -30791,27 +30948,31 @@ pub fn kcaddgenericpassword(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_url_notify_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewURLNotifyUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_routine)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn new_url_system_event_upp(
   user_routine : @Objc2Runtime.Ptr,
 ) -> @Objc2Runtime.Ptr = "objc2_NewURLSystemEventUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_url_notify_upp(user_upp : @Objc2Runtime.Ptr) -> Unit = "objc2_DisposeURLNotifyUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(user_upp)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn dispose_url_system_event_upp(
   user_upp : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_DisposeURLSystemEventUPP"
@@ -30826,7 +30987,8 @@ extern "C" fn objc2_ffi_invoke_url_notify_upp(
 ) -> Int32 = "objc2_InvokeURLNotifyUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn invoke_url_notify_upp_status(
   user_context : @Objc2Runtime.Ptr,
   event : UInt32,
@@ -30845,9 +31007,10 @@ pub fn invoke_url_notify_upp_status(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `invoke_url_notify_upp_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn invoke_url_notify_upp(
   user_context : @Objc2Runtime.Ptr,
   event : UInt32,
@@ -30869,7 +31032,8 @@ extern "C" fn objc2_ffi_invoke_url_system_event_upp(
 ) -> Int32 = "objc2_InvokeURLSystemEventUPP"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn invoke_url_system_event_upp_status(
   user_context : @Objc2Runtime.Ptr,
   user_upp : @Objc2Runtime.Ptr,
@@ -30892,9 +31056,10 @@ pub fn invoke_url_system_event_upp_status(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `invoke_url_system_event_upp_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn invoke_url_system_event_upp(
   user_context : @Objc2Runtime.Ptr,
   user_upp : @Objc2Runtime.Ptr,
@@ -30921,7 +31086,7 @@ pub fn invoke_url_system_event_upp(
 ///
 /// This Carbon function is deprecated in OS X 10.9 and later; use SFChooseIdentityPanel (in the SecurityInterface framework) instead.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 #borrow(display_info, identities)
 extern "C" fn objc2_st_sec_choose_identity(
   display_info : @CoreFoundation.CFString,
@@ -30979,7 +31144,8 @@ extern "C" fn objc2_cfp_sec_choose_identity_as_sheet_status(
 ///
 /// This Carbon function is deprecated in OS X 10.9 and later; use SFChooseIdentityPanel (in the SecurityInterface framework) instead.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFArray] sec_choose_identity_as_sheet_status(
   parent_window : @ApplicationServices.Window,
   in_target : EventTarget,
@@ -31032,7 +31198,8 @@ extern "C" fn objc2_cfp_sec_display_certificate_status(
 ///
 /// This Carbon function is deprecated in OS X 10.9 and later; use SFCertificatePanel (in the SecurityInterface framework) instead.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @CoreFoundation.AsCFArray] sec_display_certificate_status(
   certificate : @Security.SecCertificate,
   keychain_list : S,
@@ -31075,7 +31242,8 @@ extern "C" fn objc2_cfp_sec_display_certificate_group_status(
 ///
 /// This Carbon function is deprecated in OS X 10.9 and later; use SFCertificatePanel (in the SecurityInterface framework) instead.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @CoreFoundation.AsCFArray] sec_display_certificate_group_status(
   certificates : @Objc2Runtime.Ptr,
   keychain_list : S,
@@ -31120,7 +31288,8 @@ extern "C" fn objc2_cfp_sec_edit_trust_status(
 ///
 /// This Carbon function is deprecated in OS X 10.9 and later; use SFCertificateTrustPanel (in the SecurityInterface framework) instead.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @CoreFoundation.AsCFString] sec_edit_trust_status(
   display_info : S,
   trust : @Security.SecTrust,
@@ -31165,7 +31334,8 @@ extern "C" fn objc2_cfp_sec_edit_trust_as_sheet_status(
 ///
 /// This Carbon function is deprecated in OS X 10.9 and later; use SFCertificateTrustPanel (in the SecurityInterface framework) instead.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @CoreFoundation.AsCFString] sec_edit_trust_as_sheet_status(
   parent_window : @ApplicationServices.Window,
   in_target : EventTarget,
@@ -31231,13 +31401,15 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ah_searc
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn ah_goto_main_toc_status(toctype : Int32) -> Int32 = "objc2_AHGotoMainTOC"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `ah_goto_main_toc_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn ah_goto_main_toc(toctype : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("ah_goto_main_toc", b"AHGotoMainTOC")
   @Objc2Runtime.check_status(
@@ -31324,8 +31496,9 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ah_looku
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 #borrow(app_bundle_ref)
+#deprecated("Apple SDK: macOS 10.4.")
 pub extern "C" fn ah_register_help_book_status(
   app_bundle_ref : @Objc2Runtime.Ptr,
 ) -> Int32 = "objc2_AHRegisterHelpBook"

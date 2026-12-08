@@ -7740,9 +7740,10 @@ pub fn SKNode::set_constraints(
 /// Attributes can be used with custom SKShaders.
 /// DEPRECATED: Attributes are only available for node classes supporting SKShader (see SKSpriteNode etc.).
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/sknode/attributevalues
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn SKNode::attribute_values(
   self : SKNode,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, SKAttributeValue] {
@@ -7764,9 +7765,10 @@ pub fn SKNode::attribute_values(
 /// Attributes can be used with custom SKShaders.
 /// DEPRECATED: Attributes are only available for node classes supporting SKShader (see SKSpriteNode etc.).
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/sknode/attributevalues
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn SKNode::set_attribute_values(
   self : SKNode,
   value : @Foundation.NSDictionaryOf[@Foundation.NSString, SKAttributeValue],
@@ -7780,9 +7782,10 @@ pub fn SKNode::set_attribute_values(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/sknode/value(forattributenamed:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] SKNode::value_for_attribute_named(
   self : SKNode,
   key : S,
@@ -7801,9 +7804,10 @@ pub fn[S : @Foundation.ToNSString] SKNode::value_for_attribute_named(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/sknode/setvalue(_:forattribute:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] SKNode::set_value(
   self : SKNode,
   value : SKAttributeValue,
@@ -18820,6 +18824,8 @@ pub fn SKEmitterNode::set_particle_render_order(
 ///|
 /// The random variance about the starting z-position for each particle. Defaults to 0.0.
 ///
+/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skemitternode/particlezpositionrange
 pub fn SKEmitterNode::particle_z_position_range(self : SKEmitterNode) -> Double {
   @Objc2Runtime.msg_send_f64(
@@ -18830,6 +18836,8 @@ pub fn SKEmitterNode::particle_z_position_range(self : SKEmitterNode) -> Double 
 
 ///|
 /// The random variance about the starting z-position for each particle. Defaults to 0.0.
+///
+/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/skemitternode/particlezpositionrange
 pub fn SKEmitterNode::set_particle_z_position_range(
@@ -18846,6 +18854,8 @@ pub fn SKEmitterNode::set_particle_z_position_range(
 ///|
 /// The rate at which to modify the z-position for each particle. Defaults to 0.0.
 ///
+/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skemitternode/particlezpositionspeed
 pub fn SKEmitterNode::particle_z_position_speed(self : SKEmitterNode) -> Double {
   @Objc2Runtime.msg_send_f64(
@@ -18856,6 +18866,8 @@ pub fn SKEmitterNode::particle_z_position_speed(self : SKEmitterNode) -> Double 
 
 ///|
 /// The rate at which to modify the z-position for each particle. Defaults to 0.0.
+///
+/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/skemitternode/particlezpositionspeed
 pub fn SKEmitterNode::set_particle_z_position_speed(
@@ -22624,9 +22636,10 @@ pub fn SKVideoNode::video_node_with_av_player(
 ///|
 /// Create a video node from a file.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/skvideonode/videonodewithvideofilenamed:
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] SKVideoNode::video_node_with_video_file_named(
   video_file : S,
 ) -> SKVideoNode {
@@ -22666,9 +22679,10 @@ pub fn[S : @Foundation.ToNSString] SKVideoNode::video_node_with_file_named(
 ///|
 /// Create a video node from a URL.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/skvideonode/videonodewithvideourl:
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0.")
 pub fn SKVideoNode::video_node_with_video_url(
   video_url : @Foundation.NSURL,
 ) -> SKVideoNode {
@@ -22729,6 +22743,8 @@ pub fn SKVideoNode::init_with_av_player(
 ///|
 /// Initialize a video node from a file.
 ///
+/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skvideonode/init(videofilenamed:)
 pub fn[S : @Foundation.ToNSString] SKVideoNode::init_with_video_file_named(
   self : SKVideoNode,
@@ -22769,6 +22785,8 @@ pub fn[S : @Foundation.ToNSString] SKVideoNode::init_with_file_named(
 }
 
 ///|
+/// Deprecated on macOS 10.10, iOS 8.0, watchOS 2.0, visionOS 1.0; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skvideonode/init(videourl:)
 pub fn SKVideoNode::init_with_video_url(
   self : SKVideoNode,
@@ -28171,9 +28189,10 @@ pub fn SKView::set_delegate(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/skview/frameinterval
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn SKView::frame_interval(self : SKView) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -28182,9 +28201,10 @@ pub fn SKView::frame_interval(self : SKView) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/skview/frameinterval
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn SKView::set_frame_interval(self : SKView, value : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -28194,9 +28214,10 @@ pub fn SKView::set_frame_interval(self : SKView, value : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/skview/preferredframerate
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn SKView::preferred_frame_rate(self : SKView) -> Double {
   @Objc2Runtime.msg_send_f32(
     self.as_object(),
@@ -28205,9 +28226,10 @@ pub fn SKView::preferred_frame_rate(self : SKView) -> Double {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/spritekit/skview/preferredframerate
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn SKView::set_preferred_frame_rate(self : SKView, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f32(
     self.as_object(),
@@ -31514,7 +31536,10 @@ pub fn[S : @Foundation.ToNSString] SKUniform::init_with_name_matrix_float4x4(
 extern "C" fn skuniform_floatVector2Value_pack(obj : Object) -> Double = "objc2_SKUniform_floatVector2Value_pack"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatvector2value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::float_vector2_value(self : SKUniform) -> (Double, Double) {
   let objc2_v0 = skuniform_floatVector2Value_pack(self.as_object())
   (objc2_v0, @Objc2Runtime.lane_f64(1))
@@ -31529,7 +31554,10 @@ extern "C" fn skuniform_setFloatVector2Value_(
 ) -> Unit = "objc2_SKUniform_setFloatVector2Value_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatvector2value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::set_float_vector2_value(
   self : SKUniform,
   value : (Double, Double),
@@ -31542,7 +31570,10 @@ pub fn SKUniform::set_float_vector2_value(
 extern "C" fn skuniform_floatVector3Value_pack(obj : Object) -> Double = "objc2_SKUniform_floatVector3Value_pack"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatvector3value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::float_vector3_value(
   self : SKUniform,
 ) -> (Double, Double, Double) {
@@ -31560,7 +31591,10 @@ extern "C" fn skuniform_setFloatVector3Value_(
 ) -> Unit = "objc2_SKUniform_setFloatVector3Value_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatvector3value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::set_float_vector3_value(
   self : SKUniform,
   value : (Double, Double, Double),
@@ -31573,7 +31607,10 @@ pub fn SKUniform::set_float_vector3_value(
 extern "C" fn skuniform_floatVector4Value_pack(obj : Object) -> Double = "objc2_SKUniform_floatVector4Value_pack"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatvector4value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::float_vector4_value(
   self : SKUniform,
 ) -> (Double, Double, Double, Double) {
@@ -31597,7 +31634,10 @@ extern "C" fn skuniform_setFloatVector4Value_(
 ) -> Unit = "objc2_SKUniform_setFloatVector4Value_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatvector4value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::set_float_vector4_value(
   self : SKUniform,
   value : (Double, Double, Double, Double),
@@ -31616,7 +31656,10 @@ pub fn SKUniform::set_float_vector4_value(
 extern "C" fn skuniform_floatMatrix2Value_pack(obj : Object) -> Double = "objc2_SKUniform_floatMatrix2Value_pack"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatmatrix2value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::float_matrix2_value(
   self : SKUniform,
 ) -> (Double, Double, Double, Double) {
@@ -31640,7 +31683,10 @@ extern "C" fn skuniform_setFloatMatrix2Value_(
 ) -> Unit = "objc2_SKUniform_setFloatMatrix2Value_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatmatrix2value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::set_float_matrix2_value(
   self : SKUniform,
   value : (Double, Double, Double, Double),
@@ -31659,7 +31705,10 @@ pub fn SKUniform::set_float_matrix2_value(
 extern "C" fn skuniform_floatMatrix3Value_pack(obj : Object) -> Double = "objc2_SKUniform_floatMatrix3Value_pack"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatmatrix3value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::float_matrix3_value(
   self : SKUniform,
 ) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) {
@@ -31693,7 +31742,10 @@ extern "C" fn skuniform_setFloatMatrix3Value_(
 ) -> Unit = "objc2_SKUniform_setFloatMatrix3Value_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatmatrix3value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::set_float_matrix3_value(
   self : SKUniform,
   value : (
@@ -31727,7 +31779,10 @@ pub fn SKUniform::set_float_matrix3_value(
 extern "C" fn skuniform_floatMatrix4Value_pack(obj : Object) -> Double = "objc2_SKUniform_floatMatrix4Value_pack"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatmatrix4value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::float_matrix4_value(
   self : SKUniform,
 ) -> (
@@ -31792,7 +31847,10 @@ extern "C" fn skuniform_setFloatMatrix4Value_(
 ) -> Unit = "objc2_SKUniform_setFloatMatrix4Value_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/floatmatrix4value
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn SKUniform::set_float_matrix4_value(
   self : SKUniform,
   value : (
@@ -31844,7 +31902,10 @@ extern "C" fn skuniform_uniformWithName_floatVector2_(
 ) -> NullableObject = "objc2_SKUniform_uniformWithName_floatVector2_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/uniformwithname:floatvector2:
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::uniform_with_name_float_vector2(
   name : S,
   value : (Double, Double),
@@ -31872,7 +31933,10 @@ extern "C" fn skuniform_uniformWithName_floatVector3_(
 ) -> NullableObject = "objc2_SKUniform_uniformWithName_floatVector3_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/uniformwithname:floatvector3:
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::uniform_with_name_float_vector3(
   name : S,
   value : (Double, Double, Double),
@@ -31902,7 +31966,10 @@ extern "C" fn skuniform_uniformWithName_floatVector4_(
 ) -> NullableObject = "objc2_SKUniform_uniformWithName_floatVector4_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/uniformwithname:floatvector4:
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::uniform_with_name_float_vector4(
   name : S,
   value : (Double, Double, Double, Double),
@@ -31933,7 +32000,10 @@ extern "C" fn skuniform_uniformWithName_floatMatrix2_(
 ) -> NullableObject = "objc2_SKUniform_uniformWithName_floatMatrix2_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/uniformwithname:floatmatrix2:
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::uniform_with_name_float_matrix2(
   name : S,
   value : (Double, Double, Double, Double),
@@ -31969,7 +32039,10 @@ extern "C" fn skuniform_uniformWithName_floatMatrix3_(
 ) -> NullableObject = "objc2_SKUniform_uniformWithName_floatMatrix3_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/uniformwithname:floatmatrix3:
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::uniform_with_name_float_matrix3(
   name : S,
   value : (
@@ -32027,7 +32100,10 @@ extern "C" fn skuniform_uniformWithName_floatMatrix4_(
 ) -> NullableObject = "objc2_SKUniform_uniformWithName_floatMatrix4_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/uniformwithname:floatmatrix4:
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::uniform_with_name_float_matrix4(
   name : S,
   value : (
@@ -32086,7 +32162,10 @@ extern "C" fn skuniform_initWithName_floatVector2_(
 ) -> NullableObject = "objc2_SKUniform_initWithName_floatVector2_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/init(name:float:)-9g5vj
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::init_with_name_float_vector2(
   self : SKUniform,
   name : S,
@@ -32117,7 +32196,10 @@ extern "C" fn skuniform_initWithName_floatVector3_(
 ) -> NullableObject = "objc2_SKUniform_initWithName_floatVector3_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/init(name:float:)-9g6a7
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::init_with_name_float_vector3(
   self : SKUniform,
   name : S,
@@ -32150,7 +32232,10 @@ extern "C" fn skuniform_initWithName_floatVector4_(
 ) -> NullableObject = "objc2_SKUniform_initWithName_floatVector4_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/init(name:float:)-9g7j7
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::init_with_name_float_vector4(
   self : SKUniform,
   name : S,
@@ -32184,7 +32269,10 @@ extern "C" fn skuniform_initWithName_floatMatrix2_(
 ) -> NullableObject = "objc2_SKUniform_initWithName_floatMatrix2_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/init(name:float:)-6110m
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::init_with_name_float_matrix2(
   self : SKUniform,
   name : S,
@@ -32223,7 +32311,10 @@ extern "C" fn skuniform_initWithName_floatMatrix3_(
 ) -> NullableObject = "objc2_SKUniform_initWithName_floatMatrix3_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/init(name:float:)-611hs
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::init_with_name_float_matrix3(
   self : SKUniform,
   name : S,
@@ -32284,7 +32375,10 @@ extern "C" fn skuniform_initWithName_floatMatrix4_(
 ) -> NullableObject = "objc2_SKUniform_initWithName_floatMatrix4_"
 
 ///|
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0.
+///
 /// Docs: https://developer.apple.com/documentation/spritekit/skuniform/init(name:float:)-60zbm
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::init_with_name_float_matrix4(
   self : SKUniform,
   name : S,
@@ -32817,6 +32911,7 @@ pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_matrix_float4x4(
 
 ///|
 /// `SKUniform::alloc()` then `SKUniform::init_with_name_float_vector2`.
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_float_vector2(
   name : S,
   value : (Double, Double),
@@ -32829,6 +32924,7 @@ pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_float_vector2(
 
 ///|
 /// `SKUniform::alloc()` then `SKUniform::init_with_name_float_vector3`.
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_float_vector3(
   name : S,
   value : (Double, Double, Double),
@@ -32841,6 +32937,7 @@ pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_float_vector3(
 
 ///|
 /// `SKUniform::alloc()` then `SKUniform::init_with_name_float_vector4`.
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_float_vector4(
   name : S,
   value : (Double, Double, Double, Double),
@@ -32853,6 +32950,7 @@ pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_float_vector4(
 
 ///|
 /// `SKUniform::alloc()` then `SKUniform::init_with_name_float_matrix2`.
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_float_matrix2(
   name : S,
   value : (Double, Double, Double, Double),
@@ -32865,6 +32963,7 @@ pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_float_matrix2(
 
 ///|
 /// `SKUniform::alloc()` then `SKUniform::init_with_name_float_matrix3`.
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_float_matrix3(
   name : S,
   value : (
@@ -32887,6 +32986,7 @@ pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_float_matrix3(
 
 ///|
 /// `SKUniform::alloc()` then `SKUniform::init_with_name_float_matrix4`.
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0.")
 pub fn[S : @Foundation.ToNSString] SKUniform::new_with_name_float_matrix4(
   name : S,
   value : (

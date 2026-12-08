@@ -6553,7 +6553,7 @@ pub fn PHPhotoLibrary::cloud_identifier_mappings_for_local_identifiers(
 ///|
 /// DEPRECATED: These two methods can be very expensive so they should be used sparingly for batch lookup of all needed identifiers. Clients should work in terms of local identifiers and call these methods only once after loading from and before saving to persistent storage.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated on macOS 12.0; still current on the other platforms. Use localIdentifierMappingsForCloudIdentifiers: instead.
 pub fn PHPhotoLibrary::local_identifiers_for_cloud_identifiers(
   self : PHPhotoLibrary,
   cloud_identifiers : @Foundation.NSArrayOf[PHCloudIdentifier],
@@ -6576,7 +6576,7 @@ pub fn PHPhotoLibrary::local_identifiers_for_cloud_identifiers(
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated on macOS 12.0; still current on the other platforms. Use cloudIdentifierMappingsForLocalIdentifiers: instead.
 pub fn PHPhotoLibrary::cloud_identifiers_for_local_identifiers(
   self : PHPhotoLibrary,
   local_identifiers : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -6610,6 +6610,9 @@ pub fn PHPhotoLibrary::cloud_identifiers_for_local_identifiers(
 ///     - error: if either enabling or disabling was unsuccessful, `false` is returned and an error is set on the `error` parameter.
 ///
 /// Since: iOS 26.1 (floor iOS 17.0); older systems raise CocoaError (is_unavailable()).
+///
+/// Deprecated (SDK): iOS 27.0. Use -enableUploadJobExtensionWithOptions:error: and -disableUploadJobExtensionWithError: instead.
+#deprecated("Apple SDK: iOS 27.0. Use -enableUploadJobExtensionWithOptions:error: and -disableUploadJobExtensionWithError: instead.")
 pub fn PHPhotoLibrary::set_upload_job_extension_enabled(
   self : PHPhotoLibrary,
   enable : Bool,
@@ -8454,7 +8457,7 @@ pub fn PHAsset::rating(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms. No longer supported.
 pub fn PHAsset::is_sync_failure_hidden(self : PHAsset) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -8820,7 +8823,8 @@ pub fn PHAsset::cancel_content_editing_input_request(
 }
 
 ///|
-/// Deprecated: iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, tvOS 11.0, visionOS 1.0. Will be removed in a future release.
+#deprecated("Apple SDK: iOS 11.0, tvOS 11.0, visionOS 1.0. Will be removed in a future release.")
 pub fn PHAsset::fetch_assets_with_al_asset_urls(
   asset_urls : @Foundation.NSArrayOf[@Foundation.NSURL],
   options? : PHFetchOptions,
@@ -9848,7 +9852,8 @@ pub fn PHCollectionList::transient_collection_list_with_collections_fetch_result
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0, visionOS 1.0. Will be removed in a future release.
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0, visionOS 1.0. Will be removed in a future release.")
 pub fn PHCollectionList::fetch_moment_lists_with_subtype_containing_moment(
   moment_list_subtype : PHCollectionListSubtype,
   moment : PHAssetCollection,
@@ -9877,7 +9882,8 @@ pub fn PHCollectionList::fetch_moment_lists_with_subtype_containing_moment(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0, visionOS 1.0. Will be removed in a future release.
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0, visionOS 1.0. Will be removed in a future release.")
 pub fn PHCollectionList::fetch_moment_lists_with_subtype(
   moment_list_subtype : PHCollectionListSubtype,
   options? : PHFetchOptions,
@@ -10470,7 +10476,8 @@ pub fn PHAssetCollection::fetch_asset_collections_containing_asset(
 }
 
 ///|
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Will be removed in a future release.
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Will be removed in a future release.")
 pub fn PHAssetCollection::fetch_asset_collections_with_al_asset_group_urls(
   asset_group_urls : @Foundation.NSArrayOf[@Foundation.NSURL],
   options? : PHFetchOptions,
@@ -10549,7 +10556,8 @@ pub fn PHAssetCollection::transient_asset_collection_with_asset_fetch_result(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0, visionOS 1.0. Will be removed in a future release.
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0, visionOS 1.0. Will be removed in a future release.")
 pub fn PHAssetCollection::fetch_moments_in_moment_list(
   moment_list : PHCollectionList,
   options? : PHFetchOptions,
@@ -10574,7 +10582,8 @@ pub fn PHAssetCollection::fetch_moments_in_moment_list(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0, visionOS 1.0. Will be removed in a future release.
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0, visionOS 1.0. Will be removed in a future release.")
 pub fn PHAssetCollection::fetch_moments_with_options(
   options : PHFetchOptions?,
 ) -> PHFetchResult {
@@ -19051,6 +19060,8 @@ pub fn PHAssetResourceUploadJob::class_for_keyed_unarchiver() -> Class raise @Ob
 ///   - resource: the asset resource to be uploaded.
 ///
 /// Since: macOS 27.0, iOS 26.1, tvOS 26.1, Mac Catalyst 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
+///
+/// Deprecated on iOS 26.4, tvOS 26.4; still current on the other platforms.
 pub fn PHAssetResourceUploadJobChangeRequest::create_job_with_destination(
   destination : @Foundation.NSURLRequest,
   resource~ : PHAssetResource,
@@ -23847,6 +23858,8 @@ pub fn PHImageManager::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. This property is unused and will be removed in a future release.
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. This property is unused and will be removed in a future release.")
 pub fn PHCachingImageManager::allows_caching_high_quality_images(
   self : PHCachingImageManager,
 ) -> Bool {
@@ -23857,6 +23870,8 @@ pub fn PHCachingImageManager::allows_caching_high_quality_images(
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. This property is unused and will be removed in a future release.
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, tvOS 26.0, visionOS 26.0. This property is unused and will be removed in a future release.")
 pub fn PHCachingImageManager::set_allows_caching_high_quality_images(
   self : PHCachingImageManager,
   value : Bool,
@@ -25226,6 +25241,8 @@ pub fn PHAssetResource::asset_local_identifier(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use filename instead.
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use filename instead.")
 pub fn PHAssetResource::original_filename(self : PHAssetResource) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -26335,6 +26352,7 @@ pub fn PHContentEditingInput::live_photo(
 }
 
 ///|
+/// Deprecated on iOS 9.0, visionOS 1.0; still current on the other platforms.
 pub fn PHContentEditingInput::av_asset(
   self : PHContentEditingInput,
 ) -> @AVFoundation.AVAsset? {
@@ -27388,7 +27406,7 @@ pub fn PHProjectChangeRequest::set_project_extension_data(
 /// Sets the key asset representing the project.
 /// Deprecated in macOS 10.14, please use -[PHProjectChangeRequest setProjectPreviewImage:] to provide a rendered preview instead.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated on macOS 10.14; still current on the other platforms.
 pub fn PHProjectChangeRequest::set_key_asset(
   self : PHProjectChangeRequest,
   key_asset : PHAsset?,
@@ -27800,7 +27818,7 @@ pub fn PHProjectChangeRequest::new_with_project(
 ///|
 /// DEPRECATED: If there is a failure to determine the global identifier for a local identifier, the notFoundIdentifier is provided in that array slot.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated on macOS 12.0; still current on the other platforms. Check for PHPhotosErrorIdentifierNotFound in PHCloudIdentifierMapping.error.
 pub fn PHCloudIdentifier::not_found_identifier() -> PHCloudIdentifier {
   PHCloudIdentifier::from_object(
     @Objc2Runtime.nonnull_result(
@@ -27858,6 +27876,8 @@ pub fn PHCloudIdentifier::archival_string_value(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use initWithArchivalStringValue: instead.
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use initWithArchivalStringValue: instead.")
 pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::init_with_string_value(
   self : PHCloudIdentifier,
   string_value : S,
@@ -27877,6 +27897,8 @@ pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::init_with_string_value(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0.
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0.")
 pub fn PHCloudIdentifier::string_value(self : PHCloudIdentifier) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -28252,6 +28274,7 @@ pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::new_with_archival_string_v
 
 ///|
 /// `PHCloudIdentifier::alloc()` then `PHCloudIdentifier::init_with_string_value`.
+#deprecated("Apple SDK: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0. Use initWithArchivalStringValue: instead.")
 pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::new_with_string_value(
   string_value : S,
 ) -> PHCloudIdentifier {

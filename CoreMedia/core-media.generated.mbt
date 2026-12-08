@@ -17438,8 +17438,11 @@ pub extern "C" fn cm_buffer_queue_dequeue_if_data_ready_and_retain(
 ///
 /// Returns: The buffer.  Will be NULL if the queue is empty.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.
+///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmbufferqueuegethead(_:)
 #borrow(queue)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0.")
 pub extern "C" fn cm_buffer_queue_get_head(queue : CMBufferQueue) -> CMBuffer = "CMBufferQueueGetHead"
 
 ///|
@@ -18958,10 +18961,11 @@ pub fn cm_timebase_copy_ultimate_source_clock(
 ///   Returns NULL if the timebase actually has a source clock instead of a source timebase.
 ///   Please use CMTimebaseCopySourceTimebase instead.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimebasegetmastertimebase(_:)
 #borrow(timebase)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0.")
 pub extern "C" fn cm_timebase_get_master_timebase(
   timebase : CMTimebase,
 ) -> CMTimebase = "objc2_CMTimebaseGetMasterTimebase"
@@ -18972,10 +18976,11 @@ pub extern "C" fn cm_timebase_get_master_timebase(
 ///   Returns NULL if the timebase actually has a source timebase instead of a source clock.
 ///   Please use CMTimebaseCopySourceClock instead.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimebasegetmasterclock(_:)
 #borrow(timebase)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0.")
 pub extern "C" fn cm_timebase_get_master_clock(
   timebase : CMTimebase,
 ) -> CMClock = "objc2_CMTimebaseGetMasterClock"
@@ -18987,10 +18992,11 @@ pub extern "C" fn cm_timebase_get_master_clock(
 ///   Example of use: time = CMSyncGetTime(CMTimebaseGetMaster(timebase));
 ///   Please use CMTimebaseCopySource instead.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimebasegetmaster(_:)
 #borrow(timebase)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0.")
 pub extern "C" fn cm_timebase_get_master(
   timebase : CMTimebase,
 ) -> CMClockOrTimebase = "objc2_CMTimebaseGetMaster"
@@ -19000,10 +19006,11 @@ pub extern "C" fn cm_timebase_get_master(
 ///
 ///   Please use CMTimebaseCopyUltimateSourceClock instead.
 ///
-/// Deprecated: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coremedia/cmtimebasegetultimatemasterclock(_:)
 #borrow(timebase)
+#deprecated("Apple SDK: macOS 10.11, iOS 9.0, tvOS 9.0, visionOS 1.0.")
 pub extern "C" fn cm_timebase_get_ultimate_master_clock(
   timebase : CMTimebase,
 ) -> CMClock = "objc2_CMTimebaseGetUltimateMasterClock"

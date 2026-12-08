@@ -667,9 +667,10 @@ pub fn CBIdentity::identity_with_unique_identifier(
 /// - Returns: The identity object, or `nil` if no identity is found with the
 /// matching criteria.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use +identityWithUniqueIdentifier:authority: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/collaboration/cbidentity/init(uuidstring:authority:)-13vns
+#deprecated("Apple SDK: macOS 10.11. Use +identityWithUniqueIdentifier:authority: instead.")
 pub fn[S : @Foundation.ToNSString] CBIdentity::identity_with_uuid_string(
   uuid : S,
   authority~ : CBIdentityAuthority,
@@ -790,9 +791,10 @@ pub fn CBIdentity::unique_identifier(self : CBIdentity) -> @Foundation.NSUUID {
 ///
 /// - Returns: The UUID string of the identity.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use the uniqueIdentifier property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/collaboration/cbidentity/uuidstring
+#deprecated("Apple SDK: macOS 10.11. Use the uniqueIdentifier property instead.")
 pub fn CBIdentity::uuid_string(self : CBIdentity) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -1918,9 +1920,10 @@ pub fn CBGroupIdentity::posix_gid(self : CBGroupIdentity) -> UInt32 {
 /// - Returns: An array of `CBIdentity` objects each representing a member of
 /// the group identity.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use the memberIdentities property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/collaboration/cbgroupidentity/members
+#deprecated("Apple SDK: macOS 10.11. Use the memberIdentities property instead.")
 pub fn CBGroupIdentity::members(self : CBGroupIdentity) -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -2506,9 +2509,10 @@ pub fn CBIdentityPicker::run_modal(self : CBIdentityPicker) -> Int64 {
 ///   - contextInfo: Contextual data passed to the delegate in the
 /// `didEndSelector` message.
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use runModalForWindow:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/collaboration/cbidentitypicker/runmodal(for:modaldelegate:didend:contextinfo:)
+#deprecated("Apple SDK: macOS 10.11. Use runModalForWindow:completionHandler: instead.")
 pub fn CBIdentityPicker::run_modal_for_window_modal_delegate(
   self : CBIdentityPicker,
   window : @AppKit.NSWindow,

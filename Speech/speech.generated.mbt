@@ -2924,7 +2924,10 @@ pub fn SFSpeechLanguageModelConfiguration::new_with_language_model_vocabulary_we
 ///|
 /// Since: tvOS 18.0 (floor tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0.
+///
 /// Docs: https://developer.apple.com/documentation/speech/sfspeechlanguagemodel/preparecustomlanguagemodel(for:clientidentifier:configuration:completion:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier(
   asset : @Foundation.NSURL,
   client_identifier : S,
@@ -2976,7 +2979,10 @@ pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_languag
 ///|
 /// Since: tvOS 18.0 (floor tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0.
+///
 /// Docs: https://developer.apple.com/documentation/speech/sfspeechlanguagemodel/preparecustomlanguagemodel(for:clientidentifier:configuration:ignorescache:completion:)
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, visionOS 26.0.")
 pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache(
   asset : @Foundation.NSURL,
   client_identifier : S,
@@ -3469,6 +3475,8 @@ pub fn SFSpeechLanguageModel::class_for_keyed_unarchiver() -> Class {
 ///|
 /// Since: tvOS 18.0 (floor tvOS 17.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0.
+///
 /// Docs: https://developer.apple.com/documentation/speech/sfspeechlanguagemodel/preparecustomlanguagemodel(for:clientidentifier:configuration:completion:)
 pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_async(
   asset : @Foundation.NSURL,
@@ -3493,6 +3501,8 @@ pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_l
 
 ///|
 /// Since: tvOS 18.0 (floor tvOS 17.0); older systems raise CocoaError (is_unavailable()).
+///
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0.
 ///
 /// Docs: https://developer.apple.com/documentation/speech/sfspeechlanguagemodel/preparecustomlanguagemodel(for:clientidentifier:configuration:ignorescache:completion:)
 pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache_async(
@@ -4109,9 +4119,10 @@ pub fn SFSpeechRecognitionRequest::set_contextual_strings(
 ///
 /// If different parts of your app have different speech recognition needs, you can use this property to identify the part of your app that is making each request. For example, if one part of your app lets users speak phone numbers and another part lets users speak street addresses, consistently identifying the part of the app that makes a recognition request may help improve the accuracy of the results.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Not used anymore.
 ///
 /// Docs: https://developer.apple.com/documentation/speech/sfspeechrecognitionrequest/interactionidentifier
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Not used anymore.")
 pub fn SFSpeechRecognitionRequest::interaction_identifier(
   self : SFSpeechRecognitionRequest,
 ) -> String? {
@@ -4127,9 +4138,10 @@ pub fn SFSpeechRecognitionRequest::interaction_identifier(
 ///
 /// If different parts of your app have different speech recognition needs, you can use this property to identify the part of your app that is making each request. For example, if one part of your app lets users speak phone numbers and another part lets users speak street addresses, consistently identifying the part of the app that makes a recognition request may help improve the accuracy of the results.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, visionOS 1.0. Not used anymore.
 ///
 /// Docs: https://developer.apple.com/documentation/speech/sfspeechrecognitionrequest/interactionidentifier
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, visionOS 1.0. Not used anymore.")
 pub fn SFSpeechRecognitionRequest::set_interaction_identifier(
   self : SFSpeechRecognitionRequest,
   value : @Foundation.NSString?,
@@ -7070,9 +7082,10 @@ pub fn SFTranscription::segments(
 ///|
 /// The number of words spoken per minute.
 ///
-/// Deprecated: macOS 11.3, iOS 14.5, tvOS 14.5, watchOS 7.5, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.3, iOS 14.5, visionOS 1.0. speakingRate is moved to SFSpeechRecognitionMetadata.
 ///
 /// Docs: https://developer.apple.com/documentation/speech/sftranscription/speakingrate
+#deprecated("Apple SDK: macOS 11.3, iOS 14.5, visionOS 1.0. speakingRate is moved to SFSpeechRecognitionMetadata.")
 pub fn SFTranscription::speaking_rate(self : SFTranscription) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -7083,9 +7096,10 @@ pub fn SFTranscription::speaking_rate(self : SFTranscription) -> Double {
 ///|
 /// The average pause duration between words, measured in seconds.
 ///
-/// Deprecated: macOS 11.3, iOS 14.5, tvOS 14.5, watchOS 7.5, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.3, iOS 14.5, visionOS 1.0. averagePauseDuration is moved to SFSpeechRecognitionMetadata.
 ///
 /// Docs: https://developer.apple.com/documentation/speech/sftranscription/averagepauseduration
+#deprecated("Apple SDK: macOS 11.3, iOS 14.5, visionOS 1.0. averagePauseDuration is moved to SFSpeechRecognitionMetadata.")
 pub fn SFTranscription::average_pause_duration(
   self : SFTranscription,
 ) -> Double {
@@ -7544,9 +7558,10 @@ pub fn SFTranscriptionSegment::alternative_substrings(
 ///|
 /// An analysis of the transcription segment's vocal properties.
 ///
-/// Deprecated: macOS 11.3, iOS 14.5, tvOS 14.5, watchOS 7.5, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.3, iOS 14.5, visionOS 1.0. voiceAnalytics is moved to SFSpeechRecognitionMetadata.
 ///
 /// Docs: https://developer.apple.com/documentation/speech/sftranscriptionsegment/voiceanalytics
+#deprecated("Apple SDK: macOS 11.3, iOS 14.5, visionOS 1.0. voiceAnalytics is moved to SFSpeechRecognitionMetadata.")
 pub fn SFTranscriptionSegment::voice_analytics(
   self : SFTranscriptionSegment,
 ) -> SFVoiceAnalytics? {

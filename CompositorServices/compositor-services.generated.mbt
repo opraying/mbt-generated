@@ -5331,7 +5331,10 @@ extern "C" fn objc2_pack_cp_view_get_tangents(view : CpView) -> Double = "objc2_
 /// projection matrix, multiply these values by the distance to the near
 /// clipping plane and combine them to create the matrix rows you need.
 ///
+/// Deprecated (SDK): visionOS 2.0. Use cp_drawable_compute_projection instead.
+///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/drawable/view/tangents
+#deprecated("Apple SDK: visionOS 2.0. Use cp_drawable_compute_projection instead.")
 pub fn cp_view_get_tangents(
   view : CpView,
 ) -> (Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
@@ -6656,8 +6659,11 @@ extern "C" fn objc2_guarded_cp_frame_predict_timing(
 /// Note: This function isn't safe to be called concurrently. Always ensure a
 /// single thread call this function at a time.
 ///
+/// Deprecated (SDK): visionOS 26.0. Use cp_frame_query_drawables instead.
+///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_frame_query_drawable
 #borrow(frame)
+#deprecated("Apple SDK: visionOS 26.0. Use cp_frame_query_drawables instead.")
 pub extern "C" fn cp_frame_query_drawable(frame : CpFrame) -> CpDrawable = "objc2_cp_frame_query_drawable"
 
 ///|
@@ -7174,7 +7180,10 @@ extern "C" fn objc2_pack_cp_frame_monocular_frustum_matrix(
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 26.0. Use cp_frame_monocular_frustum_matrix_for_drawable_target with drawable target instead.
+///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_frame_monocular_frustum_matrix
+#deprecated("Apple SDK: visionOS 26.0. Use cp_frame_monocular_frustum_matrix_for_drawable_target with drawable target instead.")
 pub fn cp_frame_monocular_frustum_matrix(
   frame : CpFrame,
   normalized_device_coordinates_convension : Int32,
@@ -7293,7 +7302,10 @@ extern "C" fn objc2_pack_cp_frame_binocular_frustum_matrix(
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 26.0. Use cp_frame_binocular_frustum_matrix_for_drawable_target with drawable target instead.
+///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_frame_binocular_frustum_matrix
+#deprecated("Apple SDK: visionOS 26.0. Use cp_frame_binocular_frustum_matrix_for_drawable_target with drawable target instead.")
 pub fn cp_frame_binocular_frustum_matrix(
   frame : CpFrame,
   convention : Int32,
@@ -8168,7 +8180,10 @@ pub fn CpView::transform(
 /// projection matrix, multiply these values by the distance to the near
 /// clipping plane and combine them to create the matrix rows you need.
 ///
+/// Deprecated (SDK): visionOS 2.0. Use cp_drawable_compute_projection instead.
+///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/drawable/view/tangents
+#deprecated("Apple SDK: visionOS 2.0. Use cp_drawable_compute_projection instead.")
 pub fn CpView::tangents(
   self : CpView,
 ) -> (Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
@@ -9417,7 +9432,10 @@ pub fn CpFrame::drawable_target_view_count(
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 26.0. Use cp_frame_monocular_frustum_matrix_for_drawable_target with drawable target instead.
+///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_frame_monocular_frustum_matrix
+#deprecated("Apple SDK: visionOS 26.0. Use cp_frame_monocular_frustum_matrix_for_drawable_target with drawable target instead.")
 pub fn CpFrame::monocular_frustum_matrix(
   self : CpFrame,
   normalized_device_coordinates_convension : Int32,
@@ -9493,7 +9511,10 @@ pub fn CpFrame::monocular_frustum_matrix(
 ///
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): visionOS 26.0. Use cp_frame_binocular_frustum_matrix_for_drawable_target with drawable target instead.
+///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_frame_binocular_frustum_matrix
+#deprecated("Apple SDK: visionOS 26.0. Use cp_frame_binocular_frustum_matrix_for_drawable_target with drawable target instead.")
 pub fn CpFrame::binocular_frustum_matrix(
   self : CpFrame,
   convention : Int32,

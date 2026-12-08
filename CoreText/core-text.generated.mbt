@@ -8294,7 +8294,7 @@ pub fn ct_font_create_with_graphics_font(
 ///
 /// Returns: This function returns a an ATSFontRef for the given font reference. Additional attributes from the font will be passed back as a font descriptor via the attributes parameter.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated on macOS 11.0; still current on the other platforms. ATS is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetplatformfont(_:_:)
 #borrow(font)
@@ -8333,7 +8333,7 @@ extern "C" fn objc2_ffi_ct_font_create_with_platform_font(
 ///
 /// Returns: This function returns a new font reference for an ATSFontRef with the specified size, matrix, and additional attributes.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated on macOS 11.0; still current on the other platforms. ATS is deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatewithplatformfont(_:_:_:_:)
 pub fn ct_font_create_with_platform_font(
@@ -8407,7 +8407,7 @@ extern "C" fn objc2_ffi_ct_font_create_with_quickdraw_instance(
 ///
 /// Returns: This function returns the best font instance matching the Quickdraw instance information.
 ///
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated on macOS 10.15; still current on the other platforms. Quickdraw font references are deprecated.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatewithquickdrawinstance(_:_:_:_:)
 pub fn ct_font_create_with_quickdraw_instance(
@@ -9527,6 +9527,8 @@ pub fn ct_font_manager_unregister_fonts_for_url(
 ///
 /// Returns: Returns true if registration of the fonts was successful.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use CTFontManagerCreateFontDescriptorsFromData or CTFontManagerRegisterFontsForURL.
+///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerregistergraphicsfont(_:_:)
 #borrow(font)
 extern "C" fn objc2_ce_ct_font_manager_register_graphics_font(
@@ -9554,6 +9556,8 @@ pub fn ct_font_manager_register_graphics_font(
 ///   Pointer to receive CFError in the case of failed unregistration.
 ///
 /// Returns: Returns true if unregistration of the font was successful.
+///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use the API corresponding to the one used to register the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerunregistergraphicsfont(_:_:)
 #borrow(font)
@@ -9593,9 +9597,10 @@ extern "C" fn objc2_ffi_ct_font_manager_register_fonts_for_urls(
 ///
 /// Returns: Returns true if registration of all font URLs was successful. Otherwise false.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerregisterfontsforurls(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
 pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_for_urls(
   font_urls : S,
   scope : CTFontManagerScope,
@@ -9630,9 +9635,10 @@ extern "C" fn objc2_ffi_ct_font_manager_unregister_fonts_for_urls(
 ///
 /// Returns: Returns true if unregistration of all font URLs was successful. Otherwise false.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurls(_:_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0.")
 pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_fonts_for_urls(
   font_urls : S,
   scope : CTFontManagerScope,
@@ -10114,7 +10120,7 @@ pub extern "C" fn ct_font_manager_is_supported_font(
 ///
 /// Returns: A CFRunLoopSourceRef that should be added to the run loop. To stop receiving requests, invalidate this run loop source. Will return NULL on error, in the case of a duplicate requestPortName or invalid context structure.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated on macOS 11.0; still current on the other platforms. This functionality will be removed in a future release.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagercreatefontrequestrunloopsource(_:_:)
 pub fn ct_font_manager_create_font_request_run_loop_source(
@@ -12856,9 +12862,10 @@ extern "C" fn objc2_ffi_ct_get_core_text_version() -> Int32 = "CTGetCoreTextVers
 ///                constants beginning with kCTVersionNumber and will not exceed
 ///                kCTVersionNumber11_0.
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use -[NSProcessInfo operatingSystemVersion].
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctgetcoretextversion()
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use -[NSProcessInfo operatingSystemVersion].")
 pub fn ct_get_core_text_version() -> UInt32 {
   objc2_ffi_ct_get_core_text_version().reinterpret_as_uint()
 }

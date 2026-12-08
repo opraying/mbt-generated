@@ -1446,6 +1446,8 @@ pub impl @Foundation.IsNSObject for AUGenericViewController with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
+///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudioswitcherview
 pub struct CAInterAppAudioSwitcherView(Object)
 
@@ -1621,6 +1623,8 @@ pub impl @Foundation.IsNSObject for CAInterAppAudioSwitcherView with fn as_nsobj
 }
 
 ///|
+/// Deprecated in the SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
+///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview
 pub struct CAInterAppAudioTransportView(Object)
 
@@ -6472,9 +6476,10 @@ pub fn AUGenericViewController::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudioswitcherview/isshowingappnames
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::is_showing_app_names(
   self : CAInterAppAudioSwitcherView,
 ) -> Bool {
@@ -6485,9 +6490,10 @@ pub fn CAInterAppAudioSwitcherView::is_showing_app_names(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudioswitcherview/isshowingappnames
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_showing_app_names(
   self : CAInterAppAudioSwitcherView,
   value : Bool,
@@ -6507,9 +6513,10 @@ extern "C" fn cainterappaudioswitcherview_setOutputAudioUnit_(
 ) -> Unit = "objc2_CAInterAppAudioSwitcherView_setOutputAudioUnit_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudioswitcherview/setoutputaudiounit(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_output_audio_unit(
   self : CAInterAppAudioSwitcherView,
   au : @AudioToolbox.AudioUnit?,
@@ -6525,9 +6532,10 @@ pub fn CAInterAppAudioSwitcherView::set_output_audio_unit(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudioswitcherview/contentwidth()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::content_width(
   self : CAInterAppAudioSwitcherView,
 ) -> Double {
@@ -6538,7 +6546,8 @@ pub fn CAInterAppAudioSwitcherView::content_width(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::appearance() -> CAInterAppAudioSwitcherView {
   CAInterAppAudioSwitcherView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -6553,7 +6562,8 @@ pub fn CAInterAppAudioSwitcherView::appearance() -> CAInterAppAudioSwitcherView 
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::appearance_when_contained_in_instances_of_classes(
   container_types : @Foundation.NSArray,
 ) -> CAInterAppAudioSwitcherView {
@@ -6573,7 +6583,8 @@ pub fn CAInterAppAudioSwitcherView::appearance_when_contained_in_instances_of_cl
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::appearance_for_trait_collection(
   trait_ : @UIKit.UITraitCollection,
 ) -> CAInterAppAudioSwitcherView {
@@ -6591,7 +6602,8 @@ pub fn CAInterAppAudioSwitcherView::appearance_for_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::appearance_for_trait_collection_when_contained_in_instances_of_classes(
   trait_ : @UIKit.UITraitCollection,
   container_types : @Foundation.NSArray,
@@ -6613,9 +6625,10 @@ pub fn CAInterAppAudioSwitcherView::appearance_for_trait_collection_when_contain
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::layer_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -6624,9 +6637,10 @@ pub fn CAInterAppAudioSwitcherView::layer_class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::init_with_frame(
   self : CAInterAppAudioSwitcherView,
   frame : @CoreFoundation.CGRect,
@@ -6648,9 +6662,10 @@ pub fn CAInterAppAudioSwitcherView::init_with_frame(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(coder:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::init_with_coder(
   self : CAInterAppAudioSwitcherView,
   coder : @Foundation.NSCoder,
@@ -6668,9 +6683,10 @@ pub fn CAInterAppAudioSwitcherView::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::init(
   self : CAInterAppAudioSwitcherView,
 ) -> CAInterAppAudioSwitcherView {
@@ -6692,9 +6708,10 @@ extern "C" fn cainterappaudioswitcherview_userInterfaceLayoutDirectionForSemanti
 ) -> Int64 = "objc2_CAInterAppAudioSwitcherView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::user_interface_layout_direction_for_semantic_content_attribute(
   attribute : @UIKit.UISemanticContentAttribute,
 ) -> @UIKit.UIUserInterfaceLayoutDirection {
@@ -6713,9 +6730,10 @@ extern "C" fn cainterappaudioswitcherview_userInterfaceLayoutDirectionForSemanti
 ) -> Int64 = "objc2_CAInterAppAudioSwitcherView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
   semantic_content_attribute : @UIKit.UISemanticContentAttribute,
   layout_direction : @UIKit.UIUserInterfaceLayoutDirection,
@@ -6730,9 +6748,10 @@ pub fn CAInterAppAudioSwitcherView::user_interface_layout_direction_for_semantic
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animations_enabled(
   enabled : Bool,
 ) -> Unit {
@@ -6744,9 +6763,10 @@ pub fn CAInterAppAudioSwitcherView::set_animations_enabled(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::are_animations_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -6755,9 +6775,10 @@ pub fn CAInterAppAudioSwitcherView::are_animations_enabled() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::perform_without_animation(
   actions_without_animation : () -> Unit,
 ) -> Unit {
@@ -6780,9 +6801,10 @@ pub fn CAInterAppAudioSwitcherView::perform_without_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::inherited_animation_duration() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -6791,9 +6813,10 @@ pub fn CAInterAppAudioSwitcherView::inherited_animation_duration() -> Double {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::animate_with_duration_delay(
   duration : Double,
   delay : Double,
@@ -6840,9 +6863,10 @@ pub fn CAInterAppAudioSwitcherView::animate_with_duration_delay_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::animate_with_duration_animations_completion(
   duration : Double,
   animations : () -> Unit,
@@ -6877,9 +6901,10 @@ pub fn CAInterAppAudioSwitcherView::animate_with_duration_animations_completion_
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::animate_with_duration(
   duration : Double,
   animations~ : () -> Unit,
@@ -6910,9 +6935,10 @@ pub fn CAInterAppAudioSwitcherView::animate_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::animate_with_spring_duration(
   duration : Double,
   bounce~ : Double,
@@ -6971,9 +6997,10 @@ pub fn CAInterAppAudioSwitcherView::animate_with_spring_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::animate_with_duration_delay_using_spring_with_damping(
   duration : Double,
   delay : Double,
@@ -7032,9 +7059,10 @@ pub fn CAInterAppAudioSwitcherView::animate_with_duration_delay_using_spring_wit
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::transition_with_view(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -7081,9 +7109,10 @@ pub fn CAInterAppAudioSwitcherView::transition_with_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::transition_from_view(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -7130,9 +7159,10 @@ pub fn CAInterAppAudioSwitcherView::transition_from_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::perform_system_animation(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -7184,9 +7214,10 @@ pub fn CAInterAppAudioSwitcherView::perform_system_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::modify_animations_with_repeat_count(
   count : Double,
   autoreverses~ : Bool,
@@ -7221,9 +7252,10 @@ pub fn CAInterAppAudioSwitcherView::modify_animations_with_repeat_count_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::animate_keyframes_with_duration(
   duration : Double,
   delay~ : Double,
@@ -7270,9 +7302,10 @@ pub fn CAInterAppAudioSwitcherView::animate_keyframes_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::add_keyframe_with_relative_start_time(
   frame_start_time : Double,
   relative_duration~ : Double,
@@ -7309,9 +7342,10 @@ pub fn CAInterAppAudioSwitcherView::add_keyframe_with_relative_start_time_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7327,9 +7361,10 @@ extern "C" fn cainterappaudioswitcherview_beginAnimations_context_(
 ) -> Unit = "objc2_CAInterAppAudioSwitcherView_beginAnimations_context_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -7346,9 +7381,10 @@ pub fn CAInterAppAudioSwitcherView::begin_animations(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7357,9 +7393,10 @@ pub fn CAInterAppAudioSwitcherView::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animation_delegate(
   delegate : @Foundation.NSObject?,
 ) -> Unit {
@@ -7382,9 +7419,10 @@ extern "C" fn cainterappaudioswitcherview_setAnimationWillStartSelector_(
 ) -> Unit = "objc2_CAInterAppAudioSwitcherView_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animation_will_start_selector(
   selector : Sel?,
 ) -> Unit {
@@ -7400,9 +7438,10 @@ extern "C" fn cainterappaudioswitcherview_setAnimationDidStopSelector_(
 ) -> Unit = "objc2_CAInterAppAudioSwitcherView_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animation_did_stop_selector(
   selector : Sel?,
 ) -> Unit {
@@ -7417,9 +7456,10 @@ extern "C" fn cainterappaudioswitcherview_setAnimationDuration_(
 ) -> Unit = "objc2_CAInterAppAudioSwitcherView_setAnimationDuration_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animation_duration(
   duration : Double,
 ) -> Unit {
@@ -7432,17 +7472,19 @@ extern "C" fn cainterappaudioswitcherview_setAnimationDelay_(
 ) -> Unit = "objc2_CAInterAppAudioSwitcherView_setAnimationDelay_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animation_delay(delay : Double) -> Unit {
   cainterappaudioswitcherview_setAnimationDelay_(delay)
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -7454,9 +7496,10 @@ pub fn CAInterAppAudioSwitcherView::set_animation_start_date(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animation_curve(
   curve : @UIKit.UIViewAnimationCurve,
 ) -> Unit {
@@ -7473,9 +7516,10 @@ extern "C" fn cainterappaudioswitcherview_setAnimationRepeatCount_(
 ) -> Unit = "objc2_CAInterAppAudioSwitcherView_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animation_repeat_count(
   repeat_count : Double,
 ) -> Unit {
@@ -7483,9 +7527,10 @@ pub fn CAInterAppAudioSwitcherView::set_animation_repeat_count(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -7497,9 +7542,10 @@ pub fn CAInterAppAudioSwitcherView::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -7519,9 +7565,10 @@ extern "C" fn cainterappaudioswitcherview_setAnimationTransition_forView_cache_(
 ) -> Unit = "objc2_CAInterAppAudioSwitcherView_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_animation_transition(
   transition : @UIKit.UIViewAnimationTransition,
   for_view~ : @UIKit.UIView,
@@ -7536,9 +7583,10 @@ pub fn CAInterAppAudioSwitcherView::set_animation_transition(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -7551,9 +7599,10 @@ pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::clear_text_input
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7562,9 +7611,10 @@ pub fn CAInterAppAudioSwitcherView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7573,9 +7623,10 @@ pub fn CAInterAppAudioSwitcherView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::new() -> CAInterAppAudioSwitcherView {
   CAInterAppAudioSwitcherView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -7590,9 +7641,10 @@ pub fn CAInterAppAudioSwitcherView::new() -> CAInterAppAudioSwitcherView {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::alloc() -> CAInterAppAudioSwitcherView {
   CAInterAppAudioSwitcherView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -7607,9 +7659,10 @@ pub fn CAInterAppAudioSwitcherView::alloc() -> CAInterAppAudioSwitcherView {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -7621,9 +7674,10 @@ pub fn CAInterAppAudioSwitcherView::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -7635,9 +7689,10 @@ pub fn CAInterAppAudioSwitcherView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -7654,9 +7709,10 @@ pub fn CAInterAppAudioSwitcherView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -7668,9 +7724,10 @@ pub fn CAInterAppAudioSwitcherView::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7680,9 +7737,10 @@ pub fn CAInterAppAudioSwitcherView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7692,9 +7750,10 @@ pub fn CAInterAppAudioSwitcherView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7703,9 +7762,10 @@ pub fn CAInterAppAudioSwitcherView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7714,9 +7774,10 @@ pub fn CAInterAppAudioSwitcherView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7725,9 +7786,10 @@ pub fn CAInterAppAudioSwitcherView::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -7741,9 +7803,10 @@ pub fn CAInterAppAudioSwitcherView::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -7757,9 +7820,10 @@ pub fn CAInterAppAudioSwitcherView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7768,9 +7832,10 @@ pub fn CAInterAppAudioSwitcherView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7780,9 +7845,10 @@ pub fn CAInterAppAudioSwitcherView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -7806,9 +7872,10 @@ pub fn CAInterAppAudioSwitcherView::cancel_previous_perform_requests_with_target
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -7820,9 +7887,10 @@ pub fn CAInterAppAudioSwitcherView::cancel_previous_perform_requests_with_target
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7831,9 +7899,10 @@ pub fn CAInterAppAudioSwitcherView::access_instance_variables_directly() -> Bool
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7842,9 +7911,10 @@ pub fn CAInterAppAudioSwitcherView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -7864,9 +7934,10 @@ pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::key_paths_for_va
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -7879,9 +7950,10 @@ pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::automatically_no
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -7899,9 +7971,10 @@ pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -7919,9 +7992,10 @@ pub fn CAInterAppAudioSwitcherView::class_fallbacks_for_keyed_archiver() -> @Fou
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioSwitcherView"),
@@ -7930,9 +8004,10 @@ pub fn CAInterAppAudioSwitcherView::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioSwitcherView::animate_with_duration_delay_options_animations_async(
   duration : Double,
   delay : Double,
@@ -7952,9 +8027,10 @@ pub async fn CAInterAppAudioSwitcherView::animate_with_duration_delay_options_an
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioSwitcherView::animate_with_duration_animations_async(
   duration : Double,
   animations : () -> Unit,
@@ -7970,9 +8046,10 @@ pub async fn CAInterAppAudioSwitcherView::animate_with_duration_animations_async
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioSwitcherView::animate_with_spring_duration_async(
   duration : Double,
   bounce~ : Double,
@@ -7997,9 +8074,10 @@ pub async fn CAInterAppAudioSwitcherView::animate_with_spring_duration_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioSwitcherView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
   duration : Double,
   delay : Double,
@@ -8023,9 +8101,10 @@ pub async fn CAInterAppAudioSwitcherView::animate_with_duration_delay_using_spri
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioSwitcherView::transition_with_view_async(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -8045,9 +8124,10 @@ pub async fn CAInterAppAudioSwitcherView::transition_with_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioSwitcherView::transition_from_view_async(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -8067,9 +8147,10 @@ pub async fn CAInterAppAudioSwitcherView::transition_from_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioSwitcherView::perform_system_animation_async(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -8091,9 +8172,10 @@ pub async fn CAInterAppAudioSwitcherView::perform_system_animation_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioSwitcherView::animate_keyframes_with_duration_async(
   duration : Double,
   delay~ : Double,
@@ -8116,6 +8198,7 @@ pub async fn CAInterAppAudioSwitcherView::animate_keyframes_with_duration_async(
 
 ///|
 /// `CAInterAppAudioSwitcherView::alloc()` then `CAInterAppAudioSwitcherView::init_with_frame`.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::new_with_frame(
   frame : @CoreFoundation.CGRect,
 ) -> CAInterAppAudioSwitcherView {
@@ -8129,6 +8212,7 @@ pub fn CAInterAppAudioSwitcherView::new_with_frame(
 
 ///|
 /// `CAInterAppAudioSwitcherView::alloc()` then `CAInterAppAudioSwitcherView::init_with_coder`.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioSwitcherView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> CAInterAppAudioSwitcherView? {
@@ -8139,9 +8223,10 @@ pub fn CAInterAppAudioSwitcherView::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/isenabled
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::is_enabled(
   self : CAInterAppAudioTransportView,
 ) -> Bool {
@@ -8152,9 +8237,10 @@ pub fn CAInterAppAudioTransportView::is_enabled(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/isenabled
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_enabled(
   self : CAInterAppAudioTransportView,
   value : Bool,
@@ -8167,9 +8253,10 @@ pub fn CAInterAppAudioTransportView::set_enabled(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/isplaying
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::is_playing(
   self : CAInterAppAudioTransportView,
 ) -> Bool {
@@ -8180,9 +8267,10 @@ pub fn CAInterAppAudioTransportView::is_playing(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/isrecording
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::is_recording(
   self : CAInterAppAudioTransportView,
 ) -> Bool {
@@ -8193,9 +8281,10 @@ pub fn CAInterAppAudioTransportView::is_recording(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/isconnected
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::is_connected(
   self : CAInterAppAudioTransportView,
 ) -> Bool {
@@ -8206,9 +8295,10 @@ pub fn CAInterAppAudioTransportView::is_connected(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/labelcolor
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::label_color(
   self : CAInterAppAudioTransportView,
 ) -> @UIKit.UIColor {
@@ -8225,9 +8315,10 @@ pub fn CAInterAppAudioTransportView::label_color(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/labelcolor
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_label_color(
   self : CAInterAppAudioTransportView,
   value : @UIKit.UIColor,
@@ -8240,9 +8331,10 @@ pub fn CAInterAppAudioTransportView::set_label_color(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/currenttimelabelfont
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::current_time_label_font(
   self : CAInterAppAudioTransportView,
 ) -> @UIKit.UIFont {
@@ -8259,9 +8351,10 @@ pub fn CAInterAppAudioTransportView::current_time_label_font(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/currenttimelabelfont
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_current_time_label_font(
   self : CAInterAppAudioTransportView,
   value : @UIKit.UIFont,
@@ -8274,9 +8367,10 @@ pub fn CAInterAppAudioTransportView::set_current_time_label_font(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/rewindbuttoncolor
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::rewind_button_color(
   self : CAInterAppAudioTransportView,
 ) -> @UIKit.UIColor {
@@ -8293,9 +8387,10 @@ pub fn CAInterAppAudioTransportView::rewind_button_color(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/rewindbuttoncolor
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_rewind_button_color(
   self : CAInterAppAudioTransportView,
   value : @UIKit.UIColor,
@@ -8308,9 +8403,10 @@ pub fn CAInterAppAudioTransportView::set_rewind_button_color(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/playbuttoncolor
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::play_button_color(
   self : CAInterAppAudioTransportView,
 ) -> @UIKit.UIColor {
@@ -8327,9 +8423,10 @@ pub fn CAInterAppAudioTransportView::play_button_color(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/playbuttoncolor
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_play_button_color(
   self : CAInterAppAudioTransportView,
   value : @UIKit.UIColor,
@@ -8342,9 +8439,10 @@ pub fn CAInterAppAudioTransportView::set_play_button_color(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/pausebuttoncolor
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::pause_button_color(
   self : CAInterAppAudioTransportView,
 ) -> @UIKit.UIColor {
@@ -8361,9 +8459,10 @@ pub fn CAInterAppAudioTransportView::pause_button_color(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/pausebuttoncolor
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_pause_button_color(
   self : CAInterAppAudioTransportView,
   value : @UIKit.UIColor,
@@ -8376,9 +8475,10 @@ pub fn CAInterAppAudioTransportView::set_pause_button_color(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/recordbuttoncolor
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::record_button_color(
   self : CAInterAppAudioTransportView,
 ) -> @UIKit.UIColor {
@@ -8395,9 +8495,10 @@ pub fn CAInterAppAudioTransportView::record_button_color(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/recordbuttoncolor
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_record_button_color(
   self : CAInterAppAudioTransportView,
   value : @UIKit.UIColor,
@@ -8417,9 +8518,10 @@ extern "C" fn cainterappaudiotransportview_setOutputAudioUnit_(
 ) -> Unit = "objc2_CAInterAppAudioTransportView_setOutputAudioUnit_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudiokit/cainterappaudiotransportview/setoutputaudiounit(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_output_audio_unit(
   self : CAInterAppAudioTransportView,
   au : @AudioToolbox.AudioUnit,
@@ -8428,7 +8530,8 @@ pub fn CAInterAppAudioTransportView::set_output_audio_unit(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::appearance() -> CAInterAppAudioTransportView {
   CAInterAppAudioTransportView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -8443,7 +8546,8 @@ pub fn CAInterAppAudioTransportView::appearance() -> CAInterAppAudioTransportVie
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::appearance_when_contained_in_instances_of_classes(
   container_types : @Foundation.NSArray,
 ) -> CAInterAppAudioTransportView {
@@ -8463,7 +8567,8 @@ pub fn CAInterAppAudioTransportView::appearance_when_contained_in_instances_of_c
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::appearance_for_trait_collection(
   trait_ : @UIKit.UITraitCollection,
 ) -> CAInterAppAudioTransportView {
@@ -8481,7 +8586,8 @@ pub fn CAInterAppAudioTransportView::appearance_for_trait_collection(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::appearance_for_trait_collection_when_contained_in_instances_of_classes(
   trait_ : @UIKit.UITraitCollection,
   container_types : @Foundation.NSArray,
@@ -8503,9 +8609,10 @@ pub fn CAInterAppAudioTransportView::appearance_for_trait_collection_when_contai
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/layerclass
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::layer_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -8514,9 +8621,10 @@ pub fn CAInterAppAudioTransportView::layer_class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(frame:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::init_with_frame(
   self : CAInterAppAudioTransportView,
   frame : @CoreFoundation.CGRect,
@@ -8538,9 +8646,10 @@ pub fn CAInterAppAudioTransportView::init_with_frame(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init(coder:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::init_with_coder(
   self : CAInterAppAudioTransportView,
   coder : @Foundation.NSCoder,
@@ -8558,9 +8667,10 @@ pub fn CAInterAppAudioTransportView::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/init()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::init(
   self : CAInterAppAudioTransportView,
 ) -> CAInterAppAudioTransportView {
@@ -8582,9 +8692,10 @@ extern "C" fn cainterappaudiotransportview_userInterfaceLayoutDirectionForSemant
 ) -> Int64 = "objc2_CAInterAppAudioTransportView_userInterfaceLayoutDirectionForSemanticContentAttribute_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::user_interface_layout_direction_for_semantic_content_attribute(
   attribute : @UIKit.UISemanticContentAttribute,
 ) -> @UIKit.UIUserInterfaceLayoutDirection {
@@ -8603,9 +8714,10 @@ extern "C" fn cainterappaudiotransportview_userInterfaceLayoutDirectionForSemant
 ) -> Int64 = "objc2_CAInterAppAudioTransportView_userInterfaceLayoutDirectionForSemanticContentAttribute_relativeToLayoutDirection_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/userinterfacelayoutdirection(for:relativeto:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(
   semantic_content_attribute : @UIKit.UISemanticContentAttribute,
   layout_direction : @UIKit.UIUserInterfaceLayoutDirection,
@@ -8620,9 +8732,10 @@ pub fn CAInterAppAudioTransportView::user_interface_layout_direction_for_semanti
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationsenabled(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animations_enabled(
   enabled : Bool,
 ) -> Unit {
@@ -8634,9 +8747,10 @@ pub fn CAInterAppAudioTransportView::set_animations_enabled(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/areanimationsenabled
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::are_animations_enabled() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -8645,9 +8759,10 @@ pub fn CAInterAppAudioTransportView::are_animations_enabled() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/performwithoutanimation(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::perform_without_animation(
   actions_without_animation : () -> Unit,
 ) -> Unit {
@@ -8670,9 +8785,10 @@ pub fn CAInterAppAudioTransportView::perform_without_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/inheritedanimationduration
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::inherited_animation_duration() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -8681,9 +8797,10 @@ pub fn CAInterAppAudioTransportView::inherited_animation_duration() -> Double {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::animate_with_duration_delay(
   duration : Double,
   delay : Double,
@@ -8730,9 +8847,10 @@ pub fn CAInterAppAudioTransportView::animate_with_duration_delay_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::animate_with_duration_animations_completion(
   duration : Double,
   animations : () -> Unit,
@@ -8767,9 +8885,10 @@ pub fn CAInterAppAudioTransportView::animate_with_duration_animations_completion
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::animate_with_duration(
   duration : Double,
   animations~ : () -> Unit,
@@ -8800,9 +8919,10 @@ pub fn CAInterAppAudioTransportView::animate_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::animate_with_spring_duration(
   duration : Double,
   bounce~ : Double,
@@ -8861,9 +8981,10 @@ pub fn CAInterAppAudioTransportView::animate_with_spring_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::animate_with_duration_delay_using_spring_with_damping(
   duration : Double,
   delay : Double,
@@ -8922,9 +9043,10 @@ pub fn CAInterAppAudioTransportView::animate_with_duration_delay_using_spring_wi
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::transition_with_view(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -8971,9 +9093,10 @@ pub fn CAInterAppAudioTransportView::transition_with_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::transition_from_view(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -9020,9 +9143,10 @@ pub fn CAInterAppAudioTransportView::transition_from_view_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::perform_system_animation(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -9074,9 +9198,10 @@ pub fn CAInterAppAudioTransportView::perform_system_animation_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/modifyanimations(withrepeatcount:autoreverses:animations:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::modify_animations_with_repeat_count(
   count : Double,
   autoreverses~ : Bool,
@@ -9111,9 +9236,10 @@ pub fn CAInterAppAudioTransportView::modify_animations_with_repeat_count_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::animate_keyframes_with_duration(
   duration : Double,
   delay~ : Double,
@@ -9160,9 +9286,10 @@ pub fn CAInterAppAudioTransportView::animate_keyframes_with_duration_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::add_keyframe_with_relative_start_time(
   frame_start_time : Double,
   relative_duration~ : Double,
@@ -9199,9 +9326,10 @@ pub fn CAInterAppAudioTransportView::add_keyframe_with_relative_start_time_raw(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9217,9 +9345,10 @@ extern "C" fn cainterappaudiotransportview_beginAnimations_context_(
 ) -> Unit = "objc2_CAInterAppAudioTransportView_beginAnimations_context_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/beginanimations(_:context:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::begin_animations(
   animation_id : @Foundation.NSString?,
   context~ : Bytes,
@@ -9236,9 +9365,10 @@ pub fn CAInterAppAudioTransportView::begin_animations(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/commitanimations()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::commit_animations() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9247,9 +9377,10 @@ pub fn CAInterAppAudioTransportView::commit_animations() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelegate(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animation_delegate(
   delegate : @Foundation.NSObject?,
 ) -> Unit {
@@ -9272,9 +9403,10 @@ extern "C" fn cainterappaudiotransportview_setAnimationWillStartSelector_(
 ) -> Unit = "objc2_CAInterAppAudioTransportView_setAnimationWillStartSelector_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationwillstart(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animation_will_start_selector(
   selector : Sel?,
 ) -> Unit {
@@ -9290,9 +9422,10 @@ extern "C" fn cainterappaudiotransportview_setAnimationDidStopSelector_(
 ) -> Unit = "objc2_CAInterAppAudioTransportView_setAnimationDidStopSelector_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdidstop(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animation_did_stop_selector(
   selector : Sel?,
 ) -> Unit {
@@ -9307,9 +9440,10 @@ extern "C" fn cainterappaudiotransportview_setAnimationDuration_(
 ) -> Unit = "objc2_CAInterAppAudioTransportView_setAnimationDuration_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animation_duration(
   duration : Double,
 ) -> Unit {
@@ -9322,9 +9456,10 @@ extern "C" fn cainterappaudiotransportview_setAnimationDelay_(
 ) -> Unit = "objc2_CAInterAppAudioTransportView_setAnimationDelay_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationdelay(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animation_delay(
   delay : Double,
 ) -> Unit {
@@ -9332,9 +9467,10 @@ pub fn CAInterAppAudioTransportView::set_animation_delay(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationstart(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animation_start_date(
   start_date : @Foundation.NSDate,
 ) -> Unit {
@@ -9346,9 +9482,10 @@ pub fn CAInterAppAudioTransportView::set_animation_start_date(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationcurve(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animation_curve(
   curve : @UIKit.UIViewAnimationCurve,
 ) -> Unit {
@@ -9365,9 +9502,10 @@ extern "C" fn cainterappaudiotransportview_setAnimationRepeatCount_(
 ) -> Unit = "objc2_CAInterAppAudioTransportView_setAnimationRepeatCount_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatcount(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animation_repeat_count(
   repeat_count : Double,
 ) -> Unit {
@@ -9375,9 +9513,10 @@ pub fn CAInterAppAudioTransportView::set_animation_repeat_count(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationrepeatautoreverses(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animation_repeat_autoreverses(
   repeat_autoreverses : Bool,
 ) -> Unit {
@@ -9389,9 +9528,10 @@ pub fn CAInterAppAudioTransportView::set_animation_repeat_autoreverses(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationbeginsfromcurrentstate(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animation_begins_from_current_state(
   from_current_state : Bool,
 ) -> Unit {
@@ -9411,9 +9551,10 @@ extern "C" fn cainterappaudiotransportview_setAnimationTransition_forView_cache_
 ) -> Unit = "objc2_CAInterAppAudioTransportView_setAnimationTransition_forView_cache_"
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/setanimationtransition(_:for:cache:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_animation_transition(
   transition : @UIKit.UIViewAnimationTransition,
   for_view~ : @UIKit.UIView,
@@ -9428,9 +9569,10 @@ pub fn CAInterAppAudioTransportView::set_animation_transition(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -9443,9 +9585,10 @@ pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::clear_text_inpu
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9454,9 +9597,10 @@ pub fn CAInterAppAudioTransportView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9465,9 +9609,10 @@ pub fn CAInterAppAudioTransportView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::new() -> CAInterAppAudioTransportView {
   CAInterAppAudioTransportView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9482,9 +9627,10 @@ pub fn CAInterAppAudioTransportView::new() -> CAInterAppAudioTransportView {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::alloc() -> CAInterAppAudioTransportView {
   CAInterAppAudioTransportView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -9499,9 +9645,10 @@ pub fn CAInterAppAudioTransportView::alloc() -> CAInterAppAudioTransportView {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -9513,9 +9660,10 @@ pub fn CAInterAppAudioTransportView::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -9527,9 +9675,10 @@ pub fn CAInterAppAudioTransportView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -9546,9 +9695,10 @@ pub fn CAInterAppAudioTransportView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -9560,9 +9710,10 @@ pub fn CAInterAppAudioTransportView::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9572,9 +9723,10 @@ pub fn CAInterAppAudioTransportView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9584,9 +9736,10 @@ pub fn CAInterAppAudioTransportView::resolve_instance_method(sel : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9595,9 +9748,10 @@ pub fn CAInterAppAudioTransportView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9606,9 +9760,10 @@ pub fn CAInterAppAudioTransportView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9617,9 +9772,10 @@ pub fn CAInterAppAudioTransportView::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9633,9 +9789,10 @@ pub fn CAInterAppAudioTransportView::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -9649,9 +9806,10 @@ pub fn CAInterAppAudioTransportView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9660,9 +9818,10 @@ pub fn CAInterAppAudioTransportView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9672,9 +9831,10 @@ pub fn CAInterAppAudioTransportView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -9698,9 +9858,10 @@ pub fn CAInterAppAudioTransportView::cancel_previous_perform_requests_with_targe
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -9712,9 +9873,10 @@ pub fn CAInterAppAudioTransportView::cancel_previous_perform_requests_with_targe
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9723,9 +9885,10 @@ pub fn CAInterAppAudioTransportView::access_instance_variables_directly() -> Boo
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9734,9 +9897,10 @@ pub fn CAInterAppAudioTransportView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -9756,9 +9920,10 @@ pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::key_paths_for_v
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -9771,9 +9936,10 @@ pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::automatically_n
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -9791,9 +9957,10 @@ pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -9811,9 +9978,10 @@ pub fn CAInterAppAudioTransportView::class_fallbacks_for_keyed_archiver() -> @Fo
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAInterAppAudioTransportView"),
@@ -9822,9 +9990,10 @@ pub fn CAInterAppAudioTransportView::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioTransportView::animate_with_duration_delay_options_animations_async(
   duration : Double,
   delay : Double,
@@ -9844,9 +10013,10 @@ pub async fn CAInterAppAudioTransportView::animate_with_duration_delay_options_a
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioTransportView::animate_with_duration_animations_async(
   duration : Double,
   animations : () -> Unit,
@@ -9862,9 +10032,10 @@ pub async fn CAInterAppAudioTransportView::animate_with_duration_animations_asyn
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatewithspringduration:bounce:initialspringvelocity:delay:options:animations:completion:
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioTransportView::animate_with_spring_duration_async(
   duration : Double,
   bounce~ : Double,
@@ -9889,9 +10060,10 @@ pub async fn CAInterAppAudioTransportView::animate_with_spring_duration_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioTransportView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(
   duration : Double,
   delay : Double,
@@ -9915,9 +10087,10 @@ pub async fn CAInterAppAudioTransportView::animate_with_duration_delay_using_spr
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(with:duration:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioTransportView::transition_with_view_async(
   view : @UIKit.UIView,
   duration~ : Double,
@@ -9937,9 +10110,10 @@ pub async fn CAInterAppAudioTransportView::transition_with_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/transition(from:to:duration:options:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioTransportView::transition_from_view_async(
   from_view : @UIKit.UIView,
   to_view~ : @UIKit.UIView,
@@ -9959,9 +10133,10 @@ pub async fn CAInterAppAudioTransportView::transition_from_view_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioTransportView::perform_system_animation_async(
   animation : @UIKit.UISystemAnimation,
   on_views~ : @Foundation.NSArrayOf[@UIKit.UIView],
@@ -9983,9 +10158,10 @@ pub async fn CAInterAppAudioTransportView::perform_system_animation_async(
 }
 
 ///|
-/// Deprecated: iOS 13.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub async fn CAInterAppAudioTransportView::animate_keyframes_with_duration_async(
   duration : Double,
   delay~ : Double,
@@ -10008,6 +10184,7 @@ pub async fn CAInterAppAudioTransportView::animate_keyframes_with_duration_async
 
 ///|
 /// `CAInterAppAudioTransportView::alloc()` then `CAInterAppAudioTransportView::init_with_frame`.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::new_with_frame(
   frame : @CoreFoundation.CGRect,
 ) -> CAInterAppAudioTransportView {
@@ -10021,6 +10198,7 @@ pub fn CAInterAppAudioTransportView::new_with_frame(
 
 ///|
 /// `CAInterAppAudioTransportView::alloc()` then `CAInterAppAudioTransportView::init_with_coder`.
+#deprecated("Apple SDK: iOS 13.0, visionOS 1.0. Inter-App Audio API is deprecated in favor of Audio Units.")
 pub fn CAInterAppAudioTransportView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> CAInterAppAudioTransportView? {

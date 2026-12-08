@@ -23249,7 +23249,7 @@ extern "C" fn objc2_ffi_io_master_port(
 ///|
 /// Deprecated name for IOMainPort().
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated on macOS 12.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1514652-iomasterport
 pub fn io_master_port_status(
@@ -23268,7 +23268,7 @@ pub fn io_master_port_status(
 ///|
 /// Deprecated name for IOMainPort().
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated on macOS 12.0; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1514652-iomasterport
 ///
@@ -23860,7 +23860,10 @@ extern "C" fn objc2_ffi_io_service_add_notification(
 ) -> Int32 = "objc2_IOServiceAddNotification"
 
 ///|
+/// Deprecated (SDK): macOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1514382-ioserviceaddnotification
+#deprecated("Apple SDK: macOS, visionOS.")
 pub fn[S : @CoreFoundation.AsCFDictionary] io_service_add_notification_status(
   main_port : UInt32,
   notification_type : Bytes,
@@ -23886,9 +23889,12 @@ pub fn[S : @CoreFoundation.AsCFDictionary] io_service_add_notification_status(
 }
 
 ///|
+/// Deprecated (SDK): macOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1514382-ioserviceaddnotification
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `io_service_add_notification_status` returns the raw code.
+#deprecated("Apple SDK: macOS, visionOS.")
 pub fn[S : @CoreFoundation.AsCFDictionary] io_service_add_notification(
   main_port : UInt32,
   notification_type : Bytes,
@@ -27026,7 +27032,10 @@ extern "C" fn objc2_ffi_io_open_firmware_path_matching(
 ) -> @CoreFoundation.CFMutableDictionary = "objc2_IOOpenFirmwarePathMatching"
 
 ///|
+/// Deprecated (SDK): macOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1514715-ioopenfirmwarepathmatching
+#deprecated("Apple SDK: macOS, visionOS.")
 pub fn io_open_firmware_path_matching(
   main_port : UInt32,
   options : UInt32,
@@ -27075,7 +27084,10 @@ extern "C" fn objc2_ffi_io_service_of_path_to_bsd_name(
 ) -> Int32 = "objc2_IOServiceOFPathToBSDName"
 
 ///|
+/// Deprecated (SDK): macOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1514661-ioserviceofpathtobsdname
+#deprecated("Apple SDK: macOS, visionOS.")
 pub fn io_service_of_path_to_bsd_name_status(
   main_port : UInt32,
   open_firmware_path : Bytes,
@@ -27092,9 +27104,12 @@ pub fn io_service_of_path_to_bsd_name_status(
 }
 
 ///|
+/// Deprecated (SDK): macOS, visionOS.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1514661-ioserviceofpathtobsdname
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `io_service_of_path_to_bsd_name_status` returns the raw code.
+#deprecated("Apple SDK: macOS, visionOS.")
 pub fn io_service_of_path_to_bsd_name(
   main_port : UInt32,
   open_firmware_path : Bytes,
@@ -32668,7 +32683,10 @@ extern "C" fn objc2_cfp_iohid_transaction_schedule_with_run_loop(
 /// - `runLoopMode`: Run loop mode to be used when scheduling any
 ///   asynchronous activity.
 ///
+/// Deprecated (SDK): macOS. Avoid - inherits device's scheduling context, explicit scheduling causes unpredictable behavior.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1561675-iohidtransactionschedulewithrunl
+#deprecated("Apple SDK: macOS. Avoid - inherits device's scheduling context, explicit scheduling causes unpredictable behavior.")
 pub fn[S : @CoreFoundation.AsCFString] iohid_transaction_schedule_with_run_loop(
   transaction : IOHIDTransaction,
   run_loop : @CoreFoundation.CFRunLoop,
@@ -32700,7 +32718,10 @@ extern "C" fn objc2_cfp_iohid_transaction_unschedule_from_run_loop(
 /// - `runLoopMode`: Run loop mode to be used when scheduling any
 ///   asynchronous activity.
 ///
+/// Deprecated (SDK): macOS. Avoid - inherits device's scheduling context, explicit scheduling causes unpredictable behavior.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1561682-iohidtransactionunschedulefromru
+#deprecated("Apple SDK: macOS. Avoid - inherits device's scheduling context, explicit scheduling causes unpredictable behavior.")
 pub fn[S : @CoreFoundation.AsCFString] iohid_transaction_unschedule_from_run_loop(
   transaction : IOHIDTransaction,
   run_loop : @CoreFoundation.CFRunLoop,
@@ -33108,9 +33129,10 @@ extern "C" fn objc2_ffi_iohid_set_cursor_enable(
 ) -> Int32 = "objc2_IOHIDSetCursorEnable"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555409-iohidsetcursorenable
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_set_cursor_enable_status(
   connect : UInt32,
   enable : Int32,
@@ -33122,11 +33144,12 @@ pub fn iohid_set_cursor_enable_status(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555409-iohidsetcursorenable
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_set_cursor_enable_status` returns the raw code.
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_set_cursor_enable(connect : UInt32, enable : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "iohid_set_cursor_enable", b"IOHIDSetCursorEnable",
@@ -33151,9 +33174,10 @@ extern "C" fn objc2_ffi_iohid_post_event(
 ) -> Int32 = "objc2_IOHIDPostEvent"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use CGSEventTap for posting HID events, IOHIDUserDevice for simulating HID device, IOPMAssertionDeclareUserActivity for reporting user activity.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555406-iohidpostevent
+#deprecated("Apple SDK: macOS 11.0. Use CGSEventTap for posting HID events, IOHIDUserDevice for simulating HID device, IOPMAssertionDeclareUserActivity for reporting user activity.")
 pub fn iohid_post_event_status(
   connect : UInt32,
   event_type : UInt32,
@@ -33177,11 +33201,12 @@ pub fn iohid_post_event_status(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use CGSEventTap for posting HID events, IOHIDUserDevice for simulating HID device, IOPMAssertionDeclareUserActivity for reporting user activity.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555406-iohidpostevent
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_post_event_status` returns the raw code.
+#deprecated("Apple SDK: macOS 11.0. Use CGSEventTap for posting HID events, IOHIDUserDevice for simulating HID device, IOPMAssertionDeclareUserActivity for reporting user activity.")
 pub fn iohid_post_event(
   connect : UInt32,
   event_type : UInt32,
@@ -33209,9 +33234,10 @@ extern "C" fn objc2_ffi_iohid_set_mouse_location(
 ) -> Int32 = "objc2_IOHIDSetMouseLocation"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555402-iohidsetmouselocation
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_set_mouse_location_status(
   connect : UInt32,
   x : Int32,
@@ -33224,11 +33250,12 @@ pub fn iohid_set_mouse_location_status(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555402-iohidsetmouselocation
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_set_mouse_location_status` returns the raw code.
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_set_mouse_location(
   connect : UInt32,
   x : Int32,
@@ -33252,7 +33279,10 @@ extern "C" fn objc2_ffi_iohid_get_button_event_num(
 ) -> Int32 = "objc2_IOHIDGetButtonEventNum"
 
 ///|
+/// Deprecated (SDK): macOS.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1555407-iohidgetbuttoneventnum
+#deprecated("Apple SDK: macOS.")
 pub fn iohid_get_button_event_num_status(
   connect : UInt32,
   button : NXMouseButton,
@@ -33271,9 +33301,12 @@ pub fn iohid_get_button_event_num_status(
 }
 
 ///|
+/// Deprecated (SDK): macOS.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1555407-iohidgetbuttoneventnum
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_get_button_event_num_status` returns the raw code.
+#deprecated("Apple SDK: macOS.")
 pub fn iohid_get_button_event_num(
   connect : UInt32,
   button : NXMouseButton,
@@ -33296,9 +33329,10 @@ extern "C" fn objc2_ffi_iohid_get_scroll_acceleration(
 ) -> Int32 = "objc2_IOHIDGetScrollAcceleration"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555389-iohidgetscrollacceleration
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn iohid_get_scroll_acceleration_status(
   handle : UInt32,
   acceleration : Ref[Double],
@@ -33315,11 +33349,12 @@ pub fn iohid_get_scroll_acceleration_status(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555389-iohidgetscrollacceleration
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_get_scroll_acceleration_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn iohid_get_scroll_acceleration(
   handle : UInt32,
   acceleration : Ref[Double],
@@ -33340,9 +33375,10 @@ extern "C" fn objc2_ffi_iohid_set_scroll_acceleration(
 ) -> Int32 = "objc2_IOHIDSetScrollAcceleration"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555391-iohidsetscrollacceleration
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn iohid_set_scroll_acceleration_status(
   handle : UInt32,
   acceleration : Double,
@@ -33357,11 +33393,12 @@ pub fn iohid_set_scroll_acceleration_status(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555391-iohidsetscrollacceleration
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_set_scroll_acceleration_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn iohid_set_scroll_acceleration(
   handle : UInt32,
   acceleration : Double,
@@ -33383,9 +33420,10 @@ extern "C" fn objc2_ffi_iohid_get_mouse_acceleration(
 ) -> Int32 = "objc2_IOHIDGetMouseAcceleration"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555417-iohidgetmouseacceleration
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn iohid_get_mouse_acceleration_status(
   handle : UInt32,
   acceleration : Ref[Double],
@@ -33402,11 +33440,12 @@ pub fn iohid_get_mouse_acceleration_status(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555417-iohidgetmouseacceleration
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_get_mouse_acceleration_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn iohid_get_mouse_acceleration(
   handle : UInt32,
   acceleration : Ref[Double],
@@ -33427,9 +33466,10 @@ extern "C" fn objc2_ffi_iohid_set_mouse_acceleration(
 ) -> Int32 = "objc2_IOHIDSetMouseAcceleration"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555390-iohidsetmouseacceleration
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn iohid_set_mouse_acceleration_status(
   handle : UInt32,
   acceleration : Double,
@@ -33444,11 +33484,12 @@ pub fn iohid_set_mouse_acceleration_status(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555390-iohidsetmouseacceleration
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_set_mouse_acceleration_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn iohid_set_mouse_acceleration(
   handle : UInt32,
   acceleration : Double,
@@ -33470,9 +33511,10 @@ extern "C" fn objc2_ffi_iohid_get_mouse_button_mode(
 ) -> Int32 = "objc2_IOHIDGetMouseButtonMode"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555413-iohidgetmousebuttonmode
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_get_mouse_button_mode_status(
   handle : UInt32,
   mode : Ref[Int32],
@@ -33489,11 +33531,12 @@ pub fn iohid_get_mouse_button_mode_status(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555413-iohidgetmousebuttonmode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_get_mouse_button_mode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_get_mouse_button_mode(
   handle : UInt32,
   mode : Ref[Int32],
@@ -33514,9 +33557,10 @@ extern "C" fn objc2_ffi_iohid_set_mouse_button_mode(
 ) -> Int32 = "objc2_IOHIDSetMouseButtonMode"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555399-iohidsetmousebuttonmode
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn iohid_set_mouse_button_mode_status(
   handle : UInt32,
   mode : Int32,
@@ -33528,11 +33572,12 @@ pub fn iohid_set_mouse_button_mode_status(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555399-iohidsetmousebuttonmode
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_set_mouse_button_mode_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn iohid_set_mouse_button_mode(handle : UInt32, mode : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "iohid_set_mouse_button_mode", b"IOHIDSetMouseButtonMode",
@@ -33552,9 +33597,10 @@ extern "C" fn objc2_ffi_iohid_get_acceleration_with_key(
 ) -> Int32 = "objc2_IOHIDGetAccelerationWithKey"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555418-iohidgetaccelerationwithkey
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @CoreFoundation.AsCFString] iohid_get_acceleration_with_key_status(
   handle : UInt32,
   key : S,
@@ -33574,11 +33620,12 @@ pub fn[S : @CoreFoundation.AsCFString] iohid_get_acceleration_with_key_status(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555418-iohidgetaccelerationwithkey
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_get_acceleration_with_key_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @CoreFoundation.AsCFString] iohid_get_acceleration_with_key(
   handle : UInt32,
   key : S,
@@ -33603,9 +33650,10 @@ extern "C" fn objc2_ffi_iohid_set_acceleration_with_key(
 ) -> Int32 = "objc2_IOHIDSetAccelerationWithKey"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555398-iohidsetaccelerationwithkey
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @CoreFoundation.AsCFString] iohid_set_acceleration_with_key_status(
   handle : UInt32,
   key : S,
@@ -33623,11 +33671,12 @@ pub fn[S : @CoreFoundation.AsCFString] iohid_set_acceleration_with_key_status(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555398-iohidsetaccelerationwithkey
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_set_acceleration_with_key_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @CoreFoundation.AsCFString] iohid_set_acceleration_with_key(
   handle : UInt32,
   key : S,
@@ -33654,9 +33703,10 @@ extern "C" fn objc2_ffi_iohid_get_parameter(
 ) -> Int32 = "objc2_IOHIDGetParameter"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555405-iohidgetparameter
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @CoreFoundation.AsCFString] iohid_get_parameter_status(
   handle : UInt32,
   key : S,
@@ -33680,11 +33730,12 @@ pub fn[S : @CoreFoundation.AsCFString] iohid_get_parameter_status(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555405-iohidgetparameter
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_get_parameter_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @CoreFoundation.AsCFString] iohid_get_parameter(
   handle : UInt32,
   key : S,
@@ -33710,9 +33761,10 @@ extern "C" fn objc2_ffi_iohid_set_parameter(
 ) -> Int32 = "objc2_IOHIDSetParameter"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555394-iohidsetparameter
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @CoreFoundation.AsCFString] iohid_set_parameter_status(
   handle : UInt32,
   key : S,
@@ -33732,11 +33784,12 @@ pub fn[S : @CoreFoundation.AsCFString] iohid_set_parameter_status(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555394-iohidsetparameter
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_set_parameter_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn[S : @CoreFoundation.AsCFString] iohid_set_parameter(
   handle : UInt32,
   key : S,
@@ -34024,9 +34077,10 @@ extern "C" fn objc2_ffi_iohid_register_virtual_display(
 ) -> Int32 = "objc2_IOHIDRegisterVirtualDisplay"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555416-iohidregistervirtualdisplay
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_register_virtual_display_status(
   handle : UInt32,
   display_token : Ref[UInt32],
@@ -34043,11 +34097,12 @@ pub fn iohid_register_virtual_display_status(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555416-iohidregistervirtualdisplay
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_register_virtual_display_status` returns the raw code.
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_register_virtual_display(
   handle : UInt32,
   display_token : Ref[UInt32],
@@ -34068,9 +34123,10 @@ extern "C" fn objc2_ffi_iohid_unregister_virtual_display(
 ) -> Int32 = "objc2_IOHIDUnregisterVirtualDisplay"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555410-iohidunregistervirtualdisplay
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_unregister_virtual_display_status(
   handle : UInt32,
   display_token : UInt32,
@@ -34085,11 +34141,12 @@ pub fn iohid_unregister_virtual_display_status(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555410-iohidunregistervirtualdisplay
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_unregister_virtual_display_status` returns the raw code.
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_unregister_virtual_display(
   handle : UInt32,
   display_token : UInt32,
@@ -34112,9 +34169,10 @@ extern "C" fn objc2_ffi_iohid_set_virtual_display_bounds(
 ) -> Int32 = "objc2_IOHIDSetVirtualDisplayBounds"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555392-iohidsetvirtualdisplaybounds
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_set_virtual_display_bounds_status(
   handle : UInt32,
   display_token : UInt32,
@@ -34131,11 +34189,12 @@ pub fn iohid_set_virtual_display_bounds_status(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555392-iohidsetvirtualdisplaybounds
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_set_virtual_display_bounds_status` returns the raw code.
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_set_virtual_display_bounds(
   handle : UInt32,
   display_token : UInt32,
@@ -34154,9 +34213,10 @@ pub fn iohid_set_virtual_display_bounds(
 extern "C" fn objc2_ffi_iohid_get_activity_state(handle : Int32) -> Int32 = "objc2_IOHIDGetActivityState"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555412-iohidgetactivitystate
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_get_activity_state_status(
   handle : UInt32,
 ) -> (Int32, Bool) raise @Objc2Runtime.CocoaError {
@@ -34168,11 +34228,12 @@ pub fn iohid_get_activity_state_status(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1555412-iohidgetactivitystate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `iohid_get_activity_state_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn iohid_get_activity_state(handle : UInt32) -> Bool raise {
   @Objc2Runtime.require_symbol(
     "iohid_get_activity_state", b"IOHIDGetActivityState",
@@ -34815,9 +34876,10 @@ pub fn iohid_user_device_handle_report_with_time_stamp(
 extern "C" fn objc2_ffi_nx_open_event_status() -> Int32 = "objc2_NXOpenEventStatus"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1574517-nxopeneventstatus
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn nx_open_event_status() -> UInt32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("nx_open_event_status", b"NXOpenEventStatus")
   objc2_ffi_nx_open_event_status().reinterpret_as_uint()
@@ -34827,9 +34889,10 @@ pub fn nx_open_event_status() -> UInt32 raise @Objc2Runtime.CocoaError {
 extern "C" fn objc2_ffi_nx_close_event_status(handle : Int32) -> Unit = "objc2_NXCloseEventStatus"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1574524-nxcloseeventstatus
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn nx_close_event_status(
   handle : UInt32,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -34845,7 +34908,10 @@ extern "C" fn objc2_ffi_nx_event_system_info(
 ) -> @Objc2Runtime.Ptr = "objc2_NXEventSystemInfo"
 
 ///|
+/// Deprecated (SDK): macOS.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1574527-nxeventsysteminfo
+#deprecated("Apple SDK: macOS.")
 pub fn nx_event_system_info(
   handle : UInt32,
   flavor : Bytes,
@@ -34869,9 +34935,10 @@ extern "C" fn objc2_ffi_nx_set_key_repeat_interval(
 ) -> Unit = "objc2_NXSetKeyRepeatInterval"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1574519-nxsetkeyrepeatinterval
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn nx_set_key_repeat_interval(
   handle : UInt32,
   seconds : Double,
@@ -34886,9 +34953,10 @@ pub fn nx_set_key_repeat_interval(
 extern "C" fn objc2_ffi_nx_key_repeat_interval(handle : Int32) -> Double = "objc2_NXKeyRepeatInterval"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1574515-nxkeyrepeatinterval
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn nx_key_repeat_interval(
   handle : UInt32,
 ) -> Double raise @Objc2Runtime.CocoaError {
@@ -34903,9 +34971,10 @@ extern "C" fn objc2_ffi_nx_set_key_repeat_threshold(
 ) -> Unit = "objc2_NXSetKeyRepeatThreshold"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1574516-nxsetkeyrepeatthreshold
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn nx_set_key_repeat_threshold(
   handle : UInt32,
   threshold : Double,
@@ -34920,9 +34989,10 @@ pub fn nx_set_key_repeat_threshold(
 extern "C" fn objc2_ffi_nx_key_repeat_threshold(handle : Int32) -> Double = "objc2_NXKeyRepeatThreshold"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1574514-nxkeyrepeatthreshold
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn nx_key_repeat_threshold(
   handle : UInt32,
 ) -> Double raise @Objc2Runtime.CocoaError {
@@ -34936,7 +35006,10 @@ pub fn nx_key_repeat_threshold(
 extern "C" fn objc2_ffi_nx_reset_keyboard(handle : Int32) -> Unit = "objc2_NXResetKeyboard"
 
 ///|
+/// Deprecated (SDK): macOS.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1574523-nxresetkeyboard
+#deprecated("Apple SDK: macOS.")
 pub fn nx_reset_keyboard(
   handle : UInt32,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -34951,9 +35024,10 @@ extern "C" fn objc2_ffi_nx_set_click_time(
 ) -> Unit = "objc2_NXSetClickTime"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1574522-nxsetclicktime
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn nx_set_click_time(
   handle : UInt32,
   seconds : Double,
@@ -34966,9 +35040,10 @@ pub fn nx_set_click_time(
 extern "C" fn objc2_ffi_nx_click_time(handle : Int32) -> Double = "objc2_NXClickTime"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1574526-nxclicktime
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn nx_click_time(handle : UInt32) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("nx_click_time", b"NXClickTime")
   objc2_ffi_nx_click_time(handle.reinterpret_as_int())
@@ -34978,9 +35053,10 @@ pub fn nx_click_time(handle : UInt32) -> Double raise @Objc2Runtime.CocoaError {
 extern "C" fn objc2_ffi_nx_set_click_space(handle : Int32) -> Unit = "objc2_NXSetClickSpace"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1574525-nxsetclickspace
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn nx_set_click_space(
   handle : UInt32,
 ) -> (Double, Double) raise @Objc2Runtime.CocoaError {
@@ -34993,9 +35069,10 @@ pub fn nx_set_click_space(
 extern "C" fn objc2_ffi_nx_get_click_space(handle : Int32) -> Unit = "objc2_NXGetClickSpace"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1574518-nxgetclickspace
+#deprecated("Apple SDK: macOS 10.12.")
 pub fn nx_get_click_space(
   handle : UInt32,
 ) -> (Double, Double) raise @Objc2Runtime.CocoaError {
@@ -35008,7 +35085,10 @@ pub fn nx_get_click_space(
 extern "C" fn objc2_ffi_nx_reset_mouse(handle : Int32) -> Unit = "objc2_NXResetMouse"
 
 ///|
+/// Deprecated (SDK): macOS.
+///
 /// Docs: https://developer.apple.com/documentation/iokit/1574520-nxresetmouse
+#deprecated("Apple SDK: macOS.")
 pub fn nx_reset_mouse(handle : UInt32) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("nx_reset_mouse", b"NXResetMouse")
   objc2_ffi_nx_reset_mouse(handle.reinterpret_as_int())
@@ -36123,9 +36203,10 @@ extern "C" fn objc2_ffi_io_register_app(
 /// This function is obsolete and deprecated. To receive notifications of driver power state changes,
 ///           Please use IOServiceAddInterestNotification with interest type gIOGeneralInterest instead.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1557102-ioregisterapp
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn io_register_app(
   refcon : @Objc2Runtime.Ptr,
   the_driver : UInt32,
@@ -37406,9 +37487,10 @@ extern "C" fn objc2_ffi_iopm_assertion_create(
 /// Returns: Returns kIOReturnSuccess on success, any other return indicates
 ///                          PM could not successfully activate the specified assertion.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1557118-iopmassertioncreate
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @CoreFoundation.AsCFString] iopm_assertion_create_status(
   assertion_type : S,
   assertion_level : IOPMAssertionLevel,
@@ -37444,11 +37526,12 @@ pub fn[S : @CoreFoundation.AsCFString] iopm_assertion_create_status(
 /// Returns: Returns kIOReturnSuccess on success, any other return indicates
 ///                          PM could not successfully activate the specified assertion.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iokit/1557118-iopmassertioncreate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `IOReturn`; `iopm_assertion_create_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @CoreFoundation.AsCFString] iopm_assertion_create(
   assertion_type : S,
   assertion_level : IOPMAssertionLevel,

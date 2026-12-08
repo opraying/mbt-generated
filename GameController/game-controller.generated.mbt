@@ -3765,6 +3765,8 @@ pub impl @Foundation.IsNSObject for GCPhysicalInputProfile with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad
 pub struct GCGamepad(Object)
 
@@ -3886,6 +3888,8 @@ pub impl @Foundation.IsNSObject for GCGamepad with fn as_nsobject(self) {
 /// The data contains some version of a GCGamepadSnapShotData structure.
 ///
 /// -[GCGamepad saveSnapshot]
+///
+/// Deprecated in the SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepadsnapshot
 pub struct GCGamepadSnapshot(Object)
@@ -4140,6 +4144,8 @@ pub impl @Foundation.IsNSObject for GCExtendedGamepad with fn as_nsobject(self) 
 /// The data contains some version of a GCExtendedGamepadSnapShotData structure.
 ///
 /// -[GCExtendedGamepad saveSnapshot]
+///
+/// Deprecated in the SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcextendedgamepadsnapshot
 pub struct GCExtendedGamepadSnapshot(Object)
@@ -5056,6 +5062,8 @@ pub impl @Foundation.IsNSObject for GCMicroGamepad with fn as_nsobject(self) {
 /// The data contains some version of a GCMicroGamepadSnapShotData structure.
 ///
 /// -[GCMicroGamepad saveSnapshot]
+///
+/// Deprecated in the SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcmicrogamepadsnapshot
 pub struct GCMicroGamepadSnapshot(Object)
@@ -7854,9 +7862,10 @@ pub fn GCDevice::product_category(self : GCDevice) -> String {
 /// GCController.microGamepad
 /// GCController.extendedGamepad
 ///
-/// Deprecated: macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use the physicalInputProfile property on GCController instead.  For GCKeyboard, use the keyboardInput property.  For GCMouse, use the mouseInput property.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcdevice/physicalinputprofile
+#deprecated("Apple SDK: macOS 13.0, iOS 16.0, tvOS 16.0, visionOS 1.0. Use the physicalInputProfile property on GCController instead.  For GCKeyboard, use the keyboardInput property.  For GCMouse, use the mouseInput property.")
 pub fn GCDevice::physical_input_profile(
   self : GCDevice,
 ) -> GCPhysicalInputProfile {
@@ -18535,9 +18544,10 @@ pub fn GCMotion::acceleration(self : GCMotion) -> (Double, Double, Double) {
 ///|
 /// The controller generating the motion data has sensors that can accurately determine the current attitude and rotation rate. If this is enabled the motion data for attitude and rotation rate are usable for inputs.
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0. Use -hasAttitude and -hasRotationRate methods instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcmotion/hasattitudeandrotationrate
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0. Use -hasAttitude and -hasRotationRate methods instead.")
 pub fn GCMotion::has_attitude_and_rotation_rate(self : GCMotion) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -19823,9 +19833,10 @@ pub fn GCPhysicalInputProfile::class_for_keyed_unarchiver() -> Class {
 ///|
 /// A profile keeps a reference to the controller that this profile is mapping input from.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad/controller
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::controller(self : GCGamepad) -> GCController? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -19839,9 +19850,10 @@ pub fn GCGamepad::controller(self : GCGamepad) -> GCController? {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad/valuechangedhandler
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::value_changed_handler(
   self : GCGamepad,
 ) -> @Objc2Runtime.Block? {
@@ -19852,9 +19864,10 @@ pub fn GCGamepad::value_changed_handler(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad/valuechangedhandler
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::set_value_changed_handler(
   self : GCGamepad,
   value : (GCGamepad, GCControllerElement) -> Unit,
@@ -19892,9 +19905,10 @@ pub fn GCGamepad::set_value_changed_handler_raw(
 /// If your application is heavily multithreaded this may also be useful to guarantee atomicity of input handling as
 /// a snapshot will not change based on user input once it is taken.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad/savesnapshot()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::save_snapshot(self : GCGamepad) -> GCGamepadSnapshot {
   GCGamepadSnapshot::from_object(
     @Objc2Runtime.nonnull_result(
@@ -19911,9 +19925,10 @@ pub fn GCGamepad::save_snapshot(self : GCGamepad) -> GCGamepadSnapshot {
 ///|
 /// Required to be analog in the Standard profile. All the elements of this directional input are thus analog.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad/dpad
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::dpad(self : GCGamepad) -> GCControllerDirectionPad {
   GCControllerDirectionPad::from_object(
     @Objc2Runtime.nonnull_result(
@@ -19937,9 +19952,10 @@ pub fn GCGamepad::dpad(self : GCGamepad) -> GCControllerDirectionPad {
 ///  \ /
 ///   A
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad/buttona
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::button_a(self : GCGamepad) -> GCControllerButtonInput {
   GCControllerButtonInput::from_object(
     @Objc2Runtime.nonnull_result(
@@ -19954,9 +19970,10 @@ pub fn GCGamepad::button_a(self : GCGamepad) -> GCControllerButtonInput {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad/buttonb
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::button_b(self : GCGamepad) -> GCControllerButtonInput {
   GCControllerButtonInput::from_object(
     @Objc2Runtime.nonnull_result(
@@ -19971,9 +19988,10 @@ pub fn GCGamepad::button_b(self : GCGamepad) -> GCControllerButtonInput {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad/buttonx
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::button_x(self : GCGamepad) -> GCControllerButtonInput {
   GCControllerButtonInput::from_object(
     @Objc2Runtime.nonnull_result(
@@ -19988,9 +20006,10 @@ pub fn GCGamepad::button_x(self : GCGamepad) -> GCControllerButtonInput {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad/buttony
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::button_y(self : GCGamepad) -> GCControllerButtonInput {
   GCControllerButtonInput::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20007,9 +20026,10 @@ pub fn GCGamepad::button_y(self : GCGamepad) -> GCControllerButtonInput {
 ///|
 /// Shoulder buttons are required to be analog inputs.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad/leftshoulder
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::left_shoulder(self : GCGamepad) -> GCControllerButtonInput {
   GCControllerButtonInput::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20026,9 +20046,10 @@ pub fn GCGamepad::left_shoulder(self : GCGamepad) -> GCControllerButtonInput {
 ///|
 /// Shoulder buttons are required to be analog inputs.
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepad/rightshoulder
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::right_shoulder(self : GCGamepad) -> GCControllerButtonInput {
   GCControllerButtonInput::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20043,9 +20064,10 @@ pub fn GCGamepad::right_shoulder(self : GCGamepad) -> GCControllerButtonInput {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20054,9 +20076,10 @@ pub fn GCGamepad::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20065,9 +20088,10 @@ pub fn GCGamepad::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::init(self : GCGamepad) -> GCGamepad {
   GCGamepad::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20082,9 +20106,10 @@ pub fn GCGamepad::init(self : GCGamepad) -> GCGamepad {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::new() -> GCGamepad {
   GCGamepad::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20099,9 +20124,10 @@ pub fn GCGamepad::new() -> GCGamepad {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::alloc() -> GCGamepad {
   GCGamepad::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20116,9 +20142,10 @@ pub fn GCGamepad::alloc() -> GCGamepad {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20128,9 +20155,10 @@ pub fn GCGamepad::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20140,9 +20168,10 @@ pub fn GCGamepad::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool 
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -20159,9 +20188,10 @@ pub fn GCGamepad::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20171,9 +20201,10 @@ pub fn GCGamepad::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20183,9 +20214,10 @@ pub fn GCGamepad::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20195,9 +20227,10 @@ pub fn GCGamepad::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20206,9 +20239,10 @@ pub fn GCGamepad::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20217,9 +20251,10 @@ pub fn GCGamepad::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20228,9 +20263,10 @@ pub fn GCGamepad::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20244,9 +20280,10 @@ pub fn GCGamepad::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20260,9 +20297,10 @@ pub fn GCGamepad::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20271,9 +20309,10 @@ pub fn GCGamepad::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20283,9 +20322,10 @@ pub fn GCGamepad::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -20309,9 +20349,10 @@ pub fn GCGamepad::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -20323,9 +20364,10 @@ pub fn GCGamepad::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20334,9 +20376,10 @@ pub fn GCGamepad::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20345,9 +20388,10 @@ pub fn GCGamepad::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] GCGamepad::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -20367,9 +20411,10 @@ pub fn[S : @Foundation.ToNSString] GCGamepad::key_paths_for_values_affecting_val
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] GCGamepad::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -20382,9 +20427,10 @@ pub fn[S : @Foundation.ToNSString] GCGamepad::automatically_notifies_observers_f
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] GCGamepad::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -20402,9 +20448,10 @@ pub fn[S : @Foundation.ToNSString] GCGamepad::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -20422,9 +20469,10 @@ pub fn GCGamepad::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCGamepad::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCGamepad"),
@@ -20433,9 +20481,10 @@ pub fn GCGamepad::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepadsnapshot/snapshotdata
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::snapshot_data(
   self : GCGamepadSnapshot,
 ) -> @Foundation.NSData {
@@ -20452,9 +20501,10 @@ pub fn GCGamepadSnapshot::snapshot_data(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepadsnapshot/snapshotdata
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::set_snapshot_data(
   self : GCGamepadSnapshot,
   value : @Foundation.NSData,
@@ -20467,9 +20517,10 @@ pub fn GCGamepadSnapshot::set_snapshot_data(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepadsnapshot/init(snapshotdata:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::init_with_snapshot_data(
   self : GCGamepadSnapshot,
   data : @Foundation.NSData,
@@ -20488,9 +20539,10 @@ pub fn GCGamepadSnapshot::init_with_snapshot_data(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepadsnapshot/init(controller:snapshotdata:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::init_with_controller(
   self : GCGamepadSnapshot,
   controller : GCController,
@@ -20512,9 +20564,10 @@ pub fn GCGamepadSnapshot::init_with_controller(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20523,9 +20576,10 @@ pub fn GCGamepadSnapshot::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20534,9 +20588,10 @@ pub fn GCGamepadSnapshot::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::init(self : GCGamepadSnapshot) -> GCGamepadSnapshot {
   GCGamepadSnapshot::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20551,9 +20606,10 @@ pub fn GCGamepadSnapshot::init(self : GCGamepadSnapshot) -> GCGamepadSnapshot {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::new() -> GCGamepadSnapshot {
   GCGamepadSnapshot::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20568,9 +20624,10 @@ pub fn GCGamepadSnapshot::new() -> GCGamepadSnapshot {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::alloc() -> GCGamepadSnapshot {
   GCGamepadSnapshot::from_object(
     @Objc2Runtime.nonnull_result(
@@ -20585,9 +20642,10 @@ pub fn GCGamepadSnapshot::alloc() -> GCGamepadSnapshot {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -20599,9 +20657,10 @@ pub fn GCGamepadSnapshot::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -20613,9 +20672,10 @@ pub fn GCGamepadSnapshot::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -20632,9 +20692,10 @@ pub fn GCGamepadSnapshot::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20644,9 +20705,10 @@ pub fn GCGamepadSnapshot::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20656,9 +20718,10 @@ pub fn GCGamepadSnapshot::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20668,9 +20731,10 @@ pub fn GCGamepadSnapshot::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20679,9 +20743,10 @@ pub fn GCGamepadSnapshot::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20690,9 +20755,10 @@ pub fn GCGamepadSnapshot::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20701,9 +20767,10 @@ pub fn GCGamepadSnapshot::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20717,9 +20784,10 @@ pub fn GCGamepadSnapshot::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -20733,9 +20801,10 @@ pub fn GCGamepadSnapshot::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20744,9 +20813,10 @@ pub fn GCGamepadSnapshot::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20756,9 +20826,10 @@ pub fn GCGamepadSnapshot::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -20782,9 +20853,10 @@ pub fn GCGamepadSnapshot::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -20796,9 +20868,10 @@ pub fn GCGamepadSnapshot::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20807,9 +20880,10 @@ pub fn GCGamepadSnapshot::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20818,9 +20892,10 @@ pub fn GCGamepadSnapshot::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn[S : @Foundation.ToNSString] GCGamepadSnapshot::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -20840,9 +20915,10 @@ pub fn[S : @Foundation.ToNSString] GCGamepadSnapshot::key_paths_for_values_affec
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn[S : @Foundation.ToNSString] GCGamepadSnapshot::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -20855,9 +20931,10 @@ pub fn[S : @Foundation.ToNSString] GCGamepadSnapshot::automatically_notifies_obs
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn[S : @Foundation.ToNSString] GCGamepadSnapshot::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -20875,9 +20952,10 @@ pub fn[S : @Foundation.ToNSString] GCGamepadSnapshot::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -20895,9 +20973,10 @@ pub fn GCGamepadSnapshot::class_fallbacks_for_keyed_archiver() -> @Foundation.NS
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCGamepadSnapshot"),
@@ -20909,6 +20988,7 @@ pub fn GCGamepadSnapshot::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `GCGamepadSnapshot::alloc()` then `GCGamepadSnapshot::init_with_snapshot_data`.
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn GCGamepadSnapshot::new_with_snapshot_data(
   data : @Foundation.NSData,
 ) -> GCGamepadSnapshot {
@@ -20997,9 +21077,10 @@ pub fn GCExtendedGamepad::set_value_changed_handler_raw(
 /// If your application is heavily multithreaded this may also be useful to guarantee atomicity of input handling as
 /// a snapshot will not change based on user input once it is taken.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController capture] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcextendedgamepad/savesnapshot()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController capture] method instead.")
 pub fn GCExtendedGamepad::save_snapshot(
   self : GCExtendedGamepad,
 ) -> GCExtendedGamepadSnapshot {
@@ -21671,9 +21752,10 @@ pub fn GCExtendedGamepad::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcextendedgamepadsnapshot/snapshotdata
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::snapshot_data(
   self : GCExtendedGamepadSnapshot,
 ) -> @Foundation.NSData {
@@ -21690,9 +21772,10 @@ pub fn GCExtendedGamepadSnapshot::snapshot_data(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcextendedgamepadsnapshot/snapshotdata
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::set_snapshot_data(
   self : GCExtendedGamepadSnapshot,
   value : @Foundation.NSData,
@@ -21705,9 +21788,10 @@ pub fn GCExtendedGamepadSnapshot::set_snapshot_data(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcextendedgamepadsnapshot/init(snapshotdata:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::init_with_snapshot_data(
   self : GCExtendedGamepadSnapshot,
   data : @Foundation.NSData,
@@ -21726,9 +21810,10 @@ pub fn GCExtendedGamepadSnapshot::init_with_snapshot_data(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcextendedgamepadsnapshot/init(controller:snapshotdata:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::init_with_controller(
   self : GCExtendedGamepadSnapshot,
   controller : GCController,
@@ -21750,9 +21835,10 @@ pub fn GCExtendedGamepadSnapshot::init_with_controller(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -21761,9 +21847,10 @@ pub fn GCExtendedGamepadSnapshot::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -21772,9 +21859,10 @@ pub fn GCExtendedGamepadSnapshot::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::init(
   self : GCExtendedGamepadSnapshot,
 ) -> GCExtendedGamepadSnapshot {
@@ -21791,9 +21879,10 @@ pub fn GCExtendedGamepadSnapshot::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::new() -> GCExtendedGamepadSnapshot {
   GCExtendedGamepadSnapshot::from_object(
     @Objc2Runtime.nonnull_result(
@@ -21808,9 +21897,10 @@ pub fn GCExtendedGamepadSnapshot::new() -> GCExtendedGamepadSnapshot {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::alloc() -> GCExtendedGamepadSnapshot {
   GCExtendedGamepadSnapshot::from_object(
     @Objc2Runtime.nonnull_result(
@@ -21825,9 +21915,10 @@ pub fn GCExtendedGamepadSnapshot::alloc() -> GCExtendedGamepadSnapshot {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -21839,9 +21930,10 @@ pub fn GCExtendedGamepadSnapshot::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -21853,9 +21945,10 @@ pub fn GCExtendedGamepadSnapshot::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -21872,9 +21965,10 @@ pub fn GCExtendedGamepadSnapshot::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -21884,9 +21978,10 @@ pub fn GCExtendedGamepadSnapshot::is_subclass_of_class(a_class : Class) -> Bool 
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -21896,9 +21991,10 @@ pub fn GCExtendedGamepadSnapshot::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -21908,9 +22004,10 @@ pub fn GCExtendedGamepadSnapshot::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -21919,9 +22016,10 @@ pub fn GCExtendedGamepadSnapshot::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -21930,9 +22028,10 @@ pub fn GCExtendedGamepadSnapshot::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -21941,9 +22040,10 @@ pub fn GCExtendedGamepadSnapshot::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -21957,9 +22057,10 @@ pub fn GCExtendedGamepadSnapshot::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -21973,9 +22074,10 @@ pub fn GCExtendedGamepadSnapshot::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -21984,9 +22086,10 @@ pub fn GCExtendedGamepadSnapshot::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -21996,9 +22099,10 @@ pub fn GCExtendedGamepadSnapshot::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -22022,9 +22126,10 @@ pub fn GCExtendedGamepadSnapshot::cancel_previous_perform_requests_with_target_s
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -22036,9 +22141,10 @@ pub fn GCExtendedGamepadSnapshot::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -22047,9 +22153,10 @@ pub fn GCExtendedGamepadSnapshot::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -22058,9 +22165,10 @@ pub fn GCExtendedGamepadSnapshot::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn[S : @Foundation.ToNSString] GCExtendedGamepadSnapshot::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -22080,9 +22188,10 @@ pub fn[S : @Foundation.ToNSString] GCExtendedGamepadSnapshot::key_paths_for_valu
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn[S : @Foundation.ToNSString] GCExtendedGamepadSnapshot::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -22095,9 +22204,10 @@ pub fn[S : @Foundation.ToNSString] GCExtendedGamepadSnapshot::automatically_noti
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn[S : @Foundation.ToNSString] GCExtendedGamepadSnapshot::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -22115,9 +22225,10 @@ pub fn[S : @Foundation.ToNSString] GCExtendedGamepadSnapshot::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -22135,9 +22246,10 @@ pub fn GCExtendedGamepadSnapshot::class_fallbacks_for_keyed_archiver() -> @Found
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCExtendedGamepadSnapshot"),
@@ -22149,6 +22261,7 @@ pub fn GCExtendedGamepadSnapshot::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `GCExtendedGamepadSnapshot::alloc()` then `GCExtendedGamepadSnapshot::init_with_snapshot_data`.
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn GCExtendedGamepadSnapshot::new_with_snapshot_data(
   data : @Foundation.NSData,
 ) -> GCExtendedGamepadSnapshot {
@@ -24384,9 +24497,10 @@ pub fn GCMicroGamepad::set_value_changed_handler_raw(
 ///
 /// GCMicroGamepadSnapshot
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController capture] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcmicrogamepad/savesnapshot()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController capture] method instead.")
 pub fn GCMicroGamepad::save_snapshot(
   self : GCMicroGamepad,
 ) -> GCMicroGamepadSnapshot {
@@ -24910,9 +25024,10 @@ pub fn GCMicroGamepad::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcmicrogamepadsnapshot/snapshotdata
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::snapshot_data(
   self : GCMicroGamepadSnapshot,
 ) -> @Foundation.NSData {
@@ -24929,9 +25044,10 @@ pub fn GCMicroGamepadSnapshot::snapshot_data(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcmicrogamepadsnapshot/snapshotdata
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::set_snapshot_data(
   self : GCMicroGamepadSnapshot,
   value : @Foundation.NSData,
@@ -24944,9 +25060,10 @@ pub fn GCMicroGamepadSnapshot::set_snapshot_data(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcmicrogamepadsnapshot/init(snapshotdata:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::init_with_snapshot_data(
   self : GCMicroGamepadSnapshot,
   data : @Foundation.NSData,
@@ -24965,9 +25082,10 @@ pub fn GCMicroGamepadSnapshot::init_with_snapshot_data(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcmicrogamepadsnapshot/init(controller:snapshotdata:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::init_with_controller(
   self : GCMicroGamepadSnapshot,
   controller : GCController,
@@ -24989,9 +25107,10 @@ pub fn GCMicroGamepadSnapshot::init_with_controller(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25000,9 +25119,10 @@ pub fn GCMicroGamepadSnapshot::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25011,9 +25131,10 @@ pub fn GCMicroGamepadSnapshot::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::init(
   self : GCMicroGamepadSnapshot,
 ) -> GCMicroGamepadSnapshot {
@@ -25030,9 +25151,10 @@ pub fn GCMicroGamepadSnapshot::init(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::new() -> GCMicroGamepadSnapshot {
   GCMicroGamepadSnapshot::from_object(
     @Objc2Runtime.nonnull_result(
@@ -25047,9 +25169,10 @@ pub fn GCMicroGamepadSnapshot::new() -> GCMicroGamepadSnapshot {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::alloc() -> GCMicroGamepadSnapshot {
   GCMicroGamepadSnapshot::from_object(
     @Objc2Runtime.nonnull_result(
@@ -25064,9 +25187,10 @@ pub fn GCMicroGamepadSnapshot::alloc() -> GCMicroGamepadSnapshot {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -25078,9 +25202,10 @@ pub fn GCMicroGamepadSnapshot::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -25092,9 +25217,10 @@ pub fn GCMicroGamepadSnapshot::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -25111,9 +25237,10 @@ pub fn GCMicroGamepadSnapshot::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25123,9 +25250,10 @@ pub fn GCMicroGamepadSnapshot::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25135,9 +25263,10 @@ pub fn GCMicroGamepadSnapshot::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25147,9 +25276,10 @@ pub fn GCMicroGamepadSnapshot::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25158,9 +25288,10 @@ pub fn GCMicroGamepadSnapshot::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25169,9 +25300,10 @@ pub fn GCMicroGamepadSnapshot::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25180,9 +25312,10 @@ pub fn GCMicroGamepadSnapshot::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -25196,9 +25329,10 @@ pub fn GCMicroGamepadSnapshot::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -25212,9 +25346,10 @@ pub fn GCMicroGamepadSnapshot::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25223,9 +25358,10 @@ pub fn GCMicroGamepadSnapshot::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25235,9 +25371,10 @@ pub fn GCMicroGamepadSnapshot::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -25261,9 +25398,10 @@ pub fn GCMicroGamepadSnapshot::cancel_previous_perform_requests_with_target_sele
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -25275,9 +25413,10 @@ pub fn GCMicroGamepadSnapshot::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25286,9 +25425,10 @@ pub fn GCMicroGamepadSnapshot::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25297,9 +25437,10 @@ pub fn GCMicroGamepadSnapshot::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn[S : @Foundation.ToNSString] GCMicroGamepadSnapshot::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -25319,9 +25460,10 @@ pub fn[S : @Foundation.ToNSString] GCMicroGamepadSnapshot::key_paths_for_values_
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn[S : @Foundation.ToNSString] GCMicroGamepadSnapshot::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -25334,9 +25476,10 @@ pub fn[S : @Foundation.ToNSString] GCMicroGamepadSnapshot::automatically_notifie
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn[S : @Foundation.ToNSString] GCMicroGamepadSnapshot::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -25354,9 +25497,10 @@ pub fn[S : @Foundation.ToNSString] GCMicroGamepadSnapshot::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -25374,9 +25518,10 @@ pub fn GCMicroGamepadSnapshot::class_fallbacks_for_keyed_archiver() -> @Foundati
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"GCMicroGamepadSnapshot"),
@@ -25388,6 +25533,7 @@ pub fn GCMicroGamepadSnapshot::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `GCMicroGamepadSnapshot::alloc()` then `GCMicroGamepadSnapshot::init_with_snapshot_data`.
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn GCMicroGamepadSnapshot::new_with_snapshot_data(
   data : @Foundation.NSData,
 ) -> GCMicroGamepadSnapshot {
@@ -26554,9 +26700,10 @@ pub fn GCController::current() -> GCController? {
 /// microGamepad
 /// extendedGamepad
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the Menu button found on the controller's input profile, if it exists.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gccontroller/controllerpausedhandler
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the Menu button found on the controller's input profile, if it exists.")
 pub fn GCController::controller_paused_handler(
   self : GCController,
 ) -> @Objc2Runtime.Block? {
@@ -26579,9 +26726,10 @@ pub fn GCController::controller_paused_handler(
 /// microGamepad
 /// extendedGamepad
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the Menu button found on the controller's input profile, if it exists.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gccontroller/controllerpausedhandler
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the Menu button found on the controller's input profile, if it exists.")
 pub fn GCController::set_controller_paused_handler(
   self : GCController,
   value : (GCController) -> Unit,
@@ -26778,9 +26926,10 @@ pub fn GCController::physical_input_profile(
 /// application requires a specific kind of profile.
 /// motion
 ///
-/// Deprecated: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gccontroller/gamepad
+#deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, visionOS 1.0.")
 pub fn GCController::gamepad(self : GCController) -> GCGamepad? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -37273,9 +37422,10 @@ extern "C" fn objc2_ffi_gc_gamepad_snap_shot_data_v100_from_ns_data(
 ///
 /// Returns: NO if data is nil, snapshotData is nil or the contents of data does not contain a compatible snapshot. YES for all other cases.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcgamepadsnapshotdatav100fromnsdata(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn gc_gamepad_snap_shot_data_v100_from_ns_data(
   data : @Foundation.NSData?,
 ) -> (
@@ -37322,9 +37472,10 @@ extern "C" fn objc2_ffi_ns_data_from_gc_gamepad_snap_shot_data_v100() -> Nullabl
 ///
 /// Returns: nil if the snapshot is NULL, otherwise an NSData instance compatible with GCGamepadSnapshot.snapshotData
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/nsdatafromgcgamepadsnapshotdatav100(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use GCExtendedGamepad instead.")
 pub fn ns_data_from_gc_gamepad_snap_shot_data_v100() -> (
   Object?,
   (
@@ -37381,9 +37532,10 @@ extern "C" fn objc2_ffi_gc_extended_gamepad_snapshot_data_from_ns_data(
 ///
 /// Returns: NO if data is nil, snapshotData is nil or the contents of data does not contain a compatible snapshot. YES for all other cases.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcextendedgamepadsnapshotdatafromnsdata(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn gc_extended_gamepad_snapshot_data_from_ns_data(
   snapshot_data : @Objc2Runtime.Ptr,
   data : @Foundation.NSData?,
@@ -37406,9 +37558,10 @@ extern "C" fn objc2_ffi_ns_data_from_gc_extended_gamepad_snapshot_data(
 ///
 /// Returns: nil if the snapshot is NULL, otherwise an NSData instance compatible with GCExtendedGamepadSnapshot.snapshotData
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/nsdatafromgcextendedgamepadsnapshotdata(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn ns_data_from_gc_extended_gamepad_snapshot_data(
   snapshot_data : @Objc2Runtime.Ptr,
 ) -> @Foundation.NSData? {
@@ -37428,9 +37581,10 @@ extern "C" fn objc2_ffi_gc_extended_gamepad_snap_shot_data_v100_from_ns_data(
 ///
 /// Returns: NO if data is nil, snapshotData is nil or the contents of data does not contain a compatible snapshot. YES for all other cases.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcextendedgamepadsnapshotdatav100fromnsdata(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn gc_extended_gamepad_snap_shot_data_v100_from_ns_data(
   data : @Foundation.NSData?,
 ) -> (
@@ -37489,9 +37643,10 @@ extern "C" fn objc2_ffi_ns_data_from_gc_extended_gamepad_snap_shot_data_v100() -
 ///
 /// Returns: nil if the snapshot is NULL, otherwise an NSData instance compatible with GCExtendedGamepadSnapshot.snapshotData
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/nsdatafromgcextendedgamepadsnapshotdatav100(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithExtendedGamepad] method instead.")
 pub fn ns_data_from_gc_extended_gamepad_snap_shot_data_v100() -> (
   Object?,
   (
@@ -39772,9 +39927,10 @@ extern "C" fn objc2_ffi_gc_micro_gamepad_snapshot_data_from_ns_data(
 ///
 /// Returns: NO if data is nil, snapshotData is nil or the contents of data does not contain a compatible snapshot. YES for all other cases.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcmicrogamepadsnapshotdatafromnsdata(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn gc_micro_gamepad_snapshot_data_from_ns_data(
   data : @Foundation.NSData?,
 ) -> (Bool, (UInt16, UInt16, Double, Double, Double, Double)) {
@@ -39803,9 +39959,10 @@ extern "C" fn objc2_ffi_ns_data_from_gc_micro_gamepad_snapshot_data() -> Nullabl
 ///
 /// Returns: nil if the snapshot is NULL, otherwise an NSData instance compatible with GCGamepadSnapshot.snapshotData
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/nsdatafromgcmicrogamepadsnapshotdata(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn ns_data_from_gc_micro_gamepad_snapshot_data() -> (
   Object?,
   (UInt16, UInt16, Double, Double, Double, Double),
@@ -39837,9 +39994,10 @@ extern "C" fn objc2_ffi_gc_micro_gamepad_snap_shot_data_v100_from_ns_data(
 ///
 /// Returns: NO if data is nil, snapshotData is nil or the contents of data does not contain a compatible snapshot. YES for all other cases.
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/gcmicrogamepadsnapshotdatav100fromnsdata(_:_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn gc_micro_gamepad_snap_shot_data_v100_from_ns_data(
   data : @Foundation.NSData?,
 ) -> (Bool, (UInt16, UInt16, Double, Double, Double, Double)) {
@@ -39868,9 +40026,10 @@ extern "C" fn objc2_ffi_ns_data_from_gc_micro_gamepad_snap_shot_data_v100() -> N
 ///
 /// Returns: nil if the snapshot is NULL, otherwise an NSData instance compatible with GCGamepadSnapshot.snapshotData
 ///
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.
 ///
 /// Docs: https://developer.apple.com/documentation/gamecontroller/nsdatafromgcmicrogamepadsnapshotdatav100(_:)
+#deprecated("Apple SDK: macOS 10.15, iOS 13.0, tvOS 13.0, visionOS 1.0. Use the -[GCController controllerWithMicroGamepad] method instead.")
 pub fn ns_data_from_gc_micro_gamepad_snap_shot_data_v100() -> (
   Object?,
   (UInt16, UInt16, Double, Double, Double, Double),

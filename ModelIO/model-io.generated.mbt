@@ -12050,9 +12050,10 @@ pub fn MDLTransform::init(self : MDLTransform) -> MDLTransform {
 }
 
 ///|
-/// Deprecated: macOS 10.13, iOS 11.0, tvOS 11.0, watchOS 4.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/modelio/mdltransform/init(identity:)
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
 pub fn MDLTransform::init_with_identity(self : MDLTransform) -> MDLTransform {
   MDLTransform::from_object(
     @Objc2Runtime.nonnull_result(
@@ -13070,6 +13071,7 @@ pub fn MDLTransform::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MDLTransform::alloc()` then `MDLTransform::init_with_identity`.
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
 pub fn MDLTransform::new_with_identity() -> MDLTransform {
   MDLTransform::init_with_identity(MDLTransform::alloc())
 }
@@ -26206,9 +26208,10 @@ pub fn MDLAsset::object_at_index(self : MDLAsset, index : UInt64) -> MDLObject {
 }
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/modelio/mdlasset/masters
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.")
 pub fn MDLAsset::masters(self : MDLAsset) -> MDLObjectContainerComponent {
   MDLObjectContainerComponent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -26223,9 +26226,10 @@ pub fn MDLAsset::masters(self : MDLAsset) -> MDLObjectContainerComponent {
 }
 
 ///|
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/modelio/mdlasset/masters
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.")
 pub fn MDLAsset::set_masters(
   self : MDLAsset,
   value : MDLObjectContainerComponent,
@@ -38969,7 +38973,10 @@ pub fn[S : @Foundation.ToNSString] MDLMesh::flip_texture_coordinates_in_attribut
 ///             vertices so faces do not share vertices. The vertex buffer and index
 ///             buffers on submeshes may grow to accommodate any vertices added.
 ///
+/// Deprecated (SDK): macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.
+///
 /// Docs: https://developer.apple.com/documentation/modelio/mdlmesh/makeverticesunique()
+#deprecated("Apple SDK: macOS 10.13, iOS 11.0, tvOS 11.0, visionOS 1.0.")
 pub fn MDLMesh::make_vertices_unique(self : MDLMesh) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -50305,6 +50312,8 @@ extern "C" fn mdlvoxelarray_initWithAsset_divisions_interiorShells_exteriorShell
 /// - `exteriorShells`: The number of shells to compute outside the surface shell
 /// - `patchRadius`: The radius of the largest model mending patch in world space units
 ///
+/// Deprecated on macOS 10.12; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/modelio/mdlvoxelarray/init(asset:divisions:interiorshells:exteriorshells:patchradius:)
 pub fn MDLVoxelArray::init_with_asset_divisions_interior_shells(
   self : MDLVoxelArray,
@@ -50352,6 +50361,8 @@ extern "C" fn mdlvoxelarray_initWithAsset_divisions_interiorNBWidth_exteriorNBWi
 /// - `interiorNBWidth`: The interior narrow band width in world space units
 /// - `exteriorNBWidth`: The exterior narrow band width in world space units
 /// - `patchRadius`: The radius of the largest model mending patch in world space units
+///
+/// Deprecated on macOS 10.12; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/modelio/mdlvoxelarray/init(asset:divisions:interiornbwidth:exteriornbwidth:patchradius:)
 pub fn MDLVoxelArray::init_with_asset_divisions_interior_nb_width(
@@ -50592,6 +50603,8 @@ extern "C" fn mdlvoxelarray_setVoxelsForMesh_divisions_interiorShells_exteriorSh
 /// - `exteriorShells`: The number of shells to compute outside the surface shell
 /// - `patchRadius`: The radius of the largest model mending patch in world space units
 ///
+/// Deprecated on macOS 10.12; still current on the other platforms.
+///
 /// Docs: https://developer.apple.com/documentation/modelio/mdlvoxelarray/setvoxelsfor(_:divisions:interiorshells:exteriorshells:patchradius:)
 pub fn MDLVoxelArray::set_voxels_for_mesh_divisions_interior_shells(
   self : MDLVoxelArray,
@@ -50633,6 +50646,8 @@ extern "C" fn mdlvoxelarray_setVoxelsForMesh_divisions_interiorNBWidth_exteriorN
 /// - `interiorNBWidth`: The interior narrow band width in world space units
 /// - `exteriorNBWidth`: The exterior narrow band width in world space units
 /// - `patchRadius`: The radius of the largest model mending patch in world space units
+///
+/// Deprecated on macOS 10.12; still current on the other platforms.
 ///
 /// Docs: https://developer.apple.com/documentation/modelio/mdlvoxelarray/setvoxelsfor(_:divisions:interiornbwidth:exteriornbwidth:patchradius:)
 pub fn MDLVoxelArray::set_voxels_for_mesh_divisions_interior_nb_width(

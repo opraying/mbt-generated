@@ -1821,9 +1821,10 @@ pub fn CWInterface::configuration(self : CWInterface) -> CWConfiguration? {
 /// Returns an empty NSArray object if no Wi-Fi interfaces exist.
 /// Returns nil if an error occurs.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[CWWiFiClient interfaceNames] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/interfacenames()
+#deprecated("Apple SDK: macOS 10.10. Use -[CWWiFiClient interfaceNames] instead.")
 pub fn CWInterface::interface_names() -> @Foundation.NSSetOf[
   @Foundation.NSString,
 ]? {
@@ -1842,9 +1843,10 @@ pub fn CWInterface::interface_names() -> @Foundation.NSSetOf[
 ///|
 /// Convenience method for getting a CWInterface object for the default Wi-Fi interface.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[CWWiFiClient interface] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/interface
+#deprecated("Apple SDK: macOS 10.10. Use -[CWWiFiClient interface] instead.")
 pub fn CWInterface::interface() -> CWInterface {
   CWInterface::from_object(
     @Objc2Runtime.nonnull_result(
@@ -1868,9 +1870,10 @@ pub fn CWInterface::interface() -> CWInterface {
 /// Use +[CWInterface interfaceNames] to get a list of available Wi-Fi interface names.
 /// Returns a CWInterface object for the default Wi-Fi interface if no interface name is specified.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[CWWiFiClient interfaceWithName:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/init(name:)
+#deprecated("Apple SDK: macOS 10.10. Use -[CWWiFiClient interfaceWithName:] instead.")
 pub fn CWInterface::interface_with_name(
   name : @Foundation.NSString?,
 ) -> CWInterface {
@@ -1902,9 +1905,10 @@ pub fn CWInterface::interface_with_name(
 /// Use +[CWInterface interfaceNames] to get a list of available Wi-Fi interface names.
 /// Returns a CWInterface object for the default Wi-Fi interface if no interface name is specified.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[CWWiFiClient interfaceWithName:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/init(interfacename:)
+#deprecated("Apple SDK: macOS 10.10. Use -[CWWiFiClient interfaceWithName:] instead.")
 pub fn CWInterface::init_with_interface_name(
   self : CWInterface,
   name : @Foundation.NSString?,
@@ -2454,9 +2458,10 @@ extern "C" fn cwinterface_startIBSSModeWithSSID_security_channel_password_error_
 ///
 /// Creates a computer-to-computer (IBSS) network.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/startibssmode(withssid:security:channel:password:)
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn CWInterface::start_ibss_mode_with_ssid(
   self : CWInterface,
   ssid_data : @Foundation.NSData,
@@ -2866,6 +2871,7 @@ pub fn CWInterface::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `CWInterface::alloc()` then `CWInterface::init_with_interface_name`.
+#deprecated("Apple SDK: macOS 10.10. Use -[CWWiFiClient interfaceWithName:] instead.")
 pub fn CWInterface::new_with_interface_name(
   name : @Foundation.NSString?,
 ) -> CWInterface {
@@ -2988,9 +2994,10 @@ pub fn CWWiFiClient::interface_names(
 }
 
 ///|
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use -[CWWiFiClient interfaceNames] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/interfacenames()-swift.type.method
+#deprecated("Apple SDK: macOS 13.0. Use -[CWWiFiClient interfaceNames] instead.")
 pub fn CWWiFiClient::interface_names_cls() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ]? {
@@ -4684,9 +4691,10 @@ pub fn CWMutableConfiguration::set_require_administrator_for_power(
 ///|
 /// Set the preference to require an administrator password to change networks.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/requireadministratorforibssmode
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn CWMutableConfiguration::require_administrator_for_ibss_mode(
   self : CWMutableConfiguration,
 ) -> Bool {
@@ -4699,9 +4707,10 @@ pub fn CWMutableConfiguration::require_administrator_for_ibss_mode(
 ///|
 /// Set the preference to require an administrator password to change networks.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/requireadministratorforibssmode
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn CWMutableConfiguration::set_require_administrator_for_ibss_mode(
   self : CWMutableConfiguration,
   value : Bool,
@@ -8716,9 +8725,10 @@ extern "C" fn objc2_lane_cw_keychain_copy_eap_username_and_password_1(
 /// Finds and returns the 802.1X username and password stored for the specified SSID.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainFindWiFiEAPUsernameAndPassword() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopyeapusernameandpassword
+#deprecated("Apple SDK: macOS 10.9. Use CWKeychainFindWiFiEAPUsernameAndPassword() instead.")
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_username_and_password(
   ssid_data : S,
 ) -> (
@@ -8764,9 +8774,10 @@ extern "C" fn objc2_ffi_cw_keychain_set_eap_username_and_password(
 /// Sets the 802.1X username and password for the specified SSID.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainSetWiFiEAPUsernameAndPassword() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainseteapusernameandpassword
+#deprecated("Apple SDK: macOS 10.9. Use CWKeychainSetWiFiEAPUsernameAndPassword() instead.")
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_username_and_password_status(
   ssid_data : S,
   username : @CoreFoundation.CFString?,
@@ -8807,11 +8818,12 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_username_and_password_s
 /// Sets the 802.1X username and password for the specified SSID.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainSetWiFiEAPUsernameAndPassword() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainseteapusernameandpassword
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_set_eap_username_and_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9. Use CWKeychainSetWiFiEAPUsernameAndPassword() instead.")
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_username_and_password(
   ssid_data : S,
   username : @CoreFoundation.CFString?,
@@ -8847,9 +8859,10 @@ extern "C" fn objc2_cfp_cw_keychain_delete_eap_username_and_password_status(
 /// Deletes the 802.1X username and password for the specified SSID.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainDeleteWiFiEAPUsernameAndPassword() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaindeleteeapusernameandpassword
+#deprecated("Apple SDK: macOS 10.9. Use CWKeychainDeleteWiFiEAPUsernameAndPassword() instead.")
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_eap_username_and_password_status(
   ssid_data : S,
 ) -> Int32 {
@@ -8894,7 +8907,7 @@ extern "C" fn objc2_ffi_cw_keychain_copy_eap_identity(
 /// Finds and returns the identity stored for the specified SSID and keychain domain.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainCopyWiFiEAPIdentity() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopyeapidentity
 fn objc2_st_cw_keychain_copy_eap_identity(
@@ -8934,11 +8947,12 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_identity_status(
 /// Finds and returns the identity stored for the specified SSID and keychain domain.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainCopyWiFiEAPIdentity() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopyeapidentity
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_copy_eap_identity_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9. Use CWKeychainCopyWiFiEAPIdentity() instead.")
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_identity(
   ssid_data : S,
 ) -> @Objc2Runtime.CFRetained[@Security.SecIdentity]? raise {
@@ -8974,9 +8988,10 @@ extern "C" fn objc2_ffi_cw_keychain_set_eap_identity(
 /// Associates an identity to the specified SSID.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainSetWiFiEAPIdentity() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainseteapidentity
+#deprecated("Apple SDK: macOS 10.9. Use CWKeychainSetWiFiEAPIdentity() instead.")
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_identity_status(
   ssid_data : S,
   identity : @Security.SecIdentity?,
@@ -9008,11 +9023,12 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_identity_status(
 /// Associates an identity to the specified SSID.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainSetWiFiEAPIdentity() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainseteapidentity
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_set_eap_identity_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9. Use CWKeychainSetWiFiEAPIdentity() instead.")
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_identity(
   ssid_data : S,
   identity : @Security.SecIdentity?,
@@ -9049,9 +9065,10 @@ extern "C" fn objc2_cfp_cw_keychain_set_password_status(
 /// Sets the Wi-Fi network keychain password for the specified SSID.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainSetWiFiPassword() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainsetpassword
+#deprecated("Apple SDK: macOS 10.9. Use CWKeychainSetWiFiPassword() instead.")
 pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString] cw_keychain_set_password_status(
   ssid_data : S,
   password : S2,
@@ -9100,7 +9117,7 @@ extern "C" fn objc2_ffi_cw_keychain_copy_password(
 /// Finds and returns (by reference) the password for the specified SSID.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainFindWiFiPassword() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopypassword
 fn objc2_st_cw_keychain_copy_password(
@@ -9140,11 +9157,12 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_password_status(
 /// Finds and returns (by reference) the password for the specified SSID.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainFindWiFiPassword() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopypassword
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_copy_password_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.9. Use CWKeychainFindWiFiPassword() instead.")
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_password(
   ssid_data : S,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise {
@@ -9175,9 +9193,10 @@ extern "C" fn objc2_cfp_cw_keychain_delete_password_status(
 /// Deletes the password for the specified SSID and keychain domain.
 /// The keychain used is determined by the SecPreferencesDomain of the caller as returned by SecKeychainGetPreferenceDomain().
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. Use CWKeychainDeleteWiFiPassword() instead.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaindeletepassword
+#deprecated("Apple SDK: macOS 10.9. Use CWKeychainDeleteWiFiPassword() instead.")
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_password_status(
   ssid_data : S,
 ) -> Int32 {

@@ -4282,10 +4282,11 @@ pub fn audio_device_get_nearest_start_time(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwareaddrunloopsource
 #borrow(in_run_loop_source)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn audio_hardware_add_run_loop_source_status(
   in_run_loop_source : @CoreFoundation.CFRunLoopSource,
 ) -> Int32 = "objc2_AudioHardwareAddRunLoopSource"
@@ -4318,10 +4319,11 @@ pub fn audio_hardware_add_run_loop_source(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwareremoverunloopsource
 #borrow(in_run_loop_source)
+#deprecated("Apple SDK: macOS 10.7.")
 pub extern "C" fn audio_hardware_remove_run_loop_source_status(
   in_run_loop_source : @CoreFoundation.CFRunLoopSource,
 ) -> Int32 = "objc2_AudioHardwareRemoveRunLoopSource"
@@ -4365,9 +4367,10 @@ extern "C" fn objc2_ffi_audio_hardware_get_property_info(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwaregetpropertyinfo
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_hardware_get_property_info_status(
   in_property_id : UInt32,
 ) -> (Int32, UInt32, Bool) raise @Objc2Runtime.CocoaError {
@@ -4404,11 +4407,12 @@ pub fn audio_hardware_get_property_info_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwaregetpropertyinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_get_property_info_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_hardware_get_property_info(
   in_property_id : UInt32,
 ) -> (UInt32, Bool) raise {
@@ -4449,9 +4453,10 @@ extern "C" fn objc2_ffi_audio_hardware_get_property(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwaregetproperty
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_hardware_get_property_status(
   in_property_id : UInt32,
   io_property_data_size : Ref[UInt32],
@@ -4492,11 +4497,12 @@ pub fn audio_hardware_get_property_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwaregetproperty
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_get_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_hardware_get_property(
   in_property_id : UInt32,
   io_property_data_size : Ref[UInt32],
@@ -4540,9 +4546,10 @@ extern "C" fn objc2_ffi_audio_hardware_set_property(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwaresetproperty
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_hardware_set_property_status(
   in_property_id : UInt32,
   in_property_data_size : UInt32,
@@ -4577,11 +4584,12 @@ pub fn audio_hardware_set_property_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwaresetproperty
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_set_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_hardware_set_property(
   in_property_id : UInt32,
   in_property_data_size : UInt32,
@@ -4623,9 +4631,10 @@ extern "C" fn objc2_ffi_audio_hardware_add_property_listener(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwareaddpropertylistener
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_hardware_add_property_listener_status(
   in_property_id : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -4658,11 +4667,12 @@ pub fn audio_hardware_add_property_listener_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwareaddpropertylistener
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_add_property_listener_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_hardware_add_property_listener(
   in_property_id : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -4702,9 +4712,10 @@ extern "C" fn objc2_ffi_audio_hardware_remove_property_listener(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwareremovepropertylistener
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_hardware_remove_property_listener_status(
   in_property_id : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -4734,11 +4745,12 @@ pub fn audio_hardware_remove_property_listener_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiohardwareremovepropertylistener
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_hardware_remove_property_listener_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_hardware_remove_property_listener(
   in_property_id : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -4781,9 +4793,10 @@ extern "C" fn objc2_ffi_audio_device_add_io_proc(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceaddioproc
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn audio_device_add_io_proc_status(
   in_device : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -4820,11 +4833,12 @@ pub fn audio_device_add_io_proc_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceaddioproc
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_add_io_proc_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn audio_device_add_io_proc(
   in_device : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -4858,9 +4872,10 @@ extern "C" fn objc2_ffi_audio_device_remove_io_proc(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceremoveioproc
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn audio_device_remove_io_proc_status(
   in_device : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -4883,11 +4898,12 @@ pub fn audio_device_remove_io_proc_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceremoveioproc
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_remove_io_proc_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn audio_device_remove_io_proc(
   in_device : UInt32,
   in_proc : @Objc2Runtime.Ptr,
@@ -4947,9 +4963,10 @@ extern "C" fn objc2_ffi_audio_device_read(
 ///                 kAudioHardwareUnsupportedOperationError will be returned if the AudioDevice does
 ///                 not support direct reading.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceread
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn audio_device_read_status(
   in_device : UInt32,
   in_start_time : (
@@ -5017,11 +5034,12 @@ pub fn audio_device_read_status(
 ///                 kAudioHardwareUnsupportedOperationError will be returned if the AudioDevice does
 ///                 not support direct reading.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceread
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_read_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn audio_device_read(
   in_device : UInt32,
   in_start_time : (
@@ -5084,9 +5102,10 @@ extern "C" fn objc2_ffi_audio_device_get_property_info(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicegetpropertyinfo
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_device_get_property_info_status(
   in_device : UInt32,
   in_channel : UInt32,
@@ -5135,11 +5154,12 @@ pub fn audio_device_get_property_info_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicegetpropertyinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_get_property_info_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_device_get_property_info(
   in_device : UInt32,
   in_channel : UInt32,
@@ -5191,9 +5211,10 @@ extern "C" fn objc2_ffi_audio_device_get_property(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicegetproperty
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_device_get_property_status(
   in_device : UInt32,
   in_channel : UInt32,
@@ -5245,11 +5266,12 @@ pub fn audio_device_get_property_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicegetproperty
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_get_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_device_get_property(
   in_device : UInt32,
   in_channel : UInt32,
@@ -5325,9 +5347,10 @@ extern "C" fn objc2_ffi_audio_device_set_property(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicesetproperty
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_device_set_property_status(
   in_device : UInt32,
   in_when : (
@@ -5450,11 +5473,12 @@ pub fn audio_device_set_property_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodevicesetproperty
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_set_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_device_set_property(
   in_device : UInt32,
   in_when : (
@@ -5526,9 +5550,10 @@ extern "C" fn objc2_ffi_audio_device_add_property_listener(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceaddpropertylistener
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_device_add_property_listener_status(
   in_device : UInt32,
   in_channel : UInt32,
@@ -5573,11 +5598,12 @@ pub fn audio_device_add_property_listener_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceaddpropertylistener
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_add_property_listener_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_device_add_property_listener(
   in_device : UInt32,
   in_channel : UInt32,
@@ -5629,9 +5655,10 @@ extern "C" fn objc2_ffi_audio_device_remove_property_listener(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceremovepropertylistener
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_device_remove_property_listener_status(
   in_device : UInt32,
   in_channel : UInt32,
@@ -5673,11 +5700,12 @@ pub fn audio_device_remove_property_listener_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiodeviceremovepropertylistener
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_device_remove_property_listener_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_device_remove_property_listener(
   in_device : UInt32,
   in_channel : UInt32,
@@ -5723,9 +5751,10 @@ extern "C" fn objc2_ffi_audio_stream_get_property_info(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamgetpropertyinfo
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_stream_get_property_info_status(
   in_stream : UInt32,
   in_channel : UInt32,
@@ -5766,11 +5795,12 @@ pub fn audio_stream_get_property_info_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamgetpropertyinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_stream_get_property_info_status` returns the raw code first.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_stream_get_property_info(
   in_stream : UInt32,
   in_channel : UInt32,
@@ -5818,9 +5848,10 @@ extern "C" fn objc2_ffi_audio_stream_get_property(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamgetproperty
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_stream_get_property_status(
   in_stream : UInt32,
   in_channel : UInt32,
@@ -5868,11 +5899,12 @@ pub fn audio_stream_get_property_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamgetproperty
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_stream_get_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_stream_get_property(
   in_stream : UInt32,
   in_channel : UInt32,
@@ -5944,9 +5976,10 @@ extern "C" fn objc2_ffi_audio_stream_set_property(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamsetproperty
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_stream_set_property_status(
   in_stream : UInt32,
   in_when : (
@@ -6065,11 +6098,12 @@ pub fn audio_stream_set_property_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamsetproperty
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_stream_set_property_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_stream_set_property(
   in_stream : UInt32,
   in_when : (
@@ -6136,9 +6170,10 @@ extern "C" fn objc2_ffi_audio_stream_add_property_listener(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamaddpropertylistener
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_stream_add_property_listener_status(
   in_stream : UInt32,
   in_channel : UInt32,
@@ -6179,11 +6214,12 @@ pub fn audio_stream_add_property_listener_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamaddpropertylistener
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_stream_add_property_listener_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_stream_add_property_listener(
   in_stream : UInt32,
   in_channel : UInt32,
@@ -6231,9 +6267,10 @@ extern "C" fn objc2_ffi_audio_stream_remove_property_listener(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamremovepropertylistener
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_stream_remove_property_listener_status(
   in_stream : UInt32,
   in_channel : UInt32,
@@ -6271,11 +6308,12 @@ pub fn audio_stream_remove_property_listener_status(
 ///
 /// Returns: An OSStatus indicating success or failure.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/coreaudio/audiostreamremovepropertylistener
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_stream_remove_property_listener_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn audio_stream_remove_property_listener(
   in_stream : UInt32,
   in_channel : UInt32,

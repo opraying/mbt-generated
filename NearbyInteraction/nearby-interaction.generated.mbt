@@ -6230,9 +6230,10 @@ pub fn NISession::world_transform_for_object(
 ///|
 /// Whether or not this device is capable of participating in a nearby interaction session.
 ///
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0, watchOS 9.0.
 ///
 /// Docs: https://developer.apple.com/documentation/nearbyinteraction/nisession/issupported
+#deprecated("Apple SDK: iOS 16.0, watchOS 9.0.")
 pub fn NISession::is_supported() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NISession"),

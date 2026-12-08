@@ -1966,7 +1966,10 @@ pub fn MTLFXTemporalScalerBase::reactive_mask_texture_usage(
 ///
 /// Since: macOS 14.4, iOS 17.4, tvOS 17.4, watchOS 10.4 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/metalfx/mtlfxtemporalscalerbase/reactivetextureusage
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn MTLFXTemporalScalerBase::reactive_texture_usage(
   self : MTLFXTemporalScalerBase,
 ) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError {
@@ -4700,7 +4703,10 @@ pub fn MTLFXTemporalDenoisedScalerBase::reactive_mask_texture_usage(
 ///
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/metalfx/mtlfxtemporaldenoisedscalerbase/reactivetextureusage
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn MTLFXTemporalDenoisedScalerBase::reactive_texture_usage(
   self : MTLFXTemporalDenoisedScalerBase,
 ) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError {

@@ -1871,9 +1871,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::set_no
 ///
 /// Unsupported method.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/setnodecredentialsusingkerberoscache:error:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @Foundation.ToNSString] ODRecord::set_node_credentials_using_kerberos_cache(
   self : ODRecord,
   in_cache_name : S,
@@ -1895,9 +1896,10 @@ pub fn[S : @Foundation.ToNSString] ODRecord::set_node_credentials_using_kerberos
 /// Returns a dictionary containing the password policy for the record if available.  If no policy for record
 ///             nil will be returned.  outError is optional parameter, nil can be passed if error details are not needed.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. use effectivePoliciesAndReturnError.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/passwordpolicyandreturnerror:
+#deprecated("Apple SDK: macOS 10.9. use effectivePoliciesAndReturnError.")
 pub fn ODRecord::password_policy(
   self : ODRecord,
 ) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
@@ -2240,9 +2242,10 @@ pub fn ODRecord::delete_record(
 ///
 /// This will copy any policies configured for the record.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use accountPoliciesAndReturnError:.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/policies()
+#deprecated("Apple SDK: macOS 10.10. use accountPoliciesAndReturnError:.")
 pub fn ODRecord::policies(
   self : ODRecord,
 ) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
@@ -2264,9 +2267,10 @@ pub fn ODRecord::policies(
 ///
 /// This will copy any policies configured for the record.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use authenticationAllowedAndReturnError: and similar methods.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/effectivepolicies()
+#deprecated("Apple SDK: macOS 10.10. use authenticationAllowedAndReturnError: and similar methods.")
 pub fn ODRecord::effective_policies(
   self : ODRecord,
 ) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
@@ -2290,9 +2294,10 @@ pub fn ODRecord::effective_policies(
 ///             for the policy in question.  For example, if password history is available, it will state how much history is
 ///             supported.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/supportedpolicies()
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn ODRecord::supported_policies(
   self : ODRecord,
 ) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
@@ -2314,9 +2319,10 @@ pub fn ODRecord::supported_policies(
 ///
 /// This will set the policy for the record.  Policies are evaluated in combination with node-level policies.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use setAccountPolicies:error:.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/setpolicies(_:)
+#deprecated("Apple SDK: macOS 10.10. use setAccountPolicies:error:.")
 pub fn ODRecord::set_policies(
   self : ODRecord,
   policies : @Foundation.NSDictionary,
@@ -2336,9 +2342,10 @@ pub fn ODRecord::set_policies(
 ///
 /// This will set a specific policy setting for the record.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use addAccountPolicy:toCategory:error:.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/setpolicy(_:value:)
+#deprecated("Apple SDK: macOS 10.10. use addAccountPolicy:toCategory:error:.")
 pub fn[S : @Foundation.ToNSString] ODRecord::set_policy(
   self : ODRecord,
   policy : S,
@@ -2361,9 +2368,10 @@ pub fn[S : @Foundation.ToNSString] ODRecord::set_policy(
 ///
 /// This will remove a specific policy setting from the record.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use removeAccountPolicy:fromCategory:error:.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecord/removepolicy(_:)
+#deprecated("Apple SDK: macOS 10.10. use removeAccountPolicy:fromCategory:error:.")
 pub fn[S : @Foundation.ToNSString] ODRecord::remove_policy(
   self : ODRecord,
   policy : S,
@@ -3457,9 +3465,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::set_cred
 ///
 /// Unsupported method.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/setcredentialsusingkerberoscache:error:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn[S : @Foundation.ToNSString] ODNode::set_credentials_using_kerberos_cache(
   self : ODNode,
   in_cache_name : S,
@@ -3629,9 +3638,10 @@ pub fn ODNode::configuration(self : ODNode) -> ODConfiguration? {
 ///
 /// This will copy any policies configured for the node.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use accountPoliciesAndReturnError:.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/policies()
+#deprecated("Apple SDK: macOS 10.10. use accountPoliciesAndReturnError:.")
 pub fn ODNode::policies(
   self : ODNode,
 ) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
@@ -3655,9 +3665,10 @@ pub fn ODNode::policies(
 ///             for the policy in question.  For example, if password history is available, it will state how much history is
 ///             supported.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/supportedpolicies()
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn ODNode::supported_policies(
   self : ODNode,
 ) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError {
@@ -3679,9 +3690,10 @@ pub fn ODNode::supported_policies(
 ///
 /// This will set the policy for the node.  Policies are evaluated in combination with record-level policies.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use setAccountPolicies:error:.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/setpolicies(_:)
+#deprecated("Apple SDK: macOS 10.10. use setAccountPolicies:error:.")
 pub fn ODNode::set_policies(
   self : ODNode,
   policies : @Foundation.NSDictionary,
@@ -3701,9 +3713,10 @@ pub fn ODNode::set_policies(
 ///
 /// This will set a specific policy setting for the node.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use addAccountPolicy:toCategory:error:.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/setpolicy(_:value:)
+#deprecated("Apple SDK: macOS 10.10. use addAccountPolicy:toCategory:error:.")
 pub fn[S : @Foundation.ToNSString] ODNode::set_policy(
   self : ODNode,
   policy : S,
@@ -3726,9 +3739,10 @@ pub fn[S : @Foundation.ToNSString] ODNode::set_policy(
 ///
 /// This will remove a specific policy setting from the node.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use removeAccountPolicy:fromCategory:error:.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnode/removepolicy(_:)
+#deprecated("Apple SDK: macOS 10.10. use removeAccountPolicy:fromCategory:error:.")
 pub fn[S : @Foundation.ToNSString] ODNode::remove_policy(
   self : ODNode,
   policy : S,
@@ -9898,7 +9912,7 @@ pub fn[
 ///
 /// Unsupported function.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetcredentialsusingkerberoscache
 #borrow(node, cache_name)
@@ -10258,7 +10272,7 @@ extern "C" fn objc2_ffi_od_node_copy_policies(
 ///
 /// Returns: a CFDictionaryRef containing all currently set policies
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODNodeCopyAccountPolicies.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopypolicies(_:_:)
 fn objc2_ce_od_node_copy_policies(
@@ -10278,11 +10292,12 @@ fn objc2_ce_od_node_copy_policies(
 ///
 /// Returns: a CFDictionaryRef containing all currently set policies
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODNodeCopyAccountPolicies.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopypolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.10. use ODNodeCopyAccountPolicies.")
 pub fn od_node_copy_policies(
   node : ODNodeRef,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -10311,7 +10326,7 @@ extern "C" fn objc2_ffi_od_node_copy_supported_policies(
 ///
 /// Returns: a CFDictionaryRef containing all currently supported policies.  The values will be the maximum value allowed.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopysupportedpolicies(_:_:)
 fn objc2_ce_od_node_copy_supported_policies(
@@ -10335,11 +10350,12 @@ fn objc2_ce_od_node_copy_supported_policies(
 ///
 /// Returns: a CFDictionaryRef containing all currently supported policies.  The values will be the maximum value allowed.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodecopysupportedpolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn od_node_copy_supported_policies(
   node : ODNodeRef,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -10363,7 +10379,7 @@ pub fn od_node_copy_supported_policies(
 ///
 /// Returns: a bool which signifies if the policy set succeeded, otherwise error is set.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODNodeSetAccountPolicies.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetpolicies(_:_:_:)
 #borrow(node, policies)
@@ -10406,7 +10422,7 @@ extern "C" fn objc2_ffi_od_node_set_policy(
 ///
 /// Returns: a bool which signifies if the policy set succeeded, otherwise error is set.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODNodeAddAccountPolicy.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetpolicy(_:_:_:_:)
 fn objc2_ce_od_node_set_policy(
@@ -10430,11 +10446,12 @@ fn objc2_ce_od_node_set_policy(
 ///
 /// Returns: a bool which signifies if the policy set succeeded, otherwise error is set.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODNodeAddAccountPolicy.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnodesetpolicy(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.10. use ODNodeAddAccountPolicy.")
 pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_node_set_policy(
   node : ODNodeRef,
   policy_type : S,
@@ -10467,7 +10484,7 @@ extern "C" fn objc2_ffi_od_node_remove_policy(
 ///
 /// Returns: a bool which signifies if the policy removal succeeded, otherwise error is set.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODNodeRemoveAccountPolicy.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnoderemovepolicy(_:_:_:)
 fn objc2_ce_od_node_remove_policy(
@@ -10489,11 +10506,12 @@ fn objc2_ce_od_node_remove_policy(
 ///
 /// Returns: a bool which signifies if the policy removal succeeded, otherwise error is set.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODNodeRemoveAccountPolicy.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odnoderemovepolicy(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.10. use ODNodeRemoveAccountPolicy.")
 pub fn[S : @Foundation.ToNSString] od_node_remove_policy(
   node : ODNodeRef,
   policy_type : S,
@@ -11375,7 +11393,7 @@ pub fn[
 ///
 /// Unsupported function.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetnodecredentialsusingkerberoscache
 #borrow(record, cache_name)
@@ -11420,7 +11438,7 @@ extern "C" fn objc2_ffi_od_record_copy_password_policy(
 ///
 /// Returns: a CFDictionaryRef of the password policies for the supplied record, or NULL if no policy set
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. use ODRecordCopyEffectivePolicies.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopypasswordpolicy
 fn objc2_ce_od_record_copy_password_policy(
@@ -11448,11 +11466,12 @@ fn objc2_ce_od_record_copy_password_policy(
 ///
 /// Returns: a CFDictionaryRef of the password policies for the supplied record, or NULL if no policy set
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. use ODRecordCopyEffectivePolicies.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopypasswordpolicy
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.9. use ODRecordCopyEffectivePolicies.")
 pub fn od_record_copy_password_policy(
   allocator? : @CoreFoundation.CFAllocator,
   record : ODRecordRef,
@@ -12111,7 +12130,7 @@ extern "C" fn objc2_ffi_od_record_copy_policies(
 ///
 /// Returns: a CFDictionaryRef containing all currently configured policies
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODRecordCopyAccountPolicies.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopypolicies(_:_:)
 fn objc2_ce_od_record_copy_policies(
@@ -12131,11 +12150,12 @@ fn objc2_ce_od_record_copy_policies(
 ///
 /// Returns: a CFDictionaryRef containing all currently configured policies
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODRecordCopyAccountPolicies.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopypolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.10. use ODRecordCopyAccountPolicies.")
 pub fn od_record_copy_policies(
   record : ODRecordRef,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -12164,7 +12184,7 @@ extern "C" fn objc2_ffi_od_record_copy_effective_policies(
 ///
 /// Returns: a CFDictionaryRef containing all currently configured policies (merging any node-level policies)
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODRecordAuthenticationAllowed and similar functions.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopyeffectivepolicies(_:_:)
 fn objc2_ce_od_record_copy_effective_policies(
@@ -12186,11 +12206,12 @@ fn objc2_ce_od_record_copy_effective_policies(
 ///
 /// Returns: a CFDictionaryRef containing all currently configured policies (merging any node-level policies)
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODRecordAuthenticationAllowed and similar functions.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopyeffectivepolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.10. use ODRecordAuthenticationAllowed and similar functions.")
 pub fn od_record_copy_effective_policies(
   record : ODRecordRef,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -12221,7 +12242,7 @@ extern "C" fn objc2_ffi_od_record_copy_supported_policies(
 ///
 /// Returns: a CFDictionaryRef containing all currently supported policies
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopysupportedpolicies(_:_:)
 fn objc2_ce_od_record_copy_supported_policies(
@@ -12245,11 +12266,12 @@ fn objc2_ce_od_record_copy_supported_policies(
 ///
 /// Returns: a CFDictionaryRef containing all currently supported policies
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordcopysupportedpolicies(_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn od_record_copy_supported_policies(
   record : ODRecordRef,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -12273,7 +12295,7 @@ pub fn od_record_copy_supported_policies(
 ///
 /// Returns: a bool which signifies if the policy set succeeded, otherwise error is set.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODRecordSetAccountPolicies.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetpolicies(_:_:_:)
 #borrow(record, policies)
@@ -12316,7 +12338,7 @@ extern "C" fn objc2_ffi_od_record_set_policy(
 ///
 /// Returns: a bool which signifies if the policy set succeeded, otherwise error is set.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODRecordAddAccountPolicy.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetpolicy(_:_:_:_:)
 fn objc2_ce_od_record_set_policy(
@@ -12340,11 +12362,12 @@ fn objc2_ce_od_record_set_policy(
 ///
 /// Returns: a bool which signifies if the policy set succeeded, otherwise error is set.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODRecordAddAccountPolicy.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordsetpolicy(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.10. use ODRecordAddAccountPolicy.")
 pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_set_policy(
   record : ODRecordRef,
   policy : S,
@@ -12377,7 +12400,7 @@ extern "C" fn objc2_ffi_od_record_remove_policy(
 ///
 /// Returns: a bool which signifies if the policy removal succeeded, otherwise error is set.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODRecordRemoveAccountPolicy.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordremovepolicy(_:_:_:)
 fn objc2_ce_od_record_remove_policy(
@@ -12399,11 +12422,12 @@ fn objc2_ce_od_record_remove_policy(
 ///
 /// Returns: a bool which signifies if the policy removal succeeded, otherwise error is set.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. use ODRecordRemoveAccountPolicy.
 ///
 /// Docs: https://developer.apple.com/documentation/opendirectory/odrecordremovepolicy(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
+#deprecated("Apple SDK: macOS 10.10. use ODRecordRemoveAccountPolicy.")
 pub fn[S : @Foundation.ToNSString] od_record_remove_policy(
   record : ODRecordRef,
   policy : S,

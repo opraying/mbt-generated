@@ -6360,9 +6360,10 @@ extern "C" fn objc2_ffi_ql_thumbnail_request_get_type_id() -> Int64 = "objc2_QLT
 ///|
 /// Returns the CoreFoundation type ID for QLThumbnailRequests.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestgettypeid()
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn ql_thumbnail_request_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ql_thumbnail_request_get_type_id", b"QLThumbnailRequestGetTypeID",
@@ -6384,9 +6385,10 @@ extern "C" fn objc2_ffi_ql_thumbnail_request_copy_url(
 ///
 /// Returns: The url of the file for the thumbnail request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopyurl(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn ql_thumbnail_request_copy_url(
   thumbnail : QLThumbnailRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
@@ -6412,9 +6414,10 @@ extern "C" fn objc2_ffi_ql_thumbnail_request_copy_options(
 ///
 /// Returns: The desired options for the thumbnail request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopyoptions(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn ql_thumbnail_request_copy_options(
   thumbnail : QLThumbnailRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -6440,9 +6443,10 @@ extern "C" fn objc2_ffi_ql_thumbnail_request_copy_content_uti(
 ///
 /// Returns: The UTI of the content being thumbnailed, NULL if not available.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopycontentuti(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn ql_thumbnail_request_copy_content_uti(
   thumbnail : QLThumbnailRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
@@ -6468,9 +6472,10 @@ extern "C" fn objc2_pack_ql_thumbnail_request_get_maximum_size(
 ///
 /// Returns: The maximum desired size (in points) for the thumbnail request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestgetmaximumsize(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn ql_thumbnail_request_get_maximum_size(
   thumbnail : QLThumbnailRequest,
 ) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
@@ -6489,10 +6494,11 @@ pub fn ql_thumbnail_request_get_maximum_size(
 /// Parameters:
 /// - `thumbnail`: The thumbnail request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestgetgeneratorbundle(_:)
 #borrow(thumbnail)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub extern "C" fn ql_thumbnail_request_get_generator_bundle(
   thumbnail : QLThumbnailRequest,
 ) -> @CoreFoundation.CFBundle = "objc2_QLThumbnailRequestGetGeneratorBundle"
@@ -6507,10 +6513,11 @@ pub extern "C" fn ql_thumbnail_request_get_generator_bundle(
 ///
 /// You can only call this function once per request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetdocumentobject(_:_:_:)
 #borrow(thumbnail, object, callbacks)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub extern "C" fn ql_thumbnail_request_set_document_object(
   thumbnail : QLThumbnailRequest,
   object : @Objc2Runtime.Ptr,
@@ -6525,10 +6532,11 @@ pub extern "C" fn ql_thumbnail_request_set_document_object(
 ///
 /// Returns: The object representing the document
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestgetdocumentobject(_:)
 #borrow(thumbnail)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub extern "C" fn ql_thumbnail_request_get_document_object(
   thumbnail : QLThumbnailRequest,
 ) -> @Objc2Runtime.Ptr = "objc2_QLThumbnailRequestGetDocumentObject"
@@ -6549,9 +6557,10 @@ extern "C" fn objc2_cfp_ql_thumbnail_request_set_image(
 /// - `image`: The thumbnail image response.
 /// - `properties`: See possible properties below.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetimage(_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_set_image(
   thumbnail : QLThumbnailRequest,
   image : @CoreGraphics.CGImage,
@@ -6577,9 +6586,10 @@ extern "C" fn objc2_cfp_ql_thumbnail_request_set_image_with_data(
 /// - `data`: The thumbnail image response as data. The image format should be supported by ImageIO
 /// - `properties`: See possible properties below. Additional useful properties: kCGImageSourceTypeIdentifierHint (see ImageIO documentation).
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetimagewithdata(_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_set_image_with_data(
   thumbnail : QLThumbnailRequest,
   data : S,
@@ -6615,9 +6625,10 @@ extern "C" fn objc2_ffi_ql_thumbnail_request_create_context(
 ///
 /// Once the thumbnail is fully drawn, you should call QLThumbnailRequestFlushContext().
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcreatecontext(_:_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_create_context(
   thumbnail : QLThumbnailRequest,
   size : @CoreFoundation.CGSize,
@@ -6646,10 +6657,11 @@ pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_create_context(
 /// - `thumbnail`: The thumbnail request.
 /// - `context`: The graphic context created by QLThumbnailRequestCreateContext().
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestflushcontext(_:_:)
 #borrow(thumbnail, context)
+#deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
 pub extern "C" fn ql_thumbnail_request_flush_context(
   thumbnail : QLThumbnailRequest,
   context : @CoreGraphics.CGContext,
@@ -6671,9 +6683,10 @@ extern "C" fn objc2_cfp_ql_thumbnail_request_set_image_at_url(
 /// - `url`: The url to the thumbnail image response.
 /// - `properties`: Currently unused.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetimageaturl(_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_request_set_image_at_url(
   thumbnail : QLThumbnailRequest,
   url : @CoreFoundation.CFURL,
@@ -6705,9 +6718,10 @@ extern "C" fn objc2_cfp_ql_thumbnail_request_set_thumbnail_with_data_representat
 ///
 /// Currently supported UTIs are: none. This call only works if your generator is set to be run in the main thread
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetthumbnailwithdatarepresentation(_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn[
   S : @CoreFoundation.AsCFData,
   S2 : @CoreFoundation.AsCFString,
@@ -6750,9 +6764,10 @@ extern "C" fn objc2_cfp_ql_thumbnail_request_set_thumbnail_with_url_representati
 ///
 /// Currently supported UTIs are: none. This call only works if your generator is set to be run in the main thread
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestsetthumbnailwithurlrepresentation(_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn[
   S : @CoreFoundation.AsCFString,
   S2 : @CoreFoundation.AsCFDictionary,
@@ -6780,10 +6795,11 @@ pub fn[
 ///
 /// Returns: true if the request was cancelled.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestiscancelled(_:)
 #borrow(thumbnail)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub extern "C" fn ql_thumbnail_request_is_cancelled(
   thumbnail : QLThumbnailRequest,
 ) -> Bool = "objc2_QLThumbnailRequestIsCancelled"
@@ -6794,9 +6810,10 @@ extern "C" fn objc2_ffi_ql_preview_request_get_type_id() -> Int64 = "objc2_QLPre
 ///|
 /// Returns the CoreFoundation type ID for QLPreviewRequests.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestgettypeid()
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn ql_preview_request_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ql_preview_request_get_type_id", b"QLPreviewRequestGetTypeID",
@@ -6818,9 +6835,10 @@ extern "C" fn objc2_ffi_ql_preview_request_copy_url(
 ///
 /// Returns: The url of the file for the preview request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopyurl(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn ql_preview_request_copy_url(
   preview : QLPreviewRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
@@ -6846,9 +6864,10 @@ extern "C" fn objc2_ffi_ql_preview_request_copy_options(
 ///
 /// Returns: The desired options for the preview request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopyoptions(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn ql_preview_request_copy_options(
   preview : QLPreviewRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -6874,9 +6893,10 @@ extern "C" fn objc2_ffi_ql_preview_request_copy_content_uti(
 ///
 /// Returns: The UTI of the content being previewed, NULL if not available.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopycontentuti(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn ql_preview_request_copy_content_uti(
   preview : QLPreviewRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
@@ -6894,10 +6914,11 @@ pub fn ql_preview_request_copy_content_uti(
 /// Parameters:
 /// - `preview`: The preview request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestgetgeneratorbundle(_:)
 #borrow(preview)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub extern "C" fn ql_preview_request_get_generator_bundle(
   preview : QLPreviewRequest,
 ) -> @CoreFoundation.CFBundle = "objc2_QLPreviewRequestGetGeneratorBundle"
@@ -6912,10 +6933,11 @@ pub extern "C" fn ql_preview_request_get_generator_bundle(
 ///
 /// You can only call this function once per request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestsetdocumentobject(_:_:_:)
 #borrow(preview, object, callbacks)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub extern "C" fn ql_preview_request_set_document_object(
   preview : QLPreviewRequest,
   object : @Objc2Runtime.Ptr,
@@ -6930,10 +6952,11 @@ pub extern "C" fn ql_preview_request_set_document_object(
 ///
 /// Returns: The object representing the document
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestgetdocumentobject(_:)
 #borrow(preview)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub extern "C" fn ql_preview_request_get_document_object(
   preview : QLPreviewRequest,
 ) -> @Objc2Runtime.Ptr = "objc2_QLPreviewRequestGetDocumentObject"
@@ -6946,10 +6969,11 @@ pub extern "C" fn ql_preview_request_get_document_object(
 ///
 /// Returns: true if the request was cancelled.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestiscancelled(_:)
 #borrow(preview)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub extern "C" fn ql_preview_request_is_cancelled(
   preview : QLPreviewRequest,
 ) -> Bool = "objc2_QLPreviewRequestIsCancelled"
@@ -6976,9 +7000,10 @@ extern "C" fn objc2_cfp_ql_preview_request_set_data_representation(
 ///             kUTTypeXML, kUTTypePlainText, kUTTypeRTF, kUTTypeMovie, kUTTypeAudio,
 ///             and "org.khronos.collada.digital-asset-exchange" (from OSX 10.9)
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestsetdatarepresentation(_:_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn[
   S : @CoreFoundation.AsCFData,
   S2 : @CoreFoundation.AsCFString,
@@ -7019,9 +7044,10 @@ extern "C" fn objc2_cfp_ql_preview_request_set_url_representation(
 ///             kUTTypeXML, kUTTypePlainText, kUTTypeRTF, kUTTypeRTFD, kUTTypeMovie, kUTTypeAudio,
 ///             and "org.khronos.collada.digital-asset-exchange" (from OSX 10.9)
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestseturlrepresentation(_:_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] ql_preview_request_set_url_representation(
   preview : QLPreviewRequest,
   url : @CoreFoundation.CFURL,
@@ -7054,9 +7080,10 @@ extern "C" fn objc2_ffi_ql_preview_request_create_context(
 /// - `isBitmap`: true if preview is bitmap-based.
 /// - `properties`: Additional properties for the preview response.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcreatecontext(_:_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn[S : @CoreFoundation.AsCFDictionary] ql_preview_request_create_context(
   preview : QLPreviewRequest,
   size : @CoreFoundation.CGSize,
@@ -7099,9 +7126,10 @@ extern "C" fn objc2_ffi_ql_preview_request_create_pdf_context(
 /// - `auxiliaryInfo`: The PDF auxiliary info. see CGPDFContextCreate().
 /// - `properties`: Additional properties for the preview response.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcreatepdfcontext(_:_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFDictionary] ql_preview_request_create_pdf_context(
   preview : QLPreviewRequest,
   media_box : @CoreFoundation.CGRect,
@@ -7133,10 +7161,11 @@ pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFDictionary] 
 /// - `preview`: The preview request.
 /// - `context`: context previously created by QLPreviewRequestCreateContext() or QLPreviewRequestCreatePDFContext().
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestflushcontext(_:_:)
 #borrow(preview, context)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub extern "C" fn ql_preview_request_flush_context(
   preview : QLPreviewRequest,
   context : @CoreGraphics.CGContext,
@@ -7166,7 +7195,10 @@ extern "C" fn objc2_ffi_ql_thumbnail_image_create(
 /// QLThumbnailImageCreate() does not replace IconServices.
 ///             Also QLThumbnailImageCreate() will block until the thumbnail is generated so you should consider calling it in a thread.
 ///
+/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing to generate thumbnails for files.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailimagecreate(_:_:_:_:)
+#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing to generate thumbnails for files.")
 pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_image_create(
   allocator? : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
@@ -7196,7 +7228,10 @@ pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_image_create(
 extern "C" fn objc2_ffi_ql_thumbnail_get_type_id() -> Int64 = "objc2_QLThumbnailGetTypeID"
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgettypeid()
+#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn ql_thumbnail_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "ql_thumbnail_get_type_id", b"QLThumbnailGetTypeID",
@@ -7215,7 +7250,10 @@ extern "C" fn objc2_ffi_ql_thumbnail_create(
 ) -> QLThumbnail = "objc2_QLThumbnailCreate"
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing to generate thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcreate(_:_:_:_:)
+#deprecated("Apple SDK: macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing to generate thumbnails.")
 pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_create(
   allocator? : @CoreFoundation.CFAllocator,
   url : @CoreFoundation.CFURL,
@@ -7246,7 +7284,10 @@ extern "C" fn objc2_ffi_ql_thumbnail_copy_document_url(
 ) -> @CoreFoundation.CFURL = "objc2_QLThumbnailCopyDocumentURL"
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopydocumenturl(_:)
+#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn ql_thumbnail_copy_document_url(
   thumbnail : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
@@ -7265,7 +7306,10 @@ extern "C" fn objc2_pack_ql_thumbnail_get_maximum_size(
 ) -> Double = "objc2_QLThumbnailGetMaximumSize_pack"
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetmaximumsize(_:)
+#deprecated("Apple SDK: macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing.")
 pub fn ql_thumbnail_get_maximum_size(
   thumbnail : QLThumbnail,
 ) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
@@ -7285,7 +7329,10 @@ extern "C" fn objc2_ffi_ql_thumbnail_copy_options(
 ) -> @CoreFoundation.CFDictionary = "objc2_QLThumbnailCopyOptions"
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyoptions(_:)
+#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn ql_thumbnail_copy_options(
   thumbnail : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -7298,7 +7345,10 @@ pub fn ql_thumbnail_copy_options(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnaildispatchasync(_:_:_:)
+#deprecated("Apple SDK: macOS 15.0. Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.")
 pub fn ql_thumbnail_dispatch_async(
   thumbnail : QLThumbnail,
   queue : @Dispatch.DispatchQueue,
@@ -7347,7 +7397,10 @@ extern "C" fn objc2_ffi_ql_thumbnail_copy_image(
 ) -> @CoreGraphics.CGImage = "objc2_QLThumbnailCopyImage"
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyimage(_:)
+#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn ql_thumbnail_copy_image(
   thumbnail : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError {
@@ -7364,7 +7417,10 @@ extern "C" fn objc2_pack_ql_thumbnail_get_content_rect(
 ) -> Double = "objc2_QLThumbnailGetContentRect_pack"
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetcontentrect(_:)
+#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn ql_thumbnail_get_content_rect(
   thumbnail : QLThumbnail,
 ) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {
@@ -7383,13 +7439,19 @@ pub fn ql_thumbnail_get_content_rect(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use [QLThumbnailGenerator cancelRequest:] in QuickLookThumbnailing.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcancel(_:)
 #borrow(thumbnail)
+#deprecated("Apple SDK: macOS 15.0. Use [QLThumbnailGenerator cancelRequest:] in QuickLookThumbnailing.")
 pub extern "C" fn ql_thumbnail_cancel(thumbnail : QLThumbnail) -> Unit = "objc2_QLThumbnailCancel"
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailiscancelled(_:)
 #borrow(thumbnail)
+#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub extern "C" fn ql_thumbnail_is_cancelled(thumbnail : QLThumbnail) -> Bool = "objc2_QLThumbnailIsCancelled"
 
 ///|
@@ -7699,9 +7761,10 @@ fn objc2_blk_id_of_id_err(
 ///
 /// Returns: The url of the file for the thumbnail request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopyurl(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn QLThumbnailRequest::copy_url(
   self : QLThumbnailRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
@@ -7717,9 +7780,10 @@ pub fn QLThumbnailRequest::copy_url(
 ///
 /// Returns: The desired options for the thumbnail request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopyoptions(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn QLThumbnailRequest::copy_options(
   self : QLThumbnailRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -7735,9 +7799,10 @@ pub fn QLThumbnailRequest::copy_options(
 ///
 /// Returns: The UTI of the content being thumbnailed, NULL if not available.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcopycontentuti(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn QLThumbnailRequest::copy_content_uti(
   self : QLThumbnailRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
@@ -7753,9 +7818,10 @@ pub fn QLThumbnailRequest::copy_content_uti(
 ///
 /// Returns: The maximum desired size (in points) for the thumbnail request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestgetmaximumsize(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLFileThumbnailRequest in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn QLThumbnailRequest::maximum_size(
   self : QLThumbnailRequest,
 ) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
@@ -7825,9 +7891,10 @@ pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFDictionary] QLThum
 ///
 /// Once the thumbnail is fully drawn, you should call QLThumbnailRequestFlushContext().
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailrequestcreatecontext(_:_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLThumbnailReply in a Thumbnail Extension to provide thumbnails for your file types.")
 pub fn[S : @CoreFoundation.AsCFDictionary] QLThumbnailRequest::create_context(
   self : QLThumbnailRequest,
   size : @CoreFoundation.CGSize,
@@ -7917,9 +7984,10 @@ pub fn QLThumbnailRequest::is_cancelled(self : QLThumbnailRequest) -> Bool {
 ///
 /// Returns: The url of the file for the preview request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopyurl(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn QLPreviewRequest::copy_url(
   self : QLPreviewRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
@@ -7935,9 +8003,10 @@ pub fn QLPreviewRequest::copy_url(
 ///
 /// Returns: The desired options for the preview request.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopyoptions(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn QLPreviewRequest::copy_options(
   self : QLPreviewRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -7953,9 +8022,10 @@ pub fn QLPreviewRequest::copy_options(
 ///
 /// Returns: The UTI of the content being previewed, NULL if not available.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcopycontentuti(_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn QLPreviewRequest::copy_content_uti(
   self : QLPreviewRequest,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
@@ -8039,9 +8109,10 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] QLPr
 /// - `isBitmap`: true if preview is bitmap-based.
 /// - `properties`: Additional properties for the preview response.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcreatecontext(_:_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn[S : @CoreFoundation.AsCFDictionary] QLPreviewRequest::create_context(
   self : QLPreviewRequest,
   size : @CoreFoundation.CGSize,
@@ -8062,9 +8133,10 @@ pub fn[S : @CoreFoundation.AsCFDictionary] QLPreviewRequest::create_context(
 /// - `auxiliaryInfo`: The PDF auxiliary info. see CGPDFContextCreate().
 /// - `properties`: Additional properties for the preview response.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.
 ///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlpreviewrequestcreatepdfcontext(_:_:_:_:)
+#deprecated("Apple SDK: macOS 12.0. Use a QLPreviewingController in a Preview Extension to provide previews for your file types.")
 pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFDictionary] QLPreviewRequest::create_pdf_context(
   self : QLPreviewRequest,
   media_box : @CoreFoundation.CGRect,
@@ -8089,7 +8161,10 @@ pub fn QLPreviewRequest::flush_context(
 
 ///|
 /// Method form of `ql_thumbnail_copy_document_url`.
+/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopydocumenturl(_:)
+#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn QLThumbnail::copy_document_url(
   self : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError {
@@ -8098,7 +8173,10 @@ pub fn QLThumbnail::copy_document_url(
 
 ///|
 /// Method form of `ql_thumbnail_get_maximum_size`.
+/// Deprecated (SDK): macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetmaximumsize(_:)
+#deprecated("Apple SDK: macOS 15.0. Use QLThumbnailGenerationRequest in QuickLookThumbnailing.")
 pub fn QLThumbnail::maximum_size(
   self : QLThumbnail,
 ) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError {
@@ -8107,7 +8185,10 @@ pub fn QLThumbnail::maximum_size(
 
 ///|
 /// Method form of `ql_thumbnail_copy_options`.
+/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyoptions(_:)
+#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn QLThumbnail::copy_options(
   self : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError {
@@ -8116,7 +8197,10 @@ pub fn QLThumbnail::copy_options(
 
 ///|
 /// Method form of `ql_thumbnail_dispatch_async`.
+/// Deprecated (SDK): macOS 15.0. Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnaildispatchasync(_:_:_:)
+#deprecated("Apple SDK: macOS 15.0. Use QLThumbnailGenerator in QuickLookThumbnailing to generate thumbnails.")
 pub fn QLThumbnail::dispatch_async(
   self : QLThumbnail,
   queue : @Dispatch.DispatchQueue,
@@ -8139,7 +8223,10 @@ pub fn QLThumbnail::dispatch_async_raw(
 
 ///|
 /// Method form of `ql_thumbnail_copy_image`.
+/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailcopyimage(_:)
+#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn QLThumbnail::copy_image(
   self : QLThumbnail,
 ) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError {
@@ -8148,7 +8235,10 @@ pub fn QLThumbnail::copy_image(
 
 ///|
 /// Method form of `ql_thumbnail_get_content_rect`.
+/// Deprecated (SDK): macOS 15.0. Use QuickLookThumbnailing for thumbnails.
+///
 /// Docs: https://developer.apple.com/documentation/quicklook/qlthumbnailgetcontentrect(_:)
+#deprecated("Apple SDK: macOS 15.0. Use QuickLookThumbnailing for thumbnails.")
 pub fn QLThumbnail::content_rect(
   self : QLThumbnail,
 ) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {

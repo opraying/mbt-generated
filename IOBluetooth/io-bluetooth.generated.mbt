@@ -6640,9 +6640,10 @@ extern "C" fn iobluetoothdevice_withAddress_(
 ) -> NullableObject = "objc2_IOBluetoothDevice_withAddress_"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/withaddress:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothDevice::with_address(
   address : (Byte, Byte, Byte, Byte, Byte, Byte),
 ) -> IOBluetoothDevice? {
@@ -6702,9 +6703,10 @@ extern "C" fn iobluetoothdevice_withDeviceRef_(
 ///
 /// Returns: Returns the IOBluetoothDevice * for the given IOBluetoothDeviceRef.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/withdeviceref:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothDevice::with_device_ref(
   device_ref : IOBluetoothDeviceRef,
 ) -> IOBluetoothDevice? {
@@ -6724,9 +6726,10 @@ extern "C" fn iobluetoothdevice_getDeviceRef(
 ///
 /// Returns: Returns an IOBluetoothDeviceRef representation of the target IOBluetoothDevice object.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/getdeviceref
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothDevice::get_device_ref(
   self : IOBluetoothDevice,
 ) -> IOBluetoothDeviceRef {
@@ -6880,9 +6883,10 @@ extern "C" fn iobluetoothdevice_openL2CAPChannel_findExisting_newChannel_(
 /// Returns: Returns kIOReturnSuccess if the open process was successfully started (or if an existing
 ///             L2CAP channel was found).
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/openl2capchannel:findexisting:newchannel:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn IOBluetoothDevice::open_l2_cap_channel(
   self : IOBluetoothDevice,
   psm : UInt16,
@@ -6964,9 +6968,10 @@ extern "C" fn iobluetoothdevice_openRFCOMMChannel_channel_(
 /// Returns: Returns kIOReturnSuccess if the open process was successfully started (or if an existing
 ///             RFCOMM channel was found).
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/openrfcommchannel:channel:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn IOBluetoothDevice::open_rfcomm_channel(
   self : IOBluetoothDevice,
   channel_id : Int32,
@@ -7142,9 +7147,10 @@ pub fn IOBluetoothDevice::class_of_device(self : IOBluetoothDevice) -> UInt32 {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/getclassofdevice
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothDevice::get_class_of_device(
   self : IOBluetoothDevice,
 ) -> UInt32 {
@@ -7177,9 +7183,10 @@ pub fn IOBluetoothDevice::service_class_major(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/getserviceclassmajor
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothDevice::get_service_class_major(
   self : IOBluetoothDevice,
 ) -> BluetoothServiceClassMajor {
@@ -7215,9 +7222,10 @@ pub fn IOBluetoothDevice::device_class_major(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/getdeviceclassmajor
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothDevice::get_device_class_major(
   self : IOBluetoothDevice,
 ) -> BluetoothDeviceClassMajor {
@@ -7253,9 +7261,10 @@ pub fn IOBluetoothDevice::device_class_minor(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/getdeviceclassminor
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothDevice::get_device_class_minor(
   self : IOBluetoothDevice,
 ) -> BluetoothDeviceClassMinor {
@@ -7289,9 +7298,10 @@ pub fn IOBluetoothDevice::name(self : IOBluetoothDevice) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/getname
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn IOBluetoothDevice::get_name(self : IOBluetoothDevice) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -7319,9 +7329,10 @@ pub fn IOBluetoothDevice::name_or_address(self : IOBluetoothDevice) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/getnameoraddress
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn IOBluetoothDevice::get_name_or_address(
   self : IOBluetoothDevice,
 ) -> String? {
@@ -7354,9 +7365,10 @@ pub fn IOBluetoothDevice::last_name_update(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/getlastnameupdate
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothDevice::get_last_name_update(
   self : IOBluetoothDevice,
 ) -> @Foundation.NSDate? {
@@ -7405,9 +7417,10 @@ pub fn IOBluetoothDevice::address_string(self : IOBluetoothDevice) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/getaddressstring
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothDevice::get_address_string(
   self : IOBluetoothDevice,
 ) -> String? {
@@ -7774,9 +7787,10 @@ pub fn IOBluetoothDevice::connection_handle(self : IOBluetoothDevice) -> UInt16 
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/getconnectionhandle
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothDevice::get_connection_handle(
   self : IOBluetoothDevice,
 ) -> UInt16 {
@@ -7936,9 +7950,10 @@ pub fn IOBluetoothDevice::services(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/getservices
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothDevice::get_services(
   self : IOBluetoothDevice,
 ) -> @Foundation.NSArray? {
@@ -8333,9 +8348,10 @@ pub fn IOBluetoothDevice::open_l2_cap_channel_async_with_psm(
 ///
 /// Returns: The hands free gateway driver ID
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/handsfreeaudiogatewaydriverid
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn IOBluetoothDevice::hands_free_audio_gateway_driver_id(
   self : IOBluetoothDevice,
 ) -> String? {
@@ -8392,9 +8408,10 @@ pub fn IOBluetoothDevice::is_hands_free_audio_gateway(
 ///
 /// Returns: The hands free device driver ID
 ///
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothdevice/handsfreedevicedriverid
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn IOBluetoothDevice::hands_free_device_driver_id(
   self : IOBluetoothDevice,
 ) -> String? {
@@ -10645,9 +10662,10 @@ pub fn IOBluetoothL2CAPChannel::outgoing_mtu(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothl2capchannel/getoutgoingmtu
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothL2CAPChannel::get_outgoing_mtu(
   self : IOBluetoothL2CAPChannel,
 ) -> UInt16 {
@@ -10675,9 +10693,10 @@ pub fn IOBluetoothL2CAPChannel::incoming_mtu(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothl2capchannel/getincomingmtu
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothL2CAPChannel::get_incoming_mtu(
   self : IOBluetoothL2CAPChannel,
 ) -> UInt16 {
@@ -10944,9 +10963,10 @@ pub fn IOBluetoothL2CAPChannel::device(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothl2capchannel/getdevice
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothL2CAPChannel::get_device(
   self : IOBluetoothL2CAPChannel,
 ) -> IOBluetoothDevice? {
@@ -10980,9 +11000,10 @@ pub fn IOBluetoothL2CAPChannel::object_id(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothl2capchannel/getobjectid
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothL2CAPChannel::get_object_id(
   self : IOBluetoothL2CAPChannel,
 ) -> UInt64 {
@@ -11006,9 +11027,10 @@ pub fn IOBluetoothL2CAPChannel::psm(self : IOBluetoothL2CAPChannel) -> UInt16 {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothl2capchannel/getpsm
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothL2CAPChannel::get_psm(
   self : IOBluetoothL2CAPChannel,
 ) -> UInt16 {
@@ -11034,9 +11056,10 @@ pub fn IOBluetoothL2CAPChannel::local_channel_id(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothl2capchannel/getlocalchannelid
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothL2CAPChannel::get_local_channel_id(
   self : IOBluetoothL2CAPChannel,
 ) -> UInt16 {
@@ -11062,9 +11085,10 @@ pub fn IOBluetoothL2CAPChannel::remote_channel_id(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothl2capchannel/getremotechannelid
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothL2CAPChannel::get_remote_channel_id(
   self : IOBluetoothL2CAPChannel,
 ) -> UInt16 {
@@ -11726,9 +11750,10 @@ extern "C" fn iobluetoothrfcommchannel_write_length_sleep_(
 ///
 /// Returns: An error code value. 0 if successful.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothrfcommchannel/write:length:sleep:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn IOBluetoothRFCOMMChannel::write(
   self : IOBluetoothRFCOMMChannel,
   data : Bytes,
@@ -11848,9 +11873,10 @@ extern "C" fn iobluetoothrfcommchannel_writeSimple_length_sleep_bytesSent_(
 ///
 /// Returns: An error code value. 0 if successful.
 ///
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothrfcommchannel/writesimple:length:sleep:bytessent:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn IOBluetoothRFCOMMChannel::write_simple(
   self : IOBluetoothRFCOMMChannel,
   data : Bytes,
@@ -14001,9 +14027,10 @@ pub fn IOBluetoothSDPServiceRecord::device(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothsdpservicerecord/getdevice
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn IOBluetoothSDPServiceRecord::get_device(
   self : IOBluetoothSDPServiceRecord,
 ) -> IOBluetoothDevice? {
@@ -14043,9 +14070,10 @@ pub fn IOBluetoothSDPServiceRecord::attributes(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothsdpservicerecord/getattributes
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn IOBluetoothSDPServiceRecord::get_attributes(
   self : IOBluetoothSDPServiceRecord,
 ) -> @Foundation.NSDictionary? {
@@ -14817,9 +14845,10 @@ extern "C" fn iobluetoothsdpuuid_withSDPUUIDRef_(
 ///
 /// Returns: Returns the IOBluetoothSDPUUID * for the given IOBluetoothSDPUUIDRef.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothsdpuuid/withsdpuuidref:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothSDPUUID::with_sdpuuid_ref(
   sdp_uuid_ref : IOBluetoothSDPUUIDRef,
 ) -> IOBluetoothSDPUUID? {
@@ -14889,9 +14918,10 @@ extern "C" fn iobluetoothsdpuuid_getSDPUUIDRef(
 ///
 /// Returns: Returns an IOBluetoothSDPUUIDRef representation of the target IOBluetoothSDPUUID object.
 ///
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothsdpuuid/getsdpuuidref
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn IOBluetoothSDPUUID::get_sdpuuid_ref(
   self : IOBluetoothSDPUUID,
 ) -> IOBluetoothSDPUUIDRef {
@@ -21493,9 +21523,10 @@ extern "C" fn nsobject_registerIncomingDataListener_refCon_(
 ) -> Int32 = "objc2_NSObject_IOBluetooth_registerIncomingDataListener_refCon_"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/registerincomingdatalistener:refcon:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn ns_object_register_incoming_data_listener_ref_con(
   objc2_self : @Foundation.NSObject,
   listener : @Objc2Runtime.Ptr,
@@ -21517,9 +21548,10 @@ extern "C" fn nsobject_write_length_(
 ) -> Int32 = "objc2_NSObject_IOBluetooth_write_length_"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/write:length:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn ns_object_write_length(
   objc2_self : @Foundation.NSObject,
   data : Bytes,
@@ -21535,9 +21567,10 @@ extern "C" fn nsobject_withL2CAPChannelRef_(
 ) -> NullableObject = "objc2_NSObject_IOBluetooth_withL2CAPChannelRef_"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/withl2capchannelref:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ns_object_with_l2_cap_channel_ref(
   l2cap_channel_ref : IOBluetoothL2CAPChannelRef,
 ) -> IOBluetoothL2CAPChannel? {
@@ -21553,9 +21586,10 @@ extern "C" fn nsobject_getL2CAPChannelRef(
 ) -> IOBluetoothL2CAPChannelRef = "objc2_NSObject_IOBluetooth_getL2CAPChannelRef"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/getl2capchannelref
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn ns_object_get_l2_cap_channel_ref(
   objc2_self : @Foundation.NSObject,
 ) -> IOBluetoothL2CAPChannelRef {
@@ -22275,7 +22309,8 @@ pub fn ns_mutable_dictionary_add_image_descriptor_header_length(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. No longer supported.
+#deprecated("Apple SDK: macOS 10.7. No longer supported.")
 pub fn ns_mutable_dictionary_with_obex_headers_data_headers_data_size(
   in_headers_data : Bytes,
   in_data_size : UInt64,
@@ -44067,9 +44102,10 @@ extern "C" fn objc2_cfp_io_bluetooth_add_sco_audio_device_status(
 ///
 /// Returns: Returns kIOReturnSuccess if the audio driver was successfully created, error if hardware does not support SCO or device is not paired. On 10.9 it will always return kIOReturnSuccess.
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothaddscoaudiodevice
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @CoreFoundation.AsCFDictionary] io_bluetooth_add_sco_audio_device_status(
   device : IOBluetoothDeviceRef,
   config_dict : S,
@@ -44102,10 +44138,11 @@ pub fn[S : @CoreFoundation.AsCFDictionary] io_bluetooth_add_sco_audio_device(
 ///
 /// Returns: Returns kIOReturnSuccess if the audio driver was successfully removed. On 10.9 it will always return kIOReturnSuccess
 ///
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothremovescoaudiodevice
 #borrow(device)
+#deprecated("Apple SDK: macOS 10.9.")
 pub extern "C" fn io_bluetooth_remove_sco_audio_device_status(
   device : IOBluetoothDeviceRef,
 ) -> Int32 = "objc2_IOBluetoothRemoveSCOAudioDevice"
@@ -44448,10 +44485,11 @@ pub fn io_bluetooth_l2_cap_channel_terminated_notification() -> String? {
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessiondelete
 #borrow(in_session_ref)
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn obex_session_delete(in_session_ref : OBEXSessionRef) -> Int32 = "objc2_OBEXSessionDelete"
 
 ///|
@@ -44477,9 +44515,10 @@ extern "C" fn objc2_ffi_obex_session_has_open_obex_connection(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessionhasopenobexconnection
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_has_open_obex_connection(
   in_session_ref : OBEXSessionRef,
 ) -> (Int32, Bool) raise @Objc2Runtime.CocoaError {
@@ -44512,9 +44551,10 @@ extern "C" fn objc2_ffi_obex_session_get_max_packet_length(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessiongetmaxpacketlength
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_get_max_packet_length(
   in_session_ref : OBEXSessionRef,
 ) -> (Int32, UInt16) raise @Objc2Runtime.CocoaError {
@@ -44554,9 +44594,10 @@ extern "C" fn objc2_ffi_obex_session_get_available_command_payload_length(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessiongetavailablecommandpayloadlength
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_get_available_command_payload_length(
   in_session_ref : OBEXSessionRef,
   in_op_code : Int32,
@@ -44601,9 +44642,10 @@ extern "C" fn objc2_ffi_obex_session_get_available_command_response_payload_leng
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessiongetavailablecommandresponsepayloadlength
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_get_available_command_response_payload_length(
   in_session_ref : OBEXSessionRef,
   in_op_code : Int32,
@@ -44655,9 +44697,10 @@ extern "C" fn objc2_ffi_obex_session_connect(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessionconnect
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_connect(
   in_session_ref : OBEXSessionRef,
   in_flags : Int32,
@@ -44710,9 +44753,10 @@ extern "C" fn objc2_ffi_obex_session_disconnect(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessiondisconnect
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_disconnect(
   in_session_ref : OBEXSessionRef,
   in_optional_headers : @Objc2Runtime.Ptr,
@@ -44770,9 +44814,10 @@ extern "C" fn objc2_ffi_obex_session_put(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessionput
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_put(
   in_session_ref : OBEXSessionRef,
   in_is_final_chunk : Bool,
@@ -44828,9 +44873,10 @@ extern "C" fn objc2_ffi_obex_session_get(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessionget
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_get(
   in_session_ref : OBEXSessionRef,
   in_is_final_chunk : Bool,
@@ -44881,9 +44927,10 @@ extern "C" fn objc2_ffi_obex_session_abort(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessionabort
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_abort(
   in_session_ref : OBEXSessionRef,
   in_optional_headers : @Objc2Runtime.Ptr,
@@ -44936,9 +44983,10 @@ extern "C" fn objc2_ffi_obex_session_set_path(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessionsetpath
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_set_path(
   in_session_ref : OBEXSessionRef,
   in_flags : Int32,
@@ -44998,9 +45046,10 @@ extern "C" fn objc2_ffi_obex_session_connect_response(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessionconnectresponse
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_connect_response(
   in_session_ref : OBEXSessionRef,
   in_response_op_code : Int32,
@@ -45059,9 +45108,10 @@ extern "C" fn objc2_ffi_obex_session_disconnect_response(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessiondisconnectresponse
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_disconnect_response(
   in_session_ref : OBEXSessionRef,
   in_response_op_code : Int32,
@@ -45116,9 +45166,10 @@ extern "C" fn objc2_ffi_obex_session_get_response(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessiongetresponse
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_get_response(
   in_session_ref : OBEXSessionRef,
   in_response_op_code : Int32,
@@ -45173,9 +45224,10 @@ extern "C" fn objc2_ffi_obex_session_put_response(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessionputresponse
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_put_response(
   in_session_ref : OBEXSessionRef,
   in_response_op_code : Int32,
@@ -45230,9 +45282,10 @@ extern "C" fn objc2_ffi_obex_session_abort_response(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessionabortresponse
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_abort_response(
   in_session_ref : OBEXSessionRef,
   in_response_op_code : Int32,
@@ -45287,9 +45340,10 @@ extern "C" fn objc2_ffi_obex_session_set_path_response(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessionsetpathresponse
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_session_set_path_response(
   in_session_ref : OBEXSessionRef,
   in_response_op_code : Int32,
@@ -45329,10 +45383,11 @@ pub fn obex_session_set_path_response(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexsessionsetservercallback
 #borrow(in_session_ref, in_callback, in_user_ref_con)
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn obex_session_set_server_callback(
   in_session_ref : OBEXSessionRef,
   in_callback : @Objc2Runtime.Ptr,
@@ -45414,9 +45469,10 @@ extern "C" fn objc2_ffi_obex_create_v_card(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexcreatevcard
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_create_v_card(
   in_first_name : @Objc2Runtime.Ptr,
   in_first_name_length : UInt32,
@@ -45539,9 +45595,10 @@ extern "C" fn objc2_ffi_obex_create_v_event(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/obexcreatevevent
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn obex_create_v_event(
   in_charset : Bytes,
   in_charset_length : UInt32,
@@ -46316,10 +46373,11 @@ pub fn obex_add_user_defined_header(
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothobexsessioncreatewithiobluetoothsdpservicerecordref
 #borrow(in_sdp_service_ref)
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn io_bluetooth_obex_session_create_with_io_bluetooth_sdp_service_record_ref(
   in_sdp_service_ref : IOBluetoothSDPServiceRecordRef,
 ) -> OBEXSessionRef = "objc2_IOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef"
@@ -46343,10 +46401,11 @@ pub extern "C" fn io_bluetooth_obex_session_create_with_io_bluetooth_sdp_service
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothobexsessioncreatewithiobluetoothdevicerefandchannelnumber
 #borrow(in_device_ref)
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn io_bluetooth_obex_session_create_with_io_bluetooth_device_ref_and_channel_number(
   in_device_ref : IOBluetoothDeviceRef,
   in_channel_id : Int32,
@@ -46372,10 +46431,11 @@ pub extern "C" fn io_bluetooth_obex_session_create_with_io_bluetooth_device_ref_
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothobexsessioncreatewithincomingiobluetoothrfcommchannel
 #borrow(in_rfcomm_channel_ref, in_callback, in_user_ref_con)
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn io_bluetooth_obex_session_create_with_incoming_io_bluetooth_rfcomm_channel(
   in_rfcomm_channel_ref : IOBluetoothRFCOMMChannelRef,
   in_callback : @Objc2Runtime.Ptr,
@@ -46401,10 +46461,11 @@ pub extern "C" fn io_bluetooth_obex_session_create_with_incoming_io_bluetooth_rf
 /// **    You should transition your code to Objective-C equivalents.
 /// **    This API may be removed any time in the future.
 ///
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/iobluetooth/iobluetoothobexsessionopentransportconnection
 #borrow(in_session_ref, in_callback, in_user_ref_con)
+#deprecated("Apple SDK: macOS 10.6.")
 pub extern "C" fn io_bluetooth_obex_session_open_transport_connection(
   in_session_ref : OBEXSessionRef,
   in_callback : @Objc2Runtime.Ptr,

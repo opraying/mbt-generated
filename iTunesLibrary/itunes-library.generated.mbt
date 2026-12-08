@@ -892,7 +892,10 @@ pub fn ITLibAlbum::is_compilation(self : ITLibAlbum) -> Bool {
 ///|
 /// Deprecated. Will be removed in future versions.
 ///
+/// Deprecated (SDK): macOS.
+///
 /// Docs: https://developer.apple.com/documentation/ituneslibrary/itlibalbum/artist
+#deprecated("Apple SDK: macOS.")
 pub fn ITLibAlbum::artist(self : ITLibAlbum) -> ITLibArtist? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -2794,7 +2797,10 @@ pub fn ITLibMediaItem::file_size(self : ITLibMediaItem) -> UInt64 {
 ///|
 /// The size in bytes of this media item on disk. (deprecated: use fileSize instead)
 ///
+/// Deprecated (SDK): macOS.
+///
 /// Docs: https://developer.apple.com/documentation/ituneslibrary/itlibmediaitem/size
+#deprecated("Apple SDK: macOS.")
 pub fn ITLibMediaItem::size(self : ITLibMediaItem) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -3133,7 +3139,10 @@ pub fn ITLibMediaItem::year(self : ITLibMediaItem) -> UInt64 {
 ///|
 /// The type of the file this media item refers to.
 ///
+/// Deprecated (SDK): macOS.
+///
 /// Docs: https://developer.apple.com/documentation/ituneslibrary/itlibmediaitem/filetype
+#deprecated("Apple SDK: macOS.")
 pub fn ITLibMediaItem::file_type(self : ITLibMediaItem) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -3171,7 +3180,10 @@ pub fn ITLibMediaItem::skip_date(self : ITLibMediaItem) -> @Foundation.NSDate? {
 ///|
 /// The voice-over language of this media item
 ///
+/// Deprecated (SDK): macOS.
+///
 /// Docs: https://developer.apple.com/documentation/ituneslibrary/itlibmediaitem/voiceoverlanguage
+#deprecated("Apple SDK: macOS.")
 pub fn ITLibMediaItem::voice_over_language(self : ITLibMediaItem) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -4066,7 +4078,10 @@ pub fn ITLibPlaylist::is_visible(self : ITLibPlaylist) -> Bool {
 ///|
 /// Whether or not every item in this playlist is exposed via this API.  Generally true but not that useful.
 ///
+/// Deprecated (SDK): macOS. not useful.
+///
 /// Docs: https://developer.apple.com/documentation/ituneslibrary/itlibplaylist/isallitemsplaylist
+#deprecated("Apple SDK: macOS. not useful.")
 pub fn ITLibPlaylist::is_all_items_playlist(self : ITLibPlaylist) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),

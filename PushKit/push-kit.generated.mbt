@@ -834,9 +834,10 @@ pub fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry(
 ///   - payload: The push payload sent by a developer via APNS server API.
 ///   - type: This is a ``PushKit/PKPushType`` constant, which is present in `[registry desiredPushTypes]`.
 ///
-/// Deprecated: iOS 11.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/pushregistry(_:didreceiveincomingpushwith:for:)
+#deprecated("Apple SDK: iOS 11.0, visionOS 1.0.")
 pub fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry_did_receive_incoming_push_with_payload(
   self : PKPushRegistryDelegate,
   registry : PKPushRegistry,

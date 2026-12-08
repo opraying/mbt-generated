@@ -201,9 +201,10 @@ pub fn ASIdentifierManager::advertising_identifier(
 /// the <doc://com.apple.documentation/documentation/apptrackingtransparency>
 /// framework.
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0. This has been replaced by functionality in AppTrackingTransparency's ATTrackingManager class.
 ///
 /// Docs: https://developer.apple.com/documentation/adsupport/asidentifiermanager/isadvertisingtrackingenabled
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0. This has been replaced by functionality in AppTrackingTransparency's ATTrackingManager class.")
 pub fn ASIdentifierManager::is_advertising_tracking_enabled(
   self : ASIdentifierManager,
 ) -> Bool {

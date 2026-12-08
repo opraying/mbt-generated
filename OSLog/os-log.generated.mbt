@@ -4750,7 +4750,7 @@ pub fn OSLogStore::store_with_url(
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated on macOS 12.0; still current on the other platforms. Use one of the factory methods.
 ///
 /// Docs: https://developer.apple.com/documentation/oslog/oslogstore/init()
 pub fn OSLogStore::init(self : OSLogStore) -> OSLogStore {

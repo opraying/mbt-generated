@@ -680,7 +680,10 @@ pub fn cv_get_host_clock_minimum_time_delta() -> UInt32 raise @Objc2Runtime.Coco
 extern "C" fn objc2_ffi_cv_display_link_get_type_id() -> Int64 = "objc2_CVDisplayLinkGetTypeID"
 
 ///|
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgettypeid()
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cv_display_link_get_type_id", b"CVDisplayLinkGetTypeID",
@@ -706,6 +709,8 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_cg_displays(
 /// - `displayLinkOut`: The new display link will be returned here
 ///
 /// Returns: returns kCVReturnSuccess on success.
+///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplays(_:_:_:)
 fn objc2_st_cv_display_link_create_with_cg_displays(
@@ -744,9 +749,12 @@ pub fn cv_display_link_create_with_cg_displays_status(
 ///
 /// Returns: returns kCVReturnSuccess on success.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplays(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_cg_displays_status` returns the raw code.
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_create_with_cg_displays(
   display_array : Bytes,
   count : Int64,
@@ -776,6 +784,8 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_open_gl_display_mask(
 /// - `displayLinkOut`: The new display link will be returned here
 ///
 /// Returns: returns kCVReturnSuccess on success.
+///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithopengldisplaymask(_:_:)
 fn objc2_st_cv_display_link_create_with_open_gl_display_mask(
@@ -811,9 +821,12 @@ pub fn cv_display_link_create_with_open_gl_display_mask_status(
 ///
 /// Returns: returns kCVReturnSuccess on success.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithopengldisplaymask(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_open_gl_display_mask_status` returns the raw code.
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_create_with_open_gl_display_mask(
   mask : UInt32,
 ) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise {
@@ -842,6 +855,8 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_cg_display(
 /// - `displayLinkOut`: The new display link will be returned here
 ///
 /// Returns: returns kCVReturnSuccess on success.
+///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplay(_:_:)
 fn objc2_st_cv_display_link_create_with_cg_display(
@@ -877,9 +892,12 @@ pub fn cv_display_link_create_with_cg_display_status(
 ///
 /// Returns: returns kCVReturnSuccess on success.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplay(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_cg_display_status` returns the raw code.
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_create_with_cg_display(
   display_id : UInt32,
 ) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise {
@@ -903,6 +921,8 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_active_cg_displays() -> CVDi
 /// - `displayLinkOut`: The newly created CVDisplayLink
 ///
 /// Returns: kCVReturnSuccess if the device was created, or failure
+///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithactivecgdisplays(_:)
 fn objc2_st_cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetained[
@@ -934,9 +954,12 @@ pub fn cv_display_link_create_with_active_cg_displays_status() -> (
 ///
 /// Returns: kCVReturnSuccess if the device was created, or failure
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithactivecgdisplays(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_active_cg_displays_status` returns the raw code.
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetained[
   CVDisplayLink,
 ]? raise {
@@ -967,7 +990,10 @@ extern "C" fn objc2_ffi_cv_display_link_set_current_cg_display(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplay(_:_:)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_set_current_cg_display_status(
   display_link : CVDisplayLink,
   display_id : UInt32,
@@ -993,9 +1019,12 @@ pub fn cv_display_link_set_current_cg_display_status(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplay(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_current_cg_display_status` returns the raw code.
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_set_current_cg_display(
   display_link : CVDisplayLink,
   display_id : UInt32,
@@ -1019,20 +1048,23 @@ pub fn cv_display_link_set_current_cg_display(
 ///
 /// Returns: kCVReturnSuccess if a device was found, or failure.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplayfromopenglcontext(_:_:_:)
 #borrow(display_link, cgl_context, cgl_pixel_format)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_set_current_cg_display_from_open_gl_context_status(
   display_link : CVDisplayLink,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
+  cgl_context : @Objc2Runtime.CGLContextObj,
+  cgl_pixel_format : @Objc2Runtime.CGLPixelFormatObj,
 ) -> Int32 = "objc2_CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_current_cg_display_from_open_gl_context_status` returns the raw code.
 pub fn cv_display_link_set_current_cg_display_from_open_gl_context(
   display_link : CVDisplayLink,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
+  cgl_context : @Objc2Runtime.CGLContextObj,
+  cgl_pixel_format : @Objc2Runtime.CGLPixelFormatObj,
 ) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "cv_display_link_set_current_cg_display_from_open_gl_context", b"CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext",
@@ -1061,7 +1093,10 @@ extern "C" fn objc2_ffi_cv_display_link_get_current_cg_display(
 ///
 /// Returns: CGDirectDisplayID
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetcurrentcgdisplay(_:)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_get_current_cg_display(
   display_link : CVDisplayLink,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -1083,8 +1118,11 @@ pub fn cv_display_link_get_current_cg_display(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetoutputcallback(_:_:_:)
 #borrow(display_link, callback, user_info)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_set_output_callback_status(
   display_link : CVDisplayLink,
   callback : @Objc2Runtime.Ptr,
@@ -1120,7 +1158,10 @@ pub fn cv_display_link_set_output_callback(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successful.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetoutputhandler(_:_:)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_set_output_handler(
   display_link : CVDisplayLink,
   handler : (
@@ -1189,8 +1230,11 @@ pub fn cv_display_link_set_output_handler_raw(
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///             kCVReturnDisplayLinkCallbacksNotSet The DisplayLink cannot be started until the output callback is set.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkstart(_:)
 #borrow(display_link)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_start_status(
   display_link : CVDisplayLink,
 ) -> Int32 = "objc2_CVDisplayLinkStart"
@@ -1215,8 +1259,11 @@ pub fn cv_display_link_start(display_link : CVDisplayLink) -> Unit raise {
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkstop(_:)
 #borrow(display_link)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_stop_status(
   display_link : CVDisplayLink,
 ) -> Int32 = "objc2_CVDisplayLinkStop"
@@ -1247,7 +1294,10 @@ extern "C" fn objc2_pack_cv_display_link_get_nominal_output_video_refresh_period
 ///
 /// Returns: A CVTime struct that holds the nominal refresh period.    This value may be indefinite.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetnominaloutputvideorefreshperiod(_:)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_get_nominal_output_video_refresh_period(
   display_link : CVDisplayLink,
 ) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
@@ -1276,7 +1326,10 @@ extern "C" fn objc2_pack_cv_display_link_get_output_video_latency(
 ///
 /// Returns: A CVTime struct that holds the latency.   This value may be indefinite.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetoutputvideolatency(_:)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_get_output_video_latency(
   display_link : CVDisplayLink,
 ) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
@@ -1299,8 +1352,11 @@ pub fn cv_display_link_get_output_video_latency(
 ///
 /// Returns: A double containing the actual refresh period.   This value may be zero if the device is not running, or is otherwise unavailable.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetactualoutputvideorefreshperiod(_:)
 #borrow(display_link)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_get_actual_output_video_refresh_period(
   display_link : CVDisplayLink,
 ) -> Double = "objc2_CVDisplayLinkGetActualOutputVideoRefreshPeriod"
@@ -1315,8 +1371,11 @@ pub extern "C" fn cv_display_link_get_actual_output_video_refresh_period(
 ///
 /// Returns: A boolean describing the running state. It returns true if it is running and false if it is not running or the CVDisplayLink is invalid.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkisrunning(_:)
 #borrow(display_link)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_is_running(
   display_link : CVDisplayLink,
 ) -> Bool = "objc2_CVDisplayLinkIsRunning"
@@ -1332,8 +1391,11 @@ pub extern "C" fn cv_display_link_is_running(
 ///
 /// Returns: kCVReturnSuccess if the current time could be retrieved, otherwise an error indicating why the operation failed.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetcurrenttime(_:_:)
 #borrow(display_link, out_time)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_get_current_time_status(
   display_link : CVDisplayLink,
   out_time : @Objc2Runtime.Ptr,
@@ -1367,8 +1429,11 @@ pub fn cv_display_link_get_current_time(
 ///
 /// Returns: kCVReturnSuccess if the time could be translated, otherwise an error indicating why the operation failed.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinktranslatetime(_:_:_:)
 #borrow(display_link, in_time, out_time)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub extern "C" fn cv_display_link_translate_time_status(
   display_link : CVDisplayLink,
   in_time : @Objc2Runtime.Ptr,
@@ -1407,7 +1472,10 @@ extern "C" fn objc2_ffi_cv_display_link_retain(
 ///
 /// Returns: If successfull the passed in dislplayLink
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkretain
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn cv_display_link_retain(
   display_link : CVDisplayLink?,
 ) -> CVDisplayLink raise @Objc2Runtime.CocoaError {
@@ -1500,9 +1568,10 @@ extern "C" fn objc2_ffi_cv_buffer_get_attachment(
 ///
 /// Returns: If found the attachment object
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffergetattachment(_:_:_:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn[S : @CoreFoundation.AsCFString] cv_buffer_get_attachment(
   buffer : CVBuffer,
   key : S,
@@ -1590,9 +1659,10 @@ extern "C" fn objc2_ffi_cv_buffer_get_attachments(
 /// Returns: A CFDictionary with all buffer attachments identified by there keys. If no attachment is present, the dictionary is empty.  Returns NULL
 /// for invalid attachment mode.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffergetattachments(_:_:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn cv_buffer_get_attachments(
   buffer : CVBuffer,
   attachment_mode : CVAttachmentMode,
@@ -3426,9 +3496,10 @@ pub fn cv_pixel_buffer_pool_flush(
 extern "C" fn objc2_ffi_cv_open_gl_buffer_get_type_id() -> Int64 = "objc2_CVOpenGLBufferGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffergettypeid()
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cv_open_gl_buffer_get_type_id", b"CVOpenGLBufferGetTypeID",
@@ -3452,9 +3523,10 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_retain(
 ///
 /// Returns: A CVOpenGLBuffer object that is the same as the passed in buffer.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferretain
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_retain(
   buffer : CVOpenGLBuffer?,
 ) -> CVOpenGLBuffer raise @Objc2Runtime.CocoaError {
@@ -3490,7 +3562,7 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_create(
 ///
 /// Returns: kCVReturnSuccess if the attachment succeeded
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffercreate(_:_:_:_:_:)
 fn objc2_st_cv_open_gl_buffer_create(
@@ -3550,11 +3622,12 @@ pub fn cv_open_gl_buffer_create_status(
 ///
 /// Returns: kCVReturnSuccess if the attachment succeeded
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffercreate(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_create_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_create(
   allocator? : @CoreFoundation.CFAllocator,
   width : UInt64,
@@ -3586,9 +3659,10 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_get_attributes(
 ///
 /// Returns: CVOpenGLBuffer attributes dictionary, NULL if not set.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffergetattributes(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_get_attributes(
   open_gl_buffer : CVOpenGLBuffer,
 ) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
@@ -3607,7 +3681,7 @@ pub fn cv_open_gl_buffer_get_attributes(
 #borrow(open_gl_buffer, cgl_context)
 extern "C" fn objc2_ffi_cv_open_gl_buffer_attach(
   open_gl_buffer : CVOpenGLBuffer,
-  cgl_context : @OpenGL.CGLContextObj,
+  cgl_context : @Objc2Runtime.CGLContextObj,
   face : Int32,
   level : Int32,
   screen : Int32,
@@ -3623,12 +3697,13 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_attach(
 ///
 /// Returns: kCVReturnSuccess if the attachment succeeded
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferattach(_:_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_attach_status(
   open_gl_buffer : CVOpenGLBuffer,
-  cgl_context : @OpenGL.CGLContextObj,
+  cgl_context : @Objc2Runtime.CGLContextObj,
   face : UInt32,
   level : Int32,
   screen : Int32,
@@ -3655,14 +3730,15 @@ pub fn cv_open_gl_buffer_attach_status(
 ///
 /// Returns: kCVReturnSuccess if the attachment succeeded
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferattach(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_attach_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_attach(
   open_gl_buffer : CVOpenGLBuffer,
-  cgl_context : @OpenGL.CGLContextObj,
+  cgl_context : @Objc2Runtime.CGLContextObj,
   face : UInt32,
   level : Int32,
   screen : Int32,
@@ -3682,9 +3758,10 @@ pub fn cv_open_gl_buffer_attach(
 extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_get_type_id() -> Int64 = "objc2_CVOpenGLBufferPoolGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolgettypeid()
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_pool_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cv_open_gl_buffer_pool_get_type_id", b"CVOpenGLBufferPoolGetTypeID",
@@ -3708,9 +3785,10 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_retain(
 ///
 /// Returns: A CVOpenGLBufferPoolRef object that is the same as the passed in buffer.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolretain
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_pool_retain(
   open_gl_buffer_pool : CVOpenGLBufferPool?,
 ) -> CVOpenGLBufferPool raise @Objc2Runtime.CocoaError {
@@ -3745,7 +3823,7 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create(
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreate(_:_:_:_:)
 fn objc2_st_cv_open_gl_buffer_pool_create(
@@ -3803,11 +3881,12 @@ pub fn cv_open_gl_buffer_pool_create_status(
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreate(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_pool_create_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_pool_create(
   allocator? : @CoreFoundation.CFAllocator,
   pool_attributes : @CoreFoundation.CFDictionary?,
@@ -3839,9 +3918,10 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_get_attributes(
 ///
 /// Returns: Returns the pool attributes dictionary, or NULL on failure.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolgetattributes(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_pool_get_attributes(
   pool : CVOpenGLBufferPool,
 ) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
@@ -3873,9 +3953,10 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(
 ///
 /// Returns: Returns the OpenGL buffer attributes dictionary, or NULL on failure.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolgetopenglbufferattributes(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(
   pool : CVOpenGLBufferPool,
 ) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
@@ -3911,7 +3992,7 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create_open_gl_buffer(
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreateopenglbuffer(_:_:_:)
 fn objc2_st_cv_open_gl_buffer_pool_create_open_gl_buffer(
@@ -3957,11 +4038,12 @@ pub fn cv_open_gl_buffer_pool_create_open_gl_buffer_status(
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreateopenglbuffer(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_pool_create_open_gl_buffer_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_buffer_pool_create_open_gl_buffer(
   allocator? : @CoreFoundation.CFAllocator,
   open_gl_buffer_pool : CVOpenGLBufferPool,
@@ -3981,9 +4063,10 @@ pub fn cv_open_gl_buffer_pool_create_open_gl_buffer(
 extern "C" fn objc2_ffi_cv_open_gl_texture_get_type_id() -> Int64 = "objc2_CVOpenGLTextureGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturegettypeid()
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_texture_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cv_open_gl_texture_get_type_id", b"CVOpenGLTextureGetTypeID",
@@ -4007,9 +4090,10 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_retain(
 ///
 /// Returns: A CVOpenGLTexture object that is the same as the passed in buffer.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltextureretain
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_texture_retain(
   texture : CVOpenGLTexture?,
 ) -> CVOpenGLTexture raise @Objc2Runtime.CocoaError {
@@ -4037,9 +4121,10 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_get_target(
 ///
 /// Returns: OpenGL texture target
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturegettarget(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_texture_get_target(
   image : CVOpenGLTexture,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -4063,9 +4148,10 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_get_name(
 ///
 /// Returns: OpenGL texture target name
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturegetname(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_texture_get_name(
   image : CVOpenGLTexture,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -4083,10 +4169,11 @@ pub fn cv_open_gl_texture_get_name(
 ///
 /// Returns: True if 0,0 in the texture is upper left, false if 0,0 is lower left
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltextureisflipped(_:)
 #borrow(image)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub extern "C" fn cv_open_gl_texture_is_flipped(
   image : CVOpenGLTexture,
 ) -> Bool = "objc2_CVOpenGLTextureIsFlipped"
@@ -4095,9 +4182,10 @@ pub extern "C" fn cv_open_gl_texture_is_flipped(
 extern "C" fn objc2_ffi_cv_open_gl_texture_cache_get_type_id() -> Int64 = "objc2_CVOpenGLTextureCacheGetTypeID"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachegettypeid()
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cv_open_gl_texture_cache_get_type_id", b"CVOpenGLTextureCacheGetTypeID",
@@ -4121,9 +4209,10 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_cache_retain(
 ///
 /// Returns: A CVOpenGLTextureCache object that is the same as the passed in buffer.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecacheretain
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_texture_cache_retain(
   texture_cache : CVOpenGLTextureCache?,
 ) -> CVOpenGLTextureCache raise @Objc2Runtime.CocoaError {
@@ -4142,8 +4231,8 @@ pub fn cv_open_gl_texture_cache_retain(
 extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create(
   allocator : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
+  cgl_context : @Objc2Runtime.CGLContextObj,
+  cgl_pixel_format : @Objc2Runtime.CGLPixelFormatObj,
   texture_attributes : @CoreFoundation.CFDictionary,
 ) -> CVOpenGLTextureCache = "objc2_CVOpenGLTextureCacheCreate"
 
@@ -4160,14 +4249,14 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create(
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreate(_:_:_:_:_:_:)
 fn objc2_st_cv_open_gl_texture_cache_create(
   allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
+  cgl_context : @Objc2Runtime.CGLContextObj,
+  cgl_pixel_format : @Objc2Runtime.CGLPixelFormatObj,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? {
   let objc2_allocator_raw = match allocator {
@@ -4195,8 +4284,8 @@ fn objc2_st_cv_open_gl_texture_cache_create(
 pub fn cv_open_gl_texture_cache_create_status(
   allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
+  cgl_context : @Objc2Runtime.CGLContextObj,
+  cgl_pixel_format : @Objc2Runtime.CGLPixelFormatObj,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTextureCache]?) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -4225,16 +4314,17 @@ pub fn cv_open_gl_texture_cache_create_status(
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreate(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_texture_cache_create_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_texture_cache_create(
   allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
+  cgl_context : @Objc2Runtime.CGLContextObj,
+  cgl_pixel_format : @Objc2Runtime.CGLPixelFormatObj,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? raise {
   @Objc2Runtime.require_symbol(
@@ -4272,7 +4362,7 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create_texture_from_image(
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreatetexturefromimage(_:_:_:_:_:)
 fn objc2_st_cv_open_gl_texture_cache_create_texture_from_image(
@@ -4328,11 +4418,12 @@ pub fn cv_open_gl_texture_cache_create_texture_from_image_status(
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreatetexturefromimage(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_texture_cache_create_texture_from_image_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_texture_cache_create_texture_from_image(
   allocator? : @CoreFoundation.CFAllocator,
   texture_cache : CVOpenGLTextureCache,
@@ -4371,9 +4462,10 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_cache_flush(
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecacheflush(_:_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gl_texture_cache_flush(
   texture_cache : CVOpenGLTextureCache,
   options : UInt64,
@@ -5203,9 +5295,10 @@ pub fn cv_metal_buffer_cache_flush(
 extern "C" fn objc2_ffi_cv_open_gles_texture_get_type_id() -> Int64 = "objc2_CVOpenGLESTextureGetTypeID"
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturegettypeid()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gles_texture_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cv_open_gles_texture_get_type_id", b"CVOpenGLESTextureGetTypeID",
@@ -5227,9 +5320,10 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_get_target(
 ///
 /// Returns: OpenGLES texture target
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturegettarget(_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gles_texture_get_target(
   image : CVOpenGLESTexture,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -5253,9 +5347,10 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_get_name(
 ///
 /// Returns: OpenGLES texture target name
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturegetname(_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gles_texture_get_name(
   image : CVOpenGLESTexture,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -5273,10 +5368,11 @@ pub fn cv_open_gles_texture_get_name(
 ///
 /// Returns: True if 0,0 in the texture is upper left, false if 0,0 is lower left
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestextureisflipped(_:)
 #borrow(image)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub extern "C" fn cv_open_gles_texture_is_flipped(
   image : CVOpenGLESTexture,
 ) -> Bool = "objc2_CVOpenGLESTextureIsFlipped"
@@ -5285,9 +5381,10 @@ pub extern "C" fn cv_open_gles_texture_is_flipped(
 extern "C" fn objc2_ffi_cv_open_gles_texture_cache_get_type_id() -> Int64 = "objc2_CVOpenGLESTextureCacheGetTypeID"
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachegettypeid()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gles_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cv_open_gles_texture_cache_get_type_id", b"CVOpenGLESTextureCacheGetTypeID",
@@ -5316,13 +5413,13 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create(
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreate(_:_:_:_:_:)
 fn objc2_st_cv_open_gles_texture_cache_create(
   allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
-  eagl_context : @OpenGLES.EAGLContext,
+  eagl_context : Object,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? {
   let objc2_allocator_raw = match allocator {
@@ -5339,10 +5436,7 @@ fn objc2_st_cv_open_gles_texture_cache_create(
   }
   @Objc2Runtime.CFRetained::adopt(
     objc2_ffi_cv_open_gles_texture_cache_create(
-      objc2_allocator_raw,
-      objc2_cache_attributes_raw,
-      eagl_context.as_object(),
-      objc2_texture_attributes_raw,
+      objc2_allocator_raw, objc2_cache_attributes_raw, eagl_context, objc2_texture_attributes_raw,
     ),
   )
 }
@@ -5352,7 +5446,7 @@ fn objc2_st_cv_open_gles_texture_cache_create(
 pub fn cv_open_gles_texture_cache_create_status(
   allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
-  eagl_context : @OpenGLES.EAGLContext,
+  eagl_context : Object,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]?) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
@@ -5379,15 +5473,16 @@ pub fn cv_open_gles_texture_cache_create_status(
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreate(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gles_texture_cache_create_status` returns the raw code.
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gles_texture_cache_create(
   allocator? : @CoreFoundation.CFAllocator,
   cache_attributes : @CoreFoundation.CFDictionary?,
-  eagl_context : @OpenGLES.EAGLContext,
+  eagl_context : Object,
   texture_attributes : @CoreFoundation.CFDictionary?,
 ) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? raise {
   @Objc2Runtime.require_symbol(
@@ -5462,7 +5557,7 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create_texture_from_image(
 ///             Mapping a yuvs buffer as a source texture (note: yuvs/f and 2vuy are unpacked and resampled -- not colorspace converted)
 /// …
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreatetexturefromimage(_:_:_:_:_:_:_:_:_:_:_:_:)
 fn objc2_st_cv_open_gles_texture_cache_create_texture_from_image(
@@ -5580,11 +5675,12 @@ pub fn cv_open_gles_texture_cache_create_texture_from_image_status(
 ///             Mapping a yuvs buffer as a source texture (note: yuvs/f and 2vuy are unpacked and resampled -- not colorspace converted)
 /// …
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreatetexturefromimage(_:_:_:_:_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gles_texture_cache_create_texture_from_image_status` returns the raw code.
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gles_texture_cache_create_texture_from_image(
   allocator? : @CoreFoundation.CFAllocator,
   texture_cache : CVOpenGLESTextureCache,
@@ -5636,9 +5732,10 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_cache_flush(
 /// - `textureCache`: The texture cache object to flush
 /// - `options`: Currently unused, set to 0.
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecacheflush(_:_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn cv_open_gles_texture_cache_flush(
   texture_cache : CVOpenGLESTextureCache,
   options : UInt64,
@@ -7698,9 +7795,12 @@ fn objc2_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplay(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_current_cg_display_status` returns the raw code.
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn CVDisplayLink::set_current_cg_display(
   self : CVDisplayLink,
   display_id : UInt32,
@@ -7713,8 +7813,8 @@ pub fn CVDisplayLink::set_current_cg_display(
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_current_cg_display_from_open_gl_context_status` returns the raw code.
 pub fn CVDisplayLink::set_current_cg_display_from_open_gl_context(
   self : CVDisplayLink,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
+  cgl_context : @Objc2Runtime.CGLContextObj,
+  cgl_pixel_format : @Objc2Runtime.CGLPixelFormatObj,
 ) -> Unit raise {
   cv_display_link_set_current_cg_display_from_open_gl_context(
     self, cgl_context, cgl_pixel_format,
@@ -7732,7 +7832,10 @@ pub fn CVDisplayLink::set_current_cg_display_from_open_gl_context(
 ///
 /// Returns: CGDirectDisplayID
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetcurrentcgdisplay(_:)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn CVDisplayLink::current_cg_display(
   self : CVDisplayLink,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -7762,7 +7865,10 @@ pub fn CVDisplayLink::set_output_callback(
 ///
 /// Returns: CVReturn. kCVReturnSuccess if successful.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetoutputhandler(_:_:)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn CVDisplayLink::set_output_handler(
   self : CVDisplayLink,
   handler : (
@@ -7811,7 +7917,10 @@ pub fn CVDisplayLink::stop(self : CVDisplayLink) -> Unit raise {
 ///
 /// Returns: A CVTime struct that holds the nominal refresh period.    This value may be indefinite.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetnominaloutputvideorefreshperiod(_:)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn CVDisplayLink::nominal_output_video_refresh_period(
   self : CVDisplayLink,
 ) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
@@ -7829,7 +7938,10 @@ pub fn CVDisplayLink::nominal_output_video_refresh_period(
 ///
 /// Returns: A CVTime struct that holds the latency.   This value may be indefinite.
 ///
+/// Deprecated (SDK): macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).
+///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetoutputvideolatency(_:)
+#deprecated("Apple SDK: macOS 15.0. use NSView.displayLink(target:selector:), NSWindow.displayLink(target:selector:), or NSScreen.displayLink(target:selector:).")
 pub fn CVDisplayLink::output_video_latency(
   self : CVDisplayLink,
 ) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
@@ -7909,9 +8021,10 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] CVBuffer::se
 ///
 /// Returns: If found the attachment object
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffergetattachment(_:_:_:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn[S : @CoreFoundation.AsCFString] CVBuffer::attachment(
   self : CVBuffer,
   key : S,
@@ -7949,9 +8062,10 @@ pub fn CVBuffer::remove_all_attachments(self : CVBuffer) -> Unit {
 /// Returns: A CFDictionary with all buffer attachments identified by there keys. If no attachment is present, the dictionary is empty.  Returns NULL
 /// for invalid attachment mode.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffergetattachments(_:_:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0.")
 pub fn CVBuffer::attachments(
   self : CVBuffer,
   attachment_mode : CVAttachmentMode,
@@ -8472,9 +8586,10 @@ pub fn CVPixelBufferPool::flush(
 ///
 /// Returns: CVOpenGLBuffer attributes dictionary, NULL if not set.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffergetattributes(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CVOpenGLBuffer::attributes(
   self : CVOpenGLBuffer,
 ) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
@@ -8492,14 +8607,15 @@ pub fn CVOpenGLBuffer::attributes(
 ///
 /// Returns: kCVReturnSuccess if the attachment succeeded
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferattach(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_attach_status` returns the raw code.
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CVOpenGLBuffer::attach(
   self : CVOpenGLBuffer,
-  cgl_context : @OpenGL.CGLContextObj,
+  cgl_context : @Objc2Runtime.CGLContextObj,
   face : UInt32,
   level : Int32,
   screen : Int32,
@@ -8516,9 +8632,10 @@ pub fn CVOpenGLBuffer::attach(
 ///
 /// Returns: Returns the pool attributes dictionary, or NULL on failure.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolgetattributes(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CVOpenGLBufferPool::attributes(
   self : CVOpenGLBufferPool,
 ) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
@@ -8537,9 +8654,10 @@ pub fn CVOpenGLBufferPool::attributes(
 ///
 /// Returns: Returns the OpenGL buffer attributes dictionary, or NULL on failure.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolgetopenglbufferattributes(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CVOpenGLBufferPool::open_gl_buffer_attributes(
   self : CVOpenGLBufferPool,
 ) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
@@ -8555,9 +8673,10 @@ pub fn CVOpenGLBufferPool::open_gl_buffer_attributes(
 ///
 /// Returns: OpenGL texture target
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturegettarget(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CVOpenGLTexture::target(
   self : CVOpenGLTexture,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -8573,9 +8692,10 @@ pub fn CVOpenGLTexture::target(
 ///
 /// Returns: OpenGL texture target name
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturegetname(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CVOpenGLTexture::name(
   self : CVOpenGLTexture,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -8601,9 +8721,10 @@ pub fn CVOpenGLTexture::is_flipped(self : CVOpenGLTexture) -> Bool {
 ///
 /// Returns: Returns kCVReturnSuccess on success
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecacheflush(_:_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CVOpenGLTextureCache::flush(
   self : CVOpenGLTextureCache,
   options : UInt64,
@@ -8698,9 +8819,10 @@ pub fn CVMetalBufferCache::flush(
 ///
 /// Returns: OpenGLES texture target
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturegettarget(_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CVOpenGLESTexture::target(
   self : CVOpenGLESTexture,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -8716,9 +8838,10 @@ pub fn CVOpenGLESTexture::target(
 ///
 /// Returns: OpenGLES texture target name
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturegetname(_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CVOpenGLESTexture::name(
   self : CVOpenGLESTexture,
 ) -> UInt32 raise @Objc2Runtime.CocoaError {
@@ -8743,9 +8866,10 @@ pub fn CVOpenGLESTexture::is_flipped(self : CVOpenGLESTexture) -> Bool {
 /// - `textureCache`: The texture cache object to flush
 /// - `options`: Currently unused, set to 0.
 ///
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecacheflush(_:_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings).")
 pub fn CVOpenGLESTextureCache::flush(
   self : CVOpenGLESTextureCache,
   options : UInt64,

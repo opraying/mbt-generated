@@ -310,6 +310,8 @@ pub extend MPNowPlayingSessionDelegate with IsMPNowPlayingSessionDelegate::{
 /// systems in a meaningful way, so that features like user interfaces and play
 /// queues can be setup automatically.
 ///
+/// Deprecated in the SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdatasource
 pub struct MPPlayableContentDataSource(Object)
 
@@ -421,6 +423,8 @@ pub extend MPPlayableContentDataSource with IsMPPlayableContentDataSource::{
 /// MPPlayableContentDataSource) and selects a content item to play. If the media
 /// player decides that it wants to play the item, it will ask the application's
 /// content delegate to initiate playback.
+///
+/// Deprecated in the SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdelegate
 pub struct MPPlayableContentDelegate(Object)
@@ -3963,6 +3967,8 @@ pub impl @Foundation.IsNSObject for MPNowPlayingSession with fn as_nsobject(
 /// to browse the media content offered by the application, as well as a delegate,
 /// which allows the media player to relay non-media remote playback commands to the application.
 ///
+/// Deprecated in the SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager
 pub struct MPPlayableContentManager(Object)
 
@@ -4085,6 +4091,8 @@ pub impl @Foundation.IsNSObject for MPPlayableContentManager with fn as_nsobject
 /// MPPlayableContentManagerContext represents the current state of
 /// the playable content endpoint. A context is retrievable from an instance
 /// of MPPlayableContentManager.
+///
+/// Deprecated in the SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanagercontext
 pub struct MPPlayableContentManagerContext(Object)
@@ -6812,6 +6820,8 @@ pub impl @Foundation.IsNSObject for MPMediaPickerController with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: iOS 9.0. Use AVPlayerViewController in AVKit.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller
 pub struct MPMoviePlayerController(Object)
 
@@ -6936,6 +6946,8 @@ pub impl @Foundation.IsNSObject for MPMoviePlayerController with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: iOS 9.0. Use AVFoundation.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mptimedmetadata
 pub struct MPTimedMetadata(Object)
 
@@ -7037,6 +7049,8 @@ pub impl @Foundation.IsNSObject for MPTimedMetadata with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 9.0. Use AVFoundation.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslog
 pub struct MPMovieAccessLog(Object)
 
@@ -7140,6 +7154,8 @@ pub impl @Foundation.IsNSObject for MPMovieAccessLog with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 9.0. Use AVFoundation.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlog
 pub struct MPMovieErrorLog(Object)
 
@@ -7241,6 +7257,8 @@ pub impl @Foundation.IsNSObject for MPMovieErrorLog with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 9.0. Use AVFoundation.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent
 pub struct MPMovieAccessLogEvent(Object)
 
@@ -7356,6 +7374,8 @@ pub impl @Foundation.IsNSObject for MPMovieAccessLogEvent with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: iOS 9.0. Use AVFoundation.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlogevent
 pub struct MPMovieErrorLogEvent(Object)
 
@@ -7467,6 +7487,8 @@ pub impl @Foundation.IsNSObject for MPMovieErrorLogEvent with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: iOS 9.0. Use AVPlayerViewController in AVKit.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayerviewcontroller
 pub struct MPMoviePlayerViewController(Object)
 
@@ -8302,9 +8324,10 @@ pub fn MPNowPlayingSessionDelegate::on_now_playing_session_did_change_can_become
 /// Client applications should always call the completion handler after loading
 /// has finished, if this method is implemented.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdatasource/beginloadingchilditems(at:completionhandler:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentDataSource::begin_loading_child_items_at_index_path(
   self : MPPlayableContentDataSource,
   index_path : @Foundation.NSIndexPath,
@@ -8343,9 +8366,10 @@ pub fn MPPlayableContentDataSource::begin_loading_child_items_at_index_path_raw(
 /// If this method is not implemented, MediaPlayer will assume that progress is
 /// not supported for any content items.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdatasource/childitemsdisplayplaybackprogress(at:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentDataSource::child_items_display_playback_progress_at_index_path(
   self : MPPlayableContentDataSource,
   index_path : @Foundation.NSIndexPath,
@@ -8362,9 +8386,10 @@ pub fn MPPlayableContentDataSource::child_items_display_playback_progress_at_ind
 /// filesystem, this would be the number of files in a specific folder. An empty
 /// index path represents the root node.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdatasource/numberofchilditems(at:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentDataSource::number_of_child_items_at_index_path(
   self : MPPlayableContentDataSource,
   index_path : @Foundation.NSIndexPath,
@@ -8380,9 +8405,10 @@ pub fn MPPlayableContentDataSource::number_of_child_items_at_index_path(
 /// Returns the content item at the specified index path. If the content item is
 /// mutated after returning, its updated contents will be sent to MediaPlayer.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdatasource/contentitem(at:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentDataSource::content_item_at_index_path(
   self : MPPlayableContentDataSource,
   index_path : @Foundation.NSIndexPath,
@@ -8407,9 +8433,10 @@ pub fn MPPlayableContentDataSource::content_item_at_index_path(
 /// Client applications should always call the completion handler after loading
 /// has finished, if this method is implemented.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdatasource/contentitem(foridentifier:completionhandler:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn[S : @Foundation.ToNSString] MPPlayableContentDataSource::content_item_for_identifier(
   self : MPPlayableContentDataSource,
   identifier : S,
@@ -8453,9 +8480,10 @@ pub fn[S : @Foundation.ToNSString] MPPlayableContentDataSource::content_item_for
 /// Client applications should always call the completion handler after loading
 /// has finished, if this method is implemented.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdatasource/beginloadingchilditems(at:completionhandler:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub async fn MPPlayableContentDataSource::begin_loading_child_items_at_index_path_async(
   self : MPPlayableContentDataSource,
   index_path : @Foundation.NSIndexPath,
@@ -8478,7 +8506,7 @@ pub async fn MPPlayableContentDataSource::begin_loading_child_items_at_index_pat
 /// Client applications should always call the completion handler after loading
 /// has finished, if this method is implemented.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdatasource/contentitem(foridentifier:completionhandler:)
 pub async fn[S : @Foundation.ToNSString] MPPlayableContentDataSource::content_item_for_identifier_async(
@@ -8660,9 +8688,10 @@ pub fn MPPlayableContentDataSource::on_content_item_for_identifier(
 /// content item. The application should call the completion handler with an
 /// appropriate error if there was an error beginning playback for the item.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdelegate/playablecontentmanager(_:initiateplaybackofcontentitemat:completionhandler:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentDelegate::playable_content_manager_initiate_playback_of_content_item_at_index_path(
   self : MPPlayableContentDelegate,
   content_manager : MPPlayableContentManager,
@@ -8707,9 +8736,10 @@ pub fn MPPlayableContentDelegate::playable_content_manager_initiate_playback_of_
 /// The app should call the provided completion handler once it is ready to play
 /// something.
 ///
-/// Deprecated: iOS 9.3, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.3, visionOS 1.0. Use Intents framework for initiating playback queues.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdelegate/playablecontentmanager(_:initializeplaybackqueuewithcompletionhandler:)
+#deprecated("Apple SDK: iOS 9.3, visionOS 1.0. Use Intents framework for initiating playback queues.")
 pub fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_queue(
   self : MPPlayableContentDelegate,
   content_manager : MPPlayableContentManager,
@@ -8753,9 +8783,10 @@ pub fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_q
 /// The app should call the provided completion handler once it is ready to play
 /// something.
 ///
-/// Deprecated: iOS 12.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, visionOS 1.0. Use Intents framework for initiating playback queues.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdelegate/playablecontentmanager(_:initializeplaybackqueuewithcontentitems:completionhandler:)
+#deprecated("Apple SDK: iOS 12.0, visionOS 1.0. Use Intents framework for initiating playback queues.")
 pub fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_queue_with_content_items(
   self : MPPlayableContentDelegate,
   content_manager : MPPlayableContentManager,
@@ -8800,9 +8831,10 @@ pub fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_q
 ///|
 /// This method is called when the content server notifies the manager that the current context has changed.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdelegate/playablecontentmanager(_:didupdate:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentDelegate::playable_content_manager_did_update_context(
   self : MPPlayableContentDelegate,
   content_manager : MPPlayableContentManager,
@@ -8821,9 +8853,10 @@ pub fn MPPlayableContentDelegate::playable_content_manager_did_update_context(
 /// content item. The application should call the completion handler with an
 /// appropriate error if there was an error beginning playback for the item.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdelegate/playablecontentmanager(_:initiateplaybackofcontentitemat:completionhandler:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub async fn MPPlayableContentDelegate::playable_content_manager_initiate_playback_of_content_item_at_index_path_async(
   self : MPPlayableContentDelegate,
   content_manager : MPPlayableContentManager,
@@ -8848,9 +8881,10 @@ pub async fn MPPlayableContentDelegate::playable_content_manager_initiate_playba
 /// The app should call the provided completion handler once it is ready to play
 /// something.
 ///
-/// Deprecated: iOS 9.3, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.3, visionOS 1.0. Use Intents framework for initiating playback queues.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdelegate/playablecontentmanager(_:initializeplaybackqueuewithcompletionhandler:)
+#deprecated("Apple SDK: iOS 9.3, visionOS 1.0. Use Intents framework for initiating playback queues.")
 pub async fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_queue_async(
   self : MPPlayableContentDelegate,
   content_manager : MPPlayableContentManager,
@@ -8876,9 +8910,10 @@ pub async fn MPPlayableContentDelegate::playable_content_manager_initialize_play
 /// The app should call the provided completion handler once it is ready to play
 /// something.
 ///
-/// Deprecated: iOS 12.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, visionOS 1.0. Use Intents framework for initiating playback queues.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentdelegate/playablecontentmanager(_:initializeplaybackqueuewithcontentitems:completionhandler:)
+#deprecated("Apple SDK: iOS 12.0, visionOS 1.0. Use Intents framework for initiating playback queues.")
 pub async fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_queue_with_content_items_async(
   self : MPPlayableContentDelegate,
   content_manager : MPPlayableContentManager,
@@ -11101,6 +11136,8 @@ pub fn MPMediaItemArtwork::bounds(
 }
 
 ///|
+/// Deprecated on iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0; still current on the other platforms. cropRect is no longer used.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmediaitemartwork/imagecroprect
 pub fn MPMediaItemArtwork::image_crop_rect(
   self : MPMediaItemArtwork,
@@ -11117,7 +11154,10 @@ pub fn MPMediaItemArtwork::image_crop_rect(
 }
 
 ///|
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Use -initWithBoundsSize:requestHandler:.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmediaitemartwork/init(image:)
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Use -initWithBoundsSize:requestHandler:.")
 pub fn MPMediaItemArtwork::init_with_image(
   self : MPMediaItemArtwork,
   image : @UIKit.UIImage,
@@ -11479,6 +11519,7 @@ pub fn MPMediaItemArtwork::new_with_bounds_size_request_handler_raw(
 
 ///|
 /// `MPMediaItemArtwork::alloc()` then `MPMediaItemArtwork::init_with_image`.
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. Use -initWithBoundsSize:requestHandler:.")
 pub fn MPMediaItemArtwork::new_with_image(
   image : @UIKit.UIImage,
 ) -> MPMediaItemArtwork {
@@ -18239,9 +18280,10 @@ pub fn MPMusicPlayerController::set_shuffle_mode(
 }
 
 ///|
-/// Deprecated: iOS 7.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, watchOS 2.0, visionOS 1.0. Use MPVolumeView for volume control.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmusicplayercontroller/volume
+#deprecated("Apple SDK: iOS 7.0, watchOS 2.0, visionOS 1.0. Use MPVolumeView for volume control.")
 pub fn MPMusicPlayerController::volume(
   self : MPMusicPlayerController,
 ) -> Double {
@@ -18252,9 +18294,10 @@ pub fn MPMusicPlayerController::volume(
 }
 
 ///|
-/// Deprecated: iOS 7.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 7.0, watchOS 2.0, visionOS 1.0. Use MPVolumeView for volume control.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmusicplayercontroller/volume
+#deprecated("Apple SDK: iOS 7.0, watchOS 2.0, visionOS 1.0. Use MPVolumeView for volume control.")
 pub fn MPMusicPlayerController::set_volume(
   self : MPMusicPlayerController,
   value : Double,
@@ -18474,9 +18517,10 @@ pub fn MPMusicPlayerController::end_generating_playback_notifications(
 }
 
 ///|
-/// Deprecated: iOS 8.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 8.0, watchOS 2.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmusicplayercontroller/ipodmusicplayer
+#deprecated("Apple SDK: iOS 8.0, watchOS 2.0, visionOS 1.0.")
 pub fn MPMusicPlayerController::i_pod_music_player() -> MPMusicPlayerController {
   MPMusicPlayerController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22420,9 +22464,10 @@ pub fn MPNowPlayingSession::new_with_players(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager/datasource
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::data_source(
   self : MPPlayableContentManager,
 ) -> MPPlayableContentDataSource? {
@@ -22438,9 +22483,10 @@ pub fn MPPlayableContentManager::data_source(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager/datasource
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::set_data_source(
   self : MPPlayableContentManager,
   value : MPPlayableContentDataSource?,
@@ -22458,9 +22504,10 @@ pub fn MPPlayableContentManager::set_data_source(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager/delegate
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::delegate(
   self : MPPlayableContentManager,
 ) -> MPPlayableContentDelegate? {
@@ -22476,9 +22523,10 @@ pub fn MPPlayableContentManager::delegate(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager/delegate
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::set_delegate(
   self : MPPlayableContentManager,
   value : MPPlayableContentDelegate?,
@@ -22496,9 +22544,10 @@ pub fn MPPlayableContentManager::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager/context
+#deprecated("Apple SDK: iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::context(
   self : MPPlayableContentManager,
 ) -> MPPlayableContentManagerContext {
@@ -22517,9 +22566,10 @@ pub fn MPPlayableContentManager::context(
 ///|
 /// Tells the content manager which MPContentItems are currently playing based on their identifiers.
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager/nowplayingidentifiers
+#deprecated("Apple SDK: iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::now_playing_identifiers(
   self : MPPlayableContentManager,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -22539,9 +22589,10 @@ pub fn MPPlayableContentManager::now_playing_identifiers(
 ///|
 /// Tells the content manager which MPContentItems are currently playing based on their identifiers.
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager/nowplayingidentifiers
+#deprecated("Apple SDK: iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::set_now_playing_identifiers(
   self : MPPlayableContentManager,
   value : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -22557,9 +22608,10 @@ pub fn MPPlayableContentManager::set_now_playing_identifiers(
 ///|
 /// Returns the application's instance of the content manager.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager/shared()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::shared_content_manager() -> MPPlayableContentManager {
   MPPlayableContentManager::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22577,9 +22629,10 @@ pub fn MPPlayableContentManager::shared_content_manager() -> MPPlayableContentMa
 /// Tells the content manager that the data source has changed and that we need to
 /// reload data from the data source.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager/reloaddata()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::reload_data(
   self : MPPlayableContentManager,
 ) -> Unit {
@@ -22592,9 +22645,10 @@ pub fn MPPlayableContentManager::reload_data(
 ///|
 /// Used to begin a synchronized update to multiple MPContentItems at once.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager/beginupdates()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::begin_updates(
   self : MPPlayableContentManager,
 ) -> Unit {
@@ -22607,9 +22661,10 @@ pub fn MPPlayableContentManager::begin_updates(
 ///|
 /// Ends a synchronized update.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanager/endupdates()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::end_updates(
   self : MPPlayableContentManager,
 ) -> Unit {
@@ -22620,9 +22675,10 @@ pub fn MPPlayableContentManager::end_updates(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22631,9 +22687,10 @@ pub fn MPPlayableContentManager::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22642,9 +22699,10 @@ pub fn MPPlayableContentManager::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::init(
   self : MPPlayableContentManager,
 ) -> MPPlayableContentManager {
@@ -22661,9 +22719,10 @@ pub fn MPPlayableContentManager::init(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::new() -> MPPlayableContentManager {
   MPPlayableContentManager::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22678,9 +22737,10 @@ pub fn MPPlayableContentManager::new() -> MPPlayableContentManager {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::alloc() -> MPPlayableContentManager {
   MPPlayableContentManager::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22695,9 +22755,10 @@ pub fn MPPlayableContentManager::alloc() -> MPPlayableContentManager {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -22709,9 +22770,10 @@ pub fn MPPlayableContentManager::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -22723,9 +22785,10 @@ pub fn MPPlayableContentManager::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -22742,9 +22805,10 @@ pub fn MPPlayableContentManager::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22754,9 +22818,10 @@ pub fn MPPlayableContentManager::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22766,9 +22831,10 @@ pub fn MPPlayableContentManager::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22778,9 +22844,10 @@ pub fn MPPlayableContentManager::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22789,9 +22856,10 @@ pub fn MPPlayableContentManager::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22800,9 +22868,10 @@ pub fn MPPlayableContentManager::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22811,9 +22880,10 @@ pub fn MPPlayableContentManager::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22827,9 +22897,10 @@ pub fn MPPlayableContentManager::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22843,9 +22914,10 @@ pub fn MPPlayableContentManager::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22854,9 +22926,10 @@ pub fn MPPlayableContentManager::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22866,9 +22939,10 @@ pub fn MPPlayableContentManager::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -22892,9 +22966,10 @@ pub fn MPPlayableContentManager::cancel_previous_perform_requests_with_target_se
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -22906,9 +22981,10 @@ pub fn MPPlayableContentManager::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22917,9 +22993,10 @@ pub fn MPPlayableContentManager::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -22928,9 +23005,10 @@ pub fn MPPlayableContentManager::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManager::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -22950,9 +23028,10 @@ pub fn[S : @Foundation.ToNSString] MPPlayableContentManager::key_paths_for_value
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManager::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -22965,9 +23044,10 @@ pub fn[S : @Foundation.ToNSString] MPPlayableContentManager::automatically_notif
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManager::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -22985,9 +23065,10 @@ pub fn[S : @Foundation.ToNSString] MPPlayableContentManager::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -23005,9 +23086,10 @@ pub fn MPPlayableContentManager::class_fallbacks_for_keyed_archiver() -> @Founda
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManager::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManager"),
@@ -23019,9 +23101,10 @@ pub fn MPPlayableContentManager::class_for_keyed_unarchiver() -> Class {
 /// The number of items the content server will display when content limiting is enforced.
 /// Returns NSIntegerMax if the content server will never limit the number of items.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanagercontext/enforcedcontentitemscount
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::enforced_content_items_count(
   self : MPPlayableContentManagerContext,
 ) -> Int64 {
@@ -23034,9 +23117,10 @@ pub fn MPPlayableContentManagerContext::enforced_content_items_count(
 ///|
 /// The depth of the navigation hierarchy the content server will allow. Exceeding this limit will result in a crash.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanagercontext/enforcedcontenttreedepth
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::enforced_content_tree_depth(
   self : MPPlayableContentManagerContext,
 ) -> Int64 {
@@ -23049,9 +23133,10 @@ pub fn MPPlayableContentManagerContext::enforced_content_tree_depth(
 ///|
 /// Represents whether content limits are being enforced by the content server or not.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanagercontext/contentlimitsenforced
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::content_limits_enforced(
   self : MPPlayableContentManagerContext,
 ) -> Bool {
@@ -23062,9 +23147,10 @@ pub fn MPPlayableContentManagerContext::content_limits_enforced(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanagercontext/contentlimitsenabled
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::content_limits_enabled(
   self : MPPlayableContentManagerContext,
 ) -> Bool {
@@ -23077,9 +23163,10 @@ pub fn MPPlayableContentManagerContext::content_limits_enabled(
 ///|
 /// Represents whether the content server is available or not.
 ///
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpplayablecontentmanagercontext/endpointavailable
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::endpoint_available(
   self : MPPlayableContentManagerContext,
 ) -> Bool {
@@ -23090,9 +23177,10 @@ pub fn MPPlayableContentManagerContext::endpoint_available(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManagerContext"),
@@ -23101,9 +23189,10 @@ pub fn MPPlayableContentManagerContext::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManagerContext"),
@@ -23112,9 +23201,10 @@ pub fn MPPlayableContentManagerContext::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::init(
   self : MPPlayableContentManagerContext,
 ) -> MPPlayableContentManagerContext {
@@ -23131,9 +23221,10 @@ pub fn MPPlayableContentManagerContext::init(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::new() -> MPPlayableContentManagerContext {
   MPPlayableContentManagerContext::from_object(
     @Objc2Runtime.nonnull_result(
@@ -23148,9 +23239,10 @@ pub fn MPPlayableContentManagerContext::new() -> MPPlayableContentManagerContext
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::alloc() -> MPPlayableContentManagerContext {
   MPPlayableContentManagerContext::from_object(
     @Objc2Runtime.nonnull_result(
@@ -23165,9 +23257,10 @@ pub fn MPPlayableContentManagerContext::alloc() -> MPPlayableContentManagerConte
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -23179,9 +23272,10 @@ pub fn MPPlayableContentManagerContext::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -23193,9 +23287,10 @@ pub fn MPPlayableContentManagerContext::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -23212,9 +23307,10 @@ pub fn MPPlayableContentManagerContext::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -23226,9 +23322,10 @@ pub fn MPPlayableContentManagerContext::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManagerContext"),
@@ -23238,9 +23335,10 @@ pub fn MPPlayableContentManagerContext::resolve_class_method(sel : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::resolve_instance_method(
   sel : Sel,
 ) -> Bool {
@@ -23252,9 +23350,10 @@ pub fn MPPlayableContentManagerContext::resolve_instance_method(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManagerContext"),
@@ -23263,9 +23362,10 @@ pub fn MPPlayableContentManagerContext::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManagerContext"),
@@ -23274,9 +23374,10 @@ pub fn MPPlayableContentManagerContext::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManagerContext"),
@@ -23285,9 +23386,10 @@ pub fn MPPlayableContentManagerContext::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23301,9 +23403,10 @@ pub fn MPPlayableContentManagerContext::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -23317,9 +23420,10 @@ pub fn MPPlayableContentManagerContext::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManagerContext"),
@@ -23328,9 +23432,10 @@ pub fn MPPlayableContentManagerContext::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManagerContext"),
@@ -23340,9 +23445,10 @@ pub fn MPPlayableContentManagerContext::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -23366,9 +23472,10 @@ pub fn MPPlayableContentManagerContext::cancel_previous_perform_requests_with_ta
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -23380,9 +23487,10 @@ pub fn MPPlayableContentManagerContext::cancel_previous_perform_requests_with_ta
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManagerContext"),
@@ -23391,9 +23499,10 @@ pub fn MPPlayableContentManagerContext::access_instance_variables_directly() -> 
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManagerContext"),
@@ -23402,9 +23511,10 @@ pub fn MPPlayableContentManagerContext::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManagerContext::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -23424,9 +23534,10 @@ pub fn[S : @Foundation.ToNSString] MPPlayableContentManagerContext::key_paths_fo
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManagerContext::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -23439,9 +23550,10 @@ pub fn[S : @Foundation.ToNSString] MPPlayableContentManagerContext::automaticall
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManagerContext::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -23459,9 +23571,10 @@ pub fn[S : @Foundation.ToNSString] MPPlayableContentManagerContext::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -23479,9 +23592,10 @@ pub fn MPPlayableContentManagerContext::class_fallbacks_for_keyed_archiver() -> 
 }
 
 ///|
-/// Deprecated: iOS 14.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use CarPlay framework.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use CarPlay framework.")
 pub fn MPPlayableContentManagerContext::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPPlayableContentManagerContext"),
@@ -31561,9 +31675,10 @@ pub fn MPMediaPickerController::new_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/init(contenturl:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::init_with_content_url(
   self : MPMoviePlayerController,
   url : @Foundation.NSURL,
@@ -31582,9 +31697,10 @@ pub fn MPMoviePlayerController::init_with_content_url(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/contenturl
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::content_url(
   self : MPMoviePlayerController,
 ) -> @Foundation.NSURL? {
@@ -31600,9 +31716,10 @@ pub fn MPMoviePlayerController::content_url(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/contenturl
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_content_url(
   self : MPMoviePlayerController,
   value : @Foundation.NSURL,
@@ -31615,9 +31732,10 @@ pub fn MPMoviePlayerController::set_content_url(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/view
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::view(
   self : MPMoviePlayerController,
 ) -> @UIKit.UIView? {
@@ -31633,9 +31751,10 @@ pub fn MPMoviePlayerController::view(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/backgroundview
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::background_view(
   self : MPMoviePlayerController,
 ) -> @UIKit.UIView? {
@@ -31651,9 +31770,10 @@ pub fn MPMoviePlayerController::background_view(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/playbackstate
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::playback_state(
   self : MPMoviePlayerController,
 ) -> MPMoviePlaybackState {
@@ -31667,9 +31787,10 @@ pub fn MPMoviePlayerController::playback_state(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/loadstate
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::load_state(
   self : MPMoviePlayerController,
 ) -> @Objc2Runtime.Bitflags[MPMovieLoadState] {
@@ -31682,9 +31803,10 @@ pub fn MPMoviePlayerController::load_state(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/controlstyle
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::control_style(
   self : MPMoviePlayerController,
 ) -> MPMovieControlStyle {
@@ -31698,9 +31820,10 @@ pub fn MPMoviePlayerController::control_style(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/controlstyle
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_control_style(
   self : MPMoviePlayerController,
   value : MPMovieControlStyle,
@@ -31713,9 +31836,10 @@ pub fn MPMoviePlayerController::set_control_style(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/repeatmode
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::repeat_mode(
   self : MPMoviePlayerController,
 ) -> MPMovieRepeatMode {
@@ -31729,9 +31853,10 @@ pub fn MPMoviePlayerController::repeat_mode(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/repeatmode
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_repeat_mode(
   self : MPMoviePlayerController,
   value : MPMovieRepeatMode,
@@ -31744,9 +31869,10 @@ pub fn MPMoviePlayerController::set_repeat_mode(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/shouldautoplay
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::should_autoplay(
   self : MPMoviePlayerController,
 ) -> Bool {
@@ -31757,9 +31883,10 @@ pub fn MPMoviePlayerController::should_autoplay(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/shouldautoplay
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_should_autoplay(
   self : MPMoviePlayerController,
   value : Bool,
@@ -31772,9 +31899,10 @@ pub fn MPMoviePlayerController::set_should_autoplay(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/isfullscreen
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::is_fullscreen(
   self : MPMoviePlayerController,
 ) -> Bool {
@@ -31785,9 +31913,10 @@ pub fn MPMoviePlayerController::is_fullscreen(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/isfullscreen
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_fullscreen(
   self : MPMoviePlayerController,
   value : Bool,
@@ -31808,9 +31937,10 @@ extern "C" fn mpmovieplayercontroller_setFullscreen_animated_(
 ) -> Unit = "objc2_MPMoviePlayerController_setFullscreen_animated_"
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/setfullscreen(_:animated:)
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_fullscreen_animated(
   self : MPMoviePlayerController,
   fullscreen : Bool,
@@ -31824,9 +31954,10 @@ pub fn MPMoviePlayerController::set_fullscreen_animated(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/scalingmode
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::scaling_mode(
   self : MPMoviePlayerController,
 ) -> MPMovieScalingMode {
@@ -31840,9 +31971,10 @@ pub fn MPMoviePlayerController::scaling_mode(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/scalingmode
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_scaling_mode(
   self : MPMoviePlayerController,
   value : MPMovieScalingMode,
@@ -31855,6 +31987,8 @@ pub fn MPMoviePlayerController::set_scaling_mode(
 }
 
 ///|
+/// Deprecated on iOS 9.0; still current on the other platforms. Use AVPlayerViewController in AVKit.
+///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/readyfordisplay
 pub fn MPMoviePlayerController::ready_for_display(
   self : MPMoviePlayerController,
@@ -31866,9 +32000,10 @@ pub fn MPMoviePlayerController::ready_for_display(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/moviemediatypes
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::movie_media_types(
   self : MPMoviePlayerController,
 ) -> @Objc2Runtime.Bitflags[MPMovieMediaTypeMask] {
@@ -31881,9 +32016,10 @@ pub fn MPMoviePlayerController::movie_media_types(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/moviesourcetype
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::movie_source_type(
   self : MPMoviePlayerController,
 ) -> MPMovieSourceType {
@@ -31897,9 +32033,10 @@ pub fn MPMoviePlayerController::movie_source_type(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/moviesourcetype
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_movie_source_type(
   self : MPMoviePlayerController,
   value : MPMovieSourceType,
@@ -31912,9 +32049,10 @@ pub fn MPMoviePlayerController::set_movie_source_type(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/duration
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::duration(
   self : MPMoviePlayerController,
 ) -> Double {
@@ -31925,9 +32063,10 @@ pub fn MPMoviePlayerController::duration(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/playableduration
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::playable_duration(
   self : MPMoviePlayerController,
 ) -> Double {
@@ -31938,9 +32077,10 @@ pub fn MPMoviePlayerController::playable_duration(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/naturalsize
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::natural_size(
   self : MPMoviePlayerController,
 ) -> @CoreFoundation.CGSize {
@@ -31952,9 +32092,10 @@ pub fn MPMoviePlayerController::natural_size(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/initialplaybacktime
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::initial_playback_time(
   self : MPMoviePlayerController,
 ) -> Double {
@@ -31965,9 +32106,10 @@ pub fn MPMoviePlayerController::initial_playback_time(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/initialplaybacktime
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_initial_playback_time(
   self : MPMoviePlayerController,
   value : Double,
@@ -31980,9 +32122,10 @@ pub fn MPMoviePlayerController::set_initial_playback_time(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/endplaybacktime
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::end_playback_time(
   self : MPMoviePlayerController,
 ) -> Double {
@@ -31993,9 +32136,10 @@ pub fn MPMoviePlayerController::end_playback_time(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/endplaybacktime
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_end_playback_time(
   self : MPMoviePlayerController,
   value : Double,
@@ -32008,9 +32152,10 @@ pub fn MPMoviePlayerController::set_end_playback_time(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/allowsairplay
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::allows_air_play(
   self : MPMoviePlayerController,
 ) -> Bool {
@@ -32021,9 +32166,10 @@ pub fn MPMoviePlayerController::allows_air_play(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/allowsairplay
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_allows_air_play(
   self : MPMoviePlayerController,
   value : Bool,
@@ -32036,9 +32182,10 @@ pub fn MPMoviePlayerController::set_allows_air_play(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/isairplayvideoactive
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::is_air_play_video_active(
   self : MPMoviePlayerController,
 ) -> Bool {
@@ -32057,9 +32204,10 @@ extern "C" fn mpmovieplayercontroller_thumbnailImageAtTime_timeOption_(
 ) -> NullableObject = "objc2_MPMoviePlayerController_thumbnailImageAtTime_timeOption_"
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/thumbnailimage(attime:timeoption:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::thumbnail_image_at_time(
   self : MPMoviePlayerController,
   playback_time : Double,
@@ -32076,9 +32224,10 @@ pub fn MPMoviePlayerController::thumbnail_image_at_time(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/requestthumbnailimages(attimes:timeoption:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::request_thumbnail_images_at_times(
   self : MPMoviePlayerController,
   playback_times : @Foundation.NSArray,
@@ -32094,9 +32243,10 @@ pub fn MPMoviePlayerController::request_thumbnail_images_at_times(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/cancelallthumbnailimagerequests()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::cancel_all_thumbnail_image_requests(
   self : MPMoviePlayerController,
 ) -> Unit {
@@ -32107,9 +32257,10 @@ pub fn MPMoviePlayerController::cancel_all_thumbnail_image_requests(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/timedmetadata
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::timed_metadata(
   self : MPMoviePlayerController,
 ) -> @Foundation.NSArray? {
@@ -32125,9 +32276,10 @@ pub fn MPMoviePlayerController::timed_metadata(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/accesslog
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMoviePlayerController::access_log(
   self : MPMoviePlayerController,
 ) -> MPMovieAccessLog? {
@@ -32143,9 +32295,10 @@ pub fn MPMoviePlayerController::access_log(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/errorlog
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMoviePlayerController::error_log(
   self : MPMoviePlayerController,
 ) -> MPMovieErrorLog? {
@@ -32161,9 +32314,10 @@ pub fn MPMoviePlayerController::error_log(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/useapplicationaudiosession
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::use_application_audio_session(
   self : MPMoviePlayerController,
 ) -> Bool {
@@ -32174,9 +32328,10 @@ pub fn MPMoviePlayerController::use_application_audio_session(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayercontroller/useapplicationaudiosession
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_use_application_audio_session(
   self : MPMoviePlayerController,
   value : Bool,
@@ -32189,9 +32344,10 @@ pub fn MPMoviePlayerController::set_use_application_audio_session(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32200,9 +32356,10 @@ pub fn MPMoviePlayerController::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32211,9 +32368,10 @@ pub fn MPMoviePlayerController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::init(
   self : MPMoviePlayerController,
 ) -> MPMoviePlayerController {
@@ -32230,9 +32388,10 @@ pub fn MPMoviePlayerController::init(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::new() -> MPMoviePlayerController {
   MPMoviePlayerController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -32247,9 +32406,10 @@ pub fn MPMoviePlayerController::new() -> MPMoviePlayerController {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::alloc() -> MPMoviePlayerController {
   MPMoviePlayerController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -32264,9 +32424,10 @@ pub fn MPMoviePlayerController::alloc() -> MPMoviePlayerController {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -32278,9 +32439,10 @@ pub fn MPMoviePlayerController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -32292,9 +32454,10 @@ pub fn MPMoviePlayerController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -32311,9 +32474,10 @@ pub fn MPMoviePlayerController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32323,9 +32487,10 @@ pub fn MPMoviePlayerController::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32335,9 +32500,10 @@ pub fn MPMoviePlayerController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32347,9 +32513,10 @@ pub fn MPMoviePlayerController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32358,9 +32525,10 @@ pub fn MPMoviePlayerController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32369,9 +32537,10 @@ pub fn MPMoviePlayerController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32380,9 +32549,10 @@ pub fn MPMoviePlayerController::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -32396,9 +32566,10 @@ pub fn MPMoviePlayerController::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -32412,9 +32583,10 @@ pub fn MPMoviePlayerController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32423,9 +32595,10 @@ pub fn MPMoviePlayerController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32435,9 +32608,10 @@ pub fn MPMoviePlayerController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -32461,9 +32635,10 @@ pub fn MPMoviePlayerController::cancel_previous_perform_requests_with_target_sel
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -32475,9 +32650,10 @@ pub fn MPMoviePlayerController::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32486,9 +32662,10 @@ pub fn MPMoviePlayerController::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32497,9 +32674,10 @@ pub fn MPMoviePlayerController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -32519,9 +32697,10 @@ pub fn[S : @Foundation.ToNSString] MPMoviePlayerController::key_paths_for_values
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -32534,9 +32713,10 @@ pub fn[S : @Foundation.ToNSString] MPMoviePlayerController::automatically_notifi
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -32554,9 +32734,10 @@ pub fn[S : @Foundation.ToNSString] MPMoviePlayerController::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -32574,9 +32755,10 @@ pub fn MPMoviePlayerController::class_fallbacks_for_keyed_archiver() -> @Foundat
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerController"),
@@ -32588,6 +32770,7 @@ pub fn MPMoviePlayerController::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPMoviePlayerController::alloc()` then `MPMoviePlayerController::init_with_content_url`.
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerController::new_with_content_url(
   url : @Foundation.NSURL,
 ) -> MPMoviePlayerController {
@@ -32598,9 +32781,10 @@ pub fn MPMoviePlayerController::new_with_content_url(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mptimedmetadata/key
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPTimedMetadata::key(self : MPTimedMetadata) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -32610,9 +32794,10 @@ pub fn MPTimedMetadata::key(self : MPTimedMetadata) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mptimedmetadata/keyspace
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPTimedMetadata::keyspace(self : MPTimedMetadata) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -32622,9 +32807,10 @@ pub fn MPTimedMetadata::keyspace(self : MPTimedMetadata) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mptimedmetadata/value
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPTimedMetadata::value(self : MPTimedMetadata) -> @Foundation.NSObject? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -32638,9 +32824,10 @@ pub fn MPTimedMetadata::value(self : MPTimedMetadata) -> @Foundation.NSObject? {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mptimedmetadata/timestamp
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPTimedMetadata::timestamp(self : MPTimedMetadata) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -32649,9 +32836,10 @@ pub fn MPTimedMetadata::timestamp(self : MPTimedMetadata) -> Double {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mptimedmetadata/allmetadata
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPTimedMetadata::all_metadata(
   self : MPTimedMetadata,
 ) -> @Foundation.NSDictionary? {
@@ -32667,9 +32855,10 @@ pub fn MPTimedMetadata::all_metadata(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32678,9 +32867,10 @@ pub fn MPTimedMetadata::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32689,9 +32879,10 @@ pub fn MPTimedMetadata::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::init(self : MPTimedMetadata) -> MPTimedMetadata {
   MPTimedMetadata::from_object(
     @Objc2Runtime.nonnull_result(
@@ -32706,9 +32897,10 @@ pub fn MPTimedMetadata::init(self : MPTimedMetadata) -> MPTimedMetadata {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::new() -> MPTimedMetadata {
   MPTimedMetadata::from_object(
     @Objc2Runtime.nonnull_result(
@@ -32723,9 +32915,10 @@ pub fn MPTimedMetadata::new() -> MPTimedMetadata {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::alloc() -> MPTimedMetadata {
   MPTimedMetadata::from_object(
     @Objc2Runtime.nonnull_result(
@@ -32740,9 +32933,10 @@ pub fn MPTimedMetadata::alloc() -> MPTimedMetadata {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32752,9 +32946,10 @@ pub fn MPTimedMetadata::instances_respond_to_selector(a_selector : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -32766,9 +32961,10 @@ pub fn MPTimedMetadata::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -32785,9 +32981,10 @@ pub fn MPTimedMetadata::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32797,9 +32994,10 @@ pub fn MPTimedMetadata::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32809,9 +33007,10 @@ pub fn MPTimedMetadata::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32821,9 +33020,10 @@ pub fn MPTimedMetadata::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32832,9 +33032,10 @@ pub fn MPTimedMetadata::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32843,9 +33044,10 @@ pub fn MPTimedMetadata::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32854,9 +33056,10 @@ pub fn MPTimedMetadata::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -32870,9 +33073,10 @@ pub fn MPTimedMetadata::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -32886,9 +33090,10 @@ pub fn MPTimedMetadata::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32897,9 +33102,10 @@ pub fn MPTimedMetadata::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32909,9 +33115,10 @@ pub fn MPTimedMetadata::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -32935,9 +33142,10 @@ pub fn MPTimedMetadata::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -32949,9 +33157,10 @@ pub fn MPTimedMetadata::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32960,9 +33169,10 @@ pub fn MPTimedMetadata::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -32971,9 +33181,10 @@ pub fn MPTimedMetadata::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPTimedMetadata::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -32993,9 +33204,10 @@ pub fn[S : @Foundation.ToNSString] MPTimedMetadata::key_paths_for_values_affecti
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPTimedMetadata::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -33008,9 +33220,10 @@ pub fn[S : @Foundation.ToNSString] MPTimedMetadata::automatically_notifies_obser
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPTimedMetadata::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -33028,9 +33241,10 @@ pub fn[S : @Foundation.ToNSString] MPTimedMetadata::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -33048,9 +33262,10 @@ pub fn MPTimedMetadata::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPTimedMetadata::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPTimedMetadata"),
@@ -33059,9 +33274,10 @@ pub fn MPTimedMetadata::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslog/extendedlogdata
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLog::extended_log_data(
   self : MPMovieAccessLog,
 ) -> @Foundation.NSData? {
@@ -33077,9 +33293,10 @@ pub fn MPMovieAccessLog::extended_log_data(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslog/extendedlogdatastringencoding
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLog::extended_log_data_string_encoding(
   self : MPMovieAccessLog,
 ) -> UInt64 {
@@ -33090,9 +33307,10 @@ pub fn MPMovieAccessLog::extended_log_data_string_encoding(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslog/events
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLog::events(
   self : MPMovieAccessLog,
 ) -> @Foundation.NSArray? {
@@ -33108,9 +33326,10 @@ pub fn MPMovieAccessLog::events(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33119,9 +33338,10 @@ pub fn MPMovieAccessLog::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33130,9 +33350,10 @@ pub fn MPMovieAccessLog::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::init(self : MPMovieAccessLog) -> MPMovieAccessLog {
   MPMovieAccessLog::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33147,9 +33368,10 @@ pub fn MPMovieAccessLog::init(self : MPMovieAccessLog) -> MPMovieAccessLog {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::new() -> MPMovieAccessLog {
   MPMovieAccessLog::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33164,9 +33386,10 @@ pub fn MPMovieAccessLog::new() -> MPMovieAccessLog {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::alloc() -> MPMovieAccessLog {
   MPMovieAccessLog::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33181,9 +33404,10 @@ pub fn MPMovieAccessLog::alloc() -> MPMovieAccessLog {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -33195,9 +33419,10 @@ pub fn MPMovieAccessLog::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -33209,9 +33434,10 @@ pub fn MPMovieAccessLog::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -33228,9 +33454,10 @@ pub fn MPMovieAccessLog::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33240,9 +33467,10 @@ pub fn MPMovieAccessLog::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33252,9 +33480,10 @@ pub fn MPMovieAccessLog::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33264,9 +33493,10 @@ pub fn MPMovieAccessLog::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33275,9 +33505,10 @@ pub fn MPMovieAccessLog::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33286,9 +33517,10 @@ pub fn MPMovieAccessLog::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33297,9 +33529,10 @@ pub fn MPMovieAccessLog::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -33313,9 +33546,10 @@ pub fn MPMovieAccessLog::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -33329,9 +33563,10 @@ pub fn MPMovieAccessLog::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33340,9 +33575,10 @@ pub fn MPMovieAccessLog::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33352,9 +33588,10 @@ pub fn MPMovieAccessLog::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -33378,9 +33615,10 @@ pub fn MPMovieAccessLog::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -33392,9 +33630,10 @@ pub fn MPMovieAccessLog::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33403,9 +33642,10 @@ pub fn MPMovieAccessLog::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33414,9 +33654,10 @@ pub fn MPMovieAccessLog::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLog::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -33436,9 +33677,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieAccessLog::key_paths_for_values_affect
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLog::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -33451,9 +33693,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieAccessLog::automatically_notifies_obse
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLog::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -33471,9 +33714,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieAccessLog::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -33491,9 +33735,10 @@ pub fn MPMovieAccessLog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLog::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLog"),
@@ -33502,9 +33747,10 @@ pub fn MPMovieAccessLog::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlog/extendedlogdata
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieErrorLog::extended_log_data(
   self : MPMovieErrorLog,
 ) -> @Foundation.NSData? {
@@ -33520,9 +33766,10 @@ pub fn MPMovieErrorLog::extended_log_data(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlog/extendedlogdatastringencoding
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieErrorLog::extended_log_data_string_encoding(
   self : MPMovieErrorLog,
 ) -> UInt64 {
@@ -33533,9 +33780,10 @@ pub fn MPMovieErrorLog::extended_log_data_string_encoding(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlog/events
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieErrorLog::events(self : MPMovieErrorLog) -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -33549,9 +33797,10 @@ pub fn MPMovieErrorLog::events(self : MPMovieErrorLog) -> @Foundation.NSArray? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33560,9 +33809,10 @@ pub fn MPMovieErrorLog::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33571,9 +33821,10 @@ pub fn MPMovieErrorLog::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::init(self : MPMovieErrorLog) -> MPMovieErrorLog {
   MPMovieErrorLog::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33588,9 +33839,10 @@ pub fn MPMovieErrorLog::init(self : MPMovieErrorLog) -> MPMovieErrorLog {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::new() -> MPMovieErrorLog {
   MPMovieErrorLog::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33605,9 +33857,10 @@ pub fn MPMovieErrorLog::new() -> MPMovieErrorLog {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::alloc() -> MPMovieErrorLog {
   MPMovieErrorLog::from_object(
     @Objc2Runtime.nonnull_result(
@@ -33622,9 +33875,10 @@ pub fn MPMovieErrorLog::alloc() -> MPMovieErrorLog {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33634,9 +33888,10 @@ pub fn MPMovieErrorLog::instances_respond_to_selector(a_selector : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -33648,9 +33903,10 @@ pub fn MPMovieErrorLog::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -33667,9 +33923,10 @@ pub fn MPMovieErrorLog::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33679,9 +33936,10 @@ pub fn MPMovieErrorLog::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33691,9 +33949,10 @@ pub fn MPMovieErrorLog::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33703,9 +33962,10 @@ pub fn MPMovieErrorLog::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33714,9 +33974,10 @@ pub fn MPMovieErrorLog::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33725,9 +33986,10 @@ pub fn MPMovieErrorLog::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33736,9 +33998,10 @@ pub fn MPMovieErrorLog::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -33752,9 +34015,10 @@ pub fn MPMovieErrorLog::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -33768,9 +34032,10 @@ pub fn MPMovieErrorLog::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33779,9 +34044,10 @@ pub fn MPMovieErrorLog::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33791,9 +34057,10 @@ pub fn MPMovieErrorLog::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -33817,9 +34084,10 @@ pub fn MPMovieErrorLog::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -33831,9 +34099,10 @@ pub fn MPMovieErrorLog::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33842,9 +34111,10 @@ pub fn MPMovieErrorLog::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33853,9 +34123,10 @@ pub fn MPMovieErrorLog::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLog::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -33875,9 +34146,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieErrorLog::key_paths_for_values_affecti
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLog::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -33890,9 +34162,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieErrorLog::automatically_notifies_obser
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLog::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -33910,9 +34183,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieErrorLog::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -33930,9 +34204,10 @@ pub fn MPMovieErrorLog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLog::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLog"),
@@ -33941,9 +34216,10 @@ pub fn MPMovieErrorLog::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/numberofsegmentsdownloaded
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::number_of_segments_downloaded(
   self : MPMovieAccessLogEvent,
 ) -> UInt64 {
@@ -33954,9 +34230,10 @@ pub fn MPMovieAccessLogEvent::number_of_segments_downloaded(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/playbackstartdate
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::playback_start_date(
   self : MPMovieAccessLogEvent,
 ) -> @Foundation.NSDate? {
@@ -33972,9 +34249,10 @@ pub fn MPMovieAccessLogEvent::playback_start_date(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/uri
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::uri(self : MPMovieAccessLogEvent) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -33984,9 +34262,10 @@ pub fn MPMovieAccessLogEvent::uri(self : MPMovieAccessLogEvent) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/serveraddress
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::server_address(
   self : MPMovieAccessLogEvent,
 ) -> String? {
@@ -33998,9 +34277,10 @@ pub fn MPMovieAccessLogEvent::server_address(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/numberofserveraddresschanges
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::number_of_server_address_changes(
   self : MPMovieAccessLogEvent,
 ) -> UInt64 {
@@ -34011,9 +34291,10 @@ pub fn MPMovieAccessLogEvent::number_of_server_address_changes(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/playbacksessionid
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::playback_session_id(
   self : MPMovieAccessLogEvent,
 ) -> String? {
@@ -34025,9 +34306,10 @@ pub fn MPMovieAccessLogEvent::playback_session_id(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/playbackstartoffset
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::playback_start_offset(
   self : MPMovieAccessLogEvent,
 ) -> Double {
@@ -34038,9 +34320,10 @@ pub fn MPMovieAccessLogEvent::playback_start_offset(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/segmentsdownloadedduration
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::segments_downloaded_duration(
   self : MPMovieAccessLogEvent,
 ) -> Double {
@@ -34051,9 +34334,10 @@ pub fn MPMovieAccessLogEvent::segments_downloaded_duration(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/durationwatched
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::duration_watched(
   self : MPMovieAccessLogEvent,
 ) -> Double {
@@ -34064,9 +34348,10 @@ pub fn MPMovieAccessLogEvent::duration_watched(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/numberofstalls
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::number_of_stalls(
   self : MPMovieAccessLogEvent,
 ) -> Int64 {
@@ -34077,9 +34362,10 @@ pub fn MPMovieAccessLogEvent::number_of_stalls(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/numberofbytestransferred
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::number_of_bytes_transferred(
   self : MPMovieAccessLogEvent,
 ) -> Int64 {
@@ -34090,9 +34376,10 @@ pub fn MPMovieAccessLogEvent::number_of_bytes_transferred(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/observedbitrate
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::observed_bitrate(
   self : MPMovieAccessLogEvent,
 ) -> Double {
@@ -34103,9 +34390,10 @@ pub fn MPMovieAccessLogEvent::observed_bitrate(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/indicatedbitrate
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::indicated_bitrate(
   self : MPMovieAccessLogEvent,
 ) -> Double {
@@ -34116,9 +34404,10 @@ pub fn MPMovieAccessLogEvent::indicated_bitrate(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieaccesslogevent/numberofdroppedvideoframes
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieAccessLogEvent::number_of_dropped_video_frames(
   self : MPMovieAccessLogEvent,
 ) -> Int64 {
@@ -34129,9 +34418,10 @@ pub fn MPMovieAccessLogEvent::number_of_dropped_video_frames(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34140,9 +34430,10 @@ pub fn MPMovieAccessLogEvent::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34151,9 +34442,10 @@ pub fn MPMovieAccessLogEvent::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::init(
   self : MPMovieAccessLogEvent,
 ) -> MPMovieAccessLogEvent {
@@ -34170,9 +34462,10 @@ pub fn MPMovieAccessLogEvent::init(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::new() -> MPMovieAccessLogEvent {
   MPMovieAccessLogEvent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -34187,9 +34480,10 @@ pub fn MPMovieAccessLogEvent::new() -> MPMovieAccessLogEvent {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::alloc() -> MPMovieAccessLogEvent {
   MPMovieAccessLogEvent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -34204,9 +34498,10 @@ pub fn MPMovieAccessLogEvent::alloc() -> MPMovieAccessLogEvent {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -34218,9 +34513,10 @@ pub fn MPMovieAccessLogEvent::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -34232,9 +34528,10 @@ pub fn MPMovieAccessLogEvent::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -34251,9 +34548,10 @@ pub fn MPMovieAccessLogEvent::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34263,9 +34561,10 @@ pub fn MPMovieAccessLogEvent::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34275,9 +34574,10 @@ pub fn MPMovieAccessLogEvent::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34287,9 +34587,10 @@ pub fn MPMovieAccessLogEvent::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34298,9 +34599,10 @@ pub fn MPMovieAccessLogEvent::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34309,9 +34611,10 @@ pub fn MPMovieAccessLogEvent::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34320,9 +34623,10 @@ pub fn MPMovieAccessLogEvent::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -34336,9 +34640,10 @@ pub fn MPMovieAccessLogEvent::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -34352,9 +34657,10 @@ pub fn MPMovieAccessLogEvent::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34363,9 +34669,10 @@ pub fn MPMovieAccessLogEvent::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34375,9 +34682,10 @@ pub fn MPMovieAccessLogEvent::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -34401,9 +34709,10 @@ pub fn MPMovieAccessLogEvent::cancel_previous_perform_requests_with_target_selec
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -34415,9 +34724,10 @@ pub fn MPMovieAccessLogEvent::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34426,9 +34736,10 @@ pub fn MPMovieAccessLogEvent::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34437,9 +34748,10 @@ pub fn MPMovieAccessLogEvent::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLogEvent::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -34459,9 +34771,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieAccessLogEvent::key_paths_for_values_a
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLogEvent::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -34474,9 +34787,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieAccessLogEvent::automatically_notifies
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLogEvent::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -34494,9 +34808,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieAccessLogEvent::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -34514,9 +34829,10 @@ pub fn MPMovieAccessLogEvent::class_fallbacks_for_keyed_archiver() -> @Foundatio
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieAccessLogEvent::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieAccessLogEvent"),
@@ -34525,9 +34841,10 @@ pub fn MPMovieAccessLogEvent::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlogevent/date
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieErrorLogEvent::date(
   self : MPMovieErrorLogEvent,
 ) -> @Foundation.NSDate? {
@@ -34543,9 +34860,10 @@ pub fn MPMovieErrorLogEvent::date(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlogevent/uri
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieErrorLogEvent::uri(self : MPMovieErrorLogEvent) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -34555,9 +34873,10 @@ pub fn MPMovieErrorLogEvent::uri(self : MPMovieErrorLogEvent) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlogevent/serveraddress
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieErrorLogEvent::server_address(
   self : MPMovieErrorLogEvent,
 ) -> String? {
@@ -34569,9 +34888,10 @@ pub fn MPMovieErrorLogEvent::server_address(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlogevent/playbacksessionid
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieErrorLogEvent::playback_session_id(
   self : MPMovieErrorLogEvent,
 ) -> String? {
@@ -34583,9 +34903,10 @@ pub fn MPMovieErrorLogEvent::playback_session_id(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlogevent/errorstatuscode
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieErrorLogEvent::error_status_code(
   self : MPMovieErrorLogEvent,
 ) -> Int64 {
@@ -34596,9 +34917,10 @@ pub fn MPMovieErrorLogEvent::error_status_code(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlogevent/errordomain
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieErrorLogEvent::error_domain(
   self : MPMovieErrorLogEvent,
 ) -> String? {
@@ -34610,9 +34932,10 @@ pub fn MPMovieErrorLogEvent::error_domain(
 }
 
 ///|
-/// Deprecated: iOS 9.0, tvOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieerrorlogevent/errorcomment
+#deprecated("Apple SDK: iOS 9.0, tvOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMovieErrorLogEvent::error_comment(
   self : MPMovieErrorLogEvent,
 ) -> String? {
@@ -34624,9 +34947,10 @@ pub fn MPMovieErrorLogEvent::error_comment(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34635,9 +34959,10 @@ pub fn MPMovieErrorLogEvent::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34646,9 +34971,10 @@ pub fn MPMovieErrorLogEvent::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::init(
   self : MPMovieErrorLogEvent,
 ) -> MPMovieErrorLogEvent {
@@ -34665,9 +34991,10 @@ pub fn MPMovieErrorLogEvent::init(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::new() -> MPMovieErrorLogEvent {
   MPMovieErrorLogEvent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -34682,9 +35009,10 @@ pub fn MPMovieErrorLogEvent::new() -> MPMovieErrorLogEvent {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::alloc() -> MPMovieErrorLogEvent {
   MPMovieErrorLogEvent::from_object(
     @Objc2Runtime.nonnull_result(
@@ -34699,9 +35027,10 @@ pub fn MPMovieErrorLogEvent::alloc() -> MPMovieErrorLogEvent {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -34713,9 +35042,10 @@ pub fn MPMovieErrorLogEvent::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -34727,9 +35057,10 @@ pub fn MPMovieErrorLogEvent::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -34746,9 +35077,10 @@ pub fn MPMovieErrorLogEvent::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34758,9 +35090,10 @@ pub fn MPMovieErrorLogEvent::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34770,9 +35103,10 @@ pub fn MPMovieErrorLogEvent::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34782,9 +35116,10 @@ pub fn MPMovieErrorLogEvent::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34793,9 +35128,10 @@ pub fn MPMovieErrorLogEvent::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34804,9 +35140,10 @@ pub fn MPMovieErrorLogEvent::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34815,9 +35152,10 @@ pub fn MPMovieErrorLogEvent::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -34831,9 +35169,10 @@ pub fn MPMovieErrorLogEvent::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -34847,9 +35186,10 @@ pub fn MPMovieErrorLogEvent::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34858,9 +35198,10 @@ pub fn MPMovieErrorLogEvent::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34870,9 +35211,10 @@ pub fn MPMovieErrorLogEvent::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -34896,9 +35238,10 @@ pub fn MPMovieErrorLogEvent::cancel_previous_perform_requests_with_target_select
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -34910,9 +35253,10 @@ pub fn MPMovieErrorLogEvent::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34921,9 +35265,10 @@ pub fn MPMovieErrorLogEvent::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -34932,9 +35277,10 @@ pub fn MPMovieErrorLogEvent::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLogEvent::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -34954,9 +35300,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieErrorLogEvent::key_paths_for_values_af
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLogEvent::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -34969,9 +35316,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieErrorLogEvent::automatically_notifies_
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLogEvent::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -34989,9 +35337,10 @@ pub fn[S : @Foundation.ToNSString] MPMovieErrorLogEvent::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -35009,9 +35358,10 @@ pub fn MPMovieErrorLogEvent::class_fallbacks_for_keyed_archiver() -> @Foundation
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVFoundation.")
 pub fn MPMovieErrorLogEvent::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMovieErrorLogEvent"),
@@ -35020,9 +35370,10 @@ pub fn MPMovieErrorLogEvent::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayerviewcontroller/init(contenturl:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::init_with_content_url(
   self : MPMoviePlayerViewController,
   content_url : @Foundation.NSURL,
@@ -35041,9 +35392,10 @@ pub fn MPMoviePlayerViewController::init_with_content_url(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpmovieplayerviewcontroller/movieplayer
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::movie_player(
   self : MPMoviePlayerViewController,
 ) -> MPMoviePlayerController? {
@@ -35059,9 +35411,10 @@ pub fn MPMoviePlayerViewController::movie_player(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(nibname:bundle:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::init_with_nib_name(
   self : MPMoviePlayerViewController,
   nib_name_or_nil? : @Foundation.NSString,
@@ -35093,9 +35446,10 @@ pub fn MPMoviePlayerViewController::init_with_nib_name(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/init(coder:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::init_with_coder(
   self : MPMoviePlayerViewController,
   coder : @Foundation.NSCoder,
@@ -35113,9 +35467,10 @@ pub fn MPMoviePlayerViewController::init_with_coder(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiviewcontroller/attemptrotationtodeviceorientation()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::attempt_rotation_to_device_orientation() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35124,9 +35479,10 @@ pub fn MPMoviePlayerViewController::attempt_rotation_to_device_orientation() -> 
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/uikit/uiresponder/cleartextinputcontextidentifier(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::clear_text_input_context_identifier(
   identifier : S,
 ) -> Unit {
@@ -35139,9 +35495,10 @@ pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::clear_text_input
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35150,9 +35507,10 @@ pub fn MPMoviePlayerViewController::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35161,9 +35519,10 @@ pub fn MPMoviePlayerViewController::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::init(
   self : MPMoviePlayerViewController,
 ) -> MPMoviePlayerViewController {
@@ -35180,9 +35539,10 @@ pub fn MPMoviePlayerViewController::init(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::new() -> MPMoviePlayerViewController {
   MPMoviePlayerViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -35197,9 +35557,10 @@ pub fn MPMoviePlayerViewController::new() -> MPMoviePlayerViewController {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::alloc() -> MPMoviePlayerViewController {
   MPMoviePlayerViewController::from_object(
     @Objc2Runtime.nonnull_result(
@@ -35214,9 +35575,10 @@ pub fn MPMoviePlayerViewController::alloc() -> MPMoviePlayerViewController {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -35228,9 +35590,10 @@ pub fn MPMoviePlayerViewController::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -35242,9 +35605,10 @@ pub fn MPMoviePlayerViewController::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -35261,9 +35625,10 @@ pub fn MPMoviePlayerViewController::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::is_subclass_of_class(
   a_class : Class,
 ) -> Bool {
@@ -35275,9 +35640,10 @@ pub fn MPMoviePlayerViewController::is_subclass_of_class(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35287,9 +35653,10 @@ pub fn MPMoviePlayerViewController::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35299,9 +35666,10 @@ pub fn MPMoviePlayerViewController::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35310,9 +35678,10 @@ pub fn MPMoviePlayerViewController::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35321,9 +35690,10 @@ pub fn MPMoviePlayerViewController::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35332,9 +35702,10 @@ pub fn MPMoviePlayerViewController::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -35348,9 +35719,10 @@ pub fn MPMoviePlayerViewController::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -35364,9 +35736,10 @@ pub fn MPMoviePlayerViewController::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35375,9 +35748,10 @@ pub fn MPMoviePlayerViewController::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35387,9 +35761,10 @@ pub fn MPMoviePlayerViewController::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -35413,9 +35788,10 @@ pub fn MPMoviePlayerViewController::cancel_previous_perform_requests_with_target
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -35427,9 +35803,10 @@ pub fn MPMoviePlayerViewController::cancel_previous_perform_requests_with_target
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35438,9 +35815,10 @@ pub fn MPMoviePlayerViewController::access_instance_variables_directly() -> Bool
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35449,9 +35827,10 @@ pub fn MPMoviePlayerViewController::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -35471,9 +35850,10 @@ pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::key_paths_for_va
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -35486,9 +35866,10 @@ pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::automatically_no
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -35506,9 +35887,10 @@ pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -35526,9 +35908,10 @@ pub fn MPMoviePlayerViewController::class_fallbacks_for_keyed_archiver() -> @Fou
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"MPMoviePlayerViewController"),
@@ -35540,6 +35923,7 @@ pub fn MPMoviePlayerViewController::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `MPMoviePlayerViewController::alloc()` then `MPMoviePlayerViewController::init_with_content_url`.
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::new_with_content_url(
   content_url : @Foundation.NSURL,
 ) -> MPMoviePlayerViewController {
@@ -35569,6 +35953,7 @@ pub fn MPMoviePlayerViewController::new_with_nib_name(
 
 ///|
 /// `MPMoviePlayerViewController::alloc()` then `MPMoviePlayerViewController::init_with_coder`.
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn MPMoviePlayerViewController::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> MPMoviePlayerViewController? {
@@ -35601,9 +35986,10 @@ pub fn MPVolumeView::set_shows_volume_slider(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use AVRoutePickerView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpvolumeview/showsroutebutton
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use AVRoutePickerView instead.")
 pub fn MPVolumeView::shows_route_button(self : MPVolumeView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -35612,9 +35998,10 @@ pub fn MPVolumeView::shows_route_button(self : MPVolumeView) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use AVRoutePickerView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpvolumeview/showsroutebutton
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use AVRoutePickerView instead.")
 pub fn MPVolumeView::set_shows_route_button(
   self : MPVolumeView,
   value : Bool,
@@ -35627,7 +36014,8 @@ pub fn MPVolumeView::set_shows_route_button(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use AVRouteDetector.multipleRoutesDetected instead.
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use AVRouteDetector.multipleRoutesDetected instead.")
 pub fn MPVolumeView::are_wireless_routes_available(self : MPVolumeView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -35636,9 +36024,10 @@ pub fn MPVolumeView::are_wireless_routes_available(self : MPVolumeView) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use AVPlayer.externalPlaybackActive instead.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpvolumeview/iswirelessrouteactive
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use AVPlayer.externalPlaybackActive instead.")
 pub fn MPVolumeView::is_wireless_route_active(self : MPVolumeView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -35764,9 +36153,10 @@ pub fn MPVolumeView::volume_thumb_image_for_state(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0. This is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpvolumeview/volumewarningsliderimage
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0. This is no longer supported.")
 pub fn MPVolumeView::volume_warning_slider_image(
   self : MPVolumeView,
 ) -> @UIKit.UIImage? {
@@ -35782,9 +36172,10 @@ pub fn MPVolumeView::volume_warning_slider_image(
 }
 
 ///|
-/// Deprecated: iOS 17.0, tvOS 17.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 17.0, tvOS 17.0. This is no longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpvolumeview/volumewarningsliderimage
+#deprecated("Apple SDK: iOS 17.0, tvOS 17.0. This is no longer supported.")
 pub fn MPVolumeView::set_volume_warning_slider_image(
   self : MPVolumeView,
   value : @UIKit.UIImage?,
@@ -35881,9 +36272,10 @@ pub fn MPVolumeView::volume_thumb_rect_for_bounds(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. Use AVRoutePickerView.routePickerButtonStyle instead.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpvolumeview/setroutebuttonimage(_:for:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. Use AVRoutePickerView.routePickerButtonStyle instead.")
 pub fn MPVolumeView::set_route_button_image(
   self : MPVolumeView,
   image? : @UIKit.UIImage,
@@ -35904,9 +36296,10 @@ pub fn MPVolumeView::set_route_button_image(
 }
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. See AVRoutePickerView for possible replacements.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpvolumeview/routebuttonimage(for:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. See AVRoutePickerView for possible replacements.")
 pub fn MPVolumeView::route_button_image_for_state(
   self : MPVolumeView,
   state : @Objc2Runtime.Bitflags[@UIKit.UIControlState],
@@ -35934,9 +36327,10 @@ extern "C" fn mpvolumeview_routeButtonRectForBounds__pack(
 ) -> Double = "objc2_MPVolumeView_routeButtonRectForBounds__pack"
 
 ///|
-/// Deprecated: iOS 13.0, tvOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 13.0, tvOS 13.0. See AVRoutePickerView for possible replacements.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpvolumeview/routebuttonrect(forbounds:)
+#deprecated("Apple SDK: iOS 13.0, tvOS 13.0. See AVRoutePickerView for possible replacements.")
 pub fn MPVolumeView::route_button_rect_for_bounds(
   self : MPVolumeView,
   bounds : @CoreFoundation.CGRect,
@@ -37489,7 +37883,8 @@ pub fn av_player_item_set_now_playing_info(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn ui_view_controller_present_movie_player_view_controller_animated(
   objc2_self : @UIKit.UIViewController,
   movie_player_view_controller : MPMoviePlayerViewController,
@@ -37502,7 +37897,8 @@ pub fn ui_view_controller_present_movie_player_view_controller_animated(
 }
 
 ///|
-/// Deprecated: iOS 9.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 9.0. Use AVPlayerViewController in AVKit.
+#deprecated("Apple SDK: iOS 9.0. Use AVPlayerViewController in AVKit.")
 pub fn ui_view_controller_dismiss_movie_player_view_controller_animated(
   objc2_self : @UIKit.UIViewController,
 ) -> Unit {
@@ -40353,21 +40749,24 @@ pub fn mp_language_option_characteristic_voice_over_translation() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 11.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.3. Use MPVolumeView to present volume controls.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpvolumesettingsalertshow()
+#deprecated("Apple SDK: iOS 11.3. Use MPVolumeView to present volume controls.")
 pub extern "C" fn mp_volume_settings_alert_show() -> Unit = "objc2_MPVolumeSettingsAlertShow"
 
 ///|
-/// Deprecated: iOS 11.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.3. Use MPVolumeView to present volume controls.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpvolumesettingsalerthide()
+#deprecated("Apple SDK: iOS 11.3. Use MPVolumeView to present volume controls.")
 pub extern "C" fn mp_volume_settings_alert_hide() -> Unit = "objc2_MPVolumeSettingsAlertHide"
 
 ///|
-/// Deprecated: iOS 11.3 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 11.3. Use MPVolumeView to present volume controls.
 ///
 /// Docs: https://developer.apple.com/documentation/mediaplayer/mpvolumesettingsalertisvisible()
+#deprecated("Apple SDK: iOS 11.3. Use MPVolumeView to present volume controls.")
 pub extern "C" fn mp_volume_settings_alert_is_visible() -> Bool = "objc2_MPVolumeSettingsAlertIsVisible"
 
 ///|

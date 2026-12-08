@@ -3024,6 +3024,8 @@ pub impl @Foundation.IsNSObject for CAGradientLayer with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer
 pub struct CAOpenGLLayer(Object)
 
@@ -4403,6 +4405,8 @@ pub impl @Foundation.IsNSObject for CAValueFunction with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caeagllayer
 pub struct CAEAGLLayer(Object)
 
@@ -4424,13 +4428,6 @@ pub fn CAEAGLLayer::as_calayer(self : CAEAGLLayer) -> CALayer {
 ///|
 pub fn CAEAGLLayer::as_nsobject(self : CAEAGLLayer) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
-}
-
-///|
-pub fn CAEAGLLayer::as_eagldrawable(
-  self : CAEAGLLayer,
-) -> @OpenGLES.EAGLDrawable {
-  @OpenGLES.EAGLDrawable::from_object(self.as_object())
 }
 
 ///|
@@ -6789,7 +6786,10 @@ pub fn[S : @Foundation.ToNSString] CALayer::set_contents_format(
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0. Use preferredDynamicRange instead.
+///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/wantsextendeddynamicrangecontent
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, visionOS 26.0. Use preferredDynamicRange instead.")
 pub fn CALayer::wants_extended_dynamic_range_content(self : CALayer) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -6798,7 +6798,10 @@ pub fn CALayer::wants_extended_dynamic_range_content(self : CALayer) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 26.0, iOS 26.0, visionOS 26.0. Use preferredDynamicRange instead.
+///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/wantsextendeddynamicrangecontent
+#deprecated("Apple SDK: macOS 26.0, iOS 26.0, visionOS 26.0. Use preferredDynamicRange instead.")
 pub fn CALayer::set_wants_extended_dynamic_range_content(
   self : CALayer,
   value : Bool,
@@ -16220,9 +16223,10 @@ pub fn CADisplayLink::display_link_with_target(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, visionOS 1.0. preferredFramesPerSecond.
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/cadisplaylink/frameinterval
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, visionOS 1.0. preferredFramesPerSecond.")
 pub fn CADisplayLink::frame_interval(self : CADisplayLink) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -16231,9 +16235,10 @@ pub fn CADisplayLink::frame_interval(self : CADisplayLink) -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0, tvOS 10.0, visionOS 1.0. preferredFramesPerSecond.
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/cadisplaylink/frameinterval
+#deprecated("Apple SDK: iOS 10.0, tvOS 10.0, visionOS 1.0. preferredFramesPerSecond.")
 pub fn CADisplayLink::set_frame_interval(
   self : CADisplayLink,
   value : Int64,
@@ -21903,9 +21908,10 @@ pub fn CAGradientLayer::new_with_layer(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/isasynchronous
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::is_asynchronous(self : CAOpenGLLayer) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -21914,9 +21920,10 @@ pub fn CAOpenGLLayer::is_asynchronous(self : CAOpenGLLayer) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/isasynchronous
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::set_asynchronous(
   self : CAOpenGLLayer,
   value : Bool,
@@ -21932,20 +21939,21 @@ pub fn CAOpenGLLayer::set_asynchronous(
 #borrow(obj, ctx, pf, ts)
 extern "C" fn caopengllayer_canDrawInCGLContext_pixelFormat_forLayerTime_displayTime_(
   obj : Object,
-  ctx : @OpenGL.CGLContextObj,
-  pf : @OpenGL.CGLPixelFormatObj,
+  ctx : @Objc2Runtime.CGLContextObj,
+  pf : @Objc2Runtime.CGLPixelFormatObj,
   t : Double,
   ts : @Objc2Runtime.Ptr,
 ) -> Bool = "objc2_CAOpenGLLayer_canDrawInCGLContext_pixelFormat_forLayerTime_displayTime_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/candraw(incglcontext:pixelformat:forlayertime:displaytime:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::can_draw_in_cgl_context(
   self : CAOpenGLLayer,
-  ctx : @OpenGL.CGLContextObj,
-  pixel_format~ : @OpenGL.CGLPixelFormatObj,
+  ctx : @Objc2Runtime.CGLContextObj,
+  pixel_format~ : @Objc2Runtime.CGLPixelFormatObj,
   for_layer_time~ : Double,
   display_time~ : @Objc2Runtime.Ptr,
 ) -> Bool {
@@ -21965,20 +21973,21 @@ pub fn CAOpenGLLayer::can_draw_in_cgl_context(
 #borrow(obj, ctx, pf, ts)
 extern "C" fn caopengllayer_drawInCGLContext_pixelFormat_forLayerTime_displayTime_(
   obj : Object,
-  ctx : @OpenGL.CGLContextObj,
-  pf : @OpenGL.CGLPixelFormatObj,
+  ctx : @Objc2Runtime.CGLContextObj,
+  pf : @Objc2Runtime.CGLPixelFormatObj,
   t : Double,
   ts : @Objc2Runtime.Ptr,
 ) -> Unit = "objc2_CAOpenGLLayer_drawInCGLContext_pixelFormat_forLayerTime_displayTime_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/draw(incglcontext:pixelformat:forlayertime:displaytime:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::draw_in_cgl_context(
   self : CAOpenGLLayer,
-  ctx : @OpenGL.CGLContextObj,
-  pixel_format~ : @OpenGL.CGLPixelFormatObj,
+  ctx : @Objc2Runtime.CGLContextObj,
+  pixel_format~ : @Objc2Runtime.CGLPixelFormatObj,
   for_layer_time~ : Double,
   display_time~ : @Objc2Runtime.Ptr,
 ) -> Unit {
@@ -21999,16 +22008,17 @@ pub fn CAOpenGLLayer::draw_in_cgl_context(
 extern "C" fn caopengllayer_copyCGLPixelFormatForDisplayMask_(
   obj : Object,
   mask : Int32,
-) -> @OpenGL.CGLPixelFormatObj = "objc2_CAOpenGLLayer_copyCGLPixelFormatForDisplayMask_"
+) -> @Objc2Runtime.CGLPixelFormatObj = "objc2_CAOpenGLLayer_copyCGLPixelFormatForDisplayMask_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/copycglpixelformat(fordisplaymask:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::copy_cgl_pixel_format_for_display_mask(
   self : CAOpenGLLayer,
   mask : UInt32,
-) -> @OpenGL.CGLPixelFormatObj {
+) -> @Objc2Runtime.CGLPixelFormatObj {
   caopengllayer_copyCGLPixelFormatForDisplayMask_(
     self.as_object(),
     mask.reinterpret_as_int(),
@@ -22019,16 +22029,17 @@ pub fn CAOpenGLLayer::copy_cgl_pixel_format_for_display_mask(
 #borrow(obj, pf)
 extern "C" fn caopengllayer_releaseCGLPixelFormat_(
   obj : Object,
-  pf : @OpenGL.CGLPixelFormatObj,
+  pf : @Objc2Runtime.CGLPixelFormatObj,
 ) -> Unit = "objc2_CAOpenGLLayer_releaseCGLPixelFormat_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/releasecglpixelformat(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::release_cgl_pixel_format(
   self : CAOpenGLLayer,
-  pf : @OpenGL.CGLPixelFormatObj,
+  pf : @Objc2Runtime.CGLPixelFormatObj,
 ) -> Unit {
   caopengllayer_releaseCGLPixelFormat_(self.as_object(), pf)
 }
@@ -22037,17 +22048,18 @@ pub fn CAOpenGLLayer::release_cgl_pixel_format(
 #borrow(obj, pf)
 extern "C" fn caopengllayer_copyCGLContextForPixelFormat_(
   obj : Object,
-  pf : @OpenGL.CGLPixelFormatObj,
-) -> @OpenGL.CGLContextObj = "objc2_CAOpenGLLayer_copyCGLContextForPixelFormat_"
+  pf : @Objc2Runtime.CGLPixelFormatObj,
+) -> @Objc2Runtime.CGLContextObj = "objc2_CAOpenGLLayer_copyCGLContextForPixelFormat_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/copycglcontext(forpixelformat:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::copy_cgl_context_for_pixel_format(
   self : CAOpenGLLayer,
-  pf : @OpenGL.CGLPixelFormatObj,
-) -> @OpenGL.CGLContextObj {
+  pf : @Objc2Runtime.CGLPixelFormatObj,
+) -> @Objc2Runtime.CGLContextObj {
   caopengllayer_copyCGLContextForPixelFormat_(self.as_object(), pf)
 }
 
@@ -22055,16 +22067,17 @@ pub fn CAOpenGLLayer::copy_cgl_context_for_pixel_format(
 #borrow(obj, ctx)
 extern "C" fn caopengllayer_releaseCGLContext_(
   obj : Object,
-  ctx : @OpenGL.CGLContextObj,
+  ctx : @Objc2Runtime.CGLContextObj,
 ) -> Unit = "objc2_CAOpenGLLayer_releaseCGLContext_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/releasecglcontext(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::release_cgl_context(
   self : CAOpenGLLayer,
-  ctx : @OpenGL.CGLContextObj,
+  ctx : @Objc2Runtime.CGLContextObj,
 ) -> Unit {
   caopengllayer_releaseCGLContext_(self.as_object(), ctx)
 }
@@ -22076,9 +22089,10 @@ extern "C" fn caopengllayer_colorspace(
 ) -> @CoreGraphics.CGColorSpace = "objc2_CAOpenGLLayer_colorspace"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/colorspace
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::colorspace(
   self : CAOpenGLLayer,
 ) -> @CoreGraphics.CGColorSpace {
@@ -22093,9 +22107,10 @@ extern "C" fn caopengllayer_setColorspace_(
 ) -> Unit = "objc2_CAOpenGLLayer_setColorspace_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/colorspace
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::set_colorspace(
   self : CAOpenGLLayer,
   value : @CoreGraphics.CGColorSpace?,
@@ -22108,7 +22123,10 @@ pub fn CAOpenGLLayer::set_colorspace(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/wantsextendeddynamicrangecontent
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::wants_extended_dynamic_range_content(
   self : CAOpenGLLayer,
 ) -> Bool {
@@ -22119,7 +22137,10 @@ pub fn CAOpenGLLayer::wants_extended_dynamic_range_content(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caopengllayer/wantsextendeddynamicrangecontent
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::set_wants_extended_dynamic_range_content(
   self : CAOpenGLLayer,
   value : Bool,
@@ -22132,7 +22153,8 @@ pub fn CAOpenGLLayer::set_wants_extended_dynamic_range_content(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22141,9 +22163,10 @@ pub fn CAOpenGLLayer::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/layer
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::layer() -> CAOpenGLLayer {
   CAOpenGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22158,9 +22181,10 @@ pub fn CAOpenGLLayer::layer() -> CAOpenGLLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init()
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::init(self : CAOpenGLLayer) -> CAOpenGLLayer {
   CAOpenGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22175,9 +22199,10 @@ pub fn CAOpenGLLayer::init(self : CAOpenGLLayer) -> CAOpenGLLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init(layer:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::init_with_layer(
   self : CAOpenGLLayer,
   layer : @Foundation.NSObject,
@@ -22196,9 +22221,10 @@ pub fn CAOpenGLLayer::init_with_layer(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/defaultvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::default_value_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -22216,9 +22242,10 @@ pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::default_value_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/needsdisplay(forkey:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::needs_display_for_key(
   key : S,
 ) -> Bool {
@@ -22231,9 +22258,10 @@ pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::needs_display_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/cornercurveexpansionfactor(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::corner_curve_expansion_factor(
   curve : S,
 ) -> Double {
@@ -22246,9 +22274,10 @@ pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::corner_curve_expansion_factor(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/defaultaction(forkey:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::default_action_for_key(
   event : S,
 ) -> CAAction? {
@@ -22266,9 +22295,10 @@ pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::default_action_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init(remoteclientid:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::layer_with_remote_client_id(
   client_id : UInt32,
 ) -> CALayer {
@@ -22286,9 +22316,10 @@ pub fn CAOpenGLLayer::layer_with_remote_client_id(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22297,9 +22328,10 @@ pub fn CAOpenGLLayer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22308,9 +22340,10 @@ pub fn CAOpenGLLayer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::new() -> CAOpenGLLayer {
   CAOpenGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22325,9 +22358,10 @@ pub fn CAOpenGLLayer::new() -> CAOpenGLLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::alloc() -> CAOpenGLLayer {
   CAOpenGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -22342,9 +22376,10 @@ pub fn CAOpenGLLayer::alloc() -> CAOpenGLLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22354,9 +22389,10 @@ pub fn CAOpenGLLayer::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -22368,9 +22404,10 @@ pub fn CAOpenGLLayer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -22387,9 +22424,10 @@ pub fn CAOpenGLLayer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22399,9 +22437,10 @@ pub fn CAOpenGLLayer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22411,9 +22450,10 @@ pub fn CAOpenGLLayer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22423,9 +22463,10 @@ pub fn CAOpenGLLayer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22434,9 +22475,10 @@ pub fn CAOpenGLLayer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22445,9 +22487,10 @@ pub fn CAOpenGLLayer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22456,9 +22499,10 @@ pub fn CAOpenGLLayer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22472,9 +22516,10 @@ pub fn CAOpenGLLayer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -22488,9 +22533,10 @@ pub fn CAOpenGLLayer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22499,9 +22545,10 @@ pub fn CAOpenGLLayer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22511,9 +22558,10 @@ pub fn CAOpenGLLayer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -22537,9 +22585,10 @@ pub fn CAOpenGLLayer::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -22551,9 +22600,10 @@ pub fn CAOpenGLLayer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22562,9 +22612,10 @@ pub fn CAOpenGLLayer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22573,9 +22624,10 @@ pub fn CAOpenGLLayer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -22595,9 +22647,10 @@ pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -22610,9 +22663,10 @@ pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -22630,9 +22684,10 @@ pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -22650,9 +22705,10 @@ pub fn CAOpenGLLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAOpenGLLayer"),
@@ -22664,6 +22720,7 @@ pub fn CAOpenGLLayer::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `CAOpenGLLayer::alloc()` then `CAOpenGLLayer::init_with_layer`.
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAOpenGLLayer::new_with_layer(
   layer : @Foundation.NSObject,
 ) -> CAOpenGLLayer {
@@ -23465,9 +23522,10 @@ extern "C" fn carenderer_rendererWithCGLContext_options_(
 ) -> NullableObject = "objc2_CARenderer_rendererWithCGLContext_options_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/carenderer/init(cglcontext:options:)-1l3m2
+#deprecated("Apple SDK: macOS 10.14. OpenGL is deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CARenderer::renderer_with_cgl_context(
   ctx : Bytes,
   options? : @Foundation.NSDictionary,
@@ -28625,7 +28683,10 @@ pub fn CAValueFunction::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caeagllayer/presentswithtransaction
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::presents_with_transaction(self : CAEAGLLayer) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -28634,7 +28695,10 @@ pub fn CAEAGLLayer::presents_with_transaction(self : CAEAGLLayer) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
+///
 /// Docs: https://developer.apple.com/documentation/quartzcore/caeagllayer/presentswithtransaction
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::set_presents_with_transaction(
   self : CAEAGLLayer,
   value : Bool,
@@ -28647,7 +28711,8 @@ pub fn CAEAGLLayer::set_presents_with_transaction(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -28656,9 +28721,10 @@ pub fn CAEAGLLayer::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/layer
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::layer() -> CAEAGLLayer {
   CAEAGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -28673,9 +28739,10 @@ pub fn CAEAGLLayer::layer() -> CAEAGLLayer {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::init(self : CAEAGLLayer) -> CAEAGLLayer {
   CAEAGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -28690,9 +28757,10 @@ pub fn CAEAGLLayer::init(self : CAEAGLLayer) -> CAEAGLLayer {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init(layer:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::init_with_layer(
   self : CAEAGLLayer,
   layer : @Foundation.NSObject,
@@ -28711,9 +28779,10 @@ pub fn CAEAGLLayer::init_with_layer(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/defaultvalue(forkey:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::default_value_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -28731,9 +28800,10 @@ pub fn[S : @Foundation.ToNSString] CAEAGLLayer::default_value_for_key(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/needsdisplay(forkey:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::needs_display_for_key(
   key : S,
 ) -> Bool {
@@ -28746,9 +28816,10 @@ pub fn[S : @Foundation.ToNSString] CAEAGLLayer::needs_display_for_key(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/cornercurveexpansionfactor(_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::corner_curve_expansion_factor(
   curve : S,
 ) -> Double {
@@ -28761,9 +28832,10 @@ pub fn[S : @Foundation.ToNSString] CAEAGLLayer::corner_curve_expansion_factor(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/defaultaction(forkey:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::default_action_for_key(
   event : S,
 ) -> CAAction? {
@@ -28781,9 +28853,10 @@ pub fn[S : @Foundation.ToNSString] CAEAGLLayer::default_action_for_key(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init(remoteclientid:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::layer_with_remote_client_id(client_id : UInt32) -> CALayer {
   CALayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -28799,9 +28872,10 @@ pub fn CAEAGLLayer::layer_with_remote_client_id(client_id : UInt32) -> CALayer {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -28810,9 +28884,10 @@ pub fn CAEAGLLayer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -28821,9 +28896,10 @@ pub fn CAEAGLLayer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::new() -> CAEAGLLayer {
   CAEAGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -28838,9 +28914,10 @@ pub fn CAEAGLLayer::new() -> CAEAGLLayer {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::alloc() -> CAEAGLLayer {
   CAEAGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -28855,9 +28932,10 @@ pub fn CAEAGLLayer::alloc() -> CAEAGLLayer {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -28867,9 +28945,10 @@ pub fn CAEAGLLayer::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -28881,9 +28960,10 @@ pub fn CAEAGLLayer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -28900,9 +28980,10 @@ pub fn CAEAGLLayer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -28912,9 +28993,10 @@ pub fn CAEAGLLayer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -28924,9 +29006,10 @@ pub fn CAEAGLLayer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -28936,9 +29019,10 @@ pub fn CAEAGLLayer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -28947,9 +29031,10 @@ pub fn CAEAGLLayer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -28958,9 +29043,10 @@ pub fn CAEAGLLayer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -28969,9 +29055,10 @@ pub fn CAEAGLLayer::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -28985,9 +29072,10 @@ pub fn CAEAGLLayer::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -29001,9 +29089,10 @@ pub fn CAEAGLLayer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -29012,9 +29101,10 @@ pub fn CAEAGLLayer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -29024,9 +29114,10 @@ pub fn CAEAGLLayer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -29050,9 +29141,10 @@ pub fn CAEAGLLayer::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -29064,9 +29156,10 @@ pub fn CAEAGLLayer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -29075,9 +29168,10 @@ pub fn CAEAGLLayer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -29086,9 +29180,10 @@ pub fn CAEAGLLayer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -29108,9 +29203,10 @@ pub fn[S : @Foundation.ToNSString] CAEAGLLayer::key_paths_for_values_affecting_v
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -29123,9 +29219,10 @@ pub fn[S : @Foundation.ToNSString] CAEAGLLayer::automatically_notifies_observers
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -29143,9 +29240,10 @@ pub fn[S : @Foundation.ToNSString] CAEAGLLayer::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -29163,9 +29261,10 @@ pub fn CAEAGLLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayO
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CAEAGLLayer"),
@@ -29177,6 +29276,7 @@ pub fn CAEAGLLayer::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `CAEAGLLayer::alloc()` then `CAEAGLLayer::init_with_layer`.
+#deprecated("Apple SDK: iOS 12.0, tvOS 12.0. OpenGLES is deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings).")
 pub fn CAEAGLLayer::new_with_layer(layer : @Foundation.NSObject) -> CAEAGLLayer {
   CAEAGLLayer::init_with_layer(CAEAGLLayer::alloc(), layer)
 }

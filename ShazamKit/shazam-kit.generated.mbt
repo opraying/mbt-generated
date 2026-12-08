@@ -1161,6 +1161,8 @@ pub impl @Foundation.IsNSObject for SHSignatureGenerator with fn as_nsobject(
 /// > Note:
 /// > There's no system permission necessary to write to the user's Shazam library. Consider requesting permission from the user before adding songs to the library.
 ///
+/// Deprecated in the SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/shazamkit/shmedialibrary
 pub struct SHMediaLibrary(Object)
 
@@ -3365,7 +3367,10 @@ pub fn SHCustomCatalog::add_custom_catalog_from_url(
 ///
 /// - Returns: `YES` if the catalog writes to the file; otherwise, `NO`.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use dataRepresentation.
+///
 /// Docs: https://developer.apple.com/documentation/shazamkit/shcustomcatalog/write(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use dataRepresentation.")
 pub fn SHCustomCatalog::write_to_url(
   self : SHCustomCatalog,
   destination_url : @Foundation.NSURL,
@@ -5601,7 +5606,10 @@ pub async fn SHSignatureGenerator::generate_signature_from_asset_async(
 ///|
 /// An instance of the user's default Shazam library.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/shazamkit/shmedialibrary/default
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::default_library() -> SHMediaLibrary {
   SHMediaLibrary::from_object(
     @Objc2Runtime.nonnull_result(
@@ -5644,7 +5652,10 @@ pub fn SHMediaLibrary::default_library() -> SHMediaLibrary {
 ///
 ///     - term `error`: An error object if a problem occurs when adding any item; otherwise, `nil`.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/shazamkit/shmedialibrary/add(_:completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::add_media_items(
   self : SHMediaLibrary,
   media_items : @Foundation.NSArrayOf[SHMediaItem],
@@ -5677,7 +5688,10 @@ pub fn SHMediaLibrary::add_media_items_raw(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5686,7 +5700,10 @@ pub fn SHMediaLibrary::load() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5695,7 +5712,10 @@ pub fn SHMediaLibrary::initialize() -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::alloc() -> SHMediaLibrary {
   SHMediaLibrary::from_object(
     @Objc2Runtime.nonnull_result(
@@ -5710,7 +5730,10 @@ pub fn SHMediaLibrary::alloc() -> SHMediaLibrary {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5720,7 +5743,10 @@ pub fn SHMediaLibrary::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -5732,7 +5758,10 @@ pub fn SHMediaLibrary::conforms_to_protocol(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -5749,7 +5778,10 @@ pub fn SHMediaLibrary::instance_method_signature_for_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5759,7 +5791,10 @@ pub fn SHMediaLibrary::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5769,7 +5804,10 @@ pub fn SHMediaLibrary::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5779,7 +5817,10 @@ pub fn SHMediaLibrary::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5788,7 +5829,10 @@ pub fn SHMediaLibrary::hash() -> UInt64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5797,7 +5841,10 @@ pub fn SHMediaLibrary::superclass() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5806,7 +5853,10 @@ pub fn SHMediaLibrary::class() -> Class {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -5820,7 +5870,10 @@ pub fn SHMediaLibrary::description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -5834,7 +5887,10 @@ pub fn SHMediaLibrary::debug_description() -> String? {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5843,7 +5899,10 @@ pub fn SHMediaLibrary::version() -> Int64 {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5853,7 +5912,10 @@ pub fn SHMediaLibrary::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -5877,7 +5939,10 @@ pub fn SHMediaLibrary::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -5889,7 +5954,10 @@ pub fn SHMediaLibrary::cancel_previous_perform_requests_with_target(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5898,7 +5966,10 @@ pub fn SHMediaLibrary::access_instance_variables_directly() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -5907,7 +5978,10 @@ pub fn SHMediaLibrary::use_stored_accessor() -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn[S : @Foundation.ToNSString] SHMediaLibrary::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -5927,7 +6001,10 @@ pub fn[S : @Foundation.ToNSString] SHMediaLibrary::key_paths_for_values_affectin
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn[S : @Foundation.ToNSString] SHMediaLibrary::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -5940,7 +6017,10 @@ pub fn[S : @Foundation.ToNSString] SHMediaLibrary::automatically_notifies_observ
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn[S : @Foundation.ToNSString] SHMediaLibrary::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -5958,7 +6038,10 @@ pub fn[S : @Foundation.ToNSString] SHMediaLibrary::set_keys(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -5976,7 +6059,10 @@ pub fn SHMediaLibrary::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArr
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub fn SHMediaLibrary::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"SHMediaLibrary"),
@@ -6013,7 +6099,10 @@ pub fn SHMediaLibrary::class_for_keyed_unarchiver() -> Class {
 ///
 ///     - term `error`: An error object if a problem occurs when adding any item; otherwise, `nil`.
 ///
+/// Deprecated (SDK): macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.
+///
 /// Docs: https://developer.apple.com/documentation/shazamkit/shmedialibrary/add(_:completionhandler:)
+#deprecated("Apple SDK: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0. Use SHLibrary instead.")
 pub async fn SHMediaLibrary::add_media_items_async(
   self : SHMediaLibrary,
   media_items : @Foundation.NSArrayOf[SHMediaItem],

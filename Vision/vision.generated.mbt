@@ -15808,9 +15808,10 @@ extern "C" fn vnpoint_distanceBetweenPoint_point_(
 ///|
 /// Returns the Euclidean distance between two VNPoint objects.
 ///
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vnpoint/distance(_:_:)
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn VNPoint::distance_between_point(
   point1 : VNPoint,
   point~ : VNPoint,
@@ -20074,9 +20075,10 @@ extern "C" fn vnfaceobservation_faceObservationWithRequestRevision_boundingBox_r
 /// - `yaw`: The yaw angle of the face, reported in radians.  A positive angle corresponds to counterclockwise direction, range [-Pi/2, Pi/2). If no yaw information is available, this parameter should be nil.
 /// - `pitch`: The pitch angle of the face, reported in radians.  A positive angle corresponds to nodding head down direction, range [-Pi/2, Pi/2]. If no pitch information is available, this parameter should be nil.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vnfaceobservation/init(requestrevision:boundingbox:roll:yaw:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.")
 pub fn VNFaceObservation::face_observation_with_request_revision_bounding_box_roll_yaw(
   request_revision : UInt64,
   bounding_box : @CoreFoundation.CGRect,
@@ -22311,9 +22313,10 @@ extern "C" fn vnrectangleobservation_rectangleObservationWithRequestRevision_top
 /// - `bottomRight`: The bottom-right corner of the rectangle in normalized coordinate space.
 /// - `topRight`: The top-right corner of the rectangle in normalized coordinate space.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vnrectangleobservation/init(requestrevision:topleft:bottomleft:bottomright:topright:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn VNRectangleObservation::rectangle_observation_with_request_revision_top_left_bottom_left(
   request_revision : UInt64,
   top_left : @CoreFoundation.CGPoint,
@@ -31602,9 +31605,10 @@ pub fn VNRequest::set_prefer_background_processing(
 ///|
 /// This property, if set to YES, signifies that the request should be performed exclusively on the CPU and not on the GPU. The default value is NO, which signifies that the request is free to leverage the GPU to accelerate any work the request may require.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vnrequest/usescpuonly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn VNRequest::uses_cpu_only(self : VNRequest) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -31615,9 +31619,10 @@ pub fn VNRequest::uses_cpu_only(self : VNRequest) -> Bool {
 ///|
 /// This property, if set to YES, signifies that the request should be performed exclusively on the CPU and not on the GPU. The default value is NO, which signifies that the request is free to leverage the GPU to accelerate any work the request may require.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vnrequest/usescpuonly
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn VNRequest::set_uses_cpu_only(self : VNRequest, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -32651,9 +32656,10 @@ pub fn VNImageBasedRequest::new_with_completion_handler_raw(
 ///
 /// Returns: the collection of classifications for the revision, or nil if an error was encountered.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vnclassifyimagerequest/knownclassifications(forrevision:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.")
 pub fn VNClassifyImageRequest::known_classifications_for_revision(
   request_revision : UInt64,
 ) -> @Foundation.NSArrayOf[VNClassificationObservation] raise @Objc2Runtime.CocoaError {
@@ -33172,9 +33178,10 @@ pub fn VNClassifyImageRequest::new_with_completion_handler_raw(
 ///
 /// Returns: An array of VNBarcodeSymbology objects describing the symbologies currently supported by the Vision framework.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vndetectbarcodesrequest/supportedsymbologies
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.")
 pub fn VNDetectBarcodesRequest::supported_symbologies() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -50536,9 +50543,10 @@ pub fn VNDetectHumanRectanglesRequest::new_with_completion_handler_raw(
 ///
 /// This request will generate a collection of names for supported animals by current recognition algorithm.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vnrecognizeanimalsrequest/knownanimalidentifiers(forrevision:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.")
 pub fn VNRecognizeAnimalsRequest::known_animal_identifiers_for_revision(
   request_revision : UInt64,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
@@ -51153,9 +51161,10 @@ pub fn VNDetectContoursRequest::set_detects_dark_on_light(
 }
 
 ///|
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vndetectcontoursrequest/detectdarkonlight
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn VNDetectContoursRequest::detect_dark_on_light(
   self : VNDetectContoursRequest,
 ) -> Bool {
@@ -51166,9 +51175,10 @@ pub fn VNDetectContoursRequest::detect_dark_on_light(
 }
 
 ///|
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vndetectcontoursrequest/detectdarkonlight
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn VNDetectContoursRequest::set_detect_dark_on_light(
   self : VNDetectContoursRequest,
   value : Bool,
@@ -52752,9 +52762,10 @@ pub fn VNDetectTrajectoriesRequest::set_object_minimum_normalized_radius(
 }
 
 ///|
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vndetecttrajectoriesrequest/minimumobjectsize
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn VNDetectTrajectoriesRequest::minimum_object_size(
   self : VNDetectTrajectoriesRequest,
 ) -> Double {
@@ -52765,9 +52776,10 @@ pub fn VNDetectTrajectoriesRequest::minimum_object_size(
 }
 
 ///|
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vndetecttrajectoriesrequest/minimumobjectsize
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn VNDetectTrajectoriesRequest::set_minimum_object_size(
   self : VNDetectTrajectoriesRequest,
   value : Double,
@@ -52808,9 +52820,10 @@ pub fn VNDetectTrajectoriesRequest::set_object_maximum_normalized_radius(
 }
 
 ///|
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vndetecttrajectoriesrequest/maximumobjectsize
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn VNDetectTrajectoriesRequest::maximum_object_size(
   self : VNDetectTrajectoriesRequest,
 ) -> Double {
@@ -52821,9 +52834,10 @@ pub fn VNDetectTrajectoriesRequest::maximum_object_size(
 }
 
 ///|
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vndetecttrajectoriesrequest/maximumobjectsize
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn VNDetectTrajectoriesRequest::set_maximum_object_size(
   self : VNDetectTrajectoriesRequest,
   value : Double,
@@ -60754,9 +60768,10 @@ pub fn VNVideoProcessor::add_request_processing_options(
 }
 
 ///|
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vnvideoprocessor/add(_:withprocessingoptions:)
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn VNVideoProcessor::add_request_with_processing_options(
   self : VNVideoProcessor,
   request : VNRequest,
@@ -60859,9 +60874,10 @@ extern "C" fn vnvideoprocessor_analyzeWithTimeRange_error_(
 ) -> Bool = "objc2_VNVideoProcessor_analyzeWithTimeRange_error_"
 
 ///|
-/// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vnvideoprocessor/analyze(with:)
+#deprecated("Apple SDK: macOS 11.0, iOS 14.0, tvOS 14.0, visionOS 1.0.")
 pub fn VNVideoProcessor::analyze_with_time_range(
   self : VNVideoProcessor,
   time_range : @CoreMedia.CMTimeRange,
@@ -61710,9 +61726,10 @@ pub fn VNHumanHandPoseObservation::class_for_keyed_unarchiver() -> Class {
 ///
 /// Returns: An array of VNHumanHandPoseObservationJointName symbols that are supported by the request revision, or nil if a failure occurs.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vndetecthumanhandposerequest/supportedjointnames(forrevision:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn VNDetectHumanHandPoseRequest::supported_joint_names_for_revision(
   revision : UInt64,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
@@ -61774,9 +61791,10 @@ pub fn VNDetectHumanHandPoseRequest::supported_joint_names(
 ///
 /// Returns: An array of VNHumanHandPoseObservationJointsGroupName symbols that are supported by the request revision, or nil if a failure occurs.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vndetecthumanhandposerequest/supportedjointsgroupnames(forrevision:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn VNDetectHumanHandPoseRequest::supported_joints_group_names_for_revision(
   revision : UInt64,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
@@ -62788,9 +62806,10 @@ pub fn VNHumanBodyPoseObservation::class_for_keyed_unarchiver() -> Class {
 ///
 /// Returns: An array of VNHumanBodyPoseObservationJointName symbols that are supported by the request revision, or nil if a failure occurs.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vndetecthumanbodyposerequest/supportedjointnames(forrevision:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn VNDetectHumanBodyPoseRequest::supported_joint_names_for_revision(
   revision : UInt64,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
@@ -62852,9 +62871,10 @@ pub fn VNDetectHumanBodyPoseRequest::supported_joint_names(
 ///
 /// Returns: An array of VNHumanBodyPoseObservationJointsGroupName symbols that are supported by the request revision, or nil if a failure occurs.
 ///
-/// Deprecated: macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vndetecthumanbodyposerequest/supportedjointsgroupnames(forrevision:)
+#deprecated("Apple SDK: macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0.")
 pub fn VNDetectHumanBodyPoseRequest::supported_joints_group_names_for_revision(
   revision : UInt64,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
@@ -66062,9 +66082,10 @@ extern "C" fn vnrecognizetextrequest_supportedRecognitionLanguagesForTextRecogni
 ///|
 /// Returns all the supported languages for a given text recognition level. Note that a language supported in one recognition level might not be available in another.
 ///
-/// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.
 ///
 /// Docs: https://developer.apple.com/documentation/vision/vnrecognizetextrequest/supportedrecognitionlanguages(for:revision:)
+#deprecated("Apple SDK: macOS 12.0, iOS 15.0, tvOS 15.0, visionOS 1.0.")
 pub fn VNRecognizeTextRequest::supported_recognition_languages_for_text_recognition_level(
   recognition_level : VNRequestTextRecognitionLevel,
   revision~ : UInt64,

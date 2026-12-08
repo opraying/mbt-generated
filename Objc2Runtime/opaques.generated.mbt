@@ -50,6 +50,52 @@ pub extend Acl with Eq::{equal, not_equal}
 
 ///|
 #external
+pub type GLsync
+
+///|
+pub extern "C" fn null_glsync() -> GLsync = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_glsync_is_null(p : GLsync) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_glsync(p : GLsync) -> GLsync? {
+  if objc2_glsync_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_glsync_to_ptr(p : GLsync) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_glsync_from_ptr(p : Ptr) -> GLsync = "objc2_assume_object"
+
+///|
+pub fn GLsync::as_ptr(self : GLsync) -> Ptr {
+  objc2_glsync_to_ptr(self)
+}
+
+///|
+pub fn GLsync::from_ptr(p : Ptr) -> GLsync {
+  objc2_glsync_from_ptr(p)
+}
+
+///|
+pub impl Eq for GLsync with fn equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend GLsync with Eq::{equal, not_equal}
+
+///|
+#external
 pub type Filesec
 
 ///|
@@ -510,6 +556,52 @@ pub extend CSSMOIDPTR with Eq::{equal, not_equal}
 
 ///|
 #external
+pub type ClDeviceId
+
+///|
+pub extern "C" fn null_cldeviceid() -> ClDeviceId = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cldeviceid_is_null(p : ClDeviceId) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cldeviceid(p : ClDeviceId) -> ClDeviceId? {
+  if objc2_cldeviceid_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cldeviceid_to_ptr(p : ClDeviceId) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cldeviceid_from_ptr(p : Ptr) -> ClDeviceId = "objc2_assume_object"
+
+///|
+pub fn ClDeviceId::as_ptr(self : ClDeviceId) -> Ptr {
+  objc2_cldeviceid_to_ptr(self)
+}
+
+///|
+pub fn ClDeviceId::from_ptr(p : Ptr) -> ClDeviceId {
+  objc2_cldeviceid_from_ptr(p)
+}
+
+///|
+pub impl Eq for ClDeviceId with fn equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend ClDeviceId with Eq::{equal, not_equal}
+
+///|
+#external
 pub type DNSService
 
 ///|
@@ -832,6 +924,98 @@ pub extend ABAddressBook with Eq::{equal, not_equal}
 
 ///|
 #external
+pub type CGLContextObj
+
+///|
+pub extern "C" fn null_cglcontextobj() -> CGLContextObj = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglcontextobj_is_null(p : CGLContextObj) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cglcontextobj(p : CGLContextObj) -> CGLContextObj? {
+  if objc2_cglcontextobj_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglcontextobj_to_ptr(p : CGLContextObj) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglcontextobj_from_ptr(p : Ptr) -> CGLContextObj = "objc2_assume_object"
+
+///|
+pub fn CGLContextObj::as_ptr(self : CGLContextObj) -> Ptr {
+  objc2_cglcontextobj_to_ptr(self)
+}
+
+///|
+pub fn CGLContextObj::from_ptr(p : Ptr) -> CGLContextObj {
+  objc2_cglcontextobj_from_ptr(p)
+}
+
+///|
+pub impl Eq for CGLContextObj with fn equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CGLContextObj with Eq::{equal, not_equal}
+
+///|
+#external
+pub type CGLPBufferObj
+
+///|
+pub extern "C" fn null_cglpbufferobj() -> CGLPBufferObj = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglpbufferobj_is_null(p : CGLPBufferObj) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cglpbufferobj(p : CGLPBufferObj) -> CGLPBufferObj? {
+  if objc2_cglpbufferobj_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglpbufferobj_to_ptr(p : CGLPBufferObj) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglpbufferobj_from_ptr(p : Ptr) -> CGLPBufferObj = "objc2_assume_object"
+
+///|
+pub fn CGLPBufferObj::as_ptr(self : CGLPBufferObj) -> Ptr {
+  objc2_cglpbufferobj_to_ptr(self)
+}
+
+///|
+pub fn CGLPBufferObj::from_ptr(p : Ptr) -> CGLPBufferObj {
+  objc2_cglpbufferobj_from_ptr(p)
+}
+
+///|
+pub impl Eq for CGLPBufferObj with fn equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CGLPBufferObj with Eq::{equal, not_equal}
+
+///|
+#external
 pub type SpeechChannel
 
 ///|
@@ -970,6 +1154,102 @@ pub extend CSSMCONTEXTPTR with Eq::{equal, not_equal}
 
 ///|
 #external
+pub type GLKMatrixStack
+
+///|
+pub extern "C" fn null_glkmatrixstack() -> GLKMatrixStack = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_glkmatrixstack_is_null(p : GLKMatrixStack) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_glkmatrixstack(p : GLKMatrixStack) -> GLKMatrixStack? {
+  if objc2_glkmatrixstack_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_glkmatrixstack_to_ptr(p : GLKMatrixStack) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_glkmatrixstack_from_ptr(p : Ptr) -> GLKMatrixStack = "objc2_assume_object"
+
+///|
+pub fn GLKMatrixStack::as_ptr(self : GLKMatrixStack) -> Ptr {
+  objc2_glkmatrixstack_to_ptr(self)
+}
+
+///|
+pub fn GLKMatrixStack::from_ptr(p : Ptr) -> GLKMatrixStack {
+  objc2_glkmatrixstack_from_ptr(p)
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_glkmatrixstack_to_cftype(p : GLKMatrixStack) -> CFType = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_glkmatrixstack_from_cftype(p : CFType) -> GLKMatrixStack = "objc2_assume_object"
+
+///|
+pub fn GLKMatrixStack::as_cftype(self : GLKMatrixStack) -> CFType {
+  objc2_glkmatrixstack_to_cftype(self)
+}
+
+///|
+pub fn GLKMatrixStack::from_cftype(cf : CFType) -> GLKMatrixStack {
+  objc2_glkmatrixstack_from_cftype(cf)
+}
+
+///|
+/// `Some` when `cf` really is a GLKMatrixStack (`GLKMatrixStackGetTypeID`).
+pub fn GLKMatrixStack::try_from_cftype(cf : CFType) -> GLKMatrixStack? {
+  if cf_is_type(cf, b"GLKMatrixStackGetTypeID") {
+    Some(objc2_glkmatrixstack_from_cftype(cf))
+  } else {
+    None
+  }
+}
+
+///|
+pub impl IsCFType for GLKMatrixStack with fn as_cftype(self) {
+  objc2_glkmatrixstack_to_cftype(self)
+}
+
+///|
+pub impl IsCFType for GLKMatrixStack with fn from_cftype(cf) {
+  objc2_glkmatrixstack_from_cftype(cf)
+}
+
+///|
+pub fn adopt_glkmatrixstack_retained(
+  p : GLKMatrixStack,
+) -> CFRetained[GLKMatrixStack]? {
+  CFRetained::adopt(p)
+}
+
+///|
+pub fn retain_glkmatrixstack(p : GLKMatrixStack) -> CFRetained[GLKMatrixStack]? {
+  CFRetained::retain(p)
+}
+
+///|
+pub impl Eq for GLKMatrixStack with fn equal(self, other) {
+  cf_equal(self.as_cftype(), other.as_cftype())
+}
+
+///|
+pub extend GLKMatrixStack with Eq::{equal, not_equal}
+
+///|
+#external
 pub type CSSMNAMELISTPTR
 
 ///|
@@ -1062,6 +1342,52 @@ pub extend VmnetNetworkRef with Eq::{equal, not_equal}
 
 ///|
 #external
+pub type CGLShareGroupObj
+
+///|
+pub extern "C" fn null_cglsharegroupobj() -> CGLShareGroupObj = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglsharegroupobj_is_null(p : CGLShareGroupObj) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cglsharegroupobj(p : CGLShareGroupObj) -> CGLShareGroupObj? {
+  if objc2_cglsharegroupobj_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglsharegroupobj_to_ptr(p : CGLShareGroupObj) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglsharegroupobj_from_ptr(p : Ptr) -> CGLShareGroupObj = "objc2_assume_object"
+
+///|
+pub fn CGLShareGroupObj::as_ptr(self : CGLShareGroupObj) -> Ptr {
+  objc2_cglsharegroupobj_to_ptr(self)
+}
+
+///|
+pub fn CGLShareGroupObj::from_ptr(p : Ptr) -> CGLShareGroupObj {
+  objc2_cglsharegroupobj_from_ptr(p)
+}
+
+///|
+pub impl Eq for CGLShareGroupObj with fn equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CGLShareGroupObj with Eq::{equal, not_equal}
+
+///|
+#external
 pub type CSSMCERTGROUPPTR
 
 ///|
@@ -1151,6 +1477,52 @@ pub impl Eq for IpcInfoNameArray with fn equal(self, other) {
 
 ///|
 pub extend IpcInfoNameArray with Eq::{equal, not_equal}
+
+///|
+#external
+pub type CGLPixelFormatObj
+
+///|
+pub extern "C" fn null_cglpixelformatobj() -> CGLPixelFormatObj = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglpixelformatobj_is_null(p : CGLPixelFormatObj) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cglpixelformatobj(p : CGLPixelFormatObj) -> CGLPixelFormatObj? {
+  if objc2_cglpixelformatobj_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglpixelformatobj_to_ptr(p : CGLPixelFormatObj) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglpixelformatobj_from_ptr(p : Ptr) -> CGLPixelFormatObj = "objc2_assume_object"
+
+///|
+pub fn CGLPixelFormatObj::as_ptr(self : CGLPixelFormatObj) -> Ptr {
+  objc2_cglpixelformatobj_to_ptr(self)
+}
+
+///|
+pub fn CGLPixelFormatObj::from_ptr(p : Ptr) -> CGLPixelFormatObj {
+  objc2_cglpixelformatobj_from_ptr(p)
+}
+
+///|
+pub impl Eq for CGLPixelFormatObj with fn equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CGLPixelFormatObj with Eq::{equal, not_equal}
 
 ///|
 #external
@@ -1427,6 +1799,52 @@ pub impl Eq for VmInfoObjectArray with fn equal(self, other) {
 
 ///|
 pub extend VmInfoObjectArray with Eq::{equal, not_equal}
+
+///|
+#external
+pub type CGLRendererInfoObj
+
+///|
+pub extern "C" fn null_cglrendererinfoobj() -> CGLRendererInfoObj = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglrendererinfoobj_is_null(p : CGLRendererInfoObj) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cglrendererinfoobj(p : CGLRendererInfoObj) -> CGLRendererInfoObj? {
+  if objc2_cglrendererinfoobj_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglrendererinfoobj_to_ptr(p : CGLRendererInfoObj) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cglrendererinfoobj_from_ptr(p : Ptr) -> CGLRendererInfoObj = "objc2_assume_object"
+
+///|
+pub fn CGLRendererInfoObj::as_ptr(self : CGLRendererInfoObj) -> Ptr {
+  objc2_cglrendererinfoobj_to_ptr(self)
+}
+
+///|
+pub fn CGLRendererInfoObj::from_ptr(p : Ptr) -> CGLRendererInfoObj {
+  objc2_cglrendererinfoobj_from_ptr(p)
+}
+
+///|
+pub impl Eq for CGLRendererInfoObj with fn equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CGLRendererInfoObj with Eq::{equal, not_equal}
 
 ///|
 #external

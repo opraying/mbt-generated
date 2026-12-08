@@ -317,6 +317,8 @@ pub extend CTTelephonyNetworkInfoDelegate with IsCTTelephonyNetworkInfoDelegate:
 }
 
 ///|
+/// Deprecated in the SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
+///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcall
 pub struct CTCall(Object)
 
@@ -414,6 +416,8 @@ pub impl @Foundation.IsNSObject for CTCall with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
+///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcallcenter
 pub struct CTCallCenter(Object)
 
@@ -511,6 +515,8 @@ pub impl @Foundation.IsNSObject for CTCallCenter with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: iOS 16.0. Deprecated with no replacement.
+///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcarrier
 pub struct CTCarrier(Object)
 
@@ -1941,9 +1947,10 @@ pub fn CTTelephonyNetworkInfoDelegate::on_data_service_identifier_did_change(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcall/callstate
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::call_state(self : CTCall) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -1954,9 +1961,10 @@ pub fn CTCall::call_state(self : CTCall) -> String {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcall/callid
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::call_id(self : CTCall) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -1967,9 +1975,10 @@ pub fn CTCall::call_id(self : CTCall) -> String {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -1978,9 +1987,10 @@ pub fn CTCall::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -1989,9 +1999,10 @@ pub fn CTCall::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::init(self : CTCall) -> CTCall {
   CTCall::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2006,9 +2017,10 @@ pub fn CTCall::init(self : CTCall) -> CTCall {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::new() -> CTCall {
   CTCall::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2023,9 +2035,10 @@ pub fn CTCall::new() -> CTCall {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::alloc() -> CTCall {
   CTCall::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2040,9 +2053,10 @@ pub fn CTCall::alloc() -> CTCall {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2052,9 +2066,10 @@ pub fn CTCall::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2064,9 +2079,10 @@ pub fn CTCall::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -2083,9 +2099,10 @@ pub fn CTCall::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2095,9 +2112,10 @@ pub fn CTCall::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2107,9 +2125,10 @@ pub fn CTCall::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2119,9 +2138,10 @@ pub fn CTCall::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2130,9 +2150,10 @@ pub fn CTCall::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2141,9 +2162,10 @@ pub fn CTCall::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2152,9 +2174,10 @@ pub fn CTCall::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2168,9 +2191,10 @@ pub fn CTCall::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2184,9 +2208,10 @@ pub fn CTCall::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2195,9 +2220,10 @@ pub fn CTCall::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2207,9 +2233,10 @@ pub fn CTCall::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -2233,9 +2260,10 @@ pub fn CTCall::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -2247,9 +2275,10 @@ pub fn CTCall::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2258,9 +2287,10 @@ pub fn CTCall::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2269,9 +2299,10 @@ pub fn CTCall::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn[S : @Foundation.ToNSString] CTCall::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -2291,9 +2322,10 @@ pub fn[S : @Foundation.ToNSString] CTCall::key_paths_for_values_affecting_value_
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn[S : @Foundation.ToNSString] CTCall::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -2306,9 +2338,10 @@ pub fn[S : @Foundation.ToNSString] CTCall::automatically_notifies_observers_for_
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn[S : @Foundation.ToNSString] CTCall::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -2326,9 +2359,10 @@ pub fn[S : @Foundation.ToNSString] CTCall::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -2346,9 +2380,10 @@ pub fn CTCall::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCall.h> properties.")
 pub fn CTCall::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CTCall"),
@@ -2357,9 +2392,10 @@ pub fn CTCall::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcallcenter/currentcalls
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::current_calls(
   self : CTCallCenter,
 ) -> @Foundation.NSSetOf[CTCall]? {
@@ -2376,9 +2412,10 @@ pub fn CTCallCenter::current_calls(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcallcenter/calleventhandler
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::call_event_handler(
   self : CTCallCenter,
 ) -> @Objc2Runtime.Block? {
@@ -2389,9 +2426,10 @@ pub fn CTCallCenter::call_event_handler(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcallcenter/calleventhandler
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::set_call_event_handler(
   self : CTCallCenter,
   value : (CTCall) -> Unit,
@@ -2419,9 +2457,10 @@ pub fn CTCallCenter::set_call_event_handler_raw(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2430,9 +2469,10 @@ pub fn CTCallCenter::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2441,9 +2481,10 @@ pub fn CTCallCenter::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::init(self : CTCallCenter) -> CTCallCenter {
   CTCallCenter::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2458,9 +2499,10 @@ pub fn CTCallCenter::init(self : CTCallCenter) -> CTCallCenter {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::new() -> CTCallCenter {
   CTCallCenter::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2475,9 +2517,10 @@ pub fn CTCallCenter::new() -> CTCallCenter {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::alloc() -> CTCallCenter {
   CTCallCenter::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2492,9 +2535,10 @@ pub fn CTCallCenter::alloc() -> CTCallCenter {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2504,9 +2548,10 @@ pub fn CTCallCenter::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -2518,9 +2563,10 @@ pub fn CTCallCenter::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -2537,9 +2583,10 @@ pub fn CTCallCenter::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2549,9 +2596,10 @@ pub fn CTCallCenter::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2561,9 +2609,10 @@ pub fn CTCallCenter::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2573,9 +2622,10 @@ pub fn CTCallCenter::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2584,9 +2634,10 @@ pub fn CTCallCenter::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2595,9 +2646,10 @@ pub fn CTCallCenter::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2606,9 +2658,10 @@ pub fn CTCallCenter::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2622,9 +2675,10 @@ pub fn CTCallCenter::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -2638,9 +2692,10 @@ pub fn CTCallCenter::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2649,9 +2704,10 @@ pub fn CTCallCenter::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2661,9 +2717,10 @@ pub fn CTCallCenter::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -2687,9 +2744,10 @@ pub fn CTCallCenter::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -2701,9 +2759,10 @@ pub fn CTCallCenter::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2712,9 +2771,10 @@ pub fn CTCallCenter::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2723,9 +2783,10 @@ pub fn CTCallCenter::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn[S : @Foundation.ToNSString] CTCallCenter::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -2745,9 +2806,10 @@ pub fn[S : @Foundation.ToNSString] CTCallCenter::key_paths_for_values_affecting_
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn[S : @Foundation.ToNSString] CTCallCenter::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -2760,9 +2822,10 @@ pub fn[S : @Foundation.ToNSString] CTCallCenter::automatically_notifies_observer
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn[S : @Foundation.ToNSString] CTCallCenter::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -2780,9 +2843,10 @@ pub fn[S : @Foundation.ToNSString] CTCallCenter::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -2800,9 +2864,10 @@ pub fn CTCallCenter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArray
 }
 
 ///|
-/// Deprecated: iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 10.0. Obsolete and will be a useless stub before final removal. Replaced by <CallKit/CXCallObserver.h>.")
 pub fn CTCallCenter::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CTCallCenter"),
@@ -2811,9 +2876,10 @@ pub fn CTCallCenter::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated; returns '--' at some point in the future.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcarrier/carriername
+#deprecated("Apple SDK: iOS 16.0. Deprecated; returns '--' at some point in the future.")
 pub fn CTCarrier::carrier_name(self : CTCarrier) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -2823,9 +2889,10 @@ pub fn CTCarrier::carrier_name(self : CTCarrier) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated; returns '65535' at some point in the future.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcarrier/mobilecountrycode
+#deprecated("Apple SDK: iOS 16.0. Deprecated; returns '65535' at some point in the future.")
 pub fn CTCarrier::mobile_country_code(self : CTCarrier) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -2835,9 +2902,10 @@ pub fn CTCarrier::mobile_country_code(self : CTCarrier) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated; returns '65535' at some point in the future.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcarrier/mobilenetworkcode
+#deprecated("Apple SDK: iOS 16.0. Deprecated; returns '65535' at some point in the future.")
 pub fn CTCarrier::mobile_network_code(self : CTCarrier) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -2847,9 +2915,10 @@ pub fn CTCarrier::mobile_network_code(self : CTCarrier) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated; returns '--' at some point in the future.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcarrier/isocountrycode
+#deprecated("Apple SDK: iOS 16.0. Deprecated; returns '--' at some point in the future.")
 pub fn CTCarrier::iso_country_code(self : CTCarrier) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -2859,9 +2928,10 @@ pub fn CTCarrier::iso_country_code(self : CTCarrier) -> String? {
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated; returns YES at some point in the future.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctcarrier/allowsvoip
+#deprecated("Apple SDK: iOS 16.0. Deprecated; returns YES at some point in the future.")
 pub fn CTCarrier::allows_voip(self : CTCarrier) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -2870,9 +2940,10 @@ pub fn CTCarrier::allows_voip(self : CTCarrier) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -2881,9 +2952,10 @@ pub fn CTCarrier::load() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -2892,9 +2964,10 @@ pub fn CTCarrier::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::init(self : CTCarrier) -> CTCarrier {
   CTCarrier::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2909,9 +2982,10 @@ pub fn CTCarrier::init(self : CTCarrier) -> CTCarrier {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::new() -> CTCarrier {
   CTCarrier::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2926,9 +3000,10 @@ pub fn CTCarrier::new() -> CTCarrier {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::alloc() -> CTCarrier {
   CTCarrier::from_object(
     @Objc2Runtime.nonnull_result(
@@ -2943,9 +3018,10 @@ pub fn CTCarrier::alloc() -> CTCarrier {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -2955,9 +3031,10 @@ pub fn CTCarrier::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -2967,9 +3044,10 @@ pub fn CTCarrier::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool 
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -2986,9 +3064,10 @@ pub fn CTCarrier::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -2998,9 +3077,10 @@ pub fn CTCarrier::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -3010,9 +3090,10 @@ pub fn CTCarrier::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -3022,9 +3103,10 @@ pub fn CTCarrier::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -3033,9 +3115,10 @@ pub fn CTCarrier::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -3044,9 +3127,10 @@ pub fn CTCarrier::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -3055,9 +3139,10 @@ pub fn CTCarrier::class() -> Class {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3071,9 +3156,10 @@ pub fn CTCarrier::description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -3087,9 +3173,10 @@ pub fn CTCarrier::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -3098,9 +3185,10 @@ pub fn CTCarrier::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -3110,9 +3198,10 @@ pub fn CTCarrier::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -3136,9 +3225,10 @@ pub fn CTCarrier::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -3150,9 +3240,10 @@ pub fn CTCarrier::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -3161,9 +3252,10 @@ pub fn CTCarrier::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -3172,9 +3264,10 @@ pub fn CTCarrier::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn[S : @Foundation.ToNSString] CTCarrier::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -3194,9 +3287,10 @@ pub fn[S : @Foundation.ToNSString] CTCarrier::key_paths_for_values_affecting_val
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn[S : @Foundation.ToNSString] CTCarrier::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -3209,9 +3303,10 @@ pub fn[S : @Foundation.ToNSString] CTCarrier::automatically_notifies_observers_f
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn[S : @Foundation.ToNSString] CTCarrier::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -3229,9 +3324,10 @@ pub fn[S : @Foundation.ToNSString] CTCarrier::set_keys(
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -3249,9 +3345,10 @@ pub fn CTCarrier::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: iOS 16.0, tvOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTCarrier::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"CTCarrier"),
@@ -8018,9 +8115,10 @@ pub fn CTSubscriberInfo::subscribers() -> @Foundation.NSArrayOf[CTSubscriber] {
 }
 
 ///|
-/// Deprecated: iOS 12.1, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.1.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/ctsubscriberinfo/subscriber()
+#deprecated("Apple SDK: iOS 12.1.")
 pub fn CTSubscriberInfo::subscriber() -> CTSubscriber {
   CTSubscriber::from_object(
     @Objc2Runtime.nonnull_result(
@@ -8421,9 +8519,10 @@ pub fn CTTelephonyNetworkInfo::set_delegate(
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/cttelephonynetworkinfo/servicesubscribercellularproviders
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTTelephonyNetworkInfo::service_subscriber_cellular_providers(
   self : CTTelephonyNetworkInfo,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, CTCarrier]? {
@@ -8440,9 +8539,10 @@ pub fn CTTelephonyNetworkInfo::service_subscriber_cellular_providers(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/cttelephonynetworkinfo/subscribercellularprovider
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn CTTelephonyNetworkInfo::subscriber_cellular_provider(
   self : CTTelephonyNetworkInfo,
 ) -> CTCarrier? {
@@ -8458,9 +8558,10 @@ pub fn CTTelephonyNetworkInfo::subscriber_cellular_provider(
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/cttelephonynetworkinfo/servicesubscribercellularprovidersdidupdatenotifier
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTTelephonyNetworkInfo::service_subscriber_cellular_providers_did_update_notifier(
   self : CTTelephonyNetworkInfo,
 ) -> @Objc2Runtime.Block? {
@@ -8473,9 +8574,10 @@ pub fn CTTelephonyNetworkInfo::service_subscriber_cellular_providers_did_update_
 }
 
 ///|
-/// Deprecated: iOS 16.0, watchOS 9.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 16.0. Deprecated with no replacement.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/cttelephonynetworkinfo/servicesubscribercellularprovidersdidupdatenotifier
+#deprecated("Apple SDK: iOS 16.0. Deprecated with no replacement.")
 pub fn CTTelephonyNetworkInfo::set_service_subscriber_cellular_providers_did_update_notifier(
   self : CTTelephonyNetworkInfo,
   value : (@Foundation.NSString) -> Unit,
@@ -8505,9 +8607,10 @@ pub fn CTTelephonyNetworkInfo::set_service_subscriber_cellular_providers_did_upd
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/cttelephonynetworkinfo/subscribercellularproviderdidupdatenotifier
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn CTTelephonyNetworkInfo::subscriber_cellular_provider_did_update_notifier(
   self : CTTelephonyNetworkInfo,
 ) -> @Objc2Runtime.Block? {
@@ -8518,9 +8621,10 @@ pub fn CTTelephonyNetworkInfo::subscriber_cellular_provider_did_update_notifier(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/cttelephonynetworkinfo/subscribercellularproviderdidupdatenotifier
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn CTTelephonyNetworkInfo::set_subscriber_cellular_provider_did_update_notifier(
   self : CTTelephonyNetworkInfo,
   value : (CTCarrier) -> Unit,
@@ -8567,9 +8671,10 @@ pub fn CTTelephonyNetworkInfo::service_current_radio_access_technology(
 }
 
 ///|
-/// Deprecated: iOS 12.0, tvOS 12.0, watchOS 5.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coretelephony/cttelephonynetworkinfo/currentradioaccesstechnology
+#deprecated("Apple SDK: iOS 12.0.")
 pub fn CTTelephonyNetworkInfo::current_radio_access_technology(
   self : CTTelephonyNetworkInfo,
 ) -> String? {

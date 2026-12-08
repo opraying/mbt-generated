@@ -1626,9 +1626,10 @@ pub fn EAAccessory::hardware_revision(self : EAAccessory) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.14, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14, iOS 13.0, tvOS 13.0, visionOS 1.0. Not supported.
 ///
 /// Docs: https://developer.apple.com/documentation/externalaccessory/eaaccessory/docktype
+#deprecated("Apple SDK: macOS 10.14, iOS 13.0, tvOS 13.0, visionOS 1.0. Not supported.")
 pub fn EAAccessory::dock_type(self : EAAccessory) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),

@@ -8554,6 +8554,8 @@ pub extend NSSpeechRecognizerDelegate with IsNSSpeechRecognizerDelegate::{
 }
 
 ///|
+/// Deprecated in the SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizerdelegate
 pub struct NSSpeechSynthesizerDelegate(Object)
 
@@ -27074,6 +27076,8 @@ pub impl @Foundation.IsNSObject for NSMatrix with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform
 pub struct NSForm(Object)
 
@@ -28742,6 +28746,8 @@ pub impl @Foundation.IsNSObject for NSBrowserCell with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.6.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nscachedimagerep
 pub struct NSCachedImageRep(Object)
 
@@ -30742,6 +30748,8 @@ pub impl @Foundation.IsNSObject for NSFilePromiseReceiver with fn as_nsobject(
 
 ///|
 /// An object that can render an image from encapsulated PostScript (EPS) code.
+///
+/// Deprecated in the SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsepsimagerep
 pub struct NSEPSImageRep(Object)
@@ -36240,6 +36248,8 @@ pub impl @Foundation.IsNSObject for NSSpeechRecognizer with fn as_nsobject(self)
 }
 
 ///|
+/// Deprecated in the SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer
 pub struct NSSpeechSynthesizer(Object)
 
@@ -45715,6 +45725,8 @@ pub impl @Foundation.IsNSObject for NSComboButton with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.6. Use NSTextInputContext instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager
 pub struct NSInputManager(Object)
 
@@ -48744,6 +48756,8 @@ pub impl @Foundation.IsNSObject for NSTextSelectionManager with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.6.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserver
 pub struct NSInputServer(Object)
 
@@ -51480,6 +51494,8 @@ pub impl @Foundation.IsNSObject for NSSound with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.5.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmovie
 pub struct NSMovie(Object)
 
@@ -51696,6 +51712,8 @@ pub impl @Foundation.IsNSObject for NSPDFImageRep with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer
 pub struct NSDrawer(Object)
 
@@ -51859,6 +51877,8 @@ pub impl @Foundation.IsNSObject for NSDrawer with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.14. Please use Metal or MetalKit.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelformat
 pub struct NSOpenGLPixelFormat(Object)
 
@@ -51980,6 +52000,8 @@ pub impl @Foundation.IsNSObject for NSOpenGLPixelFormat with fn as_nsobject(
 /// *******************
 /// * NSOpenGLPixelBuffer
 ///
+/// Deprecated in the SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelbuffer
 pub struct NSOpenGLPixelBuffer(Object)
 
@@ -52091,6 +52113,8 @@ pub impl @Foundation.IsNSObject for NSOpenGLPixelBuffer with fn as_nsobject(
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.14. Please use Metal or MetalKit.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext
 pub struct NSOpenGLContext(Object)
 
@@ -52199,6 +52223,8 @@ pub impl @Foundation.IsNSObject for NSOpenGLContext with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.14. Please use CAMetalLayer instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopengllayer
 pub struct NSOpenGLLayer(Object)
 
@@ -52322,6 +52348,8 @@ pub impl @Foundation.IsNSObject for NSOpenGLLayer with fn as_nsobject(self) {
 }
 
 ///|
+/// Deprecated in the SDK: macOS 10.14. Please use MTKView instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview
 pub struct NSOpenGLView(Object)
 
@@ -63544,9 +63572,10 @@ pub fn NSAccessibilityTable::accessibility_selected_columns(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsaccessibilitytable/accessibilityheadergroup()
+#deprecated("Apple SDK: macOS 10.14.")
 pub fn NSAccessibilityTable::accessibility_header_group(
   self : NSAccessibilityTable,
 ) -> String? {
@@ -79222,9 +79251,10 @@ pub fn NSDraggingInfo::dragged_image_location(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use NSDraggingItem objects instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdragginginfo/draggedimage
+#deprecated("Apple SDK: macOS 11.0. Use NSDraggingItem objects instead.")
 pub fn NSDraggingInfo::dragged_image(self : NSDraggingInfo) -> NSImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -79294,9 +79324,10 @@ pub fn NSDraggingInfo::slide_dragged_image_to(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSFilePromiseReceiver objects instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdragginginfo/namesofpromisedfilesdropped(atdestination:)
+#deprecated("Apple SDK: macOS 10.13. Use NSFilePromiseReceiver objects instead.")
 pub fn NSDraggingInfo::names_of_promised_files_dropped_at_destination(
   self : NSDraggingInfo,
   drop_destination : @Foundation.NSURL,
@@ -86521,9 +86552,10 @@ pub fn NSCollectionViewDelegate::collection_view_can_drag_items_at_indexes(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -collectionView:pasteboardWriterForItemAtIndexPath: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionviewdelegate/collectionview(_:writeitemsat:to:)-23ozm
+#deprecated("Apple SDK: macOS 10.15. Use -collectionView:pasteboardWriterForItemAtIndexPath: instead.")
 pub fn NSCollectionViewDelegate::collection_view_write_items_at_index_paths(
   self : NSCollectionViewDelegate,
   collection_view : NSCollectionView,
@@ -86544,9 +86576,10 @@ pub fn NSCollectionViewDelegate::collection_view_write_items_at_index_paths(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -collectionView:pasteboardWriterForItemAtIndexPath: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionviewdelegate/collectionview(_:writeitemsat:to:)-a1lk
+#deprecated("Apple SDK: macOS 10.15. Use -collectionView:pasteboardWriterForItemAtIndexPath: instead.")
 pub fn NSCollectionViewDelegate::collection_view_write_items_at_indexes(
   self : NSCollectionViewDelegate,
   collection_view : NSCollectionView,
@@ -86566,9 +86599,10 @@ pub fn NSCollectionViewDelegate::collection_view_write_items_at_indexes(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSFilePromiseReceiver objects instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionviewdelegate/collectionview(_:namesofpromisedfilesdroppedatdestination:fordraggeditemsat:)-6yag4
+#deprecated("Apple SDK: macOS 10.13. Use NSFilePromiseReceiver objects instead.")
 pub fn NSCollectionViewDelegate::collection_view_names_of_promised_files_dropped_at_destination_for_dragged_items_at_index_paths(
   self : NSCollectionViewDelegate,
   collection_view : NSCollectionView,
@@ -86597,9 +86631,10 @@ pub fn NSCollectionViewDelegate::collection_view_names_of_promised_files_dropped
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSFilePromiseReceiver objects instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionviewdelegate/collectionview(_:namesofpromisedfilesdroppedatdestination:fordraggeditemsat:)-wwec
+#deprecated("Apple SDK: macOS 10.13. Use NSFilePromiseReceiver objects instead.")
 pub fn NSCollectionViewDelegate::collection_view_names_of_promised_files_dropped_at_destination_for_dragged_items_at_indexes(
   self : NSCollectionViewDelegate,
   collection_view : NSCollectionView,
@@ -92416,9 +92451,10 @@ pub fn NSBrowserDelegate::browser_write_rows_with_indexes(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSFilePromiseReceiver objects instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbrowserdelegate/browser(_:namesofpromisedfilesdroppedatdestination:fordraggedrowswith:incolumn:)
+#deprecated("Apple SDK: macOS 10.13. Use NSFilePromiseReceiver objects instead.")
 pub fn NSBrowserDelegate::browser_names_of_promised_files_dropped_at_destination(
   self : NSBrowserDelegate,
   browser : NSBrowser,
@@ -94972,9 +95008,10 @@ pub fn NSImageDelegate::image_did_not_draw(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. This method is no longer called on 10.4 or later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagedelegate/image:willloadrepresentation:
+#deprecated("Apple SDK: macOS 10.4. This method is no longer called on 10.4 or later.")
 pub fn NSImageDelegate::image_will_load_representation(
   self : NSImageDelegate,
   image : NSImage,
@@ -94989,9 +95026,10 @@ pub fn NSImageDelegate::image_will_load_representation(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. This method is no longer called on 10.4 or later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagedelegate/image:didloadrepresentationheader:
+#deprecated("Apple SDK: macOS 10.4. This method is no longer called on 10.4 or later.")
 pub fn NSImageDelegate::image_did_load_representation_header(
   self : NSImageDelegate,
   image : NSImage,
@@ -95006,9 +95044,10 @@ pub fn NSImageDelegate::image_did_load_representation_header(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. This method is no longer called on 10.4 or later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagedelegate/image:didloadpartofrepresentation:withvalidrows:
+#deprecated("Apple SDK: macOS 10.4. This method is no longer called on 10.4 or later.")
 pub fn NSImageDelegate::image_did_load_part_of_representation(
   self : NSImageDelegate,
   image : NSImage,
@@ -95028,9 +95067,10 @@ pub fn NSImageDelegate::image_did_load_part_of_representation(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. This method is no longer called on 10.4 or later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagedelegate/image:didloadrepresentation:withstatus:
+#deprecated("Apple SDK: macOS 10.4. This method is no longer called on 10.4 or later.")
 pub fn NSImageDelegate::image_did_load_representation(
   self : NSImageDelegate,
   image : NSImage,
@@ -96705,9 +96745,10 @@ pub fn NSSpeechRecognizerDelegate::on_did_recognize_command(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizerdelegate/speechsynthesizer(_:didfinishspeaking:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizerDelegate::speech_synthesizer_did_finish_speaking(
   self : NSSpeechSynthesizerDelegate,
   sender : NSSpeechSynthesizer,
@@ -96732,9 +96773,10 @@ extern "C" fn nsspeechsynthesizerdelegate_speechSynthesizer_willSpeakWord_ofStri
 ) -> Unit = "objc2_NSSpeechSynthesizerDelegate_speechSynthesizer_willSpeakWord_ofString_"
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizerdelegate/speechsynthesizer(_:willspeakword:of:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizerDelegate::speech_synthesizer_will_speak_word(
   self : NSSpeechSynthesizerDelegate,
   sender : NSSpeechSynthesizer,
@@ -96753,9 +96795,10 @@ pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizerDelegate::speech_synthesiz
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizerdelegate/speechsynthesizer(_:willspeakphoneme:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizerDelegate::speech_synthesizer_will_speak_phoneme(
   self : NSSpeechSynthesizerDelegate,
   sender : NSSpeechSynthesizer,
@@ -96780,7 +96823,10 @@ extern "C" fn nsspeechsynthesizerdelegate_speechSynthesizer_didEncounterErrorAtI
 ) -> Unit = "objc2_NSSpeechSynthesizerDelegate_speechSynthesizer_didEncounterErrorAtIndex_ofString_message_"
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizerdelegate/speechsynthesizer(_:didencountererrorat:of:message:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSSpeechSynthesizerDelegate::speech_synthesizer_did_encounter_error_at_index(
   self : NSSpeechSynthesizerDelegate,
   sender : NSSpeechSynthesizer,
@@ -96801,7 +96847,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSSpeechSynthesi
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizerdelegate/speechsynthesizer(_:didencountersyncmessage:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizerDelegate::speech_synthesizer_did_encounter_sync_message(
   self : NSSpeechSynthesizerDelegate,
   sender : NSSpeechSynthesizer,
@@ -97015,9 +97064,10 @@ pub fn NSSplitViewDelegate::split_view_can_collapse_subview(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. NSSplitView no longer supports collapsing sections via double-click. This delegate method is never called.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssplitviewdelegate/splitview(_:shouldcollapsesubview:fordoubleclickondividerat:)
+#deprecated("Apple SDK: macOS 10.15. NSSplitView no longer supports collapsing sections via double-click. This delegate method is never called.")
 pub fn NSSplitViewDelegate::split_view_should_collapse_subview(
   self : NSSplitViewDelegate,
   split_view : NSSplitView,
@@ -105728,9 +105778,10 @@ pub fn NSComboBoxCellDataSource::on_completed_string(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/inserttext:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::insert_text(
   self : NSTextInput,
   string : @Foundation.NSObject,
@@ -105743,9 +105794,10 @@ pub fn NSTextInput::insert_text(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/docommandbyselector:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::do_command_by_selector(
   self : NSTextInput,
   selector : Sel,
@@ -105758,9 +105810,10 @@ pub fn NSTextInput::do_command_by_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/setmarkedtext:selectedrange:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::set_marked_text(
   self : NSTextInput,
   string : @Foundation.NSObject,
@@ -105777,9 +105830,10 @@ pub fn NSTextInput::set_marked_text(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/unmarktext
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::unmark_text(self : NSTextInput) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -105788,9 +105842,10 @@ pub fn NSTextInput::unmark_text(self : NSTextInput) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/hasmarkedtext
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::has_marked_text(self : NSTextInput) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -105799,9 +105854,10 @@ pub fn NSTextInput::has_marked_text(self : NSTextInput) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/conversationidentifier
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::conversation_identifier(self : NSTextInput) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -105810,9 +105866,10 @@ pub fn NSTextInput::conversation_identifier(self : NSTextInput) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/attributedsubstringfromrange:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::attributed_substring_from_range(
   self : NSTextInput,
   range : @Foundation.NSRange,
@@ -105831,9 +105888,10 @@ pub fn NSTextInput::attributed_substring_from_range(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/markedrange
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::marked_range(self : NSTextInput) -> @Foundation.NSRange {
   let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_q2_tuple(
     self.as_object(),
@@ -105847,9 +105905,10 @@ pub fn NSTextInput::marked_range(self : NSTextInput) -> @Foundation.NSRange {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/selectedrange
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::selected_range(self : NSTextInput) -> @Foundation.NSRange {
   let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_q2_tuple(
     self.as_object(),
@@ -105871,9 +105930,10 @@ extern "C" fn nstextinput_firstRectForCharacterRange__pack(
 ) -> Double = "objc2_NSTextInput_firstRectForCharacterRange__pack"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/firstrectforcharacterrange:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::first_rect_for_character_range(
   self : NSTextInput,
   range : @Foundation.NSRange,
@@ -105894,9 +105954,10 @@ pub fn NSTextInput::first_rect_for_character_range(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/characterindexforpoint:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::character_index_for_point(
   self : NSTextInput,
   point : @CoreFoundation.CGPoint,
@@ -105910,9 +105971,10 @@ pub fn NSTextInput::character_index_for_point(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextinput/validattributesformarkedtext
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSTextInput::valid_attributes_for_marked_text(
   self : NSTextInput,
 ) -> @Foundation.NSArray? {
@@ -107999,9 +108061,10 @@ pub fn NSTextViewDelegate::text_view_writing_tools_ignored_ranges_in_enclosing_r
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -textView:clickedOnLink:atIndex: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextviewdelegate/textview:clickedonlink:
+#deprecated("Apple SDK: macOS 10.6. Use -textView:clickedOnLink:atIndex: instead.")
 pub fn NSTextViewDelegate::text_view_clicked_on_link(
   self : NSTextViewDelegate,
   text_view : NSTextView,
@@ -108028,9 +108091,10 @@ extern "C" fn nstextviewdelegate_textView_clickedOnCell_inRect_(
 ) -> Unit = "objc2_NSTextViewDelegate_textView_clickedOnCell_inRect_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -textView:clickedOnCell:inRect:atIndex: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextviewdelegate/textview:clickedoncell:inrect:
+#deprecated("Apple SDK: macOS 10.6. Use -textView:clickedOnCell:inRect:atIndex: instead.")
 pub fn NSTextViewDelegate::text_view_clicked_on_cell(
   self : NSTextViewDelegate,
   text_view : NSTextView,
@@ -108062,9 +108126,10 @@ extern "C" fn nstextviewdelegate_textView_doubleClickedOnCell_inRect_(
 ) -> Unit = "objc2_NSTextViewDelegate_textView_doubleClickedOnCell_inRect_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -textView:doubleClickedOnCell:inRect:atIndex: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextviewdelegate/textview:doubleclickedoncell:inrect:
+#deprecated("Apple SDK: macOS 10.6. Use -textView:doubleClickedOnCell:inRect:atIndex: instead.")
 pub fn NSTextViewDelegate::text_view_double_clicked_on_cell(
   self : NSTextViewDelegate,
   text_view : NSTextView,
@@ -108097,9 +108162,10 @@ extern "C" fn nstextviewdelegate_textView_draggedCell_inRect_event_(
 ) -> Unit = "objc2_NSTextViewDelegate_textView_draggedCell_inRect_event_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -textView:draggedCell:inRect:event:atIndex: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextviewdelegate/textview:draggedcell:inrect:event:
+#deprecated("Apple SDK: macOS 10.6. Use -textView:draggedCell:inRect:event:atIndex: instead.")
 pub fn NSTextViewDelegate::text_view_dragged_cell(
   self : NSTextViewDelegate,
   view : NSTextView,
@@ -111047,9 +111113,10 @@ pub fn NSTableViewDataSource::table_view_update_dragging_items_for_drag(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -tableView:pasteboardWriterForRow: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableviewdatasource/tableview(_:writerowswith:to:)
+#deprecated("Apple SDK: macOS 10.15. Use -tableView:pasteboardWriterForRow: instead.")
 pub fn NSTableViewDataSource::table_view_write_rows_with_indexes(
   self : NSTableViewDataSource,
   table_view : NSTableView,
@@ -111127,9 +111194,10 @@ pub fn NSTableViewDataSource::table_view_accept_drop(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSFilePromiseReceiver objects instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableviewdatasource/tableview(_:namesofpromisedfilesdroppedatdestination:fordraggedrowswith:)
+#deprecated("Apple SDK: macOS 10.13. Use NSFilePromiseReceiver objects instead.")
 pub fn NSTableViewDataSource::table_view_names_of_promised_files_dropped_at_destination(
   self : NSTableViewDataSource,
   table_view : NSTableView,
@@ -111848,9 +111916,10 @@ pub fn NSOutlineViewDataSource::outline_view_dragging_session_ended_at_point(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Use -outlineView:pasteboardWriterForItem: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsoutlineviewdatasource/outlineview(_:writeitems:to:)
+#deprecated("Apple SDK: macOS 10.15. Use -outlineView:pasteboardWriterForItem: instead.")
 pub fn NSOutlineViewDataSource::outline_view_write_items(
   self : NSOutlineViewDataSource,
   outline_view : NSOutlineView,
@@ -111954,9 +112023,10 @@ pub fn NSOutlineViewDataSource::outline_view_accept_drop(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSFilePromiseReceiver objects instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsoutlineviewdatasource/outlineview(_:namesofpromisedfilesdroppedatdestination:fordraggeditems:)
+#deprecated("Apple SDK: macOS 10.13. Use NSFilePromiseReceiver objects instead.")
 pub fn NSOutlineViewDataSource::outline_view_names_of_promised_files_dropped_at_destination(
   self : NSOutlineViewDataSource,
   outline_view : NSOutlineView,
@@ -115711,9 +115781,10 @@ pub fn NSTextSelectionManagerDelegate::on_make_dragging_session_with_gesture(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/inserttext:client:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::insert_text(
   self : NSInputServiceProvider,
   string : @Foundation.NSObject,
@@ -115737,9 +115808,10 @@ extern "C" fn nsinputserviceprovider_doCommandBySelector_client_(
 ) -> Unit = "objc2_NSInputServiceProvider_doCommandBySelector_client_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/docommandbyselector:client:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::do_command_by_selector(
   self : NSInputServiceProvider,
   selector : Sel,
@@ -115754,9 +115826,10 @@ pub fn NSInputServiceProvider::do_command_by_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/markedtextabandoned:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::marked_text_abandoned(
   self : NSInputServiceProvider,
   sender? : @Foundation.NSObject,
@@ -115774,9 +115847,10 @@ pub fn NSInputServiceProvider::marked_text_abandoned(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/markedtextselectionchanged:client:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::marked_text_selection_changed(
   self : NSInputServiceProvider,
   new_sel : @Foundation.NSRange,
@@ -115793,9 +115867,10 @@ pub fn NSInputServiceProvider::marked_text_selection_changed(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/terminate:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::terminate(
   self : NSInputServiceProvider,
   sender? : @Foundation.NSObject,
@@ -115813,9 +115888,10 @@ pub fn NSInputServiceProvider::terminate(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/canbedisabled
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::can_be_disabled(
   self : NSInputServiceProvider,
 ) -> Bool {
@@ -115826,9 +115902,10 @@ pub fn NSInputServiceProvider::can_be_disabled(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/wantstointerpretallkeystrokes
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::wants_to_interpret_all_keystrokes(
   self : NSInputServiceProvider,
 ) -> Bool {
@@ -115839,9 +115916,10 @@ pub fn NSInputServiceProvider::wants_to_interpret_all_keystrokes(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/wantstohandlemouseevents
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::wants_to_handle_mouse_events(
   self : NSInputServiceProvider,
 ) -> Bool {
@@ -115852,9 +115930,10 @@ pub fn NSInputServiceProvider::wants_to_handle_mouse_events(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/wantstodelaytextchangenotifications
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::wants_to_delay_text_change_notifications(
   self : NSInputServiceProvider,
 ) -> Bool {
@@ -115865,9 +115944,10 @@ pub fn NSInputServiceProvider::wants_to_delay_text_change_notifications(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/inputclientbecomeactive:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::input_client_become_active(
   self : NSInputServiceProvider,
   sender? : @Foundation.NSObject,
@@ -115885,9 +115965,10 @@ pub fn NSInputServiceProvider::input_client_become_active(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/inputclientresignactive:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::input_client_resign_active(
   self : NSInputServiceProvider,
   sender? : @Foundation.NSObject,
@@ -115905,9 +115986,10 @@ pub fn NSInputServiceProvider::input_client_resign_active(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/inputclientenabled:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::input_client_enabled(
   self : NSInputServiceProvider,
   sender? : @Foundation.NSObject,
@@ -115925,9 +116007,10 @@ pub fn NSInputServiceProvider::input_client_enabled(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/inputclientdisabled:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::input_client_disabled(
   self : NSInputServiceProvider,
   sender? : @Foundation.NSObject,
@@ -115945,9 +116028,10 @@ pub fn NSInputServiceProvider::input_client_disabled(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/activeconversationwillchange:fromoldconversation:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::active_conversation_will_change(
   self : NSInputServiceProvider,
   sender : @Foundation.NSObject,
@@ -115965,9 +116049,10 @@ pub fn NSInputServiceProvider::active_conversation_will_change(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserviceprovider/activeconversationchanged:tonewconversation:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServiceProvider::active_conversation_changed(
   self : NSInputServiceProvider,
   sender : @Foundation.NSObject,
@@ -116357,9 +116442,10 @@ extern "C" fn nsinputservermousetracker_mouseDownOnCharacterIndex_atCoordinate_w
 ) -> Bool = "objc2_NSInputServerMouseTracker_mouseDownOnCharacterIndex_atCoordinate_withModifier_client_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputservermousetracker/mousedownoncharacterindex:atcoordinate:withmodifier:client:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServerMouseTracker::mouse_down_on_character_index(
   self : NSInputServerMouseTracker,
   index : UInt64,
@@ -116392,9 +116478,10 @@ extern "C" fn nsinputservermousetracker_mouseDraggedOnCharacterIndex_atCoordinat
 ) -> Bool = "objc2_NSInputServerMouseTracker_mouseDraggedOnCharacterIndex_atCoordinate_withModifier_client_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputservermousetracker/mousedraggedoncharacterindex:atcoordinate:withmodifier:client:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServerMouseTracker::mouse_dragged_on_character_index(
   self : NSInputServerMouseTracker,
   index : UInt64,
@@ -116427,9 +116514,10 @@ extern "C" fn nsinputservermousetracker_mouseUpOnCharacterIndex_atCoordinate_wit
 ) -> Unit = "objc2_NSInputServerMouseTracker_mouseUpOnCharacterIndex_atCoordinate_withModifier_client_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputservermousetracker/mouseuponcharacterindex:atcoordinate:withmodifier:client:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServerMouseTracker::mouse_up_on_character_index(
   self : NSInputServerMouseTracker,
   index : UInt64,
@@ -116955,9 +117043,10 @@ pub fn NSSoundDelegate::on_did_finish_playing(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawerdelegate/drawershouldopen(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawerDelegate::drawer_should_open(
   self : NSDrawerDelegate,
   sender : NSDrawer,
@@ -116970,9 +117059,10 @@ pub fn NSDrawerDelegate::drawer_should_open(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawerdelegate/drawershouldclose(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawerDelegate::drawer_should_close(
   self : NSDrawerDelegate,
   sender : NSDrawer,
@@ -116994,9 +117084,10 @@ extern "C" fn nsdrawerdelegate_drawerWillResizeContents_toSize__pack(
 ) -> Double = "objc2_NSDrawerDelegate_drawerWillResizeContents_toSize__pack"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawerdelegate/drawerwillresizecontents(_:to:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawerDelegate::drawer_will_resize_contents(
   self : NSDrawerDelegate,
   sender : NSDrawer,
@@ -117015,9 +117106,10 @@ pub fn NSDrawerDelegate::drawer_will_resize_contents(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawerdelegate/drawerwillopen(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawerDelegate::drawer_will_open(
   self : NSDrawerDelegate,
   notification : @Foundation.NSNotification,
@@ -117030,9 +117122,10 @@ pub fn NSDrawerDelegate::drawer_will_open(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawerdelegate/drawerdidopen(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawerDelegate::drawer_did_open(
   self : NSDrawerDelegate,
   notification : @Foundation.NSNotification,
@@ -117045,9 +117138,10 @@ pub fn NSDrawerDelegate::drawer_did_open(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawerdelegate/drawerwillclose(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawerDelegate::drawer_will_close(
   self : NSDrawerDelegate,
   notification : @Foundation.NSNotification,
@@ -117060,9 +117154,10 @@ pub fn NSDrawerDelegate::drawer_will_close(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawerdelegate/drawerdidclose(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawerDelegate::drawer_did_close(
   self : NSDrawerDelegate,
   notification : @Foundation.NSNotification,
@@ -121535,7 +121630,10 @@ pub fn NSWritingToolsCoordinatorDelegate::writing_tools_coordinator(
 ///
 /// Since: macOS 15.2 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
+/// Deprecated (SDK): macOS 15.4. In macOS 15.4 and later, NSWritingToolsCoordinator automatically determines the location of the character at the specified point in your view's coordinate system and no longer calls this method.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nswritingtoolscoordinator/delegate-swift.protocol/writingtoolscoordinator(_:requestsrangeincontextwithidentifierfor:completion:)
+#deprecated("Apple SDK: macOS 15.4. In macOS 15.4 and later, NSWritingToolsCoordinator automatically determines the location of the character at the specified point in your view's coordinate system and no longer calls this method.")
 pub fn NSWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_range_in_context_with_identifier_for_point(
   self : NSWritingToolsCoordinatorDelegate,
   writing_tools_coordinator : NSWritingToolsCoordinator,
@@ -123525,9 +123623,10 @@ pub fn NSGraphicsContext::ci_context(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. This method has no effect.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsgraphicscontext/setgraphicsstate(_:)
+#deprecated("Apple SDK: macOS 10.10. This method has no effect.")
 pub fn NSGraphicsContext::set_graphics_state(g_state : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSGraphicsContext"),
@@ -123537,9 +123636,10 @@ pub fn NSGraphicsContext::set_graphics_state(g_state : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsgraphicscontext/focusstack
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSGraphicsContext::focus_stack(
   self : NSGraphicsContext,
 ) -> @Foundation.NSObject? {
@@ -123555,9 +123655,10 @@ pub fn NSGraphicsContext::focus_stack(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsgraphicscontext/setfocusstack:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSGraphicsContext::set_focus_stack(
   self : NSGraphicsContext,
   stack : @Foundation.NSObject,
@@ -123577,9 +123678,10 @@ extern "C" fn nsgraphicscontext_graphicsContextWithGraphicsPort_flipped_(
 ) -> NullableObject = "objc2_NSGraphicsContext_graphicsContextWithGraphicsPort_flipped_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsgraphicscontext/init(graphicsport:flipped:)
+#deprecated("Apple SDK: macOS 10.14.")
 pub fn NSGraphicsContext::graphics_context_with_graphics_port(
   graphics_port : Bytes,
   flipped~ : Bool,
@@ -123596,9 +123698,10 @@ pub fn NSGraphicsContext::graphics_context_with_graphics_port(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsgraphicscontext/graphicsport
+#deprecated("Apple SDK: macOS 10.14.")
 pub fn NSGraphicsContext::graphics_port(
   self : NSGraphicsContext,
 ) -> @Objc2Runtime.Ptr {
@@ -123609,9 +123712,10 @@ pub fn NSGraphicsContext::graphics_port(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Add instances of NSView to display content in a window.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsgraphicscontext/init(window:)
+#deprecated("Apple SDK: macOS 10.14. Add instances of NSView to display content in a window.")
 pub fn NSGraphicsContext::graphics_context_with_window(
   window : NSWindow,
 ) -> NSGraphicsContext {
@@ -127551,9 +127655,10 @@ pub fn NSWorkspace::request_authorization_of_type_raw(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace openURL:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/openfile(_:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace openURL:] instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::open_file(
   self : NSWorkspace,
   full_path : S,
@@ -127567,9 +127672,10 @@ pub fn[S : @Foundation.ToNSString] NSWorkspace::open_file(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace openURLs:withApplicationAtURL:configuration:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/openfile(_:withapplication:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace openURLs:withApplicationAtURL:configuration:completionHandler:] instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::open_file_with_application(
   self : NSWorkspace,
   full_path : S,
@@ -127599,9 +127705,10 @@ extern "C" fn nsworkspace_openFile_withApplication_andDeactivate_(
 ) -> Bool = "objc2_NSWorkspace_openFile_withApplication_andDeactivate_"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace openURLs:withApplicationAtURL:configuration:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/openfile(_:withapplication:anddeactivate:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace openURLs:withApplicationAtURL:configuration:completionHandler:] instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::open_file_with_application_and_deactivate(
   self : NSWorkspace,
   full_path : S,
@@ -127623,9 +127730,10 @@ pub fn[S : @Foundation.ToNSString] NSWorkspace::open_file_with_application_and_d
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace openApplicationAtURL:configuration:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/launchapplication(_:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace openApplicationAtURL:configuration:completionHandler:] instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::launch_application(
   self : NSWorkspace,
   app_name : S,
@@ -127648,9 +127756,10 @@ extern "C" fn nsworkspace_launchApplicationAtURL_options_configuration_error_(
 ) -> NullableObject = "objc2_NSWorkspace_launchApplicationAtURL_options_configuration_error_"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace openApplicationAtURL:configuration:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/launchapplication(at:options:configuration:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace openApplicationAtURL:configuration:completionHandler:] instead.")
 pub fn NSWorkspace::launch_application_at_url(
   self : NSWorkspace,
   url : @Foundation.NSURL,
@@ -127679,9 +127788,10 @@ extern "C" fn nsworkspace_openURL_options_configuration_error_(
 ) -> NullableObject = "objc2_NSWorkspace_openURL_options_configuration_error_"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace openURL:configuration:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/open(_:options:configuration:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace openURL:configuration:completionHandler:] instead.")
 pub fn NSWorkspace::open_url_options(
   self : NSWorkspace,
   url : @Foundation.NSURL,
@@ -127711,9 +127821,10 @@ extern "C" fn nsworkspace_openURLs_withApplicationAtURL_options_configuration_er
 ) -> NullableObject = "objc2_NSWorkspace_openURLs_withApplicationAtURL_options_configuration_error_"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace openURLs:withApplicationAtURL:configuration:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/open(_:withapplicationat:options:configuration:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace openURLs:withApplicationAtURL:configuration:completionHandler:] instead.")
 pub fn NSWorkspace::open_urls_with_application_at_url_options(
   self : NSWorkspace,
   urls : @Foundation.NSArrayOf[@Foundation.NSURL],
@@ -127745,9 +127856,10 @@ extern "C" fn nsworkspace_launchApplication_showIcon_autolaunch_(
 ) -> Bool = "objc2_NSWorkspace_launchApplication_showIcon_autolaunch_"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace openApplicationAtURL:configuration:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/launchapplication(_:showicon:autolaunch:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace openApplicationAtURL:configuration:completionHandler:] instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::launch_application_show_icon(
   self : NSWorkspace,
   app_name : S,
@@ -127764,9 +127876,10 @@ pub fn[S : @Foundation.ToNSString] NSWorkspace::launch_application_show_icon(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace URLForApplicationWithBundleIdentifier:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/fullpath(forapplication:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace URLForApplicationWithBundleIdentifier:] instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::full_path_for_application(
   self : NSWorkspace,
   app_name : S,
@@ -127785,9 +127898,10 @@ pub fn[S : @Foundation.ToNSString] NSWorkspace::full_path_for_application(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace URLForApplicationWithBundleIdentifier:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/absolutepathforapplication(withbundleidentifier:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace URLForApplicationWithBundleIdentifier:] instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::absolute_path_for_app_bundle_with_identifier(
   self : NSWorkspace,
   bundle_identifier : S,
@@ -127816,9 +127930,10 @@ extern "C" fn nsworkspace_launchAppWithBundleIdentifier_options_additionalEventP
 ) -> Bool = "objc2_NSWorkspace_launchAppWithBundleIdentifier_options_additionalEventParamDescriptor_launchIdentifier_"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace openApplicationAtURL:configuration:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/launchapplication(withbundleidentifier:options:additionaleventparamdescriptor:launchidentifier:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace openApplicationAtURL:configuration:completionHandler:] instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::launch_app_with_bundle_identifier(
   self : NSWorkspace,
   bundle_identifier : S,
@@ -127861,9 +127976,10 @@ extern "C" fn nsworkspace_openURLs_withAppBundleIdentifier_options_additionalEve
 ) -> Bool = "objc2_NSWorkspace_openURLs_withAppBundleIdentifier_options_additionalEventParamDescriptor_launchIdentifiers_"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use -[NSWorkspace openURLs:withApplicationAtURL:configuration:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/open(_:withappbundleidentifier:options:additionaleventparamdescriptor:launchidentifiers:)
+#deprecated("Apple SDK: macOS 11.0. Use -[NSWorkspace openURLs:withApplicationAtURL:configuration:completionHandler:] instead.")
 pub fn NSWorkspace::open_urls_with_app_bundle_identifier(
   self : NSWorkspace,
   urls : @Foundation.NSArrayOf[@Foundation.NSURL],
@@ -127902,9 +128018,10 @@ pub fn NSWorkspace::open_urls_with_app_bundle_identifier(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/opentempfile:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::open_temp_file(
   self : NSWorkspace,
   full_path : S,
@@ -127918,9 +128035,10 @@ pub fn[S : @Foundation.ToNSString] NSWorkspace::open_temp_file(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/findapplications
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSWorkspace::find_applications(self : NSWorkspace) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -127929,9 +128047,10 @@ pub fn NSWorkspace::find_applications(self : NSWorkspace) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/noteuserdefaultschanged
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSWorkspace::note_user_defaults_changed(self : NSWorkspace) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -127951,9 +128070,10 @@ extern "C" fn nsworkspace_slideImage_from_to_(
 ) -> Unit = "objc2_NSWorkspace_slideImage_from_to_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/slideimage:from:to:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSWorkspace::slide_image(
   self : NSWorkspace,
   image : NSImage,
@@ -127973,9 +128093,10 @@ pub fn NSWorkspace::slide_image(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/checkforremovablemedia
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSWorkspace::check_for_removable_media(self : NSWorkspace) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -127984,9 +128105,10 @@ pub fn NSWorkspace::check_for_removable_media(self : NSWorkspace) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/notefilesystemchanged
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSWorkspace::note_file_system_changed_2(self : NSWorkspace) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -127995,9 +128117,10 @@ pub fn NSWorkspace::note_file_system_changed_2(self : NSWorkspace) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/filesystemchanged
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSWorkspace::file_system_changed(self : NSWorkspace) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -128006,9 +128129,10 @@ pub fn NSWorkspace::file_system_changed(self : NSWorkspace) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/userdefaultschanged
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSWorkspace::user_defaults_changed(self : NSWorkspace) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -128017,9 +128141,10 @@ pub fn NSWorkspace::user_defaults_changed(self : NSWorkspace) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/mountnewremovablemedia
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSWorkspace::mount_new_removable_media(
   self : NSWorkspace,
 ) -> @Foundation.NSArray? {
@@ -128035,9 +128160,10 @@ pub fn NSWorkspace::mount_new_removable_media(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use -[NSWorkspace frontmostApplication] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/activeapplication()
+#deprecated("Apple SDK: macOS 10.11. Use -[NSWorkspace frontmostApplication] instead.")
 pub fn NSWorkspace::active_application(
   self : NSWorkspace,
 ) -> @Foundation.NSDictionary? {
@@ -128053,9 +128179,10 @@ pub fn NSWorkspace::active_application(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use -[NSFileManager mountedVolumeURLsIncludingResourceValuesForKeys:options:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/mountedlocalvolumepaths()
+#deprecated("Apple SDK: macOS 10.11. Use -[NSFileManager mountedVolumeURLsIncludingResourceValuesForKeys:options:] instead.")
 pub fn NSWorkspace::mounted_local_volume_paths(
   self : NSWorkspace,
 ) -> @Foundation.NSArray? {
@@ -128071,9 +128198,10 @@ pub fn NSWorkspace::mounted_local_volume_paths(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use -[NSFileManager mountedVolumeURLsIncludingResourceValuesForKeys:options:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/mountedremovablemedia()
+#deprecated("Apple SDK: macOS 10.11. Use -[NSFileManager mountedVolumeURLsIncludingResourceValuesForKeys:options:] instead.")
 pub fn NSWorkspace::mounted_removable_media(
   self : NSWorkspace,
 ) -> @Foundation.NSArray? {
@@ -128089,9 +128217,10 @@ pub fn NSWorkspace::mounted_removable_media(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -[NSWorkspace runningApplications] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/launchedapplications
+#deprecated("Apple SDK: macOS 10.7. Use -[NSWorkspace runningApplications] instead.")
 pub fn NSWorkspace::launched_applications(
   self : NSWorkspace,
 ) -> @Foundation.NSArray? {
@@ -128118,9 +128247,10 @@ extern "C" fn nsworkspace_openFile_fromImage_at_inView_(
 ) -> Bool = "objc2_NSWorkspace_openFile_fromImage_at_inView_"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use -[NSWorkspace openURL:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/openfile(_:from:at:in:)
+#deprecated("Apple SDK: macOS 10.11. Use -[NSWorkspace openURL:] instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::open_file_from_image(
   self : NSWorkspace,
   full_path : S,
@@ -128163,9 +128293,10 @@ extern "C" fn nsworkspace_performFileOperation_source_destination_files_tag_(
 ) -> Bool = "objc2_NSWorkspace_performFileOperation_source_destination_files_tag_"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/performfileoperation(_:source:destination:files:tag:)
+#deprecated("Apple SDK: macOS 10.11.")
 pub fn[
   S : @Foundation.ToNSString,
   S2 : @Foundation.ToNSString,
@@ -128203,9 +128334,10 @@ extern "C" fn nsworkspace_getInfoForFile_application_type_(
 ) -> Bool = "objc2_NSWorkspace_getInfoForFile_application_type_"
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use -[NSWorkspace URLForApplicationToOpenURL:] to get the URL of an application that will open a given item, or -[NSURL getResourceValue:forKey:error:] with NSURLContentTypeKey to get the type of the given item.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/getinfoforfile(_:application:type:)
+#deprecated("Apple SDK: macOS 12.0. Use -[NSWorkspace URLForApplicationToOpenURL:] to get the URL of an application that will open a given item, or -[NSURL getResourceValue:forKey:error:] with NSURLContentTypeKey to get the type of the given item.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::get_info_for_file(
   self : NSWorkspace,
   full_path : S,
@@ -128234,9 +128366,10 @@ pub fn[S : @Foundation.ToNSString] NSWorkspace::get_info_for_file(
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use -[NSWorkspace iconForContentType:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/icon(forfiletype:)
+#deprecated("Apple SDK: macOS 12.0. Use -[NSWorkspace iconForContentType:] instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::icon_for_file_type(
   self : NSWorkspace,
   file_type : S,
@@ -128256,9 +128389,10 @@ pub fn[S : @Foundation.ToNSString] NSWorkspace::icon_for_file_type(
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use -[NSURL getResourceValue:forKey:error:] with NSURLContentTypeKey instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/type(offile:)
+#deprecated("Apple SDK: macOS 12.0. Use -[NSURL getResourceValue:forKey:error:] with NSURLContentTypeKey instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::type_of_file(
   self : NSWorkspace,
   absolute_file_path : S,
@@ -128283,9 +128417,10 @@ pub fn[S : @Foundation.ToNSString] NSWorkspace::type_of_file(
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use UTType.localizedDescription instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/localizeddescription(fortype:)
+#deprecated("Apple SDK: macOS 12.0. Use UTType.localizedDescription instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::localized_description_for_type(
   self : NSWorkspace,
   type_name : S,
@@ -128304,9 +128439,10 @@ pub fn[S : @Foundation.ToNSString] NSWorkspace::localized_description_for_type(
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use UTType.preferredFilenameExtension instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/preferredfilenameextension(fortype:)
+#deprecated("Apple SDK: macOS 12.0. Use UTType.preferredFilenameExtension instead.")
 pub fn[S : @Foundation.ToNSString] NSWorkspace::preferred_filename_extension_for_type(
   self : NSWorkspace,
   type_name : S,
@@ -128325,9 +128461,10 @@ pub fn[S : @Foundation.ToNSString] NSWorkspace::preferred_filename_extension_for
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use +[UTType typesWithTag:tagClass:conformingToType:] to get a list of candidate types, then check if the input type conforms to any of them.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/filenameextension(_:isvalidfortype:)
+#deprecated("Apple SDK: macOS 12.0. Use +[UTType typesWithTag:tagClass:conformingToType:] to get a list of candidate types, then check if the input type conforms to any of them.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSWorkspace::filename_extension(
   self : NSWorkspace,
   filename_extension : S,
@@ -128345,9 +128482,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSWorkspace::fil
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use -[UTType conformsToType:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsworkspace/type(_:conformstotype:)
+#deprecated("Apple SDK: macOS 12.0. Use -[UTType conformsToType:] instead.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSWorkspace::type_(
   self : NSWorkspace,
   first_type_name : S,
@@ -130526,9 +130664,10 @@ pub fn NSEvent::window_number(self : NSEvent) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12. This method always returns nil. If you need access to the current drawing context, use [NSGraphicsContext currentContext] inside of a draw operation.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsevent/context
+#deprecated("Apple SDK: macOS 10.12. This method always returns nil. If you need access to the current drawing context, use [NSGraphicsContext currentContext] inside of a draw operation.")
 pub fn NSEvent::context(self : NSEvent) -> NSGraphicsContext? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -134198,9 +134337,10 @@ pub fn NSResponder::show_writing_tools(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. This has always returned NO and had no effect on macOS.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/performmnemonic:
+#deprecated("Apple SDK: macOS 10.8. This has always returned NO and had no effect on macOS.")
 pub fn[S : @Foundation.ToNSString] NSResponder::perform_mnemonic(
   self : NSResponder,
   string : S,
@@ -134307,9 +134447,10 @@ pub fn NSResponder::make_touch_bar(self : NSResponder) -> NSTouchBar? {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/interfacestyle
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn NSResponder::interface_style(self : NSResponder) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -134318,9 +134459,10 @@ pub fn NSResponder::interface_style(self : NSResponder) -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/setinterfacestyle:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn NSResponder::set_interface_style(
   self : NSResponder,
   interface_style : UInt64,
@@ -136938,9 +137080,10 @@ pub fn NSNib::init_with_nib_data(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsnib/initwithcontentsofurl:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn NSNib::init_with_contents_of_url(
   self : NSNib,
   nib_file_url : @Foundation.NSURL,
@@ -136959,9 +137102,10 @@ pub fn NSNib::init_with_contents_of_url(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsnib/instantiatenibwithexternalnametable:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn NSNib::instantiate_nib_with_external_name_table(
   self : NSNib,
   external_name_table : @Foundation.NSDictionary,
@@ -136982,9 +137126,10 @@ extern "C" fn nsnib_instantiateNibWithOwner_topLevelObjects_(
 ) -> Bool = "objc2_NSNib_instantiateNibWithOwner_topLevelObjects_"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsnib/instantiatenibwithowner:toplevelobjects:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn NSNib::instantiate_nib_with_owner(
   self : NSNib,
   owner : @Foundation.NSObject,
@@ -137368,6 +137513,7 @@ pub fn NSNib::new_with_nib_data(
 
 ///|
 /// `NSNib::alloc()` then `NSNib::init_with_contents_of_url`.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn NSNib::new_with_contents_of_url(
   nib_file_url : @Foundation.NSURL,
 ) -> NSNib {
@@ -138581,9 +138727,10 @@ pub fn NSAppearance::name(self : NSAppearance) -> String {
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use -performAsCurrentDrawingAppearance: to temporarily set the drawing appearance, or +currentDrawingAppearance to access the currently drawing appearance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsappearance/current
+#deprecated("Apple SDK: macOS 12.0. Use -performAsCurrentDrawingAppearance: to temporarily set the drawing appearance, or +currentDrawingAppearance to access the currently drawing appearance.")
 pub fn NSAppearance::current_appearance() -> NSAppearance? {
   match
     @Objc2Runtime.msg_send_id(
@@ -138597,9 +138744,10 @@ pub fn NSAppearance::current_appearance() -> NSAppearance? {
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use -performAsCurrentDrawingAppearance: to temporarily set the drawing appearance, or +currentDrawingAppearance to access the currently drawing appearance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsappearance/current
+#deprecated("Apple SDK: macOS 12.0. Use -performAsCurrentDrawingAppearance: to temporarily set the drawing appearance, or +currentDrawingAppearance to access the currently drawing appearance.")
 pub fn NSAppearance::set_current_appearance(value : NSAppearance) -> Unit {
   @Objc2Runtime.msg_send_void_id_class(
     @Objc2Runtime.class_get(b"NSAppearance"),
@@ -140466,9 +140614,10 @@ pub fn NSView::set_can_draw_concurrently(self : NSView, value : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. If a view needs display, -drawRect: or -updateLayer will be called automatically when the view is able to draw.  To check whether a view is in a window, call -window.  To check whether a view is hidden, call -isHiddenOrHasHiddenAncestor.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/candraw
+#deprecated("Apple SDK: macOS 10.14. If a view needs display, -drawRect: or -updateLayer will be called automatically when the view is able to draw.  To check whether a view is in a window, call -window.  To check whether a view is hidden, call -isHiddenOrHasHiddenAncestor.")
 pub fn NSView::can_draw(self : NSView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -140512,9 +140661,10 @@ pub fn NSView::set_needs_display(self : NSView, value : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. To draw, subclass NSView and implement -drawRect:; AppKit's automatic deferred display mechanism will call -drawRect: as necessary to display the view.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/lockfocus()
+#deprecated("Apple SDK: macOS 10.14. To draw, subclass NSView and implement -drawRect:; AppKit's automatic deferred display mechanism will call -drawRect: as necessary to display the view.")
 pub fn NSView::lock_focus(self : NSView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -140523,9 +140673,10 @@ pub fn NSView::lock_focus(self : NSView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. To draw, subclass NSView and implement -drawRect:; AppKit's automatic deferred display mechanism will call -drawRect: as necessary to display the view.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/unlockfocus()
+#deprecated("Apple SDK: macOS 10.14. To draw, subclass NSView and implement -drawRect:; AppKit's automatic deferred display mechanism will call -drawRect: as necessary to display the view.")
 pub fn NSView::unlock_focus(self : NSView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -140534,9 +140685,10 @@ pub fn NSView::unlock_focus(self : NSView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. To draw, subclass NSView and implement -drawRect:; AppKit's automatic deferred display mechanism will call -drawRect: as necessary to display the view.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/lockfocusifcandraw()
+#deprecated("Apple SDK: macOS 10.14. To draw, subclass NSView and implement -drawRect:; AppKit's automatic deferred display mechanism will call -drawRect: as necessary to display the view.")
 pub fn NSView::lock_focus_if_can_draw(self : NSView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -140545,9 +140697,10 @@ pub fn NSView::lock_focus_if_can_draw(self : NSView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use -[NSView displayRectIgnoringOpacity:inContext:] to draw a view subtree into a graphics context.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/lockfocusifcandraw(in:)
+#deprecated("Apple SDK: macOS 10.13. Use -[NSView displayRectIgnoringOpacity:inContext:] to draw a view subtree into a graphics context.")
 pub fn NSView::lock_focus_if_can_draw_in_context(
   self : NSView,
   context : NSGraphicsContext,
@@ -140873,9 +141026,10 @@ extern "C" fn nsview_scrollRect_by_(
 ) -> Unit = "objc2_NSView_scrollRect_by_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSScrollView to achieve scrolling views.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/scroll(_:by:)
+#deprecated("Apple SDK: macOS 10.14. Use NSScrollView to achieve scrolling views.")
 pub fn NSView::scroll_rect(
   self : NSView,
   rect : @CoreFoundation.CGRect,
@@ -141055,9 +141209,10 @@ pub fn NSView::mouse_down_can_move_window(self : NSView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.2. Use allowedTouchTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/acceptstouchevents
+#deprecated("Apple SDK: macOS 10.12.2. Use allowedTouchTypes instead.")
 pub fn NSView::accepts_touch_events(self : NSView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -141066,9 +141221,10 @@ pub fn NSView::accepts_touch_events(self : NSView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.12.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12.2. Use allowedTouchTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/acceptstouchevents
+#deprecated("Apple SDK: macOS 10.12.2. Use allowedTouchTypes instead.")
 pub fn NSView::set_accepts_touch_events(self : NSView, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -142389,9 +142545,10 @@ pub fn NSView::page_footer(self : NSView) -> @Foundation.NSAttributedString {
 ///|
 /// * This method is obsolete.  It will never be invoked from within AppKit, and NSView's implementation of it does nothing.
 ///
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. This is never invoked and the NSView implementation does nothing.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/drawsheetborder(with:)
+#deprecated("Apple SDK: macOS 10.14. This is never invoked and the NSView implementation does nothing.")
 pub fn NSView::draw_sheet_border_with_size(
   self : NSView,
   border_size : @CoreFoundation.CGSize,
@@ -143283,9 +143440,10 @@ extern "C" fn nsview_dragImage_at_offset_event_pasteboard_source_slideBack_(
 ) -> Unit = "objc2_NSView_dragImage_at_offset_event_pasteboard_source_slideBack_"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -beginDraggingSessionWithItems:event:source: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/dragimage:at:offset:event:pasteboard:source:slideback:
+#deprecated("Apple SDK: macOS 10.7. Use -beginDraggingSessionWithItems:event:source: instead.")
 pub fn NSView::drag_image(
   self : NSView,
   image : NSImage,
@@ -143329,9 +143487,10 @@ extern "C" fn nsview_dragFile_fromRect_slideBack_event_(
 ) -> Bool = "objc2_NSView_dragFile_fromRect_slideBack_event_"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use -beginDraggingSessionWithItems:event:source: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/dragfile(_:from:slideback:event:)
+#deprecated("Apple SDK: macOS 10.13. Use -beginDraggingSessionWithItems:event:source: instead.")
 pub fn[S : @Foundation.ToNSString] NSView::drag_file(
   self : NSView,
   filename : S,
@@ -143369,9 +143528,10 @@ extern "C" fn nsview_dragPromisedFilesOfTypes_fromRect_source_slideBack_event_(
 ) -> Bool = "objc2_NSView_dragPromisedFilesOfTypes_fromRect_source_slideBack_event_"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use -beginDraggingSessionWithItems:event:source: with an NSFilePromiseProvider instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/dragpromisedfiles(oftypes:from:source:slideback:event:)
+#deprecated("Apple SDK: macOS 10.13. Use -beginDraggingSessionWithItems:event:source: with an NSFilePromiseProvider instead.")
 pub fn NSView::drag_promised_files_of_types(
   self : NSView,
   type_array : @Foundation.NSArrayOf[@Foundation.NSString],
@@ -143406,9 +143566,10 @@ extern "C" fn nsview_convertPointToBase__pack(
 ) -> Double = "objc2_NSView_convertPointToBase__pack"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/convertpointtobase:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn NSView::convert_point_to_base(
   self : NSView,
   point : @CoreFoundation.CGPoint,
@@ -143430,9 +143591,10 @@ extern "C" fn nsview_convertPointFromBase__pack(
 ) -> Double = "objc2_NSView_convertPointFromBase__pack"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/convertpointfrombase:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn NSView::convert_point_from_base(
   self : NSView,
   point : @CoreFoundation.CGPoint,
@@ -143454,9 +143616,10 @@ extern "C" fn nsview_convertSizeToBase__pack(
 ) -> Double = "objc2_NSView_convertSizeToBase__pack"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/convertsizetobase:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn NSView::convert_size_to_base(
   self : NSView,
   size : @CoreFoundation.CGSize,
@@ -143480,9 +143643,10 @@ extern "C" fn nsview_convertSizeFromBase__pack(
 ) -> Double = "objc2_NSView_convertSizeFromBase__pack"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/convertsizefrombase:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn NSView::convert_size_from_base(
   self : NSView,
   size : @CoreFoundation.CGSize,
@@ -143508,9 +143672,10 @@ extern "C" fn nsview_convertRectToBase__pack(
 ) -> Double = "objc2_NSView_convertRectToBase__pack"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/convertrecttobase:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn NSView::convert_rect_to_base(
   self : NSView,
   rect : @CoreFoundation.CGRect,
@@ -143543,9 +143708,10 @@ extern "C" fn nsview_convertRectFromBase__pack(
 ) -> Double = "objc2_NSView_convertRectFromBase__pack"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/convertrectfrombase:
+#deprecated("Apple SDK: macOS 10.7.")
 pub fn NSView::convert_rect_from_base(
   self : NSView,
   rect : @CoreFoundation.CGRect,
@@ -143568,9 +143734,10 @@ pub fn NSView::convert_rect_from_base(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. This has always returned NO and had no effect on macOS.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/performmnemonic:
+#deprecated("Apple SDK: macOS 10.8. This has always returned NO and had no effect on macOS.")
 pub fn[S : @Foundation.ToNSString] NSView::perform_mnemonic(
   self : NSView,
   string : S,
@@ -143584,9 +143751,10 @@ pub fn[S : @Foundation.ToNSString] NSView::perform_mnemonic(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. This method no longer does anything.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/shoulddrawcolor()
+#deprecated("Apple SDK: macOS 10.10. This method no longer does anything.")
 pub fn NSView::should_draw_color(self : NSView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -143595,9 +143763,10 @@ pub fn NSView::should_draw_color(self : NSView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/gstate()
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn NSView::g_state(self : NSView) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -143606,9 +143775,10 @@ pub fn NSView::g_state(self : NSView) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/allocategstate()
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn NSView::allocate_g_state(self : NSView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -143617,9 +143787,10 @@ pub fn NSView::allocate_g_state(self : NSView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/releasegstate()
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn NSView::release_g_state(self : NSView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -143628,9 +143799,10 @@ pub fn NSView::release_g_state(self : NSView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/setupgstate()
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn NSView::set_up_g_state(self : NSView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -143639,9 +143811,10 @@ pub fn NSView::set_up_g_state(self : NSView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/renewgstate()
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn NSView::renew_g_state(self : NSView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -144782,9 +144955,10 @@ pub fn NSView::ruler_view_point_for_location(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSOpenGLView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/wantsbestresolutionopenglsurface
+#deprecated("Apple SDK: macOS 10.14. Use NSOpenGLView instead.")
 pub fn NSView::wants_best_resolution_open_gl_surface(self : NSView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -144793,9 +144967,10 @@ pub fn NSView::wants_best_resolution_open_gl_surface(self : NSView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSOpenGLView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/wantsbestresolutionopenglsurface
+#deprecated("Apple SDK: macOS 10.14. Use NSOpenGLView instead.")
 pub fn NSView::set_wants_best_resolution_open_gl_surface(
   self : NSView,
   value : Bool,
@@ -144808,9 +144983,10 @@ pub fn NSView::set_wants_best_resolution_open_gl_surface(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSOpenGLView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/wantsextendeddynamicrangeopenglsurface
+#deprecated("Apple SDK: macOS 10.14. Use NSOpenGLView instead.")
 pub fn NSView::wants_extended_dynamic_range_open_gl_surface(
   self : NSView,
 ) -> Bool {
@@ -144821,9 +144997,10 @@ pub fn NSView::wants_extended_dynamic_range_open_gl_surface(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSOpenGLView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/wantsextendeddynamicrangeopenglsurface
+#deprecated("Apple SDK: macOS 10.14. Use NSOpenGLView instead.")
 pub fn NSView::set_wants_extended_dynamic_range_open_gl_surface(
   self : NSView,
   value : Bool,
@@ -158403,9 +158580,10 @@ pub fn NSCell::interior_background_style(self : NSCell) -> NSBackgroundStyle {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. The controlTint property is not respected on 10.14 and later. For custom cells, use +[NSColor controlAccentColor] to respect the user's preferred accent color when drawing.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/controltint
+#deprecated("Apple SDK: macOS 11.0. The controlTint property is not respected on 10.14 and later. For custom cells, use +[NSColor controlAccentColor] to respect the user's preferred accent color when drawing.")
 pub fn NSCell::control_tint(self : NSCell) -> NSControlTint {
   (
     @Objc2Runtime.enum_from_i64(
@@ -158417,9 +158595,10 @@ pub fn NSCell::control_tint(self : NSCell) -> NSControlTint {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. The controlTint property is not respected on 10.14 and later. For custom cells, use +[NSColor controlAccentColor] to respect the user's preferred accent color when drawing.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/controltint
+#deprecated("Apple SDK: macOS 11.0. The controlTint property is not respected on 10.14 and later. For custom cells, use +[NSColor controlAccentColor] to respect the user's preferred accent color when drawing.")
 pub fn NSCell::set_control_tint(self : NSCell, value : NSControlTint) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -158429,9 +158608,10 @@ pub fn NSCell::set_control_tint(self : NSCell, value : NSControlTint) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/entrytype
+#deprecated("Apple SDK: macOS 10.0.")
 pub fn NSCell::entry_type(self : NSCell) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -158440,9 +158620,10 @@ pub fn NSCell::entry_type(self : NSCell) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/setentrytype:
+#deprecated("Apple SDK: macOS 10.0.")
 pub fn NSCell::set_entry_type(self : NSCell, type_ : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -158452,9 +158633,10 @@ pub fn NSCell::set_entry_type(self : NSCell, type_ : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/isentryacceptable:
+#deprecated("Apple SDK: macOS 10.0.")
 pub fn[S : @Foundation.ToNSString] NSCell::is_entry_acceptable(
   self : NSCell,
   string : S,
@@ -158477,9 +158659,10 @@ extern "C" fn nscell_setFloatingPointFormat_left_right_(
 ) -> Unit = "objc2_NSCell_setFloatingPointFormat_left_right_"
 
 ///|
-/// Deprecated: macOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/setfloatingpointformat:left:right:
+#deprecated("Apple SDK: macOS 10.0.")
 pub fn NSCell::set_floating_point_format(
   self : NSCell,
   auto_range : Bool,
@@ -158497,9 +158680,10 @@ pub fn NSCell::set_floating_point_format(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/setmnemoniclocation:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn NSCell::set_mnemonic_location(self : NSCell, location : UInt64) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -158509,9 +158693,10 @@ pub fn NSCell::set_mnemonic_location(self : NSCell, location : UInt64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/mnemoniclocation
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn NSCell::mnemonic_location(self : NSCell) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -158520,9 +158705,10 @@ pub fn NSCell::mnemonic_location(self : NSCell) -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/mnemonic
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn NSCell::mnemonic(self : NSCell) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -158533,9 +158719,10 @@ pub fn NSCell::mnemonic(self : NSCell) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscell/settitlewithmnemonic:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Foundation.ToNSString] NSCell::set_title_with_mnemonic(
   self : NSCell,
   string_with_ampersand : S,
@@ -159860,9 +160047,10 @@ pub fn NSMenuItem::set_badge(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenuitem/setmnemoniclocation:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSMenuItem::set_mnemonic_location(
   self : NSMenuItem,
   location : UInt64,
@@ -159875,9 +160063,10 @@ pub fn NSMenuItem::set_mnemonic_location(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenuitem/mnemoniclocation
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSMenuItem::mnemonic_location(self : NSMenuItem) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -159886,9 +160075,10 @@ pub fn NSMenuItem::mnemonic_location(self : NSMenuItem) -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenuitem/mnemonic
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSMenuItem::mnemonic(self : NSMenuItem) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -159898,9 +160088,10 @@ pub fn NSMenuItem::mnemonic(self : NSMenuItem) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenuitem/settitlewithmnemonic(_:)
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn[S : @Foundation.ToNSString] NSMenuItem::set_title_with_mnemonic(
   self : NSMenuItem,
   string_with_ampersand : S,
@@ -161373,9 +161564,10 @@ pub fn NSMenu::properties_to_update(
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/setmenurepresentation:
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSMenu::set_menu_representation(
   self : NSMenu,
   menu_rep : @Foundation.NSObject,
@@ -161388,9 +161580,10 @@ pub fn NSMenu::set_menu_representation(
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/menurepresentation
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSMenu::menu_representation(self : NSMenu) -> @Foundation.NSObject? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -161404,9 +161597,10 @@ pub fn NSMenu::menu_representation(self : NSMenu) -> @Foundation.NSObject? {
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/setcontextmenurepresentation:
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSMenu::set_context_menu_representation(
   self : NSMenu,
   menu_rep : @Foundation.NSObject,
@@ -161419,9 +161613,10 @@ pub fn NSMenu::set_context_menu_representation(
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/contextmenurepresentation
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSMenu::context_menu_representation(
   self : NSMenu,
 ) -> @Foundation.NSObject? {
@@ -161437,9 +161632,10 @@ pub fn NSMenu::context_menu_representation(
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/settearoffmenurepresentation:
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSMenu::set_tear_off_menu_representation(
   self : NSMenu,
   menu_rep : @Foundation.NSObject,
@@ -161452,9 +161648,10 @@ pub fn NSMenu::set_tear_off_menu_representation(
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/tearoffmenurepresentation
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSMenu::tear_off_menu_representation(
   self : NSMenu,
 ) -> @Foundation.NSObject? {
@@ -161470,9 +161667,10 @@ pub fn NSMenu::tear_off_menu_representation(
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/attachedmenu
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSMenu::attached_menu(self : NSMenu) -> NSMenu? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -161486,9 +161684,10 @@ pub fn NSMenu::attached_menu(self : NSMenu) -> NSMenu? {
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/isattached
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSMenu::is_attached(self : NSMenu) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -161497,9 +161696,10 @@ pub fn NSMenu::is_attached(self : NSMenu) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/sizetofit
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSMenu::size_to_fit(self : NSMenu) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -161515,9 +161715,10 @@ extern "C" fn nsmenu_locationForSubmenu__pack(
 ) -> Double = "objc2_NSMenu_locationForSubmenu__pack"
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/locationforsubmenu:
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSMenu::location_for_submenu(
   self : NSMenu,
   submenu : NSMenu,
@@ -161530,9 +161731,10 @@ pub fn NSMenu::location_for_submenu(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/menuchangedmessagesenabled
+#deprecated("Apple SDK: macOS 10.11.")
 pub fn NSMenu::menu_changed_messages_enabled(self : NSMenu) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -161541,9 +161743,10 @@ pub fn NSMenu::menu_changed_messages_enabled(self : NSMenu) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/menuchangedmessagesenabled
+#deprecated("Apple SDK: macOS 10.11.")
 pub fn NSMenu::set_menu_changed_messages_enabled(
   self : NSMenu,
   value : Bool,
@@ -161556,9 +161759,10 @@ pub fn NSMenu::set_menu_changed_messages_enabled(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/helprequested(with:)
+#deprecated("Apple SDK: macOS 10.11.")
 pub fn NSMenu::help_requested(self : NSMenu, event_ptr : NSEvent) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -161568,9 +161772,10 @@ pub fn NSMenu::help_requested(self : NSMenu, event_ptr : NSEvent) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmenu/istornoff
+#deprecated("Apple SDK: macOS 10.11.")
 pub fn NSMenu::is_torn_off(self : NSMenu) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -163398,9 +163603,10 @@ pub fn NSPrinter::device_description(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/statusfortable:
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @Foundation.ToNSString] NSPrinter::status_for_table(
   self : NSPrinter,
   table_name : S,
@@ -163417,9 +163623,10 @@ pub fn[S : @Foundation.ToNSString] NSPrinter::status_for_table(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/iskey:intable:
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @Foundation.ToNSString] NSPrinter::is_key(
   self : NSPrinter,
   key : @Foundation.NSString?,
@@ -163441,9 +163648,10 @@ pub fn[S : @Foundation.ToNSString] NSPrinter::is_key(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/booleanforkey:intable:
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @Foundation.ToNSString] NSPrinter::boolean_for_key(
   self : NSPrinter,
   key : @Foundation.NSString?,
@@ -163473,9 +163681,10 @@ extern "C" fn nsprinter_floatForKey_inTable_(
 ) -> Double = "objc2_NSPrinter_floatForKey_inTable_"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/floatforkey:intable:
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @Foundation.ToNSString] NSPrinter::float_for_key(
   self : NSPrinter,
   key : @Foundation.NSString?,
@@ -163504,9 +163713,10 @@ extern "C" fn nsprinter_intForKey_inTable_(
 ) -> Int32 = "objc2_NSPrinter_intForKey_inTable_"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/intforkey:intable:
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @Foundation.ToNSString] NSPrinter::int_for_key(
   self : NSPrinter,
   key : @Foundation.NSString?,
@@ -163535,9 +163745,10 @@ extern "C" fn nsprinter_rectForKey_inTable__pack(
 ) -> Double = "objc2_NSPrinter_rectForKey_inTable__pack"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/rectforkey:intable:
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @Foundation.ToNSString] NSPrinter::rect_for_key(
   self : NSPrinter,
   key : @Foundation.NSString?,
@@ -163574,9 +163785,10 @@ extern "C" fn nsprinter_sizeForKey_inTable__pack(
 ) -> Double = "objc2_NSPrinter_sizeForKey_inTable__pack"
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/sizeforkey:intable:
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @Foundation.ToNSString] NSPrinter::size_for_key(
   self : NSPrinter,
   key : @Foundation.NSString?,
@@ -163600,9 +163812,10 @@ pub fn[S : @Foundation.ToNSString] NSPrinter::size_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/stringforkey:intable:
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @Foundation.ToNSString] NSPrinter::string_for_key(
   self : NSPrinter,
   key : @Foundation.NSString?,
@@ -163631,9 +163844,10 @@ pub fn[S : @Foundation.ToNSString] NSPrinter::string_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/stringlistforkey:intable:
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn[S : @Foundation.ToNSString] NSPrinter::string_list_for_key(
   self : NSPrinter,
   key : @Foundation.NSString?,
@@ -163667,9 +163881,10 @@ extern "C" fn nsprinter_imageRectForPaper__pack(
 ) -> Double = "objc2_NSPrinter_imageRectForPaper__pack"
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/imagerectforpaper:
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSPrinter::image_rect_for_paper(
   self : NSPrinter,
   paper_name? : @Foundation.NSString,
@@ -163694,9 +163909,10 @@ pub fn NSPrinter::image_rect_for_paper(
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/acceptsbinary
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSPrinter::accepts_binary(self : NSPrinter) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -163705,9 +163921,10 @@ pub fn NSPrinter::accepts_binary(self : NSPrinter) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/iscolor
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSPrinter::is_color(self : NSPrinter) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -163716,9 +163933,10 @@ pub fn NSPrinter::is_color(self : NSPrinter) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/isfontavailable:
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSPrinter::is_font_available(
   self : NSPrinter,
   face_name? : @Foundation.NSString,
@@ -163736,9 +163954,10 @@ pub fn NSPrinter::is_font_available(
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/isoutputstackinreverseorder
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSPrinter::is_output_stack_in_reverse_order(self : NSPrinter) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -163755,9 +163974,10 @@ extern "C" fn nsprinter_printerWithName_domain_includeUnavailable_(
 ) -> NullableObject = "objc2_NSPrinter_printerWithName_domain_includeUnavailable_"
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/printerwithname:domain:includeunavailable:
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn[S : @Foundation.ToNSString] NSPrinter::printer_with_name_domain(
   name : S,
   domain : @Foundation.NSString?,
@@ -163780,9 +164000,10 @@ pub fn[S : @Foundation.ToNSString] NSPrinter::printer_with_name_domain(
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/domain
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSPrinter::domain(self : NSPrinter) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -163793,9 +164014,10 @@ pub fn NSPrinter::domain(self : NSPrinter) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/host
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSPrinter::host(self : NSPrinter) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -163806,9 +164028,10 @@ pub fn NSPrinter::host(self : NSPrinter) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprinter/note
+#deprecated("Apple SDK: macOS 10.2.")
 pub fn NSPrinter::note(self : NSPrinter) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -164735,9 +164958,10 @@ pub fn NSPrintInfo::take_settings_from_pdf_info(
 }
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2. NSPrintInfo's implementation has no effect.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintinfo/setdefaultprinter:
+#deprecated("Apple SDK: macOS 10.2. NSPrintInfo's implementation has no effect.")
 pub fn NSPrintInfo::set_default_printer(printer : NSPrinter?) -> Unit {
   @Objc2Runtime.msg_send_void_id_class(
     @Objc2Runtime.class_get(b"NSPrintInfo"),
@@ -164756,9 +164980,10 @@ pub fn NSPrintInfo::set_default_printer(printer : NSPrinter?) -> Unit {
 extern "C" fn nsprintinfo_sizeForPaperName__pack(name : Object) -> Double = "objc2_NSPrintInfo_sizeForPaperName__pack"
 
 ///|
-/// Deprecated: macOS 10.2 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.2. Use -[NSPrinter pageSizeForPaper:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintinfo/sizeforpapername:
+#deprecated("Apple SDK: macOS 10.2. Use -[NSPrinter pageSizeForPaper:] instead.")
 pub fn NSPrintInfo::size_for_paper_name(
   name : @Foundation.NSString?,
 ) -> @CoreFoundation.CGSize {
@@ -168511,9 +168736,10 @@ pub fn NSDocument::should_run_save_panel_with_accessory_view(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -saveToURL:ofType:forSaveOperation:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/savetourl:oftype:forsaveoperation:error:
+#deprecated("Apple SDK: macOS 10.6. Use -saveToURL:ofType:forSaveOperation:completionHandler: instead.")
 pub fn[S : @Foundation.ToNSString] NSDocument::save_to_url(
   self : NSDocument,
   url : @Foundation.NSURL,
@@ -168536,9 +168762,10 @@ pub fn[S : @Foundation.ToNSString] NSDocument::save_to_url(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/datarepresentationoftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocument::data_representation_of_type(
   self : NSDocument,
   type_ : S,
@@ -168557,9 +168784,10 @@ pub fn[S : @Foundation.ToNSString] NSDocument::data_representation_of_type(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/fileattributestowritetofile:oftype:saveoperation:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::file_attributes_to_write_to_file(
   self : NSDocument,
   full_document_path : S,
@@ -168587,9 +168815,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::file
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/filename
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSDocument::file_name(self : NSDocument) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -168599,9 +168828,10 @@ pub fn NSDocument::file_name(self : NSDocument) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/filewrapperrepresentationoftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocument::file_wrapper_representation_of_type(
   self : NSDocument,
   type_ : S,
@@ -168620,9 +168850,10 @@ pub fn[S : @Foundation.ToNSString] NSDocument::file_wrapper_representation_of_ty
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/initwithcontentsoffile:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::init_with_contents_of_file(
   self : NSDocument,
   absolute_path : S,
@@ -168645,9 +168876,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::init
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/initwithcontentsofurl:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocument::init_with_contents_of_url_of_type(
   self : NSDocument,
   url : @Foundation.NSURL,
@@ -168668,9 +168900,10 @@ pub fn[S : @Foundation.ToNSString] NSDocument::init_with_contents_of_url_of_type
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/loaddatarepresentation:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocument::load_data_representation(
   self : NSDocument,
   data : @Foundation.NSData,
@@ -168687,9 +168920,10 @@ pub fn[S : @Foundation.ToNSString] NSDocument::load_data_representation(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/loadfilewrapperrepresentation:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocument::load_file_wrapper_representation(
   self : NSDocument,
   wrapper : @Foundation.NSFileWrapper,
@@ -168706,9 +168940,10 @@ pub fn[S : @Foundation.ToNSString] NSDocument::load_file_wrapper_representation(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/printshowingprintpanel:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSDocument::print_showing_print_panel(
   self : NSDocument,
   flag : Bool,
@@ -168721,9 +168956,10 @@ pub fn NSDocument::print_showing_print_panel(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/readfromfile:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::read_from_file(
   self : NSDocument,
   file_name : S,
@@ -168741,9 +168977,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::read
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/readfromurl:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocument::read_from_url_of_type(
   self : NSDocument,
   url : @Foundation.NSURL,
@@ -168759,9 +168996,10 @@ pub fn[S : @Foundation.ToNSString] NSDocument::read_from_url_of_type(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/reverttosavedfromfile:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::revert_to_saved_from_file(
   self : NSDocument,
   file_name : S,
@@ -168779,9 +169017,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::reve
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/reverttosavedfromurl:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocument::revert_to_saved_from_url(
   self : NSDocument,
   url : @Foundation.NSURL,
@@ -168798,9 +169037,10 @@ pub fn[S : @Foundation.ToNSString] NSDocument::revert_to_saved_from_url(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/runmodalpagelayoutwithprintinfo:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSDocument::run_modal_page_layout_with_print_info(
   self : NSDocument,
   print_info : NSPrintInfo,
@@ -168824,9 +169064,10 @@ extern "C" fn nsdocument_saveToFile_saveOperation_delegate_didSaveSelector_conte
 ) -> Unit = "objc2_NSDocument_saveToFile_saveOperation_delegate_didSaveSelector_contextInfo_"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/savetofile:saveoperation:delegate:didsaveselector:contextinfo:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocument::save_to_file(
   self : NSDocument,
   file_name : S,
@@ -168852,9 +169093,10 @@ pub fn[S : @Foundation.ToNSString] NSDocument::save_to_file(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/setfilename:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSDocument::set_file_name(
   self : NSDocument,
   file_name : @Foundation.NSString?,
@@ -168872,9 +169114,10 @@ pub fn NSDocument::set_file_name(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/writetofile:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::write_to_file(
   self : NSDocument,
   file_name : S,
@@ -168902,9 +169145,10 @@ extern "C" fn nsdocument_writeToFile_ofType_originalFile_saveOperation_(
 ) -> Bool = "objc2_NSDocument_writeToFile_ofType_originalFile_saveOperation_"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/writetofile:oftype:originalfile:saveoperation:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::write_to_file_of_type_original_file(
   self : NSDocument,
   full_document_path : S,
@@ -168930,9 +169174,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::writ
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/writetourl:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocument::write_to_url_of_type(
   self : NSDocument,
   url : @Foundation.NSURL,
@@ -168948,9 +169193,10 @@ pub fn[S : @Foundation.ToNSString] NSDocument::write_to_url_of_type(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocument/writewithbackuptofile:oftype:saveoperation:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::write_with_backup_to_file(
   self : NSDocument,
   full_document_path : S,
@@ -169825,6 +170071,7 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocument::new_
 
 ///|
 /// `NSDocument::alloc()` then `NSDocument::init_with_contents_of_url_of_type`.
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocument::new_with_contents_of_url_of_type(
   url : @Foundation.NSURL,
   type_name : S,
@@ -171393,9 +171640,10 @@ pub fn NSApplication::enabled_remote_notification_types(
 ///|
 /// `-runModalForWindow:relativeToWindow:` was deprecated in Mac OS X 10.0. Please use `-[NSWindow beginSheet:completionHandler:]` instead.
 ///
-/// Deprecated: macOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.0. Use -[NSWindow beginSheet:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsapplication/runmodalforwindow:relativetowindow:
+#deprecated("Apple SDK: macOS 10.0. Use -[NSWindow beginSheet:completionHandler:] instead.")
 pub fn NSApplication::run_modal_for_window_relative_to_window(
   self : NSApplication,
   window : NSWindow,
@@ -171420,9 +171668,10 @@ extern "C" fn nsapplication_beginModalSessionForWindow_relativeToWindow_(
 ///|
 /// `-beginModalSessionForWindow:relativeToWindow:` was deprecated in Mac OS X 10.0. Please use `-[NSWindow beginSheet:completionHandler:]` instead.
 ///
-/// Deprecated: macOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.0. Use -[NSWindow beginSheet:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsapplication/beginmodalsessionforwindow:relativetowindow:
+#deprecated("Apple SDK: macOS 10.0. Use -[NSWindow beginSheet:completionHandler:] instead.")
 pub fn NSApplication::begin_modal_session_for_window_relative_to_window(
   self : NSApplication,
   window : NSWindow,
@@ -171439,9 +171688,10 @@ pub fn NSApplication::begin_modal_session_for_window_relative_to_window(
 /// `-application:printFiles:` was deprecated in Mac OS X 10.4.
 /// Implement `-application:printFiles:withSettings:showPrintPanels:` in your application delegate instead.
 ///
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsapplication/application:printfiles:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSApplication::application(
   self : NSApplication,
   sender : NSApplication,
@@ -171460,9 +171710,10 @@ pub fn NSApplication::application(
 ///|
 /// `NSWindow`'s `-beginSheet:completionHandler:` and `-endSheet:returnCode:` should be used instead.  `NSApplication`'s `-beginSheet:modalForWindow:modalDelegate:didEndSelector:contextInfo:` will continue to work as it previously did, leaking contextInfo and failing when there is already an existing sheet.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[NSWindow beginSheet:completionHandler:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsapplication/beginsheet(_:modalfor:modaldelegate:didend:contextinfo:)
+#deprecated("Apple SDK: macOS 10.10. Use -[NSWindow beginSheet:completionHandler:] instead.")
 pub fn NSApplication::begin_sheet(
   self : NSApplication,
   sheet : NSWindow,
@@ -171491,9 +171742,10 @@ pub fn NSApplication::begin_sheet(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[NSWindow endSheet:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsapplication/endsheet(_:)
+#deprecated("Apple SDK: macOS 10.10. Use -[NSWindow endSheet:] instead.")
 pub fn NSApplication::end_sheet(self : NSApplication, sheet : NSWindow) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -171503,9 +171755,10 @@ pub fn NSApplication::end_sheet(self : NSApplication, sheet : NSWindow) -> Unit 
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -[NSWindow endSheet:returnCode:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsapplication/endsheet(_:returncode:)
+#deprecated("Apple SDK: macOS 10.10. Use -[NSWindow endSheet:returnCode:] instead.")
 pub fn NSApplication::end_sheet_return_code(
   self : NSApplication,
   sheet : NSWindow,
@@ -171528,9 +171781,10 @@ extern "C" fn nsapplication_makeWindowsPerform_inOrder_(
 ) -> NullableObject = "objc2_NSApplication_makeWindowsPerform_inOrder_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -enumerateWindowsWithOptions:usingBlock: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsapplication/makewindowsperform(_:inorder:)
+#deprecated("Apple SDK: macOS 10.14. Use -enumerateWindowsWithOptions:usingBlock: instead.")
 pub fn NSApplication::make_windows_perform(
   self : NSApplication,
   selector : Sel,
@@ -171548,9 +171802,10 @@ pub fn NSApplication::make_windows_perform(
 ///|
 /// This method is deprecated as of macOS 10.12. Beginning in OS X 10.11 it would always return nil. Prior to this it would return an undefined graphics context that was not generally suitable for drawing.
 ///
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12. This method always returns nil. If you need access to the current drawing context, use [NSGraphicsContext currentContext] inside of a draw operation.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsapplication/context
+#deprecated("Apple SDK: macOS 10.12. This method always returns nil. If you need access to the current drawing context, use [NSGraphicsContext currentContext] inside of a draw operation.")
 pub fn NSApplication::context(self : NSApplication) -> NSGraphicsContext? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -172454,9 +172709,10 @@ pub fn NSColorList::write_to_url(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -writeToURL:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolorlist/write(tofile:)
+#deprecated("Apple SDK: macOS 10.14. Use -writeToURL:error: instead.")
 pub fn NSColorList::write_to_file(
   self : NSColorList,
   path? : @Foundation.NSString,
@@ -174601,9 +174857,10 @@ pub fn NSColor::current_control_tint() -> NSControlTint {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. NSControlTint does not describe the full range of available control accent colors. Use +[NSColor controlAccentColor] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/init(for:)
+#deprecated("Apple SDK: macOS 11.0. NSControlTint does not describe the full range of available control accent colors. Use +[NSColor controlAccentColor] instead.")
 pub fn NSColor::color_for_control_tint(control_tint : NSControlTint) -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175123,9 +175380,10 @@ pub fn NSColor::cg_color(self : NSColor) -> @CoreGraphics.CGColor {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use `showsAlpha` in `NSColorPanel` and `supportsAlpha` in `NSColorWell` to control alpha behavior for individual controls.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/ignoresalpha
+#deprecated("Apple SDK: macOS 14.0. Use `showsAlpha` in `NSColorPanel` and `supportsAlpha` in `NSColorWell` to control alpha behavior for individual controls.")
 pub fn NSColor::ignores_alpha() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSColor"),
@@ -175134,9 +175392,10 @@ pub fn NSColor::ignores_alpha() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use `showsAlpha` in `NSColorPanel` and `supportsAlpha` in `NSColorWell` to control alpha behavior for individual controls.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/ignoresalpha
+#deprecated("Apple SDK: macOS 14.0. Use `showsAlpha` in `NSColorPanel` and `supportsAlpha` in `NSColorWell` to control alpha behavior for individual controls.")
 pub fn NSColor::set_ignores_alpha(value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool_class(
     @Objc2Runtime.class_get(b"NSColor"),
@@ -175148,9 +175407,10 @@ pub fn NSColor::set_ignores_alpha(value : Bool) -> Unit {
 ///|
 /// Historically used as the inner border highlight color for beveled buttons. No longer used.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/controlhighlightcolor
+#deprecated("Apple SDK: macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`.")
 pub fn NSColor::control_highlight_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175167,9 +175427,10 @@ pub fn NSColor::control_highlight_color() -> NSColor {
 ///|
 /// Historically used as the outer border highlight color for beveled buttons. No longer used.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/controllighthighlightcolor
+#deprecated("Apple SDK: macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`.")
 pub fn NSColor::control_light_highlight_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175186,9 +175447,10 @@ pub fn NSColor::control_light_highlight_color() -> NSColor {
 ///|
 /// Historically used as the inner border shadow color for beveled buttons. No longer used.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/controlshadowcolor
+#deprecated("Apple SDK: macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`.")
 pub fn NSColor::control_shadow_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175205,9 +175467,10 @@ pub fn NSColor::control_shadow_color() -> NSColor {
 ///|
 /// Historically used as the outer border shadow color for beveled buttons. No longer used.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/controldarkshadowcolor
+#deprecated("Apple SDK: macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`.")
 pub fn NSColor::control_dark_shadow_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175224,9 +175487,10 @@ pub fn NSColor::control_dark_shadow_color() -> NSColor {
 ///|
 /// Historically used as the color of scroll bars. No longer used.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use NSScroller instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/scrollbarcolor
+#deprecated("Apple SDK: macOS 11.0. Use NSScroller instead.")
 pub fn NSColor::scroll_bar_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175243,9 +175507,10 @@ pub fn NSColor::scroll_bar_color() -> NSColor {
 ///|
 /// Historically used as the color of scroll bar knobs. No longer used.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use NSScroller instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/knobcolor
+#deprecated("Apple SDK: macOS 11.0. Use NSScroller instead.")
 pub fn NSColor::knob_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175262,9 +175527,10 @@ pub fn NSColor::knob_color() -> NSColor {
 ///|
 /// Historically used as the color of scroll bar knobs being dragged. No longer used.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use NSScroller instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/selectedknobcolor
+#deprecated("Apple SDK: macOS 11.0. Use NSScroller instead.")
 pub fn NSColor::selected_knob_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175281,9 +175547,10 @@ pub fn NSColor::selected_knob_color() -> NSColor {
 ///|
 /// Historically used as the color of the window chrome, which is no longer able to be represented by a color. No longer used.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use NSVisualEffectMaterialTitlebar.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/windowframecolor
+#deprecated("Apple SDK: macOS 11.0. Use NSVisualEffectMaterialTitlebar.")
 pub fn NSColor::window_frame_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175300,9 +175567,10 @@ pub fn NSColor::window_frame_color() -> NSColor {
 ///|
 /// Historically used as the color of selected menu items, which is no longer a color but a tinted blur effect. No longer used.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use NSVisualEffectMaterialSelection.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/selectedmenuitemcolor
+#deprecated("Apple SDK: macOS 11.0. Use NSVisualEffectMaterialSelection.")
 pub fn NSColor::selected_menu_item_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175319,9 +175587,10 @@ pub fn NSColor::selected_menu_item_color() -> NSColor {
 ///|
 /// Historically used as the color of table headers, which is no longer a color but a tinted blur effect.
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Use NSVisualEffectMaterialHeaderView.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/headercolor
+#deprecated("Apple SDK: macOS 11.0. Use NSVisualEffectMaterialHeaderView.")
 pub fn NSColor::header_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175338,9 +175607,10 @@ pub fn NSColor::header_color() -> NSColor {
 ///|
 /// The background color of selected content or text that is unemphasized. Older alias for +unemphasizedSelectedContentBackgroundColor and +unemphasizedSelectedTextBackgroundColor
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/secondaryselectedcontrolcolor
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn NSColor::secondary_selected_control_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175357,9 +175627,10 @@ pub fn NSColor::secondary_selected_control_color() -> NSColor {
 ///|
 /// The background color of selected and emphasized (focused) content: table views rows, collection views, etc. Older alias for +selectedContentBackgroundColor
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/alternateselectedcontrolcolor
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn NSColor::alternate_selected_control_color() -> NSColor {
   NSColor::from_object(
     @Objc2Runtime.nonnull_result(
@@ -175376,9 +175647,10 @@ pub fn NSColor::alternate_selected_control_color() -> NSColor {
 ///|
 /// The background colors for alternating content items: such as table view rows, collection view items. Older alias for +alternatingContentBackgroundColors
 ///
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/controlalternatingrowbackgroundcolors
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn NSColor::control_alternating_row_background_colors() -> @Foundation.NSArrayOf[
   NSColor,
 ] {
@@ -175396,9 +175668,10 @@ pub fn NSColor::control_alternating_row_background_colors() -> @Foundation.NSArr
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -type and NSColorType instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/colorspacename
+#deprecated("Apple SDK: macOS 10.14. Use -type and NSColorType instead.")
 pub fn NSColor::color_space_name(self : NSColor) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -175409,9 +175682,10 @@ pub fn NSColor::color_space_name(self : NSColor) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -colorUsingType: or -colorUsingColorSpace: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/usingcolorspacename(_:device:)
+#deprecated("Apple SDK: macOS 10.14. Use -colorUsingType: or -colorUsingColorSpace: instead.")
 pub fn NSColor::color_using_color_space_name_device(
   self : NSColor,
   name? : @Foundation.NSString,
@@ -175441,9 +175715,10 @@ pub fn NSColor::color_using_color_space_name_device(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -colorUsingType: or -colorUsingColorSpace: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscolor/usingcolorspacename(_:)
+#deprecated("Apple SDK: macOS 10.14. Use -colorUsingType: or -colorUsingColorSpace: instead.")
 pub fn[S : @Foundation.ToNSString] NSColor::color_using_color_space_name(
   self : NSColor,
   name : S,
@@ -177396,9 +177671,10 @@ pub fn NSAlert::window(self : NSAlert) -> NSWindow {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -beginSheetModalForWindow:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsalert/beginsheetmodal(for:modaldelegate:didend:contextinfo:)
+#deprecated("Apple SDK: macOS 10.10. Use -beginSheetModalForWindow:completionHandler: instead.")
 pub fn NSAlert::begin_sheet_modal_for_window_modal_delegate(
   self : NSAlert,
   window : NSWindow,
@@ -179488,9 +179764,10 @@ pub fn NSBox::set_fill_color(self : NSBox, value : NSColor) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. borderType is only applicable to NSBoxOldStyle, which is deprecated. To replace a borderType of NSNoBorder, use the `transparent` property.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbox/bordertype
+#deprecated("Apple SDK: macOS 10.15. borderType is only applicable to NSBoxOldStyle, which is deprecated. To replace a borderType of NSNoBorder, use the `transparent` property.")
 pub fn NSBox::border_type(self : NSBox) -> NSBorderType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -179502,9 +179779,10 @@ pub fn NSBox::border_type(self : NSBox) -> NSBorderType {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. borderType is only applicable to NSBoxOldStyle, which is deprecated. To replace a borderType of NSNoBorder, use the `transparent` property.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbox/bordertype
+#deprecated("Apple SDK: macOS 10.15. borderType is only applicable to NSBoxOldStyle, which is deprecated. To replace a borderType of NSNoBorder, use the `transparent` property.")
 pub fn NSBox::set_border_type(self : NSBox, value : NSBorderType) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -179514,9 +179792,10 @@ pub fn NSBox::set_border_type(self : NSBox, value : NSBorderType) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbox/settitlewithmnemonic:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Foundation.ToNSString] NSBox::set_title_with_mnemonic(
   self : NSBox,
   string_with_ampersand : S,
@@ -181013,9 +181292,10 @@ extern "C" fn nscontrol_setFloatingPointFormat_left_right_(
 ) -> Unit = "objc2_NSControl_setFloatingPointFormat_left_right_"
 
 ///|
-/// Deprecated: macOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscontrol/setfloatingpointformat:left:right:
+#deprecated("Apple SDK: macOS 10.0.")
 pub fn NSControl::set_floating_point_format(
   self : NSControl,
   auto_range : Bool,
@@ -181104,9 +181384,10 @@ pub fn NSControl::selected_tag(self : NSControl) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Set the needsDisplay property to YES instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscontrol/setneedsdisplay()
+#deprecated("Apple SDK: macOS 10.14. Set the needsDisplay property to YES instead.")
 pub fn NSControl::set_needs_display(self : NSControl) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -181115,9 +181396,10 @@ pub fn NSControl::set_needs_display(self : NSControl) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Override -layout instead. This method should never be called.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscontrol/calcsize()
+#deprecated("Apple SDK: macOS 10.14. Override -layout instead. This method should never be called.")
 pub fn NSControl::calc_size(self : NSControl) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -183948,9 +184230,10 @@ pub fn NSButtonCell::draw_title(
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12. The gradientType property is unused, and setting it has no effect.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbuttoncell/gradienttype
+#deprecated("Apple SDK: macOS 10.12. The gradientType property is unused, and setting it has no effect.")
 pub fn NSButtonCell::gradient_type(self : NSButtonCell) -> NSGradientType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -183962,9 +184245,10 @@ pub fn NSButtonCell::gradient_type(self : NSButtonCell) -> NSGradientType {
 }
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12. The gradientType property is unused, and setting it has no effect.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbuttoncell/gradienttype
+#deprecated("Apple SDK: macOS 10.12. The gradientType property is unused, and setting it has no effect.")
 pub fn NSButtonCell::set_gradient_type(
   self : NSButtonCell,
   value : NSGradientType,
@@ -183977,9 +184261,10 @@ pub fn NSButtonCell::set_gradient_type(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Mnemonics are not used on macOS. Set the title property directly instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbuttoncell/settitlewithmnemonic:
+#deprecated("Apple SDK: macOS 10.8. Mnemonics are not used on macOS. Set the title property directly instead.")
 pub fn[S : @Foundation.ToNSString] NSButtonCell::set_title_with_mnemonic(
   self : NSButtonCell,
   string_with_ampersand : S,
@@ -183993,9 +184278,10 @@ pub fn[S : @Foundation.ToNSString] NSButtonCell::set_title_with_mnemonic(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Mnemonics are not used on macOS. Set the alternateTitle property directly instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbuttoncell/setalternatetitlewithmnemonic:
+#deprecated("Apple SDK: macOS 10.8. Mnemonics are not used on macOS. Set the alternateTitle property directly instead.")
 pub fn[S : @Foundation.ToNSString] NSButtonCell::set_alternate_title_with_mnemonic(
   self : NSButtonCell,
   string_with_ampersand : S,
@@ -184009,9 +184295,10 @@ pub fn[S : @Foundation.ToNSString] NSButtonCell::set_alternate_title_with_mnemon
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Mnemonics are not used on macOS. Calling this method has no effect.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbuttoncell/setalternatemnemoniclocation:
+#deprecated("Apple SDK: macOS 10.8. Mnemonics are not used on macOS. Calling this method has no effect.")
 pub fn NSButtonCell::set_alternate_mnemonic_location(
   self : NSButtonCell,
   location : UInt64,
@@ -184024,9 +184311,10 @@ pub fn NSButtonCell::set_alternate_mnemonic_location(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Mnemonics are not used on macOS. This property always returns NSNotFound.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbuttoncell/alternatemnemoniclocation
+#deprecated("Apple SDK: macOS 10.8. Mnemonics are not used on macOS. This property always returns NSNotFound.")
 pub fn NSButtonCell::alternate_mnemonic_location(self : NSButtonCell) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -184035,9 +184323,10 @@ pub fn NSButtonCell::alternate_mnemonic_location(self : NSButtonCell) -> UInt64 
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Mnemonics are not used on macOS. This property always returns an empty string.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbuttoncell/alternatemnemonic
+#deprecated("Apple SDK: macOS 10.8. Mnemonics are not used on macOS. This property always returns an empty string.")
 pub fn NSButtonCell::alternate_mnemonic(self : NSButtonCell) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -184047,9 +184336,10 @@ pub fn NSButtonCell::alternate_mnemonic(self : NSButtonCell) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. The keyEquivalentFont property is no longer used. It always returns the NSButtonCell's font, and setting it has no effect.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbuttoncell/keyequivalentfont
+#deprecated("Apple SDK: macOS 10.15. The keyEquivalentFont property is no longer used. It always returns the NSButtonCell's font, and setting it has no effect.")
 pub fn NSButtonCell::key_equivalent_font(self : NSButtonCell) -> NSFont? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -184063,9 +184353,10 @@ pub fn NSButtonCell::key_equivalent_font(self : NSButtonCell) -> NSFont? {
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. The keyEquivalentFont property is no longer used. It always returns the NSButtonCell's font, and setting it has no effect.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbuttoncell/keyequivalentfont
+#deprecated("Apple SDK: macOS 10.15. The keyEquivalentFont property is no longer used. It always returns the NSButtonCell's font, and setting it has no effect.")
 pub fn NSButtonCell::set_key_equivalent_font(
   self : NSButtonCell,
   value : NSFont?,
@@ -184083,9 +184374,10 @@ pub fn NSButtonCell::set_key_equivalent_font(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. The keyEquivalentFont property is no longer used. Setting it has no effect.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbuttoncell/setkeyequivalentfont(_:size:)
+#deprecated("Apple SDK: macOS 10.15. The keyEquivalentFont property is no longer used. Setting it has no effect.")
 pub fn[S : @Foundation.ToNSString] NSButtonCell::set_key_equivalent_font_size(
   self : NSButtonCell,
   font_name : S,
@@ -186208,9 +186500,10 @@ pub fn NSButton::set_border_shape(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Mnemonics are not used on macOS. Set the title property directly instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbutton/settitlewithmnemonic:
+#deprecated("Apple SDK: macOS 10.8. Mnemonics are not used on macOS. Set the title property directly instead.")
 pub fn[S : @Foundation.ToNSString] NSButton::set_title_with_mnemonic(
   self : NSButton,
   string_with_ampersand : S,
@@ -189978,9 +190271,10 @@ extern "C" fn nsclipview_constrainScrollPoint__pack(
 ) -> Double = "objc2_NSClipView_constrainScrollPoint__pack"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use -constrainBoundsRect: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsclipview/constrainscroll(_:)
+#deprecated("Apple SDK: macOS 10.10. Use -constrainBoundsRect: instead.")
 pub fn NSClipView::constrain_scroll_point(
   self : NSClipView,
   new_origin : @CoreFoundation.CGPoint,
@@ -189994,9 +190288,10 @@ pub fn NSClipView::constrain_scroll_point(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Setting this property has no effect.  NSClipView will always minimize the area of the document view that is invalidated.  To force invalidation of the document view, use -[NSView setNeedsDisplayInRect:].
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsclipview/copiesonscroll
+#deprecated("Apple SDK: macOS 11.0. Setting this property has no effect.  NSClipView will always minimize the area of the document view that is invalidated.  To force invalidation of the document view, use -[NSView setNeedsDisplayInRect:].")
 pub fn NSClipView::copies_on_scroll(self : NSClipView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -190005,9 +190300,10 @@ pub fn NSClipView::copies_on_scroll(self : NSClipView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. Setting this property has no effect.  NSClipView will always minimize the area of the document view that is invalidated.  To force invalidation of the document view, use -[NSView setNeedsDisplayInRect:].
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsclipview/copiesonscroll
+#deprecated("Apple SDK: macOS 11.0. Setting this property has no effect.  NSClipView will always minimize the area of the document view that is invalidated.  To force invalidation of the document view, use -[NSView setNeedsDisplayInRect:].")
 pub fn NSClipView::set_copies_on_scroll(
   self : NSClipView,
   value : Bool,
@@ -196293,9 +196589,10 @@ pub fn NSCollectionView::dragging_image_for_items_at_indexes_with_event_offset(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -[NSCollectionViewDataSource collectionView:itemForRepresentedObjectAtIndexPath:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionview/newitem(forrepresentedobject:)
+#deprecated("Apple SDK: macOS 10.14. Use -[NSCollectionViewDataSource collectionView:itemForRepresentedObjectAtIndexPath:] instead.")
 pub fn NSCollectionView::new_item_for_represented_object(
   self : NSCollectionView,
   object : @Foundation.NSObject,
@@ -196314,9 +196611,10 @@ pub fn NSCollectionView::new_item_for_represented_object(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -registerNib:forItemWithIdentifier: or -registerClass:forItemWithIdentifier: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionview/itemprototype
+#deprecated("Apple SDK: macOS 10.14. Use -registerNib:forItemWithIdentifier: or -registerClass:forItemWithIdentifier: instead.")
 pub fn NSCollectionView::item_prototype(
   self : NSCollectionView,
 ) -> NSCollectionViewItem? {
@@ -196332,9 +196630,10 @@ pub fn NSCollectionView::item_prototype(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -registerNib:forItemWithIdentifier: or -registerClass:forItemWithIdentifier: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionview/itemprototype
+#deprecated("Apple SDK: macOS 10.14. Use -registerNib:forItemWithIdentifier: or -registerClass:forItemWithIdentifier: instead.")
 pub fn NSCollectionView::set_item_prototype(
   self : NSCollectionView,
   value : NSCollectionViewItem?,
@@ -196352,9 +196651,10 @@ pub fn NSCollectionView::set_item_prototype(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumNumberOfRows instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionview/maxnumberofrows
+#deprecated("Apple SDK: macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumNumberOfRows instead.")
 pub fn NSCollectionView::max_number_of_rows(self : NSCollectionView) -> UInt64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -196363,9 +196663,10 @@ pub fn NSCollectionView::max_number_of_rows(self : NSCollectionView) -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumNumberOfRows instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionview/maxnumberofrows
+#deprecated("Apple SDK: macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumNumberOfRows instead.")
 pub fn NSCollectionView::set_max_number_of_rows(
   self : NSCollectionView,
   value : UInt64,
@@ -196378,9 +196679,10 @@ pub fn NSCollectionView::set_max_number_of_rows(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumNumberOfColumns instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionview/maxnumberofcolumns
+#deprecated("Apple SDK: macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumNumberOfColumns instead.")
 pub fn NSCollectionView::max_number_of_columns(
   self : NSCollectionView,
 ) -> UInt64 {
@@ -196391,9 +196693,10 @@ pub fn NSCollectionView::max_number_of_columns(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumNumberOfColumns instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionview/maxnumberofcolumns
+#deprecated("Apple SDK: macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumNumberOfColumns instead.")
 pub fn NSCollectionView::set_max_number_of_columns(
   self : NSCollectionView,
   value : UInt64,
@@ -196406,9 +196709,10 @@ pub fn NSCollectionView::set_max_number_of_columns(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its minimumItemSize instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionview/minitemsize
+#deprecated("Apple SDK: macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its minimumItemSize instead.")
 pub fn NSCollectionView::min_item_size(
   self : NSCollectionView,
 ) -> @CoreFoundation.CGSize {
@@ -196420,9 +196724,10 @@ pub fn NSCollectionView::min_item_size(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its minimumItemSize instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionview/minitemsize
+#deprecated("Apple SDK: macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its minimumItemSize instead.")
 pub fn NSCollectionView::set_min_item_size(
   self : NSCollectionView,
   value : @CoreFoundation.CGSize,
@@ -196436,9 +196741,10 @@ pub fn NSCollectionView::set_min_item_size(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumItemSize instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionview/maxitemsize
+#deprecated("Apple SDK: macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumItemSize instead.")
 pub fn NSCollectionView::max_item_size(
   self : NSCollectionView,
 ) -> @CoreFoundation.CGSize {
@@ -196450,9 +196756,10 @@ pub fn NSCollectionView::max_item_size(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumItemSize instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscollectionview/maxitemsize
+#deprecated("Apple SDK: macOS 10.14. Use NSCollectionViewGridLayout as the receiver's collectionViewLayout, setting its maximumItemSize instead.")
 pub fn NSCollectionView::set_max_item_size(
   self : NSCollectionView,
   value : @CoreFoundation.CGSize,
@@ -214492,9 +214799,10 @@ pub fn NSFontManager::set_action(self : NSFontManager, value : Sel) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. NSFontManager doesn't have any delegate method. This property should not be used.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsfontmanager/delegate
+#deprecated("Apple SDK: macOS 10.11. NSFontManager doesn't have any delegate method. This property should not be used.")
 pub fn NSFontManager::delegate(self : NSFontManager) -> @Foundation.NSObject? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -214508,9 +214816,10 @@ pub fn NSFontManager::delegate(self : NSFontManager) -> @Foundation.NSObject? {
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. NSFontManager doesn't have any delegate method. This property should not be used.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsfontmanager/delegate
+#deprecated("Apple SDK: macOS 10.11. NSFontManager doesn't have any delegate method. This property should not be used.")
 pub fn NSFontManager::set_delegate(
   self : NSFontManager,
   value : @Foundation.NSObject?,
@@ -214605,9 +214914,10 @@ pub fn NSFontManager::convert_attributes(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use -[NSFontDescriptor matchingFontDescriptorsWithMandatoryKeys:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsfontmanager/availablefontnames(matching:)
+#deprecated("Apple SDK: macOS 10.11. Use -[NSFontDescriptor matchingFontDescriptorsWithMandatoryKeys:] instead.")
 pub fn NSFontManager::available_font_names_matching_font_descriptor(
   self : NSFontManager,
   descriptor : NSFontDescriptor,
@@ -214625,9 +214935,10 @@ pub fn NSFontManager::available_font_names_matching_font_descriptor(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use +[NSFontCollection allFontCollectionNames] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsfontmanager/collectionnames
+#deprecated("Apple SDK: macOS 10.11. Use +[NSFontCollection allFontCollectionNames] instead.")
 pub fn NSFontManager::collection_names(
   self : NSFontManager,
 ) -> @Foundation.NSArray {
@@ -214644,9 +214955,10 @@ pub fn NSFontManager::collection_names(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use -[NSFontCollection matchingDescriptors] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsfontmanager/fontdescriptors(incollection:)
+#deprecated("Apple SDK: macOS 10.11. Use -[NSFontCollection matchingDescriptors] instead.")
 pub fn[S : @Foundation.ToNSString] NSFontManager::font_descriptors_in_collection(
   self : NSFontManager,
   collection_names : S,
@@ -214665,9 +214977,10 @@ pub fn[S : @Foundation.ToNSString] NSFontManager::font_descriptors_in_collection
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use +[NSFontCollection showFontCollection:withName:visibility:name:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsfontmanager/addcollection(_:options:)
+#deprecated("Apple SDK: macOS 10.11. Use +[NSFontCollection showFontCollection:withName:visibility:name:] instead.")
 pub fn[S : @Foundation.ToNSString] NSFontManager::add_collection(
   self : NSFontManager,
   collection_name : S,
@@ -214684,9 +214997,10 @@ pub fn[S : @Foundation.ToNSString] NSFontManager::add_collection(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use +[NSFontCollection hideFontCollectionWithName:visibility:error:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsfontmanager/removecollection(_:)
+#deprecated("Apple SDK: macOS 10.11. Use +[NSFontCollection hideFontCollectionWithName:visibility:error:] instead.")
 pub fn[S : @Foundation.ToNSString] NSFontManager::remove_collection(
   self : NSFontManager,
   collection_name : S,
@@ -214700,9 +215014,10 @@ pub fn[S : @Foundation.ToNSString] NSFontManager::remove_collection(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use -[NSMutableFontCollection addQueryForDescriptors:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsfontmanager/addfontdescriptors(_:tocollection:)
+#deprecated("Apple SDK: macOS 10.11. Use -[NSMutableFontCollection addQueryForDescriptors:] instead.")
 pub fn[S : @Foundation.ToNSString] NSFontManager::add_font_descriptors(
   self : NSFontManager,
   descriptors : @Foundation.NSArray,
@@ -214719,9 +215034,10 @@ pub fn[S : @Foundation.ToNSString] NSFontManager::add_font_descriptors(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use -[NSMutableFontCollection removeQueryForDescriptors:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsfontmanager/removefontdescriptor(_:fromcollection:)
+#deprecated("Apple SDK: macOS 10.11. Use -[NSMutableFontCollection removeQueryForDescriptors:] instead.")
 pub fn[S : @Foundation.ToNSString] NSFontManager::remove_font_descriptor(
   self : NSFontManager,
   descriptor : NSFontDescriptor,
@@ -219901,9 +220217,10 @@ pub fn NSWindow::display_link_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. This method shouldn’t be used as it doesn’t work in all drawing situations; instead, a subview should be used that implements the desired drawing behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/cacheimage(in:)
+#deprecated("Apple SDK: macOS 10.13. This method shouldn’t be used as it doesn’t work in all drawing situations; instead, a subview should be used that implements the desired drawing behavior.")
 pub fn NSWindow::cache_image_in_rect(
   self : NSWindow,
   rect : @CoreFoundation.CGRect,
@@ -219919,9 +220236,10 @@ pub fn NSWindow::cache_image_in_rect(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. This method shouldn’t be used as it doesn’t work in all drawing situations; instead, a subview should be used that implements the desired drawing behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/restorecachedimage()
+#deprecated("Apple SDK: macOS 10.13. This method shouldn’t be used as it doesn’t work in all drawing situations; instead, a subview should be used that implements the desired drawing behavior.")
 pub fn NSWindow::restore_cached_image(self : NSWindow) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -219930,9 +220248,10 @@ pub fn NSWindow::restore_cached_image(self : NSWindow) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. This method shouldn’t be used as it doesn’t work in all drawing situations; instead, a subview should be used that implements the desired drawing behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/discardcachedimage()
+#deprecated("Apple SDK: macOS 10.13. This method shouldn’t be used as it doesn’t work in all drawing situations; instead, a subview should be used that implements the desired drawing behavior.")
 pub fn NSWindow::discard_cached_image(self : NSWindow) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -219941,9 +220260,10 @@ pub fn NSWindow::discard_cached_image(self : NSWindow) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. This method does not do anything and should not be called.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/menuchanged(_:)
+#deprecated("Apple SDK: macOS 10.11. This method does not do anything and should not be called.")
 pub fn NSWindow::menu_changed(menu : NSMenu) -> Unit {
   @Objc2Runtime.msg_send_void_id_class(
     @Objc2Runtime.class_get(b"NSWindow"),
@@ -219953,9 +220273,10 @@ pub fn NSWindow::menu_changed(menu : NSMenu) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. This method is unused and should not be called.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/gstate()
+#deprecated("Apple SDK: macOS 10.10. This method is unused and should not be called.")
 pub fn NSWindow::g_state(self : NSWindow) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -219972,9 +220293,10 @@ extern "C" fn nswindow_convertBaseToScreen__pack(
 ) -> Double = "objc2_NSWindow_convertBaseToScreen__pack"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -convertRectToScreen: or -convertPointToScreen: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/convertbasetoscreen:
+#deprecated("Apple SDK: macOS 10.7. Use -convertRectToScreen: or -convertPointToScreen: instead.")
 pub fn NSWindow::convert_base_to_screen(
   self : NSWindow,
   point : @CoreFoundation.CGPoint,
@@ -219996,9 +220318,10 @@ extern "C" fn nswindow_convertScreenToBase__pack(
 ) -> Double = "objc2_NSWindow_convertScreenToBase__pack"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -convertRectFromScreen or -convertPointFromScreen: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/convertscreentobase:
+#deprecated("Apple SDK: macOS 10.7. Use -convertRectFromScreen or -convertPointFromScreen: instead.")
 pub fn NSWindow::convert_screen_to_base(
   self : NSWindow,
   point : @CoreFoundation.CGPoint,
@@ -220012,9 +220335,10 @@ pub fn NSWindow::convert_screen_to_base(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -convertRectToBacking: and -backingScaleFactor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/userspacescalefactor
+#deprecated("Apple SDK: macOS 10.7. Use -convertRectToBacking: and -backingScaleFactor instead.")
 pub fn NSWindow::user_space_scale_factor(self : NSWindow) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -220023,9 +220347,10 @@ pub fn NSWindow::user_space_scale_factor(self : NSWindow) -> Double {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. This method does not do anything and should not be called.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/useoptimizeddrawing(_:)
+#deprecated("Apple SDK: macOS 10.10. This method does not do anything and should not be called.")
 pub fn NSWindow::use_optimized_drawing(self : NSWindow, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -220035,9 +220360,10 @@ pub fn NSWindow::use_optimized_drawing(self : NSWindow, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. This method does not do anything and should not be called.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/canstorecolor()
+#deprecated("Apple SDK: macOS 10.10. This method does not do anything and should not be called.")
 pub fn NSWindow::can_store_color(self : NSWindow) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -220046,9 +220372,10 @@ pub fn NSWindow::can_store_color(self : NSWindow) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use +[NSAnimationContext runAnimationGroup:completionHandler:] to perform atomic updates across runloop invocations.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/disableflushing()
+#deprecated("Apple SDK: macOS 10.14. Use +[NSAnimationContext runAnimationGroup:completionHandler:] to perform atomic updates across runloop invocations.")
 pub fn NSWindow::disable_flush_window(self : NSWindow) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -220057,9 +220384,10 @@ pub fn NSWindow::disable_flush_window(self : NSWindow) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use +[NSAnimationContext runAnimationGroup:completionHandler:] to perform atomic updates across runloop invocations.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/enableflushing()
+#deprecated("Apple SDK: macOS 10.14. Use +[NSAnimationContext runAnimationGroup:completionHandler:] to perform atomic updates across runloop invocations.")
 pub fn NSWindow::enable_flush_window(self : NSWindow) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -220068,9 +220396,10 @@ pub fn NSWindow::enable_flush_window(self : NSWindow) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use +[NSAnimationContext runAnimationGroup:completionHandler:] to perform atomic updates across runloop invocations.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/isflushwindowdisabled
+#deprecated("Apple SDK: macOS 10.14. Use +[NSAnimationContext runAnimationGroup:completionHandler:] to perform atomic updates across runloop invocations.")
 pub fn NSWindow::is_flush_window_disabled(self : NSWindow) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -220079,9 +220408,10 @@ pub fn NSWindow::is_flush_window_disabled(self : NSWindow) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Allow AppKit's automatic deferred display mechanism to take care of flushing any graphics contexts as needed.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/flush()
+#deprecated("Apple SDK: macOS 10.14. Allow AppKit's automatic deferred display mechanism to take care of flushing any graphics contexts as needed.")
 pub fn NSWindow::flush_window(self : NSWindow) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -220090,9 +220420,10 @@ pub fn NSWindow::flush_window(self : NSWindow) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Allow AppKit's automatic deferred display mechanism to take care of flushing any graphics contexts as needed.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/flushifneeded()
+#deprecated("Apple SDK: macOS 10.14. Allow AppKit's automatic deferred display mechanism to take care of flushing any graphics contexts as needed.")
 pub fn NSWindow::flush_window_if_needed(self : NSWindow) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -220101,9 +220432,10 @@ pub fn NSWindow::flush_window_if_needed(self : NSWindow) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use +[NSAnimationContext runAnimationGroup:completionHandler:] to temporarily prevent AppKit's automatic deferred display mechanism from drawing.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/isautodisplay
+#deprecated("Apple SDK: macOS 10.14. Use +[NSAnimationContext runAnimationGroup:completionHandler:] to temporarily prevent AppKit's automatic deferred display mechanism from drawing.")
 pub fn NSWindow::is_autodisplay(self : NSWindow) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -220112,9 +220444,10 @@ pub fn NSWindow::is_autodisplay(self : NSWindow) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use +[NSAnimationContext runAnimationGroup:completionHandler:] to temporarily prevent AppKit's automatic deferred display mechanism from drawing.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/isautodisplay
+#deprecated("Apple SDK: macOS 10.14. Use +[NSAnimationContext runAnimationGroup:completionHandler:] to temporarily prevent AppKit's automatic deferred display mechanism from drawing.")
 pub fn NSWindow::set_autodisplay(self : NSWindow, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -220124,9 +220457,10 @@ pub fn NSWindow::set_autodisplay(self : NSWindow, value : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Add instances of NSView to display content in a window.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/graphicscontext
+#deprecated("Apple SDK: macOS 10.14. Add instances of NSView to display content in a window.")
 pub fn NSWindow::graphics_context(self : NSWindow) -> NSGraphicsContext? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -220140,9 +220474,10 @@ pub fn NSWindow::graphics_context(self : NSWindow) -> NSGraphicsContext? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. This property does not do anything and should not be used.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/isoneshot
+#deprecated("Apple SDK: macOS 10.14. This property does not do anything and should not be used.")
 pub fn NSWindow::is_one_shot(self : NSWindow) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -220151,9 +220486,10 @@ pub fn NSWindow::is_one_shot(self : NSWindow) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. This property does not do anything and should not be used.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/isoneshot
+#deprecated("Apple SDK: macOS 10.14. This property does not do anything and should not be used.")
 pub fn NSWindow::set_one_shot(self : NSWindow, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -220163,9 +220499,10 @@ pub fn NSWindow::set_one_shot(self : NSWindow, value : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. This property does not do anything and should not be used.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/preferredbackinglocation
+#deprecated("Apple SDK: macOS 10.14. This property does not do anything and should not be used.")
 pub fn NSWindow::preferred_backing_location(
   self : NSWindow,
 ) -> NSWindowBackingLocation {
@@ -220179,9 +220516,10 @@ pub fn NSWindow::preferred_backing_location(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. This property does not do anything and should not be used.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/preferredbackinglocation
+#deprecated("Apple SDK: macOS 10.14. This property does not do anything and should not be used.")
 pub fn NSWindow::set_preferred_backing_location(
   self : NSWindow,
   value : NSWindowBackingLocation,
@@ -220194,9 +220532,10 @@ pub fn NSWindow::set_preferred_backing_location(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. This property does not do anything and should not be used.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/backinglocation-swift.property
+#deprecated("Apple SDK: macOS 10.14. This property does not do anything and should not be used.")
 pub fn NSWindow::backing_location(self : NSWindow) -> NSWindowBackingLocation {
   (
     @Objc2Runtime.enum_from_i64(
@@ -220208,7 +220547,10 @@ pub fn NSWindow::backing_location(self : NSWindow) -> NSWindowBackingLocation {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0. This property does not do anything and should not be used.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/showsresizeindicator
+#deprecated("Apple SDK: macOS 15.0. This property does not do anything and should not be used.")
 pub fn NSWindow::shows_resize_indicator(self : NSWindow) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -220217,7 +220559,10 @@ pub fn NSWindow::shows_resize_indicator(self : NSWindow) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0. This property does not do anything and should not be used.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/showsresizeindicator
+#deprecated("Apple SDK: macOS 15.0. This property does not do anything and should not be used.")
 pub fn NSWindow::set_shows_resize_indicator(
   self : NSWindow,
   value : Bool,
@@ -220237,7 +220582,10 @@ extern "C" fn nswindow_initWithWindowRef_(
 ) -> NullableObject = "objc2_NSWindow_initWithWindowRef_"
 
 ///|
+/// Deprecated (SDK): macOS 15.0. This method should not be used.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/init(windowref:)
+#deprecated("Apple SDK: macOS 15.0. This method should not be used.")
 pub fn NSWindow::init_with_window_ref(
   self : NSWindow,
   window_ref : Bytes,
@@ -220246,7 +220594,10 @@ pub fn NSWindow::init_with_window_ref(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0. This method should not be used.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/windowref
+#deprecated("Apple SDK: macOS 15.0. This method should not be used.")
 pub fn NSWindow::window_ref(self : NSWindow) -> @Objc2Runtime.Ptr {
   @Objc2Runtime.msg_send_ptr(
     self.as_object(),
@@ -220255,7 +220606,10 @@ pub fn NSWindow::window_ref(self : NSWindow) -> @Objc2Runtime.Ptr {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0. This method does not do anything and should not be called.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/disablescreenupdatesuntilflush()
+#deprecated("Apple SDK: macOS 15.0. This method does not do anything and should not be called.")
 pub fn NSWindow::disable_screen_updates_until_flush(self : NSWindow) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -220335,9 +220689,10 @@ pub fn NSWindow::visualize_constraints(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindow/drawers
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSWindow::drawers(self : NSWindow) -> @Foundation.NSArrayOf[NSDrawer]? {
   let objc2_untyped : @Foundation.NSArray? = match
     @Objc2Runtime.msg_send_id_object(
@@ -221124,6 +221479,7 @@ pub fn NSWindow::new_with_content_rect(
 
 ///|
 /// `NSWindow::alloc()` then `NSWindow::init_with_window_ref`.
+#deprecated("Apple SDK: macOS 15.0. This method should not be used.")
 pub fn NSWindow::new_with_window_ref(window_ref : Bytes) -> NSWindow? {
   NSWindow::init_with_window_ref(NSWindow::alloc(), window_ref)
 }
@@ -230929,9 +231285,10 @@ pub fn NSMatrix::new_with_coder(coder : @Foundation.NSCoder) -> NSMatrix? {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/indexofselecteditem()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::index_of_selected_item(self : NSForm) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -230940,9 +231297,10 @@ pub fn NSForm::index_of_selected_item(self : NSForm) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/setentrywidth(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_entry_width(self : NSForm, width : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
     self.as_object(),
@@ -230952,9 +231310,10 @@ pub fn NSForm::set_entry_width(self : NSForm, width : Double) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/setinterlinespacing(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_interline_spacing(self : NSForm, spacing : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
     self.as_object(),
@@ -230964,9 +231323,10 @@ pub fn NSForm::set_interline_spacing(self : NSForm, spacing : Double) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/setbordered(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_bordered(self : NSForm, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -230976,9 +231336,10 @@ pub fn NSForm::set_bordered(self : NSForm, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/setbezeled(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_bezeled(self : NSForm, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -230988,9 +231349,10 @@ pub fn NSForm::set_bezeled(self : NSForm, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/settitlealignment(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_title_alignment(
   self : NSForm,
   mode : NSTextAlignment,
@@ -231003,9 +231365,10 @@ pub fn NSForm::set_title_alignment(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/settextalignment(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_text_alignment(
   self : NSForm,
   mode : NSTextAlignment,
@@ -231018,9 +231381,10 @@ pub fn NSForm::set_text_alignment(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/settitlefont(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_title_font(self : NSForm, font_obj : NSFont) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -231030,9 +231394,10 @@ pub fn NSForm::set_title_font(self : NSForm, font_obj : NSFont) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/settextfont(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_text_font(self : NSForm, font_obj : NSFont) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -231042,9 +231407,10 @@ pub fn NSForm::set_text_font(self : NSForm, font_obj : NSFont) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/cell(at:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::cell_at_index(
   self : NSForm,
   index : Int64,
@@ -231062,9 +231428,10 @@ pub fn NSForm::cell_at_index(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/drawcell(at:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::draw_cell_at_index(self : NSForm, index : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -231074,9 +231441,10 @@ pub fn NSForm::draw_cell_at_index(self : NSForm, index : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/addentry(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn[S : @Foundation.ToNSString] NSForm::add_entry(
   self : NSForm,
   title : S,
@@ -231096,9 +231464,10 @@ pub fn[S : @Foundation.ToNSString] NSForm::add_entry(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/insertentry(_:at:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn[S : @Foundation.ToNSString] NSForm::insert_entry(
   self : NSForm,
   title : S,
@@ -231120,9 +231489,10 @@ pub fn[S : @Foundation.ToNSString] NSForm::insert_entry(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/removeentry(at:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::remove_entry_at_index(self : NSForm, index : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -231132,9 +231502,10 @@ pub fn NSForm::remove_entry_at_index(self : NSForm, index : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/indexofcell(withtag:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::index_of_cell_with_tag(self : NSForm, tag : Int64) -> Int64 {
   @Objc2Runtime.msg_send_i64_i64(
     self.as_object(),
@@ -231144,9 +231515,10 @@ pub fn NSForm::index_of_cell_with_tag(self : NSForm, tag : Int64) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/selecttext(at:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::select_text_at_index(self : NSForm, index : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -231156,9 +231528,10 @@ pub fn NSForm::select_text_at_index(self : NSForm, index : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/setframesize(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_frame_size(
   self : NSForm,
   new_size : @CoreFoundation.CGSize,
@@ -231172,9 +231545,10 @@ pub fn NSForm::set_frame_size(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/settitlebasewritingdirection(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_title_base_writing_direction(
   self : NSForm,
   writing_direction : NSWritingDirection,
@@ -231187,9 +231561,10 @@ pub fn NSForm::set_title_base_writing_direction(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/settextbasewritingdirection(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_text_base_writing_direction(
   self : NSForm,
   writing_direction : NSWritingDirection,
@@ -231202,7 +231577,10 @@ pub fn NSForm::set_text_base_writing_direction(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/setpreferredtextfieldwidth(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_preferred_text_field_width(
   self : NSForm,
   preferred_width : Double,
@@ -231215,7 +231593,10 @@ pub fn NSForm::set_preferred_text_field_width(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsform/preferredtextfieldwidth()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::preferred_text_field_width(self : NSForm) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -231224,7 +231605,8 @@ pub fn NSForm::preferred_text_field_width(self : NSForm) -> Double {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn[S : @Foundation.ToNSString] NSForm::default_animation_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -231242,9 +231624,10 @@ pub fn[S : @Foundation.ToNSString] NSForm::default_animation_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmatrix/init(frame:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::init_with_frame(
   self : NSForm,
   frame_rect : @CoreFoundation.CGRect,
@@ -231280,9 +231663,10 @@ extern "C" fn nsform_initWithFrame_mode_prototype_numberOfRows_numberOfColumns_(
 ) -> NullableObject = "objc2_NSForm_initWithFrame_mode_prototype_numberOfRows_numberOfColumns_"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmatrix/init(frame:mode:prototype:numberofrows:numberofcolumns:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::init_with_frame_mode_prototype(
   self : NSForm,
   frame_rect : @CoreFoundation.CGRect,
@@ -231326,9 +231710,10 @@ extern "C" fn nsform_initWithFrame_mode_cellClass_numberOfRows_numberOfColumns_(
 ) -> NullableObject = "objc2_NSForm_initWithFrame_mode_cellClass_numberOfRows_numberOfColumns_"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmatrix/init(frame:mode:cellclass:numberofrows:numberofcolumns:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::init_with_frame_mode_cell_class(
   self : NSForm,
   frame_rect : @CoreFoundation.CGRect,
@@ -231358,9 +231743,10 @@ pub fn NSForm::init_with_frame_mode_cell_class(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscontrol/init(coder:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::init_with_coder(
   self : NSForm,
   coder : @Foundation.NSCoder,
@@ -231378,9 +231764,10 @@ pub fn NSForm::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmatrix/cellclass
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::cell_class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231389,9 +231776,10 @@ pub fn NSForm::cell_class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmatrix/cellclass
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_cell_class(value : Class) -> Unit {
   @Objc2Runtime.msg_send_void_cls_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231401,9 +231789,10 @@ pub fn NSForm::set_cell_class(value : Class) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/focusview
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::focus_view() -> NSView? {
   match
     @Objc2Runtime.msg_send_id(
@@ -231417,9 +231806,10 @@ pub fn NSForm::focus_view() -> NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultmenu
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::default_menu() -> NSMenu? {
   match
     @Objc2Runtime.msg_send_id(
@@ -231433,9 +231823,10 @@ pub fn NSForm::default_menu() -> NSMenu? {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/iscompatiblewithresponsivescrolling
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::is_compatible_with_responsive_scrolling() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231444,9 +231835,10 @@ pub fn NSForm::is_compatible_with_responsive_scrolling() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultfocusringtype
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::default_focus_ring_type() -> NSFocusRingType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -231458,9 +231850,10 @@ pub fn NSForm::default_focus_ring_type() -> NSFocusRingType {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231469,9 +231862,10 @@ pub fn NSForm::requires_constraint_based_layout() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::init(self : NSForm) -> NSForm {
   NSForm::from_object(
     @Objc2Runtime.nonnull_result(
@@ -231486,9 +231880,10 @@ pub fn NSForm::init(self : NSForm) -> NSForm {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -231506,9 +231901,10 @@ pub fn NSForm::restorable_state_key_paths() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn[S : @Foundation.ToNSString] NSForm::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -231527,9 +231923,10 @@ pub fn[S : @Foundation.ToNSString] NSForm::allowed_classes_for_restorable_state_
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231538,9 +231935,10 @@ pub fn NSForm::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231549,9 +231947,10 @@ pub fn NSForm::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::new() -> NSForm {
   NSForm::from_object(
     @Objc2Runtime.nonnull_result(
@@ -231566,9 +231965,10 @@ pub fn NSForm::new() -> NSForm {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::alloc() -> NSForm {
   NSForm::from_object(
     @Objc2Runtime.nonnull_result(
@@ -231583,9 +231983,10 @@ pub fn NSForm::alloc() -> NSForm {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231595,9 +231996,10 @@ pub fn NSForm::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231607,9 +232009,10 @@ pub fn NSForm::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -231626,9 +232029,10 @@ pub fn NSForm::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231638,9 +232042,10 @@ pub fn NSForm::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231650,9 +232055,10 @@ pub fn NSForm::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231662,9 +232068,10 @@ pub fn NSForm::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231673,9 +232080,10 @@ pub fn NSForm::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231684,9 +232092,10 @@ pub fn NSForm::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231695,9 +232104,10 @@ pub fn NSForm::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -231711,9 +232121,10 @@ pub fn NSForm::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -231727,9 +232138,10 @@ pub fn NSForm::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231738,9 +232150,10 @@ pub fn NSForm::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231750,9 +232163,10 @@ pub fn NSForm::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -231776,9 +232190,10 @@ pub fn NSForm::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -231790,9 +232205,10 @@ pub fn NSForm::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231801,9 +232217,10 @@ pub fn NSForm::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231812,9 +232229,10 @@ pub fn NSForm::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn[S : @Foundation.ToNSString] NSForm::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -231834,9 +232252,10 @@ pub fn[S : @Foundation.ToNSString] NSForm::key_paths_for_values_affecting_value_
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn[S : @Foundation.ToNSString] NSForm::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -231849,9 +232268,10 @@ pub fn[S : @Foundation.ToNSString] NSForm::automatically_notifies_observers_for_
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn[S : @Foundation.ToNSString] NSForm::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -231869,9 +232289,10 @@ pub fn[S : @Foundation.ToNSString] NSForm::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -231889,9 +232310,10 @@ pub fn NSForm::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSForm"),
@@ -231903,6 +232325,7 @@ pub fn NSForm::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `NSForm::alloc()` then `NSForm::init_with_frame`.
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::new_with_frame(frame_rect : @CoreFoundation.CGRect) -> NSForm {
   NSForm::init_with_frame(NSForm::alloc(), frame_rect)
 }
@@ -231957,6 +232380,7 @@ pub fn NSForm::new_with_frame_mode_cell_class(
 
 ///|
 /// `NSForm::alloc()` then `NSForm::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.10. Use NSTextField directly instead, and consider NSStackView for layout assistance.")
 pub fn NSForm::new_with_coder(coder : @Foundation.NSCoder) -> NSForm? {
   NSForm::init_with_coder(NSForm::alloc(), coder)
 }
@@ -232236,9 +232660,10 @@ pub fn NSFormCell::set_preferred_text_field_width(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsformcell/settitlewithmnemonic:
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Foundation.ToNSString] NSFormCell::set_title_with_mnemonic(
   self : NSFormCell,
   string_with_ampersand : S,
@@ -235982,9 +236407,10 @@ pub fn NSImageRep::registered_image_rep_classes() -> @Foundation.NSArray {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use +imageRepClassForType: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/class(forfiletype:)
+#deprecated("Apple SDK: macOS 10.10. Use +imageRepClassForType: instead.")
 pub fn[S : @Foundation.ToNSString] NSImageRep::image_rep_class_for_file_type(
   type_ : S,
 ) -> Class {
@@ -235997,9 +236423,10 @@ pub fn[S : @Foundation.ToNSString] NSImageRep::image_rep_class_for_file_type(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use +imageRepClassForType: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/class(forpasteboardtype:)
+#deprecated("Apple SDK: macOS 10.10. Use +imageRepClassForType: instead.")
 pub fn[S : @Foundation.ToNSString] NSImageRep::image_rep_class_for_pasteboard_type(
   type_ : S,
 ) -> Class {
@@ -236045,9 +236472,10 @@ pub fn NSImageRep::can_init_with_data(data : @Foundation.NSData) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use +imageUnfilteredTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imageunfilteredfiletypes()
+#deprecated("Apple SDK: macOS 10.10. Use +imageUnfilteredTypes instead.")
 pub fn NSImageRep::image_unfiltered_file_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -236065,9 +236493,10 @@ pub fn NSImageRep::image_unfiltered_file_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use +imageUnfilteredTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imageunfilteredpasteboardtypes()
+#deprecated("Apple SDK: macOS 10.10. Use +imageUnfilteredTypes instead.")
 pub fn NSImageRep::image_unfiltered_pasteboard_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -236085,9 +236514,10 @@ pub fn NSImageRep::image_unfiltered_pasteboard_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use +imageTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagefiletypes()
+#deprecated("Apple SDK: macOS 10.10. Use +imageTypes instead.")
 pub fn NSImageRep::image_file_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -236105,9 +236535,10 @@ pub fn NSImageRep::image_file_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use +imageTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagepasteboardtypes()
+#deprecated("Apple SDK: macOS 10.10. Use +imageTypes instead.")
 pub fn NSImageRep::image_pasteboard_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -236648,9 +237079,10 @@ pub fn NSImageRep::new_with_coder(coder : @Foundation.NSCoder) -> NSImageRep? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -[NSView cacheDisplayInRect:toBitmapImageRep:] to snapshot a view.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbitmapimagerep/init(focusedviewrect:)
+#deprecated("Apple SDK: macOS 10.14. Use -[NSView cacheDisplayInRect:toBitmapImageRep:] to snapshot a view.")
 pub fn NSBitmapImageRep::init_with_focused_view_rect(
   self : NSBitmapImageRep,
   rect : @CoreFoundation.CGRect,
@@ -238154,6 +238586,7 @@ pub fn NSBitmapImageRep::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `NSBitmapImageRep::alloc()` then `NSBitmapImageRep::init_with_focused_view_rect`.
+#deprecated("Apple SDK: macOS 10.14. Use -[NSView cacheDisplayInRect:toBitmapImageRep:] to snapshot a view.")
 pub fn NSBitmapImageRep::new_with_focused_view_rect(
   rect : @CoreFoundation.CGRect,
 ) -> NSBitmapImageRep? {
@@ -239811,9 +240244,10 @@ pub fn NSBrowser::edit_item_at_index_path(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbrowser/setacceptsarrowkeys:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSBrowser::set_accepts_arrow_keys(self : NSBrowser, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -239823,9 +240257,10 @@ pub fn NSBrowser::set_accepts_arrow_keys(self : NSBrowser, flag : Bool) -> Unit 
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbrowser/acceptsarrowkeys
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSBrowser::accepts_arrow_keys(self : NSBrowser) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -239834,9 +240269,10 @@ pub fn NSBrowser::accepts_arrow_keys(self : NSBrowser) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbrowser/displaycolumn:
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn NSBrowser::display_column(self : NSBrowser, column : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64(
     self.as_object(),
@@ -239846,9 +240282,10 @@ pub fn NSBrowser::display_column(self : NSBrowser, column : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbrowser/displayallcolumns
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn NSBrowser::display_all_columns(self : NSBrowser) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -239857,9 +240294,10 @@ pub fn NSBrowser::display_all_columns(self : NSBrowser) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbrowser/scrollviascroller:
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn NSBrowser::scroll_via_scroller(
   self : NSBrowser,
   sender : NSScroller,
@@ -239872,9 +240310,10 @@ pub fn NSBrowser::scroll_via_scroller(
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbrowser/updatescroller
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn NSBrowser::update_scroller(self : NSBrowser) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -239883,9 +240322,10 @@ pub fn NSBrowser::update_scroller(self : NSBrowser) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the item based NSBrowser instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbrowser/setmatrixclass(_:)
+#deprecated("Apple SDK: macOS 10.10. Use the item based NSBrowser instead.")
 pub fn NSBrowser::set_matrix_class(
   self : NSBrowser,
   factory_id : Class,
@@ -239898,9 +240338,10 @@ pub fn NSBrowser::set_matrix_class(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the item based NSBrowser instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbrowser/matrixclass()
+#deprecated("Apple SDK: macOS 10.10. Use the item based NSBrowser instead.")
 pub fn NSBrowser::matrix_class(self : NSBrowser) -> Class {
   @Objc2Runtime.msg_send_class(
     self.as_object(),
@@ -239909,9 +240350,10 @@ pub fn NSBrowser::matrix_class(self : NSBrowser) -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the item based NSBrowser instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbrowser/column(of:)
+#deprecated("Apple SDK: macOS 10.10. Use the item based NSBrowser instead.")
 pub fn NSBrowser::column_of_matrix(
   self : NSBrowser,
   matrix : NSMatrix,
@@ -239924,9 +240366,10 @@ pub fn NSBrowser::column_of_matrix(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the item based NSBrowser instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbrowser/matrix(incolumn:)
+#deprecated("Apple SDK: macOS 10.10. Use the item based NSBrowser instead.")
 pub fn NSBrowser::matrix_in_column(
   self : NSBrowser,
   column : Int64,
@@ -241111,9 +241554,10 @@ extern "C" fn nscachedimagerep_initWithWindow_rect_(
 ) -> NullableObject = "objc2_NSCachedImageRep_initWithWindow_rect_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscachedimagerep/initwithwindow:rect:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::init_with_window(
   self : NSCachedImageRep,
   win : NSWindow,
@@ -241146,9 +241590,10 @@ extern "C" fn nscachedimagerep_initWithSize_depth_separate_alpha_(
 ) -> NullableObject = "objc2_NSCachedImageRep_initWithSize_depth_separate_alpha_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscachedimagerep/initwithsize:depth:separate:alpha:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::init_with_size(
   self : NSCachedImageRep,
   size : @CoreFoundation.CGSize,
@@ -241173,9 +241618,10 @@ pub fn NSCachedImageRep::init_with_size(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscachedimagerep/window
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::window(self : NSCachedImageRep) -> NSWindow? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -241189,9 +241635,10 @@ pub fn NSCachedImageRep::window(self : NSCachedImageRep) -> NSWindow? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscachedimagerep/rect
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::rect(
   self : NSCachedImageRep,
 ) -> @CoreFoundation.CGRect {
@@ -241207,9 +241654,10 @@ pub fn NSCachedImageRep::rect(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/init()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::init(self : NSCachedImageRep) -> NSCachedImageRep {
   NSCachedImageRep::from_object(
     @Objc2Runtime.nonnull_result(
@@ -241224,9 +241672,10 @@ pub fn NSCachedImageRep::init(self : NSCachedImageRep) -> NSCachedImageRep {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/init(coder:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::init_with_coder(
   self : NSCachedImageRep,
   coder : @Foundation.NSCoder,
@@ -241244,9 +241693,10 @@ pub fn NSCachedImageRep::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/registerclass(_:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::register_image_rep_class(
   image_rep_class : Class,
 ) -> Unit {
@@ -241258,9 +241708,10 @@ pub fn NSCachedImageRep::register_image_rep_class(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/unregisterclass(_:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::unregister_image_rep_class(
   image_rep_class : Class,
 ) -> Unit {
@@ -241272,9 +241723,10 @@ pub fn NSCachedImageRep::unregister_image_rep_class(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/registeredclasses
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::registered_image_rep_classes() -> @Foundation.NSArray {
   @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -241289,9 +241741,10 @@ pub fn NSCachedImageRep::registered_image_rep_classes() -> @Foundation.NSArray {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/class(forfiletype:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSCachedImageRep::image_rep_class_for_file_type(
   type_ : S,
 ) -> Class {
@@ -241304,9 +241757,10 @@ pub fn[S : @Foundation.ToNSString] NSCachedImageRep::image_rep_class_for_file_ty
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/class(forpasteboardtype:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSCachedImageRep::image_rep_class_for_pasteboard_type(
   type_ : S,
 ) -> Class {
@@ -241319,9 +241773,10 @@ pub fn[S : @Foundation.ToNSString] NSCachedImageRep::image_rep_class_for_pastebo
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/class(fortype:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSCachedImageRep::image_rep_class_for_type(
   type_ : S,
 ) -> Class {
@@ -241334,9 +241789,10 @@ pub fn[S : @Foundation.ToNSString] NSCachedImageRep::image_rep_class_for_type(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/class(for:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::image_rep_class_for_data(
   data : @Foundation.NSData,
 ) -> Class {
@@ -241348,9 +241804,10 @@ pub fn NSCachedImageRep::image_rep_class_for_data(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/caninit(with:)-6zv56
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::can_init_with_data(data : @Foundation.NSData) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241360,9 +241817,10 @@ pub fn NSCachedImageRep::can_init_with_data(data : @Foundation.NSData) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imageunfilteredfiletypes()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::image_unfiltered_file_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -241380,9 +241838,10 @@ pub fn NSCachedImageRep::image_unfiltered_file_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imageunfilteredpasteboardtypes()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::image_unfiltered_pasteboard_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -241400,9 +241859,10 @@ pub fn NSCachedImageRep::image_unfiltered_pasteboard_types() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagefiletypes()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::image_file_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -241420,9 +241880,10 @@ pub fn NSCachedImageRep::image_file_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagepasteboardtypes()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::image_pasteboard_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -241440,9 +241901,10 @@ pub fn NSCachedImageRep::image_pasteboard_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imageunfilteredtypes
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::image_unfiltered_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -241460,9 +241922,10 @@ pub fn NSCachedImageRep::image_unfiltered_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagetypes
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::image_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -241480,9 +241943,10 @@ pub fn NSCachedImageRep::image_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/caninit(with:)-56pum
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::can_init_with_pasteboard(
   pasteboard : NSPasteboard,
 ) -> Bool {
@@ -241494,9 +241958,10 @@ pub fn NSCachedImageRep::can_init_with_pasteboard(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagereps(withcontentsoffile:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSCachedImageRep::image_reps_with_contents_of_file(
   filename : S,
 ) -> @Foundation.NSArrayOf[NSImageRep]? {
@@ -241515,9 +241980,10 @@ pub fn[S : @Foundation.ToNSString] NSCachedImageRep::image_reps_with_contents_of
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/init(contentsoffile:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSCachedImageRep::image_rep_with_contents_of_file(
   filename : S,
 ) -> NSImageRep? {
@@ -241535,9 +242001,10 @@ pub fn[S : @Foundation.ToNSString] NSCachedImageRep::image_rep_with_contents_of_
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagereps(withcontentsof:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::image_reps_with_contents_of_url(
   url : @Foundation.NSURL,
 ) -> @Foundation.NSArrayOf[NSImageRep]? {
@@ -241555,9 +242022,10 @@ pub fn NSCachedImageRep::image_reps_with_contents_of_url(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/init(contentsof:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::image_rep_with_contents_of_url(
   url : @Foundation.NSURL,
 ) -> NSImageRep? {
@@ -241574,9 +242042,10 @@ pub fn NSCachedImageRep::image_rep_with_contents_of_url(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagereps(with:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::image_reps_with_pasteboard(
   pasteboard : NSPasteboard,
 ) -> @Foundation.NSArrayOf[NSImageRep]? {
@@ -241594,9 +242063,10 @@ pub fn NSCachedImageRep::image_reps_with_pasteboard(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/init(pasteboard:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::image_rep_with_pasteboard(
   pasteboard : NSPasteboard,
 ) -> NSImageRep? {
@@ -241613,9 +242083,10 @@ pub fn NSCachedImageRep::image_rep_with_pasteboard(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241624,9 +242095,10 @@ pub fn NSCachedImageRep::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241635,9 +242107,10 @@ pub fn NSCachedImageRep::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::new() -> NSCachedImageRep {
   NSCachedImageRep::from_object(
     @Objc2Runtime.nonnull_result(
@@ -241652,9 +242125,10 @@ pub fn NSCachedImageRep::new() -> NSCachedImageRep {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::alloc() -> NSCachedImageRep {
   NSCachedImageRep::from_object(
     @Objc2Runtime.nonnull_result(
@@ -241669,9 +242143,10 @@ pub fn NSCachedImageRep::alloc() -> NSCachedImageRep {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -241683,9 +242158,10 @@ pub fn NSCachedImageRep::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -241697,9 +242173,10 @@ pub fn NSCachedImageRep::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -241716,9 +242193,10 @@ pub fn NSCachedImageRep::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241728,9 +242206,10 @@ pub fn NSCachedImageRep::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241740,9 +242219,10 @@ pub fn NSCachedImageRep::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241752,9 +242232,10 @@ pub fn NSCachedImageRep::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241763,9 +242244,10 @@ pub fn NSCachedImageRep::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241774,9 +242256,10 @@ pub fn NSCachedImageRep::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241785,9 +242268,10 @@ pub fn NSCachedImageRep::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -241801,9 +242285,10 @@ pub fn NSCachedImageRep::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -241817,9 +242302,10 @@ pub fn NSCachedImageRep::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241828,9 +242314,10 @@ pub fn NSCachedImageRep::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241840,9 +242327,10 @@ pub fn NSCachedImageRep::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -241866,9 +242354,10 @@ pub fn NSCachedImageRep::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -241880,9 +242369,10 @@ pub fn NSCachedImageRep::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241891,9 +242381,10 @@ pub fn NSCachedImageRep::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -241902,9 +242393,10 @@ pub fn NSCachedImageRep::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSCachedImageRep::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -241924,9 +242416,10 @@ pub fn[S : @Foundation.ToNSString] NSCachedImageRep::key_paths_for_values_affect
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSCachedImageRep::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -241939,9 +242432,10 @@ pub fn[S : @Foundation.ToNSString] NSCachedImageRep::automatically_notifies_obse
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSCachedImageRep::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -241959,9 +242453,10 @@ pub fn[S : @Foundation.ToNSString] NSCachedImageRep::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -241979,9 +242474,10 @@ pub fn NSCachedImageRep::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSCachedImageRep"),
@@ -242024,6 +242520,7 @@ pub fn NSCachedImageRep::new_with_size(
 
 ///|
 /// `NSCachedImageRep::alloc()` then `NSCachedImageRep::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSCachedImageRep::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> NSCachedImageRep? {
@@ -246554,9 +247051,10 @@ extern "C" fn nscursor_initWithImage_foregroundColorHint_backgroundColorHint_hot
 ) -> NullableObject = "objc2_NSCursor_initWithImage_foregroundColorHint_backgroundColorHint_hotSpot_"
 
 ///|
-/// Deprecated: macOS 10.12 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.12. Color hints are ignored. Use -initWithImage:hotSpot: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscursor/init(image:foregroundcolorhint:backgroundcolorhint:hotspot:)
+#deprecated("Apple SDK: macOS 10.12. Color hints are ignored. Use -initWithImage:hotSpot: instead.")
 pub fn NSCursor::init_with_image_foreground_color_hint(
   self : NSCursor,
   new_image : NSImage,
@@ -246591,9 +247089,10 @@ pub fn NSCursor::init_with_image_foreground_color_hint(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. setOnMouseExited is unused and should not be called.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscursor/setonmouseexited(_:)
+#deprecated("Apple SDK: macOS 10.13. setOnMouseExited is unused and should not be called.")
 pub fn NSCursor::set_on_mouse_exited(self : NSCursor, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -246603,9 +247102,10 @@ pub fn NSCursor::set_on_mouse_exited(self : NSCursor, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. setOnMouseEntered is unused and should not be called.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscursor/setonmouseentered(_:)
+#deprecated("Apple SDK: macOS 10.13. setOnMouseEntered is unused and should not be called.")
 pub fn NSCursor::set_on_mouse_entered(self : NSCursor, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -246615,9 +247115,10 @@ pub fn NSCursor::set_on_mouse_entered(self : NSCursor, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. isSetOnMouseExited is unused.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscursor/issetonmouseexited
+#deprecated("Apple SDK: macOS 10.13. isSetOnMouseExited is unused.")
 pub fn NSCursor::is_set_on_mouse_exited(self : NSCursor) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -246626,9 +247127,10 @@ pub fn NSCursor::is_set_on_mouse_exited(self : NSCursor) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. isSetOnMouseEntered is unused.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscursor/issetonmouseentered
+#deprecated("Apple SDK: macOS 10.13. isSetOnMouseEntered is unused.")
 pub fn NSCursor::is_set_on_mouse_entered(self : NSCursor) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -246637,9 +247139,10 @@ pub fn NSCursor::is_set_on_mouse_entered(self : NSCursor) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. mouseEntered: is unused and should not be called.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscursor/mouseentered(with:)
+#deprecated("Apple SDK: macOS 10.13. mouseEntered: is unused and should not be called.")
 pub fn NSCursor::mouse_entered(self : NSCursor, event : NSEvent) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -246649,9 +247152,10 @@ pub fn NSCursor::mouse_entered(self : NSCursor, event : NSEvent) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. mouseExited: is unused and should not be called.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscursor/mouseexited(with:)
+#deprecated("Apple SDK: macOS 10.13. mouseExited: is unused and should not be called.")
 pub fn NSCursor::mouse_exited(self : NSCursor, event : NSEvent) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -249330,9 +249834,10 @@ extern "C" fn nsdocumentcontroller_openDocumentWithContentsOfURL_display_error_(
 ) -> NullableObject = "objc2_NSDocumentController_openDocumentWithContentsOfURL_display_error_"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -openDocumentWithContentsOfURL:display:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/opendocumentwithcontentsofurl:display:error:
+#deprecated("Apple SDK: macOS 10.7. Use -openDocumentWithContentsOfURL:display:completionHandler: instead.")
 pub fn NSDocumentController::open_document_with_contents_of_url_display_error(
   self : NSDocumentController,
   url : @Foundation.NSURL,
@@ -249350,9 +249855,10 @@ pub fn NSDocumentController::open_document_with_contents_of_url_display_error(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -reopenDocumentForURL:withContentsOfURL:display:completionHandler: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/reopendocumentforurl:withcontentsofurl:error:
+#deprecated("Apple SDK: macOS 10.7. Use -reopenDocumentForURL:withContentsOfURL:display:completionHandler: instead.")
 pub fn NSDocumentController::reopen_document_for_url(
   self : NSDocumentController,
   url : @Foundation.NSURL?,
@@ -249378,9 +249884,10 @@ pub fn NSDocumentController::reopen_document_for_url(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/fileextensionsfromtype:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn[S : @Foundation.ToNSString] NSDocumentController::file_extensions_from_type(
   self : NSDocumentController,
   type_name : S,
@@ -249399,9 +249906,10 @@ pub fn[S : @Foundation.ToNSString] NSDocumentController::file_extensions_from_ty
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/typefromfileextension:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn[S : @Foundation.ToNSString] NSDocumentController::type_from_file_extension(
   self : NSDocumentController,
   file_name_extension_or_hfs_file_type : S,
@@ -249420,9 +249928,10 @@ pub fn[S : @Foundation.ToNSString] NSDocumentController::type_from_file_extensio
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/documentforfilename:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocumentController::document_for_file_name(
   self : NSDocumentController,
   file_name : S,
@@ -249441,9 +249950,10 @@ pub fn[S : @Foundation.ToNSString] NSDocumentController::document_for_file_name(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/filenamesfromrunningopenpanel
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSDocumentController::file_names_from_running_open_panel(
   self : NSDocumentController,
 ) -> @Foundation.NSArray? {
@@ -249459,9 +249969,10 @@ pub fn NSDocumentController::file_names_from_running_open_panel(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/makedocumentwithcontentsoffile:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocumentController::make_document_with_contents_of_file(
   self : NSDocumentController,
   file_name : S,
@@ -249484,9 +249995,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSDocumentContro
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/makedocumentwithcontentsofurl:oftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocumentController::make_document_with_contents_of_url_of_type(
   self : NSDocumentController,
   url : @Foundation.NSURL,
@@ -249507,9 +250019,10 @@ pub fn[S : @Foundation.ToNSString] NSDocumentController::make_document_with_cont
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/makeuntitleddocumentoftype:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocumentController::make_untitled_document_of_type(
   self : NSDocumentController,
   type_ : S,
@@ -249528,9 +250041,10 @@ pub fn[S : @Foundation.ToNSString] NSDocumentController::make_untitled_document_
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/opendocumentwithcontentsoffile:display:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocumentController::open_document_with_contents_of_file(
   self : NSDocumentController,
   file_name : S,
@@ -249551,9 +250065,10 @@ pub fn[S : @Foundation.ToNSString] NSDocumentController::open_document_with_cont
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/opendocumentwithcontentsofurl:display:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSDocumentController::open_document_with_contents_of_url_display(
   self : NSDocumentController,
   url : @Foundation.NSURL,
@@ -249573,9 +250088,10 @@ pub fn NSDocumentController::open_document_with_contents_of_url_display(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/openuntitleddocumentoftype:display:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn[S : @Foundation.ToNSString] NSDocumentController::open_untitled_document_of_type(
   self : NSDocumentController,
   type_ : S,
@@ -249596,9 +250112,10 @@ pub fn[S : @Foundation.ToNSString] NSDocumentController::open_untitled_document_
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/setshouldcreateui:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSDocumentController::set_should_create_ui(
   self : NSDocumentController,
   flag : Bool,
@@ -249611,9 +250128,10 @@ pub fn NSDocumentController::set_should_create_ui(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdocumentcontroller/shouldcreateui
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSDocumentController::should_create_ui(
   self : NSDocumentController,
 ) -> Bool {
@@ -252483,9 +253001,10 @@ pub fn NSFilePromiseReceiver::class_for_keyed_unarchiver() -> Class {
 /// Creates and returns a representation of an image initialized with the specified EPS data. Convenience of `-initWithData:`.
 /// - Note: This method always returns `nil` on macOS 14.0 and later.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsepsimagerep/imagerepwithdata:
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_rep_with_data(
   eps_data : @Foundation.NSData,
 ) -> NSEPSImageRep? {
@@ -252505,9 +253024,10 @@ pub fn NSEPSImageRep::image_rep_with_data(
 /// Returns a representation of an image initialized with the specified EPS data.
 /// - Note: This method always returns `nil` on macOS 14.0 and later.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsepsimagerep/init(data:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::init_with_data(
   self : NSEPSImageRep,
   eps_data : @Foundation.NSData,
@@ -252527,9 +253047,10 @@ pub fn NSEPSImageRep::init_with_data(
 ///|
 /// The rectangle that bounds the image representation.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsepsimagerep/boundingbox
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::bounding_box(
   self : NSEPSImageRep,
 ) -> @CoreFoundation.CGRect {
@@ -252547,9 +253068,10 @@ pub fn NSEPSImageRep::bounding_box(
 ///|
 /// The EPS representation of the image representation.
 ///
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsepsimagerep/epsrepresentation
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::eps_representation(
   self : NSEPSImageRep,
 ) -> @Foundation.NSData {
@@ -252568,9 +253090,10 @@ pub fn NSEPSImageRep::eps_representation(
 ///|
 /// The `-[NSEPSImageRep draw]` method sends this message to itself just before rendering the EPS code. The default implementation of this method does nothing. It can be overridden in a subclass to prepare the graphics state as needed.
 ///
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsepsimagerep/preparegstate()
+#deprecated("Apple SDK: macOS 10.10. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::prepare_g_state(self : NSEPSImageRep) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -252579,9 +253102,10 @@ pub fn NSEPSImageRep::prepare_g_state(self : NSEPSImageRep) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/init()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::init(self : NSEPSImageRep) -> NSEPSImageRep {
   NSEPSImageRep::from_object(
     @Objc2Runtime.nonnull_result(
@@ -252596,9 +253120,10 @@ pub fn NSEPSImageRep::init(self : NSEPSImageRep) -> NSEPSImageRep {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/init(coder:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::init_with_coder(
   self : NSEPSImageRep,
   coder : @Foundation.NSCoder,
@@ -252616,9 +253141,10 @@ pub fn NSEPSImageRep::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/registerclass(_:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::register_image_rep_class(image_rep_class : Class) -> Unit {
   @Objc2Runtime.msg_send_void_cls_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -252628,9 +253154,10 @@ pub fn NSEPSImageRep::register_image_rep_class(image_rep_class : Class) -> Unit 
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/unregisterclass(_:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::unregister_image_rep_class(
   image_rep_class : Class,
 ) -> Unit {
@@ -252642,9 +253169,10 @@ pub fn NSEPSImageRep::unregister_image_rep_class(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/registeredclasses
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::registered_image_rep_classes() -> @Foundation.NSArray {
   @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -252659,9 +253187,10 @@ pub fn NSEPSImageRep::registered_image_rep_classes() -> @Foundation.NSArray {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/class(forfiletype:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn[S : @Foundation.ToNSString] NSEPSImageRep::image_rep_class_for_file_type(
   type_ : S,
 ) -> Class {
@@ -252674,9 +253203,10 @@ pub fn[S : @Foundation.ToNSString] NSEPSImageRep::image_rep_class_for_file_type(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/class(forpasteboardtype:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn[S : @Foundation.ToNSString] NSEPSImageRep::image_rep_class_for_pasteboard_type(
   type_ : S,
 ) -> Class {
@@ -252689,9 +253219,10 @@ pub fn[S : @Foundation.ToNSString] NSEPSImageRep::image_rep_class_for_pasteboard
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/class(fortype:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn[S : @Foundation.ToNSString] NSEPSImageRep::image_rep_class_for_type(
   type_ : S,
 ) -> Class {
@@ -252704,9 +253235,10 @@ pub fn[S : @Foundation.ToNSString] NSEPSImageRep::image_rep_class_for_type(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/class(for:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_rep_class_for_data(
   data : @Foundation.NSData,
 ) -> Class {
@@ -252718,9 +253250,10 @@ pub fn NSEPSImageRep::image_rep_class_for_data(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/caninit(with:)-6zv56
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::can_init_with_data(data : @Foundation.NSData) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -252730,9 +253263,10 @@ pub fn NSEPSImageRep::can_init_with_data(data : @Foundation.NSData) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imageunfilteredfiletypes()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_unfiltered_file_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -252750,9 +253284,10 @@ pub fn NSEPSImageRep::image_unfiltered_file_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imageunfilteredpasteboardtypes()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_unfiltered_pasteboard_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -252770,9 +253305,10 @@ pub fn NSEPSImageRep::image_unfiltered_pasteboard_types() -> @Foundation.NSArray
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagefiletypes()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_file_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -252790,9 +253326,10 @@ pub fn NSEPSImageRep::image_file_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagepasteboardtypes()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_pasteboard_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -252810,9 +253347,10 @@ pub fn NSEPSImageRep::image_pasteboard_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imageunfilteredtypes
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_unfiltered_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -252830,9 +253368,10 @@ pub fn NSEPSImageRep::image_unfiltered_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagetypes
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -252850,9 +253389,10 @@ pub fn NSEPSImageRep::image_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/caninit(with:)-56pum
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::can_init_with_pasteboard(
   pasteboard : NSPasteboard,
 ) -> Bool {
@@ -252864,9 +253404,10 @@ pub fn NSEPSImageRep::can_init_with_pasteboard(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagereps(withcontentsoffile:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn[S : @Foundation.ToNSString] NSEPSImageRep::image_reps_with_contents_of_file(
   filename : S,
 ) -> @Foundation.NSArrayOf[NSImageRep]? {
@@ -252885,9 +253426,10 @@ pub fn[S : @Foundation.ToNSString] NSEPSImageRep::image_reps_with_contents_of_fi
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/init(contentsoffile:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn[S : @Foundation.ToNSString] NSEPSImageRep::image_rep_with_contents_of_file(
   filename : S,
 ) -> NSImageRep? {
@@ -252905,9 +253447,10 @@ pub fn[S : @Foundation.ToNSString] NSEPSImageRep::image_rep_with_contents_of_fil
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagereps(withcontentsof:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_reps_with_contents_of_url(
   url : @Foundation.NSURL,
 ) -> @Foundation.NSArrayOf[NSImageRep]? {
@@ -252925,9 +253468,10 @@ pub fn NSEPSImageRep::image_reps_with_contents_of_url(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/init(contentsof:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_rep_with_contents_of_url(
   url : @Foundation.NSURL,
 ) -> NSImageRep? {
@@ -252944,9 +253488,10 @@ pub fn NSEPSImageRep::image_rep_with_contents_of_url(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/imagereps(with:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_reps_with_pasteboard(
   pasteboard : NSPasteboard,
 ) -> @Foundation.NSArrayOf[NSImageRep]? {
@@ -252964,9 +253509,10 @@ pub fn NSEPSImageRep::image_reps_with_pasteboard(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimagerep/init(pasteboard:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::image_rep_with_pasteboard(
   pasteboard : NSPasteboard,
 ) -> NSImageRep? {
@@ -252983,9 +253529,10 @@ pub fn NSEPSImageRep::image_rep_with_pasteboard(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -252994,9 +253541,10 @@ pub fn NSEPSImageRep::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253005,9 +253553,10 @@ pub fn NSEPSImageRep::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::new() -> NSEPSImageRep {
   NSEPSImageRep::from_object(
     @Objc2Runtime.nonnull_result(
@@ -253022,9 +253571,10 @@ pub fn NSEPSImageRep::new() -> NSEPSImageRep {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::alloc() -> NSEPSImageRep {
   NSEPSImageRep::from_object(
     @Objc2Runtime.nonnull_result(
@@ -253039,9 +253589,10 @@ pub fn NSEPSImageRep::alloc() -> NSEPSImageRep {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253051,9 +253602,10 @@ pub fn NSEPSImageRep::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -253065,9 +253617,10 @@ pub fn NSEPSImageRep::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -253084,9 +253637,10 @@ pub fn NSEPSImageRep::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253096,9 +253650,10 @@ pub fn NSEPSImageRep::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253108,9 +253663,10 @@ pub fn NSEPSImageRep::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253120,9 +253676,10 @@ pub fn NSEPSImageRep::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253131,9 +253688,10 @@ pub fn NSEPSImageRep::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253142,9 +253700,10 @@ pub fn NSEPSImageRep::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253153,9 +253712,10 @@ pub fn NSEPSImageRep::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -253169,9 +253729,10 @@ pub fn NSEPSImageRep::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -253185,9 +253746,10 @@ pub fn NSEPSImageRep::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253196,9 +253758,10 @@ pub fn NSEPSImageRep::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253208,9 +253771,10 @@ pub fn NSEPSImageRep::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -253234,9 +253798,10 @@ pub fn NSEPSImageRep::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -253248,9 +253813,10 @@ pub fn NSEPSImageRep::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253259,9 +253825,10 @@ pub fn NSEPSImageRep::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253270,9 +253837,10 @@ pub fn NSEPSImageRep::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn[S : @Foundation.ToNSString] NSEPSImageRep::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -253292,9 +253860,10 @@ pub fn[S : @Foundation.ToNSString] NSEPSImageRep::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn[S : @Foundation.ToNSString] NSEPSImageRep::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -253307,9 +253876,10 @@ pub fn[S : @Foundation.ToNSString] NSEPSImageRep::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn[S : @Foundation.ToNSString] NSEPSImageRep::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -253327,9 +253897,10 @@ pub fn[S : @Foundation.ToNSString] NSEPSImageRep::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -253347,9 +253918,10 @@ pub fn NSEPSImageRep::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSEPSImageRep"),
@@ -253361,6 +253933,7 @@ pub fn NSEPSImageRep::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `NSEPSImageRep::alloc()` then `NSEPSImageRep::init_with_data`.
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::new_with_data(
   eps_data : @Foundation.NSData,
 ) -> NSEPSImageRep? {
@@ -253371,6 +253944,7 @@ pub fn NSEPSImageRep::new_with_data(
 
 ///|
 /// `NSEPSImageRep::alloc()` then `NSEPSImageRep::init_with_coder`.
+#deprecated("Apple SDK: macOS 14.0. `NSEPSImageRep` instances cannot be created on macOS 14.0 and later.")
 pub fn NSEPSImageRep::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> NSEPSImageRep? {
@@ -256579,7 +257153,10 @@ pub fn NSPanGestureRecognizer::velocity_in_view(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nspangesturerecognizer/numberoftouchesrequired
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn NSPanGestureRecognizer::number_of_touches_required(
   self : NSPanGestureRecognizer,
 ) -> Int64 {
@@ -256590,7 +257167,10 @@ pub fn NSPanGestureRecognizer::number_of_touches_required(
 }
 
 ///|
+/// Deprecated (SDK): macOS 27.0.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nspangesturerecognizer/numberoftouchesrequired
+#deprecated("Apple SDK: macOS 27.0.")
 pub fn NSPanGestureRecognizer::set_number_of_touches_required(
   self : NSPanGestureRecognizer,
   value : Int64,
@@ -263106,9 +263686,10 @@ pub fn NSImage::locale(self : NSImage) -> @Foundation.NSLocale? {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use +imageUnfilteredTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/imageunfilteredfiletypes()
+#deprecated("Apple SDK: macOS 10.10. Use +imageUnfilteredTypes instead.")
 pub fn NSImage::image_unfiltered_file_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -263126,9 +263707,10 @@ pub fn NSImage::image_unfiltered_file_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use +imageUnfilteredTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/imageunfilteredpasteboardtypes()
+#deprecated("Apple SDK: macOS 10.10. Use +imageUnfilteredTypes instead.")
 pub fn NSImage::image_unfiltered_pasteboard_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -263146,9 +263728,10 @@ pub fn NSImage::image_unfiltered_pasteboard_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use +imageTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/imagefiletypes()
+#deprecated("Apple SDK: macOS 10.10. Use +imageTypes instead.")
 pub fn NSImage::image_file_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -263166,9 +263749,10 @@ pub fn NSImage::image_file_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use +imageTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/imagepasteboardtypes()
+#deprecated("Apple SDK: macOS 10.10. Use +imageTypes instead.")
 pub fn NSImage::image_pasteboard_types() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -263186,9 +263770,10 @@ pub fn NSImage::image_pasteboard_types() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -[NSImage bestRepresentationForRect:context:hints:] instead.  Any deviceDescription dictionary is also a valid hints dictionary.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/bestrepresentationfordevice:
+#deprecated("Apple SDK: macOS 10.6. Use -[NSImage bestRepresentationForRect:context:hints:] instead.  Any deviceDescription dictionary is also a valid hints dictionary.")
 pub fn NSImage::best_representation_for_device(
   self : NSImage,
   device_description : @Foundation.NSDictionary,
@@ -263234,9 +263819,10 @@ pub fn NSImage::unlock_focus(self : NSImage) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. The concept of flippedness for NSImage is deprecated.  Please see the AppKit 10.6 release notes for a discussion of why and for how to replace existing usage.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/setflipped:
+#deprecated("Apple SDK: macOS 10.6. The concept of flippedness for NSImage is deprecated.  Please see the AppKit 10.6 release notes for a discussion of why and for how to replace existing usage.")
 pub fn NSImage::set_flipped(self : NSImage, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -263246,9 +263832,10 @@ pub fn NSImage::set_flipped(self : NSImage, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. The concept of flippedness for NSImage is deprecated.  Please see the AppKit 10.6 release notes for a discussion of why and for how to replace existing usage.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/isflipped
+#deprecated("Apple SDK: macOS 10.6. The concept of flippedness for NSImage is deprecated.  Please see the AppKit 10.6 release notes for a discussion of why and for how to replace existing usage.")
 pub fn NSImage::is_flipped(self : NSImage) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -263257,9 +263844,10 @@ pub fn NSImage::is_flipped(self : NSImage) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/setscaleswhenresized:
+#deprecated("Apple SDK: macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.")
 pub fn NSImage::set_scales_when_resized(self : NSImage, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -263269,9 +263857,10 @@ pub fn NSImage::set_scales_when_resized(self : NSImage, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/scaleswhenresized
+#deprecated("Apple SDK: macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.")
 pub fn NSImage::scales_when_resized(self : NSImage) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -263280,9 +263869,10 @@ pub fn NSImage::scales_when_resized(self : NSImage) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/setdataretained:
+#deprecated("Apple SDK: macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.")
 pub fn NSImage::set_data_retained(self : NSImage, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -263292,9 +263882,10 @@ pub fn NSImage::set_data_retained(self : NSImage, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/isdataretained
+#deprecated("Apple SDK: macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.")
 pub fn NSImage::is_data_retained(self : NSImage) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -263303,9 +263894,10 @@ pub fn NSImage::is_data_retained(self : NSImage) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/setcachedseparately:
+#deprecated("Apple SDK: macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.")
 pub fn NSImage::set_cached_separately(self : NSImage, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -263315,9 +263907,10 @@ pub fn NSImage::set_cached_separately(self : NSImage, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/iscachedseparately
+#deprecated("Apple SDK: macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.")
 pub fn NSImage::is_cached_separately(self : NSImage) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -263326,9 +263919,10 @@ pub fn NSImage::is_cached_separately(self : NSImage) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/setcachedepthmatchesimagedepth:
+#deprecated("Apple SDK: macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.")
 pub fn NSImage::set_cache_depth_matches_image_depth(
   self : NSImage,
   flag : Bool,
@@ -263341,9 +263935,10 @@ pub fn NSImage::set_cache_depth_matches_image_depth(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/cachedepthmatchesimagedepth
+#deprecated("Apple SDK: macOS 10.6. You should be able to remove use of this method without any replacement.  See 10.6 AppKit release notes for details.")
 pub fn NSImage::cache_depth_matches_image_depth(self : NSImage) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -263361,9 +263956,10 @@ extern "C" fn nsimage_dissolveToPoint_fraction_(
 ) -> Unit = "objc2_NSImage_dissolveToPoint_fraction_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/dissolvetopoint:fraction:
+#deprecated("Apple SDK: macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.")
 pub fn NSImage::dissolve_to_point(
   self : NSImage,
   point : @CoreFoundation.CGPoint,
@@ -263391,9 +263987,10 @@ extern "C" fn nsimage_dissolveToPoint_fromRect_fraction_(
 ) -> Unit = "objc2_NSImage_dissolveToPoint_fromRect_fraction_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/dissolvetopoint:fromrect:fraction:
+#deprecated("Apple SDK: macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.")
 pub fn NSImage::dissolve_to_point_from_rect(
   self : NSImage,
   point : @CoreFoundation.CGPoint,
@@ -263422,9 +264019,10 @@ extern "C" fn nsimage_compositeToPoint_operation_(
 ) -> Unit = "objc2_NSImage_compositeToPoint_operation_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/compositetopoint:operation:
+#deprecated("Apple SDK: macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.")
 pub fn NSImage::composite_to_point(
   self : NSImage,
   point : @CoreFoundation.CGPoint,
@@ -263452,9 +264050,10 @@ extern "C" fn nsimage_compositeToPoint_fromRect_operation_(
 ) -> Unit = "objc2_NSImage_compositeToPoint_fromRect_operation_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/compositetopoint:fromrect:operation:
+#deprecated("Apple SDK: macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.")
 pub fn NSImage::composite_to_point_from_rect(
   self : NSImage,
   point : @CoreFoundation.CGPoint,
@@ -263484,9 +264083,10 @@ extern "C" fn nsimage_compositeToPoint_operation_fraction_(
 ) -> Unit = "objc2_NSImage_compositeToPoint_operation_fraction_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/compositetopoint:operation:fraction:
+#deprecated("Apple SDK: macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.")
 pub fn NSImage::composite_to_point_operation_fraction(
   self : NSImage,
   point : @CoreFoundation.CGPoint,
@@ -263517,9 +264117,10 @@ extern "C" fn nsimage_compositeToPoint_fromRect_operation_fraction_(
 ) -> Unit = "objc2_NSImage_compositeToPoint_fromRect_operation_fraction_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/compositetopoint:fromrect:operation:fraction:
+#deprecated("Apple SDK: macOS 10.6. Use -drawAtPoint:... or -drawInRect:... methods instead.")
 pub fn NSImage::composite_to_point_from_rect_operation_fraction(
   self : NSImage,
   point : @CoreFoundation.CGPoint,
@@ -263541,9 +264142,10 @@ pub fn NSImage::composite_to_point_from_rect_operation_fraction(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Create an image using +[NSImage imageWithSize:flipped:drawingHandler:], and begin your custom drawing with -[NSImageRep drawInRect:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/lockfocusonrepresentation:
+#deprecated("Apple SDK: macOS 10.6. Create an image using +[NSImage imageWithSize:flipped:drawingHandler:], and begin your custom drawing with -[NSImageRep drawInRect:] instead.")
 pub fn NSImage::lock_focus_on_representation(
   self : NSImage,
   image_representation : NSImageRep,
@@ -263556,9 +264158,10 @@ pub fn NSImage::lock_focus_on_representation(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. This method does not perform any operation on 10.4 or later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsimage/cancelincrementalload
+#deprecated("Apple SDK: macOS 10.4. This method does not perform any operation on 10.4 or later.")
 pub fn NSImage::cancel_incremental_load(self : NSImage) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -272877,9 +273480,10 @@ pub fn NSSharingService::attachment_file_urls(
 /// Returns a list of NSSharingServices which could share all the provided items together. sharingServicesForItems can be used to build a custom UI, or to populate a contextual NSMenu.
 /// The items represent the objects to be shared and must conform to the <NSPasteboardWriting> protocol or be an NSItemProvider or an NSDocument. (e.g. NSString, NSImage, NSURL, etc.)
 ///
-/// Deprecated: macOS 13.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 13.0. Use -[NSSharingServicePicker standardShareMenuItem] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssharingservice/sharingservices(foritems:)
+#deprecated("Apple SDK: macOS 13.0. Use -[NSSharingServicePicker standardShareMenuItem] instead.")
 pub fn NSSharingService::sharing_services_for_items(
   items : @Foundation.NSArray,
 ) -> @Foundation.NSArrayOf[NSSharingService] {
@@ -276546,9 +277150,10 @@ pub fn NSSpeechRecognizer::class_for_keyed_unarchiver() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/init(voice:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::init_with_voice(
   self : NSSpeechSynthesizer,
   voice : @Foundation.NSString?,
@@ -276571,9 +277176,10 @@ pub fn NSSpeechSynthesizer::init_with_voice(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/startspeaking(_:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::start_speaking_string(
   self : NSSpeechSynthesizer,
   string : S,
@@ -276587,9 +277193,10 @@ pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::start_speaking_string(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/startspeaking(_:to:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::start_speaking_string_to_url(
   self : NSSpeechSynthesizer,
   string : S,
@@ -276605,9 +277212,10 @@ pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::start_speaking_string_to
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/isspeaking
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::is_speaking(self : NSSpeechSynthesizer) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -276616,9 +277224,10 @@ pub fn NSSpeechSynthesizer::is_speaking(self : NSSpeechSynthesizer) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/stopspeaking()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::stop_speaking(self : NSSpeechSynthesizer) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -276627,7 +277236,10 @@ pub fn NSSpeechSynthesizer::stop_speaking(self : NSSpeechSynthesizer) -> Unit {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/stopspeaking(at:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::stop_speaking_at_boundary(
   self : NSSpeechSynthesizer,
   boundary : NSSpeechBoundary,
@@ -276640,7 +277252,10 @@ pub fn NSSpeechSynthesizer::stop_speaking_at_boundary(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/pausespeaking(at:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::pause_speaking_at_boundary(
   self : NSSpeechSynthesizer,
   boundary : NSSpeechBoundary,
@@ -276653,7 +277268,10 @@ pub fn NSSpeechSynthesizer::pause_speaking_at_boundary(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/continuespeaking()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::continue_speaking(
   self : NSSpeechSynthesizer,
 ) -> Unit {
@@ -276664,9 +277282,10 @@ pub fn NSSpeechSynthesizer::continue_speaking(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/delegate
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::delegate(
   self : NSSpeechSynthesizer,
 ) -> NSSpeechSynthesizerDelegate? {
@@ -276682,9 +277301,10 @@ pub fn NSSpeechSynthesizer::delegate(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/delegate
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::set_delegate(
   self : NSSpeechSynthesizer,
   value : NSSpeechSynthesizerDelegate?,
@@ -276702,9 +277322,10 @@ pub fn NSSpeechSynthesizer::set_delegate(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/voice()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::voice(self : NSSpeechSynthesizer) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -276714,9 +277335,10 @@ pub fn NSSpeechSynthesizer::voice(self : NSSpeechSynthesizer) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/setvoice(_:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::set_voice(
   self : NSSpeechSynthesizer,
   voice : @Foundation.NSString?,
@@ -276734,7 +277356,10 @@ pub fn NSSpeechSynthesizer::set_voice(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/rate
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::rate(self : NSSpeechSynthesizer) -> Double {
   @Objc2Runtime.msg_send_f32(
     self.as_object(),
@@ -276743,7 +277368,10 @@ pub fn NSSpeechSynthesizer::rate(self : NSSpeechSynthesizer) -> Double {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/rate
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::set_rate(
   self : NSSpeechSynthesizer,
   value : Double,
@@ -276756,7 +277384,10 @@ pub fn NSSpeechSynthesizer::set_rate(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/volume
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::volume(self : NSSpeechSynthesizer) -> Double {
   @Objc2Runtime.msg_send_f32(
     self.as_object(),
@@ -276765,7 +277396,10 @@ pub fn NSSpeechSynthesizer::volume(self : NSSpeechSynthesizer) -> Double {
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/volume
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::set_volume(
   self : NSSpeechSynthesizer,
   value : Double,
@@ -276778,9 +277412,10 @@ pub fn NSSpeechSynthesizer::set_volume(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/usesfeedbackwindow
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::uses_feedback_window(
   self : NSSpeechSynthesizer,
 ) -> Bool {
@@ -276791,9 +277426,10 @@ pub fn NSSpeechSynthesizer::uses_feedback_window(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/usesfeedbackwindow
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::set_uses_feedback_window(
   self : NSSpeechSynthesizer,
   value : Bool,
@@ -276806,7 +277442,10 @@ pub fn NSSpeechSynthesizer::set_uses_feedback_window(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/addspeechdictionary(_:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::add_speech_dictionary(
   self : NSSpeechSynthesizer,
   speech_dictionary : @Foundation.NSDictionary,
@@ -276819,7 +277458,10 @@ pub fn NSSpeechSynthesizer::add_speech_dictionary(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/phonemes(from:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::phonemes_from_text(
   self : NSSpeechSynthesizer,
   text : S,
@@ -276841,7 +277483,10 @@ pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::phonemes_from_text(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/object(forproperty:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::object_for_property(
   self : NSSpeechSynthesizer,
   property : S,
@@ -276862,7 +277507,10 @@ pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::object_for_property(
 }
 
 ///|
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/setobject(_:forproperty:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::set_object(
   self : NSSpeechSynthesizer,
   object : @Foundation.NSObject?,
@@ -276887,9 +277535,10 @@ pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::set_object(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/isanyapplicationspeaking
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::is_any_application_speaking() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -276898,9 +277547,10 @@ pub fn NSSpeechSynthesizer::is_any_application_speaking() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/defaultvoice
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::default_voice() -> String {
   @Objc2Runtime.nsstring_to_string(
     @Foundation.NSString::from_object(
@@ -276917,9 +277567,10 @@ pub fn NSSpeechSynthesizer::default_voice() -> String {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/availablevoices
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::available_voices() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -276937,9 +277588,10 @@ pub fn NSSpeechSynthesizer::available_voices() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspeechsynthesizer/attributes(forvoice:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::attributes_for_voice(
   voice : S,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] {
@@ -276959,9 +277611,10 @@ pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::attributes_for_voice(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -276970,9 +277623,10 @@ pub fn NSSpeechSynthesizer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -276981,9 +277635,10 @@ pub fn NSSpeechSynthesizer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::init(
   self : NSSpeechSynthesizer,
 ) -> NSSpeechSynthesizer {
@@ -277000,9 +277655,10 @@ pub fn NSSpeechSynthesizer::init(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::new() -> NSSpeechSynthesizer {
   NSSpeechSynthesizer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -277017,9 +277673,10 @@ pub fn NSSpeechSynthesizer::new() -> NSSpeechSynthesizer {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::alloc() -> NSSpeechSynthesizer {
   NSSpeechSynthesizer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -277034,9 +277691,10 @@ pub fn NSSpeechSynthesizer::alloc() -> NSSpeechSynthesizer {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -277048,9 +277706,10 @@ pub fn NSSpeechSynthesizer::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -277062,9 +277721,10 @@ pub fn NSSpeechSynthesizer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -277081,9 +277741,10 @@ pub fn NSSpeechSynthesizer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -277093,9 +277754,10 @@ pub fn NSSpeechSynthesizer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -277105,9 +277767,10 @@ pub fn NSSpeechSynthesizer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -277117,9 +277780,10 @@ pub fn NSSpeechSynthesizer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -277128,9 +277792,10 @@ pub fn NSSpeechSynthesizer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -277139,9 +277804,10 @@ pub fn NSSpeechSynthesizer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -277150,9 +277816,10 @@ pub fn NSSpeechSynthesizer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -277166,9 +277833,10 @@ pub fn NSSpeechSynthesizer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -277182,9 +277850,10 @@ pub fn NSSpeechSynthesizer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -277193,9 +277862,10 @@ pub fn NSSpeechSynthesizer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -277205,9 +277875,10 @@ pub fn NSSpeechSynthesizer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -277231,9 +277902,10 @@ pub fn NSSpeechSynthesizer::cancel_previous_perform_requests_with_target_selecto
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -277245,9 +277917,10 @@ pub fn NSSpeechSynthesizer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -277256,9 +277929,10 @@ pub fn NSSpeechSynthesizer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -277267,9 +277941,10 @@ pub fn NSSpeechSynthesizer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -277289,9 +277964,10 @@ pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::key_paths_for_values_aff
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -277304,9 +277980,10 @@ pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::automatically_notifies_o
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -277324,9 +278001,10 @@ pub fn[S : @Foundation.ToNSString] NSSpeechSynthesizer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -277344,9 +278022,10 @@ pub fn NSSpeechSynthesizer::class_fallbacks_for_keyed_archiver() -> @Foundation.
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSSpeechSynthesizer"),
@@ -277358,6 +278037,7 @@ pub fn NSSpeechSynthesizer::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `NSSpeechSynthesizer::alloc()` then `NSSpeechSynthesizer::init_with_voice`.
+#deprecated("Apple SDK: macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead.")
 pub fn NSSpeechSynthesizer::new_with_voice(
   voice : @Foundation.NSString?,
 ) -> NSSpeechSynthesizer? {
@@ -278663,9 +279343,10 @@ pub fn[S : @Foundation.ToNSString] NSSpellChecker::set_language(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -guessesForWordRange:inString:language:inSpellDocumentWithTag instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspellchecker/guessesforword:
+#deprecated("Apple SDK: macOS 10.6. Use -guessesForWordRange:inString:language:inSpellDocumentWithTag instead.")
 pub fn[S : @Foundation.ToNSString] NSSpellChecker::guesses_for_word(
   self : NSSpellChecker,
   word : S,
@@ -278684,9 +279365,10 @@ pub fn[S : @Foundation.ToNSString] NSSpellChecker::guesses_for_word(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsspellchecker/forgetword:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn[S : @Foundation.ToNSString] NSSpellChecker::forget_word(
   self : NSSpellChecker,
   word : S,
@@ -279418,9 +280100,10 @@ pub fn NSSplitView::remove_arranged_subview(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssplitview/setispanesplitter:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSSplitView::set_is_pane_splitter(
   self : NSSplitView,
   flag : Bool,
@@ -279433,9 +280116,10 @@ pub fn NSSplitView::set_is_pane_splitter(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssplitview/ispanesplitter
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSSplitView::is_pane_splitter(self : NSSplitView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -281306,9 +281990,10 @@ pub fn NSSplitViewController::split_view_can_collapse_subview(
 }
 
 ///|
-/// Deprecated: macOS 10.15 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. NSSplitView no longer supports collapsing sections via double-click. This delegate method is never called, and NSSplitViewController's implementation always returns NO.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssplitviewcontroller/splitview(_:shouldcollapsesubview:fordoubleclickondividerat:)
+#deprecated("Apple SDK: macOS 10.15. NSSplitView no longer supports collapsing sections via double-click. This delegate method is never called, and NSSplitViewController's implementation always returns NO.")
 pub fn NSSplitViewController::split_view_should_collapse_subview(
   self : NSSplitViewController,
   split_view : NSSplitView,
@@ -284141,9 +284826,10 @@ pub fn NSSavePanel::run_modal(self : NSSavePanel) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -URL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssavepanel/filename
+#deprecated("Apple SDK: macOS 10.6. Use -URL instead.")
 pub fn NSSavePanel::filename(self : NSSavePanel) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -284154,9 +284840,10 @@ pub fn NSSavePanel::filename(self : NSSavePanel) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -directoryURL instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssavepanel/directory
+#deprecated("Apple SDK: macOS 10.6. Use -directoryURL instead.")
 pub fn NSSavePanel::directory(self : NSSavePanel) -> String {
   @Objc2Runtime.msg_send_str_nonnull(
     self.as_object(),
@@ -284167,9 +284854,10 @@ pub fn NSSavePanel::directory(self : NSSavePanel) -> String {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -setDirectoryURL: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssavepanel/setdirectory:
+#deprecated("Apple SDK: macOS 10.6. Use -setDirectoryURL: instead.")
 pub fn NSSavePanel::set_directory(
   self : NSSavePanel,
   path : @Foundation.NSString?,
@@ -284187,9 +284875,10 @@ pub fn NSSavePanel::set_directory(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -allowedContentTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssavepanel/requiredfiletype
+#deprecated("Apple SDK: macOS 10.6. Use -allowedContentTypes instead.")
 pub fn NSSavePanel::required_file_type(self : NSSavePanel) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -284199,9 +284888,10 @@ pub fn NSSavePanel::required_file_type(self : NSSavePanel) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -allowedContentTypes: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssavepanel/setrequiredfiletype:
+#deprecated("Apple SDK: macOS 10.6. Use -allowedContentTypes: instead.")
 pub fn NSSavePanel::set_required_file_type(
   self : NSSavePanel,
   type_ : @Foundation.NSString?,
@@ -284231,9 +284921,10 @@ extern "C" fn nssavepanel_beginSheetForDirectory_file_modalForWindow_modalDelega
 ) -> Unit = "objc2_NSSavePanel_beginSheetForDirectory_file_modalForWindow_modalDelegate_didEndSelector_contextInfo_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use beginSheetModalForWindow:completionHandler: instead. The following parameters are replaced by properties: 'path' is replaced by 'directoryURL' and 'name' by 'nameFieldStringValue'.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssavepanel/beginsheetfordirectory:file:modalforwindow:modaldelegate:didendselector:contextinfo:
+#deprecated("Apple SDK: macOS 10.6. Use beginSheetModalForWindow:completionHandler: instead. The following parameters are replaced by properties: 'path' is replaced by 'directoryURL' and 'name' by 'nameFieldStringValue'.")
 pub fn NSSavePanel::begin_sheet_for_directory(
   self : NSSavePanel,
   path : @Foundation.NSString?,
@@ -284278,9 +284969,10 @@ pub fn NSSavePanel::begin_sheet_for_directory(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -runModal instead. The following parameters are replaced by properties: 'path' is replaced by 'directoryURL' and 'name' by 'nameFieldStringValue'.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssavepanel/runmodalfordirectory:file:
+#deprecated("Apple SDK: macOS 10.6. Use -runModal instead. The following parameters are replaced by properties: 'path' is replaced by 'directoryURL' and 'name' by 'nameFieldStringValue'.")
 pub fn NSSavePanel::run_modal_for_directory(
   self : NSSavePanel,
   path? : @Foundation.NSString,
@@ -284306,9 +284998,10 @@ pub fn NSSavePanel::run_modal_for_directory(
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3. Default implementation does nothing.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssavepanel/selecttext:
+#deprecated("Apple SDK: macOS 10.3. Default implementation does nothing.")
 pub fn NSSavePanel::select_text(
   self : NSSavePanel,
   sender? : @Foundation.NSObject,
@@ -284329,9 +285022,10 @@ pub fn NSSavePanel::select_text(
 /// `NSSavePanel`: An array of NSStrings specifying the file types the user can save the file as. The file type can be a common file extension, or a UTI. A nil value indicates that any file type can be used. If the array is not nil and the array contains no items, an exception will be raised. If no extension is given by the user, the first item in the allowedFileTypes will be used as the extension for the save panel. If the user specifies a type not in the array, and 'allowsOtherFileTypes' is YES, they will be presented with another dialog when prompted to save. The default value is 'nil'.
 /// `NSOpenPanel`: On versions less than 10.6, this property is ignored. For applications that link against 10.6 and higher, this property will determine which files should be enabled in the open panel. Using the deprecated methods to show the open panel (the ones that take a "types:" parameter) will overwrite this value, and should not be used. The allowedFileTypes can be changed while the panel is running (ie: from an accessory view). The file type can be a common file extension, or a UTI. This is also known as the "enabled file types". A nil value indicates that all files should be enabled.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use -allowedContentTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssavepanel/allowedfiletypes
+#deprecated("Apple SDK: macOS 12.0. Use -allowedContentTypes instead.")
 pub fn NSSavePanel::allowed_file_types(
   self : NSSavePanel,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString]? {
@@ -284351,9 +285045,10 @@ pub fn NSSavePanel::allowed_file_types(
 /// `NSSavePanel`: An array of NSStrings specifying the file types the user can save the file as. The file type can be a common file extension, or a UTI. A nil value indicates that any file type can be used. If the array is not nil and the array contains no items, an exception will be raised. If no extension is given by the user, the first item in the allowedFileTypes will be used as the extension for the save panel. If the user specifies a type not in the array, and 'allowsOtherFileTypes' is YES, they will be presented with another dialog when prompted to save. The default value is 'nil'.
 /// `NSOpenPanel`: On versions less than 10.6, this property is ignored. For applications that link against 10.6 and higher, this property will determine which files should be enabled in the open panel. Using the deprecated methods to show the open panel (the ones that take a "types:" parameter) will overwrite this value, and should not be used. The allowedFileTypes can be changed while the panel is running (ie: from an accessory view). The file type can be a common file extension, or a UTI. This is also known as the "enabled file types". A nil value indicates that all files should be enabled.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. Use -allowedContentTypes instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssavepanel/allowedfiletypes
+#deprecated("Apple SDK: macOS 12.0. Use -allowedContentTypes instead.")
 pub fn NSSavePanel::set_allowed_file_types(
   self : NSSavePanel,
   value : @Foundation.NSArrayOf[@Foundation.NSString]?,
@@ -285390,9 +286085,10 @@ pub fn NSOpenPanel::set_accessory_view_disclosed(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenpanel/filenames
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSOpenPanel::filenames(self : NSOpenPanel) -> @Foundation.NSArray {
   @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -285420,9 +286116,10 @@ extern "C" fn nsopenpanel_beginSheetForDirectory_file_types_modalForWindow_modal
 ) -> Unit = "objc2_NSOpenPanel_beginSheetForDirectory_file_types_modalForWindow_modalDelegate_didEndSelector_contextInfo_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenpanel/beginsheetfordirectory:file:types:modalforwindow:modaldelegate:didendselector:contextinfo:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSOpenPanel::begin_sheet_for_directory(
   self : NSOpenPanel,
   path : @Foundation.NSString?,
@@ -285487,9 +286184,10 @@ extern "C" fn nsopenpanel_beginForDirectory_file_types_modelessDelegate_didEndSe
 ) -> Unit = "objc2_NSOpenPanel_beginForDirectory_file_types_modelessDelegate_didEndSelector_contextInfo_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenpanel/beginfordirectory:file:types:modelessdelegate:didendselector:contextinfo:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSOpenPanel::begin_for_directory(
   self : NSOpenPanel,
   path : @Foundation.NSString?,
@@ -285543,9 +286241,10 @@ extern "C" fn nsopenpanel_runModalForDirectory_file_types_(
 ) -> Int64 = "objc2_NSOpenPanel_runModalForDirectory_file_types_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenpanel/runmodalfordirectory:file:types:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSOpenPanel::run_modal_for_directory(
   self : NSOpenPanel,
   path? : @Foundation.NSString,
@@ -285578,9 +286277,10 @@ pub fn NSOpenPanel::run_modal_for_directory(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenpanel/runmodalfortypes:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSOpenPanel::run_modal_for_types(
   self : NSOpenPanel,
   file_types? : @Foundation.NSArray,
@@ -286552,9 +287252,10 @@ pub fn NSPageLayout::print_info(self : NSPageLayout) -> NSPrintInfo? {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nspagelayout/setaccessoryview:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSPageLayout::set_accessory_view(
   self : NSPageLayout,
   accessory_view : NSView,
@@ -286567,9 +287268,10 @@ pub fn NSPageLayout::set_accessory_view(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nspagelayout/accessoryview
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSPageLayout::accessory_view(self : NSPageLayout) -> NSView? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -286583,9 +287285,10 @@ pub fn NSPageLayout::accessory_view(self : NSPageLayout) -> NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nspagelayout/readprintinfo
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSPageLayout::read_print_info(self : NSPageLayout) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -286594,9 +287297,10 @@ pub fn NSPageLayout::read_print_info(self : NSPageLayout) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nspagelayout/writeprintinfo
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSPageLayout::write_print_info(self : NSPageLayout) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -292792,9 +293496,10 @@ pub fn NSPrintOperation::clean_up_operation(self : NSPrintOperation) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Use -[NSPrintPanel addAccessoryController:] and -[NSPrintPanel removeAccessoryController:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintoperation/setaccessoryview:
+#deprecated("Apple SDK: macOS 10.5. Use -[NSPrintPanel addAccessoryController:] and -[NSPrintPanel removeAccessoryController:] instead.")
 pub fn NSPrintOperation::set_accessory_view(
   self : NSPrintOperation,
   view : NSView?,
@@ -292812,9 +293517,10 @@ pub fn NSPrintOperation::set_accessory_view(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Use -[NSPrintPanel accessoryControllers] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintoperation/accessoryview
+#deprecated("Apple SDK: macOS 10.5. Use -[NSPrintPanel accessoryControllers] instead.")
 pub fn NSPrintOperation::accessory_view(self : NSPrintOperation) -> NSView? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -292828,9 +293534,10 @@ pub fn NSPrintOperation::accessory_view(self : NSPrintOperation) -> NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintoperation/setjobstylehint:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSPrintOperation::set_job_style_hint(
   self : NSPrintOperation,
   hint : @Foundation.NSString?,
@@ -292848,9 +293555,10 @@ pub fn NSPrintOperation::set_job_style_hint(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintoperation/jobstylehint
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSPrintOperation::job_style_hint(self : NSPrintOperation) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -292860,9 +293568,10 @@ pub fn NSPrintOperation::job_style_hint(self : NSPrintOperation) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use -setShowsPrintPanel: and -setShowsProgressPanel: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintoperation/setshowpanels:
+#deprecated("Apple SDK: macOS 10.4. Use -setShowsPrintPanel: and -setShowsProgressPanel: instead.")
 pub fn NSPrintOperation::set_show_panels(
   self : NSPrintOperation,
   flag : Bool,
@@ -292875,9 +293584,10 @@ pub fn NSPrintOperation::set_show_panels(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4. Use -showsPrintPanel and -showsProgressPanel instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintoperation/showpanels
+#deprecated("Apple SDK: macOS 10.4. Use -showsPrintPanel and -showsProgressPanel instead.")
 pub fn NSPrintOperation::show_panels(self : NSPrintOperation) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -293503,9 +294213,10 @@ pub fn NSPrintPanel::print_info(self : NSPrintPanel) -> NSPrintInfo {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Use -addAccessoryController instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintpanel/setaccessoryview:
+#deprecated("Apple SDK: macOS 10.5. Use -addAccessoryController instead.")
 pub fn NSPrintPanel::set_accessory_view(
   self : NSPrintPanel,
   accessory_view : NSView?,
@@ -293523,9 +294234,10 @@ pub fn NSPrintPanel::set_accessory_view(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. Use -accessoryControllers instead. For compatibility this returns the view of the first accessory controller, or nil.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintpanel/accessoryview
+#deprecated("Apple SDK: macOS 10.5. Use -accessoryControllers instead. For compatibility this returns the view of the first accessory controller, or nil.")
 pub fn NSPrintPanel::accessory_view(self : NSPrintPanel) -> NSView? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -293539,9 +294251,10 @@ pub fn NSPrintPanel::accessory_view(self : NSPrintPanel) -> NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintpanel/updatefromprintinfo
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSPrintPanel::update_from_print_info(self : NSPrintPanel) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -293550,9 +294263,10 @@ pub fn NSPrintPanel::update_from_print_info(self : NSPrintPanel) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprintpanel/finalwriteprintinfo
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSPrintPanel::final_write_print_info(self : NSPrintPanel) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -296586,9 +297300,10 @@ pub fn NSScreen::display_link_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -convertRectToBacking: or -backingScaleFactor instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscreen/userspacescalefactor
+#deprecated("Apple SDK: macOS 10.7. Use -convertRectToBacking: or -backingScaleFactor instead.")
 pub fn NSScreen::user_space_scale_factor(self : NSScreen) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -297199,9 +297914,10 @@ extern "C" fn nsscroller_scrollerWidthForControlSize_(
 ) -> Double = "objc2_NSScroller_scrollerWidthForControlSize_"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use +scrollerWidthForControlSize:scrollerStyle: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscroller/scrollerwidthforcontrolsize:
+#deprecated("Apple SDK: macOS 10.7. Use +scrollerWidthForControlSize:scrollerStyle: instead.")
 pub fn NSScroller::scroller_width_for_control_size(
   control_size : NSControlSize,
 ) -> Double {
@@ -297211,9 +297927,10 @@ pub fn NSScroller::scroller_width_for_control_size(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use +scrollerWidthForControlSize:scrollerStyle: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscroller/scrollerwidth
+#deprecated("Apple SDK: macOS 10.7. Use +scrollerWidthForControlSize:scrollerStyle: instead.")
 pub fn NSScroller::scroller_width() -> Double {
   @Objc2Runtime.msg_send_f64_class(
     @Objc2Runtime.class_get(b"NSScroller"),
@@ -297230,9 +297947,10 @@ extern "C" fn nsscroller_setFloatValue_knobProportion_(
 ) -> Unit = "objc2_NSScroller_setFloatValue_knobProportion_"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscroller/setfloatvalue:knobproportion:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSScroller::set_float_value(
   self : NSScroller,
   value : Double,
@@ -297243,9 +297961,10 @@ pub fn NSScroller::set_float_value(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Has had no effect since 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscroller/arrowsposition
+#deprecated("Apple SDK: macOS 10.14. Has had no effect since 10.7.")
 pub fn NSScroller::arrows_position(self : NSScroller) -> NSScrollArrowPosition {
   (
     @Objc2Runtime.enum_from_i64(
@@ -297257,9 +297976,10 @@ pub fn NSScroller::arrows_position(self : NSScroller) -> NSScrollArrowPosition {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Has had no effect since 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscroller/arrowsposition
+#deprecated("Apple SDK: macOS 10.14. Has had no effect since 10.7.")
 pub fn NSScroller::set_arrows_position(
   self : NSScroller,
   value : NSScrollArrowPosition,
@@ -297272,9 +297992,10 @@ pub fn NSScroller::set_arrows_position(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Has had no effect since 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscroller/controltint
+#deprecated("Apple SDK: macOS 10.14. Has had no effect since 10.7.")
 pub fn NSScroller::control_tint(self : NSScroller) -> NSControlTint {
   (
     @Objc2Runtime.enum_from_i64(
@@ -297286,9 +298007,10 @@ pub fn NSScroller::control_tint(self : NSScroller) -> NSControlTint {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Has had no effect since 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscroller/controltint
+#deprecated("Apple SDK: macOS 10.14. Has had no effect since 10.7.")
 pub fn NSScroller::set_control_tint(
   self : NSScroller,
   value : NSControlTint,
@@ -297301,9 +298023,10 @@ pub fn NSScroller::set_control_tint(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Has had no effect since 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscroller/highlight(_:)
+#deprecated("Apple SDK: macOS 10.14. Has had no effect since 10.7.")
 pub fn NSScroller::highlight(self : NSScroller, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -297313,9 +298036,10 @@ pub fn NSScroller::highlight(self : NSScroller, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Not invoked since 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscroller/trackscrollbuttons(with:)
+#deprecated("Apple SDK: macOS 10.14. Not invoked since 10.7.")
 pub fn NSScroller::track_scroll_buttons(
   self : NSScroller,
   event : NSEvent,
@@ -297328,9 +298052,10 @@ pub fn NSScroller::track_scroll_buttons(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Not invoked on any macOS version.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscroller/drawparts
+#deprecated("Apple SDK: macOS 10.7. Not invoked on any macOS version.")
 pub fn NSScroller::draw_parts(self : NSScroller) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -297339,9 +298064,10 @@ pub fn NSScroller::draw_parts(self : NSScroller) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Scrollers don't have arrows as of 10.7.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscroller/drawarrow(_:highlight:)
+#deprecated("Apple SDK: macOS 10.14. Scrollers don't have arrows as of 10.7.")
 pub fn NSScroller::draw_arrow(
   self : NSScroller,
   which_arrow : NSScrollerArrow,
@@ -298589,9 +299315,10 @@ extern "C" fn nsscrollview_frameSizeForContentSize_hasHorizontalScroller_hasVert
 ) -> Double = "objc2_NSScrollView_frameSizeForContentSize_hasHorizontalScroller_hasVerticalScroller_borderType__pack"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use +frameSizeForContentSize:horizontalScrollerClass:verticalScrollerClass:borderType:controlSize:scrollerStyle: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscrollview/framesizeforcontentsize:hashorizontalscroller:hasverticalscroller:bordertype:
+#deprecated("Apple SDK: macOS 10.7. Use +frameSizeForContentSize:horizontalScrollerClass:verticalScrollerClass:borderType:controlSize:scrollerStyle: instead.")
 pub fn NSScrollView::frame_size_for_content_size(
   c_size : @CoreFoundation.CGSize,
   has_horizontal_scroller~ : Bool,
@@ -298623,9 +299350,10 @@ extern "C" fn nsscrollview_contentSizeForFrameSize_hasHorizontalScroller_hasVert
 ) -> Double = "objc2_NSScrollView_contentSizeForFrameSize_hasHorizontalScroller_hasVerticalScroller_borderType__pack"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. +contentSizeForFrameSize:horizontalScrollerClass:verticalScrollerClass:borderType:controlSize:scrollerStyle: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsscrollview/contentsizeforframesize:hashorizontalscroller:hasverticalscroller:bordertype:
+#deprecated("Apple SDK: macOS 10.7. +contentSizeForFrameSize:horizontalScrollerClass:verticalScrollerClass:borderType:controlSize:scrollerStyle: instead.")
 pub fn NSScrollView::content_size_for_frame_size(
   f_size : @CoreFoundation.CGSize,
   has_horizontal_scroller~ : Bool,
@@ -305370,9 +306098,10 @@ pub fn NSSliderCell::draw_tick_marks(self : NSSliderCell) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -setTitleCell: had no effect since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslidercell/settitlecell:
+#deprecated("Apple SDK: macOS 10.9. -setTitleCell: had no effect since 10.0.")
 pub fn NSSliderCell::set_title_cell(self : NSSliderCell, cell : NSCell) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -305382,9 +306111,10 @@ pub fn NSSliderCell::set_title_cell(self : NSSliderCell, cell : NSCell) -> Unit 
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -titleCell has returned nil since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslidercell/titlecell
+#deprecated("Apple SDK: macOS 10.9. -titleCell has returned nil since 10.0.")
 pub fn NSSliderCell::title_cell(self : NSSliderCell) -> @Foundation.NSObject? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -305398,9 +306128,10 @@ pub fn NSSliderCell::title_cell(self : NSSliderCell) -> @Foundation.NSObject? {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -setTitleColor: had no effect since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslidercell/settitlecolor:
+#deprecated("Apple SDK: macOS 10.9. -setTitleColor: had no effect since 10.0.")
 pub fn NSSliderCell::set_title_color(
   self : NSSliderCell,
   new_color : NSColor,
@@ -305413,9 +306144,10 @@ pub fn NSSliderCell::set_title_color(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -titleColor has returned nil since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslidercell/titlecolor
+#deprecated("Apple SDK: macOS 10.9. -titleColor has returned nil since 10.0.")
 pub fn NSSliderCell::title_color(self : NSSliderCell) -> NSColor? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -305429,9 +306161,10 @@ pub fn NSSliderCell::title_color(self : NSSliderCell) -> NSColor? {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -setTitleFont: had no effect since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslidercell/settitlefont:
+#deprecated("Apple SDK: macOS 10.9. -setTitleFont: had no effect since 10.0.")
 pub fn NSSliderCell::set_title_font(
   self : NSSliderCell,
   font_obj : NSFont,
@@ -305444,9 +306177,10 @@ pub fn NSSliderCell::set_title_font(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -titleFont has returned nil since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslidercell/titlefont
+#deprecated("Apple SDK: macOS 10.9. -titleFont has returned nil since 10.0.")
 pub fn NSSliderCell::title_font(self : NSSliderCell) -> NSFont? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -305460,9 +306194,10 @@ pub fn NSSliderCell::title_font(self : NSSliderCell) -> NSFont? {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -title has returned nil since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslidercell/title
+#deprecated("Apple SDK: macOS 10.9. -title has returned nil since 10.0.")
 pub fn NSSliderCell::title(self : NSSliderCell) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -305472,9 +306207,10 @@ pub fn NSSliderCell::title(self : NSSliderCell) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -setTitle: had no effect since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslidercell/settitle:
+#deprecated("Apple SDK: macOS 10.9. -setTitle: had no effect since 10.0.")
 pub fn[S : @Foundation.ToNSString] NSSliderCell::set_title(
   self : NSSliderCell,
   string : S,
@@ -305488,9 +306224,10 @@ pub fn[S : @Foundation.ToNSString] NSSliderCell::set_title(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -knobThickness has returned 0 since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslidercell/setknobthickness:
+#deprecated("Apple SDK: macOS 10.9. -knobThickness has returned 0 since 10.0.")
 pub fn NSSliderCell::set_knob_thickness(
   self : NSSliderCell,
   thickness : Double,
@@ -305503,9 +306240,10 @@ pub fn NSSliderCell::set_knob_thickness(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -setImage: had no effect since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslidercell/setimage:
+#deprecated("Apple SDK: macOS 10.9. -setImage: had no effect since 10.0.")
 pub fn NSSliderCell::set_image(
   self : NSSliderCell,
   background_image : NSImage,
@@ -305518,9 +306256,10 @@ pub fn NSSliderCell::set_image(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -image has returned nil since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslidercell/image
+#deprecated("Apple SDK: macOS 10.9. -image has returned nil since 10.0.")
 pub fn NSSliderCell::image(self : NSSliderCell) -> NSImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -306452,9 +307191,10 @@ pub fn NSSlider::slider_with_value(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -setTitleCell: had no effect since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslider/settitlecell:
+#deprecated("Apple SDK: macOS 10.9. -setTitleCell: had no effect since 10.0.")
 pub fn NSSlider::set_title_cell(self : NSSlider, cell : NSCell) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -306464,9 +307204,10 @@ pub fn NSSlider::set_title_cell(self : NSSlider, cell : NSCell) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -titleCell has returned nil since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslider/titlecell
+#deprecated("Apple SDK: macOS 10.9. -titleCell has returned nil since 10.0.")
 pub fn NSSlider::title_cell(self : NSSlider) -> @Foundation.NSObject? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -306480,9 +307221,10 @@ pub fn NSSlider::title_cell(self : NSSlider) -> @Foundation.NSObject? {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -setTitleColor: had no effect since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslider/settitlecolor:
+#deprecated("Apple SDK: macOS 10.9. -setTitleColor: had no effect since 10.0.")
 pub fn NSSlider::set_title_color(self : NSSlider, new_color : NSColor) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -306492,9 +307234,10 @@ pub fn NSSlider::set_title_color(self : NSSlider, new_color : NSColor) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -titleColor has returned nil since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslider/titlecolor
+#deprecated("Apple SDK: macOS 10.9. -titleColor has returned nil since 10.0.")
 pub fn NSSlider::title_color(self : NSSlider) -> NSColor? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -306508,9 +307251,10 @@ pub fn NSSlider::title_color(self : NSSlider) -> NSColor? {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -setTitleFont: had no effect since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslider/settitlefont:
+#deprecated("Apple SDK: macOS 10.9. -setTitleFont: had no effect since 10.0.")
 pub fn NSSlider::set_title_font(self : NSSlider, font_obj : NSFont) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -306520,9 +307264,10 @@ pub fn NSSlider::set_title_font(self : NSSlider, font_obj : NSFont) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -titleFont has returned nil since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslider/titlefont
+#deprecated("Apple SDK: macOS 10.9. -titleFont has returned nil since 10.0.")
 pub fn NSSlider::title_font(self : NSSlider) -> NSFont? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -306536,9 +307281,10 @@ pub fn NSSlider::title_font(self : NSSlider) -> NSFont? {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -title has returned nil since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslider/title
+#deprecated("Apple SDK: macOS 10.9. -title has returned nil since 10.0.")
 pub fn NSSlider::title(self : NSSlider) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -306548,9 +307294,10 @@ pub fn NSSlider::title(self : NSSlider) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -setTitle: had no effect since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslider/settitle:
+#deprecated("Apple SDK: macOS 10.9. -setTitle: had no effect since 10.0.")
 pub fn[S : @Foundation.ToNSString] NSSlider::set_title(
   self : NSSlider,
   string : S,
@@ -306564,9 +307311,10 @@ pub fn[S : @Foundation.ToNSString] NSSlider::set_title(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -knobThickness has returned 0 since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslider/setknobthickness:
+#deprecated("Apple SDK: macOS 10.9. -knobThickness has returned 0 since 10.0.")
 pub fn NSSlider::set_knob_thickness(
   self : NSSlider,
   thickness : Double,
@@ -306579,9 +307327,10 @@ pub fn NSSlider::set_knob_thickness(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -setImage: had no effect since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslider/setimage:
+#deprecated("Apple SDK: macOS 10.9. -setImage: had no effect since 10.0.")
 pub fn NSSlider::set_image(self : NSSlider, background_image : NSImage) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -306591,9 +307340,10 @@ pub fn NSSlider::set_image(self : NSSlider, background_image : NSImage) -> Unit 
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9. -image has returned nil since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsslider/image
+#deprecated("Apple SDK: macOS 10.9. -image has returned nil since 10.0.")
 pub fn NSSlider::image(self : NSSlider) -> NSImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -307698,9 +308448,10 @@ pub fn NSStackView::views(self : NSStackView) -> @Foundation.NSArrayOf[NSView] {
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Set -distribution to NSStackViewDistributionEqualSpacing instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstackview/hasequalspacing
+#deprecated("Apple SDK: macOS 10.11. Set -distribution to NSStackViewDistributionEqualSpacing instead.")
 pub fn NSStackView::has_equal_spacing(self : NSStackView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -307709,9 +308460,10 @@ pub fn NSStackView::has_equal_spacing(self : NSStackView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Set -distribution to NSStackViewDistributionEqualSpacing instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstackview/hasequalspacing
+#deprecated("Apple SDK: macOS 10.11. Set -distribution to NSStackViewDistributionEqualSpacing instead.")
 pub fn NSStackView::set_has_equal_spacing(
   self : NSStackView,
   value : Bool,
@@ -313853,9 +314605,10 @@ pub fn NSTextField::set_imports_graphics(
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Use `-setTitle:` instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextfield/settitlewithmnemonic:
+#deprecated("Apple SDK: macOS 10.8. Use `-setTitle:` instead.")
 pub fn[S : @Foundation.ToNSString] NSTextField::set_title_with_mnemonic(
   self : NSTextField,
   string_with_ampersand : S,
@@ -320724,7 +321477,10 @@ pub fn NSLayoutManager::rect_array_for_glyph_range(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.11.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/usesscreenfonts
+#deprecated("Apple SDK: macOS 10.11.")
 pub fn NSLayoutManager::uses_screen_fonts(self : NSLayoutManager) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -320733,7 +321489,10 @@ pub fn NSLayoutManager::uses_screen_fonts(self : NSLayoutManager) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.11.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/usesscreenfonts
+#deprecated("Apple SDK: macOS 10.11.")
 pub fn NSLayoutManager::set_uses_screen_fonts(
   self : NSLayoutManager,
   value : Bool,
@@ -320746,7 +321505,10 @@ pub fn NSLayoutManager::set_uses_screen_fonts(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.11.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/substitutefont(for:)
+#deprecated("Apple SDK: macOS 10.11.")
 pub fn NSLayoutManager::substitute_font_for_font(
   self : NSLayoutManager,
   original_font : NSFont,
@@ -320775,7 +321537,10 @@ extern "C" fn nslayoutmanager_insertGlyphs_length_forStartingGlyphAtIndex_charac
 ) -> Unit = "objc2_NSLayoutManager_insertGlyphs_length_forStartingGlyphAtIndex_characterIndex_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/insertglyphs(_:length:forstartingglyphat:characterindex:)
+#deprecated("Apple SDK: macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.")
 pub fn NSLayoutManager::insert_glyphs(
   self : NSLayoutManager,
   glyphs : Bytes,
@@ -320804,7 +321569,10 @@ extern "C" fn nslayoutmanager_insertGlyph_atGlyphIndex_characterIndex_(
 ) -> Unit = "objc2_NSLayoutManager_insertGlyph_atGlyphIndex_characterIndex_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/insertglyph(_:atglyphindex:characterindex:)
+#deprecated("Apple SDK: macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.")
 pub fn NSLayoutManager::insert_glyph(
   self : NSLayoutManager,
   glyph : NSGlyph,
@@ -320830,7 +321598,10 @@ extern "C" fn nslayoutmanager_replaceGlyphAtIndex_withGlyph_(
 ) -> Unit = "objc2_NSLayoutManager_replaceGlyphAtIndex_withGlyph_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/replaceglyph(at:withglyph:)
+#deprecated("Apple SDK: macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.")
 pub fn NSLayoutManager::replace_glyph_at_index(
   self : NSLayoutManager,
   glyph_index : UInt64,
@@ -320845,7 +321616,10 @@ pub fn NSLayoutManager::replace_glyph_at_index(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/deleteglyphs(in:)
+#deprecated("Apple SDK: macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.")
 pub fn NSLayoutManager::delete_glyphs_in_range(
   self : NSLayoutManager,
   glyph_range : @Foundation.NSRange,
@@ -320859,7 +321633,10 @@ pub fn NSLayoutManager::delete_glyphs_in_range(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/setcharacterindex(_:forglyphat:)
+#deprecated("Apple SDK: macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.")
 pub fn NSLayoutManager::set_character_index(
   self : NSLayoutManager,
   char_index : UInt64,
@@ -320875,7 +321652,10 @@ pub fn NSLayoutManager::set_character_index(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/setintattribute(_:value:forglyphat:)
+#deprecated("Apple SDK: macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.")
 pub fn NSLayoutManager::set_int_attribute(
   self : NSLayoutManager,
   attribute_tag : Int64,
@@ -320894,7 +321674,10 @@ pub fn NSLayoutManager::set_int_attribute(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/invalidateglyphs(onlayoutinvalidationforglyphrange:)
+#deprecated("Apple SDK: macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead.")
 pub fn NSLayoutManager::invalidate_glyphs_on_layout_invalidation_for_glyph_range(
   self : NSLayoutManager,
   glyph_range : @Foundation.NSRange,
@@ -320918,7 +321701,10 @@ extern "C" fn nslayoutmanager_intAttribute_forGlyphAtIndex_(
 ) -> Int64 = "objc2_NSLayoutManager_intAttribute_forGlyphAtIndex_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels: instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/intattribute(_:forglyphat:)
+#deprecated("Apple SDK: macOS 10.11. Use -getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels: instead.")
 pub fn NSLayoutManager::int_attribute(
   self : NSLayoutManager,
   attribute_tag : Int64,
@@ -320945,7 +321731,10 @@ extern "C" fn nslayoutmanager_getGlyphsInRange_glyphs_characterIndexes_glyphInsc
 ) -> Int64 = "objc2_NSLayoutManager_getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels: instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/getglyphs(in:glyphs:characterindexes:glyphinscriptions:elasticbits:)
+#deprecated("Apple SDK: macOS 10.11. Use -getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels: instead.")
 pub fn NSLayoutManager::get_glyphs_in_range_glyphs_character_indexes(
   self : NSLayoutManager,
   glyph_range : @Foundation.NSRange,
@@ -320983,7 +321772,10 @@ extern "C" fn nslayoutmanager_getGlyphsInRange_glyphs_characterIndexes_glyphInsc
 ) -> Int64 = "objc2_NSLayoutManager_getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits_bidiLevels_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels: instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/getglyphs(in:glyphs:characterindexes:glyphinscriptions:elasticbits:bidilevels:)
+#deprecated("Apple SDK: macOS 10.11. Use -getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels: instead.")
 pub fn NSLayoutManager::get_glyphs_in_range_glyphs_character_indexes_glyph_inscriptions_elastic_bits_bidi_levels(
   self : NSLayoutManager,
   glyph_range : @Foundation.NSRange,
@@ -321017,7 +321809,10 @@ extern "C" fn nslayoutmanager_getGlyphs_range_(
 ) -> Int64 = "objc2_NSLayoutManager_getGlyphs_range_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels: instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/getglyphs(_:range:)
+#deprecated("Apple SDK: macOS 10.11. Use -getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels: instead.")
 pub fn NSLayoutManager::get_glyphs(
   self : NSLayoutManager,
   glyph_array : Bytes,
@@ -321042,7 +321837,10 @@ extern "C" fn nslayoutmanager_invalidateLayoutForCharacterRange_isSoft_actualCha
 ) -> Unit = "objc2_NSLayoutManager_invalidateLayoutForCharacterRange_isSoft_actualCharacterRange_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -invalidateLayoutForCharacterRange:actualCharacterRange: instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/invalidatelayout(forcharacterrange:issoft:actualcharacterrange:)
+#deprecated("Apple SDK: macOS 10.11. Use -invalidateLayoutForCharacterRange:actualCharacterRange: instead.")
 pub fn NSLayoutManager::invalidate_layout_for_character_range_is_soft_actual_character_range(
   self : NSLayoutManager,
   char_range : @Foundation.NSRange,
@@ -321078,7 +321876,10 @@ extern "C" fn nslayoutmanager_textStorage_edited_range_changeInLength_invalidate
 ) -> Unit = "objc2_NSLayoutManager_textStorage_edited_range_changeInLength_invalidatedRange_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -processEditingForTextStorage:edited:range:changeInLength:invalidatedRange: instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/textstorage(_:edited:range:changeinlength:invalidatedrange:)
+#deprecated("Apple SDK: macOS 10.11. Use -processEditingForTextStorage:edited:range:changeInLength:invalidatedRange: instead.")
 pub fn NSLayoutManager::text_storage_edited(
   self : NSLayoutManager,
   str : NSTextStorage,
@@ -321114,7 +321915,10 @@ extern "C" fn nslayoutmanager_setLocations_startingGlyphIndexes_count_forGlyphRa
 ) -> Unit = "objc2_NSLayoutManager_setLocations_startingGlyphIndexes_count_forGlyphRange_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -setLocation:forStartOfGlyphRange: instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/setlocations(_:startingglyphindexes:count:forglyphrange:)
+#deprecated("Apple SDK: macOS 10.11. Use -setLocation:forStartOfGlyphRange: instead.")
 pub fn NSLayoutManager::set_locations(
   self : NSLayoutManager,
   locations : @Objc2Runtime.Ptr,
@@ -321151,7 +321955,10 @@ extern "C" fn nslayoutmanager_showPackedGlyphs_length_glyphRange_atPoint_font_co
 ) -> Unit = "objc2_NSLayoutManager_showPackedGlyphs_length_glyphRange_atPoint_font_color_printingAdjustment_"
 
 ///|
+/// Deprecated (SDK): macOS 10.7. Use -showCGGlyphs:positions:count:font:matrix:attributes:inContext: instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/showpackedglyphs:length:glyphrange:atpoint:font:color:printingadjustment:
+#deprecated("Apple SDK: macOS 10.7. Use -showCGGlyphs:positions:count:font:matrix:attributes:inContext: instead.")
 pub fn NSLayoutManager::show_packed_glyphs(
   self : NSLayoutManager,
   glyphs : Bytes,
@@ -321197,9 +322004,10 @@ extern "C" fn nslayoutmanager_showCGGlyphs_positions_count_font_matrix_attribute
 ) -> Unit = "objc2_NSLayoutManager_showCGGlyphs_positions_count_font_matrix_attributes_inContext_"
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/showcgglyphs(_:positions:count:font:matrix:attributes:in:)
+#deprecated("Apple SDK: macOS 10.15.")
 pub fn NSLayoutManager::show_cg_glyphs_positions_count_font_matrix_attributes_in_context(
   self : NSLayoutManager,
   glyphs : ArrayView[Int32],
@@ -321259,9 +322067,10 @@ pub fn NSLayoutManager::show_cg_glyphs_positions_count_font_matrix_attributes_in
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Please use usesDefaultHyphenation or -[NSParagraphStyle hyphenationFactor] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/hyphenationfactor
+#deprecated("Apple SDK: macOS 10.15. Please use usesDefaultHyphenation or -[NSParagraphStyle hyphenationFactor] instead.")
 pub fn NSLayoutManager::hyphenation_factor(self : NSLayoutManager) -> Double {
   @Objc2Runtime.msg_send_f32(
     self.as_object(),
@@ -321270,9 +322079,10 @@ pub fn NSLayoutManager::hyphenation_factor(self : NSLayoutManager) -> Double {
 }
 
 ///|
-/// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.15. Please use usesDefaultHyphenation or -[NSParagraphStyle hyphenationFactor] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nslayoutmanager/hyphenationfactor
+#deprecated("Apple SDK: macOS 10.15. Please use usesDefaultHyphenation or -[NSParagraphStyle hyphenationFactor] instead.")
 pub fn NSLayoutManager::set_hyphenation_factor(
   self : NSLayoutManager,
   value : Double,
@@ -322324,7 +323134,10 @@ pub fn NSTextContainer::line_fragment_rect_for_proposed_rect_sweep_direction_mov
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.11.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextcontainer/contains(_:)
+#deprecated("Apple SDK: macOS 10.11.")
 pub fn NSTextContainer::contains_point(
   self : NSTextContainer,
   point : @CoreFoundation.CGPoint,
@@ -325168,9 +325981,10 @@ pub fn NSToolbar::set_centered_item_identifier(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSTitlebarAccessoryViewController with NSWindow instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/fullscreenaccessoryview
+#deprecated("Apple SDK: macOS 10.13. Use NSTitlebarAccessoryViewController with NSWindow instead.")
 pub fn NSToolbar::full_screen_accessory_view(self : NSToolbar) -> NSView? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -325184,9 +325998,10 @@ pub fn NSToolbar::full_screen_accessory_view(self : NSToolbar) -> NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSTitlebarAccessoryViewController with NSWindow instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/fullscreenaccessoryview
+#deprecated("Apple SDK: macOS 10.13. Use NSTitlebarAccessoryViewController with NSWindow instead.")
 pub fn NSToolbar::set_full_screen_accessory_view(
   self : NSToolbar,
   value : NSView?,
@@ -325204,9 +326019,10 @@ pub fn NSToolbar::set_full_screen_accessory_view(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSTitlebarAccessoryViewController and its fullScreenMinHeight property with NSWindow instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/fullscreenaccessoryviewminheight
+#deprecated("Apple SDK: macOS 10.13. Use NSTitlebarAccessoryViewController and its fullScreenMinHeight property with NSWindow instead.")
 pub fn NSToolbar::full_screen_accessory_view_min_height(
   self : NSToolbar,
 ) -> Double {
@@ -325217,9 +326033,10 @@ pub fn NSToolbar::full_screen_accessory_view_min_height(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSTitlebarAccessoryViewController and its fullScreenMinHeight property with NSWindow instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/fullscreenaccessoryviewminheight
+#deprecated("Apple SDK: macOS 10.13. Use NSTitlebarAccessoryViewController and its fullScreenMinHeight property with NSWindow instead.")
 pub fn NSToolbar::set_full_screen_accessory_view_min_height(
   self : NSToolbar,
   value : Double,
@@ -325232,9 +326049,10 @@ pub fn NSToolbar::set_full_screen_accessory_view_min_height(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSTitlebarAccessoryViewController with NSWindow instead. The max height of a titlebar accessory is implied by its view's height.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/fullscreenaccessoryviewmaxheight
+#deprecated("Apple SDK: macOS 10.13. Use NSTitlebarAccessoryViewController with NSWindow instead. The max height of a titlebar accessory is implied by its view's height.")
 pub fn NSToolbar::full_screen_accessory_view_max_height(
   self : NSToolbar,
 ) -> Double {
@@ -325245,9 +326063,10 @@ pub fn NSToolbar::full_screen_accessory_view_max_height(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSTitlebarAccessoryViewController with NSWindow instead. The max height of a titlebar accessory is implied by its view's height.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/fullscreenaccessoryviewmaxheight
+#deprecated("Apple SDK: macOS 10.13. Use NSTitlebarAccessoryViewController with NSWindow instead. The max height of a titlebar accessory is implied by its view's height.")
 pub fn NSToolbar::set_full_screen_accessory_view_max_height(
   self : NSToolbar,
   value : Double,
@@ -325260,7 +326079,10 @@ pub fn NSToolbar::set_full_screen_accessory_view_max_height(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/showsbaselineseparator
+#deprecated("Apple SDK: macOS 15.0. No longer supported.")
 pub fn NSToolbar::shows_baseline_separator(self : NSToolbar) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -325269,7 +326091,10 @@ pub fn NSToolbar::shows_baseline_separator(self : NSToolbar) -> Bool {
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0. No longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/showsbaselineseparator
+#deprecated("Apple SDK: macOS 15.0. No longer supported.")
 pub fn NSToolbar::set_shows_baseline_separator(
   self : NSToolbar,
   value : Bool,
@@ -325282,7 +326107,10 @@ pub fn NSToolbar::set_shows_baseline_separator(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use -itemIdentifiers and -displayMode instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/configuration
+#deprecated("Apple SDK: macOS 15.0. Use -itemIdentifiers and -displayMode instead.")
 pub fn NSToolbar::configuration_dictionary(
   self : NSToolbar,
 ) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] {
@@ -325300,7 +326128,10 @@ pub fn NSToolbar::configuration_dictionary(
 }
 
 ///|
+/// Deprecated (SDK): macOS 15.0. Use -setItemIdentifiers: and -setDisplayMode: instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbar/setconfiguration(_:)
+#deprecated("Apple SDK: macOS 15.0. Use -setItemIdentifiers: and -setDisplayMode: instead.")
 pub fn NSToolbar::set_configuration_from_dictionary(
   self : NSToolbar,
   config_dict : @Foundation.NSDictionary,
@@ -326289,9 +327120,10 @@ pub fn NSToolbarItem::set_hidden(
 /// If you do not set a min/max size, the view's size properties will be calculated using constraints. Apps linked before 10.14 will use the view's current size.
 /// In general, apps should rely on the automatic measurements and constraints to define min/max sizes rather than setting these properties since this will account for localizations.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. This property is no longer recommended. Instead, let the system automatically measure the size of the view using constraints.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbaritem/minsize
+#deprecated("Apple SDK: macOS 12.0. This property is no longer recommended. Instead, let the system automatically measure the size of the view using constraints.")
 pub fn NSToolbarItem::min_size(self : NSToolbarItem) -> @CoreFoundation.CGSize {
   let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(
     self.as_object(),
@@ -326306,9 +327138,10 @@ pub fn NSToolbarItem::min_size(self : NSToolbarItem) -> @CoreFoundation.CGSize {
 /// If you do not set a min/max size, the view's size properties will be calculated using constraints. Apps linked before 10.14 will use the view's current size.
 /// In general, apps should rely on the automatic measurements and constraints to define min/max sizes rather than setting these properties since this will account for localizations.
 ///
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. This property is no longer recommended. Instead, let the system automatically measure the size of the view using constraints.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbaritem/minsize
+#deprecated("Apple SDK: macOS 12.0. This property is no longer recommended. Instead, let the system automatically measure the size of the view using constraints.")
 pub fn NSToolbarItem::set_min_size(
   self : NSToolbarItem,
   value : @CoreFoundation.CGSize,
@@ -326322,9 +327155,10 @@ pub fn NSToolbarItem::set_min_size(
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. This property is no longer recommended. Instead, let the system automatically measure the size of the view using constraints.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbaritem/maxsize
+#deprecated("Apple SDK: macOS 12.0. This property is no longer recommended. Instead, let the system automatically measure the size of the view using constraints.")
 pub fn NSToolbarItem::max_size(self : NSToolbarItem) -> @CoreFoundation.CGSize {
   let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(
     self.as_object(),
@@ -326334,9 +327168,10 @@ pub fn NSToolbarItem::max_size(self : NSToolbarItem) -> @CoreFoundation.CGSize {
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. This property is no longer recommended. Instead, let the system automatically measure the size of the view using constraints.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbaritem/maxsize
+#deprecated("Apple SDK: macOS 12.0. This property is no longer recommended. Instead, let the system automatically measure the size of the view using constraints.")
 pub fn NSToolbarItem::set_max_size(
   self : NSToolbarItem,
   value : @CoreFoundation.CGSize,
@@ -326475,7 +327310,10 @@ pub fn NSToolbarItem::set_autovalidates(
 ///|
 /// Duplicate items outside of spaces are not allowed.
 ///
+/// Deprecated (SDK): macOS 15.0. Duplicates are no longer supported.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nstoolbaritem/allowsduplicatesintoolbar
+#deprecated("Apple SDK: macOS 15.0. Duplicates are no longer supported.")
 pub fn NSToolbarItem::allows_duplicates_in_toolbar(
   self : NSToolbarItem,
 ) -> Bool {
@@ -335015,9 +335853,10 @@ pub fn NSComboButton::new_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/currentinputmanager
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::current_input_manager() -> NSInputManager? {
   match
     @Objc2Runtime.msg_send_id(
@@ -335031,9 +335870,10 @@ pub fn NSInputManager::current_input_manager() -> NSInputManager? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/cycletonextinputlanguage:
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::cycle_to_next_input_language(
   sender? : @Foundation.NSObject,
 ) -> Unit {
@@ -335050,9 +335890,10 @@ pub fn NSInputManager::cycle_to_next_input_language(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/cycletonextinputserverinlanguage:
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::cycle_to_next_input_server_in_language(
   sender? : @Foundation.NSObject,
 ) -> Unit {
@@ -335069,9 +335910,10 @@ pub fn NSInputManager::cycle_to_next_input_server_in_language(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/initwithname:host:
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSInputManager::init_with_name(
   self : NSInputManager,
   input_server_name : S,
@@ -335095,9 +335937,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSInputManager::
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/localizedinputmanagername
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::localized_input_manager_name(
   self : NSInputManager,
 ) -> String? {
@@ -335109,9 +335952,10 @@ pub fn NSInputManager::localized_input_manager_name(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/markedtextabandoned:
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::marked_text_abandoned(
   self : NSInputManager,
   cli : @Foundation.NSObject,
@@ -335124,9 +335968,10 @@ pub fn NSInputManager::marked_text_abandoned(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/markedtextselectionchanged:client:
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::marked_text_selection_changed(
   self : NSInputManager,
   new_sel : @Foundation.NSRange,
@@ -335143,9 +335988,10 @@ pub fn NSInputManager::marked_text_selection_changed(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/wantstointerpretallkeystrokes
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::wants_to_interpret_all_keystrokes(
   self : NSInputManager,
 ) -> Bool {
@@ -335156,9 +336002,10 @@ pub fn NSInputManager::wants_to_interpret_all_keystrokes(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/language
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::language(self : NSInputManager) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -335168,9 +336015,10 @@ pub fn NSInputManager::language(self : NSInputManager) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/image
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::image(self : NSInputManager) -> NSImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -335184,9 +336032,10 @@ pub fn NSInputManager::image(self : NSInputManager) -> NSImage? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/server
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::server(self : NSInputManager) -> NSInputServer? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -335200,9 +336049,10 @@ pub fn NSInputManager::server(self : NSInputManager) -> NSInputServer? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/wantstohandlemouseevents
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::wants_to_handle_mouse_events(
   self : NSInputManager,
 ) -> Bool {
@@ -335213,9 +336063,10 @@ pub fn NSInputManager::wants_to_handle_mouse_events(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/handlemouseevent:
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::handle_mouse_event(
   self : NSInputManager,
   mouse_event : NSEvent,
@@ -335228,9 +336079,10 @@ pub fn NSInputManager::handle_mouse_event(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputmanager/wantstodelaytextchangenotifications
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::wants_to_delay_text_change_notifications(
   self : NSInputManager,
 ) -> Bool {
@@ -335241,9 +336093,10 @@ pub fn NSInputManager::wants_to_delay_text_change_notifications(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335252,9 +336105,10 @@ pub fn NSInputManager::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335263,9 +336117,10 @@ pub fn NSInputManager::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::init(self : NSInputManager) -> NSInputManager {
   NSInputManager::from_object(
     @Objc2Runtime.nonnull_result(
@@ -335280,9 +336135,10 @@ pub fn NSInputManager::init(self : NSInputManager) -> NSInputManager {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::new() -> NSInputManager {
   NSInputManager::from_object(
     @Objc2Runtime.nonnull_result(
@@ -335297,9 +336153,10 @@ pub fn NSInputManager::new() -> NSInputManager {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::alloc() -> NSInputManager {
   NSInputManager::from_object(
     @Objc2Runtime.nonnull_result(
@@ -335314,9 +336171,10 @@ pub fn NSInputManager::alloc() -> NSInputManager {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335326,9 +336184,10 @@ pub fn NSInputManager::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -335340,9 +336199,10 @@ pub fn NSInputManager::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -335359,9 +336219,10 @@ pub fn NSInputManager::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335371,9 +336232,10 @@ pub fn NSInputManager::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335383,9 +336245,10 @@ pub fn NSInputManager::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335395,9 +336258,10 @@ pub fn NSInputManager::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335406,9 +336270,10 @@ pub fn NSInputManager::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335417,9 +336282,10 @@ pub fn NSInputManager::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335428,9 +336294,10 @@ pub fn NSInputManager::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -335444,9 +336311,10 @@ pub fn NSInputManager::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -335460,9 +336328,10 @@ pub fn NSInputManager::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335471,9 +336340,10 @@ pub fn NSInputManager::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335483,9 +336353,10 @@ pub fn NSInputManager::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -335509,9 +336380,10 @@ pub fn NSInputManager::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -335523,9 +336395,10 @@ pub fn NSInputManager::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335534,9 +336407,10 @@ pub fn NSInputManager::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -335545,9 +336419,10 @@ pub fn NSInputManager::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn[S : @Foundation.ToNSString] NSInputManager::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -335567,9 +336442,10 @@ pub fn[S : @Foundation.ToNSString] NSInputManager::key_paths_for_values_affectin
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn[S : @Foundation.ToNSString] NSInputManager::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -335582,9 +336458,10 @@ pub fn[S : @Foundation.ToNSString] NSInputManager::automatically_notifies_observ
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn[S : @Foundation.ToNSString] NSInputManager::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -335602,9 +336479,10 @@ pub fn[S : @Foundation.ToNSString] NSInputManager::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -335622,9 +336500,10 @@ pub fn NSInputManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArr
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSTextInputContext instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.6. Use NSTextInputContext instead.")
 pub fn NSInputManager::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSInputManager"),
@@ -338778,9 +339657,10 @@ pub fn NSTextView::text_content_storage(
 ///|
 /// *********************** Key binding entry-point
 ///
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use -insertText:replacementRange: from NSTextInputClient instead. Since the method is designed to be used solely by the input system, the message should never be sent to a text view from applications. Any content modifications should be via either NSTextStorage or NSText methods.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextview/inserttext(_:)
+#deprecated("Apple SDK: macOS 10.11. Use -insertText:replacementRange: from NSTextInputClient instead. Since the method is designed to be used solely by the input system, the message should never be sent to a text view from applications. Any content modifications should be via either NSTextStorage or NSText methods.")
 pub fn NSTextView::insert_text(
   self : NSTextView,
   insert_string : @Foundation.NSObject,
@@ -339021,9 +339901,10 @@ pub fn NSTextView::lower_baseline(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use the traditional shaped characters encoded in the Unicode standard. Access the characters via the character palette.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextview/toggletraditionalcharactershape(_:)
+#deprecated("Apple SDK: macOS 10.11. Use the traditional shaped characters encoded in the Unicode standard. Access the characters via the character palette.")
 pub fn NSTextView::toggle_traditional_character_shape(
   self : NSTextView,
   sender? : @Foundation.NSObject,
@@ -342456,9 +343337,10 @@ pub fn NSTextView::highlight(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use NSResponder's makeBaseWritingDirectionNatural:, makeBaseWritingDirectionLeftToRight:, and makeBaseWritingDirectionRightToLeft: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstextview/togglebasewritingdirection:
+#deprecated("Apple SDK: macOS 10.6. Use NSResponder's makeBaseWritingDirectionNatural:, makeBaseWritingDirectionLeftToRight:, and makeBaseWritingDirectionRightToLeft: instead.")
 pub fn NSTextView::toggle_base_writing_direction(
   self : NSTextView,
   sender? : @Foundation.NSObject,
@@ -349544,9 +350426,10 @@ pub fn NSTableView::set_uses_automatic_row_heights(
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/setdrawsgrid:
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn NSTableView::set_draws_grid(self : NSTableView, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -349556,9 +350439,10 @@ pub fn NSTableView::set_draws_grid(self : NSTableView, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/drawsgrid
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn NSTableView::draws_grid(self : NSTableView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -349567,9 +350451,10 @@ pub fn NSTableView::draws_grid(self : NSTableView) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/selectcolumn:byextendingselection:
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn NSTableView::select_column(
   self : NSTableView,
   column : Int64,
@@ -349585,9 +350470,10 @@ pub fn NSTableView::select_column(
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/selectrow:byextendingselection:
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn NSTableView::select_row(
   self : NSTableView,
   row : Int64,
@@ -349603,9 +350489,10 @@ pub fn NSTableView::select_row(
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/selectedcolumnenumerator
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn NSTableView::selected_column_enumerator(
   self : NSTableView,
 ) -> @Foundation.NSEnumerator {
@@ -349622,9 +350509,10 @@ pub fn NSTableView::selected_column_enumerator(
 }
 
 ///|
-/// Deprecated: macOS 10.3 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.3.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/selectedrowenumerator
+#deprecated("Apple SDK: macOS 10.3.")
 pub fn NSTableView::selected_row_enumerator(
   self : NSTableView,
 ) -> @Foundation.NSEnumerator {
@@ -349649,9 +350537,10 @@ extern "C" fn nstableview_dragImageForRows_event_dragImageOffset_(
 ) -> NullableObject = "objc2_NSTableView_dragImageForRows_event_dragImageOffset_"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/dragimageforrows:event:dragimageoffset:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSTableView::drag_image_for_rows_event_drag_image_offset(
   self : NSTableView,
   drag_rows : @Foundation.NSArray,
@@ -349671,9 +350560,10 @@ pub fn NSTableView::drag_image_for_rows_event_drag_image_offset(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/setautoresizesallcolumnstofit:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSTableView::set_autoresizes_all_columns_to_fit(
   self : NSTableView,
   flag : Bool,
@@ -349686,9 +350576,10 @@ pub fn NSTableView::set_autoresizes_all_columns_to_fit(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/autoresizesallcolumnstofit
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSTableView::autoresizes_all_columns_to_fit(self : NSTableView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -349707,9 +350598,10 @@ extern "C" fn nstableview_columnsInRect__pack(
 ) -> Int64 = "objc2_NSTableView_columnsInRect__pack"
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/columnsinrect:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSTableView::columns_in_rect(
   self : NSTableView,
   rect : @CoreFoundation.CGRect,
@@ -349729,9 +350621,10 @@ pub fn NSTableView::columns_in_rect(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use View Based TableView and -viewAtColumn:row:.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/preparedcell(atcolumn:row:)
+#deprecated("Apple SDK: macOS 10.10. Use View Based TableView and -viewAtColumn:row:.")
 pub fn NSTableView::prepared_cell_at_column(
   self : NSTableView,
   column : Int64,
@@ -349751,9 +350644,10 @@ pub fn NSTableView::prepared_cell_at_column(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use a View Based TableView with an NSTextField.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/textshouldbeginediting:
+#deprecated("Apple SDK: macOS 10.10. Use a View Based TableView with an NSTextField.")
 pub fn NSTableView::text_should_begin_editing(
   self : NSTableView,
   text_object : NSText,
@@ -349766,9 +350660,10 @@ pub fn NSTableView::text_should_begin_editing(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use a View Based TableView with an NSTextField.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/textshouldendediting:
+#deprecated("Apple SDK: macOS 10.10. Use a View Based TableView with an NSTextField.")
 pub fn NSTableView::text_should_end_editing(
   self : NSTableView,
   text_object : NSText,
@@ -349781,9 +350676,10 @@ pub fn NSTableView::text_should_end_editing(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use a View Based TableView with an NSTextField.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/textdidbeginediting:
+#deprecated("Apple SDK: macOS 10.10. Use a View Based TableView with an NSTextField.")
 pub fn NSTableView::text_did_begin_editing(
   self : NSTableView,
   notification : @Foundation.NSNotification,
@@ -349796,9 +350692,10 @@ pub fn NSTableView::text_did_begin_editing(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use a View Based TableView with an NSTextField.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/textdidendediting:
+#deprecated("Apple SDK: macOS 10.10. Use a View Based TableView with an NSTextField.")
 pub fn NSTableView::text_did_end_editing(
   self : NSTableView,
   notification : @Foundation.NSNotification,
@@ -349811,9 +350708,10 @@ pub fn NSTableView::text_did_end_editing(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use a View Based TableView with an NSTextField.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/textdidchange:
+#deprecated("Apple SDK: macOS 10.10. Use a View Based TableView with an NSTextField.")
 pub fn NSTableView::text_did_change(
   self : NSTableView,
   notification : @Foundation.NSNotification,
@@ -349835,9 +350733,10 @@ extern "C" fn nstableview_shouldFocusCell_atColumn_row_(
 ) -> Bool = "objc2_NSTableView_shouldFocusCell_atColumn_row_"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use a View Based TableView; observe the window’s firstResponder for focus change notifications.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/shouldfocuscell(_:atcolumn:row:)
+#deprecated("Apple SDK: macOS 10.10. Use a View Based TableView; observe the window’s firstResponder for focus change notifications.")
 pub fn NSTableView::should_focus_cell(
   self : NSTableView,
   cell : NSCell,
@@ -349854,9 +350753,10 @@ pub fn NSTableView::should_focus_cell(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use a View Based TableView and observe the window.firstResponder.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/focusedcolumn()
+#deprecated("Apple SDK: macOS 10.10. Use a View Based TableView and observe the window.firstResponder.")
 pub fn NSTableView::focused_column(self : NSTableView) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -349865,9 +350765,10 @@ pub fn NSTableView::focused_column(self : NSTableView) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use a View Based TableView; make a particular view the first responder with [window makeFirstResponder:view] to focus it.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/setfocusedcolumn(_:)
+#deprecated("Apple SDK: macOS 10.10. Use a View Based TableView; make a particular view the first responder with [window makeFirstResponder:view] to focus it.")
 pub fn NSTableView::set_focused_column(
   self : NSTableView,
   focused_column : Int64,
@@ -349880,9 +350781,10 @@ pub fn NSTableView::set_focused_column(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use a View Based TableView; directly interact with a particular view as required and call -performClick: on it, if necessary.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstableview/performclickoncell(atcolumn:row:)
+#deprecated("Apple SDK: macOS 10.10. Use a View Based TableView; directly interact with a particular view as required and call -performClick: on it, if necessary.")
 pub fn NSTableView::perform_click_on_cell_at_column(
   self : NSTableView,
   column : Int64,
@@ -351411,9 +352313,10 @@ pub fn NSTableColumn::set_hidden(self : NSTableColumn, value : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstablecolumn/setresizable:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSTableColumn::set_resizable(self : NSTableColumn, flag : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -351423,9 +352326,10 @@ pub fn NSTableColumn::set_resizable(self : NSTableColumn, flag : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstablecolumn/isresizable
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSTableColumn::is_resizable(self : NSTableColumn) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -358380,9 +359284,10 @@ pub fn NSTextSelectionManager::class_for_keyed_unarchiver() -> Class raise @Objc
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinputserver/initwithdelegate:name:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSInputServer::init_with_delegate(
   self : NSInputServer,
   delegate : @Foundation.NSObject,
@@ -358404,9 +359309,10 @@ pub fn[S : @Foundation.ToNSString] NSInputServer::init_with_delegate(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358415,9 +359321,10 @@ pub fn NSInputServer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358426,9 +359333,10 @@ pub fn NSInputServer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::init(self : NSInputServer) -> NSInputServer {
   NSInputServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -358443,9 +359351,10 @@ pub fn NSInputServer::init(self : NSInputServer) -> NSInputServer {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::new() -> NSInputServer {
   NSInputServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -358460,9 +359369,10 @@ pub fn NSInputServer::new() -> NSInputServer {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::alloc() -> NSInputServer {
   NSInputServer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -358477,9 +359387,10 @@ pub fn NSInputServer::alloc() -> NSInputServer {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358489,9 +359400,10 @@ pub fn NSInputServer::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -358503,9 +359415,10 @@ pub fn NSInputServer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -358522,9 +359435,10 @@ pub fn NSInputServer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358534,9 +359448,10 @@ pub fn NSInputServer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358546,9 +359461,10 @@ pub fn NSInputServer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358558,9 +359474,10 @@ pub fn NSInputServer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358569,9 +359486,10 @@ pub fn NSInputServer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358580,9 +359498,10 @@ pub fn NSInputServer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358591,9 +359510,10 @@ pub fn NSInputServer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -358607,9 +359527,10 @@ pub fn NSInputServer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -358623,9 +359544,10 @@ pub fn NSInputServer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358634,9 +359556,10 @@ pub fn NSInputServer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358646,9 +359569,10 @@ pub fn NSInputServer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -358672,9 +359596,10 @@ pub fn NSInputServer::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -358686,9 +359611,10 @@ pub fn NSInputServer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358697,9 +359623,10 @@ pub fn NSInputServer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -358708,9 +359635,10 @@ pub fn NSInputServer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSInputServer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -358730,9 +359658,10 @@ pub fn[S : @Foundation.ToNSString] NSInputServer::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSInputServer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -358745,9 +359674,10 @@ pub fn[S : @Foundation.ToNSString] NSInputServer::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn[S : @Foundation.ToNSString] NSInputServer::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -358765,9 +359695,10 @@ pub fn[S : @Foundation.ToNSString] NSInputServer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -358785,9 +359716,10 @@ pub fn NSInputServer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.6.")
 pub fn NSInputServer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSInputServer"),
@@ -362254,9 +363186,10 @@ pub fn NSProgressIndicator::set_displayed_when_stopped(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. The animationDelay property does nothing.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprogressindicator/animationdelay
+#deprecated("Apple SDK: macOS 10.6. The animationDelay property does nothing.")
 pub fn NSProgressIndicator::animation_delay(
   self : NSProgressIndicator,
 ) -> Double {
@@ -362267,9 +363200,10 @@ pub fn NSProgressIndicator::animation_delay(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. The animationDelay property does nothing.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprogressindicator/setanimationdelay:
+#deprecated("Apple SDK: macOS 10.6. The animationDelay property does nothing.")
 pub fn NSProgressIndicator::set_animation_delay(
   self : NSProgressIndicator,
   delay : Double,
@@ -362282,9 +363216,10 @@ pub fn NSProgressIndicator::set_animation_delay(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -startAnimation and -stopAnimation instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprogressindicator/animate:
+#deprecated("Apple SDK: macOS 10.6. Use -startAnimation and -stopAnimation instead.")
 pub fn NSProgressIndicator::animate(
   self : NSProgressIndicator,
   sender? : @Foundation.NSObject,
@@ -362302,9 +363237,10 @@ pub fn NSProgressIndicator::animate(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. The bezeled property is not respected on 10.15 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprogressindicator/isbezeled
+#deprecated("Apple SDK: macOS 14.0. The bezeled property is not respected on 10.15 and later.")
 pub fn NSProgressIndicator::is_bezeled(self : NSProgressIndicator) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -362313,9 +363249,10 @@ pub fn NSProgressIndicator::is_bezeled(self : NSProgressIndicator) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. The bezeled property is not respected on 10.15 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprogressindicator/isbezeled
+#deprecated("Apple SDK: macOS 14.0. The bezeled property is not respected on 10.15 and later.")
 pub fn NSProgressIndicator::set_bezeled(
   self : NSProgressIndicator,
   value : Bool,
@@ -362328,9 +363265,10 @@ pub fn NSProgressIndicator::set_bezeled(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. The controlTint property is not respected on 10.15 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprogressindicator/controltint
+#deprecated("Apple SDK: macOS 14.0. The controlTint property is not respected on 10.15 and later.")
 pub fn NSProgressIndicator::control_tint(
   self : NSProgressIndicator,
 ) -> NSControlTint {
@@ -362344,9 +363282,10 @@ pub fn NSProgressIndicator::control_tint(
 }
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. The controlTint property is not respected on 10.15 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsprogressindicator/controltint
+#deprecated("Apple SDK: macOS 14.0. The controlTint property is not respected on 10.15 and later.")
 pub fn NSProgressIndicator::set_control_tint(
   self : NSProgressIndicator,
   value : NSControlTint,
@@ -363390,9 +364329,10 @@ pub fn NSTabView::index_of_tab_view_item_with_identifier(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. The controlTint property is not respected on 10.14 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstabview/controltint
+#deprecated("Apple SDK: macOS 10.14. The controlTint property is not respected on 10.14 and later.")
 pub fn NSTabView::control_tint(self : NSTabView) -> NSControlTint {
   (
     @Objc2Runtime.enum_from_i64(
@@ -363404,9 +364344,10 @@ pub fn NSTabView::control_tint(self : NSTabView) -> NSControlTint {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. The controlTint property is not respected on 10.14 and later.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstabview/controltint
+#deprecated("Apple SDK: macOS 10.14. The controlTint property is not respected on 10.14 and later.")
 pub fn NSTabView::set_control_tint(
   self : NSTabView,
   value : NSControlTint,
@@ -366733,9 +367674,10 @@ pub fn NSBezierPath::contains_point(
 }
 
 ///|
-/// Deprecated: macOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbezierpath/cachesbezierpath
+#deprecated("Apple SDK: macOS 10.0.")
 pub fn NSBezierPath::caches_bezier_path(self : NSBezierPath) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -366744,9 +367686,10 @@ pub fn NSBezierPath::caches_bezier_path(self : NSBezierPath) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbezierpath/setcachesbezierpath:
+#deprecated("Apple SDK: macOS 10.0.")
 pub fn NSBezierPath::set_caches_bezier_path(
   self : NSBezierPath,
   flag : Bool,
@@ -366759,9 +367702,10 @@ pub fn NSBezierPath::set_caches_bezier_path(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -appendBezierPathWithCGGlyph:inFont: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbezierpath/appendglyph(_:in:)
+#deprecated("Apple SDK: macOS 10.14. Use -appendBezierPathWithCGGlyph:inFont: instead.")
 pub fn NSBezierPath::append_bezier_path_with_glyph(
   self : NSBezierPath,
   glyph : NSGlyph,
@@ -366786,9 +367730,10 @@ extern "C" fn nsbezierpath_appendBezierPathWithGlyphs_count_inFont_(
 ) -> Unit = "objc2_NSBezierPath_appendBezierPathWithGlyphs_count_inFont_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -appendBezierPathWithCGGlyphs:count:inFont: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbezierpath/appendglyphs(_:count:in:)
+#deprecated("Apple SDK: macOS 10.14. Use -appendBezierPathWithCGGlyphs:count:inFont: instead.")
 pub fn NSBezierPath::append_bezier_path_with_glyphs(
   self : NSBezierPath,
   glyphs : Bytes,
@@ -366812,9 +367757,10 @@ extern "C" fn nsbezierpath_appendBezierPathWithPackedGlyphs_(
 ) -> Unit = "objc2_NSBezierPath_appendBezierPathWithPackedGlyphs_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -appendBezierPathWithCGGlyphs:count:inFont: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsbezierpath/appendpackedglyphs(_:)
+#deprecated("Apple SDK: macOS 10.14. Use -appendBezierPathWithCGGlyphs:count:inFont: instead.")
 pub fn NSBezierPath::append_bezier_path_with_packed_glyphs(
   self : NSBezierPath,
   packed_glyphs : String,
@@ -369308,9 +370254,10 @@ pub fn NSStatusItem::set_action(self : NSStatusItem, value : Sel?) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.doubleAction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/doubleaction
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.doubleAction instead.")
 pub fn NSStatusItem::double_action(self : NSStatusItem) -> Sel {
   @Objc2Runtime.msg_send_sel(
     self.as_object(),
@@ -369319,9 +370266,10 @@ pub fn NSStatusItem::double_action(self : NSStatusItem) -> Sel {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.doubleAction instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/doubleaction
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.doubleAction instead.")
 pub fn NSStatusItem::set_double_action(
   self : NSStatusItem,
   value : Sel?,
@@ -369334,9 +370282,10 @@ pub fn NSStatusItem::set_double_action(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.title instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/title
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.title instead.")
 pub fn NSStatusItem::title(self : NSStatusItem) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -369346,9 +370295,10 @@ pub fn NSStatusItem::title(self : NSStatusItem) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.title instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/title
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.title instead.")
 pub fn NSStatusItem::set_title(
   self : NSStatusItem,
   value : @Foundation.NSString?,
@@ -369366,9 +370316,10 @@ pub fn NSStatusItem::set_title(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.attributedTitle instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/attributedtitle
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.attributedTitle instead.")
 pub fn NSStatusItem::attributed_title(
   self : NSStatusItem,
 ) -> @Foundation.NSAttributedString? {
@@ -369384,9 +370335,10 @@ pub fn NSStatusItem::attributed_title(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.attributedTitle instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/attributedtitle
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.attributedTitle instead.")
 pub fn NSStatusItem::set_attributed_title(
   self : NSStatusItem,
   value : @Foundation.NSAttributedString?,
@@ -369404,9 +370356,10 @@ pub fn NSStatusItem::set_attributed_title(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.image instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/image
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.image instead.")
 pub fn NSStatusItem::image(self : NSStatusItem) -> NSImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -369420,9 +370373,10 @@ pub fn NSStatusItem::image(self : NSStatusItem) -> NSImage? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.image instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/image
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.image instead.")
 pub fn NSStatusItem::set_image(self : NSStatusItem, value : NSImage?) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -369437,9 +370391,10 @@ pub fn NSStatusItem::set_image(self : NSStatusItem, value : NSImage?) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.alternateImage instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/alternateimage
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.alternateImage instead.")
 pub fn NSStatusItem::alternate_image(self : NSStatusItem) -> NSImage? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -369453,9 +370408,10 @@ pub fn NSStatusItem::alternate_image(self : NSStatusItem) -> NSImage? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.alternateImage instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/alternateimage
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.alternateImage instead.")
 pub fn NSStatusItem::set_alternate_image(
   self : NSStatusItem,
   value : NSImage?,
@@ -369473,9 +370429,10 @@ pub fn NSStatusItem::set_alternate_image(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.enabled instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/isenabled
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.enabled instead.")
 pub fn NSStatusItem::is_enabled(self : NSStatusItem) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -369484,9 +370441,10 @@ pub fn NSStatusItem::is_enabled(self : NSStatusItem) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.enabled instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/isenabled
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.enabled instead.")
 pub fn NSStatusItem::set_enabled(self : NSStatusItem, value : Bool) -> Unit {
   @Objc2Runtime.msg_send_void_bool(
     self.as_object(),
@@ -369496,9 +370454,10 @@ pub fn NSStatusItem::set_enabled(self : NSStatusItem, value : Bool) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.cell.highlightsBy instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/highlightmode
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.cell.highlightsBy instead.")
 pub fn NSStatusItem::highlight_mode(self : NSStatusItem) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -369507,9 +370466,10 @@ pub fn NSStatusItem::highlight_mode(self : NSStatusItem) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.cell.highlightsBy instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/highlightmode
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.cell.highlightsBy instead.")
 pub fn NSStatusItem::set_highlight_mode(
   self : NSStatusItem,
   value : Bool,
@@ -369522,9 +370482,10 @@ pub fn NSStatusItem::set_highlight_mode(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.toolTip instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/tooltip
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.toolTip instead.")
 pub fn NSStatusItem::tool_tip(self : NSStatusItem) -> String? {
   @Objc2Runtime.msg_send_str(
     self.as_object(),
@@ -369534,9 +370495,10 @@ pub fn NSStatusItem::tool_tip(self : NSStatusItem) -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button.toolTip instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/tooltip
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button.toolTip instead.")
 pub fn NSStatusItem::set_tool_tip(
   self : NSStatusItem,
   value : @Foundation.NSString?,
@@ -369554,9 +370516,10 @@ pub fn NSStatusItem::set_tool_tip(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the receiver's button's -sendActionOn: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/sendaction(on:)
+#deprecated("Apple SDK: macOS 10.14. Use the receiver's button's -sendActionOn: instead.")
 pub fn NSStatusItem::send_action_on(
   self : NSStatusItem,
   mask : @Objc2Runtime.Bitflags[NSEventMask],
@@ -369580,9 +370543,10 @@ extern "C" fn nsstatusitem_drawStatusBarBackgroundInRect_withHighlight_(
 ) -> Unit = "objc2_NSStatusItem_drawStatusBarBackgroundInRect_withHighlight_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the standard button instead which handles highlight drawing, making this method obsolete.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/drawstatusbarbackground(in:withhighlight:)
+#deprecated("Apple SDK: macOS 10.14. Use the standard button instead which handles highlight drawing, making this method obsolete.")
 pub fn NSStatusItem::draw_status_bar_background_in_rect(
   self : NSStatusItem,
   rect : @CoreFoundation.CGRect,
@@ -369600,9 +370564,10 @@ pub fn NSStatusItem::draw_status_bar_background_in_rect(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the menu property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsstatusitem/popupmenu(_:)
+#deprecated("Apple SDK: macOS 10.14. Use the menu property instead.")
 pub fn NSStatusItem::pop_up_status_item_menu(
   self : NSStatusItem,
   menu : NSMenu,
@@ -370810,9 +371775,10 @@ pub fn NSSound::set_playback_device_identifier(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssound/setchannelmapping:
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn NSSound::set_channel_mapping(
   self : NSSound,
   channel_mapping : @Foundation.NSArray,
@@ -370825,9 +371791,10 @@ pub fn NSSound::set_channel_mapping(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssound/channelmapping
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn NSSound::channel_mapping(self : NSSound) -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -370841,9 +371808,10 @@ pub fn NSSound::channel_mapping(self : NSSound) -> @Foundation.NSArray? {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssound/soundunfilteredfiletypes
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSSound::sound_unfiltered_file_types() -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id(
@@ -370857,9 +371825,10 @@ pub fn NSSound::sound_unfiltered_file_types() -> @Foundation.NSArray? {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssound/soundunfilteredpasteboardtypes
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSSound::sound_unfiltered_pasteboard_types() -> @Foundation.NSArray? {
   match
     @Objc2Runtime.msg_send_id(
@@ -371301,9 +372270,10 @@ pub fn NSSound::new_with_pasteboard(pasteboard : NSPasteboard) -> NSSound? {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmovie/initwithcoder:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::init_with_coder(
   self : NSMovie,
   coder : @Foundation.NSCoder,
@@ -371321,9 +372291,10 @@ pub fn NSMovie::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5. As of macOS 10.15 this method always returns nil.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsmovie/init
+#deprecated("Apple SDK: macOS 10.5. As of macOS 10.15 this method always returns nil.")
 pub fn NSMovie::init(self : NSMovie) -> NSMovie? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -371337,9 +372308,10 @@ pub fn NSMovie::init(self : NSMovie) -> NSMovie? {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371348,9 +372320,10 @@ pub fn NSMovie::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371359,9 +372332,10 @@ pub fn NSMovie::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::new() -> NSMovie {
   NSMovie::from_object(
     @Objc2Runtime.nonnull_result(
@@ -371376,9 +372350,10 @@ pub fn NSMovie::new() -> NSMovie {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::alloc() -> NSMovie {
   NSMovie::from_object(
     @Objc2Runtime.nonnull_result(
@@ -371393,9 +372368,10 @@ pub fn NSMovie::alloc() -> NSMovie {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371405,9 +372381,10 @@ pub fn NSMovie::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371417,9 +372394,10 @@ pub fn NSMovie::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -371436,9 +372414,10 @@ pub fn NSMovie::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371448,9 +372427,10 @@ pub fn NSMovie::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371460,9 +372440,10 @@ pub fn NSMovie::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371472,9 +372453,10 @@ pub fn NSMovie::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371483,9 +372465,10 @@ pub fn NSMovie::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371494,9 +372477,10 @@ pub fn NSMovie::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371505,9 +372489,10 @@ pub fn NSMovie::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -371521,9 +372506,10 @@ pub fn NSMovie::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -371537,9 +372523,10 @@ pub fn NSMovie::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371548,9 +372535,10 @@ pub fn NSMovie::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371560,9 +372548,10 @@ pub fn NSMovie::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -371586,9 +372575,10 @@ pub fn NSMovie::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -371600,9 +372590,10 @@ pub fn NSMovie::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371611,9 +372602,10 @@ pub fn NSMovie::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371622,9 +372614,10 @@ pub fn NSMovie::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn[S : @Foundation.ToNSString] NSMovie::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -371644,9 +372637,10 @@ pub fn[S : @Foundation.ToNSString] NSMovie::key_paths_for_values_affecting_value
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn[S : @Foundation.ToNSString] NSMovie::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -371659,9 +372653,10 @@ pub fn[S : @Foundation.ToNSString] NSMovie::automatically_notifies_observers_for
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn[S : @Foundation.ToNSString] NSMovie::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -371679,9 +372674,10 @@ pub fn[S : @Foundation.ToNSString] NSMovie::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -371699,9 +372695,10 @@ pub fn NSMovie::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSMovie"),
@@ -371713,6 +372710,7 @@ pub fn NSMovie::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `NSMovie::alloc()` then `NSMovie::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn NSMovie::new_with_coder(coder : @Foundation.NSCoder) -> NSMovie? {
   NSMovie::init_with_coder(NSMovie::alloc(), coder)
 }
@@ -372525,9 +373523,10 @@ extern "C" fn nsdrawer_initWithContentSize_preferredEdge_(
 ) -> NullableObject = "objc2_NSDrawer_initWithContentSize_preferredEdge_"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/init(contentsize:preferrededge:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::init_with_content_size(
   self : NSDrawer,
   content_size : @CoreFoundation.CGSize,
@@ -372548,9 +373547,10 @@ pub fn NSDrawer::init_with_content_size(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/parentwindow
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::parent_window(self : NSDrawer) -> NSWindow? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -372564,9 +373564,10 @@ pub fn NSDrawer::parent_window(self : NSDrawer) -> NSWindow? {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/parentwindow
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::set_parent_window(self : NSDrawer, value : NSWindow?) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -372581,9 +373582,10 @@ pub fn NSDrawer::set_parent_window(self : NSDrawer, value : NSWindow?) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/contentview
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::content_view(self : NSDrawer) -> NSView? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -372597,9 +373599,10 @@ pub fn NSDrawer::content_view(self : NSDrawer) -> NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/contentview
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::set_content_view(self : NSDrawer, value : NSView?) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -372614,9 +373617,10 @@ pub fn NSDrawer::set_content_view(self : NSDrawer, value : NSView?) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/preferrededge
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::preferred_edge(self : NSDrawer) -> @Foundation.NSRectEdge {
   (
     @Objc2Runtime.enum_from_i64(
@@ -372628,9 +373632,10 @@ pub fn NSDrawer::preferred_edge(self : NSDrawer) -> @Foundation.NSRectEdge {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/preferrededge
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::set_preferred_edge(
   self : NSDrawer,
   value : @Foundation.NSRectEdge,
@@ -372643,9 +373648,10 @@ pub fn NSDrawer::set_preferred_edge(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/delegate
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::delegate(self : NSDrawer) -> NSDrawerDelegate? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -372659,9 +373665,10 @@ pub fn NSDrawer::delegate(self : NSDrawer) -> NSDrawerDelegate? {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/delegate
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::set_delegate(
   self : NSDrawer,
   value : NSDrawerDelegate?,
@@ -372679,9 +373686,10 @@ pub fn NSDrawer::set_delegate(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/open()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::open(self : NSDrawer) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -372690,9 +373698,10 @@ pub fn NSDrawer::open(self : NSDrawer) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/open(on:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::open_on_edge(
   self : NSDrawer,
   edge : @Foundation.NSRectEdge,
@@ -372705,9 +373714,10 @@ pub fn NSDrawer::open_on_edge(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/close()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::close(self : NSDrawer) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -372716,9 +373726,10 @@ pub fn NSDrawer::close(self : NSDrawer) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/open(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::open_2(
   self : NSDrawer,
   sender? : @Foundation.NSObject,
@@ -372736,9 +373747,10 @@ pub fn NSDrawer::open_2(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/close(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::close_2(
   self : NSDrawer,
   sender? : @Foundation.NSObject,
@@ -372756,9 +373768,10 @@ pub fn NSDrawer::close_2(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/toggle(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::toggle(
   self : NSDrawer,
   sender? : @Foundation.NSObject,
@@ -372776,9 +373789,10 @@ pub fn NSDrawer::toggle(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/state-swift.property
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::state(self : NSDrawer) -> Int64 {
   @Objc2Runtime.msg_send_i64(
     self.as_object(),
@@ -372787,9 +373801,10 @@ pub fn NSDrawer::state(self : NSDrawer) -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/edge
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::edge(self : NSDrawer) -> @Foundation.NSRectEdge {
   (
     @Objc2Runtime.enum_from_i64(
@@ -372801,9 +373816,10 @@ pub fn NSDrawer::edge(self : NSDrawer) -> @Foundation.NSRectEdge {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/contentsize
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::content_size(self : NSDrawer) -> @CoreFoundation.CGSize {
   let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(
     self.as_object(),
@@ -372813,9 +373829,10 @@ pub fn NSDrawer::content_size(self : NSDrawer) -> @CoreFoundation.CGSize {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/contentsize
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::set_content_size(
   self : NSDrawer,
   value : @CoreFoundation.CGSize,
@@ -372829,9 +373846,10 @@ pub fn NSDrawer::set_content_size(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/mincontentsize
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::min_content_size(self : NSDrawer) -> @CoreFoundation.CGSize {
   let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(
     self.as_object(),
@@ -372841,9 +373859,10 @@ pub fn NSDrawer::min_content_size(self : NSDrawer) -> @CoreFoundation.CGSize {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/mincontentsize
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::set_min_content_size(
   self : NSDrawer,
   value : @CoreFoundation.CGSize,
@@ -372857,9 +373876,10 @@ pub fn NSDrawer::set_min_content_size(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/maxcontentsize
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::max_content_size(self : NSDrawer) -> @CoreFoundation.CGSize {
   let (objc2_v0, objc2_v1) = @Objc2Runtime.msg_send_d2_tuple(
     self.as_object(),
@@ -372869,9 +373889,10 @@ pub fn NSDrawer::max_content_size(self : NSDrawer) -> @CoreFoundation.CGSize {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/maxcontentsize
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::set_max_content_size(
   self : NSDrawer,
   value : @CoreFoundation.CGSize,
@@ -372885,9 +373906,10 @@ pub fn NSDrawer::set_max_content_size(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/leadingoffset
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::leading_offset(self : NSDrawer) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -372896,9 +373918,10 @@ pub fn NSDrawer::leading_offset(self : NSDrawer) -> Double {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/leadingoffset
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::set_leading_offset(self : NSDrawer, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
     self.as_object(),
@@ -372908,9 +373931,10 @@ pub fn NSDrawer::set_leading_offset(self : NSDrawer, value : Double) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/trailingoffset
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::trailing_offset(self : NSDrawer) -> Double {
   @Objc2Runtime.msg_send_f64(
     self.as_object(),
@@ -372919,9 +373943,10 @@ pub fn NSDrawer::trailing_offset(self : NSDrawer) -> Double {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdrawer/trailingoffset
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::set_trailing_offset(self : NSDrawer, value : Double) -> Unit {
   @Objc2Runtime.msg_send_void_f64(
     self.as_object(),
@@ -372931,9 +373956,10 @@ pub fn NSDrawer::set_trailing_offset(self : NSDrawer, value : Double) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::init(self : NSDrawer) -> NSDrawer {
   NSDrawer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -372948,9 +373974,10 @@ pub fn NSDrawer::init(self : NSDrawer) -> NSDrawer {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init(coder:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::init_with_coder(
   self : NSDrawer,
   coder : @Foundation.NSCoder,
@@ -372968,9 +373995,10 @@ pub fn NSDrawer::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -372988,9 +374016,10 @@ pub fn NSDrawer::restorable_state_key_paths() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn[S : @Foundation.ToNSString] NSDrawer::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -373009,9 +374038,10 @@ pub fn[S : @Foundation.ToNSString] NSDrawer::allowed_classes_for_restorable_stat
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373020,9 +374050,10 @@ pub fn NSDrawer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373031,9 +374062,10 @@ pub fn NSDrawer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::new() -> NSDrawer {
   NSDrawer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -373048,9 +374080,10 @@ pub fn NSDrawer::new() -> NSDrawer {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::alloc() -> NSDrawer {
   NSDrawer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -373065,9 +374098,10 @@ pub fn NSDrawer::alloc() -> NSDrawer {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373077,9 +374111,10 @@ pub fn NSDrawer::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool_id_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373089,9 +374124,10 @@ pub fn NSDrawer::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -373108,9 +374144,10 @@ pub fn NSDrawer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373120,9 +374157,10 @@ pub fn NSDrawer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373132,9 +374170,10 @@ pub fn NSDrawer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373144,9 +374183,10 @@ pub fn NSDrawer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373155,9 +374195,10 @@ pub fn NSDrawer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373166,9 +374207,10 @@ pub fn NSDrawer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373177,9 +374219,10 @@ pub fn NSDrawer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -373193,9 +374236,10 @@ pub fn NSDrawer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -373209,9 +374253,10 @@ pub fn NSDrawer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373220,9 +374265,10 @@ pub fn NSDrawer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373232,9 +374278,10 @@ pub fn NSDrawer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -373258,9 +374305,10 @@ pub fn NSDrawer::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -373272,9 +374320,10 @@ pub fn NSDrawer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373283,9 +374332,10 @@ pub fn NSDrawer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373294,9 +374344,10 @@ pub fn NSDrawer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn[S : @Foundation.ToNSString] NSDrawer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -373316,9 +374367,10 @@ pub fn[S : @Foundation.ToNSString] NSDrawer::key_paths_for_values_affecting_valu
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn[S : @Foundation.ToNSString] NSDrawer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -373331,9 +374383,10 @@ pub fn[S : @Foundation.ToNSString] NSDrawer::automatically_notifies_observers_fo
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn[S : @Foundation.ToNSString] NSDrawer::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -373351,9 +374404,10 @@ pub fn[S : @Foundation.ToNSString] NSDrawer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -373371,9 +374425,10 @@ pub fn NSDrawer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSDrawer"),
@@ -373401,6 +374456,7 @@ pub fn NSDrawer::new_with_content_size(
 
 ///|
 /// `NSDrawer::alloc()` then `NSDrawer::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.13. Drawers are deprecated; consider using NSSplitViewController.")
 pub fn NSDrawer::new_with_coder(coder : @Foundation.NSCoder) -> NSDrawer? {
   NSDrawer::init_with_coder(NSDrawer::alloc(), coder)
 }
@@ -373409,14 +374465,17 @@ pub fn NSDrawer::new_with_coder(coder : @Foundation.NSCoder) -> NSDrawer? {
 #borrow(obj, format)
 extern "C" fn nsopenglpixelformat_initWithCGLPixelFormatObj_(
   obj : Object,
-  format : @OpenGL.CGLPixelFormatObj,
+  format : @Objc2Runtime.CGLPixelFormatObj,
 ) -> NullableObject = "objc2_NSOpenGLPixelFormat_initWithCGLPixelFormatObj_"
 
 ///|
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelformat/init(cglpixelformatobj:)-2zqw4
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::init_with_cgl_pixel_format_obj(
   self : NSOpenGLPixelFormat,
-  format : @OpenGL.CGLPixelFormatObj,
+  format : @Objc2Runtime.CGLPixelFormatObj,
 ) -> NSOpenGLPixelFormat? {
   NSOpenGLPixelFormat::adopt(
     nsopenglpixelformat_initWithCGLPixelFormatObj_(self.as_object(), format),
@@ -373431,9 +374490,10 @@ extern "C" fn nsopenglpixelformat_initWithAttributes_(
 ) -> NullableObject = "objc2_NSOpenGLPixelFormat_initWithAttributes_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelformat/init(attributes:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::init_with_attributes(
   self : NSOpenGLPixelFormat,
   attribs : Bytes,
@@ -373444,9 +374504,10 @@ pub fn NSOpenGLPixelFormat::init_with_attributes(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -initWithAttributes: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelformat/initwithdata:
+#deprecated("Apple SDK: macOS 10.6. Use -initWithAttributes: instead.")
 pub fn NSOpenGLPixelFormat::init_with_data(
   self : NSOpenGLPixelFormat,
   attribs : @Foundation.NSData,
@@ -373464,9 +374525,10 @@ pub fn NSOpenGLPixelFormat::init_with_data(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelformat/attributes
+#deprecated("Apple SDK: macOS 10.6. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::attributes(
   self : NSOpenGLPixelFormat,
 ) -> @Foundation.NSData? {
@@ -373482,9 +374544,10 @@ pub fn NSOpenGLPixelFormat::attributes(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelformat/setattributes:
+#deprecated("Apple SDK: macOS 10.6. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::set_attributes(
   self : NSOpenGLPixelFormat,
   attribs : @Foundation.NSData,
@@ -373506,9 +374569,10 @@ extern "C" fn nsopenglpixelformat_getValues_forAttribute_forVirtualScreen_(
 ) -> Unit = "objc2_NSOpenGLPixelFormat_getValues_forAttribute_forVirtualScreen_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelformat/getvalues(_:forattribute:forvirtualscreen:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::get_values(
   self : NSOpenGLPixelFormat,
   vals : Bytes,
@@ -373526,9 +374590,10 @@ pub fn NSOpenGLPixelFormat::get_values(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelformat/numberofvirtualscreens
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::number_of_virtual_screens(
   self : NSOpenGLPixelFormat,
 ) -> Int32 {
@@ -373542,22 +374607,24 @@ pub fn NSOpenGLPixelFormat::number_of_virtual_screens(
 #borrow(obj)
 extern "C" fn nsopenglpixelformat_CGLPixelFormatObj(
   obj : Object,
-) -> @OpenGL.CGLPixelFormatObj = "objc2_NSOpenGLPixelFormat_CGLPixelFormatObj"
+) -> @Objc2Runtime.CGLPixelFormatObj = "objc2_NSOpenGLPixelFormat_CGLPixelFormatObj"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelformat/cglpixelformatobj
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::cgl_pixel_format_obj(
   self : NSOpenGLPixelFormat,
-) -> @OpenGL.CGLPixelFormatObj {
+) -> @Objc2Runtime.CGLPixelFormatObj {
   nsopenglpixelformat_CGLPixelFormatObj(self.as_object())
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373566,9 +374633,10 @@ pub fn NSOpenGLPixelFormat::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373577,9 +374645,10 @@ pub fn NSOpenGLPixelFormat::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::init(
   self : NSOpenGLPixelFormat,
 ) -> NSOpenGLPixelFormat {
@@ -373596,9 +374665,10 @@ pub fn NSOpenGLPixelFormat::init(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::new() -> NSOpenGLPixelFormat {
   NSOpenGLPixelFormat::from_object(
     @Objc2Runtime.nonnull_result(
@@ -373613,9 +374683,10 @@ pub fn NSOpenGLPixelFormat::new() -> NSOpenGLPixelFormat {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::alloc() -> NSOpenGLPixelFormat {
   NSOpenGLPixelFormat::from_object(
     @Objc2Runtime.nonnull_result(
@@ -373630,9 +374701,10 @@ pub fn NSOpenGLPixelFormat::alloc() -> NSOpenGLPixelFormat {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -373644,9 +374716,10 @@ pub fn NSOpenGLPixelFormat::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -373658,9 +374731,10 @@ pub fn NSOpenGLPixelFormat::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -373677,9 +374751,10 @@ pub fn NSOpenGLPixelFormat::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373689,9 +374764,10 @@ pub fn NSOpenGLPixelFormat::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373701,9 +374777,10 @@ pub fn NSOpenGLPixelFormat::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373713,9 +374790,10 @@ pub fn NSOpenGLPixelFormat::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373724,9 +374802,10 @@ pub fn NSOpenGLPixelFormat::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373735,9 +374814,10 @@ pub fn NSOpenGLPixelFormat::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373746,9 +374826,10 @@ pub fn NSOpenGLPixelFormat::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -373762,9 +374843,10 @@ pub fn NSOpenGLPixelFormat::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -373778,9 +374860,10 @@ pub fn NSOpenGLPixelFormat::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373789,9 +374872,10 @@ pub fn NSOpenGLPixelFormat::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373801,9 +374885,10 @@ pub fn NSOpenGLPixelFormat::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -373827,9 +374912,10 @@ pub fn NSOpenGLPixelFormat::cancel_previous_perform_requests_with_target_selecto
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -373841,9 +374927,10 @@ pub fn NSOpenGLPixelFormat::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373852,9 +374939,10 @@ pub fn NSOpenGLPixelFormat::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373863,9 +374951,10 @@ pub fn NSOpenGLPixelFormat::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLPixelFormat::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -373885,9 +374974,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLPixelFormat::key_paths_for_values_aff
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLPixelFormat::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -373900,9 +374990,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLPixelFormat::automatically_notifies_o
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLPixelFormat::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -373920,9 +375011,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLPixelFormat::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -373940,9 +375032,10 @@ pub fn NSOpenGLPixelFormat::class_fallbacks_for_keyed_archiver() -> @Foundation.
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelFormat"),
@@ -373954,8 +375047,9 @@ pub fn NSOpenGLPixelFormat::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `NSOpenGLPixelFormat::alloc()` then `NSOpenGLPixelFormat::init_with_cgl_pixel_format_obj`.
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::new_with_cgl_pixel_format_obj(
-  format : @OpenGL.CGLPixelFormatObj,
+  format : @Objc2Runtime.CGLPixelFormatObj,
 ) -> NSOpenGLPixelFormat? {
   NSOpenGLPixelFormat::init_with_cgl_pixel_format_obj(
     NSOpenGLPixelFormat::alloc(),
@@ -373967,6 +375061,7 @@ pub fn NSOpenGLPixelFormat::new_with_cgl_pixel_format_obj(
 
 ///|
 /// `NSOpenGLPixelFormat::alloc()` then `NSOpenGLPixelFormat::init_with_attributes`.
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLPixelFormat::new_with_attributes(
   attribs : Bytes,
 ) -> NSOpenGLPixelFormat? {
@@ -373980,6 +375075,7 @@ pub fn NSOpenGLPixelFormat::new_with_attributes(
 
 ///|
 /// `NSOpenGLPixelFormat::alloc()` then `NSOpenGLPixelFormat::init_with_data`.
+#deprecated("Apple SDK: macOS 10.6. Use -initWithAttributes: instead.")
 pub fn NSOpenGLPixelFormat::new_with_data(
   attribs : @Foundation.NSData,
 ) -> NSOpenGLPixelFormat? {
@@ -373998,9 +375094,10 @@ extern "C" fn nsopenglpixelbuffer_initWithTextureTarget_textureInternalFormat_te
 ) -> NullableObject = "objc2_NSOpenGLPixelBuffer_initWithTextureTarget_textureInternalFormat_textureMaxMipMapLevel_pixelsWide_pixelsHigh_"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelbuffer/initwithtexturetarget:textureinternalformat:texturemaxmipmaplevel:pixelswide:pixelshigh:
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::init_with_texture_target(
   self : NSOpenGLPixelBuffer,
   target : UInt32,
@@ -374027,16 +375124,17 @@ pub fn NSOpenGLPixelBuffer::init_with_texture_target(
 #borrow(obj, pbuffer)
 extern "C" fn nsopenglpixelbuffer_initWithCGLPBufferObj_(
   obj : Object,
-  pbuffer : @OpenGL.CGLPBufferObj,
+  pbuffer : @Objc2Runtime.CGLPBufferObj,
 ) -> NullableObject = "objc2_NSOpenGLPixelBuffer_initWithCGLPBufferObj_"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelbuffer/initwithcglpbufferobj:
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::init_with_cglp_buffer_obj(
   self : NSOpenGLPixelBuffer,
-  pbuffer : @OpenGL.CGLPBufferObj,
+  pbuffer : @Objc2Runtime.CGLPBufferObj,
 ) -> NSOpenGLPixelBuffer? {
   NSOpenGLPixelBuffer::adopt(
     nsopenglpixelbuffer_initWithCGLPBufferObj_(self.as_object(), pbuffer),
@@ -374047,20 +375145,24 @@ pub fn NSOpenGLPixelBuffer::init_with_cglp_buffer_obj(
 #borrow(obj)
 extern "C" fn nsopenglpixelbuffer_CGLPBufferObj(
   obj : Object,
-) -> @OpenGL.CGLPBufferObj = "objc2_NSOpenGLPixelBuffer_CGLPBufferObj"
+) -> @Objc2Runtime.CGLPBufferObj = "objc2_NSOpenGLPixelBuffer_CGLPBufferObj"
 
 ///|
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelbuffer/cglpbufferobj
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::cglp_buffer_obj(
   self : NSOpenGLPixelBuffer,
-) -> @OpenGL.CGLPBufferObj {
+) -> @Objc2Runtime.CGLPBufferObj {
   nsopenglpixelbuffer_CGLPBufferObj(self.as_object())
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelbuffer/pixelswide
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::pixels_wide(self : NSOpenGLPixelBuffer) -> Int32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -374069,9 +375171,10 @@ pub fn NSOpenGLPixelBuffer::pixels_wide(self : NSOpenGLPixelBuffer) -> Int32 {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelbuffer/pixelshigh
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::pixels_high(self : NSOpenGLPixelBuffer) -> Int32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -374080,9 +375183,10 @@ pub fn NSOpenGLPixelBuffer::pixels_high(self : NSOpenGLPixelBuffer) -> Int32 {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelbuffer/texturetarget
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::texture_target(
   self : NSOpenGLPixelBuffer,
 ) -> UInt32 {
@@ -374093,9 +375197,10 @@ pub fn NSOpenGLPixelBuffer::texture_target(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelbuffer/textureinternalformat
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::texture_internal_format(
   self : NSOpenGLPixelBuffer,
 ) -> UInt32 {
@@ -374106,9 +375211,10 @@ pub fn NSOpenGLPixelBuffer::texture_internal_format(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglpixelbuffer/texturemaxmipmaplevel
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::texture_max_mip_map_level(
   self : NSOpenGLPixelBuffer,
 ) -> Int32 {
@@ -374119,9 +375225,10 @@ pub fn NSOpenGLPixelBuffer::texture_max_mip_map_level(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374130,9 +375237,10 @@ pub fn NSOpenGLPixelBuffer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374141,9 +375249,10 @@ pub fn NSOpenGLPixelBuffer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::init(
   self : NSOpenGLPixelBuffer,
 ) -> NSOpenGLPixelBuffer {
@@ -374160,9 +375269,10 @@ pub fn NSOpenGLPixelBuffer::init(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::new() -> NSOpenGLPixelBuffer {
   NSOpenGLPixelBuffer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -374177,9 +375287,10 @@ pub fn NSOpenGLPixelBuffer::new() -> NSOpenGLPixelBuffer {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::alloc() -> NSOpenGLPixelBuffer {
   NSOpenGLPixelBuffer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -374194,9 +375305,10 @@ pub fn NSOpenGLPixelBuffer::alloc() -> NSOpenGLPixelBuffer {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::instances_respond_to_selector(
   a_selector : Sel,
 ) -> Bool {
@@ -374208,9 +375320,10 @@ pub fn NSOpenGLPixelBuffer::instances_respond_to_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -374222,9 +375335,10 @@ pub fn NSOpenGLPixelBuffer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -374241,9 +375355,10 @@ pub fn NSOpenGLPixelBuffer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374253,9 +375368,10 @@ pub fn NSOpenGLPixelBuffer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374265,9 +375381,10 @@ pub fn NSOpenGLPixelBuffer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374277,9 +375394,10 @@ pub fn NSOpenGLPixelBuffer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374288,9 +375406,10 @@ pub fn NSOpenGLPixelBuffer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374299,9 +375418,10 @@ pub fn NSOpenGLPixelBuffer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374310,9 +375430,10 @@ pub fn NSOpenGLPixelBuffer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -374326,9 +375447,10 @@ pub fn NSOpenGLPixelBuffer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -374342,9 +375464,10 @@ pub fn NSOpenGLPixelBuffer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374353,9 +375476,10 @@ pub fn NSOpenGLPixelBuffer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374365,9 +375489,10 @@ pub fn NSOpenGLPixelBuffer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -374391,9 +375516,10 @@ pub fn NSOpenGLPixelBuffer::cancel_previous_perform_requests_with_target_selecto
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -374405,9 +375531,10 @@ pub fn NSOpenGLPixelBuffer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374416,9 +375543,10 @@ pub fn NSOpenGLPixelBuffer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374427,9 +375555,10 @@ pub fn NSOpenGLPixelBuffer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLPixelBuffer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -374449,9 +375578,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLPixelBuffer::key_paths_for_values_aff
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLPixelBuffer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -374464,9 +375594,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLPixelBuffer::automatically_notifies_o
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLPixelBuffer::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -374484,9 +375615,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLPixelBuffer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -374504,9 +375636,10 @@ pub fn NSOpenGLPixelBuffer::class_fallbacks_for_keyed_archiver() -> @Foundation.
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use GL_EXT_framebuffer_object instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLPixelBuffer"),
@@ -374541,8 +375674,9 @@ pub fn NSOpenGLPixelBuffer::new_with_texture_target(
 
 ///|
 /// `NSOpenGLPixelBuffer::alloc()` then `NSOpenGLPixelBuffer::init_with_cglp_buffer_obj`.
+#deprecated("Apple SDK: macOS 10.7. Use GL_EXT_framebuffer_object instead.")
 pub fn NSOpenGLPixelBuffer::new_with_cglp_buffer_obj(
-  pbuffer : @OpenGL.CGLPBufferObj,
+  pbuffer : @Objc2Runtime.CGLPBufferObj,
 ) -> NSOpenGLPixelBuffer? {
   NSOpenGLPixelBuffer::init_with_cglp_buffer_obj(
     NSOpenGLPixelBuffer::alloc(),
@@ -374551,9 +375685,10 @@ pub fn NSOpenGLPixelBuffer::new_with_cglp_buffer_obj(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/init(format:share:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::init_with_format(
   self : NSOpenGLContext,
   format : NSOpenGLPixelFormat,
@@ -374582,14 +375717,17 @@ pub fn NSOpenGLContext::init_with_format(
 #borrow(obj, context)
 extern "C" fn nsopenglcontext_initWithCGLContextObj_(
   obj : Object,
-  context : @OpenGL.CGLContextObj,
+  context : @Objc2Runtime.CGLContextObj,
 ) -> NullableObject = "objc2_NSOpenGLContext_initWithCGLContextObj_"
 
 ///|
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/init(cglcontextobj:)-30lqr
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::init_with_cgl_context_obj(
   self : NSOpenGLContext,
-  context : @OpenGL.CGLContextObj,
+  context : @Objc2Runtime.CGLContextObj,
 ) -> NSOpenGLContext? {
   NSOpenGLContext::adopt(
     nsopenglcontext_initWithCGLContextObj_(self.as_object(), context),
@@ -374597,7 +375735,10 @@ pub fn NSOpenGLContext::init_with_cgl_context_obj(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
+///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/pixelformat
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::pixel_format(
   self : NSOpenGLContext,
 ) -> NSOpenGLPixelFormat {
@@ -374614,9 +375755,10 @@ pub fn NSOpenGLContext::pixel_format(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/view
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::view(self : NSOpenGLContext) -> NSView? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -374630,9 +375772,10 @@ pub fn NSOpenGLContext::view(self : NSOpenGLContext) -> NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/view
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::set_view(
   self : NSOpenGLContext,
   value : NSView?,
@@ -374650,9 +375793,10 @@ pub fn NSOpenGLContext::set_view(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use a fullscreen NSOpenGLView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/setfullscreen
+#deprecated("Apple SDK: macOS 10.7. Use a fullscreen NSOpenGLView instead.")
 pub fn NSOpenGLContext::set_full_screen(self : NSOpenGLContext) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -374671,9 +375815,10 @@ extern "C" fn nsopenglcontext_setOffScreen_width_height_rowbytes_(
 ) -> Unit = "objc2_NSOpenGLContext_setOffScreen_width_height_rowbytes_"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/setoffscreen:width:height:rowbytes:
+#deprecated("Apple SDK: macOS 10.7. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::set_off_screen(
   self : NSOpenGLContext,
   baseaddr : Bytes,
@@ -374691,9 +375836,10 @@ pub fn NSOpenGLContext::set_off_screen(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/cleardrawable()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::clear_drawable(self : NSOpenGLContext) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -374702,9 +375848,10 @@ pub fn NSOpenGLContext::clear_drawable(self : NSOpenGLContext) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/update()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::update(self : NSOpenGLContext) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -374713,9 +375860,10 @@ pub fn NSOpenGLContext::update(self : NSOpenGLContext) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/flushbuffer()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::flush_buffer(self : NSOpenGLContext) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -374724,9 +375872,10 @@ pub fn NSOpenGLContext::flush_buffer(self : NSOpenGLContext) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/makecurrentcontext()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::make_current_context(self : NSOpenGLContext) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -374735,9 +375884,10 @@ pub fn NSOpenGLContext::make_current_context(self : NSOpenGLContext) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/clearcurrentcontext()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::clear_current_context() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -374746,9 +375896,10 @@ pub fn NSOpenGLContext::clear_current_context() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/current
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::current_context() -> NSOpenGLContext? {
   match
     @Objc2Runtime.msg_send_id(
@@ -374762,9 +375913,10 @@ pub fn NSOpenGLContext::current_context() -> NSOpenGLContext? {
 }
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/copyattributesfromcontext:withmask:
+#deprecated("Apple SDK: macOS 10.8. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::copy_attributes_from_context(
   self : NSOpenGLContext,
   context : NSOpenGLContext,
@@ -374780,9 +375932,10 @@ pub fn NSOpenGLContext::copy_attributes_from_context(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/setvalues(_:for:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::set_values(
   self : NSOpenGLContext,
   vals : Bytes,
@@ -374798,9 +375951,10 @@ pub fn NSOpenGLContext::set_values(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/getvalues(_:for:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::get_values(
   self : NSOpenGLContext,
   vals : Bytes,
@@ -374816,9 +375970,10 @@ pub fn NSOpenGLContext::get_values(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/currentvirtualscreen
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::current_virtual_screen(self : NSOpenGLContext) -> Int32 {
   @Objc2Runtime.msg_send_i32(
     self.as_object(),
@@ -374827,9 +375982,10 @@ pub fn NSOpenGLContext::current_virtual_screen(self : NSOpenGLContext) -> Int32 
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/currentvirtualscreen
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::set_current_virtual_screen(
   self : NSOpenGLContext,
   value : Int32,
@@ -374851,9 +376007,10 @@ extern "C" fn nsopenglcontext_createTexture_fromView_internalFormat_(
 ) -> Unit = "objc2_NSOpenGLContext_createTexture_fromView_internalFormat_"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/createtexture:fromview:internalformat:
+#deprecated("Apple SDK: macOS 10.8. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::create_texture(
   self : NSOpenGLContext,
   target : UInt32,
@@ -374874,15 +376031,16 @@ pub fn NSOpenGLContext::create_texture(
 #borrow(obj)
 extern "C" fn nsopenglcontext_CGLContextObj(
   obj : Object,
-) -> @OpenGL.CGLContextObj = "objc2_NSOpenGLContext_CGLContextObj"
+) -> @Objc2Runtime.CGLContextObj = "objc2_NSOpenGLContext_CGLContextObj"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/cglcontextobj
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::cgl_context_obj(
   self : NSOpenGLContext,
-) -> @OpenGL.CGLContextObj {
+) -> @Objc2Runtime.CGLContextObj {
   nsopenglcontext_CGLContextObj(self.as_object())
 }
 
@@ -374897,9 +376055,10 @@ extern "C" fn nsopenglcontext_setPixelBuffer_cubeMapFace_mipMapLevel_currentVirt
 ) -> Unit = "objc2_NSOpenGLContext_setPixelBuffer_cubeMapFace_mipMapLevel_currentVirtualScreen_"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/setpixelbuffer:cubemapface:mipmaplevel:currentvirtualscreen:
+#deprecated("Apple SDK: macOS 10.7. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::set_pixel_buffer(
   self : NSOpenGLContext,
   pixel_buffer : NSOpenGLPixelBuffer,
@@ -374920,9 +376079,10 @@ pub fn NSOpenGLContext::set_pixel_buffer(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/pixelbuffer
+#deprecated("Apple SDK: macOS 10.7. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::pixel_buffer(
   self : NSOpenGLContext,
 ) -> NSOpenGLPixelBuffer? {
@@ -374938,9 +376098,10 @@ pub fn NSOpenGLContext::pixel_buffer(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/pixelbuffercubemapface
+#deprecated("Apple SDK: macOS 10.7. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::pixel_buffer_cube_map_face(
   self : NSOpenGLContext,
 ) -> UInt32 {
@@ -374951,9 +376112,10 @@ pub fn NSOpenGLContext::pixel_buffer_cube_map_face(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/pixelbuffermipmaplevel
+#deprecated("Apple SDK: macOS 10.7. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::pixel_buffer_mip_map_level(
   self : NSOpenGLContext,
 ) -> Int32 {
@@ -374964,9 +376126,10 @@ pub fn NSOpenGLContext::pixel_buffer_mip_map_level(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglcontext/settextureimagetopixelbuffer:colorbuffer:
+#deprecated("Apple SDK: macOS 10.7. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::set_texture_image_to_pixel_buffer(
   self : NSOpenGLContext,
   pixel_buffer : NSOpenGLPixelBuffer,
@@ -374982,9 +376145,10 @@ pub fn NSOpenGLContext::set_texture_image_to_pixel_buffer(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -374993,9 +376157,10 @@ pub fn NSOpenGLContext::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375004,9 +376169,10 @@ pub fn NSOpenGLContext::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::init(self : NSOpenGLContext) -> NSOpenGLContext {
   NSOpenGLContext::from_object(
     @Objc2Runtime.nonnull_result(
@@ -375021,9 +376187,10 @@ pub fn NSOpenGLContext::init(self : NSOpenGLContext) -> NSOpenGLContext {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::new() -> NSOpenGLContext {
   NSOpenGLContext::from_object(
     @Objc2Runtime.nonnull_result(
@@ -375038,9 +376205,10 @@ pub fn NSOpenGLContext::new() -> NSOpenGLContext {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::alloc() -> NSOpenGLContext {
   NSOpenGLContext::from_object(
     @Objc2Runtime.nonnull_result(
@@ -375055,9 +376223,10 @@ pub fn NSOpenGLContext::alloc() -> NSOpenGLContext {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375067,9 +376236,10 @@ pub fn NSOpenGLContext::instances_respond_to_selector(a_selector : Sel) -> Bool 
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -375081,9 +376251,10 @@ pub fn NSOpenGLContext::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -375100,9 +376271,10 @@ pub fn NSOpenGLContext::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375112,9 +376284,10 @@ pub fn NSOpenGLContext::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375124,9 +376297,10 @@ pub fn NSOpenGLContext::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375136,9 +376310,10 @@ pub fn NSOpenGLContext::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375147,9 +376322,10 @@ pub fn NSOpenGLContext::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375158,9 +376334,10 @@ pub fn NSOpenGLContext::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375169,9 +376346,10 @@ pub fn NSOpenGLContext::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -375185,9 +376363,10 @@ pub fn NSOpenGLContext::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -375201,9 +376380,10 @@ pub fn NSOpenGLContext::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375212,9 +376392,10 @@ pub fn NSOpenGLContext::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375224,9 +376405,10 @@ pub fn NSOpenGLContext::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -375250,9 +376432,10 @@ pub fn NSOpenGLContext::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -375264,9 +376447,10 @@ pub fn NSOpenGLContext::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375275,9 +376459,10 @@ pub fn NSOpenGLContext::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375286,9 +376471,10 @@ pub fn NSOpenGLContext::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLContext::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -375308,9 +376494,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLContext::key_paths_for_values_affecti
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLContext::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -375323,9 +376510,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLContext::automatically_notifies_obser
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLContext::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -375343,9 +376531,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLContext::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -375363,9 +376552,10 @@ pub fn NSOpenGLContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use Metal or MetalKit.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLContext"),
@@ -375393,16 +376583,18 @@ pub fn NSOpenGLContext::new_with_format(
 
 ///|
 /// `NSOpenGLContext::alloc()` then `NSOpenGLContext::init_with_cgl_context_obj`.
+#deprecated("Apple SDK: macOS 10.14. Please use Metal or MetalKit.")
 pub fn NSOpenGLContext::new_with_cgl_context_obj(
-  context : @OpenGL.CGLContextObj,
+  context : @Objc2Runtime.CGLContextObj,
 ) -> NSOpenGLContext? {
   NSOpenGLContext::init_with_cgl_context_obj(NSOpenGLContext::alloc(), context)
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopengllayer/view
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::view(self : NSOpenGLLayer) -> NSView? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -375416,9 +376608,10 @@ pub fn NSOpenGLLayer::view(self : NSOpenGLLayer) -> NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopengllayer/view
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::set_view(self : NSOpenGLLayer, value : NSView?) -> Unit {
   @Objc2Runtime.msg_send_void_id(
     self.as_object(),
@@ -375433,9 +376626,10 @@ pub fn NSOpenGLLayer::set_view(self : NSOpenGLLayer, value : NSView?) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopengllayer/openglpixelformat
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::open_gl_pixel_format(
   self : NSOpenGLLayer,
 ) -> NSOpenGLPixelFormat? {
@@ -375451,9 +376645,10 @@ pub fn NSOpenGLLayer::open_gl_pixel_format(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopengllayer/openglpixelformat
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::set_open_gl_pixel_format(
   self : NSOpenGLLayer,
   value : NSOpenGLPixelFormat?,
@@ -375471,9 +376666,10 @@ pub fn NSOpenGLLayer::set_open_gl_pixel_format(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopengllayer/openglcontext
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::open_gl_context(self : NSOpenGLLayer) -> NSOpenGLContext? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -375487,9 +376683,10 @@ pub fn NSOpenGLLayer::open_gl_context(self : NSOpenGLLayer) -> NSOpenGLContext? 
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopengllayer/openglcontext
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::set_open_gl_context(
   self : NSOpenGLLayer,
   value : NSOpenGLContext?,
@@ -375507,9 +376704,10 @@ pub fn NSOpenGLLayer::set_open_gl_context(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopengllayer/openglpixelformat(fordisplaymask:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::open_gl_pixel_format_for_display_mask(
   self : NSOpenGLLayer,
   mask : UInt32,
@@ -375528,9 +376726,10 @@ pub fn NSOpenGLLayer::open_gl_pixel_format_for_display_mask(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopengllayer/openglcontext(for:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::open_gl_context_for_pixel_format(
   self : NSOpenGLLayer,
   pixel_format : NSOpenGLPixelFormat,
@@ -375559,9 +376758,10 @@ extern "C" fn nsopengllayer_canDrawInOpenGLContext_pixelFormat_forLayerTime_disp
 ) -> Bool = "objc2_NSOpenGLLayer_canDrawInOpenGLContext_pixelFormat_forLayerTime_displayTime_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopengllayer/candraw(in:pixelformat:forlayertime:displaytime:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::can_draw_in_open_gl_context(
   self : NSOpenGLLayer,
   context : NSOpenGLContext,
@@ -375591,9 +376791,10 @@ extern "C" fn nsopengllayer_drawInOpenGLContext_pixelFormat_forLayerTime_display
 ) -> Unit = "objc2_NSOpenGLLayer_drawInOpenGLContext_pixelFormat_forLayerTime_displayTime_"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopengllayer/draw(in:pixelformat:forlayertime:displaytime:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::draw_in_open_gl_context(
   self : NSOpenGLLayer,
   context : NSOpenGLContext,
@@ -375613,7 +376814,8 @@ pub fn NSOpenGLLayer::draw_in_open_gl_context(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::supports_secure_coding() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375622,9 +376824,10 @@ pub fn NSOpenGLLayer::supports_secure_coding() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/layer
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::layer() -> NSOpenGLLayer {
   NSOpenGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -375639,9 +376842,10 @@ pub fn NSOpenGLLayer::layer() -> NSOpenGLLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init()
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::init(self : NSOpenGLLayer) -> NSOpenGLLayer {
   NSOpenGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -375656,9 +376860,10 @@ pub fn NSOpenGLLayer::init(self : NSOpenGLLayer) -> NSOpenGLLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/init(layer:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::init_with_layer(
   self : NSOpenGLLayer,
   layer : @Foundation.NSObject,
@@ -375677,9 +376882,10 @@ pub fn NSOpenGLLayer::init_with_layer(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/defaultvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::default_value_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -375697,9 +376903,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::default_value_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/needsdisplay(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::needs_display_for_key(
   key : S,
 ) -> Bool {
@@ -375712,9 +376919,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::needs_display_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/cornercurveexpansionfactor(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::corner_curve_expansion_factor(
   curve : S,
 ) -> Double {
@@ -375727,9 +376935,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::corner_curve_expansion_factor(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/quartzcore/calayer/defaultaction(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::default_action_for_key(
   event : S,
 ) -> @QuartzCore.CAAction? {
@@ -375747,9 +376956,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::default_action_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375758,9 +376968,10 @@ pub fn NSOpenGLLayer::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375769,9 +376980,10 @@ pub fn NSOpenGLLayer::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::new() -> NSOpenGLLayer {
   NSOpenGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -375786,9 +376998,10 @@ pub fn NSOpenGLLayer::new() -> NSOpenGLLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::alloc() -> NSOpenGLLayer {
   NSOpenGLLayer::from_object(
     @Objc2Runtime.nonnull_result(
@@ -375803,9 +377016,10 @@ pub fn NSOpenGLLayer::alloc() -> NSOpenGLLayer {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375815,9 +377029,10 @@ pub fn NSOpenGLLayer::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -375829,9 +377044,10 @@ pub fn NSOpenGLLayer::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -375848,9 +377064,10 @@ pub fn NSOpenGLLayer::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375860,9 +377077,10 @@ pub fn NSOpenGLLayer::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375872,9 +377090,10 @@ pub fn NSOpenGLLayer::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375884,9 +377103,10 @@ pub fn NSOpenGLLayer::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375895,9 +377115,10 @@ pub fn NSOpenGLLayer::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375906,9 +377127,10 @@ pub fn NSOpenGLLayer::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375917,9 +377139,10 @@ pub fn NSOpenGLLayer::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -375933,9 +377156,10 @@ pub fn NSOpenGLLayer::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -375949,9 +377173,10 @@ pub fn NSOpenGLLayer::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375960,9 +377185,10 @@ pub fn NSOpenGLLayer::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -375972,9 +377198,10 @@ pub fn NSOpenGLLayer::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -375998,9 +377225,10 @@ pub fn NSOpenGLLayer::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -376012,9 +377240,10 @@ pub fn NSOpenGLLayer::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -376023,9 +377252,10 @@ pub fn NSOpenGLLayer::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -376034,9 +377264,10 @@ pub fn NSOpenGLLayer::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -376056,9 +377287,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::key_paths_for_values_affecting
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -376071,9 +377303,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::automatically_notifies_observe
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -376091,9 +377324,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLLayer::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -376111,9 +377345,10 @@ pub fn NSOpenGLLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArra
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use CAMetalLayer instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLLayer"),
@@ -376125,6 +377360,7 @@ pub fn NSOpenGLLayer::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `NSOpenGLLayer::alloc()` then `NSOpenGLLayer::init_with_layer`.
+#deprecated("Apple SDK: macOS 10.14. Please use CAMetalLayer instead.")
 pub fn NSOpenGLLayer::new_with_layer(
   layer : @Foundation.NSObject,
 ) -> NSOpenGLLayer {
@@ -376132,9 +377368,10 @@ pub fn NSOpenGLLayer::new_with_layer(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/defaultpixelformat()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::default_pixel_format() -> NSOpenGLPixelFormat {
   NSOpenGLPixelFormat::from_object(
     @Objc2Runtime.nonnull_result(
@@ -376149,9 +377386,10 @@ pub fn NSOpenGLView::default_pixel_format() -> NSOpenGLPixelFormat {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/init(frame:pixelformat:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::init_with_frame_pixel_format(
   self : NSOpenGLView,
   frame_rect : @CoreFoundation.CGRect,
@@ -376179,9 +377417,10 @@ pub fn NSOpenGLView::init_with_frame_pixel_format(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/openglcontext
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::open_gl_context(self : NSOpenGLView) -> NSOpenGLContext? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -376195,9 +377434,10 @@ pub fn NSOpenGLView::open_gl_context(self : NSOpenGLView) -> NSOpenGLContext? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/openglcontext
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::set_open_gl_context(
   self : NSOpenGLView,
   value : NSOpenGLContext?,
@@ -376215,9 +377455,10 @@ pub fn NSOpenGLView::set_open_gl_context(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/clearglcontext()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::clear_gl_context(self : NSOpenGLView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -376226,9 +377467,10 @@ pub fn NSOpenGLView::clear_gl_context(self : NSOpenGLView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/update()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::update(self : NSOpenGLView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -376237,9 +377479,10 @@ pub fn NSOpenGLView::update(self : NSOpenGLView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/reshape()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::reshape(self : NSOpenGLView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -376248,9 +377491,10 @@ pub fn NSOpenGLView::reshape(self : NSOpenGLView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/pixelformat
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::pixel_format(self : NSOpenGLView) -> NSOpenGLPixelFormat? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -376264,9 +377508,10 @@ pub fn NSOpenGLView::pixel_format(self : NSOpenGLView) -> NSOpenGLPixelFormat? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/pixelformat
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::set_pixel_format(
   self : NSOpenGLView,
   value : NSOpenGLPixelFormat?,
@@ -376284,9 +377529,10 @@ pub fn NSOpenGLView::set_pixel_format(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/prepareopengl()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::prepare_open_gl(self : NSOpenGLView) -> Unit {
   @Objc2Runtime.msg_send_void(
     self.as_object(),
@@ -376295,9 +377541,10 @@ pub fn NSOpenGLView::prepare_open_gl(self : NSOpenGLView) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/wantsbestresolutionopenglsurface
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).")
 pub fn NSOpenGLView::wants_best_resolution_open_gl_surface(
   self : NSOpenGLView,
 ) -> Bool {
@@ -376308,9 +377555,10 @@ pub fn NSOpenGLView::wants_best_resolution_open_gl_surface(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/wantsbestresolutionopenglsurface
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).")
 pub fn NSOpenGLView::set_wants_best_resolution_open_gl_surface(
   self : NSOpenGLView,
   value : Bool,
@@ -376323,9 +377571,10 @@ pub fn NSOpenGLView::set_wants_best_resolution_open_gl_surface(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/wantsextendeddynamicrangeopenglsurface
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).")
 pub fn NSOpenGLView::wants_extended_dynamic_range_open_gl_surface(
   self : NSOpenGLView,
 ) -> Bool {
@@ -376336,9 +377585,10 @@ pub fn NSOpenGLView::wants_extended_dynamic_range_open_gl_surface(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglview/wantsextendeddynamicrangeopenglsurface
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).")
 pub fn NSOpenGLView::set_wants_extended_dynamic_range_open_gl_surface(
   self : NSOpenGLView,
   value : Bool,
@@ -376351,7 +377601,8 @@ pub fn NSOpenGLView::set_wants_extended_dynamic_range_open_gl_surface(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLView::default_animation_for_key(
   key : S,
 ) -> @Foundation.NSObject? {
@@ -376369,9 +377620,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLView::default_animation_for_key(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(frame:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::init_with_frame(
   self : NSOpenGLView,
   frame_rect : @CoreFoundation.CGRect,
@@ -376393,9 +377645,10 @@ pub fn NSOpenGLView::init_with_frame(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/init(coder:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::init_with_coder(
   self : NSOpenGLView,
   coder : @Foundation.NSCoder,
@@ -376413,9 +377666,10 @@ pub fn NSOpenGLView::init_with_coder(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/focusview
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::focus_view() -> NSView? {
   match
     @Objc2Runtime.msg_send_id(
@@ -376429,9 +377683,10 @@ pub fn NSOpenGLView::focus_view() -> NSView? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultmenu
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::default_menu() -> NSMenu? {
   match
     @Objc2Runtime.msg_send_id(
@@ -376445,9 +377700,10 @@ pub fn NSOpenGLView::default_menu() -> NSMenu? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/iscompatiblewithresponsivescrolling
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::is_compatible_with_responsive_scrolling() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376456,9 +377712,10 @@ pub fn NSOpenGLView::is_compatible_with_responsive_scrolling() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/defaultfocusringtype
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::default_focus_ring_type() -> NSFocusRingType {
   (
     @Objc2Runtime.enum_from_i64(
@@ -376470,9 +377727,10 @@ pub fn NSOpenGLView::default_focus_ring_type() -> NSFocusRingType {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsview/requiresconstraintbasedlayout
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::requires_constraint_based_layout() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376481,9 +377739,10 @@ pub fn NSOpenGLView::requires_constraint_based_layout() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/init()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::init(self : NSOpenGLView) -> NSOpenGLView {
   NSOpenGLView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -376498,9 +377757,10 @@ pub fn NSOpenGLView::init(self : NSOpenGLView) -> NSOpenGLView {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/restorablestatekeypaths
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::restorable_state_key_paths() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -376518,9 +377778,10 @@ pub fn NSOpenGLView::restorable_state_key_paths() -> @Foundation.NSArrayOf[
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsresponder/allowedclasses(forrestorablestatekeypath:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLView::allowed_classes_for_restorable_state_key_path(
   key_path : S,
 ) -> @Foundation.NSArray {
@@ -376539,9 +377800,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLView::allowed_classes_for_restorable_
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::load() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376550,9 +377812,10 @@ pub fn NSOpenGLView::load() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::initialize() -> Unit {
   @Objc2Runtime.msg_send_void_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376561,9 +377824,10 @@ pub fn NSOpenGLView::initialize() -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::new() -> NSOpenGLView {
   NSOpenGLView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -376578,9 +377842,10 @@ pub fn NSOpenGLView::new() -> NSOpenGLView {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::alloc() -> NSOpenGLView {
   NSOpenGLView::from_object(
     @Objc2Runtime.nonnull_result(
@@ -376595,9 +377860,10 @@ pub fn NSOpenGLView::alloc() -> NSOpenGLView {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::instances_respond_to_selector(a_selector : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376607,9 +377873,10 @@ pub fn NSOpenGLView::instances_respond_to_selector(a_selector : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::conforms_to_protocol(
   protocol : @Foundation.NSObject,
 ) -> Bool {
@@ -376621,9 +377888,10 @@ pub fn NSOpenGLView::conforms_to_protocol(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::instance_method_signature_for_selector(
   a_selector : Sel,
 ) -> @Foundation.NSMethodSignature? {
@@ -376640,9 +377908,10 @@ pub fn NSOpenGLView::instance_method_signature_for_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::is_subclass_of_class(a_class : Class) -> Bool {
   @Objc2Runtime.msg_send_bool_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376652,9 +377921,10 @@ pub fn NSOpenGLView::is_subclass_of_class(a_class : Class) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::resolve_class_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376664,9 +377934,10 @@ pub fn NSOpenGLView::resolve_class_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::resolve_instance_method(sel : Sel) -> Bool {
   @Objc2Runtime.msg_send_bool_sel_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376676,9 +377947,10 @@ pub fn NSOpenGLView::resolve_instance_method(sel : Sel) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::hash() -> UInt64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376687,9 +377959,10 @@ pub fn NSOpenGLView::hash() -> UInt64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::superclass() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376698,9 +377971,10 @@ pub fn NSOpenGLView::superclass() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::class() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376709,9 +377983,10 @@ pub fn NSOpenGLView::class() -> Class {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -376725,9 +378000,10 @@ pub fn NSOpenGLView::description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::debug_description() -> String? {
   (match
     @Objc2Runtime.msg_send_id(
@@ -376741,9 +378017,10 @@ pub fn NSOpenGLView::debug_description() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::version() -> Int64 {
   @Objc2Runtime.msg_send_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376752,9 +378029,10 @@ pub fn NSOpenGLView::version() -> Int64 {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::set_version(a_version : Int64) -> Unit {
   @Objc2Runtime.msg_send_void_i64_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376764,9 +378042,10 @@ pub fn NSOpenGLView::set_version(a_version : Int64) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::cancel_previous_perform_requests_with_target_selector(
   a_target : @Foundation.NSObject,
   a_selector : Sel,
@@ -376790,9 +378069,10 @@ pub fn NSOpenGLView::cancel_previous_perform_requests_with_target_selector(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::cancel_previous_perform_requests_with_target(
   a_target : @Foundation.NSObject,
 ) -> Unit {
@@ -376804,9 +378084,10 @@ pub fn NSOpenGLView::cancel_previous_perform_requests_with_target(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::access_instance_variables_directly() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376815,9 +378096,10 @@ pub fn NSOpenGLView::access_instance_variables_directly() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::use_stored_accessor() -> Bool {
   @Objc2Runtime.msg_send_bool_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376826,9 +378108,10 @@ pub fn NSOpenGLView::use_stored_accessor() -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLView::key_paths_for_values_affecting_value_for_key(
   key : S,
 ) -> @Foundation.NSSetOf[@Foundation.NSString] {
@@ -376848,9 +378131,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLView::key_paths_for_values_affecting_
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLView::automatically_notifies_observers_for_key(
   key : S,
 ) -> Bool {
@@ -376863,9 +378147,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLView::automatically_notifies_observer
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn[S : @Foundation.ToNSString] NSOpenGLView::set_keys(
   keys : @Foundation.NSArray,
   trigger_change_notifications_for_dependent_key~ : S,
@@ -376883,9 +378168,10 @@ pub fn[S : @Foundation.ToNSString] NSOpenGLView::set_keys(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
   @Foundation.NSString,
 ] {
@@ -376903,9 +378189,10 @@ pub fn NSOpenGLView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArray
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Please use MTKView instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::class_for_keyed_unarchiver() -> Class {
   @Objc2Runtime.msg_send_cls_class(
     @Objc2Runtime.class_get(b"NSOpenGLView"),
@@ -376917,6 +378204,7 @@ pub fn NSOpenGLView::class_for_keyed_unarchiver() -> Class {
 
 ///|
 /// `NSOpenGLView::alloc()` then `NSOpenGLView::init_with_frame_pixel_format`.
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::new_with_frame_pixel_format(
   frame_rect : @CoreFoundation.CGRect,
   format? : NSOpenGLPixelFormat,
@@ -376932,6 +378220,7 @@ pub fn NSOpenGLView::new_with_frame_pixel_format(
 
 ///|
 /// `NSOpenGLView::alloc()` then `NSOpenGLView::init_with_frame`.
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::new_with_frame(
   frame_rect : @CoreFoundation.CGRect,
 ) -> NSOpenGLView {
@@ -376942,6 +378231,7 @@ pub fn NSOpenGLView::new_with_frame(
 
 ///|
 /// `NSOpenGLView::alloc()` then `NSOpenGLView::init_with_coder`.
+#deprecated("Apple SDK: macOS 10.14. Please use MTKView instead.")
 pub fn NSOpenGLView::new_with_coder(
   coder : @Foundation.NSCoder,
 ) -> NSOpenGLView? {
@@ -381908,9 +383198,10 @@ extern "C" fn nstypesetter_getGlyphsInRange_glyphs_characterIndexes_glyphInscrip
 ) -> Int64 = "objc2_NSTypesetter_getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits_bidiLevels_"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstypesetter/getglyphs(in:glyphs:characterindexes:glyphinscriptions:elasticbits:bidilevels:)
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn NSTypesetter::get_glyphs_in_range(
   self : NSTypesetter,
   glyphs_range : @Foundation.NSRange,
@@ -381949,9 +383240,10 @@ extern "C" fn nstypesetter_substituteGlyphsInRange_withGlyphs_(
 ) -> Unit = "objc2_NSTypesetter_substituteGlyphsInRange_withGlyphs_"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstypesetter/substituteglyphs(in:withglyphs:)
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn NSTypesetter::substitute_glyphs_in_range(
   self : NSTypesetter,
   glyph_range : @Foundation.NSRange,
@@ -381976,9 +383268,10 @@ extern "C" fn nstypesetter_insertGlyph_atGlyphIndex_characterIndex_(
 ) -> Unit = "objc2_NSTypesetter_insertGlyph_atGlyphIndex_characterIndex_"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstypesetter/insertglyph(_:atglyphindex:characterindex:)
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn NSTypesetter::insert_glyph(
   self : NSTypesetter,
   glyph : NSGlyph,
@@ -381995,9 +383288,10 @@ pub fn NSTypesetter::insert_glyph(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nstypesetter/deleteglyphs(in:)
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn NSTypesetter::delete_glyphs_in_range(
   self : NSTypesetter,
   glyph_range : @Foundation.NSRange,
@@ -382374,9 +383668,10 @@ extern "C" fn nsatstypesetter_lineFragmentRectForProposedRect_remainingRect__pac
 ) -> Double = "objc2_NSATSTypesetter_lineFragmentRectForProposedRect_remainingRect__pack"
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsatstypesetter/linefragmentrectforproposedrect:remainingrect:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn NSATSTypesetter::line_fragment_rect_for_proposed_rect_remaining_rect(
   self : NSATSTypesetter,
   proposed_rect : @CoreFoundation.CGRect,
@@ -383037,9 +384332,10 @@ extern "C" fn nsatstypesetter_getGlyphsInRange_glyphs_characterIndexes_glyphInsc
 ) -> Int64 = "objc2_NSATSTypesetter_getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits_"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsatstypesetter/getglyphs(in:glyphs:characterindexes:glyphinscriptions:elasticbits:)
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn NSATSTypesetter::get_glyphs_in_range(
   self : NSATSTypesetter,
   glyphs_range : @Foundation.NSRange,
@@ -383728,9 +385024,10 @@ extern "C" fn nssearchfield_rectForSearchTextWhenCentered__pack(
 ) -> Double = "objc2_NSSearchField_rectForSearchTextWhenCentered__pack"
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssearchfield/rectforsearchtext(whencentered:)
+#deprecated("Apple SDK: macOS 12.0.")
 pub fn NSSearchField::rect_for_search_text_when_centered(
   self : NSSearchField,
   is_centered : Bool,
@@ -383757,9 +385054,10 @@ extern "C" fn nssearchfield_rectForSearchButtonWhenCentered__pack(
 ) -> Double = "objc2_NSSearchField_rectForSearchButtonWhenCentered__pack"
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssearchfield/rectforsearchbutton(whencentered:)
+#deprecated("Apple SDK: macOS 12.0.")
 pub fn NSSearchField::rect_for_search_button_when_centered(
   self : NSSearchField,
   is_centered : Bool,
@@ -383786,9 +385084,10 @@ extern "C" fn nssearchfield_rectForCancelButtonWhenCentered__pack(
 ) -> Double = "objc2_NSSearchField_rectForCancelButtonWhenCentered__pack"
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssearchfield/rectforcancelbutton(whencentered:)
+#deprecated("Apple SDK: macOS 12.0.")
 pub fn NSSearchField::rect_for_cancel_button_when_centered(
   self : NSSearchField,
   is_centered : Bool,
@@ -383808,9 +385107,10 @@ pub fn NSSearchField::rect_for_cancel_button_when_centered(
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. The placeholder centering UI design is no longer available. Setting this property is no-op.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssearchfield/centersplaceholder
+#deprecated("Apple SDK: macOS 12.0. The placeholder centering UI design is no longer available. Setting this property is no-op.")
 pub fn NSSearchField::centers_placeholder(self : NSSearchField) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -383819,9 +385119,10 @@ pub fn NSSearchField::centers_placeholder(self : NSSearchField) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 12.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 12.0. The placeholder centering UI design is no longer available. Setting this property is no-op.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nssearchfield/centersplaceholder
+#deprecated("Apple SDK: macOS 12.0. The placeholder centering UI design is no longer available. Setting this property is no-op.")
 pub fn NSSearchField::set_centers_placeholder(
   self : NSSearchField,
   value : Bool,
@@ -397340,9 +398641,10 @@ pub fn[S : @Foundation.ToNSString] NSPersistentDocument::revert_to_contents_of_u
 }
 
 ///|
-/// Deprecated: macOS 10.5 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.5.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nspersistentdocument/configurepersistentstorecoordinatorforurl:oftype:error:
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn[S : @Foundation.ToNSString] NSPersistentDocument::configure_persistent_store_coordinator_for_url_of_type(
   self : NSPersistentDocument,
   url : @Foundation.NSURL,
@@ -401664,9 +402966,10 @@ pub fn NSPathControl::set_menu(self : NSPathControl, value : NSMenu?) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the clickedPathItem property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nspathcontrol/clickedpathcomponentcell()
+#deprecated("Apple SDK: macOS 10.14. Use the clickedPathItem property instead.")
 pub fn NSPathControl::clicked_path_component_cell(
   self : NSPathControl,
 ) -> NSPathComponentCell? {
@@ -401682,9 +402985,10 @@ pub fn NSPathControl::clicked_path_component_cell(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the pathItems property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nspathcontrol/pathcomponentcells()
+#deprecated("Apple SDK: macOS 10.14. Use the pathItems property instead.")
 pub fn NSPathControl::path_component_cells(
   self : NSPathControl,
 ) -> @Foundation.NSArrayOf[NSPathComponentCell] {
@@ -401702,9 +403006,10 @@ pub fn NSPathControl::path_component_cells(
 }
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use the pathItems property instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nspathcontrol/setpathcomponentcells(_:)
+#deprecated("Apple SDK: macOS 10.14. Use the pathItems property instead.")
 pub fn NSPathControl::set_path_component_cells(
   self : NSPathControl,
   cells : @Foundation.NSArrayOf[NSPathComponentCell],
@@ -422345,9 +423650,10 @@ pub fn ns_file_manager_file_manager_with_authorization(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityattributenames()
+#deprecated("Apple SDK: macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).")
 pub fn ns_object_accessibility_attribute_names(
   objc2_self : @Foundation.NSObject,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -422365,9 +423671,10 @@ pub fn ns_object_accessibility_attribute_names(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityattributevalue(_:)
+#deprecated("Apple SDK: macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).")
 pub fn[S : @Foundation.ToNSString] ns_object_accessibility_attribute_value(
   objc2_self : @Foundation.NSObject,
   attribute : S,
@@ -422386,9 +423693,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_accessibility_attribute_value(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityisattributesettable(_:)
+#deprecated("Apple SDK: macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).")
 pub fn[S : @Foundation.ToNSString] ns_object_accessibility_is_attribute_settable(
   objc2_self : @Foundation.NSObject,
   attribute : S,
@@ -422402,9 +423710,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_accessibility_is_attribute_settable
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitysetvalue(_:forattribute:)
+#deprecated("Apple SDK: macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).")
 pub fn[S : @Foundation.ToNSString] ns_object_accessibility_set_value_for_attribute(
   objc2_self : @Foundation.NSObject,
   value : @Foundation.NSObject?,
@@ -422425,9 +423734,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_accessibility_set_value_for_attribu
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityparameterizedattributenames()
+#deprecated("Apple SDK: macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).")
 pub fn ns_object_accessibility_parameterized_attribute_names(
   objc2_self : @Foundation.NSObject,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -422445,9 +423755,10 @@ pub fn ns_object_accessibility_parameterized_attribute_names(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityattributevalue(_:forparameter:)
+#deprecated("Apple SDK: macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).")
 pub fn[S : @Foundation.ToNSString] ns_object_accessibility_attribute_value_for_parameter(
   objc2_self : @Foundation.NSObject,
   attribute : S,
@@ -422473,9 +423784,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_accessibility_attribute_value_for_p
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityactionnames()
+#deprecated("Apple SDK: macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).")
 pub fn ns_object_accessibility_action_names(
   objc2_self : @Foundation.NSObject,
 ) -> @Foundation.NSArrayOf[@Foundation.NSString] {
@@ -422493,9 +423805,10 @@ pub fn ns_object_accessibility_action_names(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityactiondescription(_:)
+#deprecated("Apple SDK: macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).")
 pub fn[S : @Foundation.ToNSString] ns_object_accessibility_action_description(
   objc2_self : @Foundation.NSObject,
   action : S,
@@ -422514,9 +423827,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_accessibility_action_description(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityperformaction(_:)
+#deprecated("Apple SDK: macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).")
 pub fn[S : @Foundation.ToNSString] ns_object_accessibility_perform_action(
   objc2_self : @Foundation.NSObject,
   action : S,
@@ -422530,9 +423844,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_accessibility_perform_action(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use isAccessibilityElement instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityisignored()
+#deprecated("Apple SDK: macOS 10.10. Use isAccessibilityElement instead.")
 pub fn ns_object_accessibility_is_ignored(
   objc2_self : @Foundation.NSObject,
 ) -> Bool {
@@ -422642,9 +423957,10 @@ pub fn ns_object_accessibility_notifies_when_destroyed(
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitysetoverridevalue(_:forattribute:)
+#deprecated("Apple SDK: macOS 10.10. Use the NSAccessibility protocol methods instead (see NSAccessibilityProtocols.h).")
 pub fn[S : @Foundation.ToNSString] ns_object_accessibility_set_override_value_for_attribute(
   objc2_self : @Foundation.NSObject,
   value : @Foundation.NSObject?,
@@ -422665,9 +423981,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_accessibility_set_override_value_fo
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSPasteboardTypeOwner protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/pasteboard:providedatafortype:
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSPasteboardTypeOwner protocol.")
 pub fn[S : @Foundation.ToNSString] ns_object_pasteboard_provide_data_for_type(
   objc2_self : @Foundation.NSObject,
   sender : NSPasteboard,
@@ -422683,9 +424000,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_pasteboard_provide_data_for_type(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now an optional method of the NSPasteboardTypeOwner protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/pasteboardchangedowner:
+#deprecated("Apple SDK: macOS 11.0. This is now an optional method of the NSPasteboardTypeOwner protocol.")
 pub fn ns_object_pasteboard_changed_owner(
   objc2_self : @Foundation.NSObject,
   sender : NSPasteboard,
@@ -422698,9 +424016,10 @@ pub fn ns_object_pasteboard_changed_owner(
 }
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13. Use NSFilePromiseProvider objects instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/namesofpromisedfilesdropped(atdestination:)
+#deprecated("Apple SDK: macOS 10.13. Use NSFilePromiseProvider objects instead.")
 pub fn ns_object_names_of_promised_files_dropped_at_destination(
   objc2_self : @Foundation.NSObject,
   drop_destination : @Foundation.NSURL,
@@ -422726,9 +424045,10 @@ extern "C" fn nsobject_draggingSourceOperationMaskForLocal_(
 ) -> Int64 = "objc2_NSObject_AppKit_draggingSourceOperationMaskForLocal_"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -draggingSession:sourceOperationMaskForDraggingContext: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/draggingsourceoperationmaskforlocal:
+#deprecated("Apple SDK: macOS 10.7. Use -draggingSession:sourceOperationMaskForDraggingContext: instead.")
 pub fn ns_object_dragging_source_operation_mask_for_local(
   objc2_self : @Foundation.NSObject,
   flag : Bool,
@@ -422739,9 +424059,10 @@ pub fn ns_object_dragging_source_operation_mask_for_local(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -draggingSession:willBeginAtPoint: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/draggedimage:beganat:
+#deprecated("Apple SDK: macOS 10.7. Use -draggingSession:willBeginAtPoint: instead.")
 pub fn ns_object_dragged_image_began_at(
   objc2_self : @Foundation.NSObject,
   image : NSImage,
@@ -422767,9 +424088,10 @@ extern "C" fn nsobject_draggedImage_endedAt_operation_(
 ) -> Unit = "objc2_NSObject_AppKit_draggedImage_endedAt_operation_"
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -draggingSession:endedAtPoint:operation: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/draggedimage:endedat:operation:
+#deprecated("Apple SDK: macOS 10.7. Use -draggingSession:endedAtPoint:operation: instead.")
 pub fn ns_object_dragged_image_ended_at_operation(
   objc2_self : @Foundation.NSObject,
   image : NSImage,
@@ -422786,9 +424108,10 @@ pub fn ns_object_dragged_image_ended_at_operation(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -draggingSession:movedToPoint: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/draggedimage:movedto:
+#deprecated("Apple SDK: macOS 10.7. Use -draggingSession:movedToPoint: instead.")
 pub fn ns_object_dragged_image_moved_to(
   objc2_self : @Foundation.NSObject,
   image : NSImage,
@@ -422804,9 +424127,10 @@ pub fn ns_object_dragged_image_moved_to(
 }
 
 ///|
-/// Deprecated: macOS 10.7 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.7. Use -ignoreModifierKeysForDraggingSession: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/ignoremodifierkeyswhiledragging
+#deprecated("Apple SDK: macOS 10.7. Use -ignoreModifierKeysForDraggingSession: instead.")
 pub fn ns_object_ignore_modifier_keys_while_dragging(
   objc2_self : @Foundation.NSObject,
 ) -> Bool {
@@ -422827,9 +424151,10 @@ extern "C" fn nsobject_draggedImage_endedAt_deposited_(
 ) -> Unit = "objc2_NSObject_AppKit_draggedImage_endedAt_deposited_"
 
 ///|
-/// Deprecated: macOS 10.1 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.1.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/draggedimage:endedat:deposited:
+#deprecated("Apple SDK: macOS 10.1.")
 pub fn ns_object_dragged_image_ended_at_deposited(
   objc2_self : @Foundation.NSObject,
   image : NSImage,
@@ -422855,9 +424180,10 @@ extern "C" fn nsobject_layer_shouldInheritContentsScale_fromWindow_(
 ) -> Bool = "objc2_NSObject_AppKit_layer_shouldInheritContentsScale_fromWindow_"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSViewLayerContentScaleDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/layer:shouldinheritcontentsscale:fromwindow:
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSViewLayerContentScaleDelegate protocol.")
 pub fn ns_object_layer_should_inherit_contents_scale_from_window(
   objc2_self : @Foundation.NSObject,
   layer : @QuartzCore.CALayer,
@@ -422884,9 +424210,10 @@ extern "C" fn nsobject_view_stringForToolTip_point_userData_(
 ) -> NullableObject = "objc2_NSObject_AppKit_view_stringForToolTip_point_userData_"
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSViewToolTipOwner protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/view:stringfortooltip:point:userdata:
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSViewToolTipOwner protocol.")
 pub fn ns_object_view_string_for_tool_tip_point_user_data(
   objc2_self : @Foundation.NSObject,
   view : NSView,
@@ -422912,9 +424239,10 @@ pub fn ns_object_view_string_for_tool_tip_point_user_data(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSMenuItemValidation protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/validatemenuitem:
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSMenuItemValidation protocol.")
 pub fn ns_object_validate_menu_item(
   objc2_self : @Foundation.NSObject,
   menu_item : NSMenuItem,
@@ -423056,9 +424384,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_option_descriptions_for_binding(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setdefaultplaceholder(_:for:with:)
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn[S : @Foundation.ToNSString] ns_object_set_default_placeholder_for_marker_with_binding(
   placeholder : @Foundation.NSObject?,
   marker : @Foundation.NSObject?,
@@ -423085,9 +424414,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_set_default_placeholder_for_marker_
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/defaultplaceholder(for:with:)
+#deprecated("Apple SDK: macOS 11.0.")
 pub fn[S : @Foundation.ToNSString] ns_object_default_placeholder_for_marker_with_binding(
   marker : @Foundation.NSObject?,
   binding : S,
@@ -423112,9 +424442,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_default_placeholder_for_marker_with
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSEditor protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/discardediting
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSEditor protocol.")
 pub fn ns_object_discard_editing(objc2_self : @Foundation.NSObject) -> Unit {
   @Objc2Runtime.msg_send_void(
     objc2_self.as_object(),
@@ -423123,9 +424454,10 @@ pub fn ns_object_discard_editing(objc2_self : @Foundation.NSObject) -> Unit {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSEditor protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/commitediting
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSEditor protocol.")
 pub fn ns_object_commit_editing(objc2_self : @Foundation.NSObject) -> Bool {
   @Objc2Runtime.msg_send_bool(
     objc2_self.as_object(),
@@ -423134,9 +424466,10 @@ pub fn ns_object_commit_editing(objc2_self : @Foundation.NSObject) -> Bool {
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSEditor protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/commiteditingwithdelegate:didcommitselector:contextinfo:
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSEditor protocol.")
 pub fn ns_object_commit_editing_with_delegate_did_commit_selector_context_info(
   objc2_self : @Foundation.NSObject,
   delegate : @Foundation.NSObject?,
@@ -423160,9 +424493,10 @@ pub fn ns_object_commit_editing_with_delegate_did_commit_selector_context_info(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSEditor protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/commiteditingandreturnerror:
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSEditor protocol.")
 pub fn ns_object_commit_editing_and_return_error(
   objc2_self : @Foundation.NSObject,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -423176,9 +424510,10 @@ pub fn ns_object_commit_editing_and_return_error(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSEditorRegistration protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/objectdidbeginediting:
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSEditorRegistration protocol.")
 pub fn ns_object_object_did_begin_editing(
   objc2_self : @Foundation.NSObject,
   editor : NSEditor,
@@ -423191,9 +424526,10 @@ pub fn ns_object_object_did_begin_editing(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSEditorRegistration protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/objectdidendediting:
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSEditorRegistration protocol.")
 pub fn ns_object_object_did_end_editing(
   objc2_self : @Foundation.NSObject,
   editor : NSEditor,
@@ -423206,9 +424542,10 @@ pub fn ns_object_object_did_end_editing(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now an optional method of the NSControlTextEditingDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/controltextdidbeginediting:
+#deprecated("Apple SDK: macOS 11.0. This is now an optional method of the NSControlTextEditingDelegate protocol.")
 pub fn ns_object_control_text_did_begin_editing(
   objc2_self : @Foundation.NSObject,
   obj : @Foundation.NSNotification,
@@ -423221,9 +424558,10 @@ pub fn ns_object_control_text_did_begin_editing(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now an optional method of the NSControlTextEditingDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/controltextdidendediting:
+#deprecated("Apple SDK: macOS 11.0. This is now an optional method of the NSControlTextEditingDelegate protocol.")
 pub fn ns_object_control_text_did_end_editing(
   objc2_self : @Foundation.NSObject,
   obj : @Foundation.NSNotification,
@@ -423236,9 +424574,10 @@ pub fn ns_object_control_text_did_end_editing(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now an optional method of the NSControlTextEditingDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/controltextdidchange:
+#deprecated("Apple SDK: macOS 11.0. This is now an optional method of the NSControlTextEditingDelegate protocol.")
 pub fn ns_object_control_text_did_change(
   objc2_self : @Foundation.NSObject,
   obj : @Foundation.NSNotification,
@@ -423251,9 +424590,10 @@ pub fn ns_object_control_text_did_change(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Use NSFontCollection for providing filtered font lists.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/fontmanager(_:willincludefont:)
+#deprecated("Apple SDK: macOS 10.11. Use NSFontCollection for providing filtered font lists.")
 pub fn[S : @Foundation.ToNSString] ns_object_font_manager_will_include_font(
   objc2_self : @Foundation.NSObject,
   sender : @Foundation.NSObject,
@@ -423269,9 +424609,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_font_manager_will_include_font(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now an optional method of the NSFontChanging protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/changefont:
+#deprecated("Apple SDK: macOS 11.0. This is now an optional method of the NSFontChanging protocol.")
 pub fn ns_object_change_font(
   objc2_self : @Foundation.NSObject,
   sender : @Foundation.NSObject?,
@@ -423289,9 +424630,10 @@ pub fn ns_object_change_font(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now an optional method of the NSFontChanging protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/validmodesforfontpanel:
+#deprecated("Apple SDK: macOS 11.0. This is now an optional method of the NSFontChanging protocol.")
 pub fn ns_object_valid_modes_for_font_panel(
   objc2_self : @Foundation.NSObject,
   font_panel : NSFontPanel,
@@ -423306,9 +424648,10 @@ pub fn ns_object_valid_modes_for_font_panel(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSColorChanging protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/changecolor:
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSColorChanging protocol.")
 pub fn ns_object_change_color(
   objc2_self : @Foundation.NSObject,
   sender : @Foundation.NSObject?,
@@ -423346,9 +424689,10 @@ pub fn ns_object_prepare_for_interface_builder(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -panel:validateURL:error: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/panel:isvalidfilename:
+#deprecated("Apple SDK: macOS 10.6. Use -panel:validateURL:error: instead.")
 pub fn[S : @Foundation.ToNSString] ns_object_panel_is_valid_filename(
   objc2_self : @Foundation.NSObject,
   sender : @Foundation.NSObject,
@@ -423364,9 +424708,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_panel_is_valid_filename(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -panel:didChangeToDirectoryURL: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/panel:directorydidchange:
+#deprecated("Apple SDK: macOS 10.6. Use -panel:didChangeToDirectoryURL: instead.")
 pub fn[S : @Foundation.ToNSString] ns_object_panel_directory_did_change(
   objc2_self : @Foundation.NSObject,
   sender : @Foundation.NSObject,
@@ -423392,9 +424737,10 @@ extern "C" fn nsobject_panel_compareFilename_with_caseSensitive_(
 ) -> Int64 = "objc2_NSObject_AppKit_panel_compareFilename_with_caseSensitive_"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Filenames in the save panel should not have a custom sort. This method is never called on 10.14, and rarely called after 10.6.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/panel:comparefilename:with:casesensitive:
+#deprecated("Apple SDK: macOS 10.6. Filenames in the save panel should not have a custom sort. This method is never called on 10.14, and rarely called after 10.6.")
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ns_object_panel_compare_filename_with_case_sensitive(
   objc2_self : @Foundation.NSObject,
   sender : @Foundation.NSObject,
@@ -423417,9 +424763,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ns_object_panel_
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use -panel:shouldEnableURL: instead.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/panel:shouldshowfilename:
+#deprecated("Apple SDK: macOS 10.6. Use -panel:shouldEnableURL: instead.")
 pub fn[S : @Foundation.ToNSString] ns_object_panel_should_show_filename(
   objc2_self : @Foundation.NSObject,
   sender : @Foundation.NSObject,
@@ -423435,7 +424782,10 @@ pub fn[S : @Foundation.ToNSString] ns_object_panel_should_show_filename(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -textStorage:willProcessEditing:range:changeInLength: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/textstoragewillprocessediting(_:)
+#deprecated("Apple SDK: macOS 10.11. Use -textStorage:willProcessEditing:range:changeInLength: instead.")
 pub fn ns_object_text_storage_will_process_editing(
   objc2_self : @Foundation.NSObject,
   notification : @Foundation.NSNotification,
@@ -423448,7 +424798,10 @@ pub fn ns_object_text_storage_will_process_editing(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -textStorage:didProcessEditing:range:changeInLength: instead.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/textstoragedidprocessediting(_:)
+#deprecated("Apple SDK: macOS 10.11. Use -textStorage:didProcessEditing:range:changeInLength: instead.")
 pub fn ns_object_text_storage_did_process_editing(
   objc2_self : @Foundation.NSObject,
   notification : @Foundation.NSNotification,
@@ -423461,7 +424814,10 @@ pub fn ns_object_text_storage_did_process_editing(
 }
 
 ///|
+/// Deprecated (SDK): macOS 11.0. This is now a method of the NSToolbarItemValidation protocol.
+///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/validatetoolbaritem:
+#deprecated("Apple SDK: macOS 11.0. This is now a method of the NSToolbarItemValidation protocol.")
 pub fn ns_object_validate_toolbar_item(
   objc2_self : @Foundation.NSObject,
   item : NSToolbarItem,
@@ -423474,9 +424830,10 @@ pub fn ns_object_validate_toolbar_item(
 }
 
 ///|
-/// Deprecated: macOS 10.4 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.4.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/tableview:writerows:topasteboard:
+#deprecated("Apple SDK: macOS 10.4.")
 pub fn ns_object_table_view_write_rows_to_pasteboard(
   objc2_self : @Foundation.NSObject,
   table_view : NSTableView,
@@ -423493,9 +424850,10 @@ pub fn ns_object_table_view_write_rows_to_pasteboard(
 }
 
 ///|
-/// Deprecated: macOS 11.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 11.0. This is now an optional method of the NSApplicationDelegate protocol.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/application:delegatehandleskey:
+#deprecated("Apple SDK: macOS 11.0. This is now an optional method of the NSApplicationDelegate protocol.")
 pub fn[S : @Foundation.ToNSString] ns_object_application_delegate_handles_key(
   objc2_self : @Foundation.NSObject,
   sender : NSApplication,
@@ -423805,7 +425163,8 @@ pub fn ci_color_init_with_color(
 }
 
 ///|
-/// Deprecated: macOS 10.9 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.9.
+#deprecated("Apple SDK: macOS 10.9.")
 pub fn ns_coder_decode_nx_color(objc2_self : @Foundation.NSCoder) -> NSColor? {
   match
     @Objc2Runtime.msg_send_id_object(
@@ -423898,7 +425257,8 @@ extern "C" fn nsbundle_loadNibNamed_owner_(
 ) -> Bool = "objc2_NSBundle_AppKit_loadNibNamed_owner_"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Foundation.ToNSString] ns_bundle_load_nib_named_owner(
   nib_name : S,
   owner : @Foundation.NSObject,
@@ -424465,6 +425825,8 @@ extern "C" fn nsmutableattributedstring_readFromURL_options_documentAttributes_(
 ) -> Bool = "objc2_NSMutableAttributedString_AppKit_readFromURL_options_documentAttributes_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -readFromURL:options:documentAttributes:error: instead.
+#deprecated("Apple SDK: macOS 10.11. Use -readFromURL:options:documentAttributes:error: instead.")
 pub fn ns_mutable_attributed_string_read_from_url_options_document_attributes(
   objc2_self : @Foundation.NSMutableAttributedString,
   url : @Foundation.NSURL,
@@ -424495,6 +425857,8 @@ extern "C" fn nsmutableattributedstring_readFromData_options_documentAttributes_
 ) -> Bool = "objc2_NSMutableAttributedString_AppKit_readFromData_options_documentAttributes_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -readFromData:options:documentAttributes:error: instead.
+#deprecated("Apple SDK: macOS 10.11. Use -readFromData:options:documentAttributes:error: instead.")
 pub fn ns_mutable_attributed_string_read_from_data_options_document_attributes(
   objc2_self : @Foundation.NSMutableAttributedString,
   data : @Foundation.NSData,
@@ -425276,6 +426640,8 @@ pub fn ns_attributed_string_contains_attachments(
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn ns_attributed_string_text_file_types() -> @Foundation.NSArray {
   @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -425290,6 +426656,8 @@ pub fn ns_attributed_string_text_file_types() -> @Foundation.NSArray {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn ns_attributed_string_text_pasteboard_types() -> @Foundation.NSArray {
   @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -425304,6 +426672,8 @@ pub fn ns_attributed_string_text_pasteboard_types() -> @Foundation.NSArray {
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn ns_attributed_string_text_unfiltered_file_types() -> @Foundation.NSArray {
   @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -425318,6 +426688,8 @@ pub fn ns_attributed_string_text_unfiltered_file_types() -> @Foundation.NSArray 
 }
 
 ///|
+/// Deprecated (SDK): macOS 10.5.
+#deprecated("Apple SDK: macOS 10.5.")
 pub fn ns_attributed_string_text_unfiltered_pasteboard_types() -> @Foundation.NSArray {
   @Foundation.NSArray::from_object(
     @Objc2Runtime.nonnull_result(
@@ -425340,6 +426712,8 @@ extern "C" fn nsattributedstring_initWithURL_documentAttributes_(
 ) -> NullableObject = "objc2_NSAttributedString_AppKit_initWithURL_documentAttributes_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -initWithURL:options:documentAttributes:error: instead.
+#deprecated("Apple SDK: macOS 10.11. Use -initWithURL:options:documentAttributes:error: instead.")
 pub fn ns_attributed_string_init_with_url_document_attributes(
   objc2_self : @Foundation.NSAttributedString,
   url : @Foundation.NSURL,
@@ -425369,6 +426743,8 @@ extern "C" fn nsattributedstring_initWithPath_documentAttributes_(
 ) -> NullableObject = "objc2_NSAttributedString_AppKit_initWithPath_documentAttributes_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use -initWithURL:options:documentAttributes:error: instead.
+#deprecated("Apple SDK: macOS 10.11. Use -initWithURL:options:documentAttributes:error: instead.")
 pub fn[S : @Foundation.ToNSString] ns_attributed_string_init_with_path_document_attributes(
   objc2_self : @Foundation.NSAttributedString,
   path : S,
@@ -425398,6 +426774,8 @@ extern "C" fn nsattributedstring_URLAtIndex_effectiveRange_(
 ) -> NullableObject = "objc2_NSAttributedString_AppKit_URLAtIndex_effectiveRange_"
 
 ///|
+/// Deprecated (SDK): macOS 10.11. Use NSDataDetector instead.
+#deprecated("Apple SDK: macOS 10.11. Use NSDataDetector instead.")
 pub fn ns_attributed_string_url_at_index_effective_range(
   objc2_self : @Foundation.NSAttributedString,
   location : UInt64,
@@ -454939,9 +456317,10 @@ extern "C" fn objc2_ffi_ns_read_pixel(
 ) -> NullableObject = "objc2_NSReadPixel"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Use -[NSBitmapImageRep colorAtX:y:] to interrogate pixel values.  If necessary, use -[NSView cacheDisplayInRect:toBitmapImageRep:] to snapshot a view hierarchy into an NSBitmapImageRep.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsreadpixel(_:)
+#deprecated("Apple SDK: macOS 10.14. Use -[NSBitmapImageRep colorAtX:y:] to interrogate pixel values.  If necessary, use -[NSView cacheDisplayInRect:toBitmapImageRep:] to snapshot a view hierarchy into an NSBitmapImageRep.")
 pub fn ns_read_pixel(
   passed_point : @CoreFoundation.CGPoint,
 ) -> NSColor? raise @Objc2Runtime.CocoaError {
@@ -455012,9 +456391,10 @@ extern "C" fn objc2_ffi_ns_highlight_rect(
 ) -> Unit = "objc2_NSHighlightRect"
 
 ///|
-/// Deprecated: macOS 10.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nshighlightrect
+#deprecated("Apple SDK: macOS 10.0.")
 pub fn ns_highlight_rect(
   rect : @CoreFoundation.CGRect,
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -455041,9 +456421,10 @@ extern "C" fn objc2_ffi_ns_get_window_server_memory(
 ) -> Int64 = "objc2_NSGetWindowServerMemory"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. Doesn't return anything useful since 10.0.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsgetwindowservermemory(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.14. Doesn't return anything useful since 10.0.")
 pub fn ns_get_window_server_memory(
   context : Int64,
   virtual_memory : Ref[Int64],
@@ -455240,15 +456621,17 @@ pub fn ns_set_focus_ring_style(
 }
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. As of 10.11 it is not generally necessary to take explicit action to achieve visual atomicity. +[NSAnimationContext runAnimationGroup:] and other similar methods can be used when a stronger than normal need for visual atomicity is required. The NSAnimationContext methods do not suffer from the same performance problems as NSDisableScreenUpdates.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsdisablescreenupdates()
+#deprecated("Apple SDK: macOS 10.11. As of 10.11 it is not generally necessary to take explicit action to achieve visual atomicity. +[NSAnimationContext runAnimationGroup:] and other similar methods can be used when a stronger than normal need for visual atomicity is required. The NSAnimationContext methods do not suffer from the same performance problems as NSDisableScreenUpdates.")
 pub extern "C" fn ns_disable_screen_updates() -> Unit = "objc2_NSDisableScreenUpdates"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. As of 10.11 it is not generally necessary to take explicit action to achieve visual atomicity. +[NSAnimationContext runAnimationGroup:] and other similar methods can be used when a stronger than normal need for visual atomicity is required. The NSAnimationContext methods do not suffer from the same performance problems as NSEnableScreenUpdates.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsenablescreenupdates()
+#deprecated("Apple SDK: macOS 10.11. As of 10.11 it is not generally necessary to take explicit action to achieve visual atomicity. +[NSAnimationContext runAnimationGroup:] and other similar methods can be used when a stronger than normal need for visual atomicity is required. The NSAnimationContext methods do not suffer from the same performance problems as NSEnableScreenUpdates.")
 pub extern "C" fn ns_enable_screen_updates() -> Unit = "objc2_NSEnableScreenUpdates"
 
 ///|
@@ -455265,9 +456648,10 @@ extern "C" fn objc2_ffi_ns_show_animation_effect(
 ) -> Unit = "objc2_NSShowAnimationEffect"
 
 ///|
-/// Deprecated: macOS 14.0 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 14.0. Use +[NSCursor disappearingItemCursor] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsshowanimationeffect
+#deprecated("Apple SDK: macOS 14.0. Use +[NSCursor disappearingItemCursor] instead.")
 pub fn ns_show_animation_effect(
   animation_effect : NSAnimationEffect,
   center_location : @CoreFoundation.CGPoint,
@@ -455296,9 +456680,10 @@ pub fn ns_show_animation_effect(
 extern "C" fn objc2_ffi_ns_count_windows(count : Bytes) -> Unit = "objc2_NSCountWindows"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use +[NSWindow windowNumbersWithOptions:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscountwindows
+#deprecated("Apple SDK: macOS 10.6. Use +[NSWindow windowNumbersWithOptions:] instead.")
 pub fn ns_count_windows(
   count : Ref[Int64],
 ) -> Unit raise @Objc2Runtime.CocoaError {
@@ -455309,10 +456694,11 @@ pub fn ns_count_windows(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use +[NSWindow windowNumbersWithOptions:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowlist
 #borrow(list)
+#deprecated("Apple SDK: macOS 10.6. Use +[NSWindow windowNumbersWithOptions:] instead.")
 pub extern "C" fn ns_window_list(size : Int64, list : Bytes) -> Unit = "objc2_NSWindowList"
 
 ///|
@@ -455323,9 +456709,10 @@ extern "C" fn objc2_ffi_ns_count_windows_for_context(
 ) -> Unit = "objc2_NSCountWindowsForContext"
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use +[NSWindow windowNumbersWithOptions:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscountwindowsforcontext
+#deprecated("Apple SDK: macOS 10.6. Use +[NSWindow windowNumbersWithOptions:] instead.")
 pub fn ns_count_windows_for_context(
   context : Int64,
   count : Ref[Int64],
@@ -455339,10 +456726,11 @@ pub fn ns_count_windows_for_context(
 }
 
 ///|
-/// Deprecated: macOS 10.6 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.6. Use +[NSWindow windowNumbersWithOptions:] instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nswindowlistforcontext
 #borrow(list)
+#deprecated("Apple SDK: macOS 10.6. Use +[NSWindow windowNumbersWithOptions:] instead.")
 pub extern "C" fn ns_window_list_for_context(
   context : Int64,
   size : Int64,
@@ -455361,9 +456749,10 @@ extern "C" fn objc2_ffi_ns_copy_bits(
 ) -> Unit = "objc2_NSCopyBits"
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nscopybits(_:_:_:)
+#deprecated("Apple SDK: macOS 10.10.")
 pub fn ns_copy_bits(
   src_g_state : Int64,
   src_rect : @CoreFoundation.CGRect,
@@ -459637,9 +461026,10 @@ extern "C" fn objc2_ffi_ns_accessibility_raise_bad_argument_exception(
 ) -> Unit = "objc2_NSAccessibilityRaiseBadArgumentException"
 
 ///|
-/// Deprecated: macOS 10.11 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.11. Exceptions are no longer appropriate for indicating errors in accessibility API. Unexpected values should be handled through appropriate type checking.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsaccessibility-swift.struct/raisebadargumentexception(_:_:_:)
+#deprecated("Apple SDK: macOS 10.11. Exceptions are no longer appropriate for indicating errors in accessibility API. Unexpected values should be handled through appropriate type checking.")
 pub fn[S : @Foundation.ToNSString] ns_accessibility_raise_bad_argument_exception(
   element : Object,
   attribute : S,
@@ -463314,9 +464704,10 @@ extern "C" fn objc2_ffi_ns_convert_glyphs_to_packed_glyphs(
 ) -> Int64 = "objc2_NSConvertGlyphsToPackedGlyphs"
 
 ///|
-/// Deprecated: macOS 10.13 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.13.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsconvertglyphstopackedglyphs(_:_:_:_:)
+#deprecated("Apple SDK: macOS 10.13.")
 pub fn ns_convert_glyphs_to_packed_glyphs(
   gl_buf : Bytes,
   count : Int64,
@@ -463715,10 +465106,11 @@ pub fn ns_window_did_change_occlusion_state_notification() -> String? {
 }
 
 ///|
-/// Deprecated: macOS 10.10 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.10. Use NSAlert instead.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsreleasealertpanel(_:)
 #borrow(panel)
+#deprecated("Apple SDK: macOS 10.10. Use NSAlert instead.")
 pub extern "C" fn ns_release_alert_panel(panel : Object) -> Unit = "objc2_NSReleaseAlertPanel"
 
 ///|
@@ -467837,9 +469229,10 @@ extern "C" fn objc2_ffi_ns_interface_style_for_key(
 ) -> Int64 = "objc2_NSInterfaceStyleForKey"
 
 ///|
-/// Deprecated: macOS 10.8 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.8.
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsinterfacestyleforkey
+#deprecated("Apple SDK: macOS 10.8.")
 pub fn[S : @Foundation.ToNSString] ns_interface_style_for_key(
   key : S,
   responder : NSResponder,
@@ -467909,9 +469302,10 @@ extern "C" fn objc2_ffi_ns_open_gl_set_option(
 ) -> Unit = "objc2_NSOpenGLSetOption"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglsetoption
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).")
 pub fn ns_open_gl_set_option(
   pname : NSOpenGLGlobalOption,
   param : Int32,
@@ -467928,9 +469322,10 @@ extern "C" fn objc2_ffi_ns_open_gl_get_option(
 ) -> Unit = "objc2_NSOpenGLGetOption"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglgetoption
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).")
 pub fn ns_open_gl_get_option(
   pname : NSOpenGLGlobalOption,
   param : Ref[Int32],
@@ -467948,9 +469343,10 @@ pub fn ns_open_gl_get_option(
 extern "C" fn objc2_ffi_ns_open_gl_get_version() -> Unit = "objc2_NSOpenGLGetVersion"
 
 ///|
-/// Deprecated: macOS 10.14 (at or below the minimum OS).
+/// Deprecated (SDK): macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).
 ///
 /// Docs: https://developer.apple.com/documentation/appkit/nsopenglgetversion
+#deprecated("Apple SDK: macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit.  (Define GL_SILENCE_DEPRECATION to silence these warnings.).")
 pub fn ns_open_gl_get_version() -> (Int32, Int32) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ns_open_gl_get_version", b"NSOpenGLGetVersion")
   objc2_ffi_ns_open_gl_get_version()

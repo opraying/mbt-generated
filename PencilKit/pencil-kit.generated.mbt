@@ -3007,7 +3007,10 @@ pub impl @Foundation.IsNSObject for PKResponderState with fn as_nsobject(self) {
 /// Parameters:
 /// - `toolPicker`: The tool picker that changed.
 ///
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use toolPickerSelectedToolItemDidChange instead.
+///
 /// Docs: https://developer.apple.com/documentation/pencilkit/pktoolpickerobserver/toolpickerselectedtooldidchange(_:)
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use toolPickerSelectedToolItemDidChange instead.")
 pub fn PKToolPickerObserver::tool_picker_selected_tool_did_change(
   self : PKToolPickerObserver,
   tool_picker : PKToolPicker,
@@ -12593,7 +12596,10 @@ pub fn PKToolPicker::set_delegate(
 ///|
 /// The currently selected tool.
 ///
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use selectedToolItem instead.
+///
 /// Docs: https://developer.apple.com/documentation/pencilkit/pktoolpicker/selectedtool-93ikc
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use selectedToolItem instead.")
 pub fn PKToolPicker::selected_tool(self : PKToolPicker) -> PKTool {
   PKTool::from_object(
     @Objc2Runtime.nonnull_result(
@@ -12610,7 +12616,10 @@ pub fn PKToolPicker::selected_tool(self : PKToolPicker) -> PKTool {
 ///|
 /// The currently selected tool.
 ///
+/// Deprecated (SDK): iOS 18.0, visionOS 2.0. Use selectedToolItem instead.
+///
 /// Docs: https://developer.apple.com/documentation/pencilkit/pktoolpicker/selectedtool-93ikc
+#deprecated("Apple SDK: iOS 18.0, visionOS 2.0. Use selectedToolItem instead.")
 pub fn PKToolPicker::set_selected_tool(
   self : PKToolPicker,
   value : PKTool,
@@ -13076,9 +13085,10 @@ pub fn PKToolPicker::set_accessory_item(
 /// Returns the shared `PKToolPicker` instance for a window.
 /// The returned tool picker object is typically shared between windows in the same UIWindowScene.
 ///
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Create individual instances instead.
 ///
 /// Docs: https://developer.apple.com/documentation/pencilkit/pktoolpicker/shared(for:)
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Create individual instances instead.")
 pub fn PKToolPicker::shared_tool_picker_for_window(
   window : @UIKit.UIWindow,
 ) -> PKToolPicker? {
@@ -13759,9 +13769,10 @@ pub fn PKCanvasView::set_drawing_enabled(
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use 'drawingPolicy' property.
 ///
 /// Docs: https://developer.apple.com/documentation/pencilkit/pkcanvasview/allowsfingerdrawing
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use 'drawingPolicy' property.")
 pub fn PKCanvasView::allows_finger_drawing(self : PKCanvasView) -> Bool {
   @Objc2Runtime.msg_send_bool(
     self.as_object(),
@@ -13770,9 +13781,10 @@ pub fn PKCanvasView::allows_finger_drawing(self : PKCanvasView) -> Bool {
 }
 
 ///|
-/// Deprecated: iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
+/// Deprecated (SDK): iOS 14.0, visionOS 1.0. Use 'drawingPolicy' property.
 ///
 /// Docs: https://developer.apple.com/documentation/pencilkit/pkcanvasview/allowsfingerdrawing
+#deprecated("Apple SDK: iOS 14.0, visionOS 1.0. Use 'drawingPolicy' property.")
 pub fn PKCanvasView::set_allows_finger_drawing(
   self : PKCanvasView,
   value : Bool,
