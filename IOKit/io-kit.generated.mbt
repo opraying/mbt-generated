@@ -27394,29 +27394,23 @@ pub fn io_create_plug_in_interface_for_service(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/iokit/1412425-iodestroyplugininterface
-extern "C" fn objc2_st_io_destroy_plug_in_interface() -> CFType = "objc2_IODestroyPlugInInterface"
+#borrow(interface)
+pub extern "C" fn io_destroy_plug_in_interface_status(
+  interface : @Objc2Runtime.Ptr,
+) -> Int32 = "objc2_IODestroyPlugInInterface"
 
 ///|
-/// Raw form of `io_destroy_plug_in_interface`: the `kern_return_t` (0 = success) and the result.
-pub fn io_destroy_plug_in_interface_status() -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "io_destroy_plug_in_interface_status", b"IODestroyPlugInInterface",
-  )
-  let objc2_v = objc2_st_io_destroy_plug_in_interface()
-  (@Objc2Runtime.last_status(), objc2_v)
-}
-
-///|
-/// Docs: https://developer.apple.com/documentation/iokit/1412425-iodestroyplugininterface
-///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `kern_return_t`; `io_destroy_plug_in_interface_status` returns the raw code.
-pub fn io_destroy_plug_in_interface() -> CFType raise {
+pub fn io_destroy_plug_in_interface(
+  interface : @Objc2Runtime.Ptr,
+) -> Unit raise {
   @Objc2Runtime.require_symbol(
     "io_destroy_plug_in_interface", b"IODestroyPlugInInterface",
   )
-  let (objc2_s, objc2_v) = io_destroy_plug_in_interface_status()
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::KernReturn, objc2_s)
-  objc2_v
+  @Objc2Runtime.check_status(
+    @Objc2Runtime.StatusKind::KernReturn,
+    io_destroy_plug_in_interface_status(interface),
+  )
 }
 
 ///|
@@ -40461,12 +40455,6 @@ pub fn io_create_plug_in_interface_for_service_status_available() -> Bool {
 /// Whether `io_create_plug_in_interface_for_service` is available on the running OS.
 pub fn io_create_plug_in_interface_for_service_available() -> Bool {
   @Objc2Runtime.symbol_available(b"IOCreatePlugInInterfaceForService")
-}
-
-///|
-/// Whether `io_destroy_plug_in_interface_status` is available on the running OS.
-pub fn io_destroy_plug_in_interface_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(b"IODestroyPlugInInterface")
 }
 
 ///|

@@ -9640,14 +9640,14 @@ pub fn invoke_icon_getter_upp(
 extern "C" fn objc2_ffi_icon_ref_to_icon_family(
   the_icon_ref : @CoreServices.Icon,
   which_icons : Int32,
-) -> CFType = "objc2_IconRefToIconFamily"
+) -> @Objc2Runtime.Ptr = "objc2_IconRefToIconFamily"
 
 ///|
 /// Docs: https://developer.apple.com/documentation/applicationservices/1459977-iconreftoiconfamily
 fn objc2_st_icon_ref_to_icon_family(
   the_icon_ref : @CoreServices.Icon,
   which_icons : UInt32,
-) -> CFType {
+) -> @Objc2Runtime.Ptr {
   objc2_ffi_icon_ref_to_icon_family(
     the_icon_ref,
     which_icons.reinterpret_as_int(),
@@ -9659,7 +9659,7 @@ fn objc2_st_icon_ref_to_icon_family(
 pub fn icon_ref_to_icon_family_status(
   the_icon_ref : @CoreServices.Icon,
   which_icons : UInt32,
-) -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
+) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "icon_ref_to_icon_family_status", b"IconRefToIconFamily",
   )
@@ -9674,7 +9674,7 @@ pub fn icon_ref_to_icon_family_status(
 pub fn icon_ref_to_icon_family(
   the_icon_ref : @CoreServices.Icon,
   which_icons : UInt32,
-) -> CFType raise {
+) -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol(
     "icon_ref_to_icon_family", b"IconRefToIconFamily",
   )

@@ -655,9 +655,9 @@ static void *objc2_wk_IOCreatePlugInInterfaceForService;
 #define IOCreatePlugInInterfaceForService ((int32_t (*)(int32_t service, void *plugin_type, void *interface_type, void **the_interface, void *the_score))objc2_weak_symbol(&objc2_wk_IOCreatePlugInInterfaceForService, "IOCreatePlugInInterfaceForService", (void *)objc2_na_IOCreatePlugInInterfaceForService))
 ///|
 /* IODestroyPlugInInterface: not on every platform; resolved at run time. */
-static int32_t objc2_na_IODestroyPlugInInterface(void **interface) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
+static int32_t objc2_na_IODestroyPlugInInterface(void *interface) { int32_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_IODestroyPlugInInterface;
-#define IODestroyPlugInInterface ((int32_t (*)(void **interface))objc2_weak_symbol(&objc2_wk_IODestroyPlugInInterface, "IODestroyPlugInInterface", (void *)objc2_na_IODestroyPlugInInterface))
+#define IODestroyPlugInInterface ((int32_t (*)(void *interface))objc2_weak_symbol(&objc2_wk_IODestroyPlugInInterface, "IODestroyPlugInInterface", (void *)objc2_na_IODestroyPlugInInterface))
 ///|
 /* IOCFSerialize: not on every platform; resolved at run time. */
 static void *objc2_na_IOCFSerialize(void *object, int64_t options) { objc2_symbol_missing("IOCFSerialize"); }
@@ -2605,14 +2605,8 @@ void *objc2_IOCreatePlugInInterfaceForService(int32_t service, void *plugin_type
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_IODestroyPlugInInterface(void) {
-  void *interface = 0;
-  int32_t os_status = IODestroyPlugInInterface(&interface);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return interface;
+int32_t objc2_IODestroyPlugInInterface(void *interface) {
+  return IODestroyPlugInInterface(interface);
 }
 
 ///|

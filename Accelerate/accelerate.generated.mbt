@@ -106655,7 +106655,7 @@ extern "C" fn objc2_ffi_sparse_outer_product_dense_float(
   y_i : FixedArray[Int64],
   y_n : Int64,
   indy : Bytes,
-) -> CFType = "objc2_sparse_outer_product_dense_float"
+) -> @Objc2Runtime.Ptr = "objc2_sparse_outer_product_dense_float"
 
 ///|
 /// Compute the outer product of the dense vector x and the sparse vector y and
@@ -106707,7 +106707,7 @@ pub fn sparse_outer_product_dense_float(
   incx : Int64,
   y : ArrayView[Double],
   indy : Bytes,
-) -> CFType {
+) -> @Objc2Runtime.Ptr {
   let objc2_x_d : FixedArray[Double] = FixedArray::make(x.length() * 1, 0.0)
   let objc2_x_i : FixedArray[Int64] = FixedArray::make(x.length() * 0, 0L)
   for objc2_k, objc2_el in x {
@@ -106751,7 +106751,7 @@ extern "C" fn objc2_ffi_sparse_outer_product_dense_double(
   y_i : FixedArray[Int64],
   y_n : Int64,
   indy : Bytes,
-) -> CFType = "objc2_sparse_outer_product_dense_double"
+) -> @Objc2Runtime.Ptr = "objc2_sparse_outer_product_dense_double"
 
 ///|
 pub fn sparse_outer_product_dense_double(
@@ -106763,7 +106763,7 @@ pub fn sparse_outer_product_dense_double(
   incx : Int64,
   y : ArrayView[Double],
   indy : Bytes,
-) -> CFType {
+) -> @Objc2Runtime.Ptr {
   let objc2_x_d : FixedArray[Double] = FixedArray::make(x.length() * 1, 0.0)
   let objc2_x_i : FixedArray[Int64] = FixedArray::make(x.length() * 0, 0L)
   for objc2_k, objc2_el in x {
@@ -115049,7 +115049,7 @@ extern "C" fn objc2_ffi_bnns_fused_filter_apply_backward_batch(
   out_stride : Int64,
   out_delta : @Objc2Runtime.Ptr,
   out_delta_stride : Int64,
-) -> CFType = "objc2_BNNSFusedFilterApplyBackwardBatch"
+) -> @Objc2Runtime.Ptr = "objc2_BNNSFusedFilterApplyBackwardBatch"
 
 ///|
 /// Apply a fused filter backward to generate gradients.
@@ -115098,7 +115098,7 @@ pub fn bnns_fused_filter_apply_backward_batch(
   out_stride : UInt64,
   out_delta : @Objc2Runtime.Ptr,
   out_delta_stride : UInt64,
-) -> CFType {
+) -> @Objc2Runtime.Ptr {
   objc2_ffi_bnns_fused_filter_apply_backward_batch(
     filter,
     batch_size.reinterpret_as_int64(),
@@ -115127,7 +115127,7 @@ extern "C" fn objc2_ffi_bnns_fused_filter_apply_backward_multi_input_batch(
   out_stride : Int64,
   out_delta : @Objc2Runtime.Ptr,
   out_delta_stride : Int64,
-) -> CFType = "objc2_BNNSFusedFilterApplyBackwardMultiInputBatch"
+) -> @Objc2Runtime.Ptr = "objc2_BNNSFusedFilterApplyBackwardMultiInputBatch"
 
 ///|
 /// Apply a fused filter backward to generate gradients.
@@ -115176,7 +115176,7 @@ pub fn bnns_fused_filter_apply_backward_multi_input_batch(
   out_stride : UInt64,
   out_delta : @Objc2Runtime.Ptr,
   out_delta_stride : UInt64,
-) -> CFType {
+) -> @Objc2Runtime.Ptr {
   objc2_ffi_bnns_fused_filter_apply_backward_multi_input_batch(
     filter,
     batch_size.reinterpret_as_int64(),

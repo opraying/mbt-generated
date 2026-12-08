@@ -33811,11 +33811,11 @@ pub fn get_text_encoding_name(
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coreservices/1400430-tecgetinfo
-extern "C" fn objc2_st_tec_get_info() -> CFType = "objc2_TECGetInfo"
+extern "C" fn objc2_st_tec_get_info() -> @Objc2Runtime.Ptr = "objc2_TECGetInfo"
 
 ///|
 /// Raw form of `tec_get_info`: the `OSStatus` (0 = success) and the result.
-pub fn tec_get_info_status() -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
+pub fn tec_get_info_status() -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("tec_get_info_status", b"TECGetInfo")
   let objc2_v = objc2_st_tec_get_info()
   (@Objc2Runtime.last_status(), objc2_v)
@@ -33825,7 +33825,7 @@ pub fn tec_get_info_status() -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
 /// Docs: https://developer.apple.com/documentation/coreservices/1400430-tecgetinfo
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `tec_get_info_status` returns the raw code.
-pub fn tec_get_info() -> CFType raise {
+pub fn tec_get_info() -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol("tec_get_info", b"TECGetInfo")
   let (objc2_s, objc2_v) = tec_get_info_status()
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
@@ -47590,14 +47590,14 @@ pub fn _mp_library_is_compatible(
 extern "C" fn objc2_st_fs_new_alias(
   from_file : @Objc2Runtime.Ptr,
   target : @Objc2Runtime.Ptr,
-) -> CFType = "objc2_FSNewAlias"
+) -> @Objc2Runtime.Ptr = "objc2_FSNewAlias"
 
 ///|
 /// Raw form of `fs_new_alias`: the `OSErr` (0 = success) and the result.
 pub fn fs_new_alias_status(
   from_file : @Objc2Runtime.Ptr,
   target : @Objc2Runtime.Ptr,
-) -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
+) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("fs_new_alias_status", b"FSNewAlias")
   let objc2_v = objc2_st_fs_new_alias(from_file, target)
   (@Objc2Runtime.last_status(), objc2_v)
@@ -47608,7 +47608,7 @@ pub fn fs_new_alias_status(
 pub fn fs_new_alias(
   from_file : @Objc2Runtime.Ptr,
   target : @Objc2Runtime.Ptr,
-) -> CFType raise {
+) -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol("fs_new_alias", b"FSNewAlias")
   let (objc2_s, objc2_v) = fs_new_alias_status(from_file, target)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
@@ -47622,13 +47622,13 @@ pub fn fs_new_alias(
 #borrow(target)
 extern "C" fn objc2_st_fs_new_alias_minimal(
   target : @Objc2Runtime.Ptr,
-) -> CFType = "objc2_FSNewAliasMinimal"
+) -> @Objc2Runtime.Ptr = "objc2_FSNewAliasMinimal"
 
 ///|
 /// Raw form of `fs_new_alias_minimal`: the `OSErr` (0 = success) and the result.
 pub fn fs_new_alias_minimal_status(
   target : @Objc2Runtime.Ptr,
-) -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
+) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "fs_new_alias_minimal_status", b"FSNewAliasMinimal",
   )
@@ -47638,7 +47638,9 @@ pub fn fs_new_alias_minimal_status(
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `fs_new_alias_minimal_status` returns the raw code.
-pub fn fs_new_alias_minimal(target : @Objc2Runtime.Ptr) -> CFType raise {
+pub fn fs_new_alias_minimal(
+  target : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol("fs_new_alias_minimal", b"FSNewAliasMinimal")
   let (objc2_s, objc2_v) = fs_new_alias_minimal_status(target)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
@@ -48009,7 +48011,7 @@ extern "C" fn objc2_ffi_fs_new_alias_unicode(
   target_parent_ref : @Objc2Runtime.Ptr,
   target_name_length : Int64,
   target_name : Bytes,
-) -> CFType = "objc2_FSNewAliasUnicode"
+) -> @Objc2Runtime.Ptr = "objc2_FSNewAliasUnicode"
 
 ///|
 /// Deprecated (SDK): macOS 10.8.
@@ -48020,7 +48022,7 @@ fn objc2_st_fs_new_alias_unicode(
   target_parent_ref : @Objc2Runtime.Ptr,
   target_name_length : UInt64,
   target_name : Bytes,
-) -> (CFType, Bool) {
+) -> (@Objc2Runtime.Ptr, Bool) {
   let objc2_r = objc2_ffi_fs_new_alias_unicode(
     from_file,
     target_parent_ref,
@@ -48037,7 +48039,7 @@ pub fn fs_new_alias_unicode_status(
   target_parent_ref : @Objc2Runtime.Ptr,
   target_name_length : UInt64,
   target_name : Bytes,
-) -> (Int32, (CFType, Bool)) raise @Objc2Runtime.CocoaError {
+) -> (Int32, (@Objc2Runtime.Ptr, Bool)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "fs_new_alias_unicode_status", b"FSNewAliasUnicode",
   )
@@ -48059,7 +48061,7 @@ pub fn fs_new_alias_unicode(
   target_parent_ref : @Objc2Runtime.Ptr,
   target_name_length : UInt64,
   target_name : Bytes,
-) -> (CFType, Bool) raise {
+) -> (@Objc2Runtime.Ptr, Bool) raise {
   @Objc2Runtime.require_symbol("fs_new_alias_unicode", b"FSNewAliasUnicode")
   let (objc2_s, objc2_v) = fs_new_alias_unicode_status(
     from_file, target_parent_ref, target_name_length, target_name,
@@ -48074,7 +48076,7 @@ extern "C" fn objc2_ffi_fs_new_alias_minimal_unicode(
   target_parent_ref : @Objc2Runtime.Ptr,
   target_name_length : Int64,
   target_name : Bytes,
-) -> CFType = "objc2_FSNewAliasMinimalUnicode"
+) -> @Objc2Runtime.Ptr = "objc2_FSNewAliasMinimalUnicode"
 
 ///|
 /// Deprecated (SDK): macOS 10.8.
@@ -48084,7 +48086,7 @@ fn objc2_st_fs_new_alias_minimal_unicode(
   target_parent_ref : @Objc2Runtime.Ptr,
   target_name_length : UInt64,
   target_name : Bytes,
-) -> (CFType, Bool) {
+) -> (@Objc2Runtime.Ptr, Bool) {
   let objc2_r = objc2_ffi_fs_new_alias_minimal_unicode(
     target_parent_ref,
     target_name_length.reinterpret_as_int64(),
@@ -48099,7 +48101,7 @@ pub fn fs_new_alias_minimal_unicode_status(
   target_parent_ref : @Objc2Runtime.Ptr,
   target_name_length : UInt64,
   target_name : Bytes,
-) -> (Int32, (CFType, Bool)) raise @Objc2Runtime.CocoaError {
+) -> (Int32, (@Objc2Runtime.Ptr, Bool)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "fs_new_alias_minimal_unicode_status", b"FSNewAliasMinimalUnicode",
   )
@@ -48120,7 +48122,7 @@ pub fn fs_new_alias_minimal_unicode(
   target_parent_ref : @Objc2Runtime.Ptr,
   target_name_length : UInt64,
   target_name : Bytes,
-) -> (CFType, Bool) raise {
+) -> (@Objc2Runtime.Ptr, Bool) raise {
   @Objc2Runtime.require_symbol(
     "fs_new_alias_minimal_unicode", b"FSNewAliasMinimalUnicode",
   )
@@ -48137,7 +48139,7 @@ extern "C" fn objc2_ffi_fs_new_alias_from_path(
   from_file_path : Bytes,
   target_path : Bytes,
   flags : Int32,
-) -> CFType = "objc2_FSNewAliasFromPath"
+) -> @Objc2Runtime.Ptr = "objc2_FSNewAliasFromPath"
 
 ///|
 /// Deprecated (SDK): macOS 10.8.
@@ -48147,7 +48149,7 @@ fn objc2_st_fs_new_alias_from_path(
   from_file_path : String,
   target_path : String,
   flags : UInt32,
-) -> (CFType, Bool) {
+) -> (@Objc2Runtime.Ptr, Bool) {
   let objc2_r = objc2_ffi_fs_new_alias_from_path(
     @Objc2Runtime.cstring(from_file_path),
     @Objc2Runtime.cstring(target_path),
@@ -48162,7 +48164,7 @@ pub fn fs_new_alias_from_path_status(
   from_file_path : String,
   target_path : String,
   flags : UInt32,
-) -> (Int32, (CFType, Bool)) raise @Objc2Runtime.CocoaError {
+) -> (Int32, (@Objc2Runtime.Ptr, Bool)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "fs_new_alias_from_path_status", b"FSNewAliasFromPath",
   )
@@ -48183,7 +48185,7 @@ pub fn fs_new_alias_from_path(
   from_file_path : String,
   target_path : String,
   flags : UInt32,
-) -> (CFType, Bool) raise {
+) -> (@Objc2Runtime.Ptr, Bool) raise {
   @Objc2Runtime.require_symbol("fs_new_alias_from_path", b"FSNewAliasFromPath")
   let (objc2_s, objc2_v) = fs_new_alias_from_path_status(
     from_file_path, target_path, flags,
@@ -61500,13 +61502,13 @@ pub fn invoke_osl_get_mark_token_upp(
 #borrow(user_upp)
 extern "C" fn objc2_st_invoke_osl_get_err_desc_upp(
   user_upp : @Objc2Runtime.Ptr,
-) -> CFType = "objc2_InvokeOSLGetErrDescUPP"
+) -> @Objc2Runtime.Ptr = "objc2_InvokeOSLGetErrDescUPP"
 
 ///|
 /// Raw form of `invoke_osl_get_err_desc_upp`: the `OSErr` (0 = success) and the result.
 pub fn invoke_osl_get_err_desc_upp_status(
   user_upp : @Objc2Runtime.Ptr,
-) -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
+) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "invoke_osl_get_err_desc_upp_status", b"InvokeOSLGetErrDescUPP",
   )
@@ -61518,7 +61520,7 @@ pub fn invoke_osl_get_err_desc_upp_status(
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSErr`; `invoke_osl_get_err_desc_upp_status` returns the raw code.
 pub fn invoke_osl_get_err_desc_upp(
   user_upp : @Objc2Runtime.Ptr,
-) -> CFType raise {
+) -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol(
     "invoke_osl_get_err_desc_upp", b"InvokeOSLGetErrDescUPP",
   )
@@ -63902,13 +63904,15 @@ pub fn[S : @Objc2Runtime.IsCFType] kc_make_kc_ref_from_alias(
 ///
 /// Docs: https://developer.apple.com/documentation/coreservices/1563163-kcmakealiasfromkcref
 #borrow(keychain)
-extern "C" fn objc2_st_kc_make_alias_from_kc_ref(keychain : KCRef) -> CFType = "objc2_KCMakeAliasFromKCRef"
+extern "C" fn objc2_st_kc_make_alias_from_kc_ref(
+  keychain : KCRef,
+) -> @Objc2Runtime.Ptr = "objc2_KCMakeAliasFromKCRef"
 
 ///|
 /// Raw form of `kc_make_alias_from_kc_ref`: the `OSStatus` (0 = success) and the result.
 pub fn kc_make_alias_from_kc_ref_status(
   keychain : KCRef,
-) -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
+) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "kc_make_alias_from_kc_ref_status", b"KCMakeAliasFromKCRef",
   )
@@ -63918,7 +63922,7 @@ pub fn kc_make_alias_from_kc_ref_status(
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `kc_make_alias_from_kc_ref_status` returns the raw code.
-pub fn kc_make_alias_from_kc_ref(keychain : KCRef) -> CFType raise {
+pub fn kc_make_alias_from_kc_ref(keychain : KCRef) -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol(
     "kc_make_alias_from_kc_ref", b"KCMakeAliasFromKCRef",
   )
@@ -66893,13 +66897,13 @@ pub fn get_custom_icons_enabled(v_ref_num : Int32) -> Bool raise {
 #borrow(ref_)
 extern "C" fn objc2_st_read_icon_from_fs_ref(
   ref_ : @Objc2Runtime.Ptr,
-) -> CFType = "objc2_ReadIconFromFSRef"
+) -> @Objc2Runtime.Ptr = "objc2_ReadIconFromFSRef"
 
 ///|
 /// Raw form of `read_icon_from_fs_ref`: the `OSStatus` (0 = success) and the result.
 pub fn read_icon_from_fs_ref_status(
   ref_ : @Objc2Runtime.Ptr,
-) -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
+) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "read_icon_from_fs_ref_status", b"ReadIconFromFSRef",
   )
@@ -66909,7 +66913,9 @@ pub fn read_icon_from_fs_ref_status(
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `read_icon_from_fs_ref_status` returns the raw code.
-pub fn read_icon_from_fs_ref(ref_ : @Objc2Runtime.Ptr) -> CFType raise {
+pub fn read_icon_from_fs_ref(
+  ref_ : @Objc2Runtime.Ptr,
+) -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol("read_icon_from_fs_ref", b"ReadIconFromFSRef")
   let (objc2_s, objc2_v) = read_icon_from_fs_ref_status(ref_)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)

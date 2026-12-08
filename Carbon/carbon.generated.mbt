@@ -28386,7 +28386,7 @@ pub fn[S : @Objc2Runtime.IsCFType] as_set_source_styles(
 #deprecated("Apple SDK: macOS 10.5.")
 pub extern "C" fn as_get_source_styles(
   scripting_component : @Objc2Runtime.Ptr,
-) -> CFType = "objc2_ASGetSourceStyles"
+) -> @Objc2Runtime.Ptr = "objc2_ASGetSourceStyles"
 
 ///|
 #borrow(scripting_component)

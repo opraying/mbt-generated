@@ -23022,7 +23022,7 @@ pub fn sec_keychain_get_path(
 extern "C" fn objc2_ffi_sec_keychain_attribute_info_for_item_id(
   keychain : SecKeychain,
   item_id : Int32,
-) -> CFType = "objc2_SecKeychainAttributeInfoForItemID"
+) -> @Objc2Runtime.Ptr = "objc2_SecKeychainAttributeInfoForItemID"
 
 ///|
 /// Obtains tags for all possible attributes for a given item class.
@@ -23042,7 +23042,7 @@ extern "C" fn objc2_ffi_sec_keychain_attribute_info_for_item_id(
 fn objc2_st_sec_keychain_attribute_info_for_item_id(
   keychain : SecKeychain?,
   item_id : UInt32,
-) -> CFType {
+) -> @Objc2Runtime.Ptr {
   let objc2_keychain_raw = match keychain {
     Some(v) => v
     None => null_seckeychain()
@@ -23058,7 +23058,7 @@ fn objc2_st_sec_keychain_attribute_info_for_item_id(
 pub fn sec_keychain_attribute_info_for_item_id_status(
   keychain : SecKeychain?,
   item_id : UInt32,
-) -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
+) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_keychain_attribute_info_for_item_id_status", b"SecKeychainAttributeInfoForItemID",
   )
@@ -23089,7 +23089,7 @@ pub fn sec_keychain_attribute_info_for_item_id_status(
 pub fn sec_keychain_attribute_info_for_item_id(
   keychain : SecKeychain?,
   item_id : UInt32,
-) -> CFType raise {
+) -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol(
     "sec_keychain_attribute_info_for_item_id", b"SecKeychainAttributeInfoForItemID",
   )
@@ -25732,7 +25732,9 @@ extern "C" fn objc2_multi_sec_trust_get_result(
 ) -> @CoreFoundation.CFArray = "objc2_SecTrustGetResult"
 
 ///|
-extern "C" fn objc2_lane_sec_trust_get_result_1(idx : Int32) -> CFType = "objc2_lane_ptr"
+extern "C" fn objc2_lane_sec_trust_get_result_1(
+  idx : Int32,
+) -> @Objc2Runtime.Ptr = "objc2_lane_ptr"
 
 ///|
 /// Returns detailed information on the outcome of an evaluation.
@@ -25763,7 +25765,7 @@ extern "C" fn objc2_lane_sec_trust_get_result_1(idx : Int32) -> CFType = "objc2_
 pub fn sec_trust_get_result(
   trust_ref : SecTrust,
   result : Ref[SecTrustResultType]?,
-) -> (@CoreFoundation.CFArray, CFType) raise @Objc2Runtime.CocoaError {
+) -> (@CoreFoundation.CFArray, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sec_trust_get_result", b"SecTrustGetResult")
   let objc2_result_raw = result.map(fn(r) {
     Ref(@Objc2Runtime.enum_to_i64(r.val).to_int().reinterpret_as_uint())
@@ -27553,7 +27555,7 @@ extern "C" fn objc2_ffi_authorization_copy_rights(
   rights : @Objc2Runtime.Ptr,
   environment : @Objc2Runtime.Ptr,
   flags : Int32,
-) -> CFType = "objc2_AuthorizationCopyRights"
+) -> @Objc2Runtime.Ptr = "objc2_AuthorizationCopyRights"
 
 ///|
 ///   Given a set of rights, return the subset that is currently authorized
@@ -27592,7 +27594,7 @@ fn objc2_st_authorization_copy_rights(
   rights : @Objc2Runtime.Ptr,
   environment : @Objc2Runtime.Ptr,
   flags : @Objc2Runtime.Bitflags[AuthorizationFlags],
-) -> CFType {
+) -> @Objc2Runtime.Ptr {
   objc2_ffi_authorization_copy_rights(
     authorization,
     rights,
@@ -27608,7 +27610,7 @@ pub fn authorization_copy_rights_status(
   rights : @Objc2Runtime.Ptr,
   environment : @Objc2Runtime.Ptr,
   flags : @Objc2Runtime.Bitflags[AuthorizationFlags],
-) -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
+) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "authorization_copy_rights_status", b"AuthorizationCopyRights",
   )
@@ -27657,7 +27659,7 @@ pub fn authorization_copy_rights(
   rights : @Objc2Runtime.Ptr,
   environment : @Objc2Runtime.Ptr,
   flags : @Objc2Runtime.Bitflags[AuthorizationFlags],
-) -> CFType raise {
+) -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol(
     "authorization_copy_rights", b"AuthorizationCopyRights",
   )
@@ -27747,14 +27749,14 @@ pub fn authorization_copy_rights_async_raw(
 extern "C" fn objc2_st_authorization_copy_info(
   authorization : Authorization,
   tag : Bytes,
-) -> CFType = "objc2_AuthorizationCopyInfo"
+) -> @Objc2Runtime.Ptr = "objc2_AuthorizationCopyInfo"
 
 ///|
 /// Raw form of `authorization_copy_info`: the `OSStatus` (0 = success) and the result.
 pub fn authorization_copy_info_status(
   authorization : Authorization,
   tag : Bytes,
-) -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
+) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "authorization_copy_info_status", b"AuthorizationCopyInfo",
   )
@@ -27767,7 +27769,7 @@ pub fn authorization_copy_info_status(
 pub fn authorization_copy_info(
   authorization : Authorization,
   tag : Bytes,
-) -> CFType raise {
+) -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol(
     "authorization_copy_info", b"AuthorizationCopyInfo",
   )
@@ -34502,7 +34504,7 @@ extern "C" fn objc2_multi_sec_keychain_item_copy_attributes_and_data(
   info : @Objc2Runtime.Ptr,
   item_class : Bytes,
   length : Bytes,
-) -> CFType = "objc2_SecKeychainItemCopyAttributesAndData"
+) -> @Objc2Runtime.Ptr = "objc2_SecKeychainItemCopyAttributesAndData"
 
 ///|
 extern "C" fn objc2_lane_sec_keychain_item_copy_attributes_and_data_1(
@@ -34531,7 +34533,7 @@ pub fn sec_keychain_item_copy_attributes_and_data(
   info : @Objc2Runtime.Ptr,
   item_class : Ref[SecItemClass]?,
   length : Ref[UInt32]?,
-) -> (CFType, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
+) -> (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "sec_keychain_item_copy_attributes_and_data", b"SecKeychainItemCopyAttributesAndData",
   )
@@ -53750,7 +53752,7 @@ pub fn SecKeychain::path(
 pub fn SecKeychain::attribute_info_for_item_id(
   self : SecKeychain,
   item_id : UInt32,
-) -> CFType raise {
+) -> @Objc2Runtime.Ptr raise {
   sec_keychain_attribute_info_for_item_id(Some(self), item_id)
 }
 
@@ -54515,7 +54517,7 @@ pub fn SecTrust::set_keychains(
 pub fn SecTrust::result(
   self : SecTrust,
   result : Ref[SecTrustResultType]?,
-) -> (@CoreFoundation.CFArray, CFType) raise @Objc2Runtime.CocoaError {
+) -> (@CoreFoundation.CFArray, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   sec_trust_get_result(self, result)
 }
 
@@ -54666,7 +54668,7 @@ pub fn Authorization::copy_rights(
   rights : @Objc2Runtime.Ptr,
   environment : @Objc2Runtime.Ptr,
   flags : @Objc2Runtime.Bitflags[AuthorizationFlags],
-) -> CFType raise {
+) -> @Objc2Runtime.Ptr raise {
   authorization_copy_rights(self, rights, environment, flags)
 }
 
@@ -54712,7 +54714,7 @@ pub fn Authorization::copy_rights_async_raw(
 pub fn Authorization::copy_info(
   self : Authorization,
   tag : Bytes,
-) -> CFType raise {
+) -> @Objc2Runtime.Ptr raise {
   authorization_copy_info(self, tag)
 }
 
@@ -55063,7 +55065,7 @@ pub fn SecKeychainItem::copy_attributes_and_data(
   info : @Objc2Runtime.Ptr,
   item_class : Ref[SecItemClass]?,
   length : Ref[UInt32]?,
-) -> (CFType, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
+) -> (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   sec_keychain_item_copy_attributes_and_data(self, info, item_class, length)
 }
 

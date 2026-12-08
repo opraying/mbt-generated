@@ -23901,13 +23901,15 @@ pub extern "C" fn cg_unregister_screen_refresh_callback(
 #borrow(count)
 extern "C" fn objc2_ffi_cg_wait_for_screen_refresh_rects(
   count : Bytes,
-) -> CFType = "objc2_CGWaitForScreenRefreshRects"
+) -> @Objc2Runtime.Ptr = "objc2_CGWaitForScreenRefreshRects"
 
 ///|
 /// Deprecated (SDK): macOS 10.8. No longer supported.
 ///
 /// Docs: https://developer.apple.com/documentation/coregraphics/cgwaitforscreenrefreshrects(_:_:)
-fn objc2_st_cg_wait_for_screen_refresh_rects(count : Ref[UInt32]?) -> CFType {
+fn objc2_st_cg_wait_for_screen_refresh_rects(
+  count : Ref[UInt32]?,
+) -> @Objc2Runtime.Ptr {
   let objc2_count_buf = @Objc2Runtime.ref_opt_u32_buf(count)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_count_buf, count)
   objc2_ffi_cg_wait_for_screen_refresh_rects(objc2_count_buf)
@@ -23917,7 +23919,7 @@ fn objc2_st_cg_wait_for_screen_refresh_rects(count : Ref[UInt32]?) -> CFType {
 /// Raw form of `cg_wait_for_screen_refresh_rects`: the `CGError` (0 = success) and the result.
 pub fn cg_wait_for_screen_refresh_rects_status(
   count : Ref[UInt32]?,
-) -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
+) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cg_wait_for_screen_refresh_rects_status", b"CGWaitForScreenRefreshRects",
   )
@@ -23932,7 +23934,9 @@ pub fn cg_wait_for_screen_refresh_rects_status(
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGError`; `cg_wait_for_screen_refresh_rects_status` returns the raw code.
 #deprecated("Apple SDK: macOS 10.8. No longer supported.")
-pub fn cg_wait_for_screen_refresh_rects(count : Ref[UInt32]?) -> CFType raise {
+pub fn cg_wait_for_screen_refresh_rects(
+  count : Ref[UInt32]?,
+) -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol(
     "cg_wait_for_screen_refresh_rects", b"CGWaitForScreenRefreshRects",
   )
@@ -24003,7 +24007,7 @@ extern "C" fn objc2_ffi_cg_wait_for_screen_update_rects(
   requested_operations : Int32,
   current_operation : Bytes,
   rect_count : Bytes,
-) -> CFType = "objc2_CGWaitForScreenUpdateRects"
+) -> @Objc2Runtime.Ptr = "objc2_CGWaitForScreenUpdateRects"
 
 ///|
 /// Deprecated (SDK): macOS 10.8. No longer supported.
@@ -24013,7 +24017,7 @@ fn objc2_st_cg_wait_for_screen_update_rects(
   requested_operations : @Objc2Runtime.Bitflags[CGScreenUpdateOperation],
   current_operation : Ref[@Objc2Runtime.Bitflags[CGScreenUpdateOperation]]?,
   rect_count : Ref[UInt64]?,
-) -> (CFType, (Int32, Int32)) {
+) -> (@Objc2Runtime.Ptr, (Int32, Int32)) {
   let objc2_current_operation_raw = current_operation.map(fn(r) {
     Ref(r.val.bits().to_int().reinterpret_as_uint())
   })
@@ -24046,7 +24050,7 @@ pub fn cg_wait_for_screen_update_rects_status(
   requested_operations : @Objc2Runtime.Bitflags[CGScreenUpdateOperation],
   current_operation : Ref[@Objc2Runtime.Bitflags[CGScreenUpdateOperation]]?,
   rect_count : Ref[UInt64]?,
-) -> (Int32, (CFType, (Int32, Int32))) raise @Objc2Runtime.CocoaError {
+) -> (Int32, (@Objc2Runtime.Ptr, (Int32, Int32))) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol(
     "cg_wait_for_screen_update_rects_status", b"CGWaitForScreenUpdateRects",
   )
@@ -24067,7 +24071,7 @@ pub fn cg_wait_for_screen_update_rects(
   requested_operations : @Objc2Runtime.Bitflags[CGScreenUpdateOperation],
   current_operation : Ref[@Objc2Runtime.Bitflags[CGScreenUpdateOperation]]?,
   rect_count : Ref[UInt64]?,
-) -> (CFType, (Int32, Int32)) raise {
+) -> (@Objc2Runtime.Ptr, (Int32, Int32)) raise {
   @Objc2Runtime.require_symbol(
     "cg_wait_for_screen_update_rects", b"CGWaitForScreenUpdateRects",
   )
