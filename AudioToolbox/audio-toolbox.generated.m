@@ -433,7 +433,7 @@ int32_t AudioUnitRender(void *in_unit, void *io_action_flags, void *in_time_stam
 ///|
 int32_t AudioUnitProcess(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_number_frames, void *io_data);
 ///|
-int32_t AudioUnitProcessMultiple(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_number_frames, int32_t in_number_input_buffer_lists, void *in_input_buffer_lists, int32_t in_number_output_buffer_lists, void **io_output_buffer_lists);
+int32_t AudioUnitProcessMultiple(void *in_unit, void *io_action_flags, void *in_time_stamp, int32_t in_number_frames, int32_t in_number_input_buffer_lists, void *in_input_buffer_lists, int32_t in_number_output_buffer_lists, void *io_output_buffer_lists);
 ///|
 int32_t AudioOutputUnitPublish(void *in_desc, void *in_name, int32_t in_version, void *in_output_unit);
 ///|
@@ -2027,7 +2027,7 @@ int32_t objc2_AudioUnitProcess(void *in_unit, void *io_action_flags, double in_t
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_AudioUnitProcessMultiple(void *in_unit, void *io_action_flags, double in_time_stamp_f0, uint64_t in_time_stamp_f1, double in_time_stamp_f2, uint64_t in_time_stamp_f3, int32_t in_time_stamp_f4, int32_t in_time_stamp_f5, uint32_t in_time_stamp_f6, uint32_t in_time_stamp_f7, uint32_t in_time_stamp_f8, int32_t in_time_stamp_f9, int32_t in_time_stamp_f10, int32_t in_time_stamp_f11, int32_t in_time_stamp_f12, uint32_t in_time_stamp_f13, uint32_t in_time_stamp_f14, int32_t in_number_frames, int32_t in_number_input_buffer_lists, void *in_input_buffer_lists, int32_t in_number_output_buffer_lists) {
+int32_t objc2_AudioUnitProcessMultiple(void *in_unit, void *io_action_flags, double in_time_stamp_f0, uint64_t in_time_stamp_f1, double in_time_stamp_f2, uint64_t in_time_stamp_f3, int32_t in_time_stamp_f4, int32_t in_time_stamp_f5, uint32_t in_time_stamp_f6, uint32_t in_time_stamp_f7, uint32_t in_time_stamp_f8, int32_t in_time_stamp_f9, int32_t in_time_stamp_f10, int32_t in_time_stamp_f11, int32_t in_time_stamp_f12, uint32_t in_time_stamp_f13, uint32_t in_time_stamp_f14, int32_t in_number_frames, int32_t in_number_input_buffer_lists, void *in_input_buffer_lists, int32_t in_number_output_buffer_lists, void *io_output_buffer_lists) {
   objc2_struct_AudioTimeStamp in_time_stamp;
   in_time_stamp.f0 = in_time_stamp_f0;
   in_time_stamp.f1 = in_time_stamp_f1;
@@ -2044,13 +2044,7 @@ void *objc2_AudioUnitProcessMultiple(void *in_unit, void *io_action_flags, doubl
   in_time_stamp.f12 = (int16_t)in_time_stamp_f12;
   in_time_stamp.f13 = in_time_stamp_f13;
   in_time_stamp.f14 = in_time_stamp_f14;
-  void *io_output_buffer_lists = 0;
-  int32_t os_status = AudioUnitProcessMultiple(in_unit, objc2_bytes_or_null(io_action_flags), (void *)&in_time_stamp, in_number_frames, in_number_input_buffer_lists, in_input_buffer_lists, in_number_output_buffer_lists, &io_output_buffer_lists);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return io_output_buffer_lists;
+  return AudioUnitProcessMultiple(in_unit, objc2_bytes_or_null(io_action_flags), (void *)&in_time_stamp, in_number_frames, in_number_input_buffer_lists, in_input_buffer_lists, in_number_output_buffer_lists, io_output_buffer_lists);
 }
 
 ///|

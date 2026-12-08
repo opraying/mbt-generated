@@ -2,6 +2,70 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+/// C enum `XpcSessionCreateFlags`. Cases are `XpcSessionCreateFlags::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct XpcSessionCreateFlags(UInt64)
+
+pub extend XpcSessionCreateFlags with Eq::{equal, not_equal}
+
+pub extend XpcSessionCreateFlags with Hash::{hash, hash_combine}
+
+pub extend XpcSessionCreateFlags with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend XpcSessionCreateFlags with @debug.Debug::{to_repr}
+
+pub impl Show for XpcSessionCreateFlags with output(self, logger) {
+  logger.write_string("XpcSessionCreateFlags(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend XpcSessionCreateFlags with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for XpcSessionCreateFlags with to_raw(self) {
+  self.0.reinterpret_as_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for XpcSessionCreateFlags with from_raw(raw) {
+  XpcSessionCreateFlags(raw.reinterpret_as_uint64())
+}
+
+pub extend XpcSessionCreateFlags with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `XpcListenerCreateFlags`. Cases are `XpcListenerCreateFlags::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct XpcListenerCreateFlags(UInt64)
+
+pub extend XpcListenerCreateFlags with Eq::{equal, not_equal}
+
+pub extend XpcListenerCreateFlags with Hash::{hash, hash_combine}
+
+pub extend XpcListenerCreateFlags with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend XpcListenerCreateFlags with @debug.Debug::{to_repr}
+
+pub impl Show for XpcListenerCreateFlags with output(self, logger) {
+  logger.write_string("XpcListenerCreateFlags(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend XpcListenerCreateFlags with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for XpcListenerCreateFlags with to_raw(self) {
+  self.0.reinterpret_as_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for XpcListenerCreateFlags with from_raw(raw) {
+  XpcListenerCreateFlags(raw.reinterpret_as_uint64())
+}
+
+pub extend XpcListenerCreateFlags with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
 pub const IPHONE_SIMULATOR_HOST_MIN_VERSION_REQUIRED : Int64 = 999999L
 
 ///|
@@ -43,6 +107,11 @@ pub const XPC_ACTIVITY_STATE_DONE : UInt = 5U
 /// advertising the service name in its launchd.plist(5) should be in the
 /// privileged Mach bootstrap. This is typically accomplished by placing your
 /// launchd.plist(5) in /Library/LaunchDaemons.
+pub fn XpcSessionCreateFlags::none() -> XpcSessionCreateFlags {
+  XpcSessionCreateFlags(XPC_SESSION_CREATE_NONE)
+}
+
+/// Raw value of `XpcSessionCreateFlags::none()` (usable as a `match` pattern on `.0`).
 pub const XPC_SESSION_CREATE_NONE : UInt64 = 0UL
 
 ///|
@@ -57,6 +126,11 @@ pub const XPC_SESSION_CREATE_NONE : UInt64 = 0UL
 /// advertising the service name in its launchd.plist(5) should be in the
 /// privileged Mach bootstrap. This is typically accomplished by placing your
 /// launchd.plist(5) in /Library/LaunchDaemons.
+pub fn XpcSessionCreateFlags::inactive() -> XpcSessionCreateFlags {
+  XpcSessionCreateFlags(XPC_SESSION_CREATE_INACTIVE)
+}
+
+/// Raw value of `XpcSessionCreateFlags::inactive()` (usable as a `match` pattern on `.0`).
 pub const XPC_SESSION_CREATE_INACTIVE : UInt64 = 1UL
 
 ///|
@@ -71,6 +145,11 @@ pub const XPC_SESSION_CREATE_INACTIVE : UInt64 = 1UL
 /// advertising the service name in its launchd.plist(5) should be in the
 /// privileged Mach bootstrap. This is typically accomplished by placing your
 /// launchd.plist(5) in /Library/LaunchDaemons.
+pub fn XpcSessionCreateFlags::mach_privileged() -> XpcSessionCreateFlags {
+  XpcSessionCreateFlags(XPC_SESSION_CREATE_MACH_PRIVILEGED)
+}
+
+/// Raw value of `XpcSessionCreateFlags::mach_privileged()` (usable as a `match` pattern on `.0`).
 pub const XPC_SESSION_CREATE_MACH_PRIVILEGED : UInt64 = 2UL
 
 ///|
@@ -84,6 +163,11 @@ pub const XPC_SESSION_CREATE_MACH_PRIVILEGED : UInt64 = 2UL
 /// Optional key to indicate to the runtime that this listener is for a Mach Service.
 ///
 /// Optional key to indicate to the runtime that this listener is for a XPCService endpoint.
+pub fn XpcListenerCreateFlags::none() -> XpcListenerCreateFlags {
+  XpcListenerCreateFlags(XPC_LISTENER_CREATE_NONE)
+}
+
+/// Raw value of `XpcListenerCreateFlags::none()` (usable as a `match` pattern on `.0`).
 pub const XPC_LISTENER_CREATE_NONE : UInt64 = 0UL
 
 ///|
@@ -97,6 +181,11 @@ pub const XPC_LISTENER_CREATE_NONE : UInt64 = 0UL
 /// Optional key to indicate to the runtime that this listener is for a Mach Service.
 ///
 /// Optional key to indicate to the runtime that this listener is for a XPCService endpoint.
+pub fn XpcListenerCreateFlags::inactive() -> XpcListenerCreateFlags {
+  XpcListenerCreateFlags(XPC_LISTENER_CREATE_INACTIVE)
+}
+
+/// Raw value of `XpcListenerCreateFlags::inactive()` (usable as a `match` pattern on `.0`).
 pub const XPC_LISTENER_CREATE_INACTIVE : UInt64 = 1UL
 
 ///|
@@ -110,6 +199,11 @@ pub const XPC_LISTENER_CREATE_INACTIVE : UInt64 = 1UL
 /// Optional key to indicate to the runtime that this listener is for a Mach Service.
 ///
 /// Optional key to indicate to the runtime that this listener is for a XPCService endpoint.
+pub fn XpcListenerCreateFlags::force_mach() -> XpcListenerCreateFlags {
+  XpcListenerCreateFlags(XPC_LISTENER_CREATE_FORCE_MACH)
+}
+
+/// Raw value of `XpcListenerCreateFlags::force_mach()` (usable as a `match` pattern on `.0`).
 pub const XPC_LISTENER_CREATE_FORCE_MACH : UInt64 = 2UL
 
 ///|
@@ -123,6 +217,11 @@ pub const XPC_LISTENER_CREATE_FORCE_MACH : UInt64 = 2UL
 /// Optional key to indicate to the runtime that this listener is for a Mach Service.
 ///
 /// Optional key to indicate to the runtime that this listener is for a XPCService endpoint.
+pub fn XpcListenerCreateFlags::force_xpcservice() -> XpcListenerCreateFlags {
+  XpcListenerCreateFlags(XPC_LISTENER_CREATE_FORCE_XPCSERVICE)
+}
+
+/// Raw value of `XpcListenerCreateFlags::force_xpcservice()` (usable as a `match` pattern on `.0`).
 pub const XPC_LISTENER_CREATE_FORCE_XPCSERVICE : UInt64 = 4UL
 
 ///|
@@ -1598,9 +1697,9 @@ extern "C" fn objc2_ffi_xpc_session_create_xpc_service(name : Bytes, target_queu
 ///
 /// This will fail if the specified XPC service is either not found or is
 /// unavailable.
-pub fn xpc_session_create_xpc_service(name : String, target_queue : @Dispatch.DispatchQueue?, flags : UInt64, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+pub fn xpc_session_create_xpc_service(name : String, target_queue : @Dispatch.DispatchQueue?, flags : XpcSessionCreateFlags, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("xpc_session_create_xpc_service", b"xpc_session_create_xpc_service")
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_session_create_xpc_service(@Objc2Runtime.cstring(name), @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })), flags.reinterpret_as_int64(), error_out))
+  @Foundation.NSObject::adopt(objc2_ffi_xpc_session_create_xpc_service(@Objc2Runtime.cstring(name), @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })), @Objc2Runtime.enum_to_i64(flags), error_out))
 }
 
 ///|
@@ -1637,9 +1736,9 @@ extern "C" fn objc2_ffi_xpc_session_create_mach_service(mach_service : Bytes, ta
 ///
 /// This will fail if the specified Mach service is either not found in the
 /// bootstrap or is otherwise unavailable.
-pub fn xpc_session_create_mach_service(mach_service : String, target_queue : @Dispatch.DispatchQueue?, flags : UInt64, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+pub fn xpc_session_create_mach_service(mach_service : String, target_queue : @Dispatch.DispatchQueue?, flags : XpcSessionCreateFlags, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("xpc_session_create_mach_service", b"xpc_session_create_mach_service")
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_session_create_mach_service(@Objc2Runtime.cstring(mach_service), @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })), flags.reinterpret_as_int64(), error_out))
+  @Foundation.NSObject::adopt(objc2_ffi_xpc_session_create_mach_service(@Objc2Runtime.cstring(mach_service), @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })), @Objc2Runtime.enum_to_i64(flags), error_out))
 }
 
 ///|
@@ -1983,7 +2082,7 @@ pub extern "C" fn xpc_listener_copy_description(listener : Object) -> Bytes = "o
 ///
 /// When the `incoming_session_handler` returns, the peer session will
 /// …
-pub fn xpc_listener_create(service : String, target_queue : @Dispatch.DispatchQueue?, flags : UInt64, incoming_session_handler : (Object) -> Unit, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+pub fn xpc_listener_create(service : String, target_queue : @Dispatch.DispatchQueue?, flags : XpcListenerCreateFlags, incoming_session_handler : (Object) -> Unit, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("xpc_listener_create", b"xpc_listener_create")
   xpc_listener_create_raw(service, target_queue, flags, @Objc2Runtime.block_id(fn(objc2_b0) { incoming_session_handler(objc2_b0.unwrap()) }).unwrap(), error_out)
 }
@@ -1994,9 +2093,9 @@ extern "C" fn objc2_ffi_xpc_listener_create(service : Bytes, target_queue : Obje
 
 /// Raw form of `xpc_listener_create`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn xpc_listener_create_raw(service : String, target_queue : @Dispatch.DispatchQueue?, flags : UInt64, incoming_session_handler : @Objc2Runtime.Block, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+pub fn xpc_listener_create_raw(service : String, target_queue : @Dispatch.DispatchQueue?, flags : XpcListenerCreateFlags, incoming_session_handler : @Objc2Runtime.Block, error_out : @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("xpc_listener_create_raw", b"xpc_listener_create")
-  @Foundation.NSObject::adopt(objc2_ffi_xpc_listener_create(@Objc2Runtime.cstring(service), @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })), flags.reinterpret_as_int64(), incoming_session_handler, error_out))
+  @Foundation.NSObject::adopt(objc2_ffi_xpc_listener_create(@Objc2Runtime.cstring(service), @Objc2Runtime.object_or_none(target_queue.map(fn(x) { x.as_object() })), @Objc2Runtime.enum_to_i64(flags), incoming_session_handler, error_out))
 }
 
 ///|

@@ -22018,6 +22018,998 @@ pub impl @Objc2Runtime.CEnum for ARCoachingGoal with from_raw(raw) {
 pub extend ARCoachingGoal with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
+/// C enum `ArAuthorizationStatus`. Cases are `ArAuthorizationStatus::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArAuthorizationStatus(Int64)
+
+pub extend ArAuthorizationStatus with Eq::{equal, not_equal}
+
+pub extend ArAuthorizationStatus with Hash::{hash, hash_combine}
+
+pub extend ArAuthorizationStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArAuthorizationStatus with @debug.Debug::{to_repr}
+
+pub impl Show for ArAuthorizationStatus with output(self, logger) {
+  logger.write_string("ArAuthorizationStatus(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArAuthorizationStatus with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArAuthorizationStatus with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArAuthorizationStatus with from_raw(raw) {
+  ArAuthorizationStatus(raw)
+}
+
+pub extend ArAuthorizationStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArAuthorizationType`. Cases are `ArAuthorizationType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArAuthorizationType(UInt64)
+
+pub extend ArAuthorizationType with Eq::{equal, not_equal}
+
+pub extend ArAuthorizationType with Hash::{hash, hash_combine}
+
+pub extend ArAuthorizationType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArAuthorizationType with @debug.Debug::{to_repr}
+
+pub impl Show for ArAuthorizationType with output(self, logger) {
+  logger.write_string("ArAuthorizationType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArAuthorizationType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArAuthorizationType with to_raw(self) {
+  self.0.reinterpret_as_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for ArAuthorizationType with from_raw(raw) {
+  ArAuthorizationType(raw.reinterpret_as_uint64())
+}
+
+pub extend ArAuthorizationType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArDataProviderState`. Cases are `ArDataProviderState::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArDataProviderState(Int64)
+
+pub extend ArDataProviderState with Eq::{equal, not_equal}
+
+pub extend ArDataProviderState with Hash::{hash, hash_combine}
+
+pub extend ArDataProviderState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArDataProviderState with @debug.Debug::{to_repr}
+
+pub impl Show for ArDataProviderState with output(self, logger) {
+  logger.write_string("ArDataProviderState(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArDataProviderState with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArDataProviderState with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArDataProviderState with from_raw(raw) {
+  ArDataProviderState(raw)
+}
+
+pub extend ArDataProviderState with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArSessionErrorCode`. Cases are `ArSessionErrorCode::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArSessionErrorCode(Int64)
+
+pub extend ArSessionErrorCode with Eq::{equal, not_equal}
+
+pub extend ArSessionErrorCode with Hash::{hash, hash_combine}
+
+pub extend ArSessionErrorCode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArSessionErrorCode with @debug.Debug::{to_repr}
+
+pub impl Show for ArSessionErrorCode with output(self, logger) {
+  logger.write_string("ArSessionErrorCode(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArSessionErrorCode with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArSessionErrorCode with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArSessionErrorCode with from_raw(raw) {
+  ArSessionErrorCode(raw)
+}
+
+pub extend ArSessionErrorCode with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArTransformCorrection`. Cases are `ArTransformCorrection::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArTransformCorrection(Int64)
+
+pub extend ArTransformCorrection with Eq::{equal, not_equal}
+
+pub extend ArTransformCorrection with Hash::{hash, hash_combine}
+
+pub extend ArTransformCorrection with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArTransformCorrection with @debug.Debug::{to_repr}
+
+pub impl Show for ArTransformCorrection with output(self, logger) {
+  logger.write_string("ArTransformCorrection(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArTransformCorrection with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArTransformCorrection with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArTransformCorrection with from_raw(raw) {
+  ArTransformCorrection(raw)
+}
+
+pub extend ArTransformCorrection with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArAccessoryChirality`. Cases are `ArAccessoryChirality::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArAccessoryChirality(Int64)
+
+pub extend ArAccessoryChirality with Eq::{equal, not_equal}
+
+pub extend ArAccessoryChirality with Hash::{hash, hash_combine}
+
+pub extend ArAccessoryChirality with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArAccessoryChirality with @debug.Debug::{to_repr}
+
+pub impl Show for ArAccessoryChirality with output(self, logger) {
+  logger.write_string("ArAccessoryChirality(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArAccessoryChirality with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArAccessoryChirality with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArAccessoryChirality with from_raw(raw) {
+  ArAccessoryChirality(raw)
+}
+
+pub extend ArAccessoryChirality with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArAccessoryTrackingErrorCode`. Cases are `ArAccessoryTrackingErrorCode::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArAccessoryTrackingErrorCode(Int64)
+
+pub extend ArAccessoryTrackingErrorCode with Eq::{equal, not_equal}
+
+pub extend ArAccessoryTrackingErrorCode with Hash::{hash, hash_combine}
+
+pub extend ArAccessoryTrackingErrorCode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArAccessoryTrackingErrorCode with @debug.Debug::{to_repr}
+
+pub impl Show for ArAccessoryTrackingErrorCode with output(self, logger) {
+  logger.write_string("ArAccessoryTrackingErrorCode(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArAccessoryTrackingErrorCode with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArAccessoryTrackingErrorCode with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArAccessoryTrackingErrorCode with from_raw(raw) {
+  ArAccessoryTrackingErrorCode(raw)
+}
+
+pub extend ArAccessoryTrackingErrorCode with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArAccessoryAnchorTrackingState`. Cases are `ArAccessoryAnchorTrackingState::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArAccessoryAnchorTrackingState(Int64)
+
+pub extend ArAccessoryAnchorTrackingState with Eq::{equal, not_equal}
+
+pub extend ArAccessoryAnchorTrackingState with Hash::{hash, hash_combine}
+
+pub extend ArAccessoryAnchorTrackingState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArAccessoryAnchorTrackingState with @debug.Debug::{to_repr}
+
+pub impl Show for ArAccessoryAnchorTrackingState with output(self, logger) {
+  logger.write_string("ArAccessoryAnchorTrackingState(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArAccessoryAnchorTrackingState with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArAccessoryAnchorTrackingState with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArAccessoryAnchorTrackingState with from_raw(raw) {
+  ArAccessoryAnchorTrackingState(raw)
+}
+
+pub extend ArAccessoryAnchorTrackingState with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArAccessorySourceType`. Cases are `ArAccessorySourceType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArAccessorySourceType(Int64)
+
+pub extend ArAccessorySourceType with Eq::{equal, not_equal}
+
+pub extend ArAccessorySourceType with Hash::{hash, hash_combine}
+
+pub extend ArAccessorySourceType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArAccessorySourceType with @debug.Debug::{to_repr}
+
+pub impl Show for ArAccessorySourceType with output(self, logger) {
+  logger.write_string("ArAccessorySourceType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArAccessorySourceType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArAccessorySourceType with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArAccessorySourceType with from_raw(raw) {
+  ArAccessorySourceType(raw)
+}
+
+pub extend ArAccessorySourceType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArBarcodeDetectionSymbology`. Cases are `ArBarcodeDetectionSymbology::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArBarcodeDetectionSymbology(UInt64)
+
+pub extend ArBarcodeDetectionSymbology with Eq::{equal, not_equal}
+
+pub extend ArBarcodeDetectionSymbology with Hash::{hash, hash_combine}
+
+pub extend ArBarcodeDetectionSymbology with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArBarcodeDetectionSymbology with @debug.Debug::{to_repr}
+
+pub impl Show for ArBarcodeDetectionSymbology with output(self, logger) {
+  logger.write_string("ArBarcodeDetectionSymbology(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArBarcodeDetectionSymbology with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArBarcodeDetectionSymbology with to_raw(self) {
+  self.0.reinterpret_as_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for ArBarcodeDetectionSymbology with from_raw(raw) {
+  ArBarcodeDetectionSymbology(raw.reinterpret_as_uint64())
+}
+
+pub extend ArBarcodeDetectionSymbology with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArCameraPosition`. Cases are `ArCameraPosition::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArCameraPosition(UInt16)
+
+pub extend ArCameraPosition with Eq::{equal, not_equal}
+
+pub extend ArCameraPosition with Hash::{hash, hash_combine}
+
+pub extend ArCameraPosition with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArCameraPosition with @debug.Debug::{to_repr}
+
+pub impl Show for ArCameraPosition with output(self, logger) {
+  logger.write_string("ArCameraPosition(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArCameraPosition with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArCameraPosition with to_raw(self) {
+  self.0.to_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for ArCameraPosition with from_raw(raw) {
+  ArCameraPosition(raw.to_int().to_uint16())
+}
+
+pub extend ArCameraPosition with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArCameraType`. Cases are `ArCameraType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArCameraType(Int64)
+
+pub extend ArCameraType with Eq::{equal, not_equal}
+
+pub extend ArCameraType with Hash::{hash, hash_combine}
+
+pub extend ArCameraType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArCameraType with @debug.Debug::{to_repr}
+
+pub impl Show for ArCameraType with output(self, logger) {
+  logger.write_string("ArCameraType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArCameraType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArCameraType with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArCameraType with from_raw(raw) {
+  ArCameraType(raw)
+}
+
+pub extend ArCameraType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArCameraRectificationType`. Cases are `ArCameraRectificationType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArCameraRectificationType(Int64)
+
+pub extend ArCameraRectificationType with Eq::{equal, not_equal}
+
+pub extend ArCameraRectificationType with Hash::{hash, hash_combine}
+
+pub extend ArCameraRectificationType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArCameraRectificationType with @debug.Debug::{to_repr}
+
+pub impl Show for ArCameraRectificationType with output(self, logger) {
+  logger.write_string("ArCameraRectificationType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArCameraRectificationType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArCameraRectificationType with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArCameraRectificationType with from_raw(raw) {
+  ArCameraRectificationType(raw)
+}
+
+pub extend ArCameraRectificationType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArCameraRegionErrorCode`. Cases are `ArCameraRegionErrorCode::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArCameraRegionErrorCode(Int64)
+
+pub extend ArCameraRegionErrorCode with Eq::{equal, not_equal}
+
+pub extend ArCameraRegionErrorCode with Hash::{hash, hash_combine}
+
+pub extend ArCameraRegionErrorCode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArCameraRegionErrorCode with @debug.Debug::{to_repr}
+
+pub impl Show for ArCameraRegionErrorCode with output(self, logger) {
+  logger.write_string("ArCameraRegionErrorCode(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArCameraRegionErrorCode with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArCameraRegionErrorCode with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArCameraRegionErrorCode with from_raw(raw) {
+  ArCameraRegionErrorCode(raw)
+}
+
+pub extend ArCameraRegionErrorCode with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArCameraRegionCameraEnhancement`. Cases are `ArCameraRegionCameraEnhancement::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArCameraRegionCameraEnhancement(Int64)
+
+pub extend ArCameraRegionCameraEnhancement with Eq::{equal, not_equal}
+
+pub extend ArCameraRegionCameraEnhancement with Hash::{hash, hash_combine}
+
+pub extend ArCameraRegionCameraEnhancement with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArCameraRegionCameraEnhancement with @debug.Debug::{to_repr}
+
+pub impl Show for ArCameraRegionCameraEnhancement with output(self, logger) {
+  logger.write_string("ArCameraRegionCameraEnhancement(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArCameraRegionCameraEnhancement with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArCameraRegionCameraEnhancement with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArCameraRegionCameraEnhancement with from_raw(raw) {
+  ArCameraRegionCameraEnhancement(raw)
+}
+
+pub extend ArCameraRegionCameraEnhancement with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArHandSkeletonJointName`. Cases are `ArHandSkeletonJointName::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArHandSkeletonJointName(UInt64)
+
+pub extend ArHandSkeletonJointName with Eq::{equal, not_equal}
+
+pub extend ArHandSkeletonJointName with Hash::{hash, hash_combine}
+
+pub extend ArHandSkeletonJointName with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArHandSkeletonJointName with @debug.Debug::{to_repr}
+
+pub impl Show for ArHandSkeletonJointName with output(self, logger) {
+  logger.write_string("ArHandSkeletonJointName(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArHandSkeletonJointName with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArHandSkeletonJointName with to_raw(self) {
+  self.0.reinterpret_as_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for ArHandSkeletonJointName with from_raw(raw) {
+  ArHandSkeletonJointName(raw.reinterpret_as_uint64())
+}
+
+pub extend ArHandSkeletonJointName with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArHandAnchorQueryStatus`. Cases are `ArHandAnchorQueryStatus::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArHandAnchorQueryStatus(Int64)
+
+pub extend ArHandAnchorQueryStatus with Eq::{equal, not_equal}
+
+pub extend ArHandAnchorQueryStatus with Hash::{hash, hash_combine}
+
+pub extend ArHandAnchorQueryStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArHandAnchorQueryStatus with @debug.Debug::{to_repr}
+
+pub impl Show for ArHandAnchorQueryStatus with output(self, logger) {
+  logger.write_string("ArHandAnchorQueryStatus(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArHandAnchorQueryStatus with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArHandAnchorQueryStatus with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArHandAnchorQueryStatus with from_raw(raw) {
+  ArHandAnchorQueryStatus(raw)
+}
+
+pub extend ArHandAnchorQueryStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArHandChirality`. Cases are `ArHandChirality::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArHandChirality(Int64)
+
+pub extend ArHandChirality with Eq::{equal, not_equal}
+
+pub extend ArHandChirality with Hash::{hash, hash_combine}
+
+pub extend ArHandChirality with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArHandChirality with @debug.Debug::{to_repr}
+
+pub impl Show for ArHandChirality with output(self, logger) {
+  logger.write_string("ArHandChirality(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArHandChirality with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArHandChirality with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArHandChirality with from_raw(raw) {
+  ArHandChirality(raw)
+}
+
+pub extend ArHandChirality with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArHandFidelity`. Cases are `ArHandFidelity::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArHandFidelity(Int64)
+
+pub extend ArHandFidelity with Eq::{equal, not_equal}
+
+pub extend ArHandFidelity with Hash::{hash, hash_combine}
+
+pub extend ArHandFidelity with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArHandFidelity with @debug.Debug::{to_repr}
+
+pub impl Show for ArHandFidelity with output(self, logger) {
+  logger.write_string("ArHandFidelity(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArHandFidelity with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArHandFidelity with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArHandFidelity with from_raw(raw) {
+  ArHandFidelity(raw)
+}
+
+pub extend ArHandFidelity with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArObjectTrackingErrorCode`. Cases are `ArObjectTrackingErrorCode::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArObjectTrackingErrorCode(Int64)
+
+pub extend ArObjectTrackingErrorCode with Eq::{equal, not_equal}
+
+pub extend ArObjectTrackingErrorCode with Hash::{hash, hash_combine}
+
+pub extend ArObjectTrackingErrorCode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArObjectTrackingErrorCode with @debug.Debug::{to_repr}
+
+pub impl Show for ArObjectTrackingErrorCode with output(self, logger) {
+  logger.write_string("ArObjectTrackingErrorCode(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArObjectTrackingErrorCode with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArObjectTrackingErrorCode with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArObjectTrackingErrorCode with from_raw(raw) {
+  ArObjectTrackingErrorCode(raw)
+}
+
+pub extend ArObjectTrackingErrorCode with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArGeometryPrimitiveType`. Cases are `ArGeometryPrimitiveType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArGeometryPrimitiveType(Int64)
+
+pub extend ArGeometryPrimitiveType with Eq::{equal, not_equal}
+
+pub extend ArGeometryPrimitiveType with Hash::{hash, hash_combine}
+
+pub extend ArGeometryPrimitiveType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArGeometryPrimitiveType with @debug.Debug::{to_repr}
+
+pub impl Show for ArGeometryPrimitiveType with output(self, logger) {
+  logger.write_string("ArGeometryPrimitiveType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArGeometryPrimitiveType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArGeometryPrimitiveType with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArGeometryPrimitiveType with from_raw(raw) {
+  ArGeometryPrimitiveType(raw)
+}
+
+pub extend ArGeometryPrimitiveType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArMeshClassification`. Cases are `ArMeshClassification::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArMeshClassification(Int64)
+
+pub extend ArMeshClassification with Eq::{equal, not_equal}
+
+pub extend ArMeshClassification with Hash::{hash, hash_combine}
+
+pub extend ArMeshClassification with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArMeshClassification with @debug.Debug::{to_repr}
+
+pub impl Show for ArMeshClassification with output(self, logger) {
+  logger.write_string("ArMeshClassification(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArMeshClassification with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArMeshClassification with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArMeshClassification with from_raw(raw) {
+  ArMeshClassification(raw)
+}
+
+pub extend ArMeshClassification with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArSurfaceClassification`. Cases are `ArSurfaceClassification::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArSurfaceClassification(Int64)
+
+pub extend ArSurfaceClassification with Eq::{equal, not_equal}
+
+pub extend ArSurfaceClassification with Hash::{hash, hash_combine}
+
+pub extend ArSurfaceClassification with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArSurfaceClassification with @debug.Debug::{to_repr}
+
+pub impl Show for ArSurfaceClassification with output(self, logger) {
+  logger.write_string("ArSurfaceClassification(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArSurfaceClassification with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArSurfaceClassification with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArSurfaceClassification with from_raw(raw) {
+  ArSurfaceClassification(raw)
+}
+
+pub extend ArSurfaceClassification with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArSceneReconstructionMode`. Cases are `ArSceneReconstructionMode::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArSceneReconstructionMode(UInt64)
+
+pub extend ArSceneReconstructionMode with Eq::{equal, not_equal}
+
+pub extend ArSceneReconstructionMode with Hash::{hash, hash_combine}
+
+pub extend ArSceneReconstructionMode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArSceneReconstructionMode with @debug.Debug::{to_repr}
+
+pub impl Show for ArSceneReconstructionMode with output(self, logger) {
+  logger.write_string("ArSceneReconstructionMode(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArSceneReconstructionMode with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArSceneReconstructionMode with to_raw(self) {
+  self.0.reinterpret_as_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for ArSceneReconstructionMode with from_raw(raw) {
+  ArSceneReconstructionMode(raw.reinterpret_as_uint64())
+}
+
+pub extend ArSceneReconstructionMode with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArPlaneAlignment`. Cases are `ArPlaneAlignment::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArPlaneAlignment(Int64)
+
+pub extend ArPlaneAlignment with Eq::{equal, not_equal}
+
+pub extend ArPlaneAlignment with Hash::{hash, hash_combine}
+
+pub extend ArPlaneAlignment with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArPlaneAlignment with @debug.Debug::{to_repr}
+
+pub impl Show for ArPlaneAlignment with output(self, logger) {
+  logger.write_string("ArPlaneAlignment(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArPlaneAlignment with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArPlaneAlignment with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArPlaneAlignment with from_raw(raw) {
+  ArPlaneAlignment(raw)
+}
+
+pub extend ArPlaneAlignment with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArPlaneClassification`. Cases are `ArPlaneClassification::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArPlaneClassification(Int64)
+
+pub extend ArPlaneClassification with Eq::{equal, not_equal}
+
+pub extend ArPlaneClassification with Hash::{hash, hash_combine}
+
+pub extend ArPlaneClassification with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArPlaneClassification with @debug.Debug::{to_repr}
+
+pub impl Show for ArPlaneClassification with output(self, logger) {
+  logger.write_string("ArPlaneClassification(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArPlaneClassification with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArPlaneClassification with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArPlaneClassification with from_raw(raw) {
+  ArPlaneClassification(raw)
+}
+
+pub extend ArPlaneClassification with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArWorldTrackingErrorCode`. Cases are `ArWorldTrackingErrorCode::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArWorldTrackingErrorCode(Int64)
+
+pub extend ArWorldTrackingErrorCode with Eq::{equal, not_equal}
+
+pub extend ArWorldTrackingErrorCode with Hash::{hash, hash_combine}
+
+pub extend ArWorldTrackingErrorCode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArWorldTrackingErrorCode with @debug.Debug::{to_repr}
+
+pub impl Show for ArWorldTrackingErrorCode with output(self, logger) {
+  logger.write_string("ArWorldTrackingErrorCode(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArWorldTrackingErrorCode with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArWorldTrackingErrorCode with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArWorldTrackingErrorCode with from_raw(raw) {
+  ArWorldTrackingErrorCode(raw)
+}
+
+pub extend ArWorldTrackingErrorCode with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArWorldAnchorSharingAvailability`. Cases are `ArWorldAnchorSharingAvailability::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArWorldAnchorSharingAvailability(Int64)
+
+pub extend ArWorldAnchorSharingAvailability with Eq::{equal, not_equal}
+
+pub extend ArWorldAnchorSharingAvailability with Hash::{hash, hash_combine}
+
+pub extend ArWorldAnchorSharingAvailability with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArWorldAnchorSharingAvailability with @debug.Debug::{to_repr}
+
+pub impl Show for ArWorldAnchorSharingAvailability with output(self, logger) {
+  logger.write_string("ArWorldAnchorSharingAvailability(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArWorldAnchorSharingAvailability with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArWorldAnchorSharingAvailability with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArWorldAnchorSharingAvailability with from_raw(raw) {
+  ArWorldAnchorSharingAvailability(raw)
+}
+
+pub extend ArWorldAnchorSharingAvailability with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArDeviceAnchorQueryStatus`. Cases are `ArDeviceAnchorQueryStatus::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArDeviceAnchorQueryStatus(Int64)
+
+pub extend ArDeviceAnchorQueryStatus with Eq::{equal, not_equal}
+
+pub extend ArDeviceAnchorQueryStatus with Hash::{hash, hash_combine}
+
+pub extend ArDeviceAnchorQueryStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArDeviceAnchorQueryStatus with @debug.Debug::{to_repr}
+
+pub impl Show for ArDeviceAnchorQueryStatus with output(self, logger) {
+  logger.write_string("ArDeviceAnchorQueryStatus(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArDeviceAnchorQueryStatus with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArDeviceAnchorQueryStatus with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArDeviceAnchorQueryStatus with from_raw(raw) {
+  ArDeviceAnchorQueryStatus(raw)
+}
+
+pub extend ArDeviceAnchorQueryStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArDeviceAnchorTrackingState`. Cases are `ArDeviceAnchorTrackingState::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArDeviceAnchorTrackingState(Int64)
+
+pub extend ArDeviceAnchorTrackingState with Eq::{equal, not_equal}
+
+pub extend ArDeviceAnchorTrackingState with Hash::{hash, hash_combine}
+
+pub extend ArDeviceAnchorTrackingState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArDeviceAnchorTrackingState with @debug.Debug::{to_repr}
+
+pub impl Show for ArDeviceAnchorTrackingState with output(self, logger) {
+  logger.write_string("ArDeviceAnchorTrackingState(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArDeviceAnchorTrackingState with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArDeviceAnchorTrackingState with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArDeviceAnchorTrackingState with from_raw(raw) {
+  ArDeviceAnchorTrackingState(raw)
+}
+
+pub extend ArDeviceAnchorTrackingState with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `ArDeviceFitStatus`. Cases are `ArDeviceFitStatus::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ArDeviceFitStatus(Int64)
+
+pub extend ArDeviceFitStatus with Eq::{equal, not_equal}
+
+pub extend ArDeviceFitStatus with Hash::{hash, hash_combine}
+
+pub extend ArDeviceFitStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ArDeviceFitStatus with @debug.Debug::{to_repr}
+
+pub impl Show for ArDeviceFitStatus with output(self, logger) {
+  logger.write_string("ArDeviceFitStatus(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ArDeviceFitStatus with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ArDeviceFitStatus with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for ArDeviceFitStatus with from_raw(raw) {
+  ArDeviceFitStatus(raw)
+}
+
+pub extend ArDeviceFitStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
 /// Docs: https://developer.apple.com/documentation/arkit/arconfidencelevel/low
 pub fn ARConfidenceLevel::low() -> ARConfidenceLevel {
   ARConfidenceLevel(ARConfidenceLevelLow)
@@ -23361,24 +24353,44 @@ pub const ARCoachingGoalGeoTracking : Int64 = 4L
 /// Status of an authorization for ARKit data.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_status_t/ar_authorization_status_not_determined
+pub fn ArAuthorizationStatus::not_determined() -> ArAuthorizationStatus {
+  ArAuthorizationStatus(ar_authorization_status_not_determined)
+}
+
+/// Raw value of `ArAuthorizationStatus::not_determined()` (usable as a `match` pattern on `.0`).
 pub let ar_authorization_status_not_determined : Int64 = 0L
 
 ///|
 /// Status of an authorization for ARKit data.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_status_t/ar_authorization_status_allowed
+pub fn ArAuthorizationStatus::allowed() -> ArAuthorizationStatus {
+  ArAuthorizationStatus(ar_authorization_status_allowed)
+}
+
+/// Raw value of `ArAuthorizationStatus::allowed()` (usable as a `match` pattern on `.0`).
 pub let ar_authorization_status_allowed : Int64 = 1L
 
 ///|
 /// Status of an authorization for ARKit data.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_status_t/ar_authorization_status_denied
+pub fn ArAuthorizationStatus::denied() -> ArAuthorizationStatus {
+  ArAuthorizationStatus(ar_authorization_status_denied)
+}
+
+/// Raw value of `ArAuthorizationStatus::denied()` (usable as a `match` pattern on `.0`).
 pub let ar_authorization_status_denied : Int64 = 2L
 
 ///|
 /// Types of authorization for ARKit data.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_type_t/ar_authorization_type_none
+pub fn ArAuthorizationType::none() -> ArAuthorizationType {
+  ArAuthorizationType(ar_authorization_type_none)
+}
+
+/// Raw value of `ArAuthorizationType::none()` (usable as a `match` pattern on `.0`).
 pub let ar_authorization_type_none : UInt64 = 0UL
 
 ///|
@@ -23386,6 +24398,11 @@ pub let ar_authorization_type_none : UInt64 = 0UL
 /// `ar_hand_tracking_provider_t`
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_type_t/ar_authorization_type_hand_tracking
+pub fn ArAuthorizationType::hand_tracking() -> ArAuthorizationType {
+  ArAuthorizationType(ar_authorization_type_hand_tracking)
+}
+
+/// Raw value of `ArAuthorizationType::hand_tracking()` (usable as a `match` pattern on `.0`).
 pub let ar_authorization_type_hand_tracking : UInt64 = 1UL
 
 ///|
@@ -23398,6 +24415,11 @@ pub let ar_authorization_type_hand_tracking : UInt64 = 1UL
 /// `ar_scene_reconstruction_provider_t`
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_type_t/ar_authorization_type_world_sensing
+pub fn ArAuthorizationType::world_sensing() -> ArAuthorizationType {
+  ArAuthorizationType(ar_authorization_type_world_sensing)
+}
+
+/// Raw value of `ArAuthorizationType::world_sensing()` (usable as a `match` pattern on `.0`).
 pub let ar_authorization_type_world_sensing : UInt64 = 2UL
 
 ///|
@@ -23406,6 +24428,11 @@ pub let ar_authorization_type_world_sensing : UInt64 = 2UL
 /// `ar_camera_frame_provider_t`
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_type_t/ar_authorization_type_camera_access
+pub fn ArAuthorizationType::camera_access() -> ArAuthorizationType {
+  ArAuthorizationType(ar_authorization_type_camera_access)
+}
+
+/// Raw value of `ArAuthorizationType::camera_access()` (usable as a `match` pattern on `.0`).
 pub let ar_authorization_type_camera_access : UInt64 = 8UL
 
 ///|
@@ -23414,114 +24441,209 @@ pub let ar_authorization_type_camera_access : UInt64 = 8UL
 /// `ar_accessory_tracking_provider_t`
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_type_t/ar_authorization_type_accessory_tracking
+pub fn ArAuthorizationType::accessory_tracking() -> ArAuthorizationType {
+  ArAuthorizationType(ar_authorization_type_accessory_tracking)
+}
+
+/// Raw value of `ArAuthorizationType::accessory_tracking()` (usable as a `match` pattern on `.0`).
 pub let ar_authorization_type_accessory_tracking : UInt64 = 32UL
 
 ///|
 /// State of a data provider.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_state_t/ar_data_provider_state_initialized
+pub fn ArDataProviderState::initialized() -> ArDataProviderState {
+  ArDataProviderState(ar_data_provider_state_initialized)
+}
+
+/// Raw value of `ArDataProviderState::initialized()` (usable as a `match` pattern on `.0`).
 pub let ar_data_provider_state_initialized : Int64 = 0L
 
 ///|
 /// State of a data provider.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_state_t/ar_data_provider_state_running
+pub fn ArDataProviderState::running() -> ArDataProviderState {
+  ArDataProviderState(ar_data_provider_state_running)
+}
+
+/// Raw value of `ArDataProviderState::running()` (usable as a `match` pattern on `.0`).
 pub let ar_data_provider_state_running : Int64 = 1L
 
 ///|
 /// State of a data provider.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_state_t/ar_data_provider_state_paused
+pub fn ArDataProviderState::paused() -> ArDataProviderState {
+  ArDataProviderState(ar_data_provider_state_paused)
+}
+
+/// Raw value of `ArDataProviderState::paused()` (usable as a `match` pattern on `.0`).
 pub let ar_data_provider_state_paused : Int64 = 2L
 
 ///|
 /// State of a data provider.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_state_t/ar_data_provider_state_stopped
+pub fn ArDataProviderState::stopped() -> ArDataProviderState {
+  ArDataProviderState(ar_data_provider_state_stopped)
+}
+
+/// Raw value of `ArDataProviderState::stopped()` (usable as a `match` pattern on `.0`).
 pub let ar_data_provider_state_stopped : Int64 = 3L
 
 ///|
 /// Error code indicating that a data provider requires an authorization that has not been granted by the user.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_error_code_t/ar_session_error_code_data_provider_not_authorized
+pub fn ArSessionErrorCode::data_provider_not_authorized() -> ArSessionErrorCode {
+  ArSessionErrorCode(ar_session_error_code_data_provider_not_authorized)
+}
+
+/// Raw value of `ArSessionErrorCode::data_provider_not_authorized()` (usable as a `match` pattern on `.0`).
 pub let ar_session_error_code_data_provider_not_authorized : Int64 = 100L
 
 ///|
 /// Error code indicating a data provider has failed to run.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_error_code_t/ar_session_error_code_data_provider_failed_to_run
+pub fn ArSessionErrorCode::data_provider_failed_to_run() -> ArSessionErrorCode {
+  ArSessionErrorCode(ar_session_error_code_data_provider_failed_to_run)
+}
+
+/// Raw value of `ArSessionErrorCode::data_provider_failed_to_run()` (usable as a `match` pattern on `.0`).
 pub let ar_session_error_code_data_provider_failed_to_run : Int64 = 101L
 
 ///|
 /// Transforms are unaltered and represent actual locations.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_transform_correction_t/ar_transform_correction_none
+pub fn ArTransformCorrection::none() -> ArTransformCorrection {
+  ArTransformCorrection(ar_transform_correction_none)
+}
+
+/// Raw value of `ArTransformCorrection::none()` (usable as a `match` pattern on `.0`).
 pub let ar_transform_correction_none : Int64 = 0L
 
 ///|
 /// Transforms are corrected to render over physical objects in passthrough displays.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_transform_correction_t/ar_transform_correction_rendered
+pub fn ArTransformCorrection::rendered() -> ArTransformCorrection {
+  ArTransformCorrection(ar_transform_correction_rendered)
+}
+
+/// Raw value of `ArTransformCorrection::rendered()` (usable as a `match` pattern on `.0`).
 pub let ar_transform_correction_rendered : Int64 = 1L
 
 ///|
 /// Unspecified (non-handed accessory, not associated with a hand).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_chirality_t/ar_accessory_chirality_unspecified
+pub fn ArAccessoryChirality::unspecified() -> ArAccessoryChirality {
+  ArAccessoryChirality(ar_accessory_chirality_unspecified)
+}
+
+/// Raw value of `ArAccessoryChirality::unspecified()` (usable as a `match` pattern on `.0`).
 pub let ar_accessory_chirality_unspecified : Int64 = 0L
 
 ///|
 /// Left-handed accessory, or non-handed accessory held in left hand.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_chirality_t/ar_accessory_chirality_left
+pub fn ArAccessoryChirality::left() -> ArAccessoryChirality {
+  ArAccessoryChirality(ar_accessory_chirality_left)
+}
+
+/// Raw value of `ArAccessoryChirality::left()` (usable as a `match` pattern on `.0`).
 pub let ar_accessory_chirality_left : Int64 = 1L
 
 ///|
 /// Right-handed accessory, or non-handed accessory held in right hand.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_chirality_t/ar_accessory_chirality_right
+pub fn ArAccessoryChirality::right() -> ArAccessoryChirality {
+  ArAccessoryChirality(ar_accessory_chirality_right)
+}
+
+/// Raw value of `ArAccessoryChirality::right()` (usable as a `match` pattern on `.0`).
 pub let ar_accessory_chirality_right : Int64 = 2L
 
 ///|
 /// Error code indicating that an accessory failed to load.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_error_code_t/ar_accessory_tracking_error_code_accessory_loading_failed
+pub fn ArAccessoryTrackingErrorCode::accessory_loading_failed() -> ArAccessoryTrackingErrorCode {
+  ArAccessoryTrackingErrorCode(ar_accessory_tracking_error_code_accessory_loading_failed)
+}
+
+/// Raw value of `ArAccessoryTrackingErrorCode::accessory_loading_failed()` (usable as a `match` pattern on `.0`).
 pub let ar_accessory_tracking_error_code_accessory_loading_failed : Int64 = 1200L
 
 ///|
 /// Error code indicating that updating accessories failed.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_error_code_t/ar_accessory_tracking_error_code_update_accessories_failed
+pub fn ArAccessoryTrackingErrorCode::update_accessories_failed() -> ArAccessoryTrackingErrorCode {
+  ArAccessoryTrackingErrorCode(ar_accessory_tracking_error_code_update_accessories_failed)
+}
+
+/// Raw value of `ArAccessoryTrackingErrorCode::update_accessories_failed()` (usable as a `match` pattern on `.0`).
 pub let ar_accessory_tracking_error_code_update_accessories_failed : Int64 = 1201L
 
 ///|
 /// Tracking status for accessory anchors.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_tracking_state_t/ar_accessory_anchor_tracking_state_untracked
+pub fn ArAccessoryAnchorTrackingState::untracked() -> ArAccessoryAnchorTrackingState {
+  ArAccessoryAnchorTrackingState(ar_accessory_anchor_tracking_state_untracked)
+}
+
+/// Raw value of `ArAccessoryAnchorTrackingState::untracked()` (usable as a `match` pattern on `.0`).
 pub let ar_accessory_anchor_tracking_state_untracked : Int64 = 0L
 
 ///|
 /// Tracking status for accessory anchors.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_tracking_state_t/ar_accessory_anchor_tracking_state_orientation_tracked
+pub fn ArAccessoryAnchorTrackingState::orientation_tracked() -> ArAccessoryAnchorTrackingState {
+  ArAccessoryAnchorTrackingState(ar_accessory_anchor_tracking_state_orientation_tracked)
+}
+
+/// Raw value of `ArAccessoryAnchorTrackingState::orientation_tracked()` (usable as a `match` pattern on `.0`).
 pub let ar_accessory_anchor_tracking_state_orientation_tracked : Int64 = 1L
 
 ///|
 /// Tracking status for accessory anchors.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_tracking_state_t/ar_accessory_anchor_tracking_state_position_orientation_tracked
+pub fn ArAccessoryAnchorTrackingState::position_orientation_tracked() -> ArAccessoryAnchorTrackingState {
+  ArAccessoryAnchorTrackingState(ar_accessory_anchor_tracking_state_position_orientation_tracked)
+}
+
+/// Raw value of `ArAccessoryAnchorTrackingState::position_orientation_tracked()` (usable as a `match` pattern on `.0`).
 pub let ar_accessory_anchor_tracking_state_position_orientation_tracked : Int64 = 2L
 
 ///|
 /// Tracking status for accessory anchors.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_tracking_state_t/ar_accessory_anchor_tracking_state_position_orientation_tracked_low_accuracy
+pub fn ArAccessoryAnchorTrackingState::position_orientation_tracked_low_accuracy() -> ArAccessoryAnchorTrackingState {
+  ArAccessoryAnchorTrackingState(ar_accessory_anchor_tracking_state_position_orientation_tracked_low_accuracy)
+}
+
+/// Raw value of `ArAccessoryAnchorTrackingState::position_orientation_tracked_low_accuracy()` (usable as a `match` pattern on `.0`).
 pub let ar_accessory_anchor_tracking_state_position_orientation_tracked_low_accuracy : Int64 = 3L
 
 ///|
 /// Accessory was initialized from a `GCDevice`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_source_type_t/ar_accessory_source_type_device
+pub fn ArAccessorySourceType::device() -> ArAccessorySourceType {
+  ArAccessorySourceType(ar_accessory_source_type_device)
+}
+
+/// Raw value of `ArAccessorySourceType::device()` (usable as a `match` pattern on `.0`).
 pub let ar_accessory_source_type_device : Int64 = 1L
 
 ///|
@@ -23530,798 +24652,1463 @@ pub let ar_accessory_source_type_device : Int64 = 1L
 /// - Note: An `ar_barcode_anchor_t` has exactly one symbology. Multiple bits may be set to configure the `ar_barcode_detection_provider_t` to detect multiple symbologies.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_none
+pub fn ArBarcodeDetectionSymbology::none() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_none)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::none()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_none : UInt64 = 0UL
 
 ///|
 /// Aztec symbology. Decodable at 40 cm distance when greater than 2.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_aztec
+pub fn ArBarcodeDetectionSymbology::aztec() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_aztec)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::aztec()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_aztec : UInt64 = 1UL
 
 ///|
 /// Codabar symbology. Decodable at 40 cm distance when greater than 5.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_codabar
+pub fn ArBarcodeDetectionSymbology::codabar() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_codabar)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::codabar()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_codabar : UInt64 = 2UL
 
 ///|
 /// Code 39 symbology. Decodable at 40 cm distance when greater than 6.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_39
+pub fn ArBarcodeDetectionSymbology::code_39() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_code_39)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::code_39()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_code_39 : UInt64 = 4UL
 
 ///|
 /// Code 39 Checksum symbology. Decodable at 40 cm distance when greater than 6.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_39_checksum
+pub fn ArBarcodeDetectionSymbology::code_39_checksum() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_code_39_checksum)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::code_39_checksum()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_code_39_checksum : UInt64 = 8UL
 
 ///|
 /// Code 39 Full ASCII symbology. Decodable at 40 cm distance when greater than 3.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_39_full_ascii
+pub fn ArBarcodeDetectionSymbology::code_39_full_ascii() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_code_39_full_ascii)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::code_39_full_ascii()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_code_39_full_ascii : UInt64 = 16UL
 
 ///|
 /// Code 39 Full ASCII Checksum symbology. Decodable at 40 cm distance when greater than 4.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_39_full_ascii_checksum
+pub fn ArBarcodeDetectionSymbology::code_39_full_ascii_checksum() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_code_39_full_ascii_checksum)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::code_39_full_ascii_checksum()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_code_39_full_ascii_checksum : UInt64 = 32UL
 
 ///|
 /// Code 93 symbology. Decodable at 40 cm distance when greater than 5.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_93
+pub fn ArBarcodeDetectionSymbology::code_93() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_code_93)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::code_93()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_code_93 : UInt64 = 64UL
 
 ///|
 /// Code 93i symbology. Decodable at 40 cm distance when greater than 5.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_93i
+pub fn ArBarcodeDetectionSymbology::code_93i() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_code_93i)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::code_93i()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_code_93i : UInt64 = 128UL
 
 ///|
 /// Code 128 symbology. Decodable at 40 cm distance when greater than 2.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_code_128
+pub fn ArBarcodeDetectionSymbology::code_128() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_code_128)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::code_128()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_code_128 : UInt64 = 256UL
 
 ///|
 /// Data Matrix symbology. Decodable at 40 cm distance when greater than 1.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_data_matrix
+pub fn ArBarcodeDetectionSymbology::data_matrix() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_data_matrix)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::data_matrix()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_data_matrix : UInt64 = 512UL
 
 ///|
 /// EAN-8 symbology. Decodable at 40 cm distance when greater than 3.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_ean_8
+pub fn ArBarcodeDetectionSymbology::ean_8() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_ean_8)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::ean_8()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_ean_8 : UInt64 = 1024UL
 
 ///|
 /// EAN-13 symbology. Decodable at 40 cm distance when greater than 4.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_ean_13
+pub fn ArBarcodeDetectionSymbology::ean_13() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_ean_13)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::ean_13()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_ean_13 : UInt64 = 2048UL
 
 ///|
 /// GS1 Databar symbology. Decodable at 40 cm distance when greater than 3.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_gs1_databar
+pub fn ArBarcodeDetectionSymbology::gs1_databar() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_gs1_databar)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::gs1_databar()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_gs1_databar : UInt64 = 4096UL
 
 ///|
 /// GS1 Databar Expanded symbology. Decodable at 40 cm distance when greater than 6.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_gs1_databar_expanded
+pub fn ArBarcodeDetectionSymbology::gs1_databar_expanded() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_gs1_databar_expanded)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::gs1_databar_expanded()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_gs1_databar_expanded : UInt64 = 8192UL
 
 ///|
 /// GS1 Databar Limited symbology. Decodable at 40 cm distance when greater than 3.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_gs1_databar_limited
+pub fn ArBarcodeDetectionSymbology::gs1_databar_limited() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_gs1_databar_limited)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::gs1_databar_limited()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_gs1_databar_limited : UInt64 = 16384UL
 
 ///|
 /// ITF symbology. Decodable at 40 cm distance when greater than 3.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_itf
+pub fn ArBarcodeDetectionSymbology::itf() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_itf)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::itf()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_itf : UInt64 = 32768UL
 
 ///|
 /// ITF-14 symbology. Decodable at 40 cm distance when greater than 5.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_itf_14
+pub fn ArBarcodeDetectionSymbology::itf_14() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_itf_14)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::itf_14()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_itf_14 : UInt64 = 65536UL
 
 ///|
 /// ITF Checksum symbology. Decodable at 40 cm distance when greater than 3.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_itf_checksum
+pub fn ArBarcodeDetectionSymbology::itf_checksum() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_itf_checksum)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::itf_checksum()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_itf_checksum : UInt64 = 131072UL
 
 ///|
 /// MicroPDF417 symbology. Decodable at 40 cm distance when greater than 6.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_micropdf417
+pub fn ArBarcodeDetectionSymbology::micropdf417() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_micropdf417)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::micropdf417()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_micropdf417 : UInt64 = 262144UL
 
 ///|
 /// MicroQR symbology. Decodable at 40 cm distance when greater than 2.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_microqr
+pub fn ArBarcodeDetectionSymbology::microqr() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_microqr)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::microqr()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_microqr : UInt64 = 524288UL
 
 ///|
 /// MSIPlessey symbology. Decodable at 40 cm distance when greater than 4.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_msi_plessey
+pub fn ArBarcodeDetectionSymbology::msi_plessey() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_msi_plessey)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::msi_plessey()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_msi_plessey : UInt64 = 1048576UL
 
 ///|
 /// PDF417 symbology. Decodable at 40 cm distance when greater than 6.0 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_pdf417
+pub fn ArBarcodeDetectionSymbology::pdf417() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_pdf417)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::pdf417()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_pdf417 : UInt64 = 2097152UL
 
 ///|
 /// QR symbology. Decodable at 40 cm distance when greater than 1.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_qr
+pub fn ArBarcodeDetectionSymbology::qr() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_qr)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::qr()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_qr : UInt64 = 4194304UL
 
 ///|
 /// UPC-E symbology. Decodable at 40 cm distance when greater than 2.5 cm wide.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_symbology_t/ar_barcode_detection_symbology_upce
+pub fn ArBarcodeDetectionSymbology::upce() -> ArBarcodeDetectionSymbology {
+  ArBarcodeDetectionSymbology(ar_barcode_detection_symbology_upce)
+}
+
+/// Raw value of `ArBarcodeDetectionSymbology::upce()` (usable as a `match` pattern on `.0`).
 pub let ar_barcode_detection_symbology_upce : UInt64 = 8388608UL
 
 ///|
 /// Camera position on the left side of the device.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_position_t/ar_camera_position_left
+pub fn ArCameraPosition::left() -> ArCameraPosition {
+  ArCameraPosition(ar_camera_position_left)
+}
+
+/// Raw value of `ArCameraPosition::left()` (usable as a `match` pattern on `.0`).
 pub let ar_camera_position_left : UInt16 = 1
 
 ///|
 /// Camera position on the right side of the device.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_position_t/ar_camera_position_right
+pub fn ArCameraPosition::right() -> ArCameraPosition {
+  ArCameraPosition(ar_camera_position_right)
+}
+
+/// Raw value of `ArCameraPosition::right()` (usable as a `match` pattern on `.0`).
 pub let ar_camera_position_right : UInt16 = 2
 
 ///|
 /// The main camera.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_type_t/ar_camera_type_main
+pub fn ArCameraType::main() -> ArCameraType {
+  ArCameraType(ar_camera_type_main)
+}
+
+/// Raw value of `ArCameraType::main()` (usable as a `match` pattern on `.0`).
 pub let ar_camera_type_main : Int64 = 0L
 
 ///|
 /// Mono camera rectification.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_rectification_type_t/ar_camera_rectification_type_mono
+pub fn ArCameraRectificationType::mono() -> ArCameraRectificationType {
+  ArCameraRectificationType(ar_camera_rectification_type_mono)
+}
+
+/// Raw value of `ArCameraRectificationType::mono()` (usable as a `match` pattern on `.0`).
 pub let ar_camera_rectification_type_mono : Int64 = 0L
 
 ///|
 /// Stereo corrected camera rectification.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_rectification_type_t/ar_camera_rectification_type_stereo_corrected
+pub fn ArCameraRectificationType::stereo_corrected() -> ArCameraRectificationType {
+  ArCameraRectificationType(ar_camera_rectification_type_stereo_corrected)
+}
+
+/// Raw value of `ArCameraRectificationType::stereo_corrected()` (usable as a `match` pattern on `.0`).
 pub let ar_camera_rectification_type_stereo_corrected : Int64 = 1L
 
 ///|
 /// Error code indicating that a camera region anchor failed to be added.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_error_code_t/ar_camera_region_error_code_add_anchor_failed
+pub fn ArCameraRegionErrorCode::add_anchor_failed() -> ArCameraRegionErrorCode {
+  ArCameraRegionErrorCode(ar_camera_region_error_code_add_anchor_failed)
+}
+
+/// Raw value of `ArCameraRegionErrorCode::add_anchor_failed()` (usable as a `match` pattern on `.0`).
 pub let ar_camera_region_error_code_add_anchor_failed : Int64 = 1300L
 
 ///|
 /// Error code indicating that the maximum amount of camera region anchors for its respective camera enhancement have been added.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_error_code_t/ar_camera_region_error_code_anchor_max_limit_reached
+pub fn ArCameraRegionErrorCode::anchor_max_limit_reached() -> ArCameraRegionErrorCode {
+  ArCameraRegionErrorCode(ar_camera_region_error_code_anchor_max_limit_reached)
+}
+
+/// Raw value of `ArCameraRegionErrorCode::anchor_max_limit_reached()` (usable as a `match` pattern on `.0`).
 pub let ar_camera_region_error_code_anchor_max_limit_reached : Int64 = 1301L
 
 ///|
 /// Error code indicating that a camera region anchor failed to be removed.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_error_code_t/ar_camera_region_error_code_remove_anchor_failed
+pub fn ArCameraRegionErrorCode::remove_anchor_failed() -> ArCameraRegionErrorCode {
+  ArCameraRegionErrorCode(ar_camera_region_error_code_remove_anchor_failed)
+}
+
+/// Raw value of `ArCameraRegionErrorCode::remove_anchor_failed()` (usable as a `match` pattern on `.0`).
 pub let ar_camera_region_error_code_remove_anchor_failed : Int64 = 1302L
 
 ///|
 /// Solely camera stabilization. Implicitly included in other enhancements.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_camera_enhancement_t/ar_camera_region_stabilization
+pub fn ArCameraRegionCameraEnhancement::stabilization() -> ArCameraRegionCameraEnhancement {
+  ArCameraRegionCameraEnhancement(ar_camera_region_stabilization)
+}
+
+/// Raw value of `ArCameraRegionCameraEnhancement::stabilization()` (usable as a `match` pattern on `.0`).
 pub let ar_camera_region_stabilization : Int64 = 0L
 
 ///|
 /// Contrast & Vibrancy enhancement.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_camera_enhancement_t/ar_camera_region_contrast_and_vibrancy
+pub fn ArCameraRegionCameraEnhancement::contrast_and_vibrancy() -> ArCameraRegionCameraEnhancement {
+  ArCameraRegionCameraEnhancement(ar_camera_region_contrast_and_vibrancy)
+}
+
+/// Raw value of `ArCameraRegionCameraEnhancement::contrast_and_vibrancy()` (usable as a `match` pattern on `.0`).
 pub let ar_camera_region_contrast_and_vibrancy : Int64 = 1L
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_wrist
+pub fn ArHandSkeletonJointName::wrist() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_wrist)
+}
+
+/// Raw value of `ArHandSkeletonJointName::wrist()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_wrist : UInt64 = 0UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_thumb_knuckle
+pub fn ArHandSkeletonJointName::thumb_knuckle() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_thumb_knuckle)
+}
+
+/// Raw value of `ArHandSkeletonJointName::thumb_knuckle()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_thumb_knuckle : UInt64 = 1UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_thumb_intermediate_base
+pub fn ArHandSkeletonJointName::thumb_intermediate_base() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_thumb_intermediate_base)
+}
+
+/// Raw value of `ArHandSkeletonJointName::thumb_intermediate_base()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_thumb_intermediate_base : UInt64 = 2UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_thumb_intermediate_tip
+pub fn ArHandSkeletonJointName::thumb_intermediate_tip() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_thumb_intermediate_tip)
+}
+
+/// Raw value of `ArHandSkeletonJointName::thumb_intermediate_tip()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_thumb_intermediate_tip : UInt64 = 3UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_thumb_tip
+pub fn ArHandSkeletonJointName::thumb_tip() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_thumb_tip)
+}
+
+/// Raw value of `ArHandSkeletonJointName::thumb_tip()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_thumb_tip : UInt64 = 4UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_index_finger_metacarpal
+pub fn ArHandSkeletonJointName::index_finger_metacarpal() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_index_finger_metacarpal)
+}
+
+/// Raw value of `ArHandSkeletonJointName::index_finger_metacarpal()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_index_finger_metacarpal : UInt64 = 5UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_index_finger_knuckle
+pub fn ArHandSkeletonJointName::index_finger_knuckle() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_index_finger_knuckle)
+}
+
+/// Raw value of `ArHandSkeletonJointName::index_finger_knuckle()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_index_finger_knuckle : UInt64 = 6UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_index_finger_intermediate_base
+pub fn ArHandSkeletonJointName::index_finger_intermediate_base() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_index_finger_intermediate_base)
+}
+
+/// Raw value of `ArHandSkeletonJointName::index_finger_intermediate_base()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_index_finger_intermediate_base : UInt64 = 7UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_index_finger_intermediate_tip
+pub fn ArHandSkeletonJointName::index_finger_intermediate_tip() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_index_finger_intermediate_tip)
+}
+
+/// Raw value of `ArHandSkeletonJointName::index_finger_intermediate_tip()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_index_finger_intermediate_tip : UInt64 = 8UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_index_finger_tip
+pub fn ArHandSkeletonJointName::index_finger_tip() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_index_finger_tip)
+}
+
+/// Raw value of `ArHandSkeletonJointName::index_finger_tip()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_index_finger_tip : UInt64 = 9UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_middle_finger_metacarpal
+pub fn ArHandSkeletonJointName::middle_finger_metacarpal() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_middle_finger_metacarpal)
+}
+
+/// Raw value of `ArHandSkeletonJointName::middle_finger_metacarpal()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_middle_finger_metacarpal : UInt64 = 10UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_middle_finger_knuckle
+pub fn ArHandSkeletonJointName::middle_finger_knuckle() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_middle_finger_knuckle)
+}
+
+/// Raw value of `ArHandSkeletonJointName::middle_finger_knuckle()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_middle_finger_knuckle : UInt64 = 11UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_middle_finger_intermediate_base
+pub fn ArHandSkeletonJointName::middle_finger_intermediate_base() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_middle_finger_intermediate_base)
+}
+
+/// Raw value of `ArHandSkeletonJointName::middle_finger_intermediate_base()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_middle_finger_intermediate_base : UInt64 = 12UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_middle_finger_intermediate_tip
+pub fn ArHandSkeletonJointName::middle_finger_intermediate_tip() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_middle_finger_intermediate_tip)
+}
+
+/// Raw value of `ArHandSkeletonJointName::middle_finger_intermediate_tip()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_middle_finger_intermediate_tip : UInt64 = 13UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_middle_finger_tip
+pub fn ArHandSkeletonJointName::middle_finger_tip() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_middle_finger_tip)
+}
+
+/// Raw value of `ArHandSkeletonJointName::middle_finger_tip()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_middle_finger_tip : UInt64 = 14UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_ring_finger_metacarpal
+pub fn ArHandSkeletonJointName::ring_finger_metacarpal() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_ring_finger_metacarpal)
+}
+
+/// Raw value of `ArHandSkeletonJointName::ring_finger_metacarpal()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_ring_finger_metacarpal : UInt64 = 15UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_ring_finger_knuckle
+pub fn ArHandSkeletonJointName::ring_finger_knuckle() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_ring_finger_knuckle)
+}
+
+/// Raw value of `ArHandSkeletonJointName::ring_finger_knuckle()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_ring_finger_knuckle : UInt64 = 16UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_ring_finger_intermediate_base
+pub fn ArHandSkeletonJointName::ring_finger_intermediate_base() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_ring_finger_intermediate_base)
+}
+
+/// Raw value of `ArHandSkeletonJointName::ring_finger_intermediate_base()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_ring_finger_intermediate_base : UInt64 = 17UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_ring_finger_intermediate_tip
+pub fn ArHandSkeletonJointName::ring_finger_intermediate_tip() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_ring_finger_intermediate_tip)
+}
+
+/// Raw value of `ArHandSkeletonJointName::ring_finger_intermediate_tip()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_ring_finger_intermediate_tip : UInt64 = 18UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_ring_finger_tip
+pub fn ArHandSkeletonJointName::ring_finger_tip() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_ring_finger_tip)
+}
+
+/// Raw value of `ArHandSkeletonJointName::ring_finger_tip()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_ring_finger_tip : UInt64 = 19UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_little_finger_metacarpal
+pub fn ArHandSkeletonJointName::little_finger_metacarpal() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_little_finger_metacarpal)
+}
+
+/// Raw value of `ArHandSkeletonJointName::little_finger_metacarpal()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_little_finger_metacarpal : UInt64 = 20UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_little_finger_knuckle
+pub fn ArHandSkeletonJointName::little_finger_knuckle() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_little_finger_knuckle)
+}
+
+/// Raw value of `ArHandSkeletonJointName::little_finger_knuckle()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_little_finger_knuckle : UInt64 = 21UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_little_finger_intermediate_base
+pub fn ArHandSkeletonJointName::little_finger_intermediate_base() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_little_finger_intermediate_base)
+}
+
+/// Raw value of `ArHandSkeletonJointName::little_finger_intermediate_base()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_little_finger_intermediate_base : UInt64 = 22UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_little_finger_intermediate_tip
+pub fn ArHandSkeletonJointName::little_finger_intermediate_tip() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_little_finger_intermediate_tip)
+}
+
+/// Raw value of `ArHandSkeletonJointName::little_finger_intermediate_tip()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_little_finger_intermediate_tip : UInt64 = 23UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_little_finger_tip
+pub fn ArHandSkeletonJointName::little_finger_tip() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_little_finger_tip)
+}
+
+/// Raw value of `ArHandSkeletonJointName::little_finger_tip()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_little_finger_tip : UInt64 = 24UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_forearm_wrist
+pub fn ArHandSkeletonJointName::forearm_wrist() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_forearm_wrist)
+}
+
+/// Raw value of `ArHandSkeletonJointName::forearm_wrist()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_forearm_wrist : UInt64 = 25UL
 
 ///|
 /// Joint names in the hand skeleton.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_joint_name_t/ar_hand_skeleton_joint_name_forearm_arm
+pub fn ArHandSkeletonJointName::forearm_arm() -> ArHandSkeletonJointName {
+  ArHandSkeletonJointName(ar_hand_skeleton_joint_name_forearm_arm)
+}
+
+/// Raw value of `ArHandSkeletonJointName::forearm_arm()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_skeleton_joint_name_forearm_arm : UInt64 = 26UL
 
 ///|
 /// Status enum values for the hand anchor at a specified timestamp from the provider.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_query_status_t/ar_hand_anchor_query_status_success
+pub fn ArHandAnchorQueryStatus::success() -> ArHandAnchorQueryStatus {
+  ArHandAnchorQueryStatus(ar_hand_anchor_query_status_success)
+}
+
+/// Raw value of `ArHandAnchorQueryStatus::success()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_anchor_query_status_success : Int64 = 0L
 
 ///|
 /// Status enum values for the hand anchor at a specified timestamp from the provider.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_query_status_t/ar_hand_anchor_query_status_failure
+pub fn ArHandAnchorQueryStatus::failure() -> ArHandAnchorQueryStatus {
+  ArHandAnchorQueryStatus(ar_hand_anchor_query_status_failure)
+}
+
+/// Raw value of `ArHandAnchorQueryStatus::failure()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_anchor_query_status_failure : Int64 = 1L
 
 ///|
 /// Enum for the chirality of a hand.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_chirality_t/ar_hand_chirality_right
+pub fn ArHandChirality::right() -> ArHandChirality {
+  ArHandChirality(ar_hand_chirality_right)
+}
+
+/// Raw value of `ArHandChirality::right()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_chirality_right : Int64 = 0L
 
 ///|
 /// Enum for the chirality of a hand.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_chirality_t/ar_hand_chirality_left
+pub fn ArHandChirality::left() -> ArHandChirality {
+  ArHandChirality(ar_hand_chirality_left)
+}
+
+/// Raw value of `ArHandChirality::left()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_chirality_left : Int64 = 1L
 
 ///|
 /// Enum for hand fidelity.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_fidelity_t/ar_hand_fidelity_nominal
+pub fn ArHandFidelity::nominal() -> ArHandFidelity {
+  ArHandFidelity(ar_hand_fidelity_nominal)
+}
+
+/// Raw value of `ArHandFidelity::nominal()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_fidelity_nominal : Int64 = 0L
 
 ///|
 /// Enum for hand fidelity.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_fidelity_t/ar_hand_fidelity_high
+pub fn ArHandFidelity::high() -> ArHandFidelity {
+  ArHandFidelity(ar_hand_fidelity_high)
+}
+
+/// Raw value of `ArHandFidelity::high()` (usable as a `match` pattern on `.0`).
 pub let ar_hand_fidelity_high : Int64 = 1L
 
 ///|
 /// Error code indicating that a reference object failed to load.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_error_code_t/ar_object_tracking_error_code_reference_object_loading_failed
+pub fn ArObjectTrackingErrorCode::reference_object_loading_failed() -> ArObjectTrackingErrorCode {
+  ArObjectTrackingErrorCode(ar_object_tracking_error_code_reference_object_loading_failed)
+}
+
+/// Raw value of `ArObjectTrackingErrorCode::reference_object_loading_failed()` (usable as a `match` pattern on `.0`).
 pub let ar_object_tracking_error_code_reference_object_loading_failed : Int64 = 1101L
 
 ///|
 /// A primitive type representing a line.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_primitive_type_t/ar_geometry_primitive_type_line
+pub fn ArGeometryPrimitiveType::line() -> ArGeometryPrimitiveType {
+  ArGeometryPrimitiveType(ar_geometry_primitive_type_line)
+}
+
+/// Raw value of `ArGeometryPrimitiveType::line()` (usable as a `match` pattern on `.0`).
 pub let ar_geometry_primitive_type_line : Int64 = 0L
 
 ///|
 /// A primitive type representing a triangle.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_primitive_type_t/ar_geometry_primitive_type_triangle
+pub fn ArGeometryPrimitiveType::triangle() -> ArGeometryPrimitiveType {
+  ArGeometryPrimitiveType(ar_geometry_primitive_type_triangle)
+}
+
+/// Raw value of `ArGeometryPrimitiveType::triangle()` (usable as a `match` pattern on `.0`).
 pub let ar_geometry_primitive_type_triangle : Int64 = 1L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_none
+pub fn ArMeshClassification::none() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_none)
+}
+
+/// Raw value of `ArMeshClassification::none()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_none : Int64 = 0L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_wall
+pub fn ArMeshClassification::wall() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_wall)
+}
+
+/// Raw value of `ArMeshClassification::wall()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_wall : Int64 = 1L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_floor
+pub fn ArMeshClassification::floor() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_floor)
+}
+
+/// Raw value of `ArMeshClassification::floor()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_floor : Int64 = 2L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_ceiling
+pub fn ArMeshClassification::ceiling() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_ceiling)
+}
+
+/// Raw value of `ArMeshClassification::ceiling()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_ceiling : Int64 = 3L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_table
+pub fn ArMeshClassification::table() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_table)
+}
+
+/// Raw value of `ArMeshClassification::table()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_table : Int64 = 4L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_seat
+pub fn ArMeshClassification::seat() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_seat)
+}
+
+/// Raw value of `ArMeshClassification::seat()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_seat : Int64 = 5L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_window
+pub fn ArMeshClassification::window() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_window)
+}
+
+/// Raw value of `ArMeshClassification::window()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_window : Int64 = 6L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_door
+pub fn ArMeshClassification::door() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_door)
+}
+
+/// Raw value of `ArMeshClassification::door()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_door : Int64 = 7L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_stairs
+pub fn ArMeshClassification::stairs() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_stairs)
+}
+
+/// Raw value of `ArMeshClassification::stairs()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_stairs : Int64 = 8L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_bed
+pub fn ArMeshClassification::bed() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_bed)
+}
+
+/// Raw value of `ArMeshClassification::bed()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_bed : Int64 = 9L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_cabinet
+pub fn ArMeshClassification::cabinet() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_cabinet)
+}
+
+/// Raw value of `ArMeshClassification::cabinet()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_cabinet : Int64 = 10L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_home_appliance
+pub fn ArMeshClassification::home_appliance() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_home_appliance)
+}
+
+/// Raw value of `ArMeshClassification::home_appliance()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_home_appliance : Int64 = 11L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_tv
+pub fn ArMeshClassification::tv() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_tv)
+}
+
+/// Raw value of `ArMeshClassification::tv()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_tv : Int64 = 12L
 
 ///|
 /// A value describing the classification of a mesh face of an `ar_mesh_geometry_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_classification_t/ar_mesh_classification_plant
+pub fn ArMeshClassification::plant() -> ArMeshClassification {
+  ArMeshClassification(ar_mesh_classification_plant)
+}
+
+/// Raw value of `ArMeshClassification::plant()` (usable as a `match` pattern on `.0`).
 pub let ar_mesh_classification_plant : Int64 = 13L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_none
+pub fn ArSurfaceClassification::none() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_none)
+}
+
+/// Raw value of `ArSurfaceClassification::none()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_none : Int64 = 0L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_wall
+pub fn ArSurfaceClassification::wall() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_wall)
+}
+
+/// Raw value of `ArSurfaceClassification::wall()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_wall : Int64 = 1L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_floor
+pub fn ArSurfaceClassification::floor() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_floor)
+}
+
+/// Raw value of `ArSurfaceClassification::floor()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_floor : Int64 = 2L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_ceiling
+pub fn ArSurfaceClassification::ceiling() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_ceiling)
+}
+
+/// Raw value of `ArSurfaceClassification::ceiling()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_ceiling : Int64 = 3L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_table
+pub fn ArSurfaceClassification::table() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_table)
+}
+
+/// Raw value of `ArSurfaceClassification::table()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_table : Int64 = 4L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_seat
+pub fn ArSurfaceClassification::seat() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_seat)
+}
+
+/// Raw value of `ArSurfaceClassification::seat()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_seat : Int64 = 5L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_window
+pub fn ArSurfaceClassification::window() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_window)
+}
+
+/// Raw value of `ArSurfaceClassification::window()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_window : Int64 = 6L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_door
+pub fn ArSurfaceClassification::door() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_door)
+}
+
+/// Raw value of `ArSurfaceClassification::door()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_door : Int64 = 7L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_stairs
+pub fn ArSurfaceClassification::stairs() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_stairs)
+}
+
+/// Raw value of `ArSurfaceClassification::stairs()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_stairs : Int64 = 8L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_bed
+pub fn ArSurfaceClassification::bed() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_bed)
+}
+
+/// Raw value of `ArSurfaceClassification::bed()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_bed : Int64 = 9L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_cabinet
+pub fn ArSurfaceClassification::cabinet() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_cabinet)
+}
+
+/// Raw value of `ArSurfaceClassification::cabinet()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_cabinet : Int64 = 10L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_home_appliance
+pub fn ArSurfaceClassification::home_appliance() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_home_appliance)
+}
+
+/// Raw value of `ArSurfaceClassification::home_appliance()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_home_appliance : Int64 = 11L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_tv
+pub fn ArSurfaceClassification::tv() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_tv)
+}
+
+/// Raw value of `ArSurfaceClassification::tv()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_tv : Int64 = 12L
 
 ///|
 /// A value describing the classification of a surface.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_surface_classification_t/ar_surface_classification_plant
+pub fn ArSurfaceClassification::plant() -> ArSurfaceClassification {
+  ArSurfaceClassification(ar_surface_classification_plant)
+}
+
+/// Raw value of `ArSurfaceClassification::plant()` (usable as a `match` pattern on `.0`).
 pub let ar_surface_classification_plant : Int64 = 13L
 
 ///|
 /// Scene reconstruction default mode. Generates a mesh of the world.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_mode_t/ar_scene_reconstruction_mode_default
+pub fn ArSceneReconstructionMode::default() -> ArSceneReconstructionMode {
+  ArSceneReconstructionMode(ar_scene_reconstruction_mode_default)
+}
+
+/// Raw value of `ArSceneReconstructionMode::default()` (usable as a `match` pattern on `.0`).
 pub let ar_scene_reconstruction_mode_default : UInt64 = 0UL
 
 ///|
 /// Scene reconstruction classification mode. Generates a mesh of the world, along with a classification for each face.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_mode_t/ar_scene_reconstruction_mode_classification
+pub fn ArSceneReconstructionMode::classification() -> ArSceneReconstructionMode {
+  ArSceneReconstructionMode(ar_scene_reconstruction_mode_classification)
+}
+
+/// Raw value of `ArSceneReconstructionMode::classification()` (usable as a `match` pattern on `.0`).
 pub let ar_scene_reconstruction_mode_classification : UInt64 = 1UL
 
 ///|
 /// No plane alignment.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_alignment_t/ar_plane_alignment_none
+pub fn ArPlaneAlignment::none() -> ArPlaneAlignment {
+  ArPlaneAlignment(ar_plane_alignment_none)
+}
+
+/// Raw value of `ArPlaneAlignment::none()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_alignment_none : Int64 = 0L
 
 ///|
 /// Planes orthogonal to the gravity vector.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_alignment_t/ar_plane_alignment_horizontal
+pub fn ArPlaneAlignment::horizontal() -> ArPlaneAlignment {
+  ArPlaneAlignment(ar_plane_alignment_horizontal)
+}
+
+/// Raw value of `ArPlaneAlignment::horizontal()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_alignment_horizontal : Int64 = 1L
 
 ///|
 /// Planes parallel to the gravity vector.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_alignment_t/ar_plane_alignment_vertical
+pub fn ArPlaneAlignment::vertical() -> ArPlaneAlignment {
+  ArPlaneAlignment(ar_plane_alignment_vertical)
+}
+
+/// Raw value of `ArPlaneAlignment::vertical()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_alignment_vertical : Int64 = 2L
 
 ///|
 /// Planes that are neither horizontal nor vertical.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_alignment_t/ar_plane_alignment_slanted
+pub fn ArPlaneAlignment::slanted() -> ArPlaneAlignment {
+  ArPlaneAlignment(ar_plane_alignment_slanted)
+}
+
+/// Raw value of `ArPlaneAlignment::slanted()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_alignment_slanted : Int64 = 4L
 
 ///|
 /// The plane classification is currently unavailable.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_status_not_available
+pub fn ArPlaneClassification::status_not_available() -> ArPlaneClassification {
+  ArPlaneClassification(ar_plane_classification_status_not_available)
+}
+
+/// Raw value of `ArPlaneClassification::status_not_available()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_classification_status_not_available : Int64 = 0L
 
 ///|
 /// The classification of the plane has not yet been determined.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_status_undetermined
+pub fn ArPlaneClassification::status_undetermined() -> ArPlaneClassification {
+  ArPlaneClassification(ar_plane_classification_status_undetermined)
+}
+
+/// Raw value of `ArPlaneClassification::status_undetermined()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_classification_status_undetermined : Int64 = 1L
 
 ///|
 /// The plane classification is not any of the known classes.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_status_unknown
+pub fn ArPlaneClassification::status_unknown() -> ArPlaneClassification {
+  ArPlaneClassification(ar_plane_classification_status_unknown)
+}
+
+/// Raw value of `ArPlaneClassification::status_unknown()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_classification_status_unknown : Int64 = 2L
 
 ///|
 /// The classification is of type wall.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_wall
+pub fn ArPlaneClassification::wall() -> ArPlaneClassification {
+  ArPlaneClassification(ar_plane_classification_wall)
+}
+
+/// Raw value of `ArPlaneClassification::wall()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_classification_wall : Int64 = 3L
 
 ///|
 /// The classification is of type floor.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_floor
+pub fn ArPlaneClassification::floor() -> ArPlaneClassification {
+  ArPlaneClassification(ar_plane_classification_floor)
+}
+
+/// Raw value of `ArPlaneClassification::floor()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_classification_floor : Int64 = 4L
 
 ///|
 /// The classification is of type ceiling.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_ceiling
+pub fn ArPlaneClassification::ceiling() -> ArPlaneClassification {
+  ArPlaneClassification(ar_plane_classification_ceiling)
+}
+
+/// Raw value of `ArPlaneClassification::ceiling()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_classification_ceiling : Int64 = 5L
 
 ///|
 /// The classification is of type table.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_table
+pub fn ArPlaneClassification::table() -> ArPlaneClassification {
+  ArPlaneClassification(ar_plane_classification_table)
+}
+
+/// Raw value of `ArPlaneClassification::table()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_classification_table : Int64 = 6L
 
 ///|
 /// The classification is of type seat.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_seat
+pub fn ArPlaneClassification::seat() -> ArPlaneClassification {
+  ArPlaneClassification(ar_plane_classification_seat)
+}
+
+/// Raw value of `ArPlaneClassification::seat()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_classification_seat : Int64 = 7L
 
 ///|
 /// The classification is of type window.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_window
+pub fn ArPlaneClassification::window() -> ArPlaneClassification {
+  ArPlaneClassification(ar_plane_classification_window)
+}
+
+/// Raw value of `ArPlaneClassification::window()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_classification_window : Int64 = 8L
 
 ///|
 /// The classification is of type door.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_classification_t/ar_plane_classification_door
+pub fn ArPlaneClassification::door() -> ArPlaneClassification {
+  ArPlaneClassification(ar_plane_classification_door)
+}
+
+/// Raw value of `ArPlaneClassification::door()` (usable as a `match` pattern on `.0`).
 pub let ar_plane_classification_door : Int64 = 9L
 
 ///|
 /// Error code indicating that a world anchor failed to be added.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_error_code_t/ar_world_tracking_error_code_add_anchor_failed
+pub fn ArWorldTrackingErrorCode::add_anchor_failed() -> ArWorldTrackingErrorCode {
+  ArWorldTrackingErrorCode(ar_world_tracking_error_code_add_anchor_failed)
+}
+
+/// Raw value of `ArWorldTrackingErrorCode::add_anchor_failed()` (usable as a `match` pattern on `.0`).
 pub let ar_world_tracking_error_code_add_anchor_failed : Int64 = 200L
 
 ///|
 /// Error code indicating that the maximum amount of world anchors have been added.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_error_code_t/ar_world_tracking_error_code_anchor_max_limit_reached
+pub fn ArWorldTrackingErrorCode::anchor_max_limit_reached() -> ArWorldTrackingErrorCode {
+  ArWorldTrackingErrorCode(ar_world_tracking_error_code_anchor_max_limit_reached)
+}
+
+/// Raw value of `ArWorldTrackingErrorCode::anchor_max_limit_reached()` (usable as a `match` pattern on `.0`).
 pub let ar_world_tracking_error_code_anchor_max_limit_reached : Int64 = 201L
 
 ///|
 /// Error code indicating that a world anchor failed to be removed.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_error_code_t/ar_world_tracking_error_code_remove_anchor_failed
+pub fn ArWorldTrackingErrorCode::remove_anchor_failed() -> ArWorldTrackingErrorCode {
+  ArWorldTrackingErrorCode(ar_world_tracking_error_code_remove_anchor_failed)
+}
+
+/// Raw value of `ArWorldTrackingErrorCode::remove_anchor_failed()` (usable as a `match` pattern on `.0`).
 pub let ar_world_tracking_error_code_remove_anchor_failed : Int64 = 202L
 
 ///|
 /// Enumeration indicating the availability of world anchor sharing.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_sharing_availability_t/ar_world_anchor_sharing_availability_available
+pub fn ArWorldAnchorSharingAvailability::available() -> ArWorldAnchorSharingAvailability {
+  ArWorldAnchorSharingAvailability(ar_world_anchor_sharing_availability_available)
+}
+
+/// Raw value of `ArWorldAnchorSharingAvailability::available()` (usable as a `match` pattern on `.0`).
 pub let ar_world_anchor_sharing_availability_available : Int64 = 0L
 
 ///|
 /// Enumeration indicating the availability of world anchor sharing.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_sharing_availability_t/ar_world_anchor_sharing_availability_unavailable
+pub fn ArWorldAnchorSharingAvailability::unavailable() -> ArWorldAnchorSharingAvailability {
+  ArWorldAnchorSharingAvailability(ar_world_anchor_sharing_availability_unavailable)
+}
+
+/// Raw value of `ArWorldAnchorSharingAvailability::unavailable()` (usable as a `match` pattern on `.0`).
 pub let ar_world_anchor_sharing_availability_unavailable : Int64 = 1L
 
 ///|
 /// Return status enum values for getting the device anchor at a specified timestamp from the world tracking provider.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_query_status_t/ar_device_anchor_query_status_success
+pub fn ArDeviceAnchorQueryStatus::success() -> ArDeviceAnchorQueryStatus {
+  ArDeviceAnchorQueryStatus(ar_device_anchor_query_status_success)
+}
+
+/// Raw value of `ArDeviceAnchorQueryStatus::success()` (usable as a `match` pattern on `.0`).
 pub let ar_device_anchor_query_status_success : Int64 = 0L
 
 ///|
 /// Return status enum values for getting the device anchor at a specified timestamp from the world tracking provider.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_query_status_t/ar_device_anchor_query_status_failure
+pub fn ArDeviceAnchorQueryStatus::failure() -> ArDeviceAnchorQueryStatus {
+  ArDeviceAnchorQueryStatus(ar_device_anchor_query_status_failure)
+}
+
+/// Raw value of `ArDeviceAnchorQueryStatus::failure()` (usable as a `match` pattern on `.0`).
 pub let ar_device_anchor_query_status_failure : Int64 = 1L
 
 ///|
 /// Tracking states of a device anchor.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_tracking_state_t/ar_device_anchor_tracking_state_untracked
+pub fn ArDeviceAnchorTrackingState::untracked() -> ArDeviceAnchorTrackingState {
+  ArDeviceAnchorTrackingState(ar_device_anchor_tracking_state_untracked)
+}
+
+/// Raw value of `ArDeviceAnchorTrackingState::untracked()` (usable as a `match` pattern on `.0`).
 pub let ar_device_anchor_tracking_state_untracked : Int64 = 0L
 
 ///|
 /// Tracking states of a device anchor.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_tracking_state_t/ar_device_anchor_tracking_state_orientation_tracked
+pub fn ArDeviceAnchorTrackingState::orientation_tracked() -> ArDeviceAnchorTrackingState {
+  ArDeviceAnchorTrackingState(ar_device_anchor_tracking_state_orientation_tracked)
+}
+
+/// Raw value of `ArDeviceAnchorTrackingState::orientation_tracked()` (usable as a `match` pattern on `.0`).
 pub let ar_device_anchor_tracking_state_orientation_tracked : Int64 = 1L
 
 ///|
 /// Tracking states of a device anchor.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_tracking_state_t/ar_device_anchor_tracking_state_tracked
+pub fn ArDeviceAnchorTrackingState::tracked() -> ArDeviceAnchorTrackingState {
+  ArDeviceAnchorTrackingState(ar_device_anchor_tracking_state_tracked)
+}
+
+/// Raw value of `ArDeviceAnchorTrackingState::tracked()` (usable as a `match` pattern on `.0`).
 pub let ar_device_anchor_tracking_state_tracked : Int64 = 2L
 
 ///|
 /// Device fit status is unknown.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_fit_status_t/ar_device_fit_status_unknown
+pub fn ArDeviceFitStatus::unknown() -> ArDeviceFitStatus {
+  ArDeviceFitStatus(ar_device_fit_status_unknown)
+}
+
+/// Raw value of `ArDeviceFitStatus::unknown()` (usable as a `match` pattern on `.0`).
 pub let ar_device_fit_status_unknown : Int64 = 0L
 
 ///|
 /// User's eyes are properly positioned within the optimal device fit range.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_fit_status_t/ar_device_fit_status_valid
+pub fn ArDeviceFitStatus::valid() -> ArDeviceFitStatus {
+  ArDeviceFitStatus(ar_device_fit_status_valid)
+}
+
+/// Raw value of `ArDeviceFitStatus::valid()` (usable as a `match` pattern on `.0`).
 pub let ar_device_fit_status_valid : Int64 = 1L
 
 ///|
 /// User's eyes are positioned above the optimal device fit range.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_fit_status_t/ar_device_fit_status_eyes_above
+pub fn ArDeviceFitStatus::eyes_above() -> ArDeviceFitStatus {
+  ArDeviceFitStatus(ar_device_fit_status_eyes_above)
+}
+
+/// Raw value of `ArDeviceFitStatus::eyes_above()` (usable as a `match` pattern on `.0`).
 pub let ar_device_fit_status_eyes_above : Int64 = 2L
 
 ///|
 /// User's eyes are positioned below the optimal device fit range.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_fit_status_t/ar_device_fit_status_eyes_below
+pub fn ArDeviceFitStatus::eyes_below() -> ArDeviceFitStatus {
+  ArDeviceFitStatus(ar_device_fit_status_eyes_below)
+}
+
+/// Raw value of `ArDeviceFitStatus::eyes_below()` (usable as a `match` pattern on `.0`).
 pub let ar_device_fit_status_eyes_below : Int64 = 3L
 
 ///|
 /// User's eyes are positioned to the left of the optimal device fit range.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_fit_status_t/ar_device_fit_status_eyes_left
+pub fn ArDeviceFitStatus::eyes_left() -> ArDeviceFitStatus {
+  ArDeviceFitStatus(ar_device_fit_status_eyes_left)
+}
+
+/// Raw value of `ArDeviceFitStatus::eyes_left()` (usable as a `match` pattern on `.0`).
 pub let ar_device_fit_status_eyes_left : Int64 = 4L
 
 ///|
 /// User's eyes are positioned to the right of the optimal device fit range.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_fit_status_t/ar_device_fit_status_eyes_right
+pub fn ArDeviceFitStatus::eyes_right() -> ArDeviceFitStatus {
+  ArDeviceFitStatus(ar_device_fit_status_eyes_right)
+}
+
+/// Raw value of `ArDeviceFitStatus::eyes_right()` (usable as a `match` pattern on `.0`).
 pub let ar_device_fit_status_eyes_right : Int64 = 5L
 
 ///|
 /// User's eyes are positioned closer to the display than the optimal device fit range.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_fit_status_t/ar_device_fit_status_eyes_forward
+pub fn ArDeviceFitStatus::eyes_forward() -> ArDeviceFitStatus {
+  ArDeviceFitStatus(ar_device_fit_status_eyes_forward)
+}
+
+/// Raw value of `ArDeviceFitStatus::eyes_forward()` (usable as a `match` pattern on `.0`).
 pub let ar_device_fit_status_eyes_forward : Int64 = 6L
 
 ///|
 /// User's eyes are positioned farther from the display than the optimal device fit range.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_fit_status_t/ar_device_fit_status_eyes_backward
+pub fn ArDeviceFitStatus::eyes_backward() -> ArDeviceFitStatus {
+  ArDeviceFitStatus(ar_device_fit_status_eyes_backward)
+}
+
+/// Raw value of `ArDeviceFitStatus::eyes_backward()` (usable as a `match` pattern on `.0`).
 pub let ar_device_fit_status_eyes_backward : Int64 = 7L
 
 ///|
@@ -24436,13 +26223,16 @@ extern "C" fn objc2_ffi_ar_authorization_result_get_authorization_type(authoriza
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_result_get_authorization_type
-pub fn ar_authorization_result_get_authorization_type(authorization_result : Object) -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_authorization_result_get_authorization_type(authorization_result : Object) -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_authorization_result_get_authorization_type", b"ar_authorization_result_get_authorization_type")
   @Objc2Runtime.require_os("ar_authorization_result_get_authorization_type", 260000, 0, 0, 0, 0, 260000)
-  (objc2_ffi_ar_authorization_result_get_authorization_type(authorization_result)).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_authorization_result_get_authorization_type(authorization_result)) : ArAuthorizationType)
 }
 
 ///|
+#borrow(authorization_result)
+extern "C" fn objc2_ffi_ar_authorization_result_get_status(authorization_result : Object) -> Int64 = "objc2_ar_authorization_result_get_status"
+
 /// Get the authorization status associated with an authorization result.
 ///
 /// - Parameter authorization_result: The authorization result.
@@ -24452,15 +26242,11 @@ pub fn ar_authorization_result_get_authorization_type(authorization_result : Obj
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_authorization_result_get_status
-pub fn ar_authorization_result_get_status(authorization_result : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_authorization_result_get_status(authorization_result : Object) -> ArAuthorizationStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_authorization_result_get_status", b"ar_authorization_result_get_status")
   @Objc2Runtime.require_os("ar_authorization_result_get_status", 260000, 0, 0, 0, 0, 260000)
-  objc2_guarded_ar_authorization_result_get_status(authorization_result)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_authorization_result_get_status(authorization_result)) : ArAuthorizationStatus)
 }
-
-///|
-#borrow(authorization_result)
-extern "C" fn objc2_guarded_ar_authorization_result_get_status(authorization_result : Object) -> Int64 = "objc2_ar_authorization_result_get_status"
 
 ///|
 #borrow(authorization_results)
@@ -24532,6 +26318,9 @@ pub fn ar_authorization_results_enumerate_results_f(authorization_results : Obje
 extern "C" fn objc2_guarded_ar_authorization_results_enumerate_results_f(authorization_results : Object, context : @Objc2Runtime.Ptr, authorization_results_enumerator_function : @Objc2Runtime.Ptr) -> Unit = "objc2_ar_authorization_results_enumerate_results_f"
 
 ///|
+#borrow(data_provider)
+extern "C" fn objc2_ffi_ar_data_provider_get_state(data_provider : Object) -> Int64 = "objc2_ar_data_provider_get_state"
+
 /// Get the state of a data provider.
 ///
 /// - Parameter data_provider: The data provider.
@@ -24541,15 +26330,11 @@ extern "C" fn objc2_guarded_ar_authorization_results_enumerate_results_f(authori
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_get_state
-pub fn ar_data_provider_get_state(data_provider : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_data_provider_get_state(data_provider : Object) -> ArDataProviderState raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_data_provider_get_state", b"ar_data_provider_get_state")
   @Objc2Runtime.require_os("ar_data_provider_get_state", 260000, 0, 0, 0, 0, 260000)
-  objc2_guarded_ar_data_provider_get_state(data_provider)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_data_provider_get_state(data_provider)) : ArDataProviderState)
 }
-
-///|
-#borrow(data_provider)
-extern "C" fn objc2_guarded_ar_data_provider_get_state(data_provider : Object) -> Int64 = "objc2_ar_data_provider_get_state"
 
 ///|
 #borrow(data_provider)
@@ -24564,10 +26349,10 @@ extern "C" fn objc2_ffi_ar_data_provider_get_required_authorization_type(data_pr
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_data_provider_get_required_authorization_type
-pub fn ar_data_provider_get_required_authorization_type(data_provider : Object) -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_data_provider_get_required_authorization_type(data_provider : Object) -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_data_provider_get_required_authorization_type", b"ar_data_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_data_provider_get_required_authorization_type", 260000, 0, 0, 0, 0, 260000)
-  (objc2_ffi_ar_data_provider_get_required_authorization_type(data_provider)).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_data_provider_get_required_authorization_type(data_provider)) : ArAuthorizationType)
 }
 
 ///|
@@ -24804,10 +26589,10 @@ pub fn ar_session_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaErro
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_set_data_provider_state_change_handler
-pub fn ar_session_set_data_provider_state_change_handler(session : Object, queue : @Dispatch.DispatchQueue?, data_provider_state_change_handler : (Object, Int64, Object?, Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn ar_session_set_data_provider_state_change_handler(session : Object, queue : @Dispatch.DispatchQueue?, data_provider_state_change_handler : (Object, ArDataProviderState, Object?, Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_session_set_data_provider_state_change_handler", b"ar_session_set_data_provider_state_change_handler")
   @Objc2Runtime.require_os("ar_session_set_data_provider_state_change_handler", 260000, 0, 0, 0, 0, 260000)
-  ar_session_set_data_provider_state_change_handler_raw(session, queue, objc2_blk_v_of_id_i64_id_id(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3) { data_provider_state_change_handler(objc2_b0.unwrap(), objc2_b1, objc2_b2, objc2_b3) }).unwrap())
+  ar_session_set_data_provider_state_change_handler_raw(session, queue, objc2_blk_v_of_id_i64_id_id(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3) { data_provider_state_change_handler(objc2_b0.unwrap(), (@Objc2Runtime.enum_from_i64(objc2_b1) : ArDataProviderState), objc2_b2, objc2_b3) }).unwrap())
 }
 
 ///|
@@ -24959,7 +26744,7 @@ pub fn ar_session_set_authorization_update_handler_f(session : Object, authoriza
 ///   - results_handler: The handler to be called upon completion of the request. This handler will be called on an arbitrary queue.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_query_authorization_results
-pub fn ar_session_query_authorization_results(session : Object, authorization_types : UInt64, results_handler : (Object, Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn ar_session_query_authorization_results(session : Object, authorization_types : ArAuthorizationType, results_handler : (Object, Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_session_query_authorization_results", b"ar_session_query_authorization_results")
   ar_session_query_authorization_results_raw(session, authorization_types, @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { results_handler(objc2_b0.unwrap(), objc2_b1) }).unwrap())
 }
@@ -24970,9 +26755,9 @@ extern "C" fn objc2_ffi_ar_session_query_authorization_results(session : Object,
 
 /// Raw form of `ar_session_query_authorization_results`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_session_query_authorization_results_raw(session : Object, authorization_types : UInt64, results_handler : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn ar_session_query_authorization_results_raw(session : Object, authorization_types : ArAuthorizationType, results_handler : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_session_query_authorization_results_raw", b"ar_session_query_authorization_results")
-  objc2_ffi_ar_session_query_authorization_results(session, authorization_types.reinterpret_as_int64(), results_handler)
+  objc2_ffi_ar_session_query_authorization_results(session, @Objc2Runtime.enum_to_i64(authorization_types), results_handler)
 }
 
 ///|
@@ -24987,7 +26772,7 @@ pub fn ar_session_query_authorization_results_raw(session : Object, authorizatio
 ///   - results_handler: The handler to be called upon completion of the request. This handler will be called on an arbitrary queue.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_request_authorization
-pub fn ar_session_request_authorization(session : Object, authorization_types : UInt64, results_handler : (Object, Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn ar_session_request_authorization(session : Object, authorization_types : ArAuthorizationType, results_handler : (Object, Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_session_request_authorization", b"ar_session_request_authorization")
   ar_session_request_authorization_raw(session, authorization_types, @Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { results_handler(objc2_b0.unwrap(), objc2_b1) }).unwrap())
 }
@@ -24998,9 +26783,9 @@ extern "C" fn objc2_ffi_ar_session_request_authorization(session : Object, autho
 
 /// Raw form of `ar_session_request_authorization`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ar_session_request_authorization_raw(session : Object, authorization_types : UInt64, results_handler : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn ar_session_request_authorization_raw(session : Object, authorization_types : ArAuthorizationType, results_handler : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_session_request_authorization_raw", b"ar_session_request_authorization")
-  objc2_ffi_ar_session_request_authorization(session, authorization_types.reinterpret_as_int64(), results_handler)
+  objc2_ffi_ar_session_request_authorization(session, @Objc2Runtime.enum_to_i64(authorization_types), results_handler)
 }
 
 ///|
@@ -25016,9 +26801,9 @@ extern "C" fn objc2_ffi_ar_session_query_authorization_results_f(session : Objec
 ///   - results_handler_function: The function to be called upon completion of the request. This function will be called on an arbitrary queue.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_query_authorization_results_f
-pub fn ar_session_query_authorization_results_f(session : Object, authorization_types : UInt64, context : @Objc2Runtime.Ptr, results_handler_function : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn ar_session_query_authorization_results_f(session : Object, authorization_types : ArAuthorizationType, context : @Objc2Runtime.Ptr, results_handler_function : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_session_query_authorization_results_f", b"ar_session_query_authorization_results_f")
-  objc2_ffi_ar_session_query_authorization_results_f(session, authorization_types.reinterpret_as_int64(), context, results_handler_function)
+  objc2_ffi_ar_session_query_authorization_results_f(session, @Objc2Runtime.enum_to_i64(authorization_types), context, results_handler_function)
 }
 
 ///|
@@ -25037,9 +26822,9 @@ extern "C" fn objc2_ffi_ar_session_request_authorization_f(session : Object, aut
 ///   - results_handler_function: The function to be called upon completion of the request. This function will be called on an arbitrary queue.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_session_request_authorization_f
-pub fn ar_session_request_authorization_f(session : Object, authorization_types : UInt64, context : @Objc2Runtime.Ptr, results_handler_function : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn ar_session_request_authorization_f(session : Object, authorization_types : ArAuthorizationType, context : @Objc2Runtime.Ptr, results_handler_function : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_session_request_authorization_f", b"ar_session_request_authorization_f")
-  objc2_ffi_ar_session_request_authorization_f(session, authorization_types.reinterpret_as_int64(), context, results_handler_function)
+  objc2_ffi_ar_session_request_authorization_f(session, @Objc2Runtime.enum_to_i64(authorization_types), context, results_handler_function)
 }
 
 ///|
@@ -25153,6 +26938,9 @@ pub fn ar_accessory_get_identifier(accessory : Object, out_identifier : Bytes) -
 extern "C" fn objc2_guarded_ar_accessory_get_identifier(accessory : Object, out_identifier : Bytes) -> Unit = "objc2_ar_accessory_get_identifier"
 
 ///|
+#borrow(accessory)
+extern "C" fn objc2_ffi_ar_accessory_get_inherent_chirality(accessory : Object) -> Int64 = "objc2_ar_accessory_get_inherent_chirality"
+
 /// Get inherent chirality for the accessory (what hand it is designed to be held in).
 ///
 /// - Parameter accessory: The accessory.
@@ -25162,15 +26950,11 @@ extern "C" fn objc2_guarded_ar_accessory_get_identifier(accessory : Object, out_
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_get_inherent_chirality
-pub fn ar_accessory_get_inherent_chirality(accessory : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_accessory_get_inherent_chirality(accessory : Object) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_accessory_get_inherent_chirality", b"ar_accessory_get_inherent_chirality")
   @Objc2Runtime.require_os("ar_accessory_get_inherent_chirality", 0, 0, 0, 0, 260000, 0)
-  objc2_guarded_ar_accessory_get_inherent_chirality(accessory)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_accessory_get_inherent_chirality(accessory)) : ArAccessoryChirality)
 }
-
-///|
-#borrow(accessory)
-extern "C" fn objc2_guarded_ar_accessory_get_inherent_chirality(accessory : Object) -> Int64 = "objc2_ar_accessory_get_inherent_chirality"
 
 ///|
 /// Get an accessory's name.
@@ -25290,6 +27074,9 @@ pub fn ar_accessory_load_from_device_f(device : @GameController.GCDevice, contex
 }
 
 ///|
+#borrow(accessory)
+extern "C" fn objc2_ffi_ar_accessory_get_source_type(accessory : Object) -> Int64 = "objc2_ar_accessory_get_source_type"
+
 /// Gets type of source that was used to load an accessory.
 ///
 /// - Parameter accessory: The accessory.
@@ -25299,15 +27086,11 @@ pub fn ar_accessory_load_from_device_f(device : @GameController.GCDevice, contex
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_get_source_type
-pub fn ar_accessory_get_source_type(accessory : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_accessory_get_source_type(accessory : Object) -> ArAccessorySourceType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_accessory_get_source_type", b"ar_accessory_get_source_type")
   @Objc2Runtime.require_os("ar_accessory_get_source_type", 0, 0, 0, 0, 260000, 0)
-  objc2_guarded_ar_accessory_get_source_type(accessory)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_accessory_get_source_type(accessory)) : ArAccessorySourceType)
 }
-
-///|
-#borrow(accessory)
-extern "C" fn objc2_guarded_ar_accessory_get_source_type(accessory : Object) -> Int64 = "objc2_ar_accessory_get_source_type"
 
 ///|
 #borrow(accessory)
@@ -25560,6 +27343,9 @@ pub fn ar_accessory_anchor_get_accessory(accessory_anchor : Object) -> @Foundati
 }
 
 ///|
+#borrow(accessory_anchor)
+extern "C" fn objc2_ffi_ar_accessory_anchor_get_tracking_state(accessory_anchor : Object) -> Int64 = "objc2_ar_accessory_anchor_get_tracking_state"
+
 /// Get the tracking state of the accessory anchor.
 ///
 /// - Parameter accessory_anchor: The accessory anchor.
@@ -25569,15 +27355,11 @@ pub fn ar_accessory_anchor_get_accessory(accessory_anchor : Object) -> @Foundati
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_tracking_state
-pub fn ar_accessory_anchor_get_tracking_state(accessory_anchor : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_accessory_anchor_get_tracking_state(accessory_anchor : Object) -> ArAccessoryAnchorTrackingState raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_accessory_anchor_get_tracking_state", b"ar_accessory_anchor_get_tracking_state")
   @Objc2Runtime.require_os("ar_accessory_anchor_get_tracking_state", 0, 0, 0, 0, 260000, 0)
-  objc2_guarded_ar_accessory_anchor_get_tracking_state(accessory_anchor)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_accessory_anchor_get_tracking_state(accessory_anchor)) : ArAccessoryAnchorTrackingState)
 }
-
-///|
-#borrow(accessory_anchor)
-extern "C" fn objc2_guarded_ar_accessory_anchor_get_tracking_state(accessory_anchor : Object) -> Int64 = "objc2_ar_accessory_anchor_get_tracking_state"
 
 ///|
 /// Returns a Boolean value that indicates whether the accessory is held.
@@ -25600,6 +27382,9 @@ pub fn ar_accessory_anchor_is_held(accessory_anchor : Object) -> Bool raise @Obj
 extern "C" fn objc2_guarded_ar_accessory_anchor_is_held(accessory_anchor : Object) -> Bool = "objc2_ar_accessory_anchor_is_held"
 
 ///|
+#borrow(accessory_anchor)
+extern "C" fn objc2_ffi_ar_accessory_anchor_get_held_chirality(accessory_anchor : Object) -> Int64 = "objc2_ar_accessory_anchor_get_held_chirality"
+
 /// Get the held state of this accessory anchor.
 ///
 /// - Parameter accessory_anchor: The accessory anchor.
@@ -25609,15 +27394,11 @@ extern "C" fn objc2_guarded_ar_accessory_anchor_is_held(accessory_anchor : Objec
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_held_chirality
-pub fn ar_accessory_anchor_get_held_chirality(accessory_anchor : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_accessory_anchor_get_held_chirality(accessory_anchor : Object) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_accessory_anchor_get_held_chirality", b"ar_accessory_anchor_get_held_chirality")
   @Objc2Runtime.require_os("ar_accessory_anchor_get_held_chirality", 0, 0, 0, 0, 260000, 0)
-  objc2_guarded_ar_accessory_anchor_get_held_chirality(accessory_anchor)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_accessory_anchor_get_held_chirality(accessory_anchor)) : ArAccessoryChirality)
 }
-
-///|
-#borrow(accessory_anchor)
-extern "C" fn objc2_guarded_ar_accessory_anchor_get_held_chirality(accessory_anchor : Object) -> Int64 = "objc2_ar_accessory_anchor_get_held_chirality"
 
 ///|
 
@@ -25721,10 +27502,10 @@ extern "C" fn objc2_pack_ar_accessory_anchor_get_origin_from_anchor_transform_wi
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_accessory_anchor_get_origin_from_anchor_transform_with_correction(accessory_anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_accessory_anchor_get_origin_from_anchor_transform_with_correction(accessory_anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_accessory_anchor_get_origin_from_anchor_transform_with_correction", b"ar_accessory_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_accessory_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 260000, 0)
-  let objc2_v0 = objc2_pack_ar_accessory_anchor_get_origin_from_anchor_transform_with_correction(accessory_anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_accessory_anchor_get_origin_from_anchor_transform_with_correction(accessory_anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -25745,10 +27526,10 @@ extern "C" fn objc2_pack_ar_accessory_anchor_get_anchor_from_location_transform_
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_anchor_get_anchor_from_location_transform_with_correction
-pub fn ar_accessory_anchor_get_anchor_from_location_transform_with_correction(accessory_anchor : Object, location_name : String, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_accessory_anchor_get_anchor_from_location_transform_with_correction(accessory_anchor : Object, location_name : String, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_accessory_anchor_get_anchor_from_location_transform_with_correction", b"ar_accessory_anchor_get_anchor_from_location_transform_with_correction")
   @Objc2Runtime.require_os("ar_accessory_anchor_get_anchor_from_location_transform_with_correction", 0, 0, 0, 0, 260000, 0)
-  let objc2_v0 = objc2_pack_ar_accessory_anchor_get_anchor_from_location_transform_with_correction(accessory_anchor, @Objc2Runtime.cstring(location_name), transform_correction)
+  let objc2_v0 = objc2_pack_ar_accessory_anchor_get_anchor_from_location_transform_with_correction(accessory_anchor, @Objc2Runtime.cstring(location_name), @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -26079,10 +27860,10 @@ extern "C" fn objc2_ffi_ar_accessory_tracking_provider_get_required_authorizatio
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_accessory_tracking_provider_get_required_authorization_type
-pub fn ar_accessory_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_accessory_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_accessory_tracking_provider_get_required_authorization_type", b"ar_accessory_tracking_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_accessory_tracking_provider_get_required_authorization_type", 0, 0, 0, 0, 260000, 0)
-  (objc2_ffi_ar_accessory_tracking_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_accessory_tracking_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -26195,10 +27976,10 @@ extern "C" fn objc2_ffi_ar_barcode_anchor_get_symbology(barcode_anchor : Object)
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchor_get_symbology
-pub fn ar_barcode_anchor_get_symbology(barcode_anchor : Object) -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_barcode_anchor_get_symbology(barcode_anchor : Object) -> ArBarcodeDetectionSymbology raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_barcode_anchor_get_symbology", b"ar_barcode_anchor_get_symbology")
   @Objc2Runtime.require_os("ar_barcode_anchor_get_symbology", 0, 0, 0, 0, 20000, 0)
-  (objc2_ffi_ar_barcode_anchor_get_symbology(barcode_anchor)).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_barcode_anchor_get_symbology(barcode_anchor)) : ArBarcodeDetectionSymbology)
 }
 
 ///|
@@ -26325,10 +28106,10 @@ extern "C" fn objc2_pack_ar_barcode_anchor_get_origin_from_anchor_transform_with
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_barcode_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_barcode_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_barcode_anchor_get_origin_from_anchor_transform_with_correction", b"ar_barcode_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_barcode_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_barcode_anchor_get_origin_from_anchor_transform_with_correction(anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_barcode_anchor_get_origin_from_anchor_transform_with_correction(anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -26452,10 +28233,10 @@ extern "C" fn objc2_ffi_ar_barcode_detection_configuration_set_detection_symbolo
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_configuration_set_detection_symbology
-pub fn ar_barcode_detection_configuration_set_detection_symbology(barcode_detection_configuration : Object, symbology : UInt64) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn ar_barcode_detection_configuration_set_detection_symbology(barcode_detection_configuration : Object, symbology : ArBarcodeDetectionSymbology) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_barcode_detection_configuration_set_detection_symbology", b"ar_barcode_detection_configuration_set_detection_symbology")
   @Objc2Runtime.require_os("ar_barcode_detection_configuration_set_detection_symbology", 0, 0, 0, 0, 20000, 0)
-  objc2_ffi_ar_barcode_detection_configuration_set_detection_symbology(barcode_detection_configuration, symbology.reinterpret_as_int64())
+  objc2_ffi_ar_barcode_detection_configuration_set_detection_symbology(barcode_detection_configuration, @Objc2Runtime.enum_to_i64(symbology))
 }
 
 ///|
@@ -26561,10 +28342,10 @@ extern "C" fn objc2_ffi_ar_barcode_detection_provider_get_required_authorization
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_barcode_detection_provider_get_required_authorization_type
-pub fn ar_barcode_detection_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_barcode_detection_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_barcode_detection_provider_get_required_authorization_type", b"ar_barcode_detection_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_barcode_detection_provider_get_required_authorization_type", 0, 0, 0, 0, 20000, 0)
-  (objc2_ffi_ar_barcode_detection_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_barcode_detection_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -26669,6 +28450,9 @@ pub fn ar_camera_video_format_get_pixel_format(video_format : Object) -> UInt ra
 }
 
 ///|
+#borrow(video_format)
+extern "C" fn objc2_ffi_ar_camera_video_format_get_camera_type(video_format : Object) -> Int64 = "objc2_ar_camera_video_format_get_camera_type"
+
 /// Get the camera type for this video format.
 ///
 /// - Parameter video_format: The video format.
@@ -26678,15 +28462,11 @@ pub fn ar_camera_video_format_get_pixel_format(video_format : Object) -> UInt ra
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_get_camera_type
-pub fn ar_camera_video_format_get_camera_type(video_format : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_video_format_get_camera_type(video_format : Object) -> ArCameraType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_video_format_get_camera_type", b"ar_camera_video_format_get_camera_type")
   @Objc2Runtime.require_os("ar_camera_video_format_get_camera_type", 0, 0, 0, 0, 20000, 0)
-  objc2_guarded_ar_camera_video_format_get_camera_type(video_format)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_camera_video_format_get_camera_type(video_format)) : ArCameraType)
 }
-
-///|
-#borrow(video_format)
-extern "C" fn objc2_guarded_ar_camera_video_format_get_camera_type(video_format : Object) -> Int64 = "objc2_ar_camera_video_format_get_camera_type"
 
 ///|
 #borrow(video_format)
@@ -26701,13 +28481,16 @@ extern "C" fn objc2_ffi_ar_camera_video_format_get_camera_position(video_format 
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_get_camera_position
-pub fn ar_camera_video_format_get_camera_position(video_format : Object) -> UInt16 raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_video_format_get_camera_position(video_format : Object) -> ArCameraPosition raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_video_format_get_camera_position", b"ar_camera_video_format_get_camera_position")
   @Objc2Runtime.require_os("ar_camera_video_format_get_camera_position", 0, 0, 0, 0, 20000, 0)
-  (objc2_ffi_ar_camera_video_format_get_camera_position(video_format)).to_uint16()
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_ar_camera_video_format_get_camera_position(video_format)) : ArCameraPosition)
 }
 
 ///|
+#borrow(video_format)
+extern "C" fn objc2_ffi_ar_camera_video_format_get_camera_rectification_type(video_format : Object) -> Int64 = "objc2_ar_camera_video_format_get_camera_rectification_type"
+
 /// Get the camera rectification type for this video format.
 ///
 /// - Parameter video_format: The video format.
@@ -26717,15 +28500,11 @@ pub fn ar_camera_video_format_get_camera_position(video_format : Object) -> UInt
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_get_camera_rectification_type
-pub fn ar_camera_video_format_get_camera_rectification_type(video_format : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_video_format_get_camera_rectification_type(video_format : Object) -> ArCameraRectificationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_video_format_get_camera_rectification_type", b"ar_camera_video_format_get_camera_rectification_type")
   @Objc2Runtime.require_os("ar_camera_video_format_get_camera_rectification_type", 0, 0, 0, 0, 260000, 0)
-  objc2_guarded_ar_camera_video_format_get_camera_rectification_type(video_format)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_camera_video_format_get_camera_rectification_type(video_format)) : ArCameraRectificationType)
 }
-
-///|
-#borrow(video_format)
-extern "C" fn objc2_guarded_ar_camera_video_format_get_camera_rectification_type(video_format : Object) -> Int64 = "objc2_ar_camera_video_format_get_camera_rectification_type"
 
 ///|
 extern "C" fn objc2_ffi_ar_camera_video_format_copy_supported_video_formats(camera_type : Int64, camera_position : Int32) -> NullableObject = "objc2_ar_camera_video_format_copy_supported_video_formats"
@@ -26743,10 +28522,10 @@ extern "C" fn objc2_ffi_ar_camera_video_format_copy_supported_video_formats(came
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_video_format_copy_supported_video_formats
-pub fn ar_camera_video_format_copy_supported_video_formats(camera_type : Int64, camera_position : UInt16) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_video_format_copy_supported_video_formats(camera_type : ArCameraType, camera_position : ArCameraPosition) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_video_format_copy_supported_video_formats", b"ar_camera_video_format_copy_supported_video_formats")
   @Objc2Runtime.require_os("ar_camera_video_format_copy_supported_video_formats", 0, 0, 0, 0, 20000, 0)
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ar_camera_video_format_copy_supported_video_formats(camera_type, camera_position.to_int()), "ar_camera_video_format_copy_supported_video_formats"))
+  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ar_camera_video_format_copy_supported_video_formats(@Objc2Runtime.enum_to_i64(camera_type), @Objc2Runtime.enum_to_i32(camera_position)), "ar_camera_video_format_copy_supported_video_formats"))
 }
 
 ///|
@@ -26854,10 +28633,10 @@ extern "C" fn objc2_ffi_ar_camera_frame_get_frame_sample(camera_frame : Object, 
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_get_frame_sample
-pub fn ar_camera_frame_get_frame_sample(camera_frame : Object, camera_position : UInt16) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_frame_get_frame_sample(camera_frame : Object, camera_position : ArCameraPosition) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_frame_get_frame_sample", b"ar_camera_frame_get_frame_sample")
   @Objc2Runtime.require_os("ar_camera_frame_get_frame_sample", 0, 0, 0, 0, 20000, 0)
-  @Foundation.NSObject::adopt(objc2_ffi_ar_camera_frame_get_frame_sample(camera_frame, camera_position.to_int()))
+  @Foundation.NSObject::adopt(objc2_ffi_ar_camera_frame_get_frame_sample(camera_frame, @Objc2Runtime.enum_to_i32(camera_position)))
 }
 
 ///|
@@ -27170,6 +28949,9 @@ pub fn ar_camera_frame_parameters_get_exposure_duration(camera_frame_parameters 
 extern "C" fn objc2_guarded_ar_camera_frame_parameters_get_exposure_duration(camera_frame_parameters : Object) -> Double = "objc2_ar_camera_frame_parameters_get_exposure_duration"
 
 ///|
+#borrow(camera_frame_parameters)
+extern "C" fn objc2_ffi_ar_camera_frame_parameters_get_camera_type(camera_frame_parameters : Object) -> Int64 = "objc2_ar_camera_frame_parameters_get_camera_type"
+
 /// Get the camera type.
 ///
 /// - Parameter camera_frame_parameters: The camera frame parameters.
@@ -27179,15 +28961,11 @@ extern "C" fn objc2_guarded_ar_camera_frame_parameters_get_exposure_duration(cam
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_parameters_get_camera_type
-pub fn ar_camera_frame_parameters_get_camera_type(camera_frame_parameters : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_frame_parameters_get_camera_type(camera_frame_parameters : Object) -> ArCameraType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_frame_parameters_get_camera_type", b"ar_camera_frame_parameters_get_camera_type")
   @Objc2Runtime.require_os("ar_camera_frame_parameters_get_camera_type", 0, 0, 0, 0, 20000, 0)
-  objc2_guarded_ar_camera_frame_parameters_get_camera_type(camera_frame_parameters)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_camera_frame_parameters_get_camera_type(camera_frame_parameters)) : ArCameraType)
 }
-
-///|
-#borrow(camera_frame_parameters)
-extern "C" fn objc2_guarded_ar_camera_frame_parameters_get_camera_type(camera_frame_parameters : Object) -> Int64 = "objc2_ar_camera_frame_parameters_get_camera_type"
 
 ///|
 #borrow(camera_frame_parameters)
@@ -27202,10 +28980,10 @@ extern "C" fn objc2_ffi_ar_camera_frame_parameters_get_camera_position(camera_fr
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_parameters_get_camera_position
-pub fn ar_camera_frame_parameters_get_camera_position(camera_frame_parameters : Object) -> UInt16 raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_frame_parameters_get_camera_position(camera_frame_parameters : Object) -> ArCameraPosition raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_frame_parameters_get_camera_position", b"ar_camera_frame_parameters_get_camera_position")
   @Objc2Runtime.require_os("ar_camera_frame_parameters_get_camera_position", 0, 0, 0, 0, 20000, 0)
-  (objc2_ffi_ar_camera_frame_parameters_get_camera_position(camera_frame_parameters)).to_uint16()
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_ar_camera_frame_parameters_get_camera_position(camera_frame_parameters)) : ArCameraPosition)
 }
 
 ///|
@@ -27316,10 +29094,10 @@ extern "C" fn objc2_ffi_ar_camera_frame_provider_get_required_authorization_type
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_frame_provider_get_required_authorization_type
-pub fn ar_camera_frame_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_frame_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_frame_provider_get_required_authorization_type", b"ar_camera_frame_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_camera_frame_provider_get_required_authorization_type", 0, 0, 0, 0, 20000, 0)
-  (objc2_ffi_ar_camera_frame_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_camera_frame_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -27361,10 +29139,10 @@ extern "C" fn objc2_ffi_ar_camera_region_anchor_create_with_parameters(origin_fr
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_create_with_parameters
-pub fn ar_camera_region_anchor_create_with_parameters(origin_from_anchor_transform : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), width : Double, height : Double, camera_enhancement : Int64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_region_anchor_create_with_parameters(origin_from_anchor_transform : (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), width : Double, height : Double, camera_enhancement : ArCameraRegionCameraEnhancement) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_region_anchor_create_with_parameters", b"ar_camera_region_anchor_create_with_parameters")
   @Objc2Runtime.require_os("ar_camera_region_anchor_create_with_parameters", 0, 0, 0, 0, 260000, 0)
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ar_camera_region_anchor_create_with_parameters(origin_from_anchor_transform.0, origin_from_anchor_transform.1, origin_from_anchor_transform.2, origin_from_anchor_transform.3, origin_from_anchor_transform.4, origin_from_anchor_transform.5, origin_from_anchor_transform.6, origin_from_anchor_transform.7, origin_from_anchor_transform.8, origin_from_anchor_transform.9, origin_from_anchor_transform.10, origin_from_anchor_transform.11, origin_from_anchor_transform.12, origin_from_anchor_transform.13, origin_from_anchor_transform.14, origin_from_anchor_transform.15, width, height, camera_enhancement), "ar_camera_region_anchor_create_with_parameters"))
+  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ar_camera_region_anchor_create_with_parameters(origin_from_anchor_transform.0, origin_from_anchor_transform.1, origin_from_anchor_transform.2, origin_from_anchor_transform.3, origin_from_anchor_transform.4, origin_from_anchor_transform.5, origin_from_anchor_transform.6, origin_from_anchor_transform.7, origin_from_anchor_transform.8, origin_from_anchor_transform.9, origin_from_anchor_transform.10, origin_from_anchor_transform.11, origin_from_anchor_transform.12, origin_from_anchor_transform.13, origin_from_anchor_transform.14, origin_from_anchor_transform.15, width, height, @Objc2Runtime.enum_to_i64(camera_enhancement)), "ar_camera_region_anchor_create_with_parameters"))
 }
 
 ///|
@@ -27410,6 +29188,9 @@ pub fn ar_camera_region_anchor_get_height(camera_region_anchor : Object) -> Doub
 extern "C" fn objc2_guarded_ar_camera_region_anchor_get_height(camera_region_anchor : Object) -> Double = "objc2_ar_camera_region_anchor_get_height"
 
 ///|
+#borrow(camera_region_anchor)
+extern "C" fn objc2_ffi_ar_camera_region_anchor_get_camera_enhancement(camera_region_anchor : Object) -> Int64 = "objc2_ar_camera_region_anchor_get_camera_enhancement"
+
 /// Get the camera enhancement type for a given anchor.
 ///
 /// - Parameter camera_region_anchor: The anchor.
@@ -27419,15 +29200,11 @@ extern "C" fn objc2_guarded_ar_camera_region_anchor_get_height(camera_region_anc
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_get_camera_enhancement
-pub fn ar_camera_region_anchor_get_camera_enhancement(camera_region_anchor : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_region_anchor_get_camera_enhancement(camera_region_anchor : Object) -> ArCameraRegionCameraEnhancement raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_region_anchor_get_camera_enhancement", b"ar_camera_region_anchor_get_camera_enhancement")
   @Objc2Runtime.require_os("ar_camera_region_anchor_get_camera_enhancement", 0, 0, 0, 0, 260000, 0)
-  objc2_guarded_ar_camera_region_anchor_get_camera_enhancement(camera_region_anchor)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_camera_region_anchor_get_camera_enhancement(camera_region_anchor)) : ArCameraRegionCameraEnhancement)
 }
-
-///|
-#borrow(camera_region_anchor)
-extern "C" fn objc2_guarded_ar_camera_region_anchor_get_camera_enhancement(camera_region_anchor : Object) -> Int64 = "objc2_ar_camera_region_anchor_get_camera_enhancement"
 
 ///|
 /// Get the `CVPixelBufferRef` for this anchor.
@@ -27507,10 +29284,10 @@ extern "C" fn objc2_pack_ar_camera_region_anchor_get_origin_from_anchor_transfor
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction(camera_region_anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction(camera_region_anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction", b"ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction(camera_region_anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction(camera_region_anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -27669,10 +29446,10 @@ extern "C" fn objc2_ffi_ar_camera_region_provider_get_required_authorization_typ
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_camera_region_provider_get_required_authorization_type
-pub fn ar_camera_region_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_camera_region_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_camera_region_provider_get_required_authorization_type", b"ar_camera_region_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_camera_region_provider_get_required_authorization_type", 0, 0, 0, 0, 260000, 0)
-  (objc2_ffi_ar_camera_region_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_camera_region_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -28005,10 +29782,10 @@ extern "C" fn objc2_pack_ar_environment_probe_anchor_get_origin_from_anchor_tran
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction", b"ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction(anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction(anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -28223,10 +30000,10 @@ extern "C" fn objc2_ffi_ar_environment_light_estimation_provider_get_required_au
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_environment_light_estimation_provider_get_required_authorization_type
-pub fn ar_environment_light_estimation_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_environment_light_estimation_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_environment_light_estimation_provider_get_required_authorization_type", b"ar_environment_light_estimation_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_environment_light_estimation_provider_get_required_authorization_type", 0, 0, 0, 0, 20000, 0)
-  (objc2_ffi_ar_environment_light_estimation_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_environment_light_estimation_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -28326,10 +30103,10 @@ extern "C" fn objc2_pack_ar_skeleton_joint_get_parent_from_joint_transform_with_
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_skeleton_joint_get_parent_from_joint_transform_with_correction
-pub fn ar_skeleton_joint_get_parent_from_joint_transform_with_correction(joint : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_skeleton_joint_get_parent_from_joint_transform_with_correction(joint : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_skeleton_joint_get_parent_from_joint_transform_with_correction", b"ar_skeleton_joint_get_parent_from_joint_transform_with_correction")
   @Objc2Runtime.require_os("ar_skeleton_joint_get_parent_from_joint_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_skeleton_joint_get_parent_from_joint_transform_with_correction(joint, transform_correction)
+  let objc2_v0 = objc2_pack_ar_skeleton_joint_get_parent_from_joint_transform_with_correction(joint, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -28370,10 +30147,10 @@ extern "C" fn objc2_pack_ar_skeleton_joint_get_anchor_from_joint_transform_with_
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_skeleton_joint_get_anchor_from_joint_transform_with_correction
-pub fn ar_skeleton_joint_get_anchor_from_joint_transform_with_correction(joint : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_skeleton_joint_get_anchor_from_joint_transform_with_correction(joint : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_skeleton_joint_get_anchor_from_joint_transform_with_correction", b"ar_skeleton_joint_get_anchor_from_joint_transform_with_correction")
   @Objc2Runtime.require_os("ar_skeleton_joint_get_anchor_from_joint_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_skeleton_joint_get_anchor_from_joint_transform_with_correction(joint, transform_correction)
+  let objc2_v0 = objc2_pack_ar_skeleton_joint_get_anchor_from_joint_transform_with_correction(joint, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -28437,9 +30214,9 @@ extern "C" fn objc2_ffi_ar_hand_skeleton_get_joint_named(hand_skeleton : Object,
 /// - Returns: An instance of `ar_skeleton_joint_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_skeleton_get_joint_named
-pub fn ar_hand_skeleton_get_joint_named(hand_skeleton : Object, joint_name : UInt64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+pub fn ar_hand_skeleton_get_joint_named(hand_skeleton : Object, joint_name : ArHandSkeletonJointName) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_hand_skeleton_get_joint_named", b"ar_hand_skeleton_get_joint_named")
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ar_hand_skeleton_get_joint_named(hand_skeleton, joint_name.reinterpret_as_int64()), "ar_hand_skeleton_get_joint_named"))
+  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ar_hand_skeleton_get_joint_named(hand_skeleton, @Objc2Runtime.enum_to_i64(joint_name)), "ar_hand_skeleton_get_joint_named"))
 }
 
 ///|
@@ -28542,6 +30319,9 @@ pub fn ar_hand_anchor_get_hand_skeleton(hand_anchor : Object) -> @Foundation.NSO
 }
 
 ///|
+#borrow(hand_anchor)
+extern "C" fn objc2_ffi_ar_hand_anchor_get_chirality(hand_anchor : Object) -> Int64 = "objc2_ar_hand_anchor_get_chirality"
+
 /// Get the chirality of the hand tracked by a hand anchor.
 ///
 /// - Parameter hand_anchor: The hand anchor.
@@ -28549,10 +30329,15 @@ pub fn ar_hand_anchor_get_hand_skeleton(hand_anchor : Object) -> @Foundation.NSO
 /// - Returns: The chirality of the hand.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_get_chirality
-#borrow(hand_anchor)
-pub extern "C" fn ar_hand_anchor_get_chirality(hand_anchor : Object) -> Int64 = "objc2_ar_hand_anchor_get_chirality"
+pub fn ar_hand_anchor_get_chirality(hand_anchor : Object) -> ArHandChirality raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ar_hand_anchor_get_chirality", b"ar_hand_anchor_get_chirality")
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_hand_anchor_get_chirality(hand_anchor)) : ArHandChirality)
+}
 
 ///|
+#borrow(hand_anchor)
+extern "C" fn objc2_ffi_ar_hand_anchor_get_fidelity(hand_anchor : Object) -> Int64 = "objc2_ar_hand_anchor_get_fidelity"
+
 /// Get the fidelity of the hand anchor.
 ///
 /// - Parameter hand_anchor: The hand anchor.
@@ -28562,15 +30347,11 @@ pub extern "C" fn ar_hand_anchor_get_chirality(hand_anchor : Object) -> Int64 = 
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_get_fidelity
-pub fn ar_hand_anchor_get_fidelity(hand_anchor : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_hand_anchor_get_fidelity(hand_anchor : Object) -> ArHandFidelity raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_hand_anchor_get_fidelity", b"ar_hand_anchor_get_fidelity")
   @Objc2Runtime.require_os("ar_hand_anchor_get_fidelity", 0, 0, 0, 0, 260000, 0)
-  objc2_guarded_ar_hand_anchor_get_fidelity(hand_anchor)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_hand_anchor_get_fidelity(hand_anchor)) : ArHandFidelity)
 }
-
-///|
-#borrow(hand_anchor)
-extern "C" fn objc2_guarded_ar_hand_anchor_get_fidelity(hand_anchor : Object) -> Int64 = "objc2_ar_hand_anchor_get_fidelity"
 
 ///|
 /// Get the identifier of an anchor.
@@ -28632,10 +30413,10 @@ extern "C" fn objc2_pack_ar_hand_anchor_get_origin_from_anchor_transform_with_co
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_hand_anchor_get_origin_from_anchor_transform_with_correction(hand_anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_hand_anchor_get_origin_from_anchor_transform_with_correction(hand_anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_hand_anchor_get_origin_from_anchor_transform_with_correction", b"ar_hand_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_hand_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_hand_anchor_get_origin_from_anchor_transform_with_correction(hand_anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_hand_anchor_get_origin_from_anchor_transform_with_correction(hand_anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -28787,6 +30568,9 @@ pub extern "C" fn ar_hand_tracking_provider_is_supported() -> Bool = "objc2_ar_h
 pub extern "C" fn ar_hand_tracking_provider_get_latest_anchors(hand_tracking_provider : Object, hand_anchor_left : Object, hand_anchor_right : Object) -> Bool = "objc2_ar_hand_tracking_provider_get_latest_anchors"
 
 ///|
+#borrow(hand_tracking_provider, hand_anchor_left, hand_anchor_right)
+extern "C" fn objc2_ffi_ar_hand_tracking_provider_query_anchors_at_timestamp(hand_tracking_provider : Object, timestamp : Double, hand_anchor_left : Object, hand_anchor_right : Object) -> Int64 = "objc2_ar_hand_tracking_provider_query_anchors_at_timestamp"
+
 /// The provided `timestamp`when rendering should be obtained from `cp_frame_timing_get_trackable_anchor_time`.
 ///
 /// ```objc
@@ -28815,15 +30599,11 @@ pub extern "C" fn ar_hand_tracking_provider_get_latest_anchors(hand_tracking_pro
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_tracking_provider_query_anchors_at_timestamp
-pub fn ar_hand_tracking_provider_query_anchors_at_timestamp(hand_tracking_provider : Object, timestamp : Double, hand_anchor_left : Object, hand_anchor_right : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_hand_tracking_provider_query_anchors_at_timestamp(hand_tracking_provider : Object, timestamp : Double, hand_anchor_left : Object, hand_anchor_right : Object) -> ArHandAnchorQueryStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_hand_tracking_provider_query_anchors_at_timestamp", b"ar_hand_tracking_provider_query_anchors_at_timestamp")
   @Objc2Runtime.require_os("ar_hand_tracking_provider_query_anchors_at_timestamp", 0, 0, 0, 0, 20000, 0)
-  objc2_guarded_ar_hand_tracking_provider_query_anchors_at_timestamp(hand_tracking_provider, timestamp, hand_anchor_left, hand_anchor_right)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_hand_tracking_provider_query_anchors_at_timestamp(hand_tracking_provider, timestamp, hand_anchor_left, hand_anchor_right)) : ArHandAnchorQueryStatus)
 }
-
-///|
-#borrow(hand_tracking_provider, hand_anchor_left, hand_anchor_right)
-extern "C" fn objc2_guarded_ar_hand_tracking_provider_query_anchors_at_timestamp(hand_tracking_provider : Object, timestamp : Double, hand_anchor_left : Object, hand_anchor_right : Object) -> Int64 = "objc2_ar_hand_tracking_provider_query_anchors_at_timestamp"
 
 ///|
 extern "C" fn objc2_ffi_ar_hand_tracking_provider_get_required_authorization_type() -> Int64 = "objc2_ar_hand_tracking_provider_get_required_authorization_type"
@@ -28833,9 +30613,9 @@ extern "C" fn objc2_ffi_ar_hand_tracking_provider_get_required_authorization_typ
 /// - Returns: The required authorization type.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_hand_tracking_provider_get_required_authorization_type
-pub fn ar_hand_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_hand_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_hand_tracking_provider_get_required_authorization_type", b"ar_hand_tracking_provider_get_required_authorization_type")
-  (objc2_ffi_ar_hand_tracking_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_hand_tracking_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -29026,10 +30806,10 @@ extern "C" fn objc2_pack_ar_image_anchor_get_origin_from_anchor_transform_with_c
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_image_anchor_get_origin_from_anchor_transform_with_correction(image_anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_image_anchor_get_origin_from_anchor_transform_with_correction(image_anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_image_anchor_get_origin_from_anchor_transform_with_correction", b"ar_image_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_image_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_image_anchor_get_origin_from_anchor_transform_with_correction(image_anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_image_anchor_get_origin_from_anchor_transform_with_correction(image_anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -29493,9 +31273,9 @@ extern "C" fn objc2_ffi_ar_image_tracking_provider_get_required_authorization_ty
 /// - Returns: The required authorization type.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_image_tracking_provider_get_required_authorization_type
-pub fn ar_image_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_image_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_image_tracking_provider_get_required_authorization_type", b"ar_image_tracking_provider_get_required_authorization_type")
-  (objc2_ffi_ar_image_tracking_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_image_tracking_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -29738,10 +31518,10 @@ extern "C" fn objc2_pack_ar_object_anchor_get_origin_from_anchor_transform_with_
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_object_anchor_get_origin_from_anchor_transform_with_correction(object_anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_object_anchor_get_origin_from_anchor_transform_with_correction(object_anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_object_anchor_get_origin_from_anchor_transform_with_correction", b"ar_object_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_object_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_object_anchor_get_origin_from_anchor_transform_with_correction(object_anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_object_anchor_get_origin_from_anchor_transform_with_correction(object_anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -30773,10 +32553,10 @@ extern "C" fn objc2_ffi_ar_object_tracking_provider_get_required_authorization_t
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_object_tracking_provider_get_required_authorization_type
-pub fn ar_object_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_object_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_object_tracking_provider_get_required_authorization_type", b"ar_object_tracking_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_object_tracking_provider_get_required_authorization_type", 0, 0, 0, 0, 20000, 0)
-  (objc2_ffi_ar_object_tracking_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_object_tracking_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -30867,6 +32647,9 @@ pub fn ar_geometry_element_get_index_count_per_primitive(geometry_element : Obje
 }
 
 ///|
+#borrow(geometry_element)
+extern "C" fn objc2_ffi_ar_geometry_element_get_primitive_type(geometry_element : Object) -> Int64 = "objc2_ar_geometry_element_get_primitive_type"
+
 /// Get the primitive type of a geometry element.
 ///
 /// - Parameter geometry_element: The geometry element.
@@ -30874,8 +32657,10 @@ pub fn ar_geometry_element_get_index_count_per_primitive(geometry_element : Obje
 /// - Returns: The geometry element's primitive type.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_geometry_element_get_primitive_type
-#borrow(geometry_element)
-pub extern "C" fn ar_geometry_element_get_primitive_type(geometry_element : Object) -> Int64 = "objc2_ar_geometry_element_get_primitive_type"
+pub fn ar_geometry_element_get_primitive_type(geometry_element : Object) -> ArGeometryPrimitiveType raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ar_geometry_element_get_primitive_type", b"ar_geometry_element_get_primitive_type")
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_geometry_element_get_primitive_type(geometry_element)) : ArGeometryPrimitiveType)
+}
 
 ///|
 #borrow(geometry_source, other_geometry_source)
@@ -31242,10 +33027,10 @@ extern "C" fn objc2_pack_ar_mesh_anchor_get_origin_from_anchor_transform_with_co
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_mesh_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_mesh_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_mesh_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_mesh_anchor_get_origin_from_anchor_transform_with_correction", b"ar_mesh_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_mesh_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_mesh_anchor_get_origin_from_anchor_transform_with_correction(anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_mesh_anchor_get_origin_from_anchor_transform_with_correction(anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -31342,9 +33127,9 @@ extern "C" fn objc2_ffi_ar_scene_reconstruction_configuration_get_scene_reconstr
 /// - Returns: The scene reconstruction mode for the configuration.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_configuration_get_scene_reconstruction_mode
-pub fn ar_scene_reconstruction_configuration_get_scene_reconstruction_mode(scene_reconstruction_configuration : Object) -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_scene_reconstruction_configuration_get_scene_reconstruction_mode(scene_reconstruction_configuration : Object) -> ArSceneReconstructionMode raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_scene_reconstruction_configuration_get_scene_reconstruction_mode", b"ar_scene_reconstruction_configuration_get_scene_reconstruction_mode")
-  (objc2_ffi_ar_scene_reconstruction_configuration_get_scene_reconstruction_mode(scene_reconstruction_configuration)).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_scene_reconstruction_configuration_get_scene_reconstruction_mode(scene_reconstruction_configuration)) : ArSceneReconstructionMode)
 }
 
 ///|
@@ -31358,9 +33143,9 @@ extern "C" fn objc2_ffi_ar_scene_reconstruction_configuration_set_scene_reconstr
 ///   - scene_reconstruction_mode: The scene reconstruction mode to set.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_configuration_set_scene_reconstruction_mode
-pub fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode(scene_reconstruction_configuration : Object, scene_reconstruction_mode : UInt64) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode(scene_reconstruction_configuration : Object, scene_reconstruction_mode : ArSceneReconstructionMode) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_scene_reconstruction_configuration_set_scene_reconstruction_mode", b"ar_scene_reconstruction_configuration_set_scene_reconstruction_mode")
-  objc2_ffi_ar_scene_reconstruction_configuration_set_scene_reconstruction_mode(scene_reconstruction_configuration, scene_reconstruction_mode.reinterpret_as_int64())
+  objc2_ffi_ar_scene_reconstruction_configuration_set_scene_reconstruction_mode(scene_reconstruction_configuration, @Objc2Runtime.enum_to_i64(scene_reconstruction_mode))
 }
 
 ///|
@@ -31464,9 +33249,9 @@ extern "C" fn objc2_ffi_ar_scene_reconstruction_provider_get_required_authorizat
 /// - Returns: The required authorization type.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_scene_reconstruction_provider_get_required_authorization_type
-pub fn ar_scene_reconstruction_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_scene_reconstruction_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_scene_reconstruction_provider_get_required_authorization_type", b"ar_scene_reconstruction_provider_get_required_authorization_type")
-  (objc2_ffi_ar_scene_reconstruction_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_scene_reconstruction_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -31486,6 +33271,9 @@ pub fn ar_plane_detection_configuration_create() -> @Foundation.NSObject raise @
 }
 
 ///|
+#borrow(plane_detection_configuration)
+extern "C" fn objc2_ffi_ar_plane_detection_configuration_set_alignment(plane_detection_configuration : Object, alignment : Int64) -> Unit = "objc2_ar_plane_detection_configuration_set_alignment"
+
 /// Set the desired alignment of planes to detect.
 ///
 /// - Parameters:
@@ -31493,8 +33281,10 @@ pub fn ar_plane_detection_configuration_create() -> @Foundation.NSObject raise @
 ///   - alignment: The plane alignments to detect.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_detection_configuration_set_alignment
-#borrow(plane_detection_configuration)
-pub extern "C" fn ar_plane_detection_configuration_set_alignment(plane_detection_configuration : Object, alignment : Int64) -> Unit = "objc2_ar_plane_detection_configuration_set_alignment"
+pub fn ar_plane_detection_configuration_set_alignment(plane_detection_configuration : Object, alignment : ArPlaneAlignment) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ar_plane_detection_configuration_set_alignment", b"ar_plane_detection_configuration_set_alignment")
+  objc2_ffi_ar_plane_detection_configuration_set_alignment(plane_detection_configuration, @Objc2Runtime.enum_to_i64(alignment))
+}
 
 ///|
 #borrow(anchor, other_anchor)
@@ -31518,6 +33308,9 @@ pub fn ar_plane_anchor_is_equal_to_plane_anchor(anchor : Object?, other_anchor :
 }
 
 ///|
+#borrow(plane_anchor)
+extern "C" fn objc2_ffi_ar_plane_anchor_get_alignment(plane_anchor : Object) -> Int64 = "objc2_ar_plane_anchor_get_alignment"
+
 /// Get the alignment of a plane anchor.
 ///
 /// - Parameter plane_anchor: The plane anchor.
@@ -31525,8 +33318,10 @@ pub fn ar_plane_anchor_is_equal_to_plane_anchor(anchor : Object?, other_anchor :
 /// - Returns: The anchor's plane alignment.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_alignment
-#borrow(plane_anchor)
-pub extern "C" fn ar_plane_anchor_get_alignment(plane_anchor : Object) -> Int64 = "objc2_ar_plane_anchor_get_alignment"
+pub fn ar_plane_anchor_get_alignment(plane_anchor : Object) -> ArPlaneAlignment raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ar_plane_anchor_get_alignment", b"ar_plane_anchor_get_alignment")
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_plane_anchor_get_alignment(plane_anchor)) : ArPlaneAlignment)
+}
 
 ///|
 #borrow(plane_anchor)
@@ -31545,6 +33340,9 @@ pub fn ar_plane_anchor_get_geometry(plane_anchor : Object) -> @Foundation.NSObje
 }
 
 ///|
+#borrow(plane_anchor)
+extern "C" fn objc2_ffi_ar_plane_anchor_get_plane_classification(plane_anchor : Object) -> Int64 = "objc2_ar_plane_anchor_get_plane_classification"
+
 /// Get the classification of a plane anchor.
 ///
 /// - Parameter plane_anchor: The plane anchor.
@@ -31554,10 +33352,15 @@ pub fn ar_plane_anchor_get_geometry(plane_anchor : Object) -> @Foundation.NSObje
 /// Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_plane_classification
-#borrow(plane_anchor)
-pub extern "C" fn ar_plane_anchor_get_plane_classification(plane_anchor : Object) -> Int64 = "objc2_ar_plane_anchor_get_plane_classification"
+pub fn ar_plane_anchor_get_plane_classification(plane_anchor : Object) -> ArPlaneClassification raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ar_plane_anchor_get_plane_classification", b"ar_plane_anchor_get_plane_classification")
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_plane_anchor_get_plane_classification(plane_anchor)) : ArPlaneClassification)
+}
 
 ///|
+#borrow(plane_anchor)
+extern "C" fn objc2_ffi_ar_plane_anchor_get_surface_classification(plane_anchor : Object) -> Int64 = "objc2_ar_plane_anchor_get_surface_classification"
+
 /// Get the surface classification of a plane anchor.
 ///
 /// - Parameter plane_anchor: The plane anchor.
@@ -31567,15 +33370,11 @@ pub extern "C" fn ar_plane_anchor_get_plane_classification(plane_anchor : Object
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_surface_classification
-pub fn ar_plane_anchor_get_surface_classification(plane_anchor : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_plane_anchor_get_surface_classification(plane_anchor : Object) -> ArSurfaceClassification raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_plane_anchor_get_surface_classification", b"ar_plane_anchor_get_surface_classification")
   @Objc2Runtime.require_os("ar_plane_anchor_get_surface_classification", 0, 0, 0, 0, 260000, 0)
-  objc2_guarded_ar_plane_anchor_get_surface_classification(plane_anchor)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_plane_anchor_get_surface_classification(plane_anchor)) : ArSurfaceClassification)
 }
-
-///|
-#borrow(plane_anchor)
-extern "C" fn objc2_guarded_ar_plane_anchor_get_surface_classification(plane_anchor : Object) -> Int64 = "objc2_ar_plane_anchor_get_surface_classification"
 
 ///|
 /// Get the identifier of an anchor.
@@ -31634,10 +33433,10 @@ extern "C" fn objc2_pack_ar_plane_anchor_get_origin_from_anchor_transform_with_c
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_plane_anchor_get_origin_from_anchor_transform_with_correction", b"ar_plane_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_plane_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_plane_anchor_get_origin_from_anchor_transform_with_correction(anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_plane_anchor_get_origin_from_anchor_transform_with_correction(anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -31939,9 +33738,9 @@ extern "C" fn objc2_ffi_ar_plane_detection_provider_get_required_authorization_t
 /// - Returns: The required authorization type.
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_plane_detection_provider_get_required_authorization_type
-pub fn ar_plane_detection_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_plane_detection_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_plane_detection_provider_get_required_authorization_type", b"ar_plane_detection_provider_get_required_authorization_type")
-  (objc2_ffi_ar_plane_detection_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_plane_detection_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -32023,10 +33822,10 @@ extern "C" fn objc2_ffi_ar_room_anchor_get_mesh_geometries_for_classification(ro
 /// Deprecated in visionOS 26.0, newer than the minimum OS (no warning while older systems are supported).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_mesh_geometries_for_classification
-pub fn ar_room_anchor_get_mesh_geometries_for_classification(room_anchor : Object, classification : Int64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+pub fn ar_room_anchor_get_mesh_geometries_for_classification(room_anchor : Object, classification : ArMeshClassification) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_room_anchor_get_mesh_geometries_for_classification", b"ar_room_anchor_get_mesh_geometries_for_classification")
   @Objc2Runtime.require_os("ar_room_anchor_get_mesh_geometries_for_classification", 0, 0, 0, 0, 20000, 0)
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ar_room_anchor_get_mesh_geometries_for_classification(room_anchor, classification), "ar_room_anchor_get_mesh_geometries_for_classification"))
+  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ar_room_anchor_get_mesh_geometries_for_classification(room_anchor, @Objc2Runtime.enum_to_i64(classification)), "ar_room_anchor_get_mesh_geometries_for_classification"))
 }
 
 ///|
@@ -32046,10 +33845,10 @@ extern "C" fn objc2_ffi_ar_room_anchor_get_mesh_geometries_for_surface_classific
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_mesh_geometries_for_surface_classification
-pub fn ar_room_anchor_get_mesh_geometries_for_surface_classification(room_anchor : Object, classification : Int64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
+pub fn ar_room_anchor_get_mesh_geometries_for_surface_classification(room_anchor : Object, classification : ArSurfaceClassification) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_room_anchor_get_mesh_geometries_for_surface_classification", b"ar_room_anchor_get_mesh_geometries_for_surface_classification")
   @Objc2Runtime.require_os("ar_room_anchor_get_mesh_geometries_for_surface_classification", 0, 0, 0, 0, 260000, 0)
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ar_room_anchor_get_mesh_geometries_for_surface_classification(room_anchor, classification), "ar_room_anchor_get_mesh_geometries_for_surface_classification"))
+  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_ar_room_anchor_get_mesh_geometries_for_surface_classification(room_anchor, @Objc2Runtime.enum_to_i64(classification)), "ar_room_anchor_get_mesh_geometries_for_surface_classification"))
 }
 
 ///|
@@ -32130,10 +33929,10 @@ extern "C" fn objc2_pack_ar_room_anchor_get_origin_from_anchor_transform_with_co
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_room_anchor_get_origin_from_anchor_transform_with_correction(room_anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_room_anchor_get_origin_from_anchor_transform_with_correction(room_anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_room_anchor_get_origin_from_anchor_transform_with_correction", b"ar_room_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_room_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_room_anchor_get_origin_from_anchor_transform_with_correction(room_anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_room_anchor_get_origin_from_anchor_transform_with_correction(room_anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -32424,10 +34223,10 @@ extern "C" fn objc2_ffi_ar_room_tracking_provider_get_required_authorization_typ
 /// Since: visionOS 2.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_room_tracking_provider_get_required_authorization_type
-pub fn ar_room_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_room_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_room_tracking_provider_get_required_authorization_type", b"ar_room_tracking_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_room_tracking_provider_get_required_authorization_type", 0, 0, 0, 0, 20000, 0)
-  (objc2_ffi_ar_room_tracking_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_room_tracking_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -32780,10 +34579,10 @@ extern "C" fn objc2_ffi_ar_shared_coordinate_space_provider_get_required_authori
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_shared_coordinate_space_provider_get_required_authorization_type
-pub fn ar_shared_coordinate_space_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_shared_coordinate_space_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_shared_coordinate_space_provider_get_required_authorization_type", b"ar_shared_coordinate_space_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_shared_coordinate_space_provider_get_required_authorization_type", 0, 0, 0, 0, 260000, 0)
-  (objc2_ffi_ar_shared_coordinate_space_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_shared_coordinate_space_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -32910,10 +34709,10 @@ extern "C" fn objc2_ffi_ar_stereo_properties_provider_get_required_authorization
 /// Since: visionOS 2.4 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_stereo_properties_provider_get_required_authorization_type
-pub fn ar_stereo_properties_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_stereo_properties_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_stereo_properties_provider_get_required_authorization_type", b"ar_stereo_properties_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_stereo_properties_provider_get_required_authorization_type", 0, 0, 0, 0, 20400, 0)
-  (objc2_ffi_ar_stereo_properties_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_stereo_properties_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -33033,10 +34832,10 @@ extern "C" fn objc2_pack_ar_world_anchor_get_origin_from_anchor_transform_with_c
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_world_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_world_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_world_anchor_get_origin_from_anchor_transform_with_correction", b"ar_world_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_world_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_world_anchor_get_origin_from_anchor_transform_with_correction(anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_world_anchor_get_origin_from_anchor_transform_with_correction(anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -33512,10 +35311,10 @@ extern "C" fn objc2_guarded_ar_world_anchor_is_shared_with_nearby_participants(w
 /// Since: visionOS 26.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler
-pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler(world_tracking_provider : Object, world_tracking_updates_queue : @Dispatch.DispatchQueue?, world_anchor_sharing_availability_update_handler : (Int64) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler(world_tracking_provider : Object, world_tracking_updates_queue : @Dispatch.DispatchQueue?, world_anchor_sharing_availability_update_handler : (ArWorldAnchorSharingAvailability) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler", b"ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler")
   @Objc2Runtime.require_os("ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler", 0, 0, 0, 0, 260000, 0)
-  ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_raw(world_tracking_provider, world_tracking_updates_queue, @Objc2Runtime.block_i64(world_anchor_sharing_availability_update_handler).unwrap())
+  ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_raw(world_tracking_provider, world_tracking_updates_queue, @Objc2Runtime.block_i64(fn(objc2_b0) { world_anchor_sharing_availability_update_handler((@Objc2Runtime.enum_from_i64(objc2_b0) : ArWorldAnchorSharingAvailability)) }).unwrap())
 }
 
 ///|
@@ -33626,10 +35425,10 @@ extern "C" fn objc2_pack_ar_device_anchor_get_origin_from_anchor_transform_with_
 /// Since: macOS 27.0, visionOS 27.0, Mac Catalyst 27.0 (floor macOS 14.0, visionOS 1.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_device_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_device_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_device_anchor_get_origin_from_anchor_transform_with_correction", b"ar_device_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_device_anchor_get_origin_from_anchor_transform_with_correction", 270000, 0, 0, 0, 270000, 270000)
-  let objc2_v0 = objc2_pack_ar_device_anchor_get_origin_from_anchor_transform_with_correction(anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_device_anchor_get_origin_from_anchor_transform_with_correction(anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -33674,6 +35473,9 @@ pub fn ar_device_anchor_is_tracked(anchor : Object) -> Bool raise @Objc2Runtime.
 extern "C" fn objc2_guarded_ar_device_anchor_is_tracked(anchor : Object) -> Bool = "objc2_ar_device_anchor_is_tracked"
 
 ///|
+#borrow(anchor)
+extern "C" fn objc2_ffi_ar_device_anchor_get_tracking_state(anchor : Object) -> Int64 = "objc2_ar_device_anchor_get_tracking_state"
+
 /// Get the tracking state of the device anchor.
 ///
 /// - Parameter anchor: The anchor.
@@ -33683,17 +35485,16 @@ extern "C" fn objc2_guarded_ar_device_anchor_is_tracked(anchor : Object) -> Bool
 /// Since: macOS 26.0, visionOS 2.0, Mac Catalyst 26.0 (floor macOS 14.0, visionOS 1.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_device_anchor_get_tracking_state
-pub fn ar_device_anchor_get_tracking_state(anchor : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_device_anchor_get_tracking_state(anchor : Object) -> ArDeviceAnchorTrackingState raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_device_anchor_get_tracking_state", b"ar_device_anchor_get_tracking_state")
   @Objc2Runtime.require_os("ar_device_anchor_get_tracking_state", 260000, 0, 0, 0, 20000, 260000)
-  objc2_guarded_ar_device_anchor_get_tracking_state(anchor)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_device_anchor_get_tracking_state(anchor)) : ArDeviceAnchorTrackingState)
 }
 
 ///|
-#borrow(anchor)
-extern "C" fn objc2_guarded_ar_device_anchor_get_tracking_state(anchor : Object) -> Int64 = "objc2_ar_device_anchor_get_tracking_state"
+#borrow(world_tracking_provider, device_anchor)
+extern "C" fn objc2_ffi_ar_world_tracking_provider_query_device_anchor_at_timestamp(world_tracking_provider : Object, timestamp : Double, device_anchor : Object) -> Int64 = "objc2_ar_world_tracking_provider_query_device_anchor_at_timestamp"
 
-///|
 /// Query a device anchor at the given timestamp.
 ///
 /// The origin is a right-handed coordinate system and is defined such that X points to the right, Y points up, and Z points backward.
@@ -33717,15 +35518,11 @@ extern "C" fn objc2_guarded_ar_device_anchor_get_tracking_state(anchor : Object)
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_query_device_anchor_at_timestamp
-pub fn ar_world_tracking_provider_query_device_anchor_at_timestamp(world_tracking_provider : Object, timestamp : Double, device_anchor : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_world_tracking_provider_query_device_anchor_at_timestamp(world_tracking_provider : Object, timestamp : Double, device_anchor : Object) -> ArDeviceAnchorQueryStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_world_tracking_provider_query_device_anchor_at_timestamp", b"ar_world_tracking_provider_query_device_anchor_at_timestamp")
   @Objc2Runtime.require_os("ar_world_tracking_provider_query_device_anchor_at_timestamp", 260000, 0, 0, 0, 0, 260000)
-  objc2_guarded_ar_world_tracking_provider_query_device_anchor_at_timestamp(world_tracking_provider, timestamp, device_anchor)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_world_tracking_provider_query_device_anchor_at_timestamp(world_tracking_provider, timestamp, device_anchor)) : ArDeviceAnchorQueryStatus)
 }
-
-///|
-#borrow(world_tracking_provider, device_anchor)
-extern "C" fn objc2_guarded_ar_world_tracking_provider_query_device_anchor_at_timestamp(world_tracking_provider : Object, timestamp : Double, device_anchor : Object) -> Int64 = "objc2_ar_world_tracking_provider_query_device_anchor_at_timestamp"
 
 ///|
 extern "C" fn objc2_ffi_ar_world_tracking_provider_get_required_authorization_type() -> Int64 = "objc2_ar_world_tracking_provider_get_required_authorization_type"
@@ -33737,10 +35534,10 @@ extern "C" fn objc2_ffi_ar_world_tracking_provider_get_required_authorization_ty
 /// Since: macOS 26.0, Mac Catalyst 26.0 (floor macOS 14.0, Mac Catalyst 17.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_world_tracking_provider_get_required_authorization_type
-pub fn ar_world_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_world_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_world_tracking_provider_get_required_authorization_type", b"ar_world_tracking_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_world_tracking_provider_get_required_authorization_type", 260000, 0, 0, 0, 0, 260000)
-  (objc2_ffi_ar_world_tracking_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_world_tracking_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -34477,10 +36274,10 @@ extern "C" fn objc2_pack_ar_field_of_view_anchor_get_origin_from_anchor_transfor
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction
-pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction(anchor : Object, transform_correction : ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction", b"ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction")
   @Objc2Runtime.require_os("ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction", 0, 0, 0, 0, 270000, 0)
-  let objc2_v0 = objc2_pack_ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction(anchor, transform_correction)
+  let objc2_v0 = objc2_pack_ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction(anchor, @Objc2Runtime.enum_to_i64(transform_correction))
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -34570,6 +36367,9 @@ pub fn ar_visual_fidelity_data_get_timestamp(fidelity_data : Object) -> Double r
 extern "C" fn objc2_guarded_ar_visual_fidelity_data_get_timestamp(fidelity_data : Object) -> Double = "objc2_ar_visual_fidelity_data_get_timestamp"
 
 ///|
+#borrow(fidelity_data)
+extern "C" fn objc2_ffi_ar_visual_fidelity_data_get_device_fit_status(fidelity_data : Object) -> Int64 = "objc2_ar_visual_fidelity_data_get_device_fit_status"
+
 /// Get the device fit validation status.
 ///
 /// - Parameter fidelity_data: The visual fidelity data.
@@ -34580,15 +36380,11 @@ extern "C" fn objc2_guarded_ar_visual_fidelity_data_get_timestamp(fidelity_data 
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_data_get_device_fit_status
-pub fn ar_visual_fidelity_data_get_device_fit_status(fidelity_data : Object) -> Int64 raise @Objc2Runtime.CocoaError {
+pub fn ar_visual_fidelity_data_get_device_fit_status(fidelity_data : Object) -> ArDeviceFitStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_visual_fidelity_data_get_device_fit_status", b"ar_visual_fidelity_data_get_device_fit_status")
   @Objc2Runtime.require_os("ar_visual_fidelity_data_get_device_fit_status", 0, 0, 0, 0, 270000, 0)
-  objc2_guarded_ar_visual_fidelity_data_get_device_fit_status(fidelity_data)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_visual_fidelity_data_get_device_fit_status(fidelity_data)) : ArDeviceFitStatus)
 }
-
-///|
-#borrow(fidelity_data)
-extern "C" fn objc2_guarded_ar_visual_fidelity_data_get_device_fit_status(fidelity_data : Object) -> Int64 = "objc2_ar_visual_fidelity_data_get_device_fit_status"
 
 ///|
 /// Check if the field of view is valid.
@@ -34762,10 +36558,10 @@ extern "C" fn objc2_ffi_ar_visual_fidelity_provider_get_required_authorization_t
 /// Since: visionOS 27.0 (floor visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/arkit/ar_visual_fidelity_provider_get_required_authorization_type
-pub fn ar_visual_fidelity_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn ar_visual_fidelity_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("ar_visual_fidelity_provider_get_required_authorization_type", b"ar_visual_fidelity_provider_get_required_authorization_type")
   @Objc2Runtime.require_os("ar_visual_fidelity_provider_get_required_authorization_type", 0, 0, 0, 0, 270000, 0)
-  (objc2_ffi_ar_visual_fidelity_provider_get_required_authorization_type()).reinterpret_as_uint64()
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ar_visual_fidelity_provider_get_required_authorization_type()) : ArAuthorizationType)
 }
 
 ///|
@@ -36456,6 +38252,12 @@ pub fn ar_hand_anchor_get_hand_skeleton_available() -> Bool {
 }
 
 ///|
+/// Whether `ar_hand_anchor_get_chirality` is available on the running OS.
+pub fn ar_hand_anchor_get_chirality_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"ar_hand_anchor_get_chirality")
+}
+
+///|
 /// Whether `ar_hand_anchor_get_fidelity` is available on the running OS.
 pub fn ar_hand_anchor_get_fidelity_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 260000, 0) && @Objc2Runtime.symbol_available(b"ar_hand_anchor_get_fidelity")
@@ -37116,6 +38918,12 @@ pub fn ar_geometry_element_get_index_count_per_primitive_available() -> Bool {
 }
 
 ///|
+/// Whether `ar_geometry_element_get_primitive_type` is available on the running OS.
+pub fn ar_geometry_element_get_primitive_type_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"ar_geometry_element_get_primitive_type")
+}
+
+///|
 /// Whether `ar_geometry_source_is_equal_to_geometry_source` is available on the running OS.
 pub fn ar_geometry_source_is_equal_to_geometry_source_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) && @Objc2Runtime.symbol_available(b"ar_geometry_source_is_equal_to_geometry_source")
@@ -37320,15 +39128,33 @@ pub fn ar_plane_detection_configuration_create_available() -> Bool {
 }
 
 ///|
+/// Whether `ar_plane_detection_configuration_set_alignment` is available on the running OS.
+pub fn ar_plane_detection_configuration_set_alignment_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"ar_plane_detection_configuration_set_alignment")
+}
+
+///|
 /// Whether `ar_plane_anchor_is_equal_to_plane_anchor` is available on the running OS.
 pub fn ar_plane_anchor_is_equal_to_plane_anchor_available() -> Bool {
   @Objc2Runtime.os_available(0, 0, 0, 0, 20000, 0) && @Objc2Runtime.symbol_available(b"ar_plane_anchor_is_equal_to_plane_anchor")
 }
 
 ///|
+/// Whether `ar_plane_anchor_get_alignment` is available on the running OS.
+pub fn ar_plane_anchor_get_alignment_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"ar_plane_anchor_get_alignment")
+}
+
+///|
 /// Whether `ar_plane_anchor_get_geometry` is available on the running OS.
 pub fn ar_plane_anchor_get_geometry_available() -> Bool {
   @Objc2Runtime.symbol_available(b"ar_plane_anchor_get_geometry")
+}
+
+///|
+/// Whether `ar_plane_anchor_get_plane_classification` is available on the running OS.
+pub fn ar_plane_anchor_get_plane_classification_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"ar_plane_anchor_get_plane_classification")
 }
 
 ///|

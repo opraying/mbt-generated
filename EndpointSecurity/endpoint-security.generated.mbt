@@ -2,723 +2,3099 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+/// C enum `EsActionType`. Cases are `EsActionType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsActionType(UInt)
+
+pub extend EsActionType with Eq::{equal, not_equal}
+
+pub extend EsActionType with Hash::{hash, hash_combine}
+
+pub extend EsActionType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsActionType with @debug.Debug::{to_repr}
+
+pub impl Show for EsActionType with output(self, logger) {
+  logger.write_string("EsActionType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsActionType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsActionType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsActionType with from_raw(raw) {
+  EsActionType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsActionType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsSetOrClear`. Cases are `EsSetOrClear::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsSetOrClear(UInt)
+
+pub extend EsSetOrClear with Eq::{equal, not_equal}
+
+pub extend EsSetOrClear with Hash::{hash, hash_combine}
+
+pub extend EsSetOrClear with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsSetOrClear with @debug.Debug::{to_repr}
+
+pub impl Show for EsSetOrClear with output(self, logger) {
+  logger.write_string("EsSetOrClear(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsSetOrClear with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsSetOrClear with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsSetOrClear with from_raw(raw) {
+  EsSetOrClear(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsSetOrClear with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsProcCheckType`. Cases are `EsProcCheckType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsProcCheckType(UInt)
+
+pub extend EsProcCheckType with Eq::{equal, not_equal}
+
+pub extend EsProcCheckType with Hash::{hash, hash_combine}
+
+pub extend EsProcCheckType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsProcCheckType with @debug.Debug::{to_repr}
+
+pub impl Show for EsProcCheckType with output(self, logger) {
+  logger.write_string("EsProcCheckType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsProcCheckType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsProcCheckType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsProcCheckType with from_raw(raw) {
+  EsProcCheckType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsProcCheckType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsXpcDomainType`. Cases are `EsXpcDomainType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsXpcDomainType(UInt)
+
+pub extend EsXpcDomainType with Eq::{equal, not_equal}
+
+pub extend EsXpcDomainType with Hash::{hash, hash_combine}
+
+pub extend EsXpcDomainType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsXpcDomainType with @debug.Debug::{to_repr}
+
+pub impl Show for EsXpcDomainType with output(self, logger) {
+  logger.write_string("EsXpcDomainType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsXpcDomainType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsXpcDomainType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsXpcDomainType with from_raw(raw) {
+  EsXpcDomainType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsXpcDomainType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsBootstrapTargetType`. Cases are `EsBootstrapTargetType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsBootstrapTargetType(UInt)
+
+pub extend EsBootstrapTargetType with Eq::{equal, not_equal}
+
+pub extend EsBootstrapTargetType with Hash::{hash, hash_combine}
+
+pub extend EsBootstrapTargetType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsBootstrapTargetType with @debug.Debug::{to_repr}
+
+pub impl Show for EsBootstrapTargetType with output(self, logger) {
+  logger.write_string("EsBootstrapTargetType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsBootstrapTargetType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsBootstrapTargetType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsBootstrapTargetType with from_raw(raw) {
+  EsBootstrapTargetType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsBootstrapTargetType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsAuthenticationType`. Cases are `EsAuthenticationType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsAuthenticationType(UInt)
+
+pub extend EsAuthenticationType with Eq::{equal, not_equal}
+
+pub extend EsAuthenticationType with Hash::{hash, hash_combine}
+
+pub extend EsAuthenticationType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsAuthenticationType with @debug.Debug::{to_repr}
+
+pub impl Show for EsAuthenticationType with output(self, logger) {
+  logger.write_string("EsAuthenticationType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsAuthenticationType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsAuthenticationType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsAuthenticationType with from_raw(raw) {
+  EsAuthenticationType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsAuthenticationType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsSudoPluginType`. Cases are `EsSudoPluginType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsSudoPluginType(UInt)
+
+pub extend EsSudoPluginType with Eq::{equal, not_equal}
+
+pub extend EsSudoPluginType with Hash::{hash, hash_combine}
+
+pub extend EsSudoPluginType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsSudoPluginType with @debug.Debug::{to_repr}
+
+pub impl Show for EsSudoPluginType with output(self, logger) {
+  logger.write_string("EsSudoPluginType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsSudoPluginType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsSudoPluginType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsSudoPluginType with from_raw(raw) {
+  EsSudoPluginType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsSudoPluginType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsEventType`. Cases are `EsEventType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsEventType(UInt)
+
+pub extend EsEventType with Eq::{equal, not_equal}
+
+pub extend EsEventType with Hash::{hash, hash_combine}
+
+pub extend EsEventType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsEventType with @debug.Debug::{to_repr}
+
+pub impl Show for EsEventType with output(self, logger) {
+  logger.write_string("EsEventType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsEventType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsEventType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsEventType with from_raw(raw) {
+  EsEventType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsEventType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsAuthResult`. Cases are `EsAuthResult::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsAuthResult(UInt)
+
+pub extend EsAuthResult with Eq::{equal, not_equal}
+
+pub extend EsAuthResult with Hash::{hash, hash_combine}
+
+pub extend EsAuthResult with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsAuthResult with @debug.Debug::{to_repr}
+
+pub impl Show for EsAuthResult with output(self, logger) {
+  logger.write_string("EsAuthResult(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsAuthResult with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsAuthResult with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsAuthResult with from_raw(raw) {
+  EsAuthResult(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsAuthResult with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsResultType`. Cases are `EsResultType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsResultType(UInt)
+
+pub extend EsResultType with Eq::{equal, not_equal}
+
+pub extend EsResultType with Hash::{hash, hash_combine}
+
+pub extend EsResultType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsResultType with @debug.Debug::{to_repr}
+
+pub impl Show for EsResultType with output(self, logger) {
+  logger.write_string("EsResultType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsResultType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsResultType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsResultType with from_raw(raw) {
+  EsResultType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsResultType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsReturn`. Cases are `EsReturn::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsReturn(UInt)
+
+pub extend EsReturn with Eq::{equal, not_equal}
+
+pub extend EsReturn with Hash::{hash, hash_combine}
+
+pub extend EsReturn with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsReturn with @debug.Debug::{to_repr}
+
+pub impl Show for EsReturn with output(self, logger) {
+  logger.write_string("EsReturn(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsReturn with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsReturn with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsReturn with from_raw(raw) {
+  EsReturn(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsReturn with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsRespondResult`. Cases are `EsRespondResult::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsRespondResult(UInt)
+
+pub extend EsRespondResult with Eq::{equal, not_equal}
+
+pub extend EsRespondResult with Hash::{hash, hash_combine}
+
+pub extend EsRespondResult with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsRespondResult with @debug.Debug::{to_repr}
+
+pub impl Show for EsRespondResult with output(self, logger) {
+  logger.write_string("EsRespondResult(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsRespondResult with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsRespondResult with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsRespondResult with from_raw(raw) {
+  EsRespondResult(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsRespondResult with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsNewClientResult`. Cases are `EsNewClientResult::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsNewClientResult(UInt)
+
+pub extend EsNewClientResult with Eq::{equal, not_equal}
+
+pub extend EsNewClientResult with Hash::{hash, hash_combine}
+
+pub extend EsNewClientResult with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsNewClientResult with @debug.Debug::{to_repr}
+
+pub impl Show for EsNewClientResult with output(self, logger) {
+  logger.write_string("EsNewClientResult(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsNewClientResult with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsNewClientResult with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsNewClientResult with from_raw(raw) {
+  EsNewClientResult(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsNewClientResult with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsClearCacheResult`. Cases are `EsClearCacheResult::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsClearCacheResult(UInt)
+
+pub extend EsClearCacheResult with Eq::{equal, not_equal}
+
+pub extend EsClearCacheResult with Hash::{hash, hash_combine}
+
+pub extend EsClearCacheResult with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsClearCacheResult with @debug.Debug::{to_repr}
+
+pub impl Show for EsClearCacheResult with output(self, logger) {
+  logger.write_string("EsClearCacheResult(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsClearCacheResult with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsClearCacheResult with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsClearCacheResult with from_raw(raw) {
+  EsClearCacheResult(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsClearCacheResult with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsMutePathType`. Cases are `EsMutePathType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsMutePathType(UInt)
+
+pub extend EsMutePathType with Eq::{equal, not_equal}
+
+pub extend EsMutePathType with Hash::{hash, hash_combine}
+
+pub extend EsMutePathType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsMutePathType with @debug.Debug::{to_repr}
+
+pub impl Show for EsMutePathType with output(self, logger) {
+  logger.write_string("EsMutePathType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsMutePathType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsMutePathType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsMutePathType with from_raw(raw) {
+  EsMutePathType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsMutePathType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsAddressType`. Cases are `EsAddressType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsAddressType(UInt)
+
+pub extend EsAddressType with Eq::{equal, not_equal}
+
+pub extend EsAddressType with Hash::{hash, hash_combine}
+
+pub extend EsAddressType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsAddressType with @debug.Debug::{to_repr}
+
+pub impl Show for EsAddressType with output(self, logger) {
+  logger.write_string("EsAddressType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsAddressType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsAddressType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsAddressType with from_raw(raw) {
+  EsAddressType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsAddressType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsMuteInversionType`. Cases are `EsMuteInversionType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsMuteInversionType(UInt)
+
+pub extend EsMuteInversionType with Eq::{equal, not_equal}
+
+pub extend EsMuteInversionType with Hash::{hash, hash_combine}
+
+pub extend EsMuteInversionType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsMuteInversionType with @debug.Debug::{to_repr}
+
+pub impl Show for EsMuteInversionType with output(self, logger) {
+  logger.write_string("EsMuteInversionType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsMuteInversionType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsMuteInversionType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsMuteInversionType with from_raw(raw) {
+  EsMuteInversionType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsMuteInversionType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsMuteInvertedReturn`. Cases are `EsMuteInvertedReturn::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsMuteInvertedReturn(UInt)
+
+pub extend EsMuteInvertedReturn with Eq::{equal, not_equal}
+
+pub extend EsMuteInvertedReturn with Hash::{hash, hash_combine}
+
+pub extend EsMuteInvertedReturn with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsMuteInvertedReturn with @debug.Debug::{to_repr}
+
+pub impl Show for EsMuteInvertedReturn with output(self, logger) {
+  logger.write_string("EsMuteInvertedReturn(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsMuteInvertedReturn with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsMuteInvertedReturn with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsMuteInvertedReturn with from_raw(raw) {
+  EsMuteInvertedReturn(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsMuteInvertedReturn with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsAuthorizationRuleClass`. Cases are `EsAuthorizationRuleClass::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsAuthorizationRuleClass(UInt)
+
+pub extend EsAuthorizationRuleClass with Eq::{equal, not_equal}
+
+pub extend EsAuthorizationRuleClass with Hash::{hash, hash_combine}
+
+pub extend EsAuthorizationRuleClass with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsAuthorizationRuleClass with @debug.Debug::{to_repr}
+
+pub impl Show for EsAuthorizationRuleClass with output(self, logger) {
+  logger.write_string("EsAuthorizationRuleClass(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsAuthorizationRuleClass with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsAuthorizationRuleClass with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsAuthorizationRuleClass with from_raw(raw) {
+  EsAuthorizationRuleClass(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsAuthorizationRuleClass with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsOdMemberType`. Cases are `EsOdMemberType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsOdMemberType(UInt)
+
+pub extend EsOdMemberType with Eq::{equal, not_equal}
+
+pub extend EsOdMemberType with Hash::{hash, hash_combine}
+
+pub extend EsOdMemberType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsOdMemberType with @debug.Debug::{to_repr}
+
+pub impl Show for EsOdMemberType with output(self, logger) {
+  logger.write_string("EsOdMemberType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsOdMemberType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsOdMemberType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsOdMemberType with from_raw(raw) {
+  EsOdMemberType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsOdMemberType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsOdAccountType`. Cases are `EsOdAccountType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsOdAccountType(UInt)
+
+pub extend EsOdAccountType with Eq::{equal, not_equal}
+
+pub extend EsOdAccountType with Hash::{hash, hash_combine}
+
+pub extend EsOdAccountType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsOdAccountType with @debug.Debug::{to_repr}
+
+pub impl Show for EsOdAccountType with output(self, logger) {
+  logger.write_string("EsOdAccountType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsOdAccountType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsOdAccountType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsOdAccountType with from_raw(raw) {
+  EsOdAccountType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsOdAccountType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsOdRecordType`. Cases are `EsOdRecordType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsOdRecordType(UInt)
+
+pub extend EsOdRecordType with Eq::{equal, not_equal}
+
+pub extend EsOdRecordType with Hash::{hash, hash_combine}
+
+pub extend EsOdRecordType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsOdRecordType with @debug.Debug::{to_repr}
+
+pub impl Show for EsOdRecordType with output(self, logger) {
+  logger.write_string("EsOdRecordType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsOdRecordType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsOdRecordType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsOdRecordType with from_raw(raw) {
+  EsOdRecordType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsOdRecordType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsGatekeeperUserOverrideFileType`. Cases are `EsGatekeeperUserOverrideFileType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsGatekeeperUserOverrideFileType(UInt)
+
+pub extend EsGatekeeperUserOverrideFileType with Eq::{equal, not_equal}
+
+pub extend EsGatekeeperUserOverrideFileType with Hash::{hash, hash_combine}
+
+pub extend EsGatekeeperUserOverrideFileType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsGatekeeperUserOverrideFileType with @debug.Debug::{to_repr}
+
+pub impl Show for EsGatekeeperUserOverrideFileType with output(self, logger) {
+  logger.write_string("EsGatekeeperUserOverrideFileType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsGatekeeperUserOverrideFileType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsGatekeeperUserOverrideFileType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsGatekeeperUserOverrideFileType with from_raw(raw) {
+  EsGatekeeperUserOverrideFileType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsGatekeeperUserOverrideFileType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsTccEventType`. Cases are `EsTccEventType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsTccEventType(UInt)
+
+pub extend EsTccEventType with Eq::{equal, not_equal}
+
+pub extend EsTccEventType with Hash::{hash, hash_combine}
+
+pub extend EsTccEventType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsTccEventType with @debug.Debug::{to_repr}
+
+pub impl Show for EsTccEventType with output(self, logger) {
+  logger.write_string("EsTccEventType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsTccEventType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsTccEventType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsTccEventType with from_raw(raw) {
+  EsTccEventType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsTccEventType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsTccAuthorizationRight`. Cases are `EsTccAuthorizationRight::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsTccAuthorizationRight(UInt)
+
+pub extend EsTccAuthorizationRight with Eq::{equal, not_equal}
+
+pub extend EsTccAuthorizationRight with Hash::{hash, hash_combine}
+
+pub extend EsTccAuthorizationRight with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsTccAuthorizationRight with @debug.Debug::{to_repr}
+
+pub impl Show for EsTccAuthorizationRight with output(self, logger) {
+  logger.write_string("EsTccAuthorizationRight(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsTccAuthorizationRight with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsTccAuthorizationRight with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsTccAuthorizationRight with from_raw(raw) {
+  EsTccAuthorizationRight(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsTccAuthorizationRight with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsTccAuthorizationReason`. Cases are `EsTccAuthorizationReason::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsTccAuthorizationReason(UInt)
+
+pub extend EsTccAuthorizationReason with Eq::{equal, not_equal}
+
+pub extend EsTccAuthorizationReason with Hash::{hash, hash_combine}
+
+pub extend EsTccAuthorizationReason with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsTccAuthorizationReason with @debug.Debug::{to_repr}
+
+pub impl Show for EsTccAuthorizationReason with output(self, logger) {
+  logger.write_string("EsTccAuthorizationReason(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsTccAuthorizationReason with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsTccAuthorizationReason with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsTccAuthorizationReason with from_raw(raw) {
+  EsTccAuthorizationReason(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsTccAuthorizationReason with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsTccIdentityType`. Cases are `EsTccIdentityType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsTccIdentityType(UInt)
+
+pub extend EsTccIdentityType with Eq::{equal, not_equal}
+
+pub extend EsTccIdentityType with Hash::{hash, hash_combine}
+
+pub extend EsTccIdentityType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsTccIdentityType with @debug.Debug::{to_repr}
+
+pub impl Show for EsTccIdentityType with output(self, logger) {
+  logger.write_string("EsTccIdentityType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsTccIdentityType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsTccIdentityType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsTccIdentityType with from_raw(raw) {
+  EsTccIdentityType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsTccIdentityType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsCsValidationCategory`. Cases are `EsCsValidationCategory::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsCsValidationCategory(UInt)
+
+pub extend EsCsValidationCategory with Eq::{equal, not_equal}
+
+pub extend EsCsValidationCategory with Hash::{hash, hash_combine}
+
+pub extend EsCsValidationCategory with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsCsValidationCategory with @debug.Debug::{to_repr}
+
+pub impl Show for EsCsValidationCategory with output(self, logger) {
+  logger.write_string("EsCsValidationCategory(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsCsValidationCategory with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsCsValidationCategory with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsCsValidationCategory with from_raw(raw) {
+  EsCsValidationCategory(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsCsValidationCategory with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsAutoUnlockType`. Cases are `EsAutoUnlockType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsAutoUnlockType(UInt)
+
+pub extend EsAutoUnlockType with Eq::{equal, not_equal}
+
+pub extend EsAutoUnlockType with Hash::{hash, hash_combine}
+
+pub extend EsAutoUnlockType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsAutoUnlockType with @debug.Debug::{to_repr}
+
+pub impl Show for EsAutoUnlockType with output(self, logger) {
+  logger.write_string("EsAutoUnlockType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsAutoUnlockType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsAutoUnlockType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsAutoUnlockType with from_raw(raw) {
+  EsAutoUnlockType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsAutoUnlockType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsBtmItemType`. Cases are `EsBtmItemType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsBtmItemType(UInt)
+
+pub extend EsBtmItemType with Eq::{equal, not_equal}
+
+pub extend EsBtmItemType with Hash::{hash, hash_combine}
+
+pub extend EsBtmItemType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsBtmItemType with @debug.Debug::{to_repr}
+
+pub impl Show for EsBtmItemType with output(self, logger) {
+  logger.write_string("EsBtmItemType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsBtmItemType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsBtmItemType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsBtmItemType with from_raw(raw) {
+  EsBtmItemType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsBtmItemType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsDestinationType`. Cases are `EsDestinationType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsDestinationType(UInt)
+
+pub extend EsDestinationType with Eq::{equal, not_equal}
+
+pub extend EsDestinationType with Hash::{hash, hash_combine}
+
+pub extend EsDestinationType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsDestinationType with @debug.Debug::{to_repr}
+
+pub impl Show for EsDestinationType with output(self, logger) {
+  logger.write_string("EsDestinationType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsDestinationType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsDestinationType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsDestinationType with from_raw(raw) {
+  EsDestinationType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsDestinationType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsGetTaskType`. Cases are `EsGetTaskType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsGetTaskType(UInt)
+
+pub extend EsGetTaskType with Eq::{equal, not_equal}
+
+pub extend EsGetTaskType with Hash::{hash, hash_combine}
+
+pub extend EsGetTaskType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsGetTaskType with @debug.Debug::{to_repr}
+
+pub impl Show for EsGetTaskType with output(self, logger) {
+  logger.write_string("EsGetTaskType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsGetTaskType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsGetTaskType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsGetTaskType with from_raw(raw) {
+  EsGetTaskType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsGetTaskType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsOpensshLoginResultType`. Cases are `EsOpensshLoginResultType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsOpensshLoginResultType(UInt)
+
+pub extend EsOpensshLoginResultType with Eq::{equal, not_equal}
+
+pub extend EsOpensshLoginResultType with Hash::{hash, hash_combine}
+
+pub extend EsOpensshLoginResultType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsOpensshLoginResultType with @debug.Debug::{to_repr}
+
+pub impl Show for EsOpensshLoginResultType with output(self, logger) {
+  logger.write_string("EsOpensshLoginResultType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsOpensshLoginResultType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsOpensshLoginResultType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsOpensshLoginResultType with from_raw(raw) {
+  EsOpensshLoginResultType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsOpensshLoginResultType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsMountDisposition`. Cases are `EsMountDisposition::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsMountDisposition(UInt)
+
+pub extend EsMountDisposition with Eq::{equal, not_equal}
+
+pub extend EsMountDisposition with Hash::{hash, hash_combine}
+
+pub extend EsMountDisposition with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsMountDisposition with @debug.Debug::{to_repr}
+
+pub impl Show for EsMountDisposition with output(self, logger) {
+  logger.write_string("EsMountDisposition(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsMountDisposition with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsMountDisposition with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsMountDisposition with from_raw(raw) {
+  EsMountDisposition(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsMountDisposition with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsProcSuspendResumeType`. Cases are `EsProcSuspendResumeType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsProcSuspendResumeType(UInt)
+
+pub extend EsProcSuspendResumeType with Eq::{equal, not_equal}
+
+pub extend EsProcSuspendResumeType with Hash::{hash, hash_combine}
+
+pub extend EsProcSuspendResumeType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsProcSuspendResumeType with @debug.Debug::{to_repr}
+
+pub impl Show for EsProcSuspendResumeType with output(self, logger) {
+  logger.write_string("EsProcSuspendResumeType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsProcSuspendResumeType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsProcSuspendResumeType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsProcSuspendResumeType with from_raw(raw) {
+  EsProcSuspendResumeType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsProcSuspendResumeType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsProfileSource`. Cases are `EsProfileSource::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsProfileSource(UInt)
+
+pub extend EsProfileSource with Eq::{equal, not_equal}
+
+pub extend EsProfileSource with Hash::{hash, hash_combine}
+
+pub extend EsProfileSource with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsProfileSource with @debug.Debug::{to_repr}
+
+pub impl Show for EsProfileSource with output(self, logger) {
+  logger.write_string("EsProfileSource(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsProfileSource with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsProfileSource with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsProfileSource with from_raw(raw) {
+  EsProfileSource(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsProfileSource with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsTouchidMode`. Cases are `EsTouchidMode::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsTouchidMode(UInt)
+
+pub extend EsTouchidMode with Eq::{equal, not_equal}
+
+pub extend EsTouchidMode with Hash::{hash, hash_combine}
+
+pub extend EsTouchidMode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsTouchidMode with @debug.Debug::{to_repr}
+
+pub impl Show for EsTouchidMode with output(self, logger) {
+  logger.write_string("EsTouchidMode(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsTouchidMode with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsTouchidMode with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsTouchidMode with from_raw(raw) {
+  EsTouchidMode(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsTouchidMode with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `EsDeadlineMissMode`. Cases are `EsDeadlineMissMode::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct EsDeadlineMissMode(UInt)
+
+pub extend EsDeadlineMissMode with Eq::{equal, not_equal}
+
+pub extend EsDeadlineMissMode with Hash::{hash, hash_combine}
+
+pub extend EsDeadlineMissMode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend EsDeadlineMissMode with @debug.Debug::{to_repr}
+
+pub impl Show for EsDeadlineMissMode with output(self, logger) {
+  logger.write_string("EsDeadlineMissMode(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend EsDeadlineMissMode with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for EsDeadlineMissMode with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for EsDeadlineMissMode with from_raw(raw) {
+  EsDeadlineMissMode(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend EsDeadlineMissMode with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+pub fn EsActionType::auth() -> EsActionType {
+  EsActionType(ES_ACTION_TYPE_AUTH)
+}
+
+/// Raw value of `EsActionType::auth()` (usable as a `match` pattern on `.0`).
 pub const ES_ACTION_TYPE_AUTH : UInt = 0U
 
 ///|
+pub fn EsActionType::notify() -> EsActionType {
+  EsActionType(ES_ACTION_TYPE_NOTIFY)
+}
+
+/// Raw value of `EsActionType::notify()` (usable as a `match` pattern on `.0`).
 pub const ES_ACTION_TYPE_NOTIFY : UInt = 1U
 
 ///|
+pub fn EsSetOrClear::set() -> EsSetOrClear {
+  EsSetOrClear(ES_SET)
+}
+
+/// Raw value of `EsSetOrClear::set()` (usable as a `match` pattern on `.0`).
 pub const ES_SET : UInt = 0U
 
 ///|
+pub fn EsSetOrClear::clear() -> EsSetOrClear {
+  EsSetOrClear(ES_CLEAR)
+}
+
+/// Raw value of `EsSetOrClear::clear()` (usable as a `match` pattern on `.0`).
 pub const ES_CLEAR : UInt = 1U
 
 ///|
+pub fn EsProcCheckType::listpids() -> EsProcCheckType {
+  EsProcCheckType(ES_PROC_CHECK_TYPE_LISTPIDS)
+}
+
+/// Raw value of `EsProcCheckType::listpids()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_CHECK_TYPE_LISTPIDS : UInt = 1U
 
 ///|
+pub fn EsProcCheckType::pidinfo() -> EsProcCheckType {
+  EsProcCheckType(ES_PROC_CHECK_TYPE_PIDINFO)
+}
+
+/// Raw value of `EsProcCheckType::pidinfo()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_CHECK_TYPE_PIDINFO : UInt = 2U
 
 ///|
+pub fn EsProcCheckType::pidfdinfo() -> EsProcCheckType {
+  EsProcCheckType(ES_PROC_CHECK_TYPE_PIDFDINFO)
+}
+
+/// Raw value of `EsProcCheckType::pidfdinfo()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_CHECK_TYPE_PIDFDINFO : UInt = 3U
 
 ///|
+pub fn EsProcCheckType::kernmsgbuf() -> EsProcCheckType {
+  EsProcCheckType(ES_PROC_CHECK_TYPE_KERNMSGBUF)
+}
+
+/// Raw value of `EsProcCheckType::kernmsgbuf()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_CHECK_TYPE_KERNMSGBUF : UInt = 4U
 
 ///|
+pub fn EsProcCheckType::setcontrol() -> EsProcCheckType {
+  EsProcCheckType(ES_PROC_CHECK_TYPE_SETCONTROL)
+}
+
+/// Raw value of `EsProcCheckType::setcontrol()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_CHECK_TYPE_SETCONTROL : UInt = 5U
 
 ///|
+pub fn EsProcCheckType::pidfileportinfo() -> EsProcCheckType {
+  EsProcCheckType(ES_PROC_CHECK_TYPE_PIDFILEPORTINFO)
+}
+
+/// Raw value of `EsProcCheckType::pidfileportinfo()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_CHECK_TYPE_PIDFILEPORTINFO : UInt = 6U
 
 ///|
+pub fn EsProcCheckType::terminate() -> EsProcCheckType {
+  EsProcCheckType(ES_PROC_CHECK_TYPE_TERMINATE)
+}
+
+/// Raw value of `EsProcCheckType::terminate()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_CHECK_TYPE_TERMINATE : UInt = 7U
 
 ///|
+pub fn EsProcCheckType::dirtycontrol() -> EsProcCheckType {
+  EsProcCheckType(ES_PROC_CHECK_TYPE_DIRTYCONTROL)
+}
+
+/// Raw value of `EsProcCheckType::dirtycontrol()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_CHECK_TYPE_DIRTYCONTROL : UInt = 8U
 
 ///|
+pub fn EsProcCheckType::pidrusage() -> EsProcCheckType {
+  EsProcCheckType(ES_PROC_CHECK_TYPE_PIDRUSAGE)
+}
+
+/// Raw value of `EsProcCheckType::pidrusage()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_CHECK_TYPE_PIDRUSAGE : UInt = 9U
 
 ///|
+pub fn EsProcCheckType::udata_info() -> EsProcCheckType {
+  EsProcCheckType(ES_PROC_CHECK_TYPE_UDATA_INFO)
+}
+
+/// Raw value of `EsProcCheckType::udata_info()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_CHECK_TYPE_UDATA_INFO : UInt = 14U
 
 ///|
+pub fn EsXpcDomainType::system() -> EsXpcDomainType {
+  EsXpcDomainType(ES_XPC_DOMAIN_TYPE_SYSTEM)
+}
+
+/// Raw value of `EsXpcDomainType::system()` (usable as a `match` pattern on `.0`).
 pub const ES_XPC_DOMAIN_TYPE_SYSTEM : UInt = 1U
 
 ///|
+pub fn EsXpcDomainType::user() -> EsXpcDomainType {
+  EsXpcDomainType(ES_XPC_DOMAIN_TYPE_USER)
+}
+
+/// Raw value of `EsXpcDomainType::user()` (usable as a `match` pattern on `.0`).
 pub const ES_XPC_DOMAIN_TYPE_USER : UInt = 2U
 
 ///|
+pub fn EsXpcDomainType::user_login() -> EsXpcDomainType {
+  EsXpcDomainType(ES_XPC_DOMAIN_TYPE_USER_LOGIN)
+}
+
+/// Raw value of `EsXpcDomainType::user_login()` (usable as a `match` pattern on `.0`).
 pub const ES_XPC_DOMAIN_TYPE_USER_LOGIN : UInt = 3U
 
 ///|
+pub fn EsXpcDomainType::session() -> EsXpcDomainType {
+  EsXpcDomainType(ES_XPC_DOMAIN_TYPE_SESSION)
+}
+
+/// Raw value of `EsXpcDomainType::session()` (usable as a `match` pattern on `.0`).
 pub const ES_XPC_DOMAIN_TYPE_SESSION : UInt = 4U
 
 ///|
+pub fn EsXpcDomainType::pid() -> EsXpcDomainType {
+  EsXpcDomainType(ES_XPC_DOMAIN_TYPE_PID)
+}
+
+/// Raw value of `EsXpcDomainType::pid()` (usable as a `match` pattern on `.0`).
 pub const ES_XPC_DOMAIN_TYPE_PID : UInt = 5U
 
 ///|
+pub fn EsXpcDomainType::manager() -> EsXpcDomainType {
+  EsXpcDomainType(ES_XPC_DOMAIN_TYPE_MANAGER)
+}
+
+/// Raw value of `EsXpcDomainType::manager()` (usable as a `match` pattern on `.0`).
 pub const ES_XPC_DOMAIN_TYPE_MANAGER : UInt = 6U
 
 ///|
+pub fn EsXpcDomainType::port() -> EsXpcDomainType {
+  EsXpcDomainType(ES_XPC_DOMAIN_TYPE_PORT)
+}
+
+/// Raw value of `EsXpcDomainType::port()` (usable as a `match` pattern on `.0`).
 pub const ES_XPC_DOMAIN_TYPE_PORT : UInt = 7U
 
 ///|
+pub fn EsXpcDomainType::gui() -> EsXpcDomainType {
+  EsXpcDomainType(ES_XPC_DOMAIN_TYPE_GUI)
+}
+
+/// Raw value of `EsXpcDomainType::gui()` (usable as a `match` pattern on `.0`).
 pub const ES_XPC_DOMAIN_TYPE_GUI : UInt = 8U
 
 ///|
+pub fn EsBootstrapTargetType::process() -> EsBootstrapTargetType {
+  EsBootstrapTargetType(ES_BOOTSTRAP_TARGET_TYPE_PROCESS)
+}
+
+/// Raw value of `EsBootstrapTargetType::process()` (usable as a `match` pattern on `.0`).
 pub const ES_BOOTSTRAP_TARGET_TYPE_PROCESS : UInt = 0U
 
 ///|
+pub fn EsBootstrapTargetType::job() -> EsBootstrapTargetType {
+  EsBootstrapTargetType(ES_BOOTSTRAP_TARGET_TYPE_JOB)
+}
+
+/// Raw value of `EsBootstrapTargetType::job()` (usable as a `match` pattern on `.0`).
 pub const ES_BOOTSTRAP_TARGET_TYPE_JOB : UInt = 1U
 
 ///|
+pub fn EsAuthenticationType::od() -> EsAuthenticationType {
+  EsAuthenticationType(ES_AUTHENTICATION_TYPE_OD)
+}
+
+/// Raw value of `EsAuthenticationType::od()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHENTICATION_TYPE_OD : UInt = 0U
 
 ///|
+pub fn EsAuthenticationType::touchid() -> EsAuthenticationType {
+  EsAuthenticationType(ES_AUTHENTICATION_TYPE_TOUCHID)
+}
+
+/// Raw value of `EsAuthenticationType::touchid()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHENTICATION_TYPE_TOUCHID : UInt = 1U
 
 ///|
+pub fn EsAuthenticationType::token() -> EsAuthenticationType {
+  EsAuthenticationType(ES_AUTHENTICATION_TYPE_TOKEN)
+}
+
+/// Raw value of `EsAuthenticationType::token()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHENTICATION_TYPE_TOKEN : UInt = 2U
 
 ///|
+pub fn EsAuthenticationType::auto_unlock() -> EsAuthenticationType {
+  EsAuthenticationType(ES_AUTHENTICATION_TYPE_AUTO_UNLOCK)
+}
+
+/// Raw value of `EsAuthenticationType::auto_unlock()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHENTICATION_TYPE_AUTO_UNLOCK : UInt = 3U
 
 ///|
+pub fn EsAuthenticationType::last() -> EsAuthenticationType {
+  EsAuthenticationType(ES_AUTHENTICATION_TYPE_LAST)
+}
+
+/// Raw value of `EsAuthenticationType::last()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHENTICATION_TYPE_LAST : UInt = 4U
 
 ///|
+pub fn EsSudoPluginType::unknown() -> EsSudoPluginType {
+  EsSudoPluginType(ES_SUDO_PLUGIN_TYPE_UNKNOWN)
+}
+
+/// Raw value of `EsSudoPluginType::unknown()` (usable as a `match` pattern on `.0`).
 pub const ES_SUDO_PLUGIN_TYPE_UNKNOWN : UInt = 0U
 
 ///|
+pub fn EsSudoPluginType::front_end() -> EsSudoPluginType {
+  EsSudoPluginType(ES_SUDO_PLUGIN_TYPE_FRONT_END)
+}
+
+/// Raw value of `EsSudoPluginType::front_end()` (usable as a `match` pattern on `.0`).
 pub const ES_SUDO_PLUGIN_TYPE_FRONT_END : UInt = 1U
 
 ///|
+pub fn EsSudoPluginType::policy() -> EsSudoPluginType {
+  EsSudoPluginType(ES_SUDO_PLUGIN_TYPE_POLICY)
+}
+
+/// Raw value of `EsSudoPluginType::policy()` (usable as a `match` pattern on `.0`).
 pub const ES_SUDO_PLUGIN_TYPE_POLICY : UInt = 2U
 
 ///|
+pub fn EsSudoPluginType::io() -> EsSudoPluginType {
+  EsSudoPluginType(ES_SUDO_PLUGIN_TYPE_IO)
+}
+
+/// Raw value of `EsSudoPluginType::io()` (usable as a `match` pattern on `.0`).
 pub const ES_SUDO_PLUGIN_TYPE_IO : UInt = 3U
 
 ///|
+pub fn EsSudoPluginType::audit() -> EsSudoPluginType {
+  EsSudoPluginType(ES_SUDO_PLUGIN_TYPE_AUDIT)
+}
+
+/// Raw value of `EsSudoPluginType::audit()` (usable as a `match` pattern on `.0`).
 pub const ES_SUDO_PLUGIN_TYPE_AUDIT : UInt = 4U
 
 ///|
+pub fn EsSudoPluginType::approval() -> EsSudoPluginType {
+  EsSudoPluginType(ES_SUDO_PLUGIN_TYPE_APPROVAL)
+}
+
+/// Raw value of `EsSudoPluginType::approval()` (usable as a `match` pattern on `.0`).
 pub const ES_SUDO_PLUGIN_TYPE_APPROVAL : UInt = 5U
 
 ///|
+pub fn EsEventType::auth_exec() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_EXEC)
+}
+
+/// Raw value of `EsEventType::auth_exec()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_EXEC : UInt = 0U
 
 ///|
+pub fn EsEventType::auth_open() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_OPEN)
+}
+
+/// Raw value of `EsEventType::auth_open()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_OPEN : UInt = 1U
 
 ///|
+pub fn EsEventType::auth_kextload() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_KEXTLOAD)
+}
+
+/// Raw value of `EsEventType::auth_kextload()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_KEXTLOAD : UInt = 2U
 
 ///|
+pub fn EsEventType::auth_mmap() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_MMAP)
+}
+
+/// Raw value of `EsEventType::auth_mmap()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_MMAP : UInt = 3U
 
 ///|
+pub fn EsEventType::auth_mprotect() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_MPROTECT)
+}
+
+/// Raw value of `EsEventType::auth_mprotect()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_MPROTECT : UInt = 4U
 
 ///|
+pub fn EsEventType::auth_mount() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_MOUNT)
+}
+
+/// Raw value of `EsEventType::auth_mount()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_MOUNT : UInt = 5U
 
 ///|
+pub fn EsEventType::auth_rename() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_RENAME)
+}
+
+/// Raw value of `EsEventType::auth_rename()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_RENAME : UInt = 6U
 
 ///|
+pub fn EsEventType::auth_signal() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_SIGNAL)
+}
+
+/// Raw value of `EsEventType::auth_signal()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_SIGNAL : UInt = 7U
 
 ///|
+pub fn EsEventType::auth_unlink() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_UNLINK)
+}
+
+/// Raw value of `EsEventType::auth_unlink()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_UNLINK : UInt = 8U
 
 ///|
+pub fn EsEventType::notify_exec() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_EXEC)
+}
+
+/// Raw value of `EsEventType::notify_exec()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_EXEC : UInt = 9U
 
 ///|
+pub fn EsEventType::notify_open() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OPEN)
+}
+
+/// Raw value of `EsEventType::notify_open()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OPEN : UInt = 10U
 
 ///|
+pub fn EsEventType::notify_fork() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_FORK)
+}
+
+/// Raw value of `EsEventType::notify_fork()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_FORK : UInt = 11U
 
 ///|
+pub fn EsEventType::notify_close() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_CLOSE)
+}
+
+/// Raw value of `EsEventType::notify_close()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_CLOSE : UInt = 12U
 
 ///|
+pub fn EsEventType::notify_create() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_CREATE)
+}
+
+/// Raw value of `EsEventType::notify_create()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_CREATE : UInt = 13U
 
 ///|
+pub fn EsEventType::notify_exchangedata() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_EXCHANGEDATA)
+}
+
+/// Raw value of `EsEventType::notify_exchangedata()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_EXCHANGEDATA : UInt = 14U
 
 ///|
+pub fn EsEventType::notify_exit() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_EXIT)
+}
+
+/// Raw value of `EsEventType::notify_exit()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_EXIT : UInt = 15U
 
 ///|
+pub fn EsEventType::notify_get_task() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_GET_TASK)
+}
+
+/// Raw value of `EsEventType::notify_get_task()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_GET_TASK : UInt = 16U
 
 ///|
+pub fn EsEventType::notify_kextload() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_KEXTLOAD)
+}
+
+/// Raw value of `EsEventType::notify_kextload()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_KEXTLOAD : UInt = 17U
 
 ///|
+pub fn EsEventType::notify_kextunload() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_KEXTUNLOAD)
+}
+
+/// Raw value of `EsEventType::notify_kextunload()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_KEXTUNLOAD : UInt = 18U
 
 ///|
+pub fn EsEventType::notify_link() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_LINK)
+}
+
+/// Raw value of `EsEventType::notify_link()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_LINK : UInt = 19U
 
 ///|
+pub fn EsEventType::notify_mmap() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_MMAP)
+}
+
+/// Raw value of `EsEventType::notify_mmap()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_MMAP : UInt = 20U
 
 ///|
+pub fn EsEventType::notify_mprotect() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_MPROTECT)
+}
+
+/// Raw value of `EsEventType::notify_mprotect()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_MPROTECT : UInt = 21U
 
 ///|
+pub fn EsEventType::notify_mount() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_MOUNT)
+}
+
+/// Raw value of `EsEventType::notify_mount()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_MOUNT : UInt = 22U
 
 ///|
+pub fn EsEventType::notify_unmount() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_UNMOUNT)
+}
+
+/// Raw value of `EsEventType::notify_unmount()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_UNMOUNT : UInt = 23U
 
 ///|
+pub fn EsEventType::notify_iokit_open() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_IOKIT_OPEN)
+}
+
+/// Raw value of `EsEventType::notify_iokit_open()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_IOKIT_OPEN : UInt = 24U
 
 ///|
+pub fn EsEventType::notify_rename() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_RENAME)
+}
+
+/// Raw value of `EsEventType::notify_rename()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_RENAME : UInt = 25U
 
 ///|
+pub fn EsEventType::notify_setattrlist() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETATTRLIST)
+}
+
+/// Raw value of `EsEventType::notify_setattrlist()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETATTRLIST : UInt = 26U
 
 ///|
+pub fn EsEventType::notify_setextattr() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETEXTATTR)
+}
+
+/// Raw value of `EsEventType::notify_setextattr()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETEXTATTR : UInt = 27U
 
 ///|
+pub fn EsEventType::notify_setflags() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETFLAGS)
+}
+
+/// Raw value of `EsEventType::notify_setflags()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETFLAGS : UInt = 28U
 
 ///|
+pub fn EsEventType::notify_setmode() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETMODE)
+}
+
+/// Raw value of `EsEventType::notify_setmode()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETMODE : UInt = 29U
 
 ///|
+pub fn EsEventType::notify_setowner() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETOWNER)
+}
+
+/// Raw value of `EsEventType::notify_setowner()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETOWNER : UInt = 30U
 
 ///|
+pub fn EsEventType::notify_signal() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SIGNAL)
+}
+
+/// Raw value of `EsEventType::notify_signal()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SIGNAL : UInt = 31U
 
 ///|
+pub fn EsEventType::notify_unlink() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_UNLINK)
+}
+
+/// Raw value of `EsEventType::notify_unlink()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_UNLINK : UInt = 32U
 
 ///|
+pub fn EsEventType::notify_write() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_WRITE)
+}
+
+/// Raw value of `EsEventType::notify_write()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_WRITE : UInt = 33U
 
 ///|
+pub fn EsEventType::auth_file_provider_materialize() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_FILE_PROVIDER_MATERIALIZE)
+}
+
+/// Raw value of `EsEventType::auth_file_provider_materialize()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_FILE_PROVIDER_MATERIALIZE : UInt = 34U
 
 ///|
+pub fn EsEventType::notify_file_provider_materialize() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_FILE_PROVIDER_MATERIALIZE)
+}
+
+/// Raw value of `EsEventType::notify_file_provider_materialize()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_FILE_PROVIDER_MATERIALIZE : UInt = 35U
 
 ///|
+pub fn EsEventType::auth_file_provider_update() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_FILE_PROVIDER_UPDATE)
+}
+
+/// Raw value of `EsEventType::auth_file_provider_update()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_FILE_PROVIDER_UPDATE : UInt = 36U
 
 ///|
+pub fn EsEventType::notify_file_provider_update() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_FILE_PROVIDER_UPDATE)
+}
+
+/// Raw value of `EsEventType::notify_file_provider_update()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_FILE_PROVIDER_UPDATE : UInt = 37U
 
 ///|
+pub fn EsEventType::auth_readlink() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_READLINK)
+}
+
+/// Raw value of `EsEventType::auth_readlink()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_READLINK : UInt = 38U
 
 ///|
+pub fn EsEventType::notify_readlink() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_READLINK)
+}
+
+/// Raw value of `EsEventType::notify_readlink()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_READLINK : UInt = 39U
 
 ///|
+pub fn EsEventType::auth_truncate() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_TRUNCATE)
+}
+
+/// Raw value of `EsEventType::auth_truncate()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_TRUNCATE : UInt = 40U
 
 ///|
+pub fn EsEventType::notify_truncate() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_TRUNCATE)
+}
+
+/// Raw value of `EsEventType::notify_truncate()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_TRUNCATE : UInt = 41U
 
 ///|
+pub fn EsEventType::auth_link() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_LINK)
+}
+
+/// Raw value of `EsEventType::auth_link()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_LINK : UInt = 42U
 
 ///|
+pub fn EsEventType::notify_lookup() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_LOOKUP)
+}
+
+/// Raw value of `EsEventType::notify_lookup()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_LOOKUP : UInt = 43U
 
 ///|
+pub fn EsEventType::auth_create() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_CREATE)
+}
+
+/// Raw value of `EsEventType::auth_create()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_CREATE : UInt = 44U
 
 ///|
+pub fn EsEventType::auth_setattrlist() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_SETATTRLIST)
+}
+
+/// Raw value of `EsEventType::auth_setattrlist()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_SETATTRLIST : UInt = 45U
 
 ///|
+pub fn EsEventType::auth_setextattr() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_SETEXTATTR)
+}
+
+/// Raw value of `EsEventType::auth_setextattr()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_SETEXTATTR : UInt = 46U
 
 ///|
+pub fn EsEventType::auth_setflags() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_SETFLAGS)
+}
+
+/// Raw value of `EsEventType::auth_setflags()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_SETFLAGS : UInt = 47U
 
 ///|
+pub fn EsEventType::auth_setmode() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_SETMODE)
+}
+
+/// Raw value of `EsEventType::auth_setmode()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_SETMODE : UInt = 48U
 
 ///|
+pub fn EsEventType::auth_setowner() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_SETOWNER)
+}
+
+/// Raw value of `EsEventType::auth_setowner()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_SETOWNER : UInt = 49U
 
 ///|
+pub fn EsEventType::auth_chdir() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_CHDIR)
+}
+
+/// Raw value of `EsEventType::auth_chdir()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_CHDIR : UInt = 50U
 
 ///|
+pub fn EsEventType::notify_chdir() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_CHDIR)
+}
+
+/// Raw value of `EsEventType::notify_chdir()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_CHDIR : UInt = 51U
 
 ///|
+pub fn EsEventType::auth_getattrlist() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_GETATTRLIST)
+}
+
+/// Raw value of `EsEventType::auth_getattrlist()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_GETATTRLIST : UInt = 52U
 
 ///|
+pub fn EsEventType::notify_getattrlist() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_GETATTRLIST)
+}
+
+/// Raw value of `EsEventType::notify_getattrlist()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_GETATTRLIST : UInt = 53U
 
 ///|
+pub fn EsEventType::notify_stat() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_STAT)
+}
+
+/// Raw value of `EsEventType::notify_stat()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_STAT : UInt = 54U
 
 ///|
+pub fn EsEventType::notify_access() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_ACCESS)
+}
+
+/// Raw value of `EsEventType::notify_access()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_ACCESS : UInt = 55U
 
 ///|
+pub fn EsEventType::auth_chroot() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_CHROOT)
+}
+
+/// Raw value of `EsEventType::auth_chroot()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_CHROOT : UInt = 56U
 
 ///|
+pub fn EsEventType::notify_chroot() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_CHROOT)
+}
+
+/// Raw value of `EsEventType::notify_chroot()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_CHROOT : UInt = 57U
 
 ///|
+pub fn EsEventType::auth_utimes() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_UTIMES)
+}
+
+/// Raw value of `EsEventType::auth_utimes()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_UTIMES : UInt = 58U
 
 ///|
+pub fn EsEventType::notify_utimes() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_UTIMES)
+}
+
+/// Raw value of `EsEventType::notify_utimes()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_UTIMES : UInt = 59U
 
 ///|
+pub fn EsEventType::auth_clone() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_CLONE)
+}
+
+/// Raw value of `EsEventType::auth_clone()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_CLONE : UInt = 60U
 
 ///|
+pub fn EsEventType::notify_clone() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_CLONE)
+}
+
+/// Raw value of `EsEventType::notify_clone()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_CLONE : UInt = 61U
 
 ///|
+pub fn EsEventType::notify_fcntl() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_FCNTL)
+}
+
+/// Raw value of `EsEventType::notify_fcntl()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_FCNTL : UInt = 62U
 
 ///|
+pub fn EsEventType::auth_getextattr() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_GETEXTATTR)
+}
+
+/// Raw value of `EsEventType::auth_getextattr()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_GETEXTATTR : UInt = 63U
 
 ///|
+pub fn EsEventType::notify_getextattr() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_GETEXTATTR)
+}
+
+/// Raw value of `EsEventType::notify_getextattr()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_GETEXTATTR : UInt = 64U
 
 ///|
+pub fn EsEventType::auth_listextattr() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_LISTEXTATTR)
+}
+
+/// Raw value of `EsEventType::auth_listextattr()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_LISTEXTATTR : UInt = 65U
 
 ///|
+pub fn EsEventType::notify_listextattr() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_LISTEXTATTR)
+}
+
+/// Raw value of `EsEventType::notify_listextattr()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_LISTEXTATTR : UInt = 66U
 
 ///|
+pub fn EsEventType::auth_readdir() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_READDIR)
+}
+
+/// Raw value of `EsEventType::auth_readdir()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_READDIR : UInt = 67U
 
 ///|
+pub fn EsEventType::notify_readdir() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_READDIR)
+}
+
+/// Raw value of `EsEventType::notify_readdir()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_READDIR : UInt = 68U
 
 ///|
+pub fn EsEventType::auth_deleteextattr() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_DELETEEXTATTR)
+}
+
+/// Raw value of `EsEventType::auth_deleteextattr()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_DELETEEXTATTR : UInt = 69U
 
 ///|
+pub fn EsEventType::notify_deleteextattr() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_DELETEEXTATTR)
+}
+
+/// Raw value of `EsEventType::notify_deleteextattr()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_DELETEEXTATTR : UInt = 70U
 
 ///|
+pub fn EsEventType::auth_fsgetpath() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_FSGETPATH)
+}
+
+/// Raw value of `EsEventType::auth_fsgetpath()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_FSGETPATH : UInt = 71U
 
 ///|
+pub fn EsEventType::notify_fsgetpath() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_FSGETPATH)
+}
+
+/// Raw value of `EsEventType::notify_fsgetpath()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_FSGETPATH : UInt = 72U
 
 ///|
+pub fn EsEventType::notify_dup() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_DUP)
+}
+
+/// Raw value of `EsEventType::notify_dup()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_DUP : UInt = 73U
 
 ///|
+pub fn EsEventType::auth_settime() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_SETTIME)
+}
+
+/// Raw value of `EsEventType::auth_settime()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_SETTIME : UInt = 74U
 
 ///|
+pub fn EsEventType::notify_settime() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETTIME)
+}
+
+/// Raw value of `EsEventType::notify_settime()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETTIME : UInt = 75U
 
 ///|
+pub fn EsEventType::notify_uipc_bind() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_UIPC_BIND)
+}
+
+/// Raw value of `EsEventType::notify_uipc_bind()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_UIPC_BIND : UInt = 76U
 
 ///|
+pub fn EsEventType::auth_uipc_bind() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_UIPC_BIND)
+}
+
+/// Raw value of `EsEventType::auth_uipc_bind()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_UIPC_BIND : UInt = 77U
 
 ///|
+pub fn EsEventType::notify_uipc_connect() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_UIPC_CONNECT)
+}
+
+/// Raw value of `EsEventType::notify_uipc_connect()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_UIPC_CONNECT : UInt = 78U
 
 ///|
+pub fn EsEventType::auth_uipc_connect() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_UIPC_CONNECT)
+}
+
+/// Raw value of `EsEventType::auth_uipc_connect()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_UIPC_CONNECT : UInt = 79U
 
 ///|
+pub fn EsEventType::auth_exchangedata() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_EXCHANGEDATA)
+}
+
+/// Raw value of `EsEventType::auth_exchangedata()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_EXCHANGEDATA : UInt = 80U
 
 ///|
+pub fn EsEventType::auth_setacl() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_SETACL)
+}
+
+/// Raw value of `EsEventType::auth_setacl()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_SETACL : UInt = 81U
 
 ///|
+pub fn EsEventType::notify_setacl() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETACL)
+}
+
+/// Raw value of `EsEventType::notify_setacl()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETACL : UInt = 82U
 
 ///|
+pub fn EsEventType::notify_pty_grant() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_PTY_GRANT)
+}
+
+/// Raw value of `EsEventType::notify_pty_grant()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_PTY_GRANT : UInt = 83U
 
 ///|
+pub fn EsEventType::notify_pty_close() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_PTY_CLOSE)
+}
+
+/// Raw value of `EsEventType::notify_pty_close()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_PTY_CLOSE : UInt = 84U
 
 ///|
+pub fn EsEventType::auth_proc_check() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_PROC_CHECK)
+}
+
+/// Raw value of `EsEventType::auth_proc_check()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_PROC_CHECK : UInt = 85U
 
 ///|
+pub fn EsEventType::notify_proc_check() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_PROC_CHECK)
+}
+
+/// Raw value of `EsEventType::notify_proc_check()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_PROC_CHECK : UInt = 86U
 
 ///|
+pub fn EsEventType::auth_get_task() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_GET_TASK)
+}
+
+/// Raw value of `EsEventType::auth_get_task()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_GET_TASK : UInt = 87U
 
 ///|
+pub fn EsEventType::auth_searchfs() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_SEARCHFS)
+}
+
+/// Raw value of `EsEventType::auth_searchfs()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_SEARCHFS : UInt = 88U
 
 ///|
+pub fn EsEventType::notify_searchfs() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SEARCHFS)
+}
+
+/// Raw value of `EsEventType::notify_searchfs()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SEARCHFS : UInt = 89U
 
 ///|
+pub fn EsEventType::auth_fcntl() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_FCNTL)
+}
+
+/// Raw value of `EsEventType::auth_fcntl()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_FCNTL : UInt = 90U
 
 ///|
+pub fn EsEventType::auth_iokit_open() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_IOKIT_OPEN)
+}
+
+/// Raw value of `EsEventType::auth_iokit_open()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_IOKIT_OPEN : UInt = 91U
 
 ///|
+pub fn EsEventType::auth_proc_suspend_resume() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_PROC_SUSPEND_RESUME)
+}
+
+/// Raw value of `EsEventType::auth_proc_suspend_resume()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_PROC_SUSPEND_RESUME : UInt = 92U
 
 ///|
+pub fn EsEventType::notify_proc_suspend_resume() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_PROC_SUSPEND_RESUME)
+}
+
+/// Raw value of `EsEventType::notify_proc_suspend_resume()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_PROC_SUSPEND_RESUME : UInt = 93U
 
 ///|
+pub fn EsEventType::notify_cs_invalidated() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_CS_INVALIDATED)
+}
+
+/// Raw value of `EsEventType::notify_cs_invalidated()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_CS_INVALIDATED : UInt = 94U
 
 ///|
+pub fn EsEventType::notify_get_task_name() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_GET_TASK_NAME)
+}
+
+/// Raw value of `EsEventType::notify_get_task_name()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_GET_TASK_NAME : UInt = 95U
 
 ///|
+pub fn EsEventType::notify_trace() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_TRACE)
+}
+
+/// Raw value of `EsEventType::notify_trace()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_TRACE : UInt = 96U
 
 ///|
+pub fn EsEventType::notify_remote_thread_create() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE)
+}
+
+/// Raw value of `EsEventType::notify_remote_thread_create()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE : UInt = 97U
 
 ///|
+pub fn EsEventType::auth_remount() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_REMOUNT)
+}
+
+/// Raw value of `EsEventType::auth_remount()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_REMOUNT : UInt = 98U
 
 ///|
+pub fn EsEventType::notify_remount() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_REMOUNT)
+}
+
+/// Raw value of `EsEventType::notify_remount()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_REMOUNT : UInt = 99U
 
 ///|
+pub fn EsEventType::auth_get_task_read() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_GET_TASK_READ)
+}
+
+/// Raw value of `EsEventType::auth_get_task_read()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_GET_TASK_READ : UInt = 100U
 
 ///|
+pub fn EsEventType::notify_get_task_read() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_GET_TASK_READ)
+}
+
+/// Raw value of `EsEventType::notify_get_task_read()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_GET_TASK_READ : UInt = 101U
 
 ///|
+pub fn EsEventType::notify_get_task_inspect() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_GET_TASK_INSPECT)
+}
+
+/// Raw value of `EsEventType::notify_get_task_inspect()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_GET_TASK_INSPECT : UInt = 102U
 
 ///|
+pub fn EsEventType::notify_setuid() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETUID)
+}
+
+/// Raw value of `EsEventType::notify_setuid()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETUID : UInt = 103U
 
 ///|
+pub fn EsEventType::notify_setgid() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETGID)
+}
+
+/// Raw value of `EsEventType::notify_setgid()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETGID : UInt = 104U
 
 ///|
+pub fn EsEventType::notify_seteuid() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETEUID)
+}
+
+/// Raw value of `EsEventType::notify_seteuid()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETEUID : UInt = 105U
 
 ///|
+pub fn EsEventType::notify_setegid() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETEGID)
+}
+
+/// Raw value of `EsEventType::notify_setegid()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETEGID : UInt = 106U
 
 ///|
+pub fn EsEventType::notify_setreuid() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETREUID)
+}
+
+/// Raw value of `EsEventType::notify_setreuid()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETREUID : UInt = 107U
 
 ///|
+pub fn EsEventType::notify_setregid() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SETREGID)
+}
+
+/// Raw value of `EsEventType::notify_setregid()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SETREGID : UInt = 108U
 
 ///|
+pub fn EsEventType::auth_copyfile() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_COPYFILE)
+}
+
+/// Raw value of `EsEventType::auth_copyfile()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_COPYFILE : UInt = 109U
 
 ///|
+pub fn EsEventType::notify_copyfile() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_COPYFILE)
+}
+
+/// Raw value of `EsEventType::notify_copyfile()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_COPYFILE : UInt = 110U
 
 ///|
+pub fn EsEventType::notify_authentication() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_AUTHENTICATION)
+}
+
+/// Raw value of `EsEventType::notify_authentication()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_AUTHENTICATION : UInt = 111U
 
 ///|
+pub fn EsEventType::notify_xp_malware_detected() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_XP_MALWARE_DETECTED)
+}
+
+/// Raw value of `EsEventType::notify_xp_malware_detected()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_XP_MALWARE_DETECTED : UInt = 112U
 
 ///|
+pub fn EsEventType::notify_xp_malware_remediated() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_XP_MALWARE_REMEDIATED)
+}
+
+/// Raw value of `EsEventType::notify_xp_malware_remediated()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_XP_MALWARE_REMEDIATED : UInt = 113U
 
 ///|
+pub fn EsEventType::notify_lw_session_login() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_LW_SESSION_LOGIN)
+}
+
+/// Raw value of `EsEventType::notify_lw_session_login()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_LW_SESSION_LOGIN : UInt = 114U
 
 ///|
+pub fn EsEventType::notify_lw_session_logout() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_LW_SESSION_LOGOUT)
+}
+
+/// Raw value of `EsEventType::notify_lw_session_logout()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_LW_SESSION_LOGOUT : UInt = 115U
 
 ///|
+pub fn EsEventType::notify_lw_session_lock() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_LW_SESSION_LOCK)
+}
+
+/// Raw value of `EsEventType::notify_lw_session_lock()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_LW_SESSION_LOCK : UInt = 116U
 
 ///|
+pub fn EsEventType::notify_lw_session_unlock() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_LW_SESSION_UNLOCK)
+}
+
+/// Raw value of `EsEventType::notify_lw_session_unlock()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_LW_SESSION_UNLOCK : UInt = 117U
 
 ///|
+pub fn EsEventType::notify_screensharing_attach() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SCREENSHARING_ATTACH)
+}
+
+/// Raw value of `EsEventType::notify_screensharing_attach()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SCREENSHARING_ATTACH : UInt = 118U
 
 ///|
+pub fn EsEventType::notify_screensharing_detach() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SCREENSHARING_DETACH)
+}
+
+/// Raw value of `EsEventType::notify_screensharing_detach()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SCREENSHARING_DETACH : UInt = 119U
 
 ///|
+pub fn EsEventType::notify_openssh_login() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OPENSSH_LOGIN)
+}
+
+/// Raw value of `EsEventType::notify_openssh_login()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OPENSSH_LOGIN : UInt = 120U
 
 ///|
+pub fn EsEventType::notify_openssh_logout() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OPENSSH_LOGOUT)
+}
+
+/// Raw value of `EsEventType::notify_openssh_logout()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OPENSSH_LOGOUT : UInt = 121U
 
 ///|
+pub fn EsEventType::notify_login_login() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_LOGIN_LOGIN)
+}
+
+/// Raw value of `EsEventType::notify_login_login()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_LOGIN_LOGIN : UInt = 122U
 
 ///|
+pub fn EsEventType::notify_login_logout() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_LOGIN_LOGOUT)
+}
+
+/// Raw value of `EsEventType::notify_login_logout()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_LOGIN_LOGOUT : UInt = 123U
 
 ///|
+pub fn EsEventType::notify_btm_launch_item_add() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_ADD)
+}
+
+/// Raw value of `EsEventType::notify_btm_launch_item_add()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_ADD : UInt = 124U
 
 ///|
+pub fn EsEventType::notify_btm_launch_item_remove() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_REMOVE)
+}
+
+/// Raw value of `EsEventType::notify_btm_launch_item_remove()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_REMOVE : UInt = 125U
 
 ///|
+pub fn EsEventType::notify_profile_add() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_PROFILE_ADD)
+}
+
+/// Raw value of `EsEventType::notify_profile_add()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_PROFILE_ADD : UInt = 126U
 
 ///|
+pub fn EsEventType::notify_profile_remove() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_PROFILE_REMOVE)
+}
+
+/// Raw value of `EsEventType::notify_profile_remove()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_PROFILE_REMOVE : UInt = 127U
 
 ///|
+pub fn EsEventType::notify_su() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SU)
+}
+
+/// Raw value of `EsEventType::notify_su()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SU : UInt = 128U
 
 ///|
+pub fn EsEventType::notify_authorization_petition() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_AUTHORIZATION_PETITION)
+}
+
+/// Raw value of `EsEventType::notify_authorization_petition()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_AUTHORIZATION_PETITION : UInt = 129U
 
 ///|
+pub fn EsEventType::notify_authorization_judgement() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_AUTHORIZATION_JUDGEMENT)
+}
+
+/// Raw value of `EsEventType::notify_authorization_judgement()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_AUTHORIZATION_JUDGEMENT : UInt = 130U
 
 ///|
+pub fn EsEventType::notify_sudo() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_SUDO)
+}
+
+/// Raw value of `EsEventType::notify_sudo()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_SUDO : UInt = 131U
 
 ///|
+pub fn EsEventType::notify_od_group_add() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_GROUP_ADD)
+}
+
+/// Raw value of `EsEventType::notify_od_group_add()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_GROUP_ADD : UInt = 132U
 
 ///|
+pub fn EsEventType::notify_od_group_remove() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_GROUP_REMOVE)
+}
+
+/// Raw value of `EsEventType::notify_od_group_remove()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_GROUP_REMOVE : UInt = 133U
 
 ///|
+pub fn EsEventType::notify_od_group_set() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_GROUP_SET)
+}
+
+/// Raw value of `EsEventType::notify_od_group_set()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_GROUP_SET : UInt = 134U
 
 ///|
+pub fn EsEventType::notify_od_modify_password() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_MODIFY_PASSWORD)
+}
+
+/// Raw value of `EsEventType::notify_od_modify_password()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_MODIFY_PASSWORD : UInt = 135U
 
 ///|
+pub fn EsEventType::notify_od_disable_user() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_DISABLE_USER)
+}
+
+/// Raw value of `EsEventType::notify_od_disable_user()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_DISABLE_USER : UInt = 136U
 
 ///|
+pub fn EsEventType::notify_od_enable_user() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_ENABLE_USER)
+}
+
+/// Raw value of `EsEventType::notify_od_enable_user()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_ENABLE_USER : UInt = 137U
 
 ///|
+pub fn EsEventType::notify_od_attribute_value_add() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_ATTRIBUTE_VALUE_ADD)
+}
+
+/// Raw value of `EsEventType::notify_od_attribute_value_add()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_ATTRIBUTE_VALUE_ADD : UInt = 138U
 
 ///|
+pub fn EsEventType::notify_od_attribute_value_remove() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_ATTRIBUTE_VALUE_REMOVE)
+}
+
+/// Raw value of `EsEventType::notify_od_attribute_value_remove()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_ATTRIBUTE_VALUE_REMOVE : UInt = 139U
 
 ///|
+pub fn EsEventType::notify_od_attribute_set() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_ATTRIBUTE_SET)
+}
+
+/// Raw value of `EsEventType::notify_od_attribute_set()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_ATTRIBUTE_SET : UInt = 140U
 
 ///|
+pub fn EsEventType::notify_od_create_user() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_CREATE_USER)
+}
+
+/// Raw value of `EsEventType::notify_od_create_user()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_CREATE_USER : UInt = 141U
 
 ///|
+pub fn EsEventType::notify_od_create_group() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_CREATE_GROUP)
+}
+
+/// Raw value of `EsEventType::notify_od_create_group()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_CREATE_GROUP : UInt = 142U
 
 ///|
+pub fn EsEventType::notify_od_delete_user() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_DELETE_USER)
+}
+
+/// Raw value of `EsEventType::notify_od_delete_user()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_DELETE_USER : UInt = 143U
 
 ///|
+pub fn EsEventType::notify_od_delete_group() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_OD_DELETE_GROUP)
+}
+
+/// Raw value of `EsEventType::notify_od_delete_group()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_OD_DELETE_GROUP : UInt = 144U
 
 ///|
+pub fn EsEventType::notify_xpc_connect() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_XPC_CONNECT)
+}
+
+/// Raw value of `EsEventType::notify_xpc_connect()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_XPC_CONNECT : UInt = 145U
 
 ///|
+pub fn EsEventType::notify_gatekeeper_user_override() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_GATEKEEPER_USER_OVERRIDE)
+}
+
+/// Raw value of `EsEventType::notify_gatekeeper_user_override()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_GATEKEEPER_USER_OVERRIDE : UInt = 146U
 
 ///|
+pub fn EsEventType::notify_tcc_modify() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_TCC_MODIFY)
+}
+
+/// Raw value of `EsEventType::notify_tcc_modify()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_TCC_MODIFY : UInt = 147U
 
 ///|
+pub fn EsEventType::reserved_0() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_0)
+}
+
+/// Raw value of `EsEventType::reserved_0()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_0 : UInt = 148U
 
 ///|
+pub fn EsEventType::reserved_1() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_1)
+}
+
+/// Raw value of `EsEventType::reserved_1()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_1 : UInt = 149U
 
 ///|
+pub fn EsEventType::reserved_2() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_2)
+}
+
+/// Raw value of `EsEventType::reserved_2()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_2 : UInt = 150U
 
 ///|
+pub fn EsEventType::reserved_3() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_3)
+}
+
+/// Raw value of `EsEventType::reserved_3()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_3 : UInt = 151U
 
 ///|
+pub fn EsEventType::reserved_4() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_4)
+}
+
+/// Raw value of `EsEventType::reserved_4()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_4 : UInt = 152U
 
 ///|
+pub fn EsEventType::reserved_5() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_5)
+}
+
+/// Raw value of `EsEventType::reserved_5()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_5 : UInt = 153U
 
 ///|
+pub fn EsEventType::reserved_6() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_6)
+}
+
+/// Raw value of `EsEventType::reserved_6()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_6 : UInt = 154U
 
 ///|
+pub fn EsEventType::reserved_7() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_7)
+}
+
+/// Raw value of `EsEventType::reserved_7()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_7 : UInt = 155U
 
 ///|
+pub fn EsEventType::reserved_8() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_8)
+}
+
+/// Raw value of `EsEventType::reserved_8()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_8 : UInt = 156U
 
 ///|
+pub fn EsEventType::auth_xpc_connect() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_XPC_CONNECT)
+}
+
+/// Raw value of `EsEventType::auth_xpc_connect()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_XPC_CONNECT : UInt = 157U
 
 ///|
+pub fn EsEventType::auth_bootstrap_check_in() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_BOOTSTRAP_CHECK_IN)
+}
+
+/// Raw value of `EsEventType::auth_bootstrap_check_in()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_BOOTSTRAP_CHECK_IN : UInt = 158U
 
 ///|
+pub fn EsEventType::notify_bootstrap_check_in() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_BOOTSTRAP_CHECK_IN)
+}
+
+/// Raw value of `EsEventType::notify_bootstrap_check_in()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_BOOTSTRAP_CHECK_IN : UInt = 159U
 
 ///|
+pub fn EsEventType::auth_bootstrap_look_up() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_AUTH_BOOTSTRAP_LOOK_UP)
+}
+
+/// Raw value of `EsEventType::auth_bootstrap_look_up()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_AUTH_BOOTSTRAP_LOOK_UP : UInt = 160U
 
 ///|
+pub fn EsEventType::notify_bootstrap_look_up() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_NOTIFY_BOOTSTRAP_LOOK_UP)
+}
+
+/// Raw value of `EsEventType::notify_bootstrap_look_up()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_NOTIFY_BOOTSTRAP_LOOK_UP : UInt = 161U
 
 ///|
+pub fn EsEventType::reserved_9() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_9)
+}
+
+/// Raw value of `EsEventType::reserved_9()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_9 : UInt = 162U
 
 ///|
+pub fn EsEventType::reserved_10() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_10)
+}
+
+/// Raw value of `EsEventType::reserved_10()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_10 : UInt = 163U
 
 ///|
+pub fn EsEventType::reserved_11() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_11)
+}
+
+/// Raw value of `EsEventType::reserved_11()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_11 : UInt = 164U
 
 ///|
+pub fn EsEventType::reserved_12() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_12)
+}
+
+/// Raw value of `EsEventType::reserved_12()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_12 : UInt = 165U
 
 ///|
+pub fn EsEventType::reserved_13() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_13)
+}
+
+/// Raw value of `EsEventType::reserved_13()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_13 : UInt = 166U
 
 ///|
+pub fn EsEventType::reserved_14() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_14)
+}
+
+/// Raw value of `EsEventType::reserved_14()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_14 : UInt = 167U
 
 ///|
+pub fn EsEventType::reserved_15() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_15)
+}
+
+/// Raw value of `EsEventType::reserved_15()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_15 : UInt = 168U
 
 ///|
+pub fn EsEventType::reserved_16() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_16)
+}
+
+/// Raw value of `EsEventType::reserved_16()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_16 : UInt = 169U
 
 ///|
+pub fn EsEventType::reserved_17() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_17)
+}
+
+/// Raw value of `EsEventType::reserved_17()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_17 : UInt = 170U
 
 ///|
+pub fn EsEventType::reserved_18() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_RESERVED_18)
+}
+
+/// Raw value of `EsEventType::reserved_18()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_RESERVED_18 : UInt = 171U
 
 ///|
+pub fn EsEventType::last() -> EsEventType {
+  EsEventType(ES_EVENT_TYPE_LAST)
+}
+
+/// Raw value of `EsEventType::last()` (usable as a `match` pattern on `.0`).
 pub const ES_EVENT_TYPE_LAST : UInt = 172U
 
 ///|
 /// The event is authorized and should be allowed to continue
+pub fn EsAuthResult::allow() -> EsAuthResult {
+  EsAuthResult(ES_AUTH_RESULT_ALLOW)
+}
+
+/// Raw value of `EsAuthResult::allow()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTH_RESULT_ALLOW : UInt = 0U
 
 ///|
 /// The event is not authorized and should be blocked
+pub fn EsAuthResult::deny() -> EsAuthResult {
+  EsAuthResult(ES_AUTH_RESULT_DENY)
+}
+
+/// Raw value of `EsAuthResult::deny()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTH_RESULT_DENY : UInt = 1U
 
 ///|
 /// The result is an auth result
+pub fn EsResultType::auth() -> EsResultType {
+  EsResultType(ES_RESULT_TYPE_AUTH)
+}
+
+/// Raw value of `EsResultType::auth()` (usable as a `match` pattern on `.0`).
 pub const ES_RESULT_TYPE_AUTH : UInt = 0U
 
 ///|
 /// The result is a flags result
+pub fn EsResultType::flags() -> EsResultType {
+  EsResultType(ES_RESULT_TYPE_FLAGS)
+}
+
+/// Raw value of `EsResultType::flags()` (usable as a `match` pattern on `.0`).
 pub const ES_RESULT_TYPE_FLAGS : UInt = 1U
 
 ///|
+pub fn EsReturn::success() -> EsReturn {
+  EsReturn(ES_RETURN_SUCCESS)
+}
+
+/// Raw value of `EsReturn::success()` (usable as a `match` pattern on `.0`).
 pub const ES_RETURN_SUCCESS : UInt = 0U
 
 ///|
+pub fn EsReturn::error() -> EsReturn {
+  EsReturn(ES_RETURN_ERROR)
+}
+
+/// Raw value of `EsReturn::error()` (usable as a `match` pattern on `.0`).
 pub const ES_RETURN_ERROR : UInt = 1U
 
 ///|
+pub fn EsRespondResult::success() -> EsRespondResult {
+  EsRespondResult(ES_RESPOND_RESULT_SUCCESS)
+}
+
+/// Raw value of `EsRespondResult::success()` (usable as a `match` pattern on `.0`).
 pub const ES_RESPOND_RESULT_SUCCESS : UInt = 0U
 
 ///|
 /// One or more invalid arguments were provided
+pub fn EsRespondResult::err_invalid_argument() -> EsRespondResult {
+  EsRespondResult(ES_RESPOND_RESULT_ERR_INVALID_ARGUMENT)
+}
+
+/// Raw value of `EsRespondResult::err_invalid_argument()` (usable as a `match` pattern on `.0`).
 pub const ES_RESPOND_RESULT_ERR_INVALID_ARGUMENT : UInt = 1U
 
 ///|
 /// Communication with the ES subsystem failed
+pub fn EsRespondResult::err_internal() -> EsRespondResult {
+  EsRespondResult(ES_RESPOND_RESULT_ERR_INTERNAL)
+}
+
+/// Raw value of `EsRespondResult::err_internal()` (usable as a `match` pattern on `.0`).
 pub const ES_RESPOND_RESULT_ERR_INTERNAL : UInt = 2U
 
 ///|
 /// The message being responded to could not be found
+pub fn EsRespondResult::not_found() -> EsRespondResult {
+  EsRespondResult(ES_RESPOND_RESULT_NOT_FOUND)
+}
+
+/// Raw value of `EsRespondResult::not_found()` (usable as a `match` pattern on `.0`).
 pub const ES_RESPOND_RESULT_NOT_FOUND : UInt = 3U
 
 ///|
 /// The provided message has been responded to more than once
+pub fn EsRespondResult::err_duplicate_response() -> EsRespondResult {
+  EsRespondResult(ES_RESPOND_RESULT_ERR_DUPLICATE_RESPONSE)
+}
+
+/// Raw value of `EsRespondResult::err_duplicate_response()` (usable as a `match` pattern on `.0`).
 pub const ES_RESPOND_RESULT_ERR_DUPLICATE_RESPONSE : UInt = 4U
 
 ///|
 /// Either an inappropriate response API was used for the event type (ensure using proper
 /// es_respond_auth_result or es_respond_flags_result function) or the event is notification only.
+pub fn EsRespondResult::err_event_type() -> EsRespondResult {
+  EsRespondResult(ES_RESPOND_RESULT_ERR_EVENT_TYPE)
+}
+
+/// Raw value of `EsRespondResult::err_event_type()` (usable as a `match` pattern on `.0`).
 pub const ES_RESPOND_RESULT_ERR_EVENT_TYPE : UInt = 5U
 
 ///|
+pub fn EsNewClientResult::success() -> EsNewClientResult {
+  EsNewClientResult(ES_NEW_CLIENT_RESULT_SUCCESS)
+}
+
+/// Raw value of `EsNewClientResult::success()` (usable as a `match` pattern on `.0`).
 pub const ES_NEW_CLIENT_RESULT_SUCCESS : UInt = 0U
 
 ///|
 /// One or more invalid arguments were provided.
+pub fn EsNewClientResult::err_invalid_argument() -> EsNewClientResult {
+  EsNewClientResult(ES_NEW_CLIENT_RESULT_ERR_INVALID_ARGUMENT)
+}
+
+/// Raw value of `EsNewClientResult::err_invalid_argument()` (usable as a `match` pattern on `.0`).
 pub const ES_NEW_CLIENT_RESULT_ERR_INVALID_ARGUMENT : UInt = 1U
 
 ///|
 /// Communication with the ES subsystem failed, or other error condition.
+pub fn EsNewClientResult::err_internal() -> EsNewClientResult {
+  EsNewClientResult(ES_NEW_CLIENT_RESULT_ERR_INTERNAL)
+}
+
+/// Raw value of `EsNewClientResult::err_internal()` (usable as a `match` pattern on `.0`).
 pub const ES_NEW_CLIENT_RESULT_ERR_INTERNAL : UInt = 2U
 
 ///|
 /// The caller is not properly entitled to connect.
+pub fn EsNewClientResult::err_not_entitled() -> EsNewClientResult {
+  EsNewClientResult(ES_NEW_CLIENT_RESULT_ERR_NOT_ENTITLED)
+}
+
+/// Raw value of `EsNewClientResult::err_not_entitled()` (usable as a `match` pattern on `.0`).
 pub const ES_NEW_CLIENT_RESULT_ERR_NOT_ENTITLED : UInt = 3U
 
 ///|
 /// The caller lacks Transparency, Consent, and Control (TCC) approval from the user.
+pub fn EsNewClientResult::err_not_permitted() -> EsNewClientResult {
+  EsNewClientResult(ES_NEW_CLIENT_RESULT_ERR_NOT_PERMITTED)
+}
+
+/// Raw value of `EsNewClientResult::err_not_permitted()` (usable as a `match` pattern on `.0`).
 pub const ES_NEW_CLIENT_RESULT_ERR_NOT_PERMITTED : UInt = 4U
 
 ///|
 /// The caller is not running as root.
+pub fn EsNewClientResult::err_not_privileged() -> EsNewClientResult {
+  EsNewClientResult(ES_NEW_CLIENT_RESULT_ERR_NOT_PRIVILEGED)
+}
+
+/// Raw value of `EsNewClientResult::err_not_privileged()` (usable as a `match` pattern on `.0`).
 pub const ES_NEW_CLIENT_RESULT_ERR_NOT_PRIVILEGED : UInt = 5U
 
 ///|
 /// The caller has reached the maximum number of allowed simultaneously connected clients.
+pub fn EsNewClientResult::err_too_many_clients() -> EsNewClientResult {
+  EsNewClientResult(ES_NEW_CLIENT_RESULT_ERR_TOO_MANY_CLIENTS)
+}
+
+/// Raw value of `EsNewClientResult::err_too_many_clients()` (usable as a `match` pattern on `.0`).
 pub const ES_NEW_CLIENT_RESULT_ERR_TOO_MANY_CLIENTS : UInt = 6U
 
 ///|
+pub fn EsClearCacheResult::success() -> EsClearCacheResult {
+  EsClearCacheResult(ES_CLEAR_CACHE_RESULT_SUCCESS)
+}
+
+/// Raw value of `EsClearCacheResult::success()` (usable as a `match` pattern on `.0`).
 pub const ES_CLEAR_CACHE_RESULT_SUCCESS : UInt = 0U
 
 ///|
 /// Communication with the ES subsystem failed
+pub fn EsClearCacheResult::err_internal() -> EsClearCacheResult {
+  EsClearCacheResult(ES_CLEAR_CACHE_RESULT_ERR_INTERNAL)
+}
+
+/// Raw value of `EsClearCacheResult::err_internal()` (usable as a `match` pattern on `.0`).
 pub const ES_CLEAR_CACHE_RESULT_ERR_INTERNAL : UInt = 1U
 
 ///|
 /// Rate of calls is too high. Slow down.
+pub fn EsClearCacheResult::err_throttle() -> EsClearCacheResult {
+  EsClearCacheResult(ES_CLEAR_CACHE_RESULT_ERR_THROTTLE)
+}
+
+/// Raw value of `EsClearCacheResult::err_throttle()` (usable as a `match` pattern on `.0`).
 pub const ES_CLEAR_CACHE_RESULT_ERR_THROTTLE : UInt = 2U
 
 ///|
 /// Value to describe a prefix for the path to the instigating program
 /// eg `/bin` would match `/bin/ls` and `/bin/sleep`
 /// This is a type of *program* muting. It could match multiple proccesses
+pub fn EsMutePathType::prefix() -> EsMutePathType {
+  EsMutePathType(ES_MUTE_PATH_TYPE_PREFIX)
+}
+
+/// Raw value of `EsMutePathType::prefix()` (usable as a `match` pattern on `.0`).
 pub const ES_MUTE_PATH_TYPE_PREFIX : UInt = 0U
 
 ///|
 /// Value to describe the exact path to the instigating program
 /// *must match exactly*
 /// eg `/bin/ls`would match `/bin/ls` but NOT match `/bin/lsa`
+pub fn EsMutePathType::literal() -> EsMutePathType {
+  EsMutePathType(ES_MUTE_PATH_TYPE_LITERAL)
+}
+
+/// Raw value of `EsMutePathType::literal()` (usable as a `match` pattern on `.0`).
 pub const ES_MUTE_PATH_TYPE_LITERAL : UInt = 1U
 
 ///|
@@ -727,362 +3103,897 @@ pub const ES_MUTE_PATH_TYPE_LITERAL : UInt = 1U
 /// es_mute_path()
 /// briefly, this type of muting matches the *argument(s)* to syscalls, rather than the instigating program
 /// prefix matching means `/private/tmp` would match `open(/private/tmp/cake)`
+pub fn EsMutePathType::target_prefix() -> EsMutePathType {
+  EsMutePathType(ES_MUTE_PATH_TYPE_TARGET_PREFIX)
+}
+
+/// Raw value of `EsMutePathType::target_prefix()` (usable as a `match` pattern on `.0`).
 pub const ES_MUTE_PATH_TYPE_TARGET_PREFIX : UInt = 2U
 
 ///|
 /// Value to describe a target path literal
 /// Behaves just like ES_MUTE_PATH_TYPE_TARGET_PREFIX except that the target path must match *exactly*
 /// eg `/private/tmp/foo` would match `open(/private/tmp/foo)` but NOT match `open(/private/tmp/foobar)`
+pub fn EsMutePathType::target_literal() -> EsMutePathType {
+  EsMutePathType(ES_MUTE_PATH_TYPE_TARGET_LITERAL)
+}
+
+/// Raw value of `EsMutePathType::target_literal()` (usable as a `match` pattern on `.0`).
 pub const ES_MUTE_PATH_TYPE_TARGET_LITERAL : UInt = 3U
 
 ///|
 /// No source address available.
+pub fn EsAddressType::none() -> EsAddressType {
+  EsAddressType(ES_ADDRESS_TYPE_NONE)
+}
+
+/// Raw value of `EsAddressType::none()` (usable as a `match` pattern on `.0`).
 pub const ES_ADDRESS_TYPE_NONE : UInt = 0U
 
 ///|
 /// Source address is IPv4.
+pub fn EsAddressType::ipv4() -> EsAddressType {
+  EsAddressType(ES_ADDRESS_TYPE_IPV4)
+}
+
+/// Raw value of `EsAddressType::ipv4()` (usable as a `match` pattern on `.0`).
 pub const ES_ADDRESS_TYPE_IPV4 : UInt = 1U
 
 ///|
 /// Source address is IPv6.
+pub fn EsAddressType::ipv6() -> EsAddressType {
+  EsAddressType(ES_ADDRESS_TYPE_IPV6)
+}
+
+/// Raw value of `EsAddressType::ipv6()` (usable as a `match` pattern on `.0`).
 pub const ES_ADDRESS_TYPE_IPV6 : UInt = 2U
 
 ///|
 /// Source address is named UNIX socket.
+pub fn EsAddressType::named_socket() -> EsAddressType {
+  EsAddressType(ES_ADDRESS_TYPE_NAMED_SOCKET)
+}
+
+/// Raw value of `EsAddressType::named_socket()` (usable as a `match` pattern on `.0`).
 pub const ES_ADDRESS_TYPE_NAMED_SOCKET : UInt = 3U
 
 ///|
+pub fn EsMuteInversionType::process() -> EsMuteInversionType {
+  EsMuteInversionType(ES_MUTE_INVERSION_TYPE_PROCESS)
+}
+
+/// Raw value of `EsMuteInversionType::process()` (usable as a `match` pattern on `.0`).
 pub const ES_MUTE_INVERSION_TYPE_PROCESS : UInt = 0U
 
 ///|
+pub fn EsMuteInversionType::path() -> EsMuteInversionType {
+  EsMuteInversionType(ES_MUTE_INVERSION_TYPE_PATH)
+}
+
+/// Raw value of `EsMuteInversionType::path()` (usable as a `match` pattern on `.0`).
 pub const ES_MUTE_INVERSION_TYPE_PATH : UInt = 1U
 
 ///|
+pub fn EsMuteInversionType::target_path() -> EsMuteInversionType {
+  EsMuteInversionType(ES_MUTE_INVERSION_TYPE_TARGET_PATH)
+}
+
+/// Raw value of `EsMuteInversionType::target_path()` (usable as a `match` pattern on `.0`).
 pub const ES_MUTE_INVERSION_TYPE_TARGET_PATH : UInt = 2U
 
 ///|
+pub fn EsMuteInversionType::last() -> EsMuteInversionType {
+  EsMuteInversionType(ES_MUTE_INVERSION_TYPE_LAST)
+}
+
+/// Raw value of `EsMuteInversionType::last()` (usable as a `match` pattern on `.0`).
 pub const ES_MUTE_INVERSION_TYPE_LAST : UInt = 3U
 
 ///|
 /// The type of muted queried was inverted
+pub fn EsMuteInvertedReturn::inverted() -> EsMuteInvertedReturn {
+  EsMuteInvertedReturn(ES_MUTE_INVERTED)
+}
+
+/// Raw value of `EsMuteInvertedReturn::inverted()` (usable as a `match` pattern on `.0`).
 pub const ES_MUTE_INVERTED : UInt = 0U
 
 ///|
 /// The type of muted queried was not inverted
+pub fn EsMuteInvertedReturn::not_inverted() -> EsMuteInvertedReturn {
+  EsMuteInvertedReturn(ES_MUTE_NOT_INVERTED)
+}
+
+/// Raw value of `EsMuteInvertedReturn::not_inverted()` (usable as a `match` pattern on `.0`).
 pub const ES_MUTE_NOT_INVERTED : UInt = 1U
 
 ///|
 /// There was an error querying mute inversion state
+pub fn EsMuteInvertedReturn::error() -> EsMuteInvertedReturn {
+  EsMuteInvertedReturn(ES_MUTE_INVERTED_ERROR)
+}
+
+/// Raw value of `EsMuteInvertedReturn::error()` (usable as a `match` pattern on `.0`).
 pub const ES_MUTE_INVERTED_ERROR : UInt = 2U
 
 ///|
 /// Right is judged on user properties
+pub fn EsAuthorizationRuleClass::user() -> EsAuthorizationRuleClass {
+  EsAuthorizationRuleClass(ES_AUTHORIZATION_RULE_CLASS_USER)
+}
+
+/// Raw value of `EsAuthorizationRuleClass::user()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHORIZATION_RULE_CLASS_USER : UInt = 0U
 
 ///|
 /// Right is judged by a tree of sub-rules
+pub fn EsAuthorizationRuleClass::rule() -> EsAuthorizationRuleClass {
+  EsAuthorizationRuleClass(ES_AUTHORIZATION_RULE_CLASS_RULE)
+}
+
+/// Raw value of `EsAuthorizationRuleClass::rule()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHORIZATION_RULE_CLASS_RULE : UInt = 1U
 
 ///|
 /// Right is judged by one or more plugins
+pub fn EsAuthorizationRuleClass::mechanism() -> EsAuthorizationRuleClass {
+  EsAuthorizationRuleClass(ES_AUTHORIZATION_RULE_CLASS_MECHANISM)
+}
+
+/// Raw value of `EsAuthorizationRuleClass::mechanism()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHORIZATION_RULE_CLASS_MECHANISM : UInt = 2U
 
 ///|
 /// Right is always granted
+pub fn EsAuthorizationRuleClass::allow() -> EsAuthorizationRuleClass {
+  EsAuthorizationRuleClass(ES_AUTHORIZATION_RULE_CLASS_ALLOW)
+}
+
+/// Raw value of `EsAuthorizationRuleClass::allow()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHORIZATION_RULE_CLASS_ALLOW : UInt = 3U
 
 ///|
 /// Right is always denied
+pub fn EsAuthorizationRuleClass::deny() -> EsAuthorizationRuleClass {
+  EsAuthorizationRuleClass(ES_AUTHORIZATION_RULE_CLASS_DENY)
+}
+
+/// Raw value of `EsAuthorizationRuleClass::deny()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHORIZATION_RULE_CLASS_DENY : UInt = 4U
 
 ///|
 /// Right is unknown
+pub fn EsAuthorizationRuleClass::unknown() -> EsAuthorizationRuleClass {
+  EsAuthorizationRuleClass(ES_AUTHORIZATION_RULE_CLASS_UNKNOWN)
+}
+
+/// Raw value of `EsAuthorizationRuleClass::unknown()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHORIZATION_RULE_CLASS_UNKNOWN : UInt = 5U
 
 ///|
 /// Right is invalid
+pub fn EsAuthorizationRuleClass::invalid() -> EsAuthorizationRuleClass {
+  EsAuthorizationRuleClass(ES_AUTHORIZATION_RULE_CLASS_INVALID)
+}
+
+/// Raw value of `EsAuthorizationRuleClass::invalid()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTHORIZATION_RULE_CLASS_INVALID : UInt = 6U
 
 ///|
 /// Group member is a user, designated by name
+pub fn EsOdMemberType::user_name() -> EsOdMemberType {
+  EsOdMemberType(ES_OD_MEMBER_TYPE_USER_NAME)
+}
+
+/// Raw value of `EsOdMemberType::user_name()` (usable as a `match` pattern on `.0`).
 pub const ES_OD_MEMBER_TYPE_USER_NAME : UInt = 0U
 
 ///|
 /// Group member is a user, designated by UUID
+pub fn EsOdMemberType::user_uuid() -> EsOdMemberType {
+  EsOdMemberType(ES_OD_MEMBER_TYPE_USER_UUID)
+}
+
+/// Raw value of `EsOdMemberType::user_uuid()` (usable as a `match` pattern on `.0`).
 pub const ES_OD_MEMBER_TYPE_USER_UUID : UInt = 1U
 
 ///|
 /// Group member is another group, designated by UUID
+pub fn EsOdMemberType::group_uuid() -> EsOdMemberType {
+  EsOdMemberType(ES_OD_MEMBER_TYPE_GROUP_UUID)
+}
+
+/// Raw value of `EsOdMemberType::group_uuid()` (usable as a `match` pattern on `.0`).
 pub const ES_OD_MEMBER_TYPE_GROUP_UUID : UInt = 2U
 
 ///|
+pub fn EsOdAccountType::user() -> EsOdAccountType {
+  EsOdAccountType(ES_OD_ACCOUNT_TYPE_USER)
+}
+
+/// Raw value of `EsOdAccountType::user()` (usable as a `match` pattern on `.0`).
 pub const ES_OD_ACCOUNT_TYPE_USER : UInt = 0U
 
 ///|
+pub fn EsOdAccountType::computer() -> EsOdAccountType {
+  EsOdAccountType(ES_OD_ACCOUNT_TYPE_COMPUTER)
+}
+
+/// Raw value of `EsOdAccountType::computer()` (usable as a `match` pattern on `.0`).
 pub const ES_OD_ACCOUNT_TYPE_COMPUTER : UInt = 1U
 
 ///|
+pub fn EsOdRecordType::user() -> EsOdRecordType {
+  EsOdRecordType(ES_OD_RECORD_TYPE_USER)
+}
+
+/// Raw value of `EsOdRecordType::user()` (usable as a `match` pattern on `.0`).
 pub const ES_OD_RECORD_TYPE_USER : UInt = 0U
 
 ///|
+pub fn EsOdRecordType::group() -> EsOdRecordType {
+  EsOdRecordType(ES_OD_RECORD_TYPE_GROUP)
+}
+
+/// Raw value of `EsOdRecordType::group()` (usable as a `match` pattern on `.0`).
 pub const ES_OD_RECORD_TYPE_GROUP : UInt = 1U
 
 ///|
 /// Signals that file is a string of a path since file could not be resolved on disk at time of event submission
+pub fn EsGatekeeperUserOverrideFileType::path() -> EsGatekeeperUserOverrideFileType {
+  EsGatekeeperUserOverrideFileType(ES_GATEKEEPER_USER_OVERRIDE_FILE_TYPE_PATH)
+}
+
+/// Raw value of `EsGatekeeperUserOverrideFileType::path()` (usable as a `match` pattern on `.0`).
 pub const ES_GATEKEEPER_USER_OVERRIDE_FILE_TYPE_PATH : UInt = 0U
 
 ///|
 /// Signals that file is a es_file_t
+pub fn EsGatekeeperUserOverrideFileType::file() -> EsGatekeeperUserOverrideFileType {
+  EsGatekeeperUserOverrideFileType(ES_GATEKEEPER_USER_OVERRIDE_FILE_TYPE_FILE)
+}
+
+/// Raw value of `EsGatekeeperUserOverrideFileType::file()` (usable as a `match` pattern on `.0`).
 pub const ES_GATEKEEPER_USER_OVERRIDE_FILE_TYPE_FILE : UInt = 1U
 
 ///|
+pub fn EsTccEventType::unknown() -> EsTccEventType {
+  EsTccEventType(ES_TCC_EVENT_TYPE_UNKNOWN)
+}
+
+/// Raw value of `EsTccEventType::unknown()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_EVENT_TYPE_UNKNOWN : UInt = 0U
 
 ///|
+pub fn EsTccEventType::create() -> EsTccEventType {
+  EsTccEventType(ES_TCC_EVENT_TYPE_CREATE)
+}
+
+/// Raw value of `EsTccEventType::create()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_EVENT_TYPE_CREATE : UInt = 1U
 
 ///|
+pub fn EsTccEventType::modify() -> EsTccEventType {
+  EsTccEventType(ES_TCC_EVENT_TYPE_MODIFY)
+}
+
+/// Raw value of `EsTccEventType::modify()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_EVENT_TYPE_MODIFY : UInt = 2U
 
 ///|
+pub fn EsTccEventType::delete() -> EsTccEventType {
+  EsTccEventType(ES_TCC_EVENT_TYPE_DELETE)
+}
+
+/// Raw value of `EsTccEventType::delete()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_EVENT_TYPE_DELETE : UInt = 3U
 
 ///|
+pub fn EsTccAuthorizationRight::denied() -> EsTccAuthorizationRight {
+  EsTccAuthorizationRight(ES_TCC_AUTHORIZATION_RIGHT_DENIED)
+}
+
+/// Raw value of `EsTccAuthorizationRight::denied()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_RIGHT_DENIED : UInt = 0U
 
 ///|
+pub fn EsTccAuthorizationRight::unknown() -> EsTccAuthorizationRight {
+  EsTccAuthorizationRight(ES_TCC_AUTHORIZATION_RIGHT_UNKNOWN)
+}
+
+/// Raw value of `EsTccAuthorizationRight::unknown()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_RIGHT_UNKNOWN : UInt = 1U
 
 ///|
+pub fn EsTccAuthorizationRight::allowed() -> EsTccAuthorizationRight {
+  EsTccAuthorizationRight(ES_TCC_AUTHORIZATION_RIGHT_ALLOWED)
+}
+
+/// Raw value of `EsTccAuthorizationRight::allowed()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_RIGHT_ALLOWED : UInt = 2U
 
 ///|
+pub fn EsTccAuthorizationRight::limited() -> EsTccAuthorizationRight {
+  EsTccAuthorizationRight(ES_TCC_AUTHORIZATION_RIGHT_LIMITED)
+}
+
+/// Raw value of `EsTccAuthorizationRight::limited()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_RIGHT_LIMITED : UInt = 3U
 
 ///|
+pub fn EsTccAuthorizationRight::add_modify_added() -> EsTccAuthorizationRight {
+  EsTccAuthorizationRight(ES_TCC_AUTHORIZATION_RIGHT_ADD_MODIFY_ADDED)
+}
+
+/// Raw value of `EsTccAuthorizationRight::add_modify_added()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_RIGHT_ADD_MODIFY_ADDED : UInt = 4U
 
 ///|
+pub fn EsTccAuthorizationRight::session_pid() -> EsTccAuthorizationRight {
+  EsTccAuthorizationRight(ES_TCC_AUTHORIZATION_RIGHT_SESSION_PID)
+}
+
+/// Raw value of `EsTccAuthorizationRight::session_pid()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_RIGHT_SESSION_PID : UInt = 5U
 
 ///|
+pub fn EsTccAuthorizationRight::learn_more() -> EsTccAuthorizationRight {
+  EsTccAuthorizationRight(ES_TCC_AUTHORIZATION_RIGHT_LEARN_MORE)
+}
+
+/// Raw value of `EsTccAuthorizationRight::learn_more()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_RIGHT_LEARN_MORE : UInt = 6U
 
 ///|
+pub fn EsTccAuthorizationReason::none() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_NONE)
+}
+
+/// Raw value of `EsTccAuthorizationReason::none()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_NONE : UInt = 0U
 
 ///|
+pub fn EsTccAuthorizationReason::error() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_ERROR)
+}
+
+/// Raw value of `EsTccAuthorizationReason::error()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_ERROR : UInt = 1U
 
 ///|
+pub fn EsTccAuthorizationReason::user_consent() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_USER_CONSENT)
+}
+
+/// Raw value of `EsTccAuthorizationReason::user_consent()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_USER_CONSENT : UInt = 2U
 
 ///|
 /// User answered a prompt
+pub fn EsTccAuthorizationReason::user_set() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_USER_SET)
+}
+
+/// Raw value of `EsTccAuthorizationReason::user_set()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_USER_SET : UInt = 3U
 
 ///|
 /// User changed the authorization right via Preferences
+pub fn EsTccAuthorizationReason::system_set() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_SYSTEM_SET)
+}
+
+/// Raw value of `EsTccAuthorizationReason::system_set()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_SYSTEM_SET : UInt = 4U
 
 ///|
 /// A system process changed the authorization right
+pub fn EsTccAuthorizationReason::service_policy() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_SERVICE_POLICY)
+}
+
+/// Raw value of `EsTccAuthorizationReason::service_policy()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_SERVICE_POLICY : UInt = 5U
 
 ///|
 /// A system process changed the authorization right
+pub fn EsTccAuthorizationReason::mdm_policy() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_MDM_POLICY)
+}
+
+/// Raw value of `EsTccAuthorizationReason::mdm_policy()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_MDM_POLICY : UInt = 6U
 
 ///|
 /// A system process changed the authorization right
+pub fn EsTccAuthorizationReason::service_override_policy() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_SERVICE_OVERRIDE_POLICY)
+}
+
+/// Raw value of `EsTccAuthorizationReason::service_override_policy()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_SERVICE_OVERRIDE_POLICY : UInt = 7U
 
 ///|
 /// A system process changed the authorization right
+pub fn EsTccAuthorizationReason::missing_usage_string() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_MISSING_USAGE_STRING)
+}
+
+/// Raw value of `EsTccAuthorizationReason::missing_usage_string()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_MISSING_USAGE_STRING : UInt = 8U
 
 ///|
 /// A system process changed the authorization right
+pub fn EsTccAuthorizationReason::prompt_timeout() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_PROMPT_TIMEOUT)
+}
+
+/// Raw value of `EsTccAuthorizationReason::prompt_timeout()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_PROMPT_TIMEOUT : UInt = 9U
 
 ///|
 /// A system process changed the authorization right
+pub fn EsTccAuthorizationReason::preflight_unknown() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_PREFLIGHT_UNKNOWN)
+}
+
+/// Raw value of `EsTccAuthorizationReason::preflight_unknown()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_PREFLIGHT_UNKNOWN : UInt = 10U
 
 ///|
 /// A system process changed the authorization right
+pub fn EsTccAuthorizationReason::entitled() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_ENTITLED)
+}
+
+/// Raw value of `EsTccAuthorizationReason::entitled()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_ENTITLED : UInt = 11U
 
 ///|
 /// A system process changed the authorization right
+pub fn EsTccAuthorizationReason::app_type_policy() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_APP_TYPE_POLICY)
+}
+
+/// Raw value of `EsTccAuthorizationReason::app_type_policy()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_APP_TYPE_POLICY : UInt = 12U
 
 ///|
 /// A system process changed the authorization right
+pub fn EsTccAuthorizationReason::prompt_cancel() -> EsTccAuthorizationReason {
+  EsTccAuthorizationReason(ES_TCC_AUTHORIZATION_REASON_PROMPT_CANCEL)
+}
+
+/// Raw value of `EsTccAuthorizationReason::prompt_cancel()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_AUTHORIZATION_REASON_PROMPT_CANCEL : UInt = 13U
 
 ///|
+pub fn EsTccIdentityType::bundle_id() -> EsTccIdentityType {
+  EsTccIdentityType(ES_TCC_IDENTITY_TYPE_BUNDLE_ID)
+}
+
+/// Raw value of `EsTccIdentityType::bundle_id()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_IDENTITY_TYPE_BUNDLE_ID : UInt = 0U
 
 ///|
+pub fn EsTccIdentityType::executable_path() -> EsTccIdentityType {
+  EsTccIdentityType(ES_TCC_IDENTITY_TYPE_EXECUTABLE_PATH)
+}
+
+/// Raw value of `EsTccIdentityType::executable_path()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_IDENTITY_TYPE_EXECUTABLE_PATH : UInt = 1U
 
 ///|
+pub fn EsTccIdentityType::policy_id() -> EsTccIdentityType {
+  EsTccIdentityType(ES_TCC_IDENTITY_TYPE_POLICY_ID)
+}
+
+/// Raw value of `EsTccIdentityType::policy_id()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_IDENTITY_TYPE_POLICY_ID : UInt = 2U
 
 ///|
+pub fn EsTccIdentityType::file_provider_domain_id() -> EsTccIdentityType {
+  EsTccIdentityType(ES_TCC_IDENTITY_TYPE_FILE_PROVIDER_DOMAIN_ID)
+}
+
+/// Raw value of `EsTccIdentityType::file_provider_domain_id()` (usable as a `match` pattern on `.0`).
 pub const ES_TCC_IDENTITY_TYPE_FILE_PROVIDER_DOMAIN_ID : UInt = 3U
 
 ///|
+pub fn EsCsValidationCategory::invalid() -> EsCsValidationCategory {
+  EsCsValidationCategory(ES_CS_VALIDATION_CATEGORY_INVALID)
+}
+
+/// Raw value of `EsCsValidationCategory::invalid()` (usable as a `match` pattern on `.0`).
 pub const ES_CS_VALIDATION_CATEGORY_INVALID : UInt = 0U
 
 ///|
+pub fn EsCsValidationCategory::platform() -> EsCsValidationCategory {
+  EsCsValidationCategory(ES_CS_VALIDATION_CATEGORY_PLATFORM)
+}
+
+/// Raw value of `EsCsValidationCategory::platform()` (usable as a `match` pattern on `.0`).
 pub const ES_CS_VALIDATION_CATEGORY_PLATFORM : UInt = 1U
 
 ///|
+pub fn EsCsValidationCategory::testflight() -> EsCsValidationCategory {
+  EsCsValidationCategory(ES_CS_VALIDATION_CATEGORY_TESTFLIGHT)
+}
+
+/// Raw value of `EsCsValidationCategory::testflight()` (usable as a `match` pattern on `.0`).
 pub const ES_CS_VALIDATION_CATEGORY_TESTFLIGHT : UInt = 2U
 
 ///|
+pub fn EsCsValidationCategory::development() -> EsCsValidationCategory {
+  EsCsValidationCategory(ES_CS_VALIDATION_CATEGORY_DEVELOPMENT)
+}
+
+/// Raw value of `EsCsValidationCategory::development()` (usable as a `match` pattern on `.0`).
 pub const ES_CS_VALIDATION_CATEGORY_DEVELOPMENT : UInt = 3U
 
 ///|
+pub fn EsCsValidationCategory::app_store() -> EsCsValidationCategory {
+  EsCsValidationCategory(ES_CS_VALIDATION_CATEGORY_APP_STORE)
+}
+
+/// Raw value of `EsCsValidationCategory::app_store()` (usable as a `match` pattern on `.0`).
 pub const ES_CS_VALIDATION_CATEGORY_APP_STORE : UInt = 4U
 
 ///|
+pub fn EsCsValidationCategory::enterprise() -> EsCsValidationCategory {
+  EsCsValidationCategory(ES_CS_VALIDATION_CATEGORY_ENTERPRISE)
+}
+
+/// Raw value of `EsCsValidationCategory::enterprise()` (usable as a `match` pattern on `.0`).
 pub const ES_CS_VALIDATION_CATEGORY_ENTERPRISE : UInt = 5U
 
 ///|
+pub fn EsCsValidationCategory::developer_id() -> EsCsValidationCategory {
+  EsCsValidationCategory(ES_CS_VALIDATION_CATEGORY_DEVELOPER_ID)
+}
+
+/// Raw value of `EsCsValidationCategory::developer_id()` (usable as a `match` pattern on `.0`).
 pub const ES_CS_VALIDATION_CATEGORY_DEVELOPER_ID : UInt = 6U
 
 ///|
+pub fn EsCsValidationCategory::local_signing() -> EsCsValidationCategory {
+  EsCsValidationCategory(ES_CS_VALIDATION_CATEGORY_LOCAL_SIGNING)
+}
+
+/// Raw value of `EsCsValidationCategory::local_signing()` (usable as a `match` pattern on `.0`).
 pub const ES_CS_VALIDATION_CATEGORY_LOCAL_SIGNING : UInt = 7U
 
 ///|
+pub fn EsCsValidationCategory::rosetta() -> EsCsValidationCategory {
+  EsCsValidationCategory(ES_CS_VALIDATION_CATEGORY_ROSETTA)
+}
+
+/// Raw value of `EsCsValidationCategory::rosetta()` (usable as a `match` pattern on `.0`).
 pub const ES_CS_VALIDATION_CATEGORY_ROSETTA : UInt = 8U
 
 ///|
+pub fn EsCsValidationCategory::oopjit() -> EsCsValidationCategory {
+  EsCsValidationCategory(ES_CS_VALIDATION_CATEGORY_OOPJIT)
+}
+
+/// Raw value of `EsCsValidationCategory::oopjit()` (usable as a `match` pattern on `.0`).
 pub const ES_CS_VALIDATION_CATEGORY_OOPJIT : UInt = 9U
 
 ///|
+pub fn EsCsValidationCategory::none() -> EsCsValidationCategory {
+  EsCsValidationCategory(ES_CS_VALIDATION_CATEGORY_NONE)
+}
+
+/// Raw value of `EsCsValidationCategory::none()` (usable as a `match` pattern on `.0`).
 pub const ES_CS_VALIDATION_CATEGORY_NONE : UInt = 10U
 
 ///|
 /// Unlock the machine using Apple Watch.
+pub fn EsAutoUnlockType::machine_unlock() -> EsAutoUnlockType {
+  EsAutoUnlockType(ES_AUTO_UNLOCK_MACHINE_UNLOCK)
+}
+
+/// Raw value of `EsAutoUnlockType::machine_unlock()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTO_UNLOCK_MACHINE_UNLOCK : UInt = 1U
 
 ///|
 /// Approve an authorization prompt using Apple Watch.
+pub fn EsAutoUnlockType::auth_prompt() -> EsAutoUnlockType {
+  EsAutoUnlockType(ES_AUTO_UNLOCK_AUTH_PROMPT)
+}
+
+/// Raw value of `EsAutoUnlockType::auth_prompt()` (usable as a `match` pattern on `.0`).
 pub const ES_AUTO_UNLOCK_AUTH_PROMPT : UInt = 2U
 
 ///|
+pub fn EsBtmItemType::user_item() -> EsBtmItemType {
+  EsBtmItemType(ES_BTM_ITEM_TYPE_USER_ITEM)
+}
+
+/// Raw value of `EsBtmItemType::user_item()` (usable as a `match` pattern on `.0`).
 pub const ES_BTM_ITEM_TYPE_USER_ITEM : UInt = 0U
 
 ///|
+pub fn EsBtmItemType::app() -> EsBtmItemType {
+  EsBtmItemType(ES_BTM_ITEM_TYPE_APP)
+}
+
+/// Raw value of `EsBtmItemType::app()` (usable as a `match` pattern on `.0`).
 pub const ES_BTM_ITEM_TYPE_APP : UInt = 1U
 
 ///|
+pub fn EsBtmItemType::login_item() -> EsBtmItemType {
+  EsBtmItemType(ES_BTM_ITEM_TYPE_LOGIN_ITEM)
+}
+
+/// Raw value of `EsBtmItemType::login_item()` (usable as a `match` pattern on `.0`).
 pub const ES_BTM_ITEM_TYPE_LOGIN_ITEM : UInt = 2U
 
 ///|
+pub fn EsBtmItemType::agent() -> EsBtmItemType {
+  EsBtmItemType(ES_BTM_ITEM_TYPE_AGENT)
+}
+
+/// Raw value of `EsBtmItemType::agent()` (usable as a `match` pattern on `.0`).
 pub const ES_BTM_ITEM_TYPE_AGENT : UInt = 3U
 
 ///|
+pub fn EsBtmItemType::daemon() -> EsBtmItemType {
+  EsBtmItemType(ES_BTM_ITEM_TYPE_DAEMON)
+}
+
+/// Raw value of `EsBtmItemType::daemon()` (usable as a `match` pattern on `.0`).
 pub const ES_BTM_ITEM_TYPE_DAEMON : UInt = 4U
 
 ///|
+pub fn EsDestinationType::existing_file() -> EsDestinationType {
+  EsDestinationType(ES_DESTINATION_TYPE_EXISTING_FILE)
+}
+
+/// Raw value of `EsDestinationType::existing_file()` (usable as a `match` pattern on `.0`).
 pub const ES_DESTINATION_TYPE_EXISTING_FILE : UInt = 0U
 
 ///|
+pub fn EsDestinationType::new_path() -> EsDestinationType {
+  EsDestinationType(ES_DESTINATION_TYPE_NEW_PATH)
+}
+
+/// Raw value of `EsDestinationType::new_path()` (usable as a `match` pattern on `.0`).
 pub const ES_DESTINATION_TYPE_NEW_PATH : UInt = 1U
 
 ///|
+pub fn EsGetTaskType::task_for_pid() -> EsGetTaskType {
+  EsGetTaskType(ES_GET_TASK_TYPE_TASK_FOR_PID)
+}
+
+/// Raw value of `EsGetTaskType::task_for_pid()` (usable as a `match` pattern on `.0`).
 pub const ES_GET_TASK_TYPE_TASK_FOR_PID : UInt = 0U
 
 ///|
+pub fn EsGetTaskType::expose_task() -> EsGetTaskType {
+  EsGetTaskType(ES_GET_TASK_TYPE_EXPOSE_TASK)
+}
+
+/// Raw value of `EsGetTaskType::expose_task()` (usable as a `match` pattern on `.0`).
 pub const ES_GET_TASK_TYPE_EXPOSE_TASK : UInt = 1U
 
 ///|
+pub fn EsGetTaskType::identity_token() -> EsGetTaskType {
+  EsGetTaskType(ES_GET_TASK_TYPE_IDENTITY_TOKEN)
+}
+
+/// Raw value of `EsGetTaskType::identity_token()` (usable as a `match` pattern on `.0`).
 pub const ES_GET_TASK_TYPE_IDENTITY_TOKEN : UInt = 2U
 
 ///|
+pub fn EsOpensshLoginResultType::exceed_maxtries() -> EsOpensshLoginResultType {
+  EsOpensshLoginResultType(ES_OPENSSH_LOGIN_EXCEED_MAXTRIES)
+}
+
+/// Raw value of `EsOpensshLoginResultType::exceed_maxtries()` (usable as a `match` pattern on `.0`).
 pub const ES_OPENSSH_LOGIN_EXCEED_MAXTRIES : UInt = 0U
 
 ///|
+pub fn EsOpensshLoginResultType::root_denied() -> EsOpensshLoginResultType {
+  EsOpensshLoginResultType(ES_OPENSSH_LOGIN_ROOT_DENIED)
+}
+
+/// Raw value of `EsOpensshLoginResultType::root_denied()` (usable as a `match` pattern on `.0`).
 pub const ES_OPENSSH_LOGIN_ROOT_DENIED : UInt = 1U
 
 ///|
+pub fn EsOpensshLoginResultType::auth_success() -> EsOpensshLoginResultType {
+  EsOpensshLoginResultType(ES_OPENSSH_AUTH_SUCCESS)
+}
+
+/// Raw value of `EsOpensshLoginResultType::auth_success()` (usable as a `match` pattern on `.0`).
 pub const ES_OPENSSH_AUTH_SUCCESS : UInt = 2U
 
 ///|
+pub fn EsOpensshLoginResultType::auth_fail_none() -> EsOpensshLoginResultType {
+  EsOpensshLoginResultType(ES_OPENSSH_AUTH_FAIL_NONE)
+}
+
+/// Raw value of `EsOpensshLoginResultType::auth_fail_none()` (usable as a `match` pattern on `.0`).
 pub const ES_OPENSSH_AUTH_FAIL_NONE : UInt = 3U
 
 ///|
+pub fn EsOpensshLoginResultType::auth_fail_passwd() -> EsOpensshLoginResultType {
+  EsOpensshLoginResultType(ES_OPENSSH_AUTH_FAIL_PASSWD)
+}
+
+/// Raw value of `EsOpensshLoginResultType::auth_fail_passwd()` (usable as a `match` pattern on `.0`).
 pub const ES_OPENSSH_AUTH_FAIL_PASSWD : UInt = 4U
 
 ///|
+pub fn EsOpensshLoginResultType::auth_fail_kbdint() -> EsOpensshLoginResultType {
+  EsOpensshLoginResultType(ES_OPENSSH_AUTH_FAIL_KBDINT)
+}
+
+/// Raw value of `EsOpensshLoginResultType::auth_fail_kbdint()` (usable as a `match` pattern on `.0`).
 pub const ES_OPENSSH_AUTH_FAIL_KBDINT : UInt = 5U
 
 ///|
+pub fn EsOpensshLoginResultType::auth_fail_pubkey() -> EsOpensshLoginResultType {
+  EsOpensshLoginResultType(ES_OPENSSH_AUTH_FAIL_PUBKEY)
+}
+
+/// Raw value of `EsOpensshLoginResultType::auth_fail_pubkey()` (usable as a `match` pattern on `.0`).
 pub const ES_OPENSSH_AUTH_FAIL_PUBKEY : UInt = 6U
 
 ///|
+pub fn EsOpensshLoginResultType::auth_fail_hostbased() -> EsOpensshLoginResultType {
+  EsOpensshLoginResultType(ES_OPENSSH_AUTH_FAIL_HOSTBASED)
+}
+
+/// Raw value of `EsOpensshLoginResultType::auth_fail_hostbased()` (usable as a `match` pattern on `.0`).
 pub const ES_OPENSSH_AUTH_FAIL_HOSTBASED : UInt = 7U
 
 ///|
+pub fn EsOpensshLoginResultType::auth_fail_gssapi() -> EsOpensshLoginResultType {
+  EsOpensshLoginResultType(ES_OPENSSH_AUTH_FAIL_GSSAPI)
+}
+
+/// Raw value of `EsOpensshLoginResultType::auth_fail_gssapi()` (usable as a `match` pattern on `.0`).
 pub const ES_OPENSSH_AUTH_FAIL_GSSAPI : UInt = 8U
 
 ///|
+pub fn EsOpensshLoginResultType::invalid_user() -> EsOpensshLoginResultType {
+  EsOpensshLoginResultType(ES_OPENSSH_INVALID_USER)
+}
+
+/// Raw value of `EsOpensshLoginResultType::invalid_user()` (usable as a `match` pattern on `.0`).
 pub const ES_OPENSSH_INVALID_USER : UInt = 9U
 
 ///|
+pub fn EsMountDisposition::external() -> EsMountDisposition {
+  EsMountDisposition(ES_MOUNT_DISPOSITION_EXTERNAL)
+}
+
+/// Raw value of `EsMountDisposition::external()` (usable as a `match` pattern on `.0`).
 pub const ES_MOUNT_DISPOSITION_EXTERNAL : UInt = 0U
 
 ///|
+pub fn EsMountDisposition::internal() -> EsMountDisposition {
+  EsMountDisposition(ES_MOUNT_DISPOSITION_INTERNAL)
+}
+
+/// Raw value of `EsMountDisposition::internal()` (usable as a `match` pattern on `.0`).
 pub const ES_MOUNT_DISPOSITION_INTERNAL : UInt = 1U
 
 ///|
+pub fn EsMountDisposition::network() -> EsMountDisposition {
+  EsMountDisposition(ES_MOUNT_DISPOSITION_NETWORK)
+}
+
+/// Raw value of `EsMountDisposition::network()` (usable as a `match` pattern on `.0`).
 pub const ES_MOUNT_DISPOSITION_NETWORK : UInt = 2U
 
 ///|
+pub fn EsMountDisposition::virtual_() -> EsMountDisposition {
+  EsMountDisposition(ES_MOUNT_DISPOSITION_VIRTUAL)
+}
+
+/// Raw value of `EsMountDisposition::virtual_()` (usable as a `match` pattern on `.0`).
 pub const ES_MOUNT_DISPOSITION_VIRTUAL : UInt = 3U
 
 ///|
+pub fn EsMountDisposition::nullfs() -> EsMountDisposition {
+  EsMountDisposition(ES_MOUNT_DISPOSITION_NULLFS)
+}
+
+/// Raw value of `EsMountDisposition::nullfs()` (usable as a `match` pattern on `.0`).
 pub const ES_MOUNT_DISPOSITION_NULLFS : UInt = 4U
 
 ///|
+pub fn EsMountDisposition::unknown() -> EsMountDisposition {
+  EsMountDisposition(ES_MOUNT_DISPOSITION_UNKNOWN)
+}
+
+/// Raw value of `EsMountDisposition::unknown()` (usable as a `match` pattern on `.0`).
 pub const ES_MOUNT_DISPOSITION_UNKNOWN : UInt = 5U
 
 ///|
+pub fn EsProcSuspendResumeType::suspend() -> EsProcSuspendResumeType {
+  EsProcSuspendResumeType(ES_PROC_SUSPEND_RESUME_TYPE_SUSPEND)
+}
+
+/// Raw value of `EsProcSuspendResumeType::suspend()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_SUSPEND_RESUME_TYPE_SUSPEND : UInt = 0U
 
 ///|
+pub fn EsProcSuspendResumeType::resume_() -> EsProcSuspendResumeType {
+  EsProcSuspendResumeType(ES_PROC_SUSPEND_RESUME_TYPE_RESUME)
+}
+
+/// Raw value of `EsProcSuspendResumeType::resume_()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_SUSPEND_RESUME_TYPE_RESUME : UInt = 1U
 
 ///|
+pub fn EsProcSuspendResumeType::shutdown_sockets() -> EsProcSuspendResumeType {
+  EsProcSuspendResumeType(ES_PROC_SUSPEND_RESUME_TYPE_SHUTDOWN_SOCKETS)
+}
+
+/// Raw value of `EsProcSuspendResumeType::shutdown_sockets()` (usable as a `match` pattern on `.0`).
 pub const ES_PROC_SUSPEND_RESUME_TYPE_SHUTDOWN_SOCKETS : UInt = 3U
 
 ///|
+pub fn EsProfileSource::managed() -> EsProfileSource {
+  EsProfileSource(ES_PROFILE_SOURCE_MANAGED)
+}
+
+/// Raw value of `EsProfileSource::managed()` (usable as a `match` pattern on `.0`).
 pub const ES_PROFILE_SOURCE_MANAGED : UInt = 0U
 
 ///|
+pub fn EsProfileSource::install() -> EsProfileSource {
+  EsProfileSource(ES_PROFILE_SOURCE_INSTALL)
+}
+
+/// Raw value of `EsProfileSource::install()` (usable as a `match` pattern on `.0`).
 pub const ES_PROFILE_SOURCE_INSTALL : UInt = 1U
 
 ///|
+pub fn EsTouchidMode::verification() -> EsTouchidMode {
+  EsTouchidMode(ES_TOUCHID_MODE_VERIFICATION)
+}
+
+/// Raw value of `EsTouchidMode::verification()` (usable as a `match` pattern on `.0`).
 pub const ES_TOUCHID_MODE_VERIFICATION : UInt = 0U
 
 ///|
+pub fn EsTouchidMode::identification() -> EsTouchidMode {
+  EsTouchidMode(ES_TOUCHID_MODE_IDENTIFICATION)
+}
+
+/// Raw value of `EsTouchidMode::identification()` (usable as a `match` pattern on `.0`).
 pub const ES_TOUCHID_MODE_IDENTIFICATION : UInt = 1U
 
 ///|
 /// Kill the client when it fails to respond to an auth event (default behavior)
+pub fn EsDeadlineMissMode::kill() -> EsDeadlineMissMode {
+  EsDeadlineMissMode(ES_DEADLINE_MISS_MODE_KILL)
+}
+
+/// Raw value of `EsDeadlineMissMode::kill()` (usable as a `match` pattern on `.0`).
 pub const ES_DEADLINE_MISS_MODE_KILL : UInt = 0U
 
 ///|
 /// Deny the operation when client fails to respond, but don't kill the client
+pub fn EsDeadlineMissMode::fail_closed() -> EsDeadlineMissMode {
+  EsDeadlineMissMode(ES_DEADLINE_MISS_MODE_FAIL_CLOSED)
+}
+
+/// Raw value of `EsDeadlineMissMode::fail_closed()` (usable as a `match` pattern on `.0`).
 pub const ES_DEADLINE_MISS_MODE_FAIL_CLOSED : UInt = 1U
 
 ///|
 /// Allow the operation when client fails to respond, but don't kill the client
+pub fn EsDeadlineMissMode::fail_open() -> EsDeadlineMissMode {
+  EsDeadlineMissMode(ES_DEADLINE_MISS_MODE_FAIL_OPEN)
+}
+
+/// Raw value of `EsDeadlineMissMode::fail_open()` (usable as a `match` pattern on `.0`).
 pub const ES_DEADLINE_MISS_MODE_FAIL_OPEN : UInt = 2U
 
 ///|
@@ -1258,7 +4169,7 @@ pub fn es_exec_entitlements(exec : @Objc2Runtime.Ptr) -> @Foundation.NSObject? r
 
 ///|
 #borrow(client, events_d, events_i)
-extern "C" fn objc2_ffi_es_subscribe(client : CFType, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int32) -> Int32 = "objc2_es_subscribe"
+extern "C" fn objc2_ffi_es_subscribe(client : @Objc2Runtime.EsClient, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int32) -> Int32 = "objc2_es_subscribe"
 
 /// Subscribe to some set of events
 ///
@@ -1281,8 +4192,7 @@ extern "C" fn objc2_ffi_es_subscribe(client : CFType, events_d : FixedArray[Doub
 ///       The remaining valid events in the array are still processed and
 ///       ES_RETURN_SUCCESS is returned even if some events were invalid.
 ///       Calling with an event_count of 0 is a no-op returning ES_RETURN_SUCCESS.
-pub fn[S : @Objc2Runtime.IsCFType] es_subscribe(client : S, events : ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_subscribe(client : @Objc2Runtime.EsClient, events : ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_subscribe", b"es_subscribe")
   let objc2_events_d : FixedArray[Double] = FixedArray::make(events.length() * 0, 0.0)
   let objc2_events_i : FixedArray[Int64] = FixedArray::make(events.length() * 1, 0L)
@@ -1290,12 +4200,12 @@ pub fn[S : @Objc2Runtime.IsCFType] es_subscribe(client : S, events : ArrayView[I
     let objc2_e0 = objc2_el
     objc2_events_i[objc2_k * 1 + 0] = objc2_e0.to_int64()
   }
-  objc2_ffi_es_subscribe(client, objc2_events_d, objc2_events_i, events.length().to_int64(), events.length())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_subscribe(client, objc2_events_d, objc2_events_i, events.length().to_int64(), events.length())) : EsReturn)
 }
 
 ///|
 #borrow(client, events_d, events_i)
-extern "C" fn objc2_ffi_es_unsubscribe(client : CFType, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int32) -> Int32 = "objc2_es_unsubscribe"
+extern "C" fn objc2_ffi_es_unsubscribe(client : @Objc2Runtime.EsClient, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int32) -> Int32 = "objc2_es_unsubscribe"
 
 /// Unsubscribe from some set of events
 ///
@@ -1310,8 +4220,7 @@ extern "C" fn objc2_ffi_es_unsubscribe(client : CFType, events_d : FixedArray[Do
 /// Unsubscribing from an event type that is not currently subscribed to
 ///       is a safe no-op. Event types >= ES_EVENT_TYPE_LAST are silently ignored.
 ///       Calling with an event_count of 0 is a no-op returning ES_RETURN_SUCCESS.
-pub fn[S : @Objc2Runtime.IsCFType] es_unsubscribe(client : S, events : ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_unsubscribe(client : @Objc2Runtime.EsClient, events : ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_unsubscribe", b"es_unsubscribe")
   let objc2_events_d : FixedArray[Double] = FixedArray::make(events.length() * 0, 0.0)
   let objc2_events_i : FixedArray[Int64] = FixedArray::make(events.length() * 1, 0L)
@@ -1319,28 +4228,27 @@ pub fn[S : @Objc2Runtime.IsCFType] es_unsubscribe(client : S, events : ArrayView
     let objc2_e0 = objc2_el
     objc2_events_i[objc2_k * 1 + 0] = objc2_e0.to_int64()
   }
-  objc2_ffi_es_unsubscribe(client, objc2_events_d, objc2_events_i, events.length().to_int64(), events.length())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_unsubscribe(client, objc2_events_d, objc2_events_i, events.length().to_int64(), events.length())) : EsReturn)
 }
 
 ///|
 #borrow(client)
-extern "C" fn objc2_cfp_es_unsubscribe_all(client : CFType) -> Int32 = "objc2_es_unsubscribe_all"
+extern "C" fn objc2_ffi_es_unsubscribe_all(client : @Objc2Runtime.EsClient) -> Int32 = "objc2_es_unsubscribe_all"
 
-///|
 /// Unsubscribe from all events
 ///
 /// Parameters:
 /// - `client`: The client that will be unsubscribing
 ///
 /// Returns: es_return_t indicating success or error
-pub fn[S : @Objc2Runtime.IsCFType] es_unsubscribe_all(client : S) -> Int32 {
-  let client = client.as_cftype()
-  objc2_cfp_es_unsubscribe_all(client)
+pub fn es_unsubscribe_all(client : @Objc2Runtime.EsClient) -> EsReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("es_unsubscribe_all", b"es_unsubscribe_all")
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_unsubscribe_all(client)) : EsReturn)
 }
 
 ///|
 #borrow(client, count)
-extern "C" fn objc2_ffi_es_subscriptions(client : CFType, count : Bytes) -> @Objc2Runtime.Ptr = "objc2_es_subscriptions"
+extern "C" fn objc2_ffi_es_subscriptions(client : @Objc2Runtime.EsClient, count : Bytes) -> @Objc2Runtime.Ptr = "objc2_es_subscriptions"
 
 /// List subscriptions
 ///
@@ -1351,8 +4259,7 @@ extern "C" fn objc2_ffi_es_subscriptions(client : CFType, count : Bytes) -> @Obj
 ///
 /// Returns: es_return_t indicating success or error
 /// The caller takes ownership of the memory at `*subscriptions` and must free it
-pub fn[S : @Objc2Runtime.IsCFType] es_subscriptions(client : S, count : Ref[UInt64]) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_subscriptions(client : @Objc2Runtime.EsClient, count : Ref[UInt64]) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_subscriptions", b"es_subscriptions")
   let objc2_count_buf = @Objc2Runtime.ref_u64_buf(count)
   defer @Objc2Runtime.ref_u64_back(objc2_count_buf, count)
@@ -1361,9 +4268,8 @@ pub fn[S : @Objc2Runtime.IsCFType] es_subscriptions(client : S, count : Ref[UInt
 
 ///|
 #borrow(client, message)
-extern "C" fn objc2_cfp_es_respond_auth_result(client : CFType, message : @Objc2Runtime.Ptr, result : Int32, cache : Bool) -> Int32 = "objc2_es_respond_auth_result"
+extern "C" fn objc2_ffi_es_respond_auth_result(client : @Objc2Runtime.EsClient, message : @Objc2Runtime.Ptr, result : Int32, cache : Bool) -> Int32 = "objc2_es_respond_auth_result"
 
-///|
 /// Respond to an auth event that requires an es_auth_result_t response
 ///
 /// Parameters:
@@ -1380,14 +4286,14 @@ extern "C" fn objc2_cfp_es_respond_auth_result(client : CFType, message : @Objc2
 /// Returns: es_respond_result_t indicating success or an error
 /// Some events must be responded to with `es_respond_flags_result`. Responding to flags events with this function will
 /// fail.
-pub fn[S : @Objc2Runtime.IsCFType] es_respond_auth_result(client : S, message : @Objc2Runtime.Ptr, result : Int32, cache : Bool) -> Int32 {
-  let client = client.as_cftype()
-  objc2_cfp_es_respond_auth_result(client, message, result, cache)
+pub fn es_respond_auth_result(client : @Objc2Runtime.EsClient, message : @Objc2Runtime.Ptr, result : EsAuthResult, cache : Bool) -> EsRespondResult raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("es_respond_auth_result", b"es_respond_auth_result")
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_respond_auth_result(client, message, @Objc2Runtime.enum_to_i32(result), cache)) : EsRespondResult)
 }
 
 ///|
 #borrow(client, message)
-extern "C" fn objc2_ffi_es_respond_flags_result(client : CFType, message : @Objc2Runtime.Ptr, authorized_flags : Int32, cache : Bool) -> Int32 = "objc2_es_respond_flags_result"
+extern "C" fn objc2_ffi_es_respond_flags_result(client : @Objc2Runtime.EsClient, message : @Objc2Runtime.Ptr, authorized_flags : Int32, cache : Bool) -> Int32 = "objc2_es_respond_flags_result"
 
 /// Respond to an auth event that requires an uint32_t flags response
 ///
@@ -1415,17 +4321,15 @@ extern "C" fn objc2_ffi_es_respond_flags_result(client : CFType, message : @Objc
 ///       event, which together with caching may result in subsequent
 ///       events getting unintentionally denied if they have flags set
 ///       that were not set in the cached authorized_flags.
-pub fn[S : @Objc2Runtime.IsCFType] es_respond_flags_result(client : S, message : @Objc2Runtime.Ptr, authorized_flags : UInt, cache : Bool) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_respond_flags_result(client : @Objc2Runtime.EsClient, message : @Objc2Runtime.Ptr, authorized_flags : UInt, cache : Bool) -> EsRespondResult raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_respond_flags_result", b"es_respond_flags_result")
-  objc2_ffi_es_respond_flags_result(client, message, authorized_flags.reinterpret_as_int(), cache)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_respond_flags_result(client, message, authorized_flags.reinterpret_as_int(), cache)) : EsRespondResult)
 }
 
 ///|
 #borrow(client)
-extern "C" fn objc2_cfp_es_mute_process(client : CFType, audit_token_f0 : Int32, audit_token_f1 : Int32, audit_token_f2 : Int32, audit_token_f3 : Int32, audit_token_f4 : Int32, audit_token_f5 : Int32, audit_token_f6 : Int32, audit_token_f7 : Int32) -> Int32 = "objc2_es_mute_process"
+extern "C" fn objc2_ffi_es_mute_process(client : @Objc2Runtime.EsClient, audit_token_f0 : Int32, audit_token_f1 : Int32, audit_token_f2 : Int32, audit_token_f3 : Int32, audit_token_f4 : Int32, audit_token_f5 : Int32, audit_token_f6 : Int32, audit_token_f7 : Int32) -> Int32 = "objc2_es_mute_process"
 
-///|
 /// Suppress all events from the process described by the given `audit_token`
 ///
 /// Parameters:
@@ -1467,14 +4371,14 @@ extern "C" fn objc2_cfp_es_mute_process(client : CFType, audit_token_f0 : Int32,
 ///       es_mute_process_events vote deliver, while every other
 ///       process the client tracks votes suppress.
 /// …
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_process(client : S, audit_token_f0 : Int32, audit_token_f1 : Int32, audit_token_f2 : Int32, audit_token_f3 : Int32, audit_token_f4 : Int32, audit_token_f5 : Int32, audit_token_f6 : Int32, audit_token_f7 : Int32) -> Int32 {
-  let client = client.as_cftype()
-  objc2_cfp_es_mute_process(client, audit_token_f0, audit_token_f1, audit_token_f2, audit_token_f3, audit_token_f4, audit_token_f5, audit_token_f6, audit_token_f7)
+pub fn es_mute_process(client : @Objc2Runtime.EsClient, audit_token : (UInt, UInt, UInt, UInt, UInt, UInt, UInt, UInt)) -> EsReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("es_mute_process", b"es_mute_process")
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_mute_process(client, audit_token.0.reinterpret_as_int(), audit_token.1.reinterpret_as_int(), audit_token.2.reinterpret_as_int(), audit_token.3.reinterpret_as_int(), audit_token.4.reinterpret_as_int(), audit_token.5.reinterpret_as_int(), audit_token.6.reinterpret_as_int(), audit_token.7.reinterpret_as_int())) : EsReturn)
 }
 
 ///|
 #borrow(client, events_d, events_i)
-extern "C" fn objc2_ffi_es_mute_process_events(client : CFType, audit_token_f0 : Int32, audit_token_f1 : Int32, audit_token_f2 : Int32, audit_token_f3 : Int32, audit_token_f4 : Int32, audit_token_f5 : Int32, audit_token_f6 : Int32, audit_token_f7 : Int32, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int64) -> Int32 = "objc2_es_mute_process_events"
+extern "C" fn objc2_ffi_es_mute_process_events(client : @Objc2Runtime.EsClient, audit_token_f0 : Int32, audit_token_f1 : Int32, audit_token_f2 : Int32, audit_token_f3 : Int32, audit_token_f4 : Int32, audit_token_f5 : Int32, audit_token_f6 : Int32, audit_token_f7 : Int32, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int64) -> Int32 = "objc2_es_mute_process_events"
 
 /// Suppress a subset of events from the process described by the given `audit_token`
 ///
@@ -1490,8 +4394,7 @@ extern "C" fn objc2_ffi_es_mute_process_events(client : CFType, audit_token_f0 :
 ///       valid events are still processed.
 ///
 /// es_mute_process
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_process_events(client : S, audit_token : (UInt, UInt, UInt, UInt, UInt, UInt, UInt, UInt), events : ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_mute_process_events(client : @Objc2Runtime.EsClient, audit_token : (UInt, UInt, UInt, UInt, UInt, UInt, UInt, UInt), events : ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_mute_process_events", b"es_mute_process_events")
   let objc2_events_d : FixedArray[Double] = FixedArray::make(events.length() * 0, 0.0)
   let objc2_events_i : FixedArray[Int64] = FixedArray::make(events.length() * 1, 0L)
@@ -1499,14 +4402,13 @@ pub fn[S : @Objc2Runtime.IsCFType] es_mute_process_events(client : S, audit_toke
     let objc2_e0 = objc2_el
     objc2_events_i[objc2_k * 1 + 0] = objc2_e0.to_int64()
   }
-  objc2_ffi_es_mute_process_events(client, audit_token.0.reinterpret_as_int(), audit_token.1.reinterpret_as_int(), audit_token.2.reinterpret_as_int(), audit_token.3.reinterpret_as_int(), audit_token.4.reinterpret_as_int(), audit_token.5.reinterpret_as_int(), audit_token.6.reinterpret_as_int(), audit_token.7.reinterpret_as_int(), objc2_events_d, objc2_events_i, events.length().to_int64(), events.length().to_int64())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_mute_process_events(client, audit_token.0.reinterpret_as_int(), audit_token.1.reinterpret_as_int(), audit_token.2.reinterpret_as_int(), audit_token.3.reinterpret_as_int(), audit_token.4.reinterpret_as_int(), audit_token.5.reinterpret_as_int(), audit_token.6.reinterpret_as_int(), audit_token.7.reinterpret_as_int(), objc2_events_d, objc2_events_i, events.length().to_int64(), events.length().to_int64())) : EsReturn)
 }
 
 ///|
 #borrow(client)
-extern "C" fn objc2_cfp_es_unmute_process(client : CFType, audit_token_f0 : Int32, audit_token_f1 : Int32, audit_token_f2 : Int32, audit_token_f3 : Int32, audit_token_f4 : Int32, audit_token_f5 : Int32, audit_token_f6 : Int32, audit_token_f7 : Int32) -> Int32 = "objc2_es_unmute_process"
+extern "C" fn objc2_ffi_es_unmute_process(client : @Objc2Runtime.EsClient, audit_token_f0 : Int32, audit_token_f1 : Int32, audit_token_f2 : Int32, audit_token_f3 : Int32, audit_token_f4 : Int32, audit_token_f5 : Int32, audit_token_f6 : Int32, audit_token_f7 : Int32) -> Int32 = "objc2_es_unmute_process"
 
-///|
 /// Unmute a process for all event types
 ///
 /// Parameters:
@@ -1520,14 +4422,14 @@ extern "C" fn objc2_cfp_es_unmute_process(client : CFType, audit_token_f0 : Int3
 ///       multiple times and unmuting it once fully removes it from the mute set.
 ///
 /// es_unmute_process_events
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_process(client : S, audit_token_f0 : Int32, audit_token_f1 : Int32, audit_token_f2 : Int32, audit_token_f3 : Int32, audit_token_f4 : Int32, audit_token_f5 : Int32, audit_token_f6 : Int32, audit_token_f7 : Int32) -> Int32 {
-  let client = client.as_cftype()
-  objc2_cfp_es_unmute_process(client, audit_token_f0, audit_token_f1, audit_token_f2, audit_token_f3, audit_token_f4, audit_token_f5, audit_token_f6, audit_token_f7)
+pub fn es_unmute_process(client : @Objc2Runtime.EsClient, audit_token : (UInt, UInt, UInt, UInt, UInt, UInt, UInt, UInt)) -> EsReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("es_unmute_process", b"es_unmute_process")
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_unmute_process(client, audit_token.0.reinterpret_as_int(), audit_token.1.reinterpret_as_int(), audit_token.2.reinterpret_as_int(), audit_token.3.reinterpret_as_int(), audit_token.4.reinterpret_as_int(), audit_token.5.reinterpret_as_int(), audit_token.6.reinterpret_as_int(), audit_token.7.reinterpret_as_int())) : EsReturn)
 }
 
 ///|
 #borrow(client, events_d, events_i)
-extern "C" fn objc2_ffi_es_unmute_process_events(client : CFType, audit_token_f0 : Int32, audit_token_f1 : Int32, audit_token_f2 : Int32, audit_token_f3 : Int32, audit_token_f4 : Int32, audit_token_f5 : Int32, audit_token_f6 : Int32, audit_token_f7 : Int32, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int64) -> Int32 = "objc2_es_unmute_process_events"
+extern "C" fn objc2_ffi_es_unmute_process_events(client : @Objc2Runtime.EsClient, audit_token_f0 : Int32, audit_token_f1 : Int32, audit_token_f2 : Int32, audit_token_f3 : Int32, audit_token_f4 : Int32, audit_token_f5 : Int32, audit_token_f6 : Int32, audit_token_f7 : Int32, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int64) -> Int32 = "objc2_es_unmute_process_events"
 
 /// Unmute a process for a subset of event types.
 ///
@@ -1540,8 +4442,7 @@ extern "C" fn objc2_ffi_es_unmute_process_events(client : CFType, audit_token_f0
 /// Returns: es_return_t A value indicating whether or not the process was successfully unmuted.
 ///
 /// es_unmute_path
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_process_events(client : S, audit_token : (UInt, UInt, UInt, UInt, UInt, UInt, UInt, UInt), events : ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_unmute_process_events(client : @Objc2Runtime.EsClient, audit_token : (UInt, UInt, UInt, UInt, UInt, UInt, UInt, UInt), events : ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_unmute_process_events", b"es_unmute_process_events")
   let objc2_events_d : FixedArray[Double] = FixedArray::make(events.length() * 0, 0.0)
   let objc2_events_i : FixedArray[Int64] = FixedArray::make(events.length() * 1, 0L)
@@ -1549,12 +4450,12 @@ pub fn[S : @Objc2Runtime.IsCFType] es_unmute_process_events(client : S, audit_to
     let objc2_e0 = objc2_el
     objc2_events_i[objc2_k * 1 + 0] = objc2_e0.to_int64()
   }
-  objc2_ffi_es_unmute_process_events(client, audit_token.0.reinterpret_as_int(), audit_token.1.reinterpret_as_int(), audit_token.2.reinterpret_as_int(), audit_token.3.reinterpret_as_int(), audit_token.4.reinterpret_as_int(), audit_token.5.reinterpret_as_int(), audit_token.6.reinterpret_as_int(), audit_token.7.reinterpret_as_int(), objc2_events_d, objc2_events_i, events.length().to_int64(), events.length().to_int64())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_unmute_process_events(client, audit_token.0.reinterpret_as_int(), audit_token.1.reinterpret_as_int(), audit_token.2.reinterpret_as_int(), audit_token.3.reinterpret_as_int(), audit_token.4.reinterpret_as_int(), audit_token.5.reinterpret_as_int(), audit_token.6.reinterpret_as_int(), audit_token.7.reinterpret_as_int(), objc2_events_d, objc2_events_i, events.length().to_int64(), events.length().to_int64())) : EsReturn)
 }
 
 ///|
 #borrow(client, count)
-extern "C" fn objc2_ffi_es_muted_processes(client : CFType, count : Bytes) -> CFType = "objc2_es_muted_processes"
+extern "C" fn objc2_ffi_es_muted_processes(client : @Objc2Runtime.EsClient, count : Bytes) -> @Objc2Runtime.AuditToken = "objc2_es_muted_processes"
 
 /// List muted processes
 ///
@@ -1573,17 +4474,12 @@ extern "C" fn objc2_ffi_es_muted_processes(client : CFType, count : Bytes) -> CF
 ///
 /// Deprecated (SDK): macOS 12.0. Please use es_muted_processes_events.
 #deprecated("Apple SDK: macOS 12.0. Please use es_muted_processes_events.")
-pub fn[S : @Objc2Runtime.IsCFType] es_muted_processes(client : S, count : Ref[UInt64]) -> CFType raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_muted_processes(client : @Objc2Runtime.EsClient, count : Ref[UInt64]) -> @Objc2Runtime.AuditToken raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_muted_processes", b"es_muted_processes")
   let objc2_count_buf = @Objc2Runtime.ref_u64_buf(count)
   defer @Objc2Runtime.ref_u64_back(objc2_count_buf, count)
   objc2_ffi_es_muted_processes(client, objc2_count_buf)
 }
-
-///|
-#borrow(client)
-extern "C" fn objc2_cfp_es_muted_processes_events(client : CFType) -> CFType = "objc2_es_muted_processes_events"
 
 ///|
 /// Retrieve a list of all muted processes.
@@ -1597,10 +4493,8 @@ extern "C" fn objc2_cfp_es_muted_processes_events(client : CFType) -> CFType = "
 ///         successfully retrieved.
 ///
 /// es_release_muted_processes
-pub fn[S : @Objc2Runtime.IsCFType] es_muted_processes_events(client : S) -> CFType {
-  let client = client.as_cftype()
-  objc2_cfp_es_muted_processes_events(client)
-}
+#borrow(client)
+pub extern "C" fn es_muted_processes_events(client : @Objc2Runtime.EsClient) -> @Objc2Runtime.EsMutedProcesses = "objc2_es_muted_processes_events"
 
 ///|
 /// Delete a set of muted processes obtained from `es_muted_processes_events`, freeing resources.
@@ -1614,7 +4508,7 @@ pub extern "C" fn es_release_muted_processes(muted_processes : @Objc2Runtime.Ptr
 
 ///|
 #borrow(client, path)
-extern "C" fn objc2_ffi_es_mute_path(client : CFType, path : Bytes, type_ : Int32) -> Int32 = "objc2_es_mute_path"
+extern "C" fn objc2_ffi_es_mute_path(client : @Objc2Runtime.EsClient, path : Bytes, type_ : Int32) -> Int32 = "objc2_es_mute_path"
 
 /// Suppress all events matching a path.
 ///
@@ -1657,15 +4551,14 @@ extern "C" fn objc2_ffi_es_mute_path(client : CFType, path : Bytes, type_ : Int3
 /// SETEXTATTR: The file for which the extended attributes are being set
 /// SETFLAGS: The file for which flags are being set
 /// …
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_path(client : S, path : String, type_ : Int32) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_mute_path(client : @Objc2Runtime.EsClient, path : String, type_ : EsMutePathType) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_mute_path", b"es_mute_path")
-  objc2_ffi_es_mute_path(client, @Objc2Runtime.cstring(path), type_)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_mute_path(client, @Objc2Runtime.cstring(path), @Objc2Runtime.enum_to_i32(type_))) : EsReturn)
 }
 
 ///|
 #borrow(client, path, events_d, events_i)
-extern "C" fn objc2_ffi_es_mute_path_events(client : CFType, path : Bytes, type_ : Int32, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int64) -> Int32 = "objc2_es_mute_path_events"
+extern "C" fn objc2_ffi_es_mute_path_events(client : @Objc2Runtime.EsClient, path : Bytes, type_ : Int32, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int64) -> Int32 = "objc2_es_mute_path_events"
 
 /// Suppress a subset of events matching a path.
 ///
@@ -1685,8 +4578,7 @@ extern "C" fn objc2_ffi_es_mute_path_events(client : CFType, path : Bytes, type_
 /// If at least one event type was muted for a target path then ES_RETURN_SUCCESS is returned.
 /// If all specified event types do not support target muting ES_RETURN_ERROR is returned.
 /// See es_mute_path for the list of events that support target path muting.
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_path_events(client : S, path : String, type_ : Int32, events : ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_mute_path_events(client : @Objc2Runtime.EsClient, path : String, type_ : EsMutePathType, events : ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_mute_path_events", b"es_mute_path_events")
   let objc2_events_d : FixedArray[Double] = FixedArray::make(events.length() * 0, 0.0)
   let objc2_events_i : FixedArray[Int64] = FixedArray::make(events.length() * 1, 0L)
@@ -1694,12 +4586,12 @@ pub fn[S : @Objc2Runtime.IsCFType] es_mute_path_events(client : S, path : String
     let objc2_e0 = objc2_el
     objc2_events_i[objc2_k * 1 + 0] = objc2_e0.to_int64()
   }
-  objc2_ffi_es_mute_path_events(client, @Objc2Runtime.cstring(path), type_, objc2_events_d, objc2_events_i, events.length().to_int64(), events.length().to_int64())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_mute_path_events(client, @Objc2Runtime.cstring(path), @Objc2Runtime.enum_to_i32(type_), objc2_events_d, objc2_events_i, events.length().to_int64(), events.length().to_int64())) : EsReturn)
 }
 
 ///|
 #borrow(client, path_prefix)
-extern "C" fn objc2_ffi_es_mute_path_prefix(client : CFType, path_prefix : Bytes) -> Int32 = "objc2_es_mute_path_prefix"
+extern "C" fn objc2_ffi_es_mute_path_prefix(client : @Objc2Runtime.EsClient, path_prefix : Bytes) -> Int32 = "objc2_es_mute_path_prefix"
 
 /// Suppress events matching a path prefix
 ///
@@ -1713,15 +4605,14 @@ extern "C" fn objc2_ffi_es_mute_path_prefix(client : CFType, path_prefix : Bytes
 ///
 /// Deprecated (SDK): macOS 12.0. Please use es_mute_path or es_mute_path_events.
 #deprecated("Apple SDK: macOS 12.0. Please use es_mute_path or es_mute_path_events.")
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_path_prefix(client : S, path_prefix : String) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_mute_path_prefix(client : @Objc2Runtime.EsClient, path_prefix : String) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_mute_path_prefix", b"es_mute_path_prefix")
-  objc2_ffi_es_mute_path_prefix(client, @Objc2Runtime.cstring(path_prefix))
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_mute_path_prefix(client, @Objc2Runtime.cstring(path_prefix))) : EsReturn)
 }
 
 ///|
 #borrow(client, path_literal)
-extern "C" fn objc2_ffi_es_mute_path_literal(client : CFType, path_literal : Bytes) -> Int32 = "objc2_es_mute_path_literal"
+extern "C" fn objc2_ffi_es_mute_path_literal(client : @Objc2Runtime.EsClient, path_literal : Bytes) -> Int32 = "objc2_es_mute_path_literal"
 
 /// Suppress events matching a path literal
 ///
@@ -1738,17 +4629,15 @@ extern "C" fn objc2_ffi_es_mute_path_literal(client : CFType, path_literal : Byt
 ///
 /// Deprecated (SDK): macOS 12.0. Please use es_mute_path or es_mute_path_events.
 #deprecated("Apple SDK: macOS 12.0. Please use es_mute_path or es_mute_path_events.")
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_path_literal(client : S, path_literal : String) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_mute_path_literal(client : @Objc2Runtime.EsClient, path_literal : String) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_mute_path_literal", b"es_mute_path_literal")
-  objc2_ffi_es_mute_path_literal(client, @Objc2Runtime.cstring(path_literal))
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_mute_path_literal(client, @Objc2Runtime.cstring(path_literal))) : EsReturn)
 }
 
 ///|
 #borrow(client)
-extern "C" fn objc2_cfp_es_unmute_all_paths(client : CFType) -> Int32 = "objc2_es_unmute_all_paths"
+extern "C" fn objc2_ffi_es_unmute_all_paths(client : @Objc2Runtime.EsClient) -> Int32 = "objc2_es_unmute_all_paths"
 
-///|
 /// Unmute all paths
 ///
 /// Parameters:
@@ -1757,30 +4646,29 @@ extern "C" fn objc2_cfp_es_unmute_all_paths(client : CFType) -> Int32 = "objc2_e
 /// Returns: es_return_t indicating success or error
 ///
 /// Only unmutes executable paths. To unmute target paths see: `es_unmute_all_target_paths`.
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_all_paths(client : S) -> Int32 {
-  let client = client.as_cftype()
-  objc2_cfp_es_unmute_all_paths(client)
+pub fn es_unmute_all_paths(client : @Objc2Runtime.EsClient) -> EsReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("es_unmute_all_paths", b"es_unmute_all_paths")
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_unmute_all_paths(client)) : EsReturn)
 }
 
 ///|
 #borrow(client)
-extern "C" fn objc2_cfp_es_unmute_all_target_paths(client : CFType) -> Int32 = "objc2_es_unmute_all_target_paths"
+extern "C" fn objc2_ffi_es_unmute_all_target_paths(client : @Objc2Runtime.EsClient) -> Int32 = "objc2_es_unmute_all_target_paths"
 
-///|
 /// Unmute all target paths
 ///
 /// Parameters:
 /// - `client`: The client for which all currently muted target paths will be unmuted
 ///
 /// Returns: es_return_t indicating success or error
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_all_target_paths(client : S) -> Int32 {
-  let client = client.as_cftype()
-  objc2_cfp_es_unmute_all_target_paths(client)
+pub fn es_unmute_all_target_paths(client : @Objc2Runtime.EsClient) -> EsReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("es_unmute_all_target_paths", b"es_unmute_all_target_paths")
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_unmute_all_target_paths(client)) : EsReturn)
 }
 
 ///|
 #borrow(client, path)
-extern "C" fn objc2_ffi_es_unmute_path(client : CFType, path : Bytes, type_ : Int32) -> Int32 = "objc2_es_unmute_path"
+extern "C" fn objc2_ffi_es_unmute_path(client : @Objc2Runtime.EsClient, path : Bytes, type_ : Int32) -> Int32 = "objc2_es_unmute_path"
 
 /// Unmute a path for all event types.
 ///
@@ -1801,15 +4689,14 @@ extern "C" fn objc2_ffi_es_unmute_path(client : CFType, path : Bytes, type_ : In
 /// Prefixes only apply to mute evaluation not to modifications of the mute set.
 ///
 /// es_unmute_path_events
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_path(client : S, path : String, type_ : Int32) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_unmute_path(client : @Objc2Runtime.EsClient, path : String, type_ : EsMutePathType) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_unmute_path", b"es_unmute_path")
-  objc2_ffi_es_unmute_path(client, @Objc2Runtime.cstring(path), type_)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_unmute_path(client, @Objc2Runtime.cstring(path), @Objc2Runtime.enum_to_i32(type_))) : EsReturn)
 }
 
 ///|
 #borrow(client, path, events_d, events_i)
-extern "C" fn objc2_ffi_es_unmute_path_events(client : CFType, path : Bytes, type_ : Int32, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int64) -> Int32 = "objc2_es_unmute_path_events"
+extern "C" fn objc2_ffi_es_unmute_path_events(client : @Objc2Runtime.EsClient, path : Bytes, type_ : Int32, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int64) -> Int32 = "objc2_es_unmute_path_events"
 
 /// Unmute a path for a subset of event types.
 ///
@@ -1823,8 +4710,7 @@ extern "C" fn objc2_ffi_es_unmute_path_events(client : CFType, path : Bytes, typ
 /// Returns: es_return_t A value indicating whether or not the path was successfully unmuted.
 ///
 /// es_unmute_path
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_path_events(client : S, path : String, type_ : Int32, events : ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_unmute_path_events(client : @Objc2Runtime.EsClient, path : String, type_ : EsMutePathType, events : ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_unmute_path_events", b"es_unmute_path_events")
   let objc2_events_d : FixedArray[Double] = FixedArray::make(events.length() * 0, 0.0)
   let objc2_events_i : FixedArray[Int64] = FixedArray::make(events.length() * 1, 0L)
@@ -1832,12 +4718,8 @@ pub fn[S : @Objc2Runtime.IsCFType] es_unmute_path_events(client : S, path : Stri
     let objc2_e0 = objc2_el
     objc2_events_i[objc2_k * 1 + 0] = objc2_e0.to_int64()
   }
-  objc2_ffi_es_unmute_path_events(client, @Objc2Runtime.cstring(path), type_, objc2_events_d, objc2_events_i, events.length().to_int64(), events.length().to_int64())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_unmute_path_events(client, @Objc2Runtime.cstring(path), @Objc2Runtime.enum_to_i32(type_), objc2_events_d, objc2_events_i, events.length().to_int64(), events.length().to_int64())) : EsReturn)
 }
-
-///|
-#borrow(client)
-extern "C" fn objc2_cfp_es_muted_paths_events(client : CFType) -> CFType = "objc2_es_muted_paths_events"
 
 ///|
 /// Retrieve a list of all muted paths.
@@ -1850,10 +4732,8 @@ extern "C" fn objc2_cfp_es_muted_paths_events(client : CFType) -> CFType = "objc
 /// Returns: es_return_t A value indicating whether or not the list of muted paths were successfully retrieved.
 ///
 /// es_release_muted_paths
-pub fn[S : @Objc2Runtime.IsCFType] es_muted_paths_events(client : S) -> CFType {
-  let client = client.as_cftype()
-  objc2_cfp_es_muted_paths_events(client)
-}
+#borrow(client)
+pub extern "C" fn es_muted_paths_events(client : @Objc2Runtime.EsClient) -> @Objc2Runtime.EsMutedPaths = "objc2_es_muted_paths_events"
 
 ///|
 /// Delete a set of muted paths obtained from `es_muted_paths_events`, freeing resources.
@@ -1867,29 +4747,26 @@ pub extern "C" fn es_release_muted_paths(muted_paths : @Objc2Runtime.Ptr) -> Uni
 
 ///|
 #borrow(client)
-extern "C" fn objc2_cfp_es_invert_muting(client : CFType, mute_type : Int32) -> Int32 = "objc2_es_invert_muting"
+extern "C" fn objc2_ffi_es_invert_muting(client : @Objc2Runtime.EsClient, mute_type : Int32) -> Int32 = "objc2_es_invert_muting"
 
-///|
-pub fn[S : @Objc2Runtime.IsCFType] es_invert_muting(client : S, mute_type : Int32) -> Int32 {
-  let client = client.as_cftype()
-  objc2_cfp_es_invert_muting(client, mute_type)
+pub fn es_invert_muting(client : @Objc2Runtime.EsClient, mute_type : EsMuteInversionType) -> EsReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("es_invert_muting", b"es_invert_muting")
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_invert_muting(client, @Objc2Runtime.enum_to_i32(mute_type))) : EsReturn)
 }
 
 ///|
 #borrow(client)
-extern "C" fn objc2_cfp_es_muting_inverted(client : CFType, mute_type : Int32) -> Int32 = "objc2_es_muting_inverted"
+extern "C" fn objc2_ffi_es_muting_inverted(client : @Objc2Runtime.EsClient, mute_type : Int32) -> Int32 = "objc2_es_muting_inverted"
 
-///|
-pub fn[S : @Objc2Runtime.IsCFType] es_muting_inverted(client : S, mute_type : Int32) -> Int32 {
-  let client = client.as_cftype()
-  objc2_cfp_es_muting_inverted(client, mute_type)
+pub fn es_muting_inverted(client : @Objc2Runtime.EsClient, mute_type : EsMuteInversionType) -> EsMuteInvertedReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("es_muting_inverted", b"es_muting_inverted")
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_muting_inverted(client, @Objc2Runtime.enum_to_i32(mute_type))) : EsMuteInvertedReturn)
 }
 
 ///|
 #borrow(client)
-extern "C" fn objc2_cfp_es_clear_cache(client : CFType) -> Int32 = "objc2_es_clear_cache"
+extern "C" fn objc2_ffi_es_clear_cache(client : @Objc2Runtime.EsClient) -> Int32 = "objc2_es_clear_cache"
 
-///|
 /// Clear all cached results for all clients.
 ///
 /// Parameters:
@@ -1900,9 +4777,9 @@ extern "C" fn objc2_cfp_es_clear_cache(client : CFType) -> Int32 = "objc2_es_cle
 /// This functions clears the shared cache for all ES clients and is hence rate limited.
 ///             If es_clear_cache is called too frequently it will return ES_CLEAR_CACHE_RESULT_ERR_THROTTLE
 ///             It is permissible to pass any valid es_client_t object created by `es_new_client`
-pub fn[S : @Objc2Runtime.IsCFType] es_clear_cache(client : S) -> Int32 {
-  let client = client.as_cftype()
-  objc2_cfp_es_clear_cache(client)
+pub fn es_clear_cache(client : @Objc2Runtime.EsClient) -> EsClearCacheResult raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("es_clear_cache", b"es_clear_cache")
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_clear_cache(client)) : EsClearCacheResult)
 }
 
 ///|
@@ -1941,26 +4818,23 @@ pub fn[S : @Objc2Runtime.IsCFType] es_clear_cache(client : S) -> Int32 {
 /// If client is null, the callback is immediately invoked and the function returns `ES_RETURN_SUCCESS`.
 ///
 /// Since: macOS 27.0, iOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn[S : @Objc2Runtime.IsCFType] es_sync_client(client : S, block : () -> Unit) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_sync_client(client : @Objc2Runtime.EsClient, block : () -> Unit) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_sync_client", b"es_sync_client")
   @Objc2Runtime.require_os("es_sync_client", 270000, 270000, 0, 0, 270000, 270000)
   es_sync_client_raw(client, @Objc2Runtime.block_void(block).unwrap())
 }
 
 ///|
+#borrow(client, block)
+extern "C" fn objc2_ffi_es_sync_client(client : @Objc2Runtime.EsClient, block : @Objc2Runtime.Block) -> Int32 = "objc2_es_sync_client"
+
 /// Raw form of `es_sync_client`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @Objc2Runtime.IsCFType] es_sync_client_raw(client : S, block : @Objc2Runtime.Block) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_sync_client_raw(client : @Objc2Runtime.EsClient, block : @Objc2Runtime.Block) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_sync_client_raw", b"es_sync_client")
   @Objc2Runtime.require_os("es_sync_client_raw", 270000, 270000, 0, 0, 270000, 270000)
-  objc2_guarded_es_sync_client_raw(client, block)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_sync_client(client, block)) : EsReturn)
 }
-
-///|
-#borrow(client, block)
-extern "C" fn objc2_guarded_es_sync_client_raw(client : CFType, block : @Objc2Runtime.Block) -> Int32 = "objc2_es_sync_client"
 
 ///|
 /// Initialise a new es_client_t and connect to the ES subsystem
@@ -2004,16 +4878,16 @@ extern "C" fn objc2_guarded_es_sync_client_raw(client : CFType, block : @Objc2Ru
 /// es_retain_message
 /// es_release_message
 /// …
-pub fn es_new_client(handler : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> CFType raise @Objc2Runtime.CocoaError {
+pub fn es_new_client(handler : (@Objc2Runtime.EsClient, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.EsClient raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_new_client", b"es_new_client")
-  es_new_client_raw(objc2_blk_v_of_ptr_ptr(handler).unwrap())
+  es_new_client_raw(objc2_blk_v_of_oEsClient_ptr(handler).unwrap())
 }
 
 ///|
 /// Raw form of `es_new_client`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(handler)
-pub extern "C" fn es_new_client_raw(handler : @Objc2Runtime.Block) -> CFType = "objc2_es_new_client"
+pub extern "C" fn es_new_client_raw(handler : @Objc2Runtime.Block) -> @Objc2Runtime.EsClient = "objc2_es_new_client"
 
 ///|
 /// Create a new ES client scoped to descendant processes only.
@@ -2046,16 +4920,16 @@ pub extern "C" fn es_new_client_raw(handler : @Objc2Runtime.Block) -> CFType = "
 /// observe the process dying via ES_EVENT_TYPE_NOTIFY_EXIT.
 ///
 /// Since: macOS 27.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn es_new_descendants_client(handler : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> CFType raise @Objc2Runtime.CocoaError {
+pub fn es_new_descendants_client(handler : (@Objc2Runtime.EsClient, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.EsClient raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_new_descendants_client", b"es_new_descendants_client")
   @Objc2Runtime.require_os("es_new_descendants_client", 270000, 0, 0, 0, 0, 0)
-  es_new_descendants_client_raw(objc2_blk_v_of_ptr_ptr(handler).unwrap())
+  es_new_descendants_client_raw(objc2_blk_v_of_oEsClient_ptr(handler).unwrap())
 }
 
 ///|
 /// Raw form of `es_new_descendants_client`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn es_new_descendants_client_raw(handler : @Objc2Runtime.Block) -> CFType raise @Objc2Runtime.CocoaError {
+pub fn es_new_descendants_client_raw(handler : @Objc2Runtime.Block) -> @Objc2Runtime.EsClient raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_new_descendants_client_raw", b"es_new_descendants_client")
   @Objc2Runtime.require_os("es_new_descendants_client_raw", 270000, 0, 0, 0, 0, 0)
   objc2_guarded_es_new_descendants_client_raw(handler)
@@ -2063,9 +4937,12 @@ pub fn es_new_descendants_client_raw(handler : @Objc2Runtime.Block) -> CFType ra
 
 ///|
 #borrow(handler)
-extern "C" fn objc2_guarded_es_new_descendants_client_raw(handler : @Objc2Runtime.Block) -> CFType = "objc2_es_new_descendants_client"
+extern "C" fn objc2_guarded_es_new_descendants_client_raw(handler : @Objc2Runtime.Block) -> @Objc2Runtime.EsClient = "objc2_es_new_descendants_client"
 
 ///|
+#borrow(client)
+extern "C" fn objc2_ffi_es_set_deadline_miss_mode(client : @Objc2Runtime.EsClient, mode : Int32) -> Int32 = "objc2_es_set_deadline_miss_mode"
+
 /// Set the deadline miss mode for the specified client
 ///
 /// This determines how the system responds when the client fails to respond to an auth event
@@ -2083,20 +4960,15 @@ extern "C" fn objc2_guarded_es_new_descendants_client_raw(handler : @Objc2Runtim
 /// the message queue was full, it will be `DENY`ed instead of the usual `ALLOW` behaviour.
 ///
 /// Since: macOS 27.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_miss_mode(client : S, mode : Int32) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_set_deadline_miss_mode(client : @Objc2Runtime.EsClient, mode : EsDeadlineMissMode) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_set_deadline_miss_mode", b"es_set_deadline_miss_mode")
   @Objc2Runtime.require_os("es_set_deadline_miss_mode", 270000, 0, 0, 0, 0, 0)
-  objc2_guarded_es_set_deadline_miss_mode(client, mode)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_set_deadline_miss_mode(client, @Objc2Runtime.enum_to_i32(mode))) : EsReturn)
 }
 
 ///|
-#borrow(client)
-extern "C" fn objc2_guarded_es_set_deadline_miss_mode(client : CFType, mode : Int32) -> Int32 = "objc2_es_set_deadline_miss_mode"
-
-///|
 #borrow(client, mode)
-extern "C" fn objc2_ffi_es_get_deadline_miss_mode(client : CFType, mode : Bytes) -> Int32 = "objc2_es_get_deadline_miss_mode"
+extern "C" fn objc2_ffi_es_get_deadline_miss_mode(client : @Objc2Runtime.EsClient, mode : Bytes) -> Int32 = "objc2_es_get_deadline_miss_mode"
 
 /// Get the current deadline miss mode for the specified client
 ///
@@ -2107,18 +4979,19 @@ extern "C" fn objc2_ffi_es_get_deadline_miss_mode(client : CFType, mode : Bytes)
 /// Returns: ES_RETURN_SUCCESS on success, ES_RETURN_ERROR on failure
 ///
 /// Since: macOS 27.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn[S : @Objc2Runtime.IsCFType] es_get_deadline_miss_mode(client : S, mode : Ref[Int]) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_get_deadline_miss_mode(client : @Objc2Runtime.EsClient, mode : Ref[EsDeadlineMissMode]) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_get_deadline_miss_mode", b"es_get_deadline_miss_mode")
   @Objc2Runtime.require_os("es_get_deadline_miss_mode", 270000, 0, 0, 0, 0, 0)
-  let objc2_mode_buf = @Objc2Runtime.ref_i32_buf(mode)
-  defer @Objc2Runtime.ref_i32_back(objc2_mode_buf, mode)
-  objc2_ffi_es_get_deadline_miss_mode(client, objc2_mode_buf)
+  let objc2_mode_raw = Ref((@Objc2Runtime.enum_to_i64(mode.val)).to_int())
+  let objc2_mode_buf = @Objc2Runtime.ref_i32_buf(objc2_mode_raw)
+  defer { mode.val = (@Objc2Runtime.enum_from_i64(objc2_mode_raw.val.to_int64()) : EsDeadlineMissMode) }
+  defer @Objc2Runtime.ref_i32_back(objc2_mode_buf, objc2_mode_raw)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_get_deadline_miss_mode(client, objc2_mode_buf)) : EsReturn)
 }
 
 ///|
 #borrow(client, events_d, events_i)
-extern "C" fn objc2_ffi_es_set_deadline_max_milliseconds(client : CFType, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int32, milliseconds : Int32) -> Int32 = "objc2_es_set_deadline_max_milliseconds"
+extern "C" fn objc2_ffi_es_set_deadline_max_milliseconds(client : @Objc2Runtime.EsClient, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int32, milliseconds : Int32) -> Int32 = "objc2_es_set_deadline_max_milliseconds"
 
 /// Set the maximum deadline in milliseconds for specified auth event types for this client
 ///
@@ -2137,8 +5010,7 @@ extern "C" fn objc2_ffi_es_set_deadline_max_milliseconds(client : CFType, events
 /// would be lower than the current minimum, the minimum is adjusted down to match.
 ///
 /// Since: macOS 27.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_max_milliseconds(client : S, events : ArrayView[Int32], milliseconds : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_set_deadline_max_milliseconds(client : @Objc2Runtime.EsClient, events : ArrayView[Int32], milliseconds : UInt) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_set_deadline_max_milliseconds", b"es_set_deadline_max_milliseconds")
   @Objc2Runtime.require_os("es_set_deadline_max_milliseconds", 270000, 0, 0, 0, 0, 0)
   let objc2_events_d : FixedArray[Double] = FixedArray::make(events.length() * 0, 0.0)
@@ -2147,10 +5019,13 @@ pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_max_milliseconds(client : S, 
     let objc2_e0 = objc2_el
     objc2_events_i[objc2_k * 1 + 0] = objc2_e0.to_int64()
   }
-  objc2_ffi_es_set_deadline_max_milliseconds(client, objc2_events_d, objc2_events_i, events.length().to_int64(), events.length(), milliseconds.reinterpret_as_int())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_set_deadline_max_milliseconds(client, objc2_events_d, objc2_events_i, events.length().to_int64(), events.length(), milliseconds.reinterpret_as_int())) : EsReturn)
 }
 
 ///|
+#borrow(client, milliseconds)
+extern "C" fn objc2_ffi_es_get_deadline_max_milliseconds(client : @Objc2Runtime.EsClient, event : Int32, milliseconds : Bytes) -> Int32 = "objc2_es_get_deadline_max_milliseconds"
+
 /// Get the current maximum deadline in milliseconds for a specific event type
 ///
 /// Parameters:
@@ -2161,20 +5036,15 @@ pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_max_milliseconds(client : S, 
 /// Returns: ES_RETURN_SUCCESS on success, ES_RETURN_ERROR on failure
 ///
 /// Since: macOS 27.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn[S : @Objc2Runtime.IsCFType] es_get_deadline_max_milliseconds(client : S, event : Int32, milliseconds : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_get_deadline_max_milliseconds(client : @Objc2Runtime.EsClient, event : EsEventType, milliseconds : Bytes) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_get_deadline_max_milliseconds", b"es_get_deadline_max_milliseconds")
   @Objc2Runtime.require_os("es_get_deadline_max_milliseconds", 270000, 0, 0, 0, 0, 0)
-  objc2_guarded_es_get_deadline_max_milliseconds(client, event, milliseconds)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_get_deadline_max_milliseconds(client, @Objc2Runtime.enum_to_i32(event), milliseconds)) : EsReturn)
 }
 
 ///|
-#borrow(client, milliseconds)
-extern "C" fn objc2_guarded_es_get_deadline_max_milliseconds(client : CFType, event : Int32, milliseconds : Bytes) -> Int32 = "objc2_es_get_deadline_max_milliseconds"
-
-///|
 #borrow(client, events_d, events_i)
-extern "C" fn objc2_ffi_es_set_deadline_min_milliseconds(client : CFType, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int32, milliseconds : Int32) -> Int32 = "objc2_es_set_deadline_min_milliseconds"
+extern "C" fn objc2_ffi_es_set_deadline_min_milliseconds(client : @Objc2Runtime.EsClient, events_d : FixedArray[Double], events_i : FixedArray[Int64], events_n : Int64, event_count : Int32, milliseconds : Int32) -> Int32 = "objc2_es_set_deadline_min_milliseconds"
 
 /// Set the minimum deadline in milliseconds for specified auth event types for this client
 ///
@@ -2202,8 +5072,7 @@ extern "C" fn objc2_ffi_es_set_deadline_min_milliseconds(client : CFType, events
 /// the maximum is adjusted up to match.
 ///
 /// Since: macOS 27.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_min_milliseconds(client : S, events : ArrayView[Int32], milliseconds : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_set_deadline_min_milliseconds(client : @Objc2Runtime.EsClient, events : ArrayView[Int32], milliseconds : UInt) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_set_deadline_min_milliseconds", b"es_set_deadline_min_milliseconds")
   @Objc2Runtime.require_os("es_set_deadline_min_milliseconds", 270000, 0, 0, 0, 0, 0)
   let objc2_events_d : FixedArray[Double] = FixedArray::make(events.length() * 0, 0.0)
@@ -2212,10 +5081,13 @@ pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_min_milliseconds(client : S, 
     let objc2_e0 = objc2_el
     objc2_events_i[objc2_k * 1 + 0] = objc2_e0.to_int64()
   }
-  objc2_ffi_es_set_deadline_min_milliseconds(client, objc2_events_d, objc2_events_i, events.length().to_int64(), events.length(), milliseconds.reinterpret_as_int())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_set_deadline_min_milliseconds(client, objc2_events_d, objc2_events_i, events.length().to_int64(), events.length(), milliseconds.reinterpret_as_int())) : EsReturn)
 }
 
 ///|
+#borrow(client, milliseconds)
+extern "C" fn objc2_ffi_es_get_deadline_min_milliseconds(client : @Objc2Runtime.EsClient, event : Int32, milliseconds : Bytes) -> Int32 = "objc2_es_get_deadline_min_milliseconds"
+
 /// Get the current minimum deadline in milliseconds for a specific event type
 ///
 /// Parameters:
@@ -2226,22 +5098,16 @@ pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_min_milliseconds(client : S, 
 /// Returns: ES_RETURN_SUCCESS on success, ES_RETURN_ERROR on failure or if client is not a descendants client
 ///
 /// Since: macOS 27.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
-pub fn[S : @Objc2Runtime.IsCFType] es_get_deadline_min_milliseconds(client : S, event : Int32, milliseconds : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
-  let client = client.as_cftype()
+pub fn es_get_deadline_min_milliseconds(client : @Objc2Runtime.EsClient, event : EsEventType, milliseconds : Bytes) -> EsReturn raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("es_get_deadline_min_milliseconds", b"es_get_deadline_min_milliseconds")
   @Objc2Runtime.require_os("es_get_deadline_min_milliseconds", 270000, 0, 0, 0, 0, 0)
-  objc2_guarded_es_get_deadline_min_milliseconds(client, event, milliseconds)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_get_deadline_min_milliseconds(client, @Objc2Runtime.enum_to_i32(event), milliseconds)) : EsReturn)
 }
 
 ///|
-#borrow(client, milliseconds)
-extern "C" fn objc2_guarded_es_get_deadline_min_milliseconds(client : CFType, event : Int32, milliseconds : Bytes) -> Int32 = "objc2_es_get_deadline_min_milliseconds"
-
-///|
 #borrow(client)
-extern "C" fn objc2_cfp_es_delete_client(client : CFType) -> Int32 = "objc2_es_delete_client"
+extern "C" fn objc2_ffi_es_delete_client(client : @Objc2Runtime.EsClient) -> Int32 = "objc2_es_delete_client"
 
-///|
 /// Destroy an es_client_t, freeing resources and disconnecting from the ES subsystem
 ///
 /// Parameters:
@@ -2253,22 +5119,26 @@ extern "C" fn objc2_cfp_es_delete_client(client : CFType) -> Int32 = "objc2_es_d
 ///       Can be called from any thread as long as that thread has exclusive access to the client.
 /// Passing NULL is a safe no-op and returns ES_RETURN_SUCCESS.
 /// Using a client pointer after it has been deleted is undefined behavior.
-pub fn[S : @Objc2Runtime.IsCFType] es_delete_client(client : S) -> Int32 {
-  let client = client.as_cftype()
-  objc2_cfp_es_delete_client(client)
+pub fn es_delete_client(client : @Objc2Runtime.EsClient?) -> EsReturn raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("es_delete_client", b"es_delete_client")
+  let objc2_client_raw = match client {
+    Some(v) => v
+    None => @Objc2Runtime.null_esclient()
+  }
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_es_delete_client(objc2_client_raw)) : EsReturn)
 }
 
 ///|
 #borrow(closure)
-extern "C" fn objc2_blk_v_of_ptr_ptr_ffi(
-  invoke : FuncRef[(((@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit), @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit],
-  closure : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
-) -> @Objc2Runtime.NullableObject = "objc2_endpoint_security_blk_v_of_ptr_ptr"
+extern "C" fn objc2_blk_v_of_oEsClient_ptr_ffi(
+  invoke : FuncRef[(((@Objc2Runtime.EsClient, @Objc2Runtime.Ptr) -> Unit), @Objc2Runtime.EsClient, @Objc2Runtime.Ptr) -> Unit],
+  closure : (@Objc2Runtime.EsClient, @Objc2Runtime.Ptr) -> Unit,
+) -> @Objc2Runtime.NullableObject = "objc2_endpoint_security_blk_v_of_oEsClient_ptr"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_v_of_ptr_ptr(f : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(objc2_blk_v_of_ptr_ptr_ffi(fn(g, x0, x1) { g(x0, x1) }, f))
+fn objc2_blk_v_of_oEsClient_ptr(f : (@Objc2Runtime.EsClient, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_v_of_oEsClient_ptr_ffi(fn(g, x0, x1) { g(x0, x1) }, f))
 }
 
 ///|
@@ -2320,9 +5190,21 @@ pub fn es_unsubscribe_available() -> Bool {
 }
 
 ///|
+/// Whether `es_unsubscribe_all` is available on the running OS.
+pub fn es_unsubscribe_all_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"es_unsubscribe_all")
+}
+
+///|
 /// Whether `es_subscriptions` is available on the running OS.
 pub fn es_subscriptions_available() -> Bool {
   @Objc2Runtime.symbol_available(b"es_subscriptions")
+}
+
+///|
+/// Whether `es_respond_auth_result` is available on the running OS.
+pub fn es_respond_auth_result_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"es_respond_auth_result")
 }
 
 ///|
@@ -2332,9 +5214,21 @@ pub fn es_respond_flags_result_available() -> Bool {
 }
 
 ///|
+/// Whether `es_mute_process` is available on the running OS.
+pub fn es_mute_process_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"es_mute_process")
+}
+
+///|
 /// Whether `es_mute_process_events` is available on the running OS.
 pub fn es_mute_process_events_available() -> Bool {
   @Objc2Runtime.symbol_available(b"es_mute_process_events")
+}
+
+///|
+/// Whether `es_unmute_process` is available on the running OS.
+pub fn es_unmute_process_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"es_unmute_process")
 }
 
 ///|
@@ -2374,6 +5268,18 @@ pub fn es_mute_path_literal_available() -> Bool {
 }
 
 ///|
+/// Whether `es_unmute_all_paths` is available on the running OS.
+pub fn es_unmute_all_paths_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"es_unmute_all_paths")
+}
+
+///|
+/// Whether `es_unmute_all_target_paths` is available on the running OS.
+pub fn es_unmute_all_target_paths_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"es_unmute_all_target_paths")
+}
+
+///|
 /// Whether `es_unmute_path` is available on the running OS.
 pub fn es_unmute_path_available() -> Bool {
   @Objc2Runtime.symbol_available(b"es_unmute_path")
@@ -2383,6 +5289,24 @@ pub fn es_unmute_path_available() -> Bool {
 /// Whether `es_unmute_path_events` is available on the running OS.
 pub fn es_unmute_path_events_available() -> Bool {
   @Objc2Runtime.symbol_available(b"es_unmute_path_events")
+}
+
+///|
+/// Whether `es_invert_muting` is available on the running OS.
+pub fn es_invert_muting_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"es_invert_muting")
+}
+
+///|
+/// Whether `es_muting_inverted` is available on the running OS.
+pub fn es_muting_inverted_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"es_muting_inverted")
+}
+
+///|
+/// Whether `es_clear_cache` is available on the running OS.
+pub fn es_clear_cache_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"es_clear_cache")
 }
 
 ///|
@@ -2449,4 +5373,10 @@ pub fn es_set_deadline_min_milliseconds_available() -> Bool {
 /// Whether `es_get_deadline_min_milliseconds` is available on the running OS.
 pub fn es_get_deadline_min_milliseconds_available() -> Bool {
   @Objc2Runtime.os_available(270000, 0, 0, 0, 0, 0) && @Objc2Runtime.symbol_available(b"es_get_deadline_min_milliseconds")
+}
+
+///|
+/// Whether `es_delete_client` is available on the running OS.
+pub fn es_delete_client_available() -> Bool {
+  @Objc2Runtime.symbol_available(b"es_delete_client")
 }

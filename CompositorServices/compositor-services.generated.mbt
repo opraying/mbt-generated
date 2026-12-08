@@ -1351,10 +1351,181 @@ pub fn CP_OBJECT_cp_layer_renderer::class_for_keyed_unarchiver() -> Class raise 
 }
 
 ///|
+pub enum CpSupportedColorFormatsOptions {}
+
+///|
+pub enum CpSupportedLayoutsOptions {}
+
+///|
+/// C enum `CpLayerRendererConfigurationErrorCode`. Cases are `CpLayerRendererConfigurationErrorCode::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct CpLayerRendererConfigurationErrorCode(Int64)
+
+pub extend CpLayerRendererConfigurationErrorCode with Eq::{equal, not_equal}
+
+pub extend CpLayerRendererConfigurationErrorCode with Hash::{hash, hash_combine}
+
+pub extend CpLayerRendererConfigurationErrorCode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend CpLayerRendererConfigurationErrorCode with @debug.Debug::{to_repr}
+
+pub impl Show for CpLayerRendererConfigurationErrorCode with output(self, logger) {
+  logger.write_string("CpLayerRendererConfigurationErrorCode(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend CpLayerRendererConfigurationErrorCode with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for CpLayerRendererConfigurationErrorCode with to_raw(self) {
+  self.0
+}
+
+pub impl @Objc2Runtime.CEnum for CpLayerRendererConfigurationErrorCode with from_raw(raw) {
+  CpLayerRendererConfigurationErrorCode(raw)
+}
+
+pub extend CpLayerRendererConfigurationErrorCode with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `CpLayerRendererLayout`. Cases are `CpLayerRendererLayout::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct CpLayerRendererLayout(UInt)
+
+pub extend CpLayerRendererLayout with Eq::{equal, not_equal}
+
+pub extend CpLayerRendererLayout with Hash::{hash, hash_combine}
+
+pub extend CpLayerRendererLayout with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend CpLayerRendererLayout with @debug.Debug::{to_repr}
+
+pub impl Show for CpLayerRendererLayout with output(self, logger) {
+  logger.write_string("CpLayerRendererLayout(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend CpLayerRendererLayout with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for CpLayerRendererLayout with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for CpLayerRendererLayout with from_raw(raw) {
+  CpLayerRendererLayout(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend CpLayerRendererLayout with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `CpDrawableState`. Cases are `CpDrawableState::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct CpDrawableState(UInt)
+
+pub extend CpDrawableState with Eq::{equal, not_equal}
+
+pub extend CpDrawableState with Hash::{hash, hash_combine}
+
+pub extend CpDrawableState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend CpDrawableState with @debug.Debug::{to_repr}
+
+pub impl Show for CpDrawableState with output(self, logger) {
+  logger.write_string("CpDrawableState(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend CpDrawableState with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for CpDrawableState with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for CpDrawableState with from_raw(raw) {
+  CpDrawableState(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend CpDrawableState with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `CpDrawableTarget`. Cases are `CpDrawableTarget::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct CpDrawableTarget(UInt)
+
+pub extend CpDrawableTarget with Eq::{equal, not_equal}
+
+pub extend CpDrawableTarget with Hash::{hash, hash_combine}
+
+pub extend CpDrawableTarget with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend CpDrawableTarget with @debug.Debug::{to_repr}
+
+pub impl Show for CpDrawableTarget with output(self, logger) {
+  logger.write_string("CpDrawableTarget(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend CpDrawableTarget with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for CpDrawableTarget with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for CpDrawableTarget with from_raw(raw) {
+  CpDrawableTarget(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend CpDrawableTarget with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `CpLayerRendererState`. Cases are `CpLayerRendererState::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct CpLayerRendererState(UInt)
+
+pub extend CpLayerRendererState with Eq::{equal, not_equal}
+
+pub extend CpLayerRendererState with Hash::{hash, hash_combine}
+
+pub extend CpLayerRendererState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend CpLayerRendererState with @debug.Debug::{to_repr}
+
+pub impl Show for CpLayerRendererState with output(self, logger) {
+  logger.write_string("CpLayerRendererState(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend CpLayerRendererState with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for CpLayerRendererState with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for CpLayerRendererState with from_raw(raw) {
+  CpLayerRendererState(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend CpLayerRendererState with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
 /// An error that indicates the system didn't find a default
 /// layer renderer configuration.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_missing_configuration
+pub fn CpLayerRendererConfigurationErrorCode::missing_configuration() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_missing_configuration)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::missing_configuration()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_missing_configuration : Int64 = -20L
 
 ///|
@@ -1366,6 +1537,11 @@ pub let cp_layer_renderer_configuration_error_code_missing_configuration : Int64
 /// ``cp_layer_renderer_capabilities_supported_color_format`` function returns.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_unsupported_color_format
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_color_format() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_unsupported_color_format)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::unsupported_color_format()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_unsupported_color_format : Int64 = -4L
 
 ///|
@@ -1377,6 +1553,11 @@ pub let cp_layer_renderer_configuration_error_code_unsupported_color_format : In
 /// and does not contain `MTLTextureUsageShaderAtomic` or `MTLTextureUsageShaderWrite`
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_unsupported_color_usage
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_color_usage() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_unsupported_color_usage)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::unsupported_color_usage()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_unsupported_color_usage : Int64 = -5L
 
 ///|
@@ -1388,6 +1569,11 @@ pub let cp_layer_renderer_configuration_error_code_unsupported_color_usage : Int
 /// ``cp_layer_renderer_capabilities_supported_depth_format`` function returns.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_unsupported_depth_format
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_depth_format() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_unsupported_depth_format)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::unsupported_depth_format()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_unsupported_depth_format : Int64 = -7L
 
 ///|
@@ -1399,6 +1585,11 @@ pub let cp_layer_renderer_configuration_error_code_unsupported_depth_format : In
 /// and does not contain `MTLTextureUsageShaderAtomic`
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_unsupported_depth_usage
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_depth_usage() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_unsupported_depth_usage)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::unsupported_depth_usage()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_unsupported_depth_usage : Int64 = -8L
 
 ///|
@@ -1407,6 +1598,11 @@ pub let cp_layer_renderer_configuration_error_code_unsupported_depth_usage : Int
 /// Disable foveation in your layer's configuration.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_variable_rasterization_rate_is_not_supported
+pub fn CpLayerRendererConfigurationErrorCode::variable_rasterization_rate_is_not_supported() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_variable_rasterization_rate_is_not_supported)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::variable_rasterization_rate_is_not_supported()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_variable_rasterization_rate_is_not_supported : Int64 = -16L
 
 ///|
@@ -1414,12 +1610,22 @@ pub let cp_layer_renderer_configuration_error_code_variable_rasterization_rate_i
 /// but the current configuration parameters don't support it.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_temporal_anti_aliasing_not_supported
+pub fn CpLayerRendererConfigurationErrorCode::temporal_anti_aliasing_not_supported() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_temporal_anti_aliasing_not_supported)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::temporal_anti_aliasing_not_supported()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_temporal_anti_aliasing_not_supported : Int64 = -17L
 
 ///|
 /// An error that indicates not enough frames are available for rendering.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_not_enough_frames_requested
+pub fn CpLayerRendererConfigurationErrorCode::not_enough_frames_requested() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_not_enough_frames_requested)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::not_enough_frames_requested()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_not_enough_frames_requested : Int64 = -10L
 
 ///|
@@ -1427,6 +1633,11 @@ pub let cp_layer_renderer_configuration_error_code_not_enough_frames_requested :
 /// for rendering.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_too_many_frames_requested
+pub fn CpLayerRendererConfigurationErrorCode::too_many_frames_requested() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_too_many_frames_requested)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::too_many_frames_requested()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_too_many_frames_requested : Int64 = -11L
 
 ///|
@@ -1439,6 +1650,11 @@ pub let cp_layer_renderer_configuration_error_code_too_many_frames_requested : I
 /// to the far plane is greater than the distance to the near plane.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_unsupported_forward_depth_range
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_forward_depth_range() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_unsupported_forward_depth_range)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::unsupported_forward_depth_range()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_unsupported_forward_depth_range : Int64 = -101L
 
 ///|
@@ -1450,6 +1666,11 @@ pub let cp_layer_renderer_configuration_error_code_unsupported_forward_depth_ran
 /// ``cp_layer_renderer_capabilities_supported_layout`` function.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_layout_not_supported
+pub fn CpLayerRendererConfigurationErrorCode::layout_not_supported() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_layout_not_supported)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::layout_not_supported()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_layout_not_supported : Int64 = -6L
 
 ///|
@@ -1457,6 +1678,11 @@ pub let cp_layer_renderer_configuration_error_code_layout_not_supported : Int64 
 /// than the supported value.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_unsupported_near_plane_distance
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_near_plane_distance() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_unsupported_near_plane_distance)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::unsupported_near_plane_distance()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_unsupported_near_plane_distance : Int64 = -104L
 
 ///|
@@ -1468,6 +1694,11 @@ pub let cp_layer_renderer_configuration_error_code_unsupported_near_plane_distan
 /// ``cp_layer_renderer_capabilities_supported_tracking_areas_format`` function returns.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_unsupported_tracking_areas_format
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_tracking_areas_format() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_unsupported_tracking_areas_format)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::unsupported_tracking_areas_format()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_unsupported_tracking_areas_format : Int64 = -21L
 
 ///|
@@ -1479,6 +1710,11 @@ pub let cp_layer_renderer_configuration_error_code_unsupported_tracking_areas_fo
 /// and does not contain `MTLTextureUsageShaderAtomic`
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_unsupported_tracking_areas_usage
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_tracking_areas_usage() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_unsupported_tracking_areas_usage)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::unsupported_tracking_areas_usage()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_unsupported_tracking_areas_usage : Int64 = -22L
 
 ///|
@@ -1490,6 +1726,11 @@ pub let cp_layer_renderer_configuration_error_code_unsupported_tracking_areas_us
 /// ``cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_format`` function returns.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_unsupported_drawable_render_context_stencil_format
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_drawable_render_context_stencil_format() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_unsupported_drawable_render_context_stencil_format)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::unsupported_drawable_render_context_stencil_format()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_unsupported_drawable_render_context_stencil_format : Int64 = -23L
 
 ///|
@@ -1498,6 +1739,11 @@ pub let cp_layer_renderer_configuration_error_code_unsupported_drawable_render_c
 /// the error `userInfo` will contain additional information.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_error_code/cp_layer_renderer_configuration_error_code_unsupported_render_quality
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_render_quality() -> CpLayerRendererConfigurationErrorCode {
+  CpLayerRendererConfigurationErrorCode(cp_layer_renderer_configuration_error_code_unsupported_render_quality)
+}
+
+/// Raw value of `CpLayerRendererConfigurationErrorCode::unsupported_render_quality()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_configuration_error_code_unsupported_render_quality : Int64 = -18L
 
 ///|
@@ -1523,6 +1769,11 @@ pub let cp_axis_direction_convention_right_down_forward : Int = 3
 /// own dedicated texture. The type of each texture is MTLTextureType2D.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/layout/dedicated
+pub fn CpLayerRendererLayout::dedicated() -> CpLayerRendererLayout {
+  CpLayerRendererLayout(cp_layer_renderer_layout_dedicated)
+}
+
+/// Raw value of `CpLayerRendererLayout::dedicated()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_layout_dedicated : UInt = 0U
 
 ///|
@@ -1535,6 +1786,11 @@ pub let cp_layer_renderer_layout_dedicated : UInt = 0U
 /// type of each texture is MTLTextureType2D.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/layout/shared
+pub fn CpLayerRendererLayout::shared() -> CpLayerRendererLayout {
+  CpLayerRendererLayout(cp_layer_renderer_layout_shared)
+}
+
+/// Raw value of `CpLayerRendererLayout::shared()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_layout_shared : UInt = 1U
 
 ///|
@@ -1547,32 +1803,52 @@ pub let cp_layer_renderer_layout_shared : UInt = 1U
 /// content.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/layout/layered
+pub fn CpLayerRendererLayout::layered() -> CpLayerRendererLayout {
+  CpLayerRendererLayout(cp_layer_renderer_layout_layered)
+}
+
+/// Raw value of `CpLayerRendererLayout::layered()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_layout_layered : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_supported_color_formats_options/cp_supported_color_formats_options_none
-pub let cp_supported_color_formats_options_none : UInt = 0U
+pub fn CpSupportedColorFormatsOptions::none() -> @Objc2Runtime.Bitflags[CpSupportedColorFormatsOptions] {
+  @Objc2Runtime.Bitflags::new(0L)
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_supported_color_formats_options/cp_supported_color_formats_options_progressive_immersion_enabled
-pub let cp_supported_color_formats_options_progressive_immersion_enabled : UInt = 1U
+pub fn CpSupportedColorFormatsOptions::progressive_immersion_enabled() -> @Objc2Runtime.Bitflags[CpSupportedColorFormatsOptions] {
+  @Objc2Runtime.Bitflags::new(1L)
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_supported_layouts_options/cp_supported_layouts_options_none
-pub let cp_supported_layouts_options_none : UInt = 0U
+pub fn CpSupportedLayoutsOptions::none() -> @Objc2Runtime.Bitflags[CpSupportedLayoutsOptions] {
+  @Objc2Runtime.Bitflags::new(0L)
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_supported_layouts_options/cp_supported_layouts_options_foveation_enabled
-pub let cp_supported_layouts_options_foveation_enabled : UInt = 1U
+pub fn CpSupportedLayoutsOptions::foveation_enabled() -> @Objc2Runtime.Bitflags[CpSupportedLayoutsOptions] {
+  @Objc2Runtime.Bitflags::new(1L)
+}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_supported_layouts_options/cp_supported_layouts_options_progressive_immersion_enabled
-pub let cp_supported_layouts_options_progressive_immersion_enabled : UInt = 2U
+pub fn CpSupportedLayoutsOptions::progressive_immersion_enabled() -> @Objc2Runtime.Bitflags[CpSupportedLayoutsOptions] {
+  @Objc2Runtime.Bitflags::new(2L)
+}
 
 ///|
 /// A drawable that is not in use and ready for assignment to a frame.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/drawable/state-swift.enum/available
+pub fn CpDrawableState::available() -> CpDrawableState {
+  CpDrawableState(cp_drawable_state_available)
+}
+
+/// Raw value of `CpDrawableState::available()` (usable as a `match` pattern on `.0`).
 pub let cp_drawable_state_available : UInt = 0U
 
 ///|
@@ -1580,23 +1856,43 @@ pub let cp_drawable_state_available : UInt = 0U
 /// your drawing commands.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/drawable/state-swift.enum/rendering
+pub fn CpDrawableState::rendering() -> CpDrawableState {
+  CpDrawableState(cp_drawable_state_rendering)
+}
+
+/// Raw value of `CpDrawableState::rendering()` (usable as a `match` pattern on `.0`).
 pub let cp_drawable_state_rendering : UInt = 1U
 
 ///|
 /// A drawable that the compositor is currently displaying onscreen.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/drawable/state-swift.enum/presenting
+pub fn CpDrawableState::presenting() -> CpDrawableState {
+  CpDrawableState(cp_drawable_state_presenting)
+}
+
+/// Raw value of `CpDrawableState::presenting()` (usable as a `match` pattern on `.0`).
 pub let cp_drawable_state_presenting : UInt = 2U
 
 ///|
 /// A drawable that is targeting the built-in display,
 /// this is what a user will see in the device.
+pub fn CpDrawableTarget::built_in() -> CpDrawableTarget {
+  CpDrawableTarget(cp_drawable_target_built_in)
+}
+
+/// Raw value of `CpDrawableTarget::built_in()` (usable as a `match` pattern on `.0`).
 pub let cp_drawable_target_built_in : UInt = 0U
 
 ///|
 /// A drawable that will be used for capture purposes,
 /// this could be used for video or AirPlay streaming and
 /// will be visible to users outside of the device.
+pub fn CpDrawableTarget::capture() -> CpDrawableTarget {
+  CpDrawableTarget(cp_drawable_target_capture)
+}
+
+/// Raw value of `CpDrawableTarget::capture()` (usable as a `match` pattern on `.0`).
 pub let cp_drawable_target_capture : UInt = 1U
 
 ///|
@@ -1608,6 +1904,11 @@ pub let cp_drawable_target_capture : UInt = 1U
 /// take further action on the layer.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/state-swift.enum/paused
+pub fn CpLayerRendererState::paused() -> CpLayerRendererState {
+  CpLayerRendererState(cp_layer_renderer_state_paused)
+}
+
+/// Raw value of `CpLayerRendererState::paused()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_state_paused : UInt = 1U
 
 ///|
@@ -1619,6 +1920,11 @@ pub let cp_layer_renderer_state_paused : UInt = 1U
 /// the layer transitions to another state.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/state-swift.enum/running
+pub fn CpLayerRendererState::running() -> CpLayerRendererState {
+  CpLayerRendererState(cp_layer_renderer_state_running)
+}
+
+/// Raw value of `CpLayerRendererState::running()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_state_running : UInt = 2U
 
 ///|
@@ -1630,6 +1936,11 @@ pub let cp_layer_renderer_state_running : UInt = 2U
 /// rendering loop and release any drawing-related structures.
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/state-swift.enum/invalidated
+pub fn CpLayerRendererState::invalidated() -> CpLayerRendererState {
+  CpLayerRendererState(cp_layer_renderer_state_invalidated)
+}
+
+/// Raw value of `CpLayerRendererState::invalidated()` (usable as a `match` pattern on `.0`).
 pub let cp_layer_renderer_state_invalidated : UInt = 3U
 
 ///|
@@ -1946,10 +2257,10 @@ extern "C" fn objc2_ffi_cp_layer_renderer_capabilities_supported_color_formats_c
 /// Since: macOS 26.0, visionOS 26.0 (floor macOS 14.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_capabilities_supported_color_formats_count_with_options
-pub fn cp_layer_renderer_capabilities_supported_color_formats_count_with_options(layer_capabilities : CP_OBJECT_cp_layer_renderer_capabilities, options : UInt) -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn cp_layer_renderer_capabilities_supported_color_formats_count_with_options(layer_capabilities : CP_OBJECT_cp_layer_renderer_capabilities, options : @Objc2Runtime.Bitflags[CpSupportedColorFormatsOptions]) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_layer_renderer_capabilities_supported_color_formats_count_with_options", b"cp_layer_renderer_capabilities_supported_color_formats_count_with_options")
   @Objc2Runtime.require_os("cp_layer_renderer_capabilities_supported_color_formats_count_with_options", 260000, 0, 0, 0, 260000, 0)
-  (objc2_ffi_cp_layer_renderer_capabilities_supported_color_formats_count_with_options(layer_capabilities.as_object(), options.reinterpret_as_int())).reinterpret_as_uint64()
+  (objc2_ffi_cp_layer_renderer_capabilities_supported_color_formats_count_with_options(layer_capabilities.as_object(), options.bits().to_int())).reinterpret_as_uint64()
 }
 
 ///|
@@ -1991,10 +2302,10 @@ extern "C" fn objc2_ffi_cp_layer_renderer_capabilities_supported_color_format_wi
 /// Since: macOS 26.0, visionOS 26.0 (floor macOS 14.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_capabilities_supported_color_format_with_options
-pub fn cp_layer_renderer_capabilities_supported_color_format_with_options(layer_capabilities : CP_OBJECT_cp_layer_renderer_capabilities, options : UInt, index : UInt64) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError {
+pub fn cp_layer_renderer_capabilities_supported_color_format_with_options(layer_capabilities : CP_OBJECT_cp_layer_renderer_capabilities, options : @Objc2Runtime.Bitflags[CpSupportedColorFormatsOptions], index : UInt64) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_layer_renderer_capabilities_supported_color_format_with_options", b"cp_layer_renderer_capabilities_supported_color_format_with_options")
   @Objc2Runtime.require_os("cp_layer_renderer_capabilities_supported_color_format_with_options", 260000, 0, 0, 0, 260000, 0)
-  (@Objc2Runtime.enum_from_i64(objc2_ffi_cp_layer_renderer_capabilities_supported_color_format_with_options(layer_capabilities.as_object(), options.reinterpret_as_int(), index.reinterpret_as_int64())) : @Metal.MTLPixelFormat)
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_cp_layer_renderer_capabilities_supported_color_format_with_options(layer_capabilities.as_object(), options.bits().to_int(), index.reinterpret_as_int64())) : @Metal.MTLPixelFormat)
 }
 
 ///|
@@ -2125,10 +2436,10 @@ extern "C" fn objc2_ffi_cp_layer_renderer_capabilities_supported_layouts_count(l
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_capabilities_supported_layouts_count
-pub fn cp_layer_renderer_capabilities_supported_layouts_count(layer_capabilities : CP_OBJECT_cp_layer_renderer_capabilities, options : UInt) -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn cp_layer_renderer_capabilities_supported_layouts_count(layer_capabilities : CP_OBJECT_cp_layer_renderer_capabilities, options : @Objc2Runtime.Bitflags[CpSupportedLayoutsOptions]) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_layer_renderer_capabilities_supported_layouts_count", b"cp_layer_renderer_capabilities_supported_layouts_count")
   @Objc2Runtime.require_os("cp_layer_renderer_capabilities_supported_layouts_count", 260000, 0, 0, 0, 0, 0)
-  (objc2_ffi_cp_layer_renderer_capabilities_supported_layouts_count(layer_capabilities.as_object(), options.reinterpret_as_int())).reinterpret_as_uint64()
+  (objc2_ffi_cp_layer_renderer_capabilities_supported_layouts_count(layer_capabilities.as_object(), options.bits().to_int())).reinterpret_as_uint64()
 }
 
 ///|
@@ -2151,10 +2462,10 @@ extern "C" fn objc2_ffi_cp_layer_renderer_capabilities_supported_layout(layer_ca
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_capabilities_supported_layout
-pub fn cp_layer_renderer_capabilities_supported_layout(layer_capabilities : CP_OBJECT_cp_layer_renderer_capabilities, options : UInt, index : UInt64) -> UInt raise @Objc2Runtime.CocoaError {
+pub fn cp_layer_renderer_capabilities_supported_layout(layer_capabilities : CP_OBJECT_cp_layer_renderer_capabilities, options : @Objc2Runtime.Bitflags[CpSupportedLayoutsOptions], index : UInt64) -> CpLayerRendererLayout raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_layer_renderer_capabilities_supported_layout", b"cp_layer_renderer_capabilities_supported_layout")
   @Objc2Runtime.require_os("cp_layer_renderer_capabilities_supported_layout", 260000, 0, 0, 0, 0, 0)
-  (objc2_ffi_cp_layer_renderer_capabilities_supported_layout(layer_capabilities.as_object(), options.reinterpret_as_int(), index.reinterpret_as_int64())).reinterpret_as_uint()
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_cp_layer_renderer_capabilities_supported_layout(layer_capabilities.as_object(), options.bits().to_int(), index.reinterpret_as_int64())) : CpLayerRendererLayout)
 }
 
 ///|
@@ -2729,10 +3040,10 @@ extern "C" fn objc2_ffi_cp_layer_renderer_configuration_get_layout(configuration
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_get_layout
-pub fn cp_layer_renderer_configuration_get_layout(configuration : CP_OBJECT_cp_layer_renderer_configuration) -> UInt raise @Objc2Runtime.CocoaError {
+pub fn cp_layer_renderer_configuration_get_layout(configuration : CP_OBJECT_cp_layer_renderer_configuration) -> CpLayerRendererLayout raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_layer_renderer_configuration_get_layout", b"cp_layer_renderer_configuration_get_layout")
   @Objc2Runtime.require_os("cp_layer_renderer_configuration_get_layout", 260000, 0, 0, 0, 0, 0)
-  (objc2_ffi_cp_layer_renderer_configuration_get_layout(configuration.as_object())).reinterpret_as_uint()
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_cp_layer_renderer_configuration_get_layout(configuration.as_object())) : CpLayerRendererLayout)
 }
 
 ///|
@@ -2758,10 +3069,10 @@ extern "C" fn objc2_ffi_cp_layer_renderer_configuration_set_layout(configuration
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_layer_renderer_configuration_set_layout
-pub fn cp_layer_renderer_configuration_set_layout(configuration : CP_OBJECT_cp_layer_renderer_configuration, layout : UInt) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn cp_layer_renderer_configuration_set_layout(configuration : CP_OBJECT_cp_layer_renderer_configuration, layout : CpLayerRendererLayout) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_layer_renderer_configuration_set_layout", b"cp_layer_renderer_configuration_set_layout")
   @Objc2Runtime.require_os("cp_layer_renderer_configuration_set_layout", 260000, 0, 0, 0, 0, 0)
-  objc2_ffi_cp_layer_renderer_configuration_set_layout(configuration.as_object(), layout.reinterpret_as_int())
+  objc2_ffi_cp_layer_renderer_configuration_set_layout(configuration.as_object(), @Objc2Runtime.enum_to_i32(layout))
 }
 
 ///|
@@ -4020,10 +4331,10 @@ extern "C" fn objc2_ffi_cp_drawable_get_state(drawable : CpDrawable) -> Int32 = 
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/drawable/state-swift.property
-pub fn cp_drawable_get_state(drawable : CpDrawable) -> UInt raise @Objc2Runtime.CocoaError {
+pub fn cp_drawable_get_state(drawable : CpDrawable) -> CpDrawableState raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_drawable_get_state", b"cp_drawable_get_state")
   @Objc2Runtime.require_os("cp_drawable_get_state", 260000, 0, 0, 0, 0, 0)
-  (objc2_ffi_cp_drawable_get_state(drawable)).reinterpret_as_uint()
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_cp_drawable_get_state(drawable)) : CpDrawableState)
 }
 
 ///|
@@ -4043,10 +4354,10 @@ extern "C" fn objc2_ffi_cp_drawable_get_target(drawable : CpDrawable) -> Int32 =
 /// target type.
 ///
 /// Since: macOS 26.0, visionOS 26.0 (floor macOS 14.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn cp_drawable_get_target(drawable : CpDrawable) -> UInt raise @Objc2Runtime.CocoaError {
+pub fn cp_drawable_get_target(drawable : CpDrawable) -> CpDrawableTarget raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_drawable_get_target", b"cp_drawable_get_target")
   @Objc2Runtime.require_os("cp_drawable_get_target", 260000, 0, 0, 0, 260000, 0)
-  (objc2_ffi_cp_drawable_get_target(drawable)).reinterpret_as_uint()
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_cp_drawable_get_target(drawable)) : CpDrawableTarget)
 }
 
 ///|
@@ -4559,10 +4870,10 @@ extern "C" fn objc2_pack_cp_frame_monocular_frustum_matrix_for_drawable_target(f
 /// Since: macOS 26.0, visionOS 26.0 (floor macOS 14.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_frame_monocular_frustum_matrix_for_drawable_target
-pub fn cp_frame_monocular_frustum_matrix_for_drawable_target(frame : CpFrame, drawable_target : UInt, normalized_device_coordinates_convension : Int32, view_index : UInt64, increase_tangents : (Double, Double, Double, Double), depth_range : (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn cp_frame_monocular_frustum_matrix_for_drawable_target(frame : CpFrame, drawable_target : CpDrawableTarget, normalized_device_coordinates_convension : Int32, view_index : UInt64, increase_tangents : (Double, Double, Double, Double), depth_range : (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_frame_monocular_frustum_matrix_for_drawable_target", b"cp_frame_monocular_frustum_matrix_for_drawable_target")
   @Objc2Runtime.require_os("cp_frame_monocular_frustum_matrix_for_drawable_target", 260000, 0, 0, 0, 260000, 0)
-  let objc2_v0 = objc2_pack_cp_frame_monocular_frustum_matrix_for_drawable_target(frame, drawable_target.reinterpret_as_int(), normalized_device_coordinates_convension, view_index.reinterpret_as_int64(), increase_tangents.0, increase_tangents.1, increase_tangents.2, increase_tangents.3, depth_range.0, depth_range.1)
+  let objc2_v0 = objc2_pack_cp_frame_monocular_frustum_matrix_for_drawable_target(frame, @Objc2Runtime.enum_to_i32(drawable_target), normalized_device_coordinates_convension, view_index.reinterpret_as_int64(), increase_tangents.0, increase_tangents.1, increase_tangents.2, increase_tangents.3, depth_range.0, depth_range.1)
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -4616,10 +4927,10 @@ extern "C" fn objc2_pack_cp_frame_binocular_frustum_matrix_for_drawable_target(f
 /// Since: macOS 26.0, visionOS 26.0 (floor macOS 14.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_frame_binocular_frustum_matrix_for_drawable_target
-pub fn cp_frame_binocular_frustum_matrix_for_drawable_target(frame : CpFrame, drawable_target : UInt, convention : Int32, increase_tangents : (Double, Double, Double, Double), depth_range : (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn cp_frame_binocular_frustum_matrix_for_drawable_target(frame : CpFrame, drawable_target : CpDrawableTarget, convention : Int32, increase_tangents : (Double, Double, Double, Double), depth_range : (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_frame_binocular_frustum_matrix_for_drawable_target", b"cp_frame_binocular_frustum_matrix_for_drawable_target")
   @Objc2Runtime.require_os("cp_frame_binocular_frustum_matrix_for_drawable_target", 260000, 0, 0, 0, 260000, 0)
-  let objc2_v0 = objc2_pack_cp_frame_binocular_frustum_matrix_for_drawable_target(frame, drawable_target.reinterpret_as_int(), convention, increase_tangents.0, increase_tangents.1, increase_tangents.2, increase_tangents.3, depth_range.0, depth_range.1)
+  let objc2_v0 = objc2_pack_cp_frame_binocular_frustum_matrix_for_drawable_target(frame, @Objc2Runtime.enum_to_i32(drawable_target), convention, increase_tangents.0, increase_tangents.1, increase_tangents.2, increase_tangents.3, depth_range.0, depth_range.1)
   (objc2_v0, @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2), @Objc2Runtime.lane_f64(3), @Objc2Runtime.lane_f64(4), @Objc2Runtime.lane_f64(5), @Objc2Runtime.lane_f64(6), @Objc2Runtime.lane_f64(7), @Objc2Runtime.lane_f64(8), @Objc2Runtime.lane_f64(9), @Objc2Runtime.lane_f64(10), @Objc2Runtime.lane_f64(11), @Objc2Runtime.lane_f64(12), @Objc2Runtime.lane_f64(13), @Objc2Runtime.lane_f64(14), @Objc2Runtime.lane_f64(15))
 }
 
@@ -4643,10 +4954,10 @@ extern "C" fn objc2_ffi_cp_frame_get_drawable_target_view_count(frame : CpFrame,
 /// Since: macOS 26.0, visionOS 26.0 (floor macOS 14.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/frame/drawabletargetviewcount(target:)
-pub fn cp_frame_get_drawable_target_view_count(frame : CpFrame, drawable_target : UInt) -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn cp_frame_get_drawable_target_view_count(frame : CpFrame, drawable_target : CpDrawableTarget) -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_frame_get_drawable_target_view_count", b"cp_frame_get_drawable_target_view_count")
   @Objc2Runtime.require_os("cp_frame_get_drawable_target_view_count", 260000, 0, 0, 0, 260000, 0)
-  (objc2_ffi_cp_frame_get_drawable_target_view_count(frame, drawable_target.reinterpret_as_int())).reinterpret_as_uint64()
+  (objc2_ffi_cp_frame_get_drawable_target_view_count(frame, @Objc2Runtime.enum_to_i32(drawable_target))).reinterpret_as_uint64()
 }
 
 ///|
@@ -4870,10 +5181,10 @@ extern "C" fn objc2_ffi_cp_layer_renderer_get_state(layer_renderer : Object) -> 
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/state-swift.property
-pub fn cp_layer_renderer_get_state(layer_renderer : CP_OBJECT_cp_layer_renderer) -> UInt raise @Objc2Runtime.CocoaError {
+pub fn cp_layer_renderer_get_state(layer_renderer : CP_OBJECT_cp_layer_renderer) -> CpLayerRendererState raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cp_layer_renderer_get_state", b"cp_layer_renderer_get_state")
   @Objc2Runtime.require_os("cp_layer_renderer_get_state", 260000, 0, 0, 0, 0, 0)
-  (objc2_ffi_cp_layer_renderer_get_state(layer_renderer.as_object())).reinterpret_as_uint()
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_cp_layer_renderer_get_state(layer_renderer.as_object())) : CpLayerRendererState)
 }
 
 ///|
@@ -5918,7 +6229,7 @@ pub fn CpDrawable::mtl4_encode_present(self : CpDrawable) -> Unit raise @Objc2Ru
 /// Since: macOS 26.0 (floor macOS 14.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/drawable/state-swift.property
-pub fn CpDrawable::state(self : CpDrawable) -> UInt raise @Objc2Runtime.CocoaError {
+pub fn CpDrawable::state(self : CpDrawable) -> CpDrawableState raise @Objc2Runtime.CocoaError {
   cp_drawable_get_state(self)
 }
 
@@ -5937,7 +6248,7 @@ pub fn CpDrawable::state(self : CpDrawable) -> UInt raise @Objc2Runtime.CocoaErr
 /// target type.
 ///
 /// Since: macOS 26.0, visionOS 26.0 (floor macOS 14.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn CpDrawable::target(self : CpDrawable) -> UInt raise @Objc2Runtime.CocoaError {
+pub fn CpDrawable::target(self : CpDrawable) -> CpDrawableTarget raise @Objc2Runtime.CocoaError {
   cp_drawable_get_target(self)
 }
 
@@ -6360,7 +6671,7 @@ pub fn CpFrame::end_submission(self : CpFrame) -> Unit raise @Objc2Runtime.Cocoa
 /// Since: macOS 26.0, visionOS 26.0 (floor macOS 14.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_frame_monocular_frustum_matrix_for_drawable_target
-pub fn CpFrame::monocular_frustum_matrix_for_drawable_target(self : CpFrame, drawable_target : UInt, normalized_device_coordinates_convension : Int32, view_index : UInt64, increase_tangents : (Double, Double, Double, Double), depth_range : (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn CpFrame::monocular_frustum_matrix_for_drawable_target(self : CpFrame, drawable_target : CpDrawableTarget, normalized_device_coordinates_convension : Int32, view_index : UInt64, increase_tangents : (Double, Double, Double, Double), depth_range : (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   cp_frame_monocular_frustum_matrix_for_drawable_target(self, drawable_target, normalized_device_coordinates_convension, view_index, increase_tangents, depth_range)
 }
 
@@ -6411,7 +6722,7 @@ pub fn CpFrame::monocular_frustum_matrix_for_drawable_target(self : CpFrame, dra
 /// Since: macOS 26.0, visionOS 26.0 (floor macOS 14.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/cp_frame_binocular_frustum_matrix_for_drawable_target
-pub fn CpFrame::binocular_frustum_matrix_for_drawable_target(self : CpFrame, drawable_target : UInt, convention : Int32, increase_tangents : (Double, Double, Double, Double), depth_range : (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
+pub fn CpFrame::binocular_frustum_matrix_for_drawable_target(self : CpFrame, drawable_target : CpDrawableTarget, convention : Int32, increase_tangents : (Double, Double, Double, Double), depth_range : (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError {
   cp_frame_binocular_frustum_matrix_for_drawable_target(self, drawable_target, convention, increase_tangents, depth_range)
 }
 
@@ -6433,7 +6744,7 @@ pub fn CpFrame::binocular_frustum_matrix_for_drawable_target(self : CpFrame, dra
 /// Since: macOS 26.0, visionOS 26.0 (floor macOS 14.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/compositorservices/layerrenderer/frame/drawabletargetviewcount(target:)
-pub fn CpFrame::drawable_target_view_count(self : CpFrame, drawable_target : UInt) -> UInt64 raise @Objc2Runtime.CocoaError {
+pub fn CpFrame::drawable_target_view_count(self : CpFrame, drawable_target : CpDrawableTarget) -> UInt64 raise @Objc2Runtime.CocoaError {
   cp_frame_get_drawable_target_view_count(self, drawable_target)
 }
 

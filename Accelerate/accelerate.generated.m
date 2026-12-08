@@ -838,10 +838,6 @@ void vDSP_biquad(void *__setup, void *__delay, void *__x, int64_t __ix, void *__
 ///|
 void vDSP_biquadD(void *__setup, void *__delay, void *__x, int64_t __ix, void *__y, int64_t __iy, int64_t __n);
 ///|
-void vDSP_biquadm(void *__setup, void *__x, int64_t __ix, void **__y, int64_t __iy, int64_t __n);
-///|
-void vDSP_biquadmD(void *__setup, void *__x, int64_t __ix, void **__y, int64_t __iy, int64_t __n);
-///|
 void vDSP_zrvadd(void *__a, int64_t __ia, void *__b, int64_t __ib, void *__c, int64_t __ic, int64_t __n);
 ///|
 void vDSP_zrvaddD(void *__a, int64_t __ia, void *__b, int64_t __ib, void *__c, int64_t __ic, int64_t __n);
@@ -4146,21 +4142,19 @@ int32_t BNNSArithmeticFilterApplyBatch(void *filter, int64_t batch_size, int64_t
 ///|
 int32_t BNNSApplyMultiheadAttention(void *f, int64_t batch_size, void *query, int64_t query_stride, void *key, int64_t key_stride, void *key_mask, int64_t key_mask_stride, void *value, int64_t value_stride, void *output, int64_t output_stride, void *add_to_attention, void *backprop_cache_size, void *backprop_cache, void *workspace_size, void *workspace);
 ///|
-int32_t BNNSOptimizerStep(int32_t function, void *optimizer_alg_fields, int64_t number_of_parameters, void **parameters, void *gradients, void **accumulators, void *filter_params);
-///|
 int32_t BNNSClipByValue(void *dest, void *src, float min_val, float max_val);
 ///|
 int32_t BNNSClipByNorm(void *dest, void *src, float max_norm, int32_t axis_flags);
 ///|
-int32_t BNNSClipByGlobalNorm(void **dest, void *src, int64_t count, float max_norm, float use_norm);
+int32_t BNNSClipByGlobalNorm(void *dest, void *src, int64_t count, float max_norm, float use_norm);
 ///|
 int32_t BNNSPoolingFilterApplyBackwardBatch(void *filter, int64_t batch_size, void *in_, int64_t in_stride, void *in_delta, int64_t in_delta_stride, void *out, int64_t out_stride, void *out_delta, int64_t out_delta_stride, void *bias_delta, void *indices, int64_t idx_stride);
 ///|
 int32_t BNNSFusedFilterApplyBackwardBatch(void *filter, int64_t batch_size, void *in_, int64_t in_stride, void *in_delta, int64_t in_delta_stride, void *out, int64_t out_stride, void *out_delta, int64_t out_delta_stride, void **delta_parameters);
 ///|
-int32_t BNNSFusedFilterApplyBackwardMultiInputBatch(void *filter, int64_t batch_size, int64_t number_of_inputs, void *in_, void *in_stride, void **in_delta, void *in_delta_stride, void *out, int64_t out_stride, void *out_delta, int64_t out_delta_stride, void **delta_parameters);
+int32_t BNNSFusedFilterApplyBackwardMultiInputBatch(void *filter, int64_t batch_size, int64_t number_of_inputs, void *in_, void *in_stride, void *in_delta, void *in_delta_stride, void *out, int64_t out_stride, void *out_delta, int64_t out_delta_stride, void **delta_parameters);
 ///|
-int32_t BNNSArithmeticFilterApplyBackwardBatch(void *filter, int64_t batch_size, int64_t number_of_inputs, void *in_, void *in_stride, void **in_delta, void *in_delta_stride, void *out, int64_t out_stride, void *out_delta, int64_t out_delta_stride);
+int32_t BNNSArithmeticFilterApplyBackwardBatch(void *filter, int64_t batch_size, int64_t number_of_inputs, void *in_, void *in_stride, void *in_delta, void *in_delta_stride, void *out, int64_t out_stride, void *out_delta, int64_t out_delta_stride);
 ///|
 int32_t BNNSApplyMultiheadAttentionBackward(void *f, int64_t batch_size, void *query, int64_t query_stride, void *query_param_delta, void *key, int64_t key_stride, void *key_mask, int64_t key_mask_stride, void *key_param_delta, void *value, int64_t value_stride, void *value_param_delta, void *add_to_attention, void *key_attn_bias_delta, void *value_attn_bias_delta, void *output, int64_t output_stride, void *output_param_delta, int64_t backprop_cache_size, void *backprop_cache, void *workspace_size, void *workspace);
 ///|
@@ -5997,22 +5991,6 @@ void objc2_vDSP_biquadD(void *__setup, void *__delay, double *__x_d, int64_t *__
     __x[__x_k] = (double)__x_d[__x_k * 1 + 0];
   }
   vDSP_biquadD(__setup, objc2_bytes_or_null(__delay), (void *)__x, __ix, objc2_bytes_or_null(__y), __iy, __n);
-}
-
-///|
-MOONBIT_FFI_EXPORT
-void *objc2_vDSP_biquadm(void *__setup, void *__x, int64_t __ix, int64_t __iy, int64_t __n) {
-  void *__y = 0;
-  vDSP_biquadm(__setup, __x, __ix, &__y, __iy, __n);
-  return __y;
-}
-
-///|
-MOONBIT_FFI_EXPORT
-void *objc2_vDSP_biquadmD(void *__setup, void *__x, int64_t __ix, int64_t __iy, int64_t __n) {
-  void *__y = 0;
-  vDSP_biquadmD(__setup, __x, __ix, &__y, __iy, __n);
-  return __y;
 }
 
 ///|
@@ -17115,21 +17093,6 @@ int32_t objc2_BNNSApplyMultiheadAttention(void *f, int64_t batch_size, void *que
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_BNNSOptimizerStep(int32_t function, void *optimizer_alg_fields, int64_t number_of_parameters, void *gradients, void *filter_params) {
-  void *parameters = 0;
-  void *accumulators = 0;
-  int32_t os_status = BNNSOptimizerStep(function, optimizer_alg_fields, number_of_parameters, &parameters, gradients, &accumulators, filter_params);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    objc2_set_lane_i64(1, 0);
-    return 0;
-  }
-  objc2_set_lane_i64(1, (int64_t)(intptr_t)accumulators);
-  return parameters;
-}
-
-///|
-MOONBIT_FFI_EXPORT
 int32_t objc2_BNNSClipByValue(void *dest, void *src, double min_val, double max_val) {
   return BNNSClipByValue(dest, src, (float)min_val, (float)max_val);
 }
@@ -17142,14 +17105,8 @@ int32_t objc2_BNNSClipByNorm(void *dest, void *src, double max_norm, int32_t axi
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_BNNSClipByGlobalNorm(void *src, int64_t count, double max_norm, double use_norm) {
-  void *dest = 0;
-  int32_t os_status = BNNSClipByGlobalNorm(&dest, src, count, (float)max_norm, (float)use_norm);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return dest;
+int32_t objc2_BNNSClipByGlobalNorm(void *dest, void *src, int64_t count, double max_norm, double use_norm) {
+  return BNNSClipByGlobalNorm(dest, src, count, (float)max_norm, (float)use_norm);
 }
 
 ///|
@@ -17172,29 +17129,20 @@ void *objc2_BNNSFusedFilterApplyBackwardBatch(void *filter, int64_t batch_size, 
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_BNNSFusedFilterApplyBackwardMultiInputBatch(void *filter, int64_t batch_size, int64_t number_of_inputs, void *in_, void *in_stride, void *in_delta_stride, void *out, int64_t out_stride, void *out_delta, int64_t out_delta_stride) {
-  void *in_delta = 0;
+void *objc2_BNNSFusedFilterApplyBackwardMultiInputBatch(void *filter, int64_t batch_size, int64_t number_of_inputs, void *in_, void *in_stride, void *in_delta, void *in_delta_stride, void *out, int64_t out_stride, void *out_delta, int64_t out_delta_stride) {
   void *delta_parameters = 0;
-  int32_t os_status = BNNSFusedFilterApplyBackwardMultiInputBatch(filter, batch_size, number_of_inputs, in_, objc2_bytes_or_null(in_stride), &in_delta, objc2_bytes_or_null(in_delta_stride), out, out_stride, out_delta, out_delta_stride, &delta_parameters);
+  int32_t os_status = BNNSFusedFilterApplyBackwardMultiInputBatch(filter, batch_size, number_of_inputs, in_, objc2_bytes_or_null(in_stride), in_delta, objc2_bytes_or_null(in_delta_stride), out, out_stride, out_delta, out_delta_stride, &delta_parameters);
   objc2_set_last_status(os_status);
   if (os_status != 0) {
-    objc2_set_lane_i64(1, 0);
     return 0;
   }
-  objc2_set_lane_i64(1, (int64_t)(intptr_t)delta_parameters);
-  return in_delta;
+  return delta_parameters;
 }
 
 ///|
 MOONBIT_FFI_EXPORT
-void *objc2_BNNSArithmeticFilterApplyBackwardBatch(void *filter, int64_t batch_size, int64_t number_of_inputs, void *in_, void *in_stride, void *in_delta_stride, void *out, int64_t out_stride, void *out_delta, int64_t out_delta_stride) {
-  void *in_delta = 0;
-  int32_t os_status = BNNSArithmeticFilterApplyBackwardBatch(filter, batch_size, number_of_inputs, in_, objc2_bytes_or_null(in_stride), &in_delta, objc2_bytes_or_null(in_delta_stride), out, out_stride, out_delta, out_delta_stride);
-  objc2_set_last_status(os_status);
-  if (os_status != 0) {
-    return 0;
-  }
-  return in_delta;
+int32_t objc2_BNNSArithmeticFilterApplyBackwardBatch(void *filter, int64_t batch_size, int64_t number_of_inputs, void *in_, void *in_stride, void *in_delta, void *in_delta_stride, void *out, int64_t out_stride, void *out_delta, int64_t out_delta_stride) {
+  return BNNSArithmeticFilterApplyBackwardBatch(filter, batch_size, number_of_inputs, in_, objc2_bytes_or_null(in_stride), in_delta, objc2_bytes_or_null(in_delta_stride), out, out_stride, out_delta, out_delta_stride);
 }
 
 ///|

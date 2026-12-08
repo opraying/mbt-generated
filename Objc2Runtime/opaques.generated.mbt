@@ -50,6 +50,98 @@ pub extend Acl with Eq::{equal, not_equal}
 
 ///|
 #external
+pub type Ipp
+
+///|
+pub extern "C" fn null_ipp() -> Ipp = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ipp_is_null(p : Ipp) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_ipp(p : Ipp) -> Ipp? {
+  if objc2_ipp_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_ipp_to_ptr(p : Ipp) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ipp_from_ptr(p : Ptr) -> Ipp = "objc2_assume_object"
+
+///|
+pub fn Ipp::as_ptr(self : Ipp) -> Ptr {
+  objc2_ipp_to_ptr(self)
+}
+
+///|
+pub fn Ipp::from_ptr(p : Ptr) -> Ipp {
+  objc2_ipp_from_ptr(p)
+}
+
+///|
+pub impl Eq for Ipp with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend Ipp with Eq::{equal, not_equal}
+
+///|
+#external
+pub type Http
+
+///|
+pub extern "C" fn null_http() -> Http = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_http_is_null(p : Http) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_http(p : Http) -> Http? {
+  if objc2_http_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_http_to_ptr(p : Http) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_http_from_ptr(p : Ptr) -> Http = "objc2_assume_object"
+
+///|
+pub fn Http::as_ptr(self : Http) -> Ptr {
+  objc2_http_to_ptr(self)
+}
+
+///|
+pub fn Http::from_ptr(p : Ptr) -> Http {
+  objc2_http_from_ptr(p)
+}
+
+///|
+pub impl Eq for Http with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend Http with Eq::{equal, not_equal}
+
+///|
+#external
 pub type GLsync
 
 ///|
@@ -139,6 +231,52 @@ pub impl Eq for GssOID with equal(self, other) {
 
 ///|
 pub extend GssOID with Eq::{equal, not_equal}
+
+///|
+#external
+pub type CupsJob
+
+///|
+pub extern "C" fn null_cupsjob() -> CupsJob = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsjob_is_null(p : CupsJob) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cupsjob(p : CupsJob) -> CupsJob? {
+  if objc2_cupsjob_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsjob_to_ptr(p : CupsJob) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsjob_from_ptr(p : Ptr) -> CupsJob = "objc2_assume_object"
+
+///|
+pub fn CupsJob::as_ptr(self : CupsJob) -> Ptr {
+  objc2_cupsjob_to_ptr(self)
+}
+
+///|
+pub fn CupsJob::from_ptr(p : Ptr) -> CupsJob {
+  objc2_cupsjob_from_ptr(p)
+}
+
+///|
+pub impl Eq for CupsJob with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CupsJob with Eq::{equal, not_equal}
 
 ///|
 #external
@@ -277,6 +415,236 @@ pub impl Eq for AclEntry with equal(self, other) {
 
 ///|
 pub extend AclEntry with Eq::{equal, not_equal}
+
+///|
+#external
+pub type CupsDest
+
+///|
+pub extern "C" fn null_cupsdest() -> CupsDest = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsdest_is_null(p : CupsDest) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cupsdest(p : CupsDest) -> CupsDest? {
+  if objc2_cupsdest_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsdest_to_ptr(p : CupsDest) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsdest_from_ptr(p : Ptr) -> CupsDest = "objc2_assume_object"
+
+///|
+pub fn CupsDest::as_ptr(self : CupsDest) -> Ptr {
+  objc2_cupsdest_to_ptr(self)
+}
+
+///|
+pub fn CupsDest::from_ptr(p : Ptr) -> CupsDest {
+  objc2_cupsdest_from_ptr(p)
+}
+
+///|
+pub impl Eq for CupsDest with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CupsDest with Eq::{equal, not_equal}
+
+///|
+#external
+pub type CupsFile
+
+///|
+pub extern "C" fn null_cupsfile() -> CupsFile = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsfile_is_null(p : CupsFile) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cupsfile(p : CupsFile) -> CupsFile? {
+  if objc2_cupsfile_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsfile_to_ptr(p : CupsFile) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsfile_from_ptr(p : Ptr) -> CupsFile = "objc2_assume_object"
+
+///|
+pub fn CupsFile::as_ptr(self : CupsFile) -> Ptr {
+  objc2_cupsfile_to_ptr(self)
+}
+
+///|
+pub fn CupsFile::from_ptr(p : Ptr) -> CupsFile {
+  objc2_cupsfile_from_ptr(p)
+}
+
+///|
+pub impl Eq for CupsFile with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CupsFile with Eq::{equal, not_equal}
+
+///|
+#external
+pub type EsClient
+
+///|
+pub extern "C" fn null_esclient() -> EsClient = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_esclient_is_null(p : EsClient) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_esclient(p : EsClient) -> EsClient? {
+  if objc2_esclient_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_esclient_to_ptr(p : EsClient) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_esclient_from_ptr(p : Ptr) -> EsClient = "objc2_assume_object"
+
+///|
+pub fn EsClient::as_ptr(self : EsClient) -> Ptr {
+  objc2_esclient_to_ptr(self)
+}
+
+///|
+pub fn EsClient::from_ptr(p : Ptr) -> EsClient {
+  objc2_esclient_from_ptr(p)
+}
+
+///|
+pub impl Eq for EsClient with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend EsClient with Eq::{equal, not_equal}
+
+///|
+#external
+pub type CupsArray
+
+///|
+pub extern "C" fn null_cupsarray() -> CupsArray = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsarray_is_null(p : CupsArray) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cupsarray(p : CupsArray) -> CupsArray? {
+  if objc2_cupsarray_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsarray_to_ptr(p : CupsArray) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsarray_from_ptr(p : Ptr) -> CupsArray = "objc2_assume_object"
+
+///|
+pub fn CupsArray::as_ptr(self : CupsArray) -> Ptr {
+  objc2_cupsarray_to_ptr(self)
+}
+
+///|
+pub fn CupsArray::from_ptr(p : Ptr) -> CupsArray {
+  objc2_cupsarray_from_ptr(p)
+}
+
+///|
+pub impl Eq for CupsArray with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CupsArray with Eq::{equal, not_equal}
+
+///|
+#external
+pub type CupsDinfo
+
+///|
+pub extern "C" fn null_cupsdinfo() -> CupsDinfo = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsdinfo_is_null(p : CupsDinfo) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cupsdinfo(p : CupsDinfo) -> CupsDinfo? {
+  if objc2_cupsdinfo_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsdinfo_to_ptr(p : CupsDinfo) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsdinfo_from_ptr(p : Ptr) -> CupsDinfo = "objc2_assume_object"
+
+///|
+pub fn CupsDinfo::as_ptr(self : CupsDinfo) -> Ptr {
+  objc2_cupsdinfo_to_ptr(self)
+}
+
+///|
+pub fn CupsDinfo::from_ptr(p : Ptr) -> CupsDinfo {
+  objc2_cupsdinfo_from_ptr(p)
+}
+
+///|
+pub impl Eq for CupsDinfo with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CupsDinfo with Eq::{equal, not_equal}
 
 ///|
 #external
@@ -556,6 +924,52 @@ pub extend AclPermset with Eq::{equal, not_equal}
 
 ///|
 #external
+pub type AuditToken
+
+///|
+pub extern "C" fn null_audittoken() -> AuditToken = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_audittoken_is_null(p : AuditToken) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_audittoken(p : AuditToken) -> AuditToken? {
+  if objc2_audittoken_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_audittoken_to_ptr(p : AuditToken) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_audittoken_from_ptr(p : Ptr) -> AuditToken = "objc2_assume_object"
+
+///|
+pub fn AuditToken::as_ptr(self : AuditToken) -> Ptr {
+  objc2_audittoken_to_ptr(self)
+}
+
+///|
+pub fn AuditToken::from_ptr(p : Ptr) -> AuditToken {
+  objc2_audittoken_from_ptr(p)
+}
+
+///|
+pub impl Eq for AuditToken with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend AuditToken with Eq::{equal, not_equal}
+
+///|
+#external
 pub type CSSMKEYPTR
 
 ///|
@@ -694,6 +1108,144 @@ pub extend ClDeviceId with Eq::{equal, not_equal}
 
 ///|
 #external
+pub type CupsOption
+
+///|
+pub extern "C" fn null_cupsoption() -> CupsOption = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsoption_is_null(p : CupsOption) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cupsoption(p : CupsOption) -> CupsOption? {
+  if objc2_cupsoption_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsoption_to_ptr(p : CupsOption) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsoption_from_ptr(p : Ptr) -> CupsOption = "objc2_assume_object"
+
+///|
+pub fn CupsOption::as_ptr(self : CupsOption) -> Ptr {
+  objc2_cupsoption_to_ptr(self)
+}
+
+///|
+pub fn CupsOption::from_ptr(p : Ptr) -> CupsOption {
+  objc2_cupsoption_from_ptr(p)
+}
+
+///|
+pub impl Eq for CupsOption with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CupsOption with Eq::{equal, not_equal}
+
+///|
+#external
+pub type CupsRaster
+
+///|
+pub extern "C" fn null_cupsraster() -> CupsRaster = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsraster_is_null(p : CupsRaster) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_cupsraster(p : CupsRaster) -> CupsRaster? {
+  if objc2_cupsraster_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsraster_to_ptr(p : CupsRaster) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_cupsraster_from_ptr(p : Ptr) -> CupsRaster = "objc2_assume_object"
+
+///|
+pub fn CupsRaster::as_ptr(self : CupsRaster) -> Ptr {
+  objc2_cupsraster_to_ptr(self)
+}
+
+///|
+pub fn CupsRaster::from_ptr(p : Ptr) -> CupsRaster {
+  objc2_cupsraster_from_ptr(p)
+}
+
+///|
+pub impl Eq for CupsRaster with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend CupsRaster with Eq::{equal, not_equal}
+
+///|
+#external
+pub type HvVcpuExit
+
+///|
+pub extern "C" fn null_hvvcpuexit() -> HvVcpuExit = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_hvvcpuexit_is_null(p : HvVcpuExit) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_hvvcpuexit(p : HvVcpuExit) -> HvVcpuExit? {
+  if objc2_hvvcpuexit_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_hvvcpuexit_to_ptr(p : HvVcpuExit) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_hvvcpuexit_from_ptr(p : Ptr) -> HvVcpuExit = "objc2_assume_object"
+
+///|
+pub fn HvVcpuExit::as_ptr(self : HvVcpuExit) -> Ptr {
+  objc2_hvvcpuexit_to_ptr(self)
+}
+
+///|
+pub fn HvVcpuExit::from_ptr(p : Ptr) -> HvVcpuExit {
+  objc2_hvvcpuexit_from_ptr(p)
+}
+
+///|
+pub impl Eq for HvVcpuExit with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend HvVcpuExit with Eq::{equal, not_equal}
+
+///|
+#external
 pub type LaunchData
 
 ///|
@@ -783,6 +1335,52 @@ pub impl Eq for MIDIDriver with equal(self, other) {
 
 ///|
 pub extend MIDIDriver with Eq::{equal, not_equal}
+
+///|
+#external
+pub type MallocZone
+
+///|
+pub extern "C" fn null_malloczone() -> MallocZone = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_malloczone_is_null(p : MallocZone) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_malloczone(p : MallocZone) -> MallocZone? {
+  if objc2_malloczone_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_malloczone_to_ptr(p : MallocZone) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_malloczone_from_ptr(p : Ptr) -> MallocZone = "objc2_assume_object"
+
+///|
+pub fn MallocZone::as_ptr(self : MallocZone) -> Ptr {
+  objc2_malloczone_to_ptr(self)
+}
+
+///|
+pub fn MallocZone::from_ptr(p : Ptr) -> MallocZone {
+  objc2_malloczone_from_ptr(p)
+}
+
+///|
+pub impl Eq for MallocZone with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend MallocZone with Eq::{equal, not_equal}
 
 ///|
 #external
@@ -878,6 +1476,52 @@ pub extend CSSMFIELDPTR with Eq::{equal, not_equal}
 
 ///|
 #external
+pub type EsMutedPaths
+
+///|
+pub extern "C" fn null_esmutedpaths() -> EsMutedPaths = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_esmutedpaths_is_null(p : EsMutedPaths) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_esmutedpaths(p : EsMutedPaths) -> EsMutedPaths? {
+  if objc2_esmutedpaths_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_esmutedpaths_to_ptr(p : EsMutedPaths) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_esmutedpaths_from_ptr(p : Ptr) -> EsMutedPaths = "objc2_assume_object"
+
+///|
+pub fn EsMutedPaths::as_ptr(self : EsMutedPaths) -> Ptr {
+  objc2_esmutedpaths_to_ptr(self)
+}
+
+///|
+pub fn EsMutedPaths::from_ptr(p : Ptr) -> EsMutedPaths {
+  objc2_esmutedpaths_from_ptr(p)
+}
+
+///|
+pub impl Eq for EsMutedPaths with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend EsMutedPaths with Eq::{equal, not_equal}
+
+///|
+#external
 pub type GssBufferSet
 
 ///|
@@ -921,6 +1565,52 @@ pub impl Eq for GssBufferSet with equal(self, other) {
 
 ///|
 pub extend GssBufferSet with Eq::{equal, not_equal}
+
+///|
+#external
+pub type IppAttribute
+
+///|
+pub extern "C" fn null_ippattribute() -> IppAttribute = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ippattribute_is_null(p : IppAttribute) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_ippattribute(p : IppAttribute) -> IppAttribute? {
+  if objc2_ippattribute_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_ippattribute_to_ptr(p : IppAttribute) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_ippattribute_from_ptr(p : Ptr) -> IppAttribute = "objc2_assume_object"
+
+///|
+pub fn IppAttribute::as_ptr(self : IppAttribute) -> Ptr {
+  objc2_ippattribute_to_ptr(self)
+}
+
+///|
+pub fn IppAttribute::from_ptr(p : Ptr) -> IppAttribute {
+  objc2_ippattribute_from_ptr(p)
+}
+
+///|
+pub impl Eq for IppAttribute with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend IppAttribute with Eq::{equal, not_equal}
 
 ///|
 #external
@@ -1429,6 +2119,52 @@ pub impl Eq for CSSMCERTGROUPPTR with equal(self, other) {
 
 ///|
 pub extend CSSMCERTGROUPPTR with Eq::{equal, not_equal}
+
+///|
+#external
+pub type EsMutedProcesses
+
+///|
+pub extern "C" fn null_esmutedprocesses() -> EsMutedProcesses = "objc2_null_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_esmutedprocesses_is_null(p : EsMutedProcesses) -> Bool = "objc2_is_null"
+
+///|
+pub fn adopt_esmutedprocesses(p : EsMutedProcesses) -> EsMutedProcesses? {
+  if objc2_esmutedprocesses_is_null(p) {
+    None
+  } else {
+    Some(p)
+  }
+}
+
+///|
+#borrow(p)
+extern "C" fn objc2_esmutedprocesses_to_ptr(p : EsMutedProcesses) -> Ptr = "objc2_assume_object"
+
+///|
+#borrow(p)
+extern "C" fn objc2_esmutedprocesses_from_ptr(p : Ptr) -> EsMutedProcesses = "objc2_assume_object"
+
+///|
+pub fn EsMutedProcesses::as_ptr(self : EsMutedProcesses) -> Ptr {
+  objc2_esmutedprocesses_to_ptr(self)
+}
+
+///|
+pub fn EsMutedProcesses::from_ptr(p : Ptr) -> EsMutedProcesses {
+  objc2_esmutedprocesses_from_ptr(p)
+}
+
+///|
+pub impl Eq for EsMutedProcesses with equal(self, other) {
+  objc2_ptr_eq(self.as_ptr(), other.as_ptr())
+}
+
+///|
+pub extend EsMutedProcesses with Eq::{equal, not_equal}
 
 ///|
 #external

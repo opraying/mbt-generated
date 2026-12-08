@@ -2,6 +2,902 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+/// C enum `NwTxtRecordFindKey`. Cases are `NwTxtRecordFindKey::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwTxtRecordFindKey(UInt)
+
+pub extend NwTxtRecordFindKey with Eq::{equal, not_equal}
+
+pub extend NwTxtRecordFindKey with Hash::{hash, hash_combine}
+
+pub extend NwTxtRecordFindKey with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwTxtRecordFindKey with @debug.Debug::{to_repr}
+
+pub impl Show for NwTxtRecordFindKey with output(self, logger) {
+  logger.write_string("NwTxtRecordFindKey(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwTxtRecordFindKey with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwTxtRecordFindKey with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwTxtRecordFindKey with from_raw(raw) {
+  NwTxtRecordFindKey(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwTxtRecordFindKey with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwInterfaceType`. Cases are `NwInterfaceType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwInterfaceType(UInt)
+
+pub extend NwInterfaceType with Eq::{equal, not_equal}
+
+pub extend NwInterfaceType with Hash::{hash, hash_combine}
+
+pub extend NwInterfaceType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwInterfaceType with @debug.Debug::{to_repr}
+
+pub impl Show for NwInterfaceType with output(self, logger) {
+  logger.write_string("NwInterfaceType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwInterfaceType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwInterfaceType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwInterfaceType with from_raw(raw) {
+  NwInterfaceType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwInterfaceType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwInterfaceRadioType`. Cases are `NwInterfaceRadioType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwInterfaceRadioType(UInt)
+
+pub extend NwInterfaceRadioType with Eq::{equal, not_equal}
+
+pub extend NwInterfaceRadioType with Hash::{hash, hash_combine}
+
+pub extend NwInterfaceRadioType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwInterfaceRadioType with @debug.Debug::{to_repr}
+
+pub impl Show for NwInterfaceRadioType with output(self, logger) {
+  logger.write_string("NwInterfaceRadioType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwInterfaceRadioType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwInterfaceRadioType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwInterfaceRadioType with from_raw(raw) {
+  NwInterfaceRadioType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwInterfaceRadioType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwEndpointType`. Cases are `NwEndpointType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwEndpointType(UInt)
+
+pub extend NwEndpointType with Eq::{equal, not_equal}
+
+pub extend NwEndpointType with Hash::{hash, hash_combine}
+
+pub extend NwEndpointType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwEndpointType with @debug.Debug::{to_repr}
+
+pub impl Show for NwEndpointType with output(self, logger) {
+  logger.write_string("NwEndpointType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwEndpointType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwEndpointType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwEndpointType with from_raw(raw) {
+  NwEndpointType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwEndpointType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwServiceClass`. Cases are `NwServiceClass::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwServiceClass(UInt)
+
+pub extend NwServiceClass with Eq::{equal, not_equal}
+
+pub extend NwServiceClass with Hash::{hash, hash_combine}
+
+pub extend NwServiceClass with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwServiceClass with @debug.Debug::{to_repr}
+
+pub impl Show for NwServiceClass with output(self, logger) {
+  logger.write_string("NwServiceClass(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwServiceClass with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwServiceClass with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwServiceClass with from_raw(raw) {
+  NwServiceClass(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwServiceClass with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwMultipathService`. Cases are `NwMultipathService::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwMultipathService(UInt)
+
+pub extend NwMultipathService with Eq::{equal, not_equal}
+
+pub extend NwMultipathService with Hash::{hash, hash_combine}
+
+pub extend NwMultipathService with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwMultipathService with @debug.Debug::{to_repr}
+
+pub impl Show for NwMultipathService with output(self, logger) {
+  logger.write_string("NwMultipathService(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwMultipathService with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwMultipathService with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwMultipathService with from_raw(raw) {
+  NwMultipathService(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwMultipathService with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwParametersExpiredDnsBehavior`. Cases are `NwParametersExpiredDnsBehavior::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwParametersExpiredDnsBehavior(UInt)
+
+pub extend NwParametersExpiredDnsBehavior with Eq::{equal, not_equal}
+
+pub extend NwParametersExpiredDnsBehavior with Hash::{hash, hash_combine}
+
+pub extend NwParametersExpiredDnsBehavior with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwParametersExpiredDnsBehavior with @debug.Debug::{to_repr}
+
+pub impl Show for NwParametersExpiredDnsBehavior with output(self, logger) {
+  logger.write_string("NwParametersExpiredDnsBehavior(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwParametersExpiredDnsBehavior with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwParametersExpiredDnsBehavior with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwParametersExpiredDnsBehavior with from_raw(raw) {
+  NwParametersExpiredDnsBehavior(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwParametersExpiredDnsBehavior with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwErrorDomain`. Cases are `NwErrorDomain::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwErrorDomain(UInt)
+
+pub extend NwErrorDomain with Eq::{equal, not_equal}
+
+pub extend NwErrorDomain with Hash::{hash, hash_combine}
+
+pub extend NwErrorDomain with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwErrorDomain with @debug.Debug::{to_repr}
+
+pub impl Show for NwErrorDomain with output(self, logger) {
+  logger.write_string("NwErrorDomain(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwErrorDomain with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwErrorDomain with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwErrorDomain with from_raw(raw) {
+  NwErrorDomain(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwErrorDomain with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwBrowserState`. Cases are `NwBrowserState::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwBrowserState(UInt)
+
+pub extend NwBrowserState with Eq::{equal, not_equal}
+
+pub extend NwBrowserState with Hash::{hash, hash_combine}
+
+pub extend NwBrowserState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwBrowserState with @debug.Debug::{to_repr}
+
+pub impl Show for NwBrowserState with output(self, logger) {
+  logger.write_string("NwBrowserState(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwBrowserState with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwBrowserState with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwBrowserState with from_raw(raw) {
+  NwBrowserState(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwBrowserState with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwPathStatus`. Cases are `NwPathStatus::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwPathStatus(UInt)
+
+pub extend NwPathStatus with Eq::{equal, not_equal}
+
+pub extend NwPathStatus with Hash::{hash, hash_combine}
+
+pub extend NwPathStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwPathStatus with @debug.Debug::{to_repr}
+
+pub impl Show for NwPathStatus with output(self, logger) {
+  logger.write_string("NwPathStatus(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwPathStatus with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwPathStatus with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwPathStatus with from_raw(raw) {
+  NwPathStatus(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwPathStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwPathUnsatisfiedReason`. Cases are `NwPathUnsatisfiedReason::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwPathUnsatisfiedReason(UInt)
+
+pub extend NwPathUnsatisfiedReason with Eq::{equal, not_equal}
+
+pub extend NwPathUnsatisfiedReason with Hash::{hash, hash_combine}
+
+pub extend NwPathUnsatisfiedReason with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwPathUnsatisfiedReason with @debug.Debug::{to_repr}
+
+pub impl Show for NwPathUnsatisfiedReason with output(self, logger) {
+  logger.write_string("NwPathUnsatisfiedReason(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwPathUnsatisfiedReason with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwPathUnsatisfiedReason with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwPathUnsatisfiedReason with from_raw(raw) {
+  NwPathUnsatisfiedReason(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwPathUnsatisfiedReason with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwConnectionState`. Cases are `NwConnectionState::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwConnectionState(UInt)
+
+pub extend NwConnectionState with Eq::{equal, not_equal}
+
+pub extend NwConnectionState with Hash::{hash, hash_combine}
+
+pub extend NwConnectionState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwConnectionState with @debug.Debug::{to_repr}
+
+pub impl Show for NwConnectionState with output(self, logger) {
+  logger.write_string("NwConnectionState(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwConnectionState with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwConnectionState with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwConnectionState with from_raw(raw) {
+  NwConnectionState(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwConnectionState with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwConnectionGroupState`. Cases are `NwConnectionGroupState::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwConnectionGroupState(UInt)
+
+pub extend NwConnectionGroupState with Eq::{equal, not_equal}
+
+pub extend NwConnectionGroupState with Hash::{hash, hash_combine}
+
+pub extend NwConnectionGroupState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwConnectionGroupState with @debug.Debug::{to_repr}
+
+pub impl Show for NwConnectionGroupState with output(self, logger) {
+  logger.write_string("NwConnectionGroupState(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwConnectionGroupState with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwConnectionGroupState with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwConnectionGroupState with from_raw(raw) {
+  NwConnectionGroupState(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwConnectionGroupState with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwReportResolutionSource`. Cases are `NwReportResolutionSource::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwReportResolutionSource(UInt)
+
+pub extend NwReportResolutionSource with Eq::{equal, not_equal}
+
+pub extend NwReportResolutionSource with Hash::{hash, hash_combine}
+
+pub extend NwReportResolutionSource with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwReportResolutionSource with @debug.Debug::{to_repr}
+
+pub impl Show for NwReportResolutionSource with output(self, logger) {
+  logger.write_string("NwReportResolutionSource(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwReportResolutionSource with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwReportResolutionSource with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwReportResolutionSource with from_raw(raw) {
+  NwReportResolutionSource(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwReportResolutionSource with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwReportResolutionProtocol`. Cases are `NwReportResolutionProtocol::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwReportResolutionProtocol(UInt)
+
+pub extend NwReportResolutionProtocol with Eq::{equal, not_equal}
+
+pub extend NwReportResolutionProtocol with Hash::{hash, hash_combine}
+
+pub extend NwReportResolutionProtocol with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwReportResolutionProtocol with @debug.Debug::{to_repr}
+
+pub impl Show for NwReportResolutionProtocol with output(self, logger) {
+  logger.write_string("NwReportResolutionProtocol(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwReportResolutionProtocol with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwReportResolutionProtocol with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwReportResolutionProtocol with from_raw(raw) {
+  NwReportResolutionProtocol(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwReportResolutionProtocol with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwDataTransferReportState`. Cases are `NwDataTransferReportState::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwDataTransferReportState(UInt)
+
+pub extend NwDataTransferReportState with Eq::{equal, not_equal}
+
+pub extend NwDataTransferReportState with Hash::{hash, hash_combine}
+
+pub extend NwDataTransferReportState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwDataTransferReportState with @debug.Debug::{to_repr}
+
+pub impl Show for NwDataTransferReportState with output(self, logger) {
+  logger.write_string("NwDataTransferReportState(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwDataTransferReportState with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwDataTransferReportState with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwDataTransferReportState with from_raw(raw) {
+  NwDataTransferReportState(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwDataTransferReportState with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwEthernetChannelState`. Cases are `NwEthernetChannelState::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwEthernetChannelState(UInt)
+
+pub extend NwEthernetChannelState with Eq::{equal, not_equal}
+
+pub extend NwEthernetChannelState with Hash::{hash, hash_combine}
+
+pub extend NwEthernetChannelState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwEthernetChannelState with @debug.Debug::{to_repr}
+
+pub impl Show for NwEthernetChannelState with output(self, logger) {
+  logger.write_string("NwEthernetChannelState(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwEthernetChannelState with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwEthernetChannelState with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwEthernetChannelState with from_raw(raw) {
+  NwEthernetChannelState(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwEthernetChannelState with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwFramerStartResult`. Cases are `NwFramerStartResult::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwFramerStartResult(UInt)
+
+pub extend NwFramerStartResult with Eq::{equal, not_equal}
+
+pub extend NwFramerStartResult with Hash::{hash, hash_combine}
+
+pub extend NwFramerStartResult with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwFramerStartResult with @debug.Debug::{to_repr}
+
+pub impl Show for NwFramerStartResult with output(self, logger) {
+  logger.write_string("NwFramerStartResult(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwFramerStartResult with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwFramerStartResult with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwFramerStartResult with from_raw(raw) {
+  NwFramerStartResult(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwFramerStartResult with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwIpVersion`. Cases are `NwIpVersion::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwIpVersion(UInt)
+
+pub extend NwIpVersion with Eq::{equal, not_equal}
+
+pub extend NwIpVersion with Hash::{hash, hash_combine}
+
+pub extend NwIpVersion with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwIpVersion with @debug.Debug::{to_repr}
+
+pub impl Show for NwIpVersion with output(self, logger) {
+  logger.write_string("NwIpVersion(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwIpVersion with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwIpVersion with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwIpVersion with from_raw(raw) {
+  NwIpVersion(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwIpVersion with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwIpLocalAddressPreference`. Cases are `NwIpLocalAddressPreference::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwIpLocalAddressPreference(UInt)
+
+pub extend NwIpLocalAddressPreference with Eq::{equal, not_equal}
+
+pub extend NwIpLocalAddressPreference with Hash::{hash, hash_combine}
+
+pub extend NwIpLocalAddressPreference with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwIpLocalAddressPreference with @debug.Debug::{to_repr}
+
+pub impl Show for NwIpLocalAddressPreference with output(self, logger) {
+  logger.write_string("NwIpLocalAddressPreference(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwIpLocalAddressPreference with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwIpLocalAddressPreference with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwIpLocalAddressPreference with from_raw(raw) {
+  NwIpLocalAddressPreference(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwIpLocalAddressPreference with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwIpEcnFlag`. Cases are `NwIpEcnFlag::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwIpEcnFlag(UInt)
+
+pub extend NwIpEcnFlag with Eq::{equal, not_equal}
+
+pub extend NwIpEcnFlag with Hash::{hash, hash_combine}
+
+pub extend NwIpEcnFlag with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwIpEcnFlag with @debug.Debug::{to_repr}
+
+pub impl Show for NwIpEcnFlag with output(self, logger) {
+  logger.write_string("NwIpEcnFlag(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwIpEcnFlag with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwIpEcnFlag with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwIpEcnFlag with from_raw(raw) {
+  NwIpEcnFlag(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwIpEcnFlag with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwListenerState`. Cases are `NwListenerState::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwListenerState(UInt)
+
+pub extend NwListenerState with Eq::{equal, not_equal}
+
+pub extend NwListenerState with Hash::{hash, hash_combine}
+
+pub extend NwListenerState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwListenerState with @debug.Debug::{to_repr}
+
+pub impl Show for NwListenerState with output(self, logger) {
+  logger.write_string("NwListenerState(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwListenerState with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwListenerState with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwListenerState with from_raw(raw) {
+  NwListenerState(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwListenerState with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwQuicStreamType`. Cases are `NwQuicStreamType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwQuicStreamType(UInt)
+
+pub extend NwQuicStreamType with Eq::{equal, not_equal}
+
+pub extend NwQuicStreamType with Hash::{hash, hash_combine}
+
+pub extend NwQuicStreamType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwQuicStreamType with @debug.Debug::{to_repr}
+
+pub impl Show for NwQuicStreamType with output(self, logger) {
+  logger.write_string("NwQuicStreamType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwQuicStreamType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwQuicStreamType with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwQuicStreamType with from_raw(raw) {
+  NwQuicStreamType(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwQuicStreamType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwMultipathVersion`. Cases are `NwMultipathVersion::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwMultipathVersion(Int)
+
+pub extend NwMultipathVersion with Eq::{equal, not_equal}
+
+pub extend NwMultipathVersion with Hash::{hash, hash_combine}
+
+pub extend NwMultipathVersion with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwMultipathVersion with @debug.Debug::{to_repr}
+
+pub impl Show for NwMultipathVersion with output(self, logger) {
+  logger.write_string("NwMultipathVersion(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwMultipathVersion with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwMultipathVersion with to_raw(self) {
+  self.0.to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwMultipathVersion with from_raw(raw) {
+  NwMultipathVersion(raw.to_int())
+}
+
+pub extend NwMultipathVersion with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwWsOpcode`. Cases are `NwWsOpcode::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwWsOpcode(Int)
+
+pub extend NwWsOpcode with Eq::{equal, not_equal}
+
+pub extend NwWsOpcode with Hash::{hash, hash_combine}
+
+pub extend NwWsOpcode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwWsOpcode with @debug.Debug::{to_repr}
+
+pub impl Show for NwWsOpcode with output(self, logger) {
+  logger.write_string("NwWsOpcode(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwWsOpcode with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwWsOpcode with to_raw(self) {
+  self.0.to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwWsOpcode with from_raw(raw) {
+  NwWsOpcode(raw.to_int())
+}
+
+pub extend NwWsOpcode with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwWsCloseCode`. Cases are `NwWsCloseCode::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwWsCloseCode(UInt)
+
+pub extend NwWsCloseCode with Eq::{equal, not_equal}
+
+pub extend NwWsCloseCode with Hash::{hash, hash_combine}
+
+pub extend NwWsCloseCode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwWsCloseCode with @debug.Debug::{to_repr}
+
+pub impl Show for NwWsCloseCode with output(self, logger) {
+  logger.write_string("NwWsCloseCode(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwWsCloseCode with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwWsCloseCode with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwWsCloseCode with from_raw(raw) {
+  NwWsCloseCode(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwWsCloseCode with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwWsVersion`. Cases are `NwWsVersion::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwWsVersion(UInt)
+
+pub extend NwWsVersion with Eq::{equal, not_equal}
+
+pub extend NwWsVersion with Hash::{hash, hash_combine}
+
+pub extend NwWsVersion with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwWsVersion with @debug.Debug::{to_repr}
+
+pub impl Show for NwWsVersion with output(self, logger) {
+  logger.write_string("NwWsVersion(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwWsVersion with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwWsVersion with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwWsVersion with from_raw(raw) {
+  NwWsVersion(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwWsVersion with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `NwWsResponseStatus`. Cases are `NwWsResponseStatus::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct NwWsResponseStatus(UInt)
+
+pub extend NwWsResponseStatus with Eq::{equal, not_equal}
+
+pub extend NwWsResponseStatus with Hash::{hash, hash_combine}
+
+pub extend NwWsResponseStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend NwWsResponseStatus with @debug.Debug::{to_repr}
+
+pub impl Show for NwWsResponseStatus with output(self, logger) {
+  logger.write_string("NwWsResponseStatus(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend NwWsResponseStatus with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for NwWsResponseStatus with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for NwWsResponseStatus with from_raw(raw) {
+  NwWsResponseStatus(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend NwWsResponseStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_create_flags_default
 pub const NW_FRAMER_CREATE_FLAGS_DEFAULT : Int64 = 0L
 
@@ -10,110 +906,265 @@ pub const NW_FRAMER_CREATE_FLAGS_DEFAULT : Int64 = 0L
 ///   non-ASCII characters, or has length greater than UINT8_MAX.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_find_key_invalid
+pub fn NwTxtRecordFindKey::invalid() -> NwTxtRecordFindKey {
+  NwTxtRecordFindKey(nw_txt_record_find_key_invalid)
+}
+
+/// Raw value of `NwTxtRecordFindKey::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_txt_record_find_key_invalid : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_find_key_not_present
+pub fn NwTxtRecordFindKey::not_present() -> NwTxtRecordFindKey {
+  NwTxtRecordFindKey(nw_txt_record_find_key_not_present)
+}
+
+/// Raw value of `NwTxtRecordFindKey::not_present()` (usable as a `match` pattern on `.0`).
 pub let nw_txt_record_find_key_not_present : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_find_key_no_value
+pub fn NwTxtRecordFindKey::no_value() -> NwTxtRecordFindKey {
+  NwTxtRecordFindKey(nw_txt_record_find_key_no_value)
+}
+
+/// Raw value of `NwTxtRecordFindKey::no_value()` (usable as a `match` pattern on `.0`).
 pub let nw_txt_record_find_key_no_value : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_find_key_empty_value
+pub fn NwTxtRecordFindKey::empty_value() -> NwTxtRecordFindKey {
+  NwTxtRecordFindKey(nw_txt_record_find_key_empty_value)
+}
+
+/// Raw value of `NwTxtRecordFindKey::empty_value()` (usable as a `match` pattern on `.0`).
 pub let nw_txt_record_find_key_empty_value : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_find_key_non_empty_value
+pub fn NwTxtRecordFindKey::non_empty_value() -> NwTxtRecordFindKey {
+  NwTxtRecordFindKey(nw_txt_record_find_key_non_empty_value)
+}
+
+/// Raw value of `NwTxtRecordFindKey::non_empty_value()` (usable as a `match` pattern on `.0`).
 pub let nw_txt_record_find_key_non_empty_value : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_interface_type_other
+pub fn NwInterfaceType::other() -> NwInterfaceType {
+  NwInterfaceType(nw_interface_type_other)
+}
+
+/// Raw value of `NwInterfaceType::other()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_type_other : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_interface_type_wifi
+pub fn NwInterfaceType::wifi() -> NwInterfaceType {
+  NwInterfaceType(nw_interface_type_wifi)
+}
+
+/// Raw value of `NwInterfaceType::wifi()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_type_wifi : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_interface_type_cellular
+pub fn NwInterfaceType::cellular() -> NwInterfaceType {
+  NwInterfaceType(nw_interface_type_cellular)
+}
+
+/// Raw value of `NwInterfaceType::cellular()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_type_cellular : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_interface_type_wired
+pub fn NwInterfaceType::wired() -> NwInterfaceType {
+  NwInterfaceType(nw_interface_type_wired)
+}
+
+/// Raw value of `NwInterfaceType::wired()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_type_wired : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_interface_type_loopback
+pub fn NwInterfaceType::loopback() -> NwInterfaceType {
+  NwInterfaceType(nw_interface_type_loopback)
+}
+
+/// Raw value of `NwInterfaceType::loopback()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_type_loopback : UInt = 4U
 
 ///|
+pub fn NwInterfaceRadioType::unknown() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_unknown)
+}
+
+/// Raw value of `NwInterfaceRadioType::unknown()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_unknown : UInt = 0U
 
 ///|
+pub fn NwInterfaceRadioType::wifi_b() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_wifi_b)
+}
+
+/// Raw value of `NwInterfaceRadioType::wifi_b()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_wifi_b : UInt = 1U
 
 ///|
+pub fn NwInterfaceRadioType::wifi_a() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_wifi_a)
+}
+
+/// Raw value of `NwInterfaceRadioType::wifi_a()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_wifi_a : UInt = 2U
 
 ///|
+pub fn NwInterfaceRadioType::wifi_g() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_wifi_g)
+}
+
+/// Raw value of `NwInterfaceRadioType::wifi_g()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_wifi_g : UInt = 3U
 
 ///|
+pub fn NwInterfaceRadioType::wifi_n() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_wifi_n)
+}
+
+/// Raw value of `NwInterfaceRadioType::wifi_n()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_wifi_n : UInt = 4U
 
 ///|
+pub fn NwInterfaceRadioType::wifi_ac() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_wifi_ac)
+}
+
+/// Raw value of `NwInterfaceRadioType::wifi_ac()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_wifi_ac : UInt = 5U
 
 ///|
+pub fn NwInterfaceRadioType::wifi_ax() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_wifi_ax)
+}
+
+/// Raw value of `NwInterfaceRadioType::wifi_ax()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_wifi_ax : UInt = 6U
 
 ///|
+pub fn NwInterfaceRadioType::cell_lte() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_cell_lte)
+}
+
+/// Raw value of `NwInterfaceRadioType::cell_lte()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_cell_lte : UInt = 128U
 
 ///|
+pub fn NwInterfaceRadioType::cell_endc_sub6() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_cell_endc_sub6)
+}
+
+/// Raw value of `NwInterfaceRadioType::cell_endc_sub6()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_cell_endc_sub6 : UInt = 129U
 
 ///|
+pub fn NwInterfaceRadioType::cell_endc_mmw() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_cell_endc_mmw)
+}
+
+/// Raw value of `NwInterfaceRadioType::cell_endc_mmw()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_cell_endc_mmw : UInt = 130U
 
 ///|
+pub fn NwInterfaceRadioType::cell_nr_sa_sub6() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_cell_nr_sa_sub6)
+}
+
+/// Raw value of `NwInterfaceRadioType::cell_nr_sa_sub6()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_cell_nr_sa_sub6 : UInt = 131U
 
 ///|
+pub fn NwInterfaceRadioType::cell_nr_sa_mmw() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_cell_nr_sa_mmw)
+}
+
+/// Raw value of `NwInterfaceRadioType::cell_nr_sa_mmw()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_cell_nr_sa_mmw : UInt = 132U
 
 ///|
+pub fn NwInterfaceRadioType::cell_wcdma() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_cell_wcdma)
+}
+
+/// Raw value of `NwInterfaceRadioType::cell_wcdma()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_cell_wcdma : UInt = 133U
 
 ///|
+pub fn NwInterfaceRadioType::cell_gsm() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_cell_gsm)
+}
+
+/// Raw value of `NwInterfaceRadioType::cell_gsm()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_cell_gsm : UInt = 134U
 
 ///|
+pub fn NwInterfaceRadioType::cell_cdma() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_cell_cdma)
+}
+
+/// Raw value of `NwInterfaceRadioType::cell_cdma()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_cell_cdma : UInt = 135U
 
 ///|
+pub fn NwInterfaceRadioType::cell_evdo() -> NwInterfaceRadioType {
+  NwInterfaceRadioType(nw_interface_radio_type_cell_evdo)
+}
+
+/// Raw value of `NwInterfaceRadioType::cell_evdo()` (usable as a `match` pattern on `.0`).
 pub let nw_interface_radio_type_cell_evdo : UInt = 136U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_type_invalid
+pub fn NwEndpointType::invalid() -> NwEndpointType {
+  NwEndpointType(nw_endpoint_type_invalid)
+}
+
+/// Raw value of `NwEndpointType::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_endpoint_type_invalid : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_type_address
+pub fn NwEndpointType::address() -> NwEndpointType {
+  NwEndpointType(nw_endpoint_type_address)
+}
+
+/// Raw value of `NwEndpointType::address()` (usable as a `match` pattern on `.0`).
 pub let nw_endpoint_type_address : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_type_host
+pub fn NwEndpointType::host() -> NwEndpointType {
+  NwEndpointType(nw_endpoint_type_host)
+}
+
+/// Raw value of `NwEndpointType::host()` (usable as a `match` pattern on `.0`).
 pub let nw_endpoint_type_host : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_type_bonjour_service
+pub fn NwEndpointType::bonjour_service() -> NwEndpointType {
+  NwEndpointType(nw_endpoint_type_bonjour_service)
+}
+
+/// Raw value of `NwEndpointType::bonjour_service()` (usable as a `match` pattern on `.0`).
 pub let nw_endpoint_type_bonjour_service : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_type_url
+pub fn NwEndpointType::url() -> NwEndpointType {
+  NwEndpointType(nw_endpoint_type_url)
+}
+
+/// Raw value of `NwEndpointType::url()` (usable as a `match` pattern on `.0`).
 pub let nw_endpoint_type_url : UInt = 4U
 
 ///|
@@ -126,58 +1177,128 @@ pub let nw_parameters_attribution_user : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_service_class_best_effort
+pub fn NwServiceClass::best_effort() -> NwServiceClass {
+  NwServiceClass(nw_service_class_best_effort)
+}
+
+/// Raw value of `NwServiceClass::best_effort()` (usable as a `match` pattern on `.0`).
 pub let nw_service_class_best_effort : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_service_class_background
+pub fn NwServiceClass::background() -> NwServiceClass {
+  NwServiceClass(nw_service_class_background)
+}
+
+/// Raw value of `NwServiceClass::background()` (usable as a `match` pattern on `.0`).
 pub let nw_service_class_background : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_service_class_interactive_video
+pub fn NwServiceClass::interactive_video() -> NwServiceClass {
+  NwServiceClass(nw_service_class_interactive_video)
+}
+
+/// Raw value of `NwServiceClass::interactive_video()` (usable as a `match` pattern on `.0`).
 pub let nw_service_class_interactive_video : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_service_class_interactive_voice
+pub fn NwServiceClass::interactive_voice() -> NwServiceClass {
+  NwServiceClass(nw_service_class_interactive_voice)
+}
+
+/// Raw value of `NwServiceClass::interactive_voice()` (usable as a `match` pattern on `.0`).
 pub let nw_service_class_interactive_voice : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_service_class_responsive_data
+pub fn NwServiceClass::responsive_data() -> NwServiceClass {
+  NwServiceClass(nw_service_class_responsive_data)
+}
+
+/// Raw value of `NwServiceClass::responsive_data()` (usable as a `match` pattern on `.0`).
 pub let nw_service_class_responsive_data : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_service_class_signaling
+pub fn NwServiceClass::signaling() -> NwServiceClass {
+  NwServiceClass(nw_service_class_signaling)
+}
+
+/// Raw value of `NwServiceClass::signaling()` (usable as a `match` pattern on `.0`).
 pub let nw_service_class_signaling : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_multipath_service_disabled
+pub fn NwMultipathService::disabled() -> NwMultipathService {
+  NwMultipathService(nw_multipath_service_disabled)
+}
+
+/// Raw value of `NwMultipathService::disabled()` (usable as a `match` pattern on `.0`).
 pub let nw_multipath_service_disabled : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_multipath_service_handover
+pub fn NwMultipathService::handover() -> NwMultipathService {
+  NwMultipathService(nw_multipath_service_handover)
+}
+
+/// Raw value of `NwMultipathService::handover()` (usable as a `match` pattern on `.0`).
 pub let nw_multipath_service_handover : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_multipath_service_interactive
+pub fn NwMultipathService::interactive() -> NwMultipathService {
+  NwMultipathService(nw_multipath_service_interactive)
+}
+
+/// Raw value of `NwMultipathService::interactive()` (usable as a `match` pattern on `.0`).
 pub let nw_multipath_service_interactive : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_multipath_service_aggregate
+pub fn NwMultipathService::aggregate() -> NwMultipathService {
+  NwMultipathService(nw_multipath_service_aggregate)
+}
+
+/// Raw value of `NwMultipathService::aggregate()` (usable as a `match` pattern on `.0`).
 pub let nw_multipath_service_aggregate : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_expired_dns_behavior_default
+pub fn NwParametersExpiredDnsBehavior::default() -> NwParametersExpiredDnsBehavior {
+  NwParametersExpiredDnsBehavior(nw_parameters_expired_dns_behavior_default)
+}
+
+/// Raw value of `NwParametersExpiredDnsBehavior::default()` (usable as a `match` pattern on `.0`).
 pub let nw_parameters_expired_dns_behavior_default : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_expired_dns_behavior_allow
+pub fn NwParametersExpiredDnsBehavior::allow() -> NwParametersExpiredDnsBehavior {
+  NwParametersExpiredDnsBehavior(nw_parameters_expired_dns_behavior_allow)
+}
+
+/// Raw value of `NwParametersExpiredDnsBehavior::allow()` (usable as a `match` pattern on `.0`).
 pub let nw_parameters_expired_dns_behavior_allow : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_expired_dns_behavior_prohibit
+pub fn NwParametersExpiredDnsBehavior::prohibit() -> NwParametersExpiredDnsBehavior {
+  NwParametersExpiredDnsBehavior(nw_parameters_expired_dns_behavior_prohibit)
+}
+
+/// Raw value of `NwParametersExpiredDnsBehavior::prohibit()` (usable as a `match` pattern on `.0`).
 pub let nw_parameters_expired_dns_behavior_prohibit : UInt = 2U
 
 ///|
 /// This should only be set for hostnames whose resolutions are not expected to change across networks.
+pub fn NwParametersExpiredDnsBehavior::persistent() -> NwParametersExpiredDnsBehavior {
+  NwParametersExpiredDnsBehavior(nw_parameters_expired_dns_behavior_persistent)
+}
+
+/// Raw value of `NwParametersExpiredDnsBehavior::persistent()` (usable as a `match` pattern on `.0`).
 pub let nw_parameters_expired_dns_behavior_persistent : UInt = 3U
 
 ///|
@@ -212,22 +1333,47 @@ pub let nw_browse_result_change_txt_record_changed : UInt = 32U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_error_domain_invalid
+pub fn NwErrorDomain::invalid() -> NwErrorDomain {
+  NwErrorDomain(nw_error_domain_invalid)
+}
+
+/// Raw value of `NwErrorDomain::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_error_domain_invalid : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_error_domain_posix
+pub fn NwErrorDomain::posix() -> NwErrorDomain {
+  NwErrorDomain(nw_error_domain_posix)
+}
+
+/// Raw value of `NwErrorDomain::posix()` (usable as a `match` pattern on `.0`).
 pub let nw_error_domain_posix : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_error_domain_dns
+pub fn NwErrorDomain::dns() -> NwErrorDomain {
+  NwErrorDomain(nw_error_domain_dns)
+}
+
+/// Raw value of `NwErrorDomain::dns()` (usable as a `match` pattern on `.0`).
 pub let nw_error_domain_dns : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_error_domain_tls
+pub fn NwErrorDomain::tls() -> NwErrorDomain {
+  NwErrorDomain(nw_error_domain_tls)
+}
+
+/// Raw value of `NwErrorDomain::tls()` (usable as a `match` pattern on `.0`).
 pub let nw_error_domain_tls : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_error_domain_wifi_aware
+pub fn NwErrorDomain::wifi_aware() -> NwErrorDomain {
+  NwErrorDomain(nw_error_domain_wifi_aware)
+}
+
+/// Raw value of `NwErrorDomain::wifi_aware()` (usable as a `match` pattern on `.0`).
 pub let nw_error_domain_wifi_aware : UInt = 4U
 
 ///|
@@ -235,6 +1381,11 @@ pub let nw_error_domain_wifi_aware : UInt = 4U
 ///   handler and can be treated as an unexpected value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_state_invalid
+pub fn NwBrowserState::invalid() -> NwBrowserState {
+  NwBrowserState(nw_browser_state_invalid)
+}
+
+/// Raw value of `NwBrowserState::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_browser_state_invalid : UInt = 0U
 
 ///|
@@ -242,6 +1393,11 @@ pub let nw_browser_state_invalid : UInt = 0U
 /// occur when the browser is in this state.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_state_ready
+pub fn NwBrowserState::ready() -> NwBrowserState {
+  NwBrowserState(nw_browser_state_ready)
+}
+
+/// Raw value of `NwBrowserState::ready()` (usable as a `match` pattern on `.0`).
 pub let nw_browser_state_ready : UInt = 1U
 
 ///|
@@ -249,6 +1405,11 @@ pub let nw_browser_state_ready : UInt = 1U
 /// it. Instead, cancel the browser and create a new browser object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_state_failed
+pub fn NwBrowserState::failed() -> NwBrowserState {
+  NwBrowserState(nw_browser_state_failed)
+}
+
+/// Raw value of `NwBrowserState::failed()` (usable as a `match` pattern on `.0`).
 pub let nw_browser_state_failed : UInt = 2U
 
 ///|
@@ -256,43 +1417,98 @@ pub let nw_browser_state_failed : UInt = 2U
 /// browser to restart it. Instead, create a new browser object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_state_cancelled
+pub fn NwBrowserState::cancelled() -> NwBrowserState {
+  NwBrowserState(nw_browser_state_cancelled)
+}
+
+/// Raw value of `NwBrowserState::cancelled()` (usable as a `match` pattern on `.0`).
 pub let nw_browser_state_cancelled : UInt = 3U
 
 ///|
 /// Results will not be delivered until the browser moves into the ready
 /// state. A browser can move from the ready state into the waiting state.
 /// The associated error indicates why the browser is unable to browse.
+pub fn NwBrowserState::waiting() -> NwBrowserState {
+  NwBrowserState(nw_browser_state_waiting)
+}
+
+/// Raw value of `NwBrowserState::waiting()` (usable as a `match` pattern on `.0`).
 pub let nw_browser_state_waiting : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_path_status_invalid
+pub fn NwPathStatus::invalid() -> NwPathStatus {
+  NwPathStatus(nw_path_status_invalid)
+}
+
+/// Raw value of `NwPathStatus::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_path_status_invalid : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_path_status_satisfied
+pub fn NwPathStatus::satisfied() -> NwPathStatus {
+  NwPathStatus(nw_path_status_satisfied)
+}
+
+/// Raw value of `NwPathStatus::satisfied()` (usable as a `match` pattern on `.0`).
 pub let nw_path_status_satisfied : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_path_status_unsatisfied
+pub fn NwPathStatus::unsatisfied() -> NwPathStatus {
+  NwPathStatus(nw_path_status_unsatisfied)
+}
+
+/// Raw value of `NwPathStatus::unsatisfied()` (usable as a `match` pattern on `.0`).
 pub let nw_path_status_unsatisfied : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_path_status_satisfiable
+pub fn NwPathStatus::satisfiable() -> NwPathStatus {
+  NwPathStatus(nw_path_status_satisfiable)
+}
+
+/// Raw value of `NwPathStatus::satisfiable()` (usable as a `match` pattern on `.0`).
 pub let nw_path_status_satisfiable : UInt = 3U
 
 ///|
+pub fn NwPathUnsatisfiedReason::not_available() -> NwPathUnsatisfiedReason {
+  NwPathUnsatisfiedReason(nw_path_unsatisfied_reason_not_available)
+}
+
+/// Raw value of `NwPathUnsatisfiedReason::not_available()` (usable as a `match` pattern on `.0`).
 pub let nw_path_unsatisfied_reason_not_available : UInt = 0U
 
 ///|
+pub fn NwPathUnsatisfiedReason::cellular_denied() -> NwPathUnsatisfiedReason {
+  NwPathUnsatisfiedReason(nw_path_unsatisfied_reason_cellular_denied)
+}
+
+/// Raw value of `NwPathUnsatisfiedReason::cellular_denied()` (usable as a `match` pattern on `.0`).
 pub let nw_path_unsatisfied_reason_cellular_denied : UInt = 1U
 
 ///|
+pub fn NwPathUnsatisfiedReason::wifi_denied() -> NwPathUnsatisfiedReason {
+  NwPathUnsatisfiedReason(nw_path_unsatisfied_reason_wifi_denied)
+}
+
+/// Raw value of `NwPathUnsatisfiedReason::wifi_denied()` (usable as a `match` pattern on `.0`).
 pub let nw_path_unsatisfied_reason_wifi_denied : UInt = 2U
 
 ///|
+pub fn NwPathUnsatisfiedReason::local_network_denied() -> NwPathUnsatisfiedReason {
+  NwPathUnsatisfiedReason(nw_path_unsatisfied_reason_local_network_denied)
+}
+
+/// Raw value of `NwPathUnsatisfiedReason::local_network_denied()` (usable as a `match` pattern on `.0`).
 pub let nw_path_unsatisfied_reason_local_network_denied : UInt = 3U
 
 ///|
+pub fn NwPathUnsatisfiedReason::vpn_inactive() -> NwPathUnsatisfiedReason {
+  NwPathUnsatisfiedReason(nw_path_unsatisfied_reason_vpn_inactive)
+}
+
+/// Raw value of `NwPathUnsatisfiedReason::vpn_inactive()` (usable as a `match` pattern on `.0`).
 pub let nw_path_unsatisfied_reason_vpn_inactive : UInt = 4U
 
 ///|
@@ -316,26 +1532,56 @@ pub let nw_link_quality_good : Int = 30
 ///   an unexpected value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_state_invalid
+pub fn NwConnectionState::invalid() -> NwConnectionState {
+  NwConnectionState(nw_connection_state_invalid)
+}
+
+/// Raw value of `NwConnectionState::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_connection_state_invalid : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_state_waiting
+pub fn NwConnectionState::waiting() -> NwConnectionState {
+  NwConnectionState(nw_connection_state_waiting)
+}
+
+/// Raw value of `NwConnectionState::waiting()` (usable as a `match` pattern on `.0`).
 pub let nw_connection_state_waiting : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_state_preparing
+pub fn NwConnectionState::preparing() -> NwConnectionState {
+  NwConnectionState(nw_connection_state_preparing)
+}
+
+/// Raw value of `NwConnectionState::preparing()` (usable as a `match` pattern on `.0`).
 pub let nw_connection_state_preparing : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_state_ready
+pub fn NwConnectionState::ready() -> NwConnectionState {
+  NwConnectionState(nw_connection_state_ready)
+}
+
+/// Raw value of `NwConnectionState::ready()` (usable as a `match` pattern on `.0`).
 pub let nw_connection_state_ready : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_state_failed
+pub fn NwConnectionState::failed() -> NwConnectionState {
+  NwConnectionState(nw_connection_state_failed)
+}
+
+/// Raw value of `NwConnectionState::failed()` (usable as a `match` pattern on `.0`).
 pub let nw_connection_state_failed : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_state_cancelled
+pub fn NwConnectionState::cancelled() -> NwConnectionState {
+  NwConnectionState(nw_connection_state_cancelled)
+}
+
+/// Raw value of `NwConnectionState::cancelled()` (usable as a `match` pattern on `.0`).
 pub let nw_connection_state_cancelled : UInt = 5U
 
 ///|
@@ -343,18 +1589,33 @@ pub let nw_connection_state_cancelled : UInt = 5U
 ///   handler and can be treated as an unexpected value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_state_invalid
+pub fn NwConnectionGroupState::invalid() -> NwConnectionGroupState {
+  NwConnectionGroupState(nw_connection_group_state_invalid)
+}
+
+/// Raw value of `NwConnectionGroupState::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_connection_group_state_invalid : UInt = 0U
 
 ///|
 ///   before being able to receive and process incoming messages.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_state_waiting
+pub fn NwConnectionGroupState::waiting() -> NwConnectionGroupState {
+  NwConnectionGroupState(nw_connection_group_state_waiting)
+}
+
+/// Raw value of `NwConnectionGroupState::waiting()` (usable as a `match` pattern on `.0`).
 pub let nw_connection_group_state_waiting : UInt = 1U
 
 ///|
 ///   process incoming messages.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_state_ready
+pub fn NwConnectionGroupState::ready() -> NwConnectionGroupState {
+  NwConnectionGroupState(nw_connection_group_state_ready)
+}
+
+/// Raw value of `NwConnectionGroupState::ready()` (usable as a `match` pattern on `.0`).
 pub let nw_connection_group_state_ready : UInt = 2U
 
 ///|
@@ -362,6 +1623,11 @@ pub let nw_connection_group_state_ready : UInt = 2U
 ///   if you wish to continue processing incoming messages.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_state_failed
+pub fn NwConnectionGroupState::failed() -> NwConnectionGroupState {
+  NwConnectionGroupState(nw_connection_group_state_failed)
+}
+
+/// Raw value of `NwConnectionGroupState::failed()` (usable as a `match` pattern on `.0`).
 pub let nw_connection_group_state_failed : UInt = 3U
 
 ///|
@@ -369,46 +1635,101 @@ pub let nw_connection_group_state_failed : UInt = 3U
 ///   processing incoming messages.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_state_cancelled
+pub fn NwConnectionGroupState::cancelled() -> NwConnectionGroupState {
+  NwConnectionGroupState(nw_connection_group_state_cancelled)
+}
+
+/// Raw value of `NwConnectionGroupState::cancelled()` (usable as a `match` pattern on `.0`).
 pub let nw_connection_group_state_cancelled : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_report_resolution_source_query
+pub fn NwReportResolutionSource::query() -> NwReportResolutionSource {
+  NwReportResolutionSource(nw_report_resolution_source_query)
+}
+
+/// Raw value of `NwReportResolutionSource::query()` (usable as a `match` pattern on `.0`).
 pub let nw_report_resolution_source_query : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_report_resolution_source_cache
+pub fn NwReportResolutionSource::cache() -> NwReportResolutionSource {
+  NwReportResolutionSource(nw_report_resolution_source_cache)
+}
+
+/// Raw value of `NwReportResolutionSource::cache()` (usable as a `match` pattern on `.0`).
 pub let nw_report_resolution_source_cache : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_report_resolution_source_expired_cache
+pub fn NwReportResolutionSource::expired_cache() -> NwReportResolutionSource {
+  NwReportResolutionSource(nw_report_resolution_source_expired_cache)
+}
+
+/// Raw value of `NwReportResolutionSource::expired_cache()` (usable as a `match` pattern on `.0`).
 pub let nw_report_resolution_source_expired_cache : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_report_resolution_protocol_unknown
+pub fn NwReportResolutionProtocol::unknown() -> NwReportResolutionProtocol {
+  NwReportResolutionProtocol(nw_report_resolution_protocol_unknown)
+}
+
+/// Raw value of `NwReportResolutionProtocol::unknown()` (usable as a `match` pattern on `.0`).
 pub let nw_report_resolution_protocol_unknown : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_report_resolution_protocol_udp
+pub fn NwReportResolutionProtocol::udp() -> NwReportResolutionProtocol {
+  NwReportResolutionProtocol(nw_report_resolution_protocol_udp)
+}
+
+/// Raw value of `NwReportResolutionProtocol::udp()` (usable as a `match` pattern on `.0`).
 pub let nw_report_resolution_protocol_udp : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_report_resolution_protocol_tcp
+pub fn NwReportResolutionProtocol::tcp() -> NwReportResolutionProtocol {
+  NwReportResolutionProtocol(nw_report_resolution_protocol_tcp)
+}
+
+/// Raw value of `NwReportResolutionProtocol::tcp()` (usable as a `match` pattern on `.0`).
 pub let nw_report_resolution_protocol_tcp : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_report_resolution_protocol_tls
+pub fn NwReportResolutionProtocol::tls() -> NwReportResolutionProtocol {
+  NwReportResolutionProtocol(nw_report_resolution_protocol_tls)
+}
+
+/// Raw value of `NwReportResolutionProtocol::tls()` (usable as a `match` pattern on `.0`).
 pub let nw_report_resolution_protocol_tls : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_report_resolution_protocol_https
+pub fn NwReportResolutionProtocol::https() -> NwReportResolutionProtocol {
+  NwReportResolutionProtocol(nw_report_resolution_protocol_https)
+}
+
+/// Raw value of `NwReportResolutionProtocol::https()` (usable as a `match` pattern on `.0`).
 pub let nw_report_resolution_protocol_https : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_state_collecting
+pub fn NwDataTransferReportState::collecting() -> NwDataTransferReportState {
+  NwDataTransferReportState(nw_data_transfer_report_state_collecting)
+}
+
+/// Raw value of `NwDataTransferReportState::collecting()` (usable as a `match` pattern on `.0`).
 pub let nw_data_transfer_report_state_collecting : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_state_collected
+pub fn NwDataTransferReportState::collected() -> NwDataTransferReportState {
+  NwDataTransferReportState(nw_data_transfer_report_state_collected)
+}
+
+/// Raw value of `NwDataTransferReportState::collected()` (usable as a `match` pattern on `.0`).
 pub let nw_data_transfer_report_state_collected : UInt = 2U
 
 ///|
@@ -416,74 +1737,164 @@ pub let nw_data_transfer_report_state_collected : UInt = 2U
 ///   an unexpected value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_state_invalid
+pub fn NwEthernetChannelState::invalid() -> NwEthernetChannelState {
+  NwEthernetChannelState(nw_ethernet_channel_state_invalid)
+}
+
+/// Raw value of `NwEthernetChannelState::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_ethernet_channel_state_invalid : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_state_waiting
+pub fn NwEthernetChannelState::waiting() -> NwEthernetChannelState {
+  NwEthernetChannelState(nw_ethernet_channel_state_waiting)
+}
+
+/// Raw value of `NwEthernetChannelState::waiting()` (usable as a `match` pattern on `.0`).
 pub let nw_ethernet_channel_state_waiting : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_state_preparing
+pub fn NwEthernetChannelState::preparing() -> NwEthernetChannelState {
+  NwEthernetChannelState(nw_ethernet_channel_state_preparing)
+}
+
+/// Raw value of `NwEthernetChannelState::preparing()` (usable as a `match` pattern on `.0`).
 pub let nw_ethernet_channel_state_preparing : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_state_ready
+pub fn NwEthernetChannelState::ready() -> NwEthernetChannelState {
+  NwEthernetChannelState(nw_ethernet_channel_state_ready)
+}
+
+/// Raw value of `NwEthernetChannelState::ready()` (usable as a `match` pattern on `.0`).
 pub let nw_ethernet_channel_state_ready : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_state_failed
+pub fn NwEthernetChannelState::failed() -> NwEthernetChannelState {
+  NwEthernetChannelState(nw_ethernet_channel_state_failed)
+}
+
+/// Raw value of `NwEthernetChannelState::failed()` (usable as a `match` pattern on `.0`).
 pub let nw_ethernet_channel_state_failed : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_state_cancelled
+pub fn NwEthernetChannelState::cancelled() -> NwEthernetChannelState {
+  NwEthernetChannelState(nw_ethernet_channel_state_cancelled)
+}
+
+/// Raw value of `NwEthernetChannelState::cancelled()` (usable as a `match` pattern on `.0`).
 pub let nw_ethernet_channel_state_cancelled : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_start_result_ready
+pub fn NwFramerStartResult::ready() -> NwFramerStartResult {
+  NwFramerStartResult(nw_framer_start_result_ready)
+}
+
+/// Raw value of `NwFramerStartResult::ready()` (usable as a `match` pattern on `.0`).
 pub let nw_framer_start_result_ready : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_framer_start_result_will_mark_ready
+pub fn NwFramerStartResult::will_mark_ready() -> NwFramerStartResult {
+  NwFramerStartResult(nw_framer_start_result_will_mark_ready)
+}
+
+/// Raw value of `NwFramerStartResult::will_mark_ready()` (usable as a `match` pattern on `.0`).
 pub let nw_framer_start_result_will_mark_ready : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_version_any
+pub fn NwIpVersion::any() -> NwIpVersion {
+  NwIpVersion(nw_ip_version_any)
+}
+
+/// Raw value of `NwIpVersion::any()` (usable as a `match` pattern on `.0`).
 pub let nw_ip_version_any : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_version_4
+pub fn NwIpVersion::nw_ip_version_4() -> NwIpVersion {
+  NwIpVersion(nw_ip_version_4)
+}
+
+/// Raw value of `NwIpVersion::nw_ip_version_4()` (usable as a `match` pattern on `.0`).
 pub let nw_ip_version_4 : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_version_6
+pub fn NwIpVersion::nw_ip_version_6() -> NwIpVersion {
+  NwIpVersion(nw_ip_version_6)
+}
+
+/// Raw value of `NwIpVersion::nw_ip_version_6()` (usable as a `match` pattern on `.0`).
 pub let nw_ip_version_6 : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_local_address_preference_default
+pub fn NwIpLocalAddressPreference::default() -> NwIpLocalAddressPreference {
+  NwIpLocalAddressPreference(nw_ip_local_address_preference_default)
+}
+
+/// Raw value of `NwIpLocalAddressPreference::default()` (usable as a `match` pattern on `.0`).
 pub let nw_ip_local_address_preference_default : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_local_address_preference_temporary
+pub fn NwIpLocalAddressPreference::temporary() -> NwIpLocalAddressPreference {
+  NwIpLocalAddressPreference(nw_ip_local_address_preference_temporary)
+}
+
+/// Raw value of `NwIpLocalAddressPreference::temporary()` (usable as a `match` pattern on `.0`).
 pub let nw_ip_local_address_preference_temporary : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_local_address_preference_stable
+pub fn NwIpLocalAddressPreference::stable() -> NwIpLocalAddressPreference {
+  NwIpLocalAddressPreference(nw_ip_local_address_preference_stable)
+}
+
+/// Raw value of `NwIpLocalAddressPreference::stable()` (usable as a `match` pattern on `.0`).
 pub let nw_ip_local_address_preference_stable : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_ecn_flag_non_ect
+pub fn NwIpEcnFlag::non_ect() -> NwIpEcnFlag {
+  NwIpEcnFlag(nw_ip_ecn_flag_non_ect)
+}
+
+/// Raw value of `NwIpEcnFlag::non_ect()` (usable as a `match` pattern on `.0`).
 pub let nw_ip_ecn_flag_non_ect : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_ecn_flag_ect_0
+pub fn NwIpEcnFlag::ect_0() -> NwIpEcnFlag {
+  NwIpEcnFlag(nw_ip_ecn_flag_ect_0)
+}
+
+/// Raw value of `NwIpEcnFlag::ect_0()` (usable as a `match` pattern on `.0`).
 pub let nw_ip_ecn_flag_ect_0 : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_ecn_flag_ect_1
+pub fn NwIpEcnFlag::ect_1() -> NwIpEcnFlag {
+  NwIpEcnFlag(nw_ip_ecn_flag_ect_1)
+}
+
+/// Raw value of `NwIpEcnFlag::ect_1()` (usable as a `match` pattern on `.0`).
 pub let nw_ip_ecn_flag_ect_1 : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_ecn_flag_ce
+pub fn NwIpEcnFlag::ce() -> NwIpEcnFlag {
+  NwIpEcnFlag(nw_ip_ecn_flag_ce)
+}
+
+/// Raw value of `NwIpEcnFlag::ce()` (usable as a `match` pattern on `.0`).
 pub let nw_ip_ecn_flag_ce : UInt = 3U
 
 ///|
@@ -491,47 +1902,112 @@ pub let nw_ip_ecn_flag_ce : UInt = 3U
 ///   an unexpected value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_state_invalid
+pub fn NwListenerState::invalid() -> NwListenerState {
+  NwListenerState(nw_listener_state_invalid)
+}
+
+/// Raw value of `NwListenerState::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_listener_state_invalid : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_state_waiting
+pub fn NwListenerState::waiting() -> NwListenerState {
+  NwListenerState(nw_listener_state_waiting)
+}
+
+/// Raw value of `NwListenerState::waiting()` (usable as a `match` pattern on `.0`).
 pub let nw_listener_state_waiting : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_state_ready
+pub fn NwListenerState::ready() -> NwListenerState {
+  NwListenerState(nw_listener_state_ready)
+}
+
+/// Raw value of `NwListenerState::ready()` (usable as a `match` pattern on `.0`).
 pub let nw_listener_state_ready : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_state_failed
+pub fn NwListenerState::failed() -> NwListenerState {
+  NwListenerState(nw_listener_state_failed)
+}
+
+/// Raw value of `NwListenerState::failed()` (usable as a `match` pattern on `.0`).
 pub let nw_listener_state_failed : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_state_cancelled
+pub fn NwListenerState::cancelled() -> NwListenerState {
+  NwListenerState(nw_listener_state_cancelled)
+}
+
+/// Raw value of `NwListenerState::cancelled()` (usable as a `match` pattern on `.0`).
 pub let nw_listener_state_cancelled : UInt = 4U
 
 ///|
+pub fn NwQuicStreamType::unknown() -> NwQuicStreamType {
+  NwQuicStreamType(nw_quic_stream_type_unknown)
+}
+
+/// Raw value of `NwQuicStreamType::unknown()` (usable as a `match` pattern on `.0`).
 pub let nw_quic_stream_type_unknown : UInt = 0U
 
 ///|
+pub fn NwQuicStreamType::bidirectional() -> NwQuicStreamType {
+  NwQuicStreamType(nw_quic_stream_type_bidirectional)
+}
+
+/// Raw value of `NwQuicStreamType::bidirectional()` (usable as a `match` pattern on `.0`).
 pub let nw_quic_stream_type_bidirectional : UInt = 1U
 
 ///|
+pub fn NwQuicStreamType::unidirectional() -> NwQuicStreamType {
+  NwQuicStreamType(nw_quic_stream_type_unidirectional)
+}
+
+/// Raw value of `NwQuicStreamType::unidirectional()` (usable as a `match` pattern on `.0`).
 pub let nw_quic_stream_type_unidirectional : UInt = 2U
 
 ///|
+pub fn NwQuicStreamType::datagram() -> NwQuicStreamType {
+  NwQuicStreamType(nw_quic_stream_type_datagram)
+}
+
+/// Raw value of `NwQuicStreamType::datagram()` (usable as a `match` pattern on `.0`).
 pub let nw_quic_stream_type_datagram : UInt = 3U
 
 ///|
+pub fn NwMultipathVersion::unspecified() -> NwMultipathVersion {
+  NwMultipathVersion(nw_multipath_version_unspecified)
+}
+
+/// Raw value of `NwMultipathVersion::unspecified()` (usable as a `match` pattern on `.0`).
 pub let nw_multipath_version_unspecified : Int = -1
 
 ///|
+pub fn NwMultipathVersion::nw_multipath_version_0() -> NwMultipathVersion {
+  NwMultipathVersion(nw_multipath_version_0)
+}
+
+/// Raw value of `NwMultipathVersion::nw_multipath_version_0()` (usable as a `match` pattern on `.0`).
 pub let nw_multipath_version_0 : Int = 0
 
 ///|
+pub fn NwMultipathVersion::nw_multipath_version_1() -> NwMultipathVersion {
+  NwMultipathVersion(nw_multipath_version_1)
+}
+
+/// Raw value of `NwMultipathVersion::nw_multipath_version_1()` (usable as a `match` pattern on `.0`).
 pub let nw_multipath_version_1 : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_opcode_invalid
+pub fn NwWsOpcode::invalid() -> NwWsOpcode {
+  NwWsOpcode(nw_ws_opcode_invalid)
+}
+
+/// Raw value of `NwWsOpcode::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_opcode_invalid : Int = -1
 
 ///|
@@ -539,26 +2015,56 @@ pub let nw_ws_opcode_invalid : Int = -1
 /// so clients will not see or use continuation frames.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_opcode_cont
+pub fn NwWsOpcode::cont() -> NwWsOpcode {
+  NwWsOpcode(nw_ws_opcode_cont)
+}
+
+/// Raw value of `NwWsOpcode::cont()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_opcode_cont : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_opcode_text
+pub fn NwWsOpcode::text() -> NwWsOpcode {
+  NwWsOpcode(nw_ws_opcode_text)
+}
+
+/// Raw value of `NwWsOpcode::text()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_opcode_text : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_opcode_binary
+pub fn NwWsOpcode::binary() -> NwWsOpcode {
+  NwWsOpcode(nw_ws_opcode_binary)
+}
+
+/// Raw value of `NwWsOpcode::binary()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_opcode_binary : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_opcode_close
+pub fn NwWsOpcode::close() -> NwWsOpcode {
+  NwWsOpcode(nw_ws_opcode_close)
+}
+
+/// Raw value of `NwWsOpcode::close()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_opcode_close : Int = 8
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_opcode_ping
+pub fn NwWsOpcode::ping() -> NwWsOpcode {
+  NwWsOpcode(nw_ws_opcode_ping)
+}
+
+/// Raw value of `NwWsOpcode::ping()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_opcode_ping : Int = 9
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_opcode_pong
+pub fn NwWsOpcode::pong() -> NwWsOpcode {
+  NwWsOpcode(nw_ws_opcode_pong)
+}
+
+/// Raw value of `NwWsOpcode::pong()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_opcode_pong : Int = 10
 
 ///|
@@ -566,6 +2072,11 @@ pub let nw_ws_opcode_pong : Int = 10
 ///   has been fulfilled.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_normal_closure
+pub fn NwWsCloseCode::normal_closure() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_normal_closure)
+}
+
+/// Raw value of `NwWsCloseCode::normal_closure()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_normal_closure : UInt = 1000U
 
 ///|
@@ -573,12 +2084,22 @@ pub let nw_ws_close_code_normal_closure : UInt = 1000U
 ///   navigated away from a page.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_going_away
+pub fn NwWsCloseCode::going_away() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_going_away)
+}
+
+/// Raw value of `NwWsCloseCode::going_away()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_going_away : UInt = 1001U
 
 ///|
 ///   terminating the connection due to a protocol error.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_protocol_error
+pub fn NwWsCloseCode::protocol_error() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_protocol_error)
+}
+
+/// Raw value of `NwWsCloseCode::protocol_error()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_protocol_error : UInt = 1002U
 
 ///|
@@ -587,6 +2108,11 @@ pub let nw_ws_close_code_protocol_error : UInt = 1002U
 ///   MAY send this if it receives a binary message).
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_unsupported_data
+pub fn NwWsCloseCode::unsupported_data() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_unsupported_data)
+}
+
+/// Raw value of `NwWsCloseCode::unsupported_data()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_unsupported_data : UInt = 1003U
 
 ///|
@@ -595,6 +2121,11 @@ pub let nw_ws_close_code_unsupported_data : UInt = 1003U
 ///   indicate that no status code was actually present.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_no_status_received
+pub fn NwWsCloseCode::no_status_received() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_no_status_received)
+}
+
+/// Raw value of `NwWsCloseCode::no_status_received()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_no_status_received : UInt = 1005U
 
 ///|
@@ -604,6 +2135,11 @@ pub let nw_ws_close_code_no_status_received : UInt = 1005U
 ///   sending or receiving a Close control frame.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_abnormal_closure
+pub fn NwWsCloseCode::abnormal_closure() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_abnormal_closure)
+}
+
+/// Raw value of `NwWsCloseCode::abnormal_closure()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_abnormal_closure : UInt = 1006U
 
 ///|
@@ -612,6 +2148,11 @@ pub let nw_ws_close_code_abnormal_closure : UInt = 1006U
 ///   message (e.g., non-UTF-8 [RFC3629] data within a text message).
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_invalid_frame_payload_data
+pub fn NwWsCloseCode::invalid_frame_payload_data() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_invalid_frame_payload_data)
+}
+
+/// Raw value of `NwWsCloseCode::invalid_frame_payload_data()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_invalid_frame_payload_data : UInt = 1007U
 
 ///|
@@ -622,6 +2163,11 @@ pub let nw_ws_close_code_invalid_frame_payload_data : UInt = 1007U
 ///   the policy.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_policy_violation
+pub fn NwWsCloseCode::policy_violation() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_policy_violation)
+}
+
+/// Raw value of `NwWsCloseCode::policy_violation()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_policy_violation : UInt = 1008U
 
 ///|
@@ -629,6 +2175,11 @@ pub let nw_ws_close_code_policy_violation : UInt = 1008U
 ///   is too big for it to process.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_message_too_big
+pub fn NwWsCloseCode::message_too_big() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_message_too_big)
+}
+
+/// Raw value of `NwWsCloseCode::message_too_big()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_message_too_big : UInt = 1009U
 
 ///|
@@ -640,6 +2191,11 @@ pub let nw_ws_close_code_message_too_big : UInt = 1009U
 ///   the server, because it can fail the WebSocket handshake instead.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_mandatory_extension
+pub fn NwWsCloseCode::mandatory_extension() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_mandatory_extension)
+}
+
+/// Raw value of `NwWsCloseCode::mandatory_extension()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_mandatory_extension : UInt = 1010U
 
 ///|
@@ -647,6 +2203,11 @@ pub let nw_ws_close_code_mandatory_extension : UInt = 1010U
 ///   condition that prevented it from fulfilling the request.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_internal_server_error
+pub fn NwWsCloseCode::internal_server_error() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_internal_server_error)
+}
+
+/// Raw value of `NwWsCloseCode::internal_server_error()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_internal_server_error : UInt = 1011U
 
 ///|
@@ -656,32 +2217,62 @@ pub let nw_ws_close_code_internal_server_error : UInt = 1011U
 ///   a TLS handshake (e.g., the server certificate can't be verified).
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_close_code_tls_handshake
+pub fn NwWsCloseCode::tls_handshake() -> NwWsCloseCode {
+  NwWsCloseCode(nw_ws_close_code_tls_handshake)
+}
+
+/// Raw value of `NwWsCloseCode::tls_handshake()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_close_code_tls_handshake : UInt = 1015U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_version_invalid
+pub fn NwWsVersion::invalid() -> NwWsVersion {
+  NwWsVersion(nw_ws_version_invalid)
+}
+
+/// Raw value of `NwWsVersion::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_version_invalid : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_version_13
+pub fn NwWsVersion::nw_ws_version_13() -> NwWsVersion {
+  NwWsVersion(nw_ws_version_13)
+}
+
+/// Raw value of `NwWsVersion::nw_ws_version_13()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_version_13 : UInt = 1U
 
 ///|
 ///   be treated as an unexpected value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_status_invalid
+pub fn NwWsResponseStatus::invalid() -> NwWsResponseStatus {
+  NwWsResponseStatus(nw_ws_response_status_invalid)
+}
+
+/// Raw value of `NwWsResponseStatus::invalid()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_response_status_invalid : UInt = 0U
 
 ///|
 ///   WebSocket connection will begin framing data.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_status_accept
+pub fn NwWsResponseStatus::accept() -> NwWsResponseStatus {
+  NwWsResponseStatus(nw_ws_response_status_accept)
+}
+
+/// Raw value of `NwWsResponseStatus::accept()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_response_status_accept : UInt = 1U
 
 ///|
 ///   WebSocket connection will be closed.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_status_reject
+pub fn NwWsResponseStatus::reject() -> NwWsResponseStatus {
+  NwWsResponseStatus(nw_ws_response_status_reject)
+}
+
+/// Raw value of `NwWsResponseStatus::reject()` (usable as a `match` pattern on `.0`).
 pub let nw_ws_response_status_reject : UInt = 2U
 
 ///|
@@ -765,8 +2356,8 @@ extern "C" fn objc2_ffi_nw_txt_record_find_key(txt_record : Object, key : Bytes)
 ///    empty associated value, or have a non-empty associated value.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_find_key(_:_:)
-pub fn nw_txt_record_find_key(txt_record : Object, key : String) -> Int32 {
-  objc2_ffi_nw_txt_record_find_key(txt_record, @Objc2Runtime.cstring(key))
+pub fn nw_txt_record_find_key(txt_record : Object, key : String) -> NwTxtRecordFindKey {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_txt_record_find_key(txt_record, @Objc2Runtime.cstring(key))) : NwTxtRecordFindKey)
 }
 
 ///|
@@ -785,8 +2376,8 @@ pub fn nw_txt_record_find_key(txt_record : Object, key : String) -> Int32 {
 ///    value defined by the user.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_access_key(_:_:_:)
-pub fn nw_txt_record_access_key(txt_record : Object, key : String, access_value : (Bytes, Int, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool {
-  nw_txt_record_access_key_raw(txt_record, key, objc2_blk_bool_of_cstr_i32_ptr_u64(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3) { access_value(objc2_b0, objc2_b1, objc2_b2, objc2_b3.reinterpret_as_uint64()) }).unwrap())
+pub fn nw_txt_record_access_key(txt_record : Object, key : String, access_value : (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool {
+  nw_txt_record_access_key_raw(txt_record, key, objc2_blk_bool_of_cstr_i32_ptr_u64(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3) { access_value(objc2_b0, (@Objc2Runtime.enum_from_i64(objc2_b1.to_int64()) : NwTxtRecordFindKey), objc2_b2, objc2_b3.reinterpret_as_uint64()) }).unwrap())
 }
 
 ///|
@@ -918,8 +2509,8 @@ pub extern "C" fn nw_txt_record_access_bytes_raw(txt_record : Object, access_byt
 ///    returns false.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_txt_record_apply(_:_:)
-pub fn nw_txt_record_apply(txt_record : Object, applier : (Bytes, Int, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool {
-  nw_txt_record_apply_raw(txt_record, objc2_blk_bool_of_cstr_i32_ptr_u64(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3) { applier(objc2_b0, objc2_b1, objc2_b2, objc2_b3.reinterpret_as_uint64()) }).unwrap())
+pub fn nw_txt_record_apply(txt_record : Object, applier : (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool {
+  nw_txt_record_apply_raw(txt_record, objc2_blk_bool_of_cstr_i32_ptr_u64(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3) { applier(objc2_b0, (@Objc2Runtime.enum_from_i64(objc2_b1.to_int64()) : NwTxtRecordFindKey), objc2_b2, objc2_b3.reinterpret_as_uint64()) }).unwrap())
 }
 
 ///|
@@ -1178,6 +2769,9 @@ pub fn nw_protocol_metadata_copy_definition(metadata : Object) -> @Foundation.NS
 }
 
 ///|
+#borrow(interface)
+extern "C" fn objc2_ffi_nw_interface_get_type(interface : Object) -> Int32 = "objc2_nw_interface_get_type"
+
 ///    Retrieves the type of an interface. This only accesses the type of the specific
 ///    interface being queried, and will not take into account types used by interfaces
 ///    that traffic will eventually be routed through. That is, if the interface is a virtual
@@ -1192,8 +2786,9 @@ pub fn nw_protocol_metadata_copy_definition(metadata : Object) -> @Foundation.NS
 ///    Returns the type of the interface.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_interface_get_type(_:)
-#borrow(interface)
-pub extern "C" fn nw_interface_get_type(interface : Object) -> Int32 = "objc2_nw_interface_get_type"
+pub fn nw_interface_get_type(interface : Object) -> NwInterfaceType {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_interface_get_type(interface)) : NwInterfaceType)
+}
 
 ///|
 ///    Retrieves the name of an interface, to be used for reference or logging
@@ -1231,6 +2826,9 @@ pub fn nw_interface_get_index(interface : Object) -> UInt {
 }
 
 ///|
+#borrow(endpoint)
+extern "C" fn objc2_ffi_nw_endpoint_get_type(endpoint : Object) -> Int32 = "objc2_nw_endpoint_get_type"
+
 ///    Retrieves the type of a network endpoint.
 ///
 /// Parameters:
@@ -1241,8 +2839,9 @@ pub fn nw_interface_get_index(interface : Object) -> UInt {
 ///    Returns the type of the network endpoint.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_endpoint_get_type(_:)
-#borrow(endpoint)
-pub extern "C" fn nw_endpoint_get_type(endpoint : Object) -> Int32 = "objc2_nw_endpoint_get_type"
+pub fn nw_endpoint_get_type(endpoint : Object) -> NwEndpointType {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_endpoint_get_type(endpoint)) : NwEndpointType)
+}
 
 ///|
 #borrow(hostname, port)
@@ -2339,6 +3938,9 @@ pub fn nw_parameters_iterate_prohibited_interfaces(parameters : Object, iterate_
 pub extern "C" fn nw_parameters_iterate_prohibited_interfaces_raw(parameters : Object, iterate_block : @Objc2Runtime.Block) -> Unit = "objc2_nw_parameters_iterate_prohibited_interfaces"
 
 ///|
+#borrow(parameters)
+extern "C" fn objc2_ffi_nw_parameters_set_required_interface_type(parameters : Object, interface_type : Int32) -> Unit = "objc2_nw_parameters_set_required_interface_type"
+
 ///    Require any connections or listeners using these parameters to use
 ///    the provided network interface type.
 ///
@@ -2350,10 +3952,14 @@ pub extern "C" fn nw_parameters_iterate_prohibited_interfaces_raw(parameters : O
 ///   The interface type to require for connections or listeners.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_required_interface_type(_:_:)
-#borrow(parameters)
-pub extern "C" fn nw_parameters_set_required_interface_type(parameters : Object, interface_type : Int32) -> Unit = "objc2_nw_parameters_set_required_interface_type"
+pub fn nw_parameters_set_required_interface_type(parameters : Object, interface_type : NwInterfaceType) -> Unit {
+  objc2_ffi_nw_parameters_set_required_interface_type(parameters, @Objc2Runtime.enum_to_i32(interface_type))
+}
 
 ///|
+#borrow(parameters)
+extern "C" fn objc2_ffi_nw_parameters_get_required_interface_type(parameters : Object) -> Int32 = "objc2_nw_parameters_get_required_interface_type"
+
 ///    Access the required network interface type set on the parameters.
 ///
 /// Parameters:
@@ -2365,10 +3971,14 @@ pub extern "C" fn nw_parameters_set_required_interface_type(parameters : Object,
 ///    nw_interface_type_other_t if no interface type is required.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_required_interface_type(_:)
-#borrow(parameters)
-pub extern "C" fn nw_parameters_get_required_interface_type(parameters : Object) -> Int32 = "objc2_nw_parameters_get_required_interface_type"
+pub fn nw_parameters_get_required_interface_type(parameters : Object) -> NwInterfaceType {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_parameters_get_required_interface_type(parameters)) : NwInterfaceType)
+}
 
 ///|
+#borrow(parameters)
+extern "C" fn objc2_ffi_nw_parameters_prohibit_interface_type(parameters : Object, interface_type : Int32) -> Unit = "objc2_nw_parameters_prohibit_interface_type"
+
 ///    Prohibit any connections or listeners using these parameters from using
 ///    the provided network interface type.
 ///
@@ -2380,8 +3990,9 @@ pub extern "C" fn nw_parameters_get_required_interface_type(parameters : Object)
 ///   The interface type to prohibit for connections or listeners.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_prohibit_interface_type(_:_:)
-#borrow(parameters)
-pub extern "C" fn nw_parameters_prohibit_interface_type(parameters : Object, interface_type : Int32) -> Unit = "objc2_nw_parameters_prohibit_interface_type"
+pub fn nw_parameters_prohibit_interface_type(parameters : Object, interface_type : NwInterfaceType) -> Unit {
+  objc2_ffi_nw_parameters_prohibit_interface_type(parameters, @Objc2Runtime.enum_to_i32(interface_type))
+}
 
 ///|
 ///    Clear any interface types that had been prohibited.
@@ -2407,8 +4018,8 @@ pub extern "C" fn nw_parameters_clear_prohibited_interface_types(parameters : Ob
 ///   iterating.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_iterate_prohibited_interface_types(_:_:)
-pub fn nw_parameters_iterate_prohibited_interface_types(parameters : Object, iterate_block : (Int) -> Bool) -> Unit {
-  nw_parameters_iterate_prohibited_interface_types_raw(parameters, objc2_blk_bool_of_i32(iterate_block).unwrap())
+pub fn nw_parameters_iterate_prohibited_interface_types(parameters : Object, iterate_block : (NwInterfaceType) -> Bool) -> Unit {
+  nw_parameters_iterate_prohibited_interface_types_raw(parameters, objc2_blk_bool_of_i32(fn(objc2_b0) { iterate_block((@Objc2Runtime.enum_from_i64(objc2_b0.to_int64()) : NwInterfaceType)) }).unwrap())
 }
 
 ///|
@@ -2679,6 +4290,9 @@ pub extern "C" fn nw_parameters_set_fast_open_enabled(parameters : Object, fast_
 pub extern "C" fn nw_parameters_get_fast_open_enabled(parameters : Object) -> Bool = "objc2_nw_parameters_get_fast_open_enabled"
 
 ///|
+#borrow(parameters)
+extern "C" fn objc2_ffi_nw_parameters_set_service_class(parameters : Object, service_class : Int32) -> Unit = "objc2_nw_parameters_set_service_class"
+
 ///    Set the data service class to use for connections.
 ///
 /// Parameters:
@@ -2689,10 +4303,14 @@ pub extern "C" fn nw_parameters_get_fast_open_enabled(parameters : Object) -> Bo
 ///   The service class value to use for connections. Defaults to nw_service_class_best_effort.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_service_class(_:_:)
-#borrow(parameters)
-pub extern "C" fn nw_parameters_set_service_class(parameters : Object, service_class : Int32) -> Unit = "objc2_nw_parameters_set_service_class"
+pub fn nw_parameters_set_service_class(parameters : Object, service_class : NwServiceClass) -> Unit {
+  objc2_ffi_nw_parameters_set_service_class(parameters, @Objc2Runtime.enum_to_i32(service_class))
+}
 
 ///|
+#borrow(parameters)
+extern "C" fn objc2_ffi_nw_parameters_get_service_class(parameters : Object) -> Int32 = "objc2_nw_parameters_get_service_class"
+
 ///    Check the service class configured on the parameters.
 ///
 /// Parameters:
@@ -2703,10 +4321,14 @@ pub extern "C" fn nw_parameters_set_service_class(parameters : Object, service_c
 ///    Returns the effective service class configured on the parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_service_class(_:)
-#borrow(parameters)
-pub extern "C" fn nw_parameters_get_service_class(parameters : Object) -> Int32 = "objc2_nw_parameters_get_service_class"
+pub fn nw_parameters_get_service_class(parameters : Object) -> NwServiceClass {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_parameters_get_service_class(parameters)) : NwServiceClass)
+}
 
 ///|
+#borrow(parameters)
+extern "C" fn objc2_ffi_nw_parameters_set_multipath_service(parameters : Object, multipath_service : Int32) -> Unit = "objc2_nw_parameters_set_multipath_service"
+
 ///    Set the multipath service to use for connections.
 ///
 /// Parameters:
@@ -2717,10 +4339,14 @@ pub extern "C" fn nw_parameters_get_service_class(parameters : Object) -> Int32 
 ///   The multipath service value to use for connections. Defaults to nw_multipath_service_disabled.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_multipath_service(_:_:)
-#borrow(parameters)
-pub extern "C" fn nw_parameters_set_multipath_service(parameters : Object, multipath_service : Int32) -> Unit = "objc2_nw_parameters_set_multipath_service"
+pub fn nw_parameters_set_multipath_service(parameters : Object, multipath_service : NwMultipathService) -> Unit {
+  objc2_ffi_nw_parameters_set_multipath_service(parameters, @Objc2Runtime.enum_to_i32(multipath_service))
+}
 
 ///|
+#borrow(parameters)
+extern "C" fn objc2_ffi_nw_parameters_get_multipath_service(parameters : Object) -> Int32 = "objc2_nw_parameters_get_multipath_service"
+
 ///    Check the multipath service mode configured on the parameters.
 ///
 /// Parameters:
@@ -2731,8 +4357,9 @@ pub extern "C" fn nw_parameters_set_multipath_service(parameters : Object, multi
 ///    Returns the multipath service configured on the parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_multipath_service(_:)
-#borrow(parameters)
-pub extern "C" fn nw_parameters_get_multipath_service(parameters : Object) -> Int32 = "objc2_nw_parameters_get_multipath_service"
+pub fn nw_parameters_get_multipath_service(parameters : Object) -> NwMultipathService {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_parameters_get_multipath_service(parameters)) : NwMultipathService)
+}
 
 ///|
 #borrow(parameters)
@@ -2919,6 +4546,9 @@ pub extern "C" fn nw_parameters_set_prefer_no_proxy(parameters : Object, prefer_
 pub extern "C" fn nw_parameters_get_prefer_no_proxy(parameters : Object) -> Bool = "objc2_nw_parameters_get_prefer_no_proxy"
 
 ///|
+#borrow(parameters)
+extern "C" fn objc2_ffi_nw_parameters_set_expired_dns_behavior(parameters : Object, expired_dns_behavior : Int32) -> Unit = "objc2_nw_parameters_set_expired_dns_behavior"
+
 ///    Allow or prohibit the use of expired DNS answers during connection establishment.
 ///    If allowed, a DNS answer that was previously returned may be re-used for new
 ///    connections even after the answers are considered expired. A query for fresh answers
@@ -2936,10 +4566,14 @@ pub extern "C" fn nw_parameters_get_prefer_no_proxy(parameters : Object) -> Bool
 ///   Allow, prohibit, or use system default behavior for expired DNS answers.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_set_expired_dns_behavior(_:_:)
-#borrow(parameters)
-pub extern "C" fn nw_parameters_set_expired_dns_behavior(parameters : Object, expired_dns_behavior : Int32) -> Unit = "objc2_nw_parameters_set_expired_dns_behavior"
+pub fn nw_parameters_set_expired_dns_behavior(parameters : Object, expired_dns_behavior : NwParametersExpiredDnsBehavior) -> Unit {
+  objc2_ffi_nw_parameters_set_expired_dns_behavior(parameters, @Objc2Runtime.enum_to_i32(expired_dns_behavior))
+}
 
 ///|
+#borrow(parameters)
+extern "C" fn objc2_ffi_nw_parameters_get_expired_dns_behavior(parameters : Object) -> Int32 = "objc2_nw_parameters_get_expired_dns_behavior"
+
 ///    Check the effective expired DNS behavior of a connection.
 ///    See nw_parameters_set_expired_dns_behavior() for a discussion on the use of expired
 ///    DNS answers.
@@ -2952,8 +4586,9 @@ pub extern "C" fn nw_parameters_set_expired_dns_behavior(parameters : Object, ex
 ///    Returns the current effective expired DNS answer behavior.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_parameters_get_expired_dns_behavior(_:)
-#borrow(parameters)
-pub extern "C" fn nw_parameters_get_expired_dns_behavior(parameters : Object) -> Int32 = "objc2_nw_parameters_get_expired_dns_behavior"
+pub fn nw_parameters_get_expired_dns_behavior(parameters : Object) -> NwParametersExpiredDnsBehavior {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_parameters_get_expired_dns_behavior(parameters)) : NwParametersExpiredDnsBehavior)
+}
 
 ///|
 ///    Require to do or not to do DNSSEC validation when resolving the endpoint, before
@@ -3221,6 +4856,9 @@ pub fn nw_browse_result_enumerate_interfaces(result : Object, enumerator : (Obje
 pub extern "C" fn nw_browse_result_enumerate_interfaces_raw(result : Object, enumerator : @Objc2Runtime.Block) -> Unit = "objc2_nw_browse_result_enumerate_interfaces"
 
 ///|
+#borrow(error)
+extern "C" fn objc2_ffi_nw_error_get_error_domain(error : Object) -> Int32 = "objc2_nw_error_get_error_domain"
+
 ///    Given a reference to a nw_error, returns the error domain.
 ///
 /// Parameters:
@@ -3231,8 +4869,9 @@ pub extern "C" fn nw_browse_result_enumerate_interfaces_raw(result : Object, enu
 ///    The error domain.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_error_get_error_domain(_:)
-#borrow(error)
-pub extern "C" fn nw_error_get_error_domain(error : Object) -> Int32 = "objc2_nw_error_get_error_domain"
+pub fn nw_error_get_error_domain(error : Object) -> NwErrorDomain {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_error_get_error_domain(error)) : NwErrorDomain)
+}
 
 ///|
 ///    Given a reference to a nw_error, returns the error code.
@@ -3348,8 +4987,8 @@ pub extern "C" fn nw_browser_set_browse_results_changed_handler_raw(browser : Ob
 ///   Pass NULL to remove the event handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_browser_set_state_changed_handler(_:_:)
-pub fn nw_browser_set_state_changed_handler(browser : Object, state_changed_handler : (Int, Object?) -> Unit) -> Unit {
-  nw_browser_set_state_changed_handler_raw(browser, objc2_blk_v_of_i32_id(state_changed_handler).unwrap())
+pub fn nw_browser_set_state_changed_handler(browser : Object, state_changed_handler : (NwBrowserState, Object?) -> Unit) -> Unit {
+  nw_browser_set_state_changed_handler_raw(browser, objc2_blk_v_of_i32_id(fn(objc2_b0, objc2_b1) { state_changed_handler((@Objc2Runtime.enum_from_i64(objc2_b0.to_int64()) : NwBrowserState), objc2_b1) }).unwrap())
 }
 
 ///|
@@ -3422,6 +5061,9 @@ pub fn nw_browser_copy_browse_descriptor(browser : Object) -> @Foundation.NSObje
 }
 
 ///|
+#borrow(path)
+extern "C" fn objc2_ffi_nw_path_get_status(path : Object) -> Int32 = "objc2_nw_path_get_status"
+
 ///    Retrieves the status of a path. The status of a specific path object will never
 ///    change, as the path object itself is static. If there is a network change, the
 ///    object that generated the path object will generate a new path object.
@@ -3434,10 +5076,14 @@ pub fn nw_browser_copy_browse_descriptor(browser : Object) -> @Foundation.NSObje
 ///    Returns the status of the path, or nw_path_status_invalid if the object is NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_get_status(_:)
-#borrow(path)
-pub extern "C" fn nw_path_get_status(path : Object) -> Int32 = "objc2_nw_path_get_status"
+pub fn nw_path_get_status(path : Object) -> NwPathStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_path_get_status(path)) : NwPathStatus)
+}
 
 ///|
+#borrow(path)
+extern "C" fn objc2_ffi_nw_path_get_unsatisfied_reason(path : Object) -> Int32 = "objc2_nw_path_get_unsatisfied_reason"
+
 ///    Retrieves a reason the path is not satisfied. In some cases, the reason helps to
 ///    determine why the path is not satisfied. While the path may be unsatisfied for more
 ///    than one reason, only the first reason will be given. In many cases, the path may be
@@ -3451,8 +5097,9 @@ pub extern "C" fn nw_path_get_status(path : Object) -> Int32 = "objc2_nw_path_ge
 ///    Returns a reason the path is unsatisfied or nw_path_unsatisfied_reason_not_available if a reason is not available.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_get_unsatisfied_reason(_:)
-#borrow(path)
-pub extern "C" fn nw_path_get_unsatisfied_reason(path : Object) -> Int32 = "objc2_nw_path_get_unsatisfied_reason"
+pub fn nw_path_get_unsatisfied_reason(path : Object) -> NwPathUnsatisfiedReason {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_path_get_unsatisfied_reason(path)) : NwPathUnsatisfiedReason)
+}
 
 ///|
 ///    List all interfaces associated with the path.
@@ -3598,6 +5245,9 @@ pub extern "C" fn nw_path_has_ipv6(path : Object) -> Bool = "objc2_nw_path_has_i
 pub extern "C" fn nw_path_has_dns(path : Object) -> Bool = "objc2_nw_path_has_dns"
 
 ///|
+#borrow(path)
+extern "C" fn objc2_ffi_nw_path_uses_interface_type(path : Object, interface_type : Int32) -> Bool = "objc2_nw_path_uses_interface_type"
+
 ///    Checks if the path uses a network interface with the specified type.
 ///
 /// Parameters:
@@ -3609,8 +5259,9 @@ pub extern "C" fn nw_path_has_dns(path : Object) -> Bool = "objc2_nw_path_has_dn
 ///    false otherwise.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_uses_interface_type(_:_:)
-#borrow(path)
-pub extern "C" fn nw_path_uses_interface_type(path : Object, interface_type : Int32) -> Bool = "objc2_nw_path_uses_interface_type"
+pub fn nw_path_uses_interface_type(path : Object, interface_type : NwInterfaceType) -> Bool {
+  objc2_ffi_nw_path_uses_interface_type(path, @Objc2Runtime.enum_to_i32(interface_type))
+}
 
 ///|
 #borrow(path)
@@ -3989,8 +5640,8 @@ pub fn nw_connection_copy_parameters(connection : Object) -> @Foundation.NSObjec
 ///   Pass NULL to remove the state changed handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_set_state_changed_handler(_:_:)
-pub fn nw_connection_set_state_changed_handler(connection : Object, handler : (Int, Object?) -> Unit) -> Unit {
-  nw_connection_set_state_changed_handler_raw(connection, objc2_blk_v_of_i32_id(handler).unwrap())
+pub fn nw_connection_set_state_changed_handler(connection : Object, handler : (NwConnectionState, Object?) -> Unit) -> Unit {
+  nw_connection_set_state_changed_handler_raw(connection, objc2_blk_v_of_i32_id(fn(objc2_b0, objc2_b1) { handler((@Objc2Runtime.enum_from_i64(objc2_b0.to_int64()) : NwConnectionState), objc2_b1) }).unwrap())
 }
 
 ///|
@@ -4623,8 +6274,8 @@ pub fn nw_connection_group_set_queue(group : Object, queue : @Dispatch.DispatchQ
 ///   Pass NULL to remove the event handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_connection_group_set_state_changed_handler(_:_:)
-pub fn nw_connection_group_set_state_changed_handler(group : Object, state_changed_handler : (Int, Object?) -> Unit) -> Unit {
-  nw_connection_group_set_state_changed_handler_raw(group, objc2_blk_v_of_i32_id(state_changed_handler).unwrap())
+pub fn nw_connection_group_set_state_changed_handler(group : Object, state_changed_handler : (NwConnectionGroupState, Object?) -> Unit) -> Unit {
+  nw_connection_group_set_state_changed_handler_raw(group, objc2_blk_v_of_i32_id(fn(objc2_b0, objc2_b1) { state_changed_handler((@Objc2Runtime.enum_from_i64(objc2_b0.to_int64()) : NwConnectionGroupState), objc2_b1) }).unwrap())
 }
 
 ///|
@@ -5156,6 +6807,9 @@ pub fn nw_establishment_report_copy_proxy_endpoint(report : Object) -> @Foundati
 }
 
 ///|
+#borrow(resolution_report)
+extern "C" fn objc2_ffi_nw_resolution_report_get_source(resolution_report : Object) -> Int32 = "objc2_nw_resolution_report_get_source"
+
 ///    Check the source of a resolution, such as query or cache.
 ///
 /// Parameters:
@@ -5166,8 +6820,9 @@ pub fn nw_establishment_report_copy_proxy_endpoint(report : Object) -> @Foundati
 ///    The source of the resolution (query or cache).
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_resolution_report_get_source(_:)
-#borrow(resolution_report)
-pub extern "C" fn nw_resolution_report_get_source(resolution_report : Object) -> Int32 = "objc2_nw_resolution_report_get_source"
+pub fn nw_resolution_report_get_source(resolution_report : Object) -> NwReportResolutionSource {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_resolution_report_get_source(resolution_report)) : NwReportResolutionSource)
+}
 
 ///|
 #borrow(resolution_report)
@@ -5242,6 +6897,9 @@ pub fn nw_resolution_report_copy_preferred_endpoint(resolution_report : Object) 
 }
 
 ///|
+#borrow(resolution_report)
+extern "C" fn objc2_ffi_nw_resolution_report_get_protocol(resolution_report : Object) -> Int32 = "objc2_nw_resolution_report_get_protocol"
+
 ///    Check the protocol used for endpoint resolution.
 ///
 /// Parameters:
@@ -5252,8 +6910,9 @@ pub fn nw_resolution_report_copy_preferred_endpoint(resolution_report : Object) 
 ///    The protocol used for endpoint resolution.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_resolution_report_get_protocol(_:)
-#borrow(resolution_report)
-pub extern "C" fn nw_resolution_report_get_protocol(resolution_report : Object) -> Int32 = "objc2_nw_resolution_report_get_protocol"
+pub fn nw_resolution_report_get_protocol(resolution_report : Object) -> NwReportResolutionProtocol {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_resolution_report_get_protocol(resolution_report)) : NwReportResolutionProtocol)
+}
 
 ///|
 ///    Enumerate the steps of connection establishment that involved endpoint
@@ -5279,8 +6938,8 @@ pub extern "C" fn nw_resolution_report_get_protocol(resolution_report : Object) 
 ///    Returning false indicates that the enumeration should stop.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_establishment_report_enumerate_resolutions(_:_:)
-pub fn nw_establishment_report_enumerate_resolutions(report : Object, enumerate_block : (Int, UInt64, UInt, Object, Object) -> Bool) -> Unit {
-  nw_establishment_report_enumerate_resolutions_raw(report, objc2_blk_bool_of_i32_u64_u32_id_id(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3, objc2_b4) { enumerate_block(objc2_b0, objc2_b1.reinterpret_as_uint64(), objc2_b2, objc2_b3.unwrap(), objc2_b4.unwrap()) }).unwrap())
+pub fn nw_establishment_report_enumerate_resolutions(report : Object, enumerate_block : (NwReportResolutionSource, UInt64, UInt, Object, Object) -> Bool) -> Unit {
+  nw_establishment_report_enumerate_resolutions_raw(report, objc2_blk_bool_of_i32_u64_u32_id_id(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3, objc2_b4) { enumerate_block((@Objc2Runtime.enum_from_i64(objc2_b0.to_int64()) : NwReportResolutionSource), objc2_b1.reinterpret_as_uint64(), objc2_b2, objc2_b3.unwrap(), objc2_b4.unwrap()) }).unwrap())
 }
 
 ///|
@@ -5378,6 +7037,9 @@ pub fn nw_connection_create_new_data_transfer_report(connection : Object) -> @Fo
 }
 
 ///|
+#borrow(report)
+extern "C" fn objc2_ffi_nw_data_transfer_report_get_state(report : Object) -> Int32 = "objc2_nw_data_transfer_report_get_state"
+
 ///    Access the state of a data transfer report. Once a report
 ///    is "collected", individual fields may be read.
 ///
@@ -5389,8 +7051,9 @@ pub fn nw_connection_create_new_data_transfer_report(connection : Object) -> @Fo
 ///    Returns the current state of the data transfer report.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_state(_:)
-#borrow(report)
-pub extern "C" fn nw_data_transfer_report_get_state(report : Object) -> Int32 = "objc2_nw_data_transfer_report_get_state"
+pub fn nw_data_transfer_report_get_state(report : Object) -> NwDataTransferReportState {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_data_transfer_report_get_state(report)) : NwDataTransferReportState)
+}
 
 ///|
 ///    Mark a data transfer report as complete, and request collection of
@@ -5827,8 +7490,8 @@ extern "C" fn objc2_ffi_nw_data_transfer_report_get_path_radio_type(report : Obj
 ///    Fails if the report is not yet collected.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_data_transfer_report_get_path_radio_type(_:_:)
-pub fn nw_data_transfer_report_get_path_radio_type(report : Object, path_index : UInt) -> Int32 {
-  objc2_ffi_nw_data_transfer_report_get_path_radio_type(report, path_index.reinterpret_as_int())
+pub fn nw_data_transfer_report_get_path_radio_type(report : Object, path_index : UInt) -> NwInterfaceRadioType {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_data_transfer_report_get_path_radio_type(report, path_index.reinterpret_as_int())) : NwInterfaceRadioType)
 }
 
 ///|
@@ -5916,9 +7579,9 @@ pub fn nw_ethernet_channel_create_with_parameters(ether_type : UInt16, interface
 ///   Pass NULL to remove the state changed handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ethernet_channel_set_state_changed_handler(_:_:)
-pub fn nw_ethernet_channel_set_state_changed_handler(ethernet_channel : Object, handler : (Int, Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn nw_ethernet_channel_set_state_changed_handler(ethernet_channel : Object, handler : (NwEthernetChannelState, Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("nw_ethernet_channel_set_state_changed_handler", b"nw_ethernet_channel_set_state_changed_handler")
-  nw_ethernet_channel_set_state_changed_handler_raw(ethernet_channel, objc2_blk_v_of_i32_id(handler).unwrap())
+  nw_ethernet_channel_set_state_changed_handler_raw(ethernet_channel, objc2_blk_v_of_i32_id(fn(objc2_b0, objc2_b1) { handler((@Objc2Runtime.enum_from_i64(objc2_b0.to_int64()) : NwEthernetChannelState), objc2_b1) }).unwrap())
 }
 
 ///|
@@ -7030,6 +8693,9 @@ pub fn nw_protocol_copy_ip_definition() -> @Foundation.NSObject {
 }
 
 ///|
+#borrow(options)
+extern "C" fn objc2_ffi_nw_ip_options_set_version(options : Object, version : Int32) -> Unit = "objc2_nw_ip_options_set_version"
+
 ///    Specify a single version of the Internet Protocol to allow.
 ///    Setting this value will constrain which address endpoints can
 ///    be used, and will filter DNS results during connection establishment.
@@ -7042,8 +8708,9 @@ pub fn nw_protocol_copy_ip_definition() -> @Foundation.NSObject {
 ///   A specific, restricted IP version.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_options_set_version(_:_:)
-#borrow(options)
-pub extern "C" fn nw_ip_options_set_version(options : Object, version : Int32) -> Unit = "objc2_nw_ip_options_set_version"
+pub fn nw_ip_options_set_version(options : Object, version : NwIpVersion) -> Unit {
+  objc2_ffi_nw_ip_options_set_version(options, @Objc2Runtime.enum_to_i32(version))
+}
 
 ///|
 ///    Configure the IP hop limit (or 'TTL' for IPv4).
@@ -7109,6 +8776,9 @@ pub extern "C" fn nw_ip_options_set_disable_fragmentation(options : Object, disa
 pub extern "C" fn nw_ip_options_set_calculate_receive_time(options : Object, calculate_receive_time : Bool) -> Unit = "objc2_nw_ip_options_set_calculate_receive_time"
 
 ///|
+#borrow(options)
+extern "C" fn objc2_ffi_nw_ip_options_set_local_address_preference(options : Object, preference : Int32) -> Unit = "objc2_nw_ip_options_set_local_address_preference"
+
 ///    Specify a preference for how to select local addresses for outbound
 ///    connections.
 ///
@@ -7120,8 +8790,9 @@ pub extern "C" fn nw_ip_options_set_calculate_receive_time(options : Object, cal
 ///   Preference for how to select local addresses.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_options_set_local_address_preference(_:_:)
-#borrow(options)
-pub extern "C" fn nw_ip_options_set_local_address_preference(options : Object, preference : Int32) -> Unit = "objc2_nw_ip_options_set_local_address_preference"
+pub fn nw_ip_options_set_local_address_preference(options : Object, preference : NwIpLocalAddressPreference) -> Unit {
+  objc2_ffi_nw_ip_options_set_local_address_preference(options, @Objc2Runtime.enum_to_i32(preference))
+}
 
 ///|
 ///    If a multicast packet is sent to a group to which the sending host itself
@@ -7171,6 +8842,9 @@ pub fn nw_ip_create_metadata() -> @Foundation.NSObject {
 pub extern "C" fn nw_protocol_metadata_is_ip(metadata : Object) -> Bool = "objc2_nw_protocol_metadata_is_ip"
 
 ///|
+#borrow(metadata)
+extern "C" fn objc2_ffi_nw_ip_metadata_set_ecn_flag(metadata : Object, ecn_flag : Int32) -> Unit = "objc2_nw_ip_metadata_set_ecn_flag"
+
 ///    Sets ECN flags on IP metadata. This will take effect if
 ///    applied to any sent content.
 ///
@@ -7182,10 +8856,14 @@ pub extern "C" fn nw_protocol_metadata_is_ip(metadata : Object) -> Bool = "objc2
 ///   The ECN flag to apply to packets.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_metadata_set_ecn_flag(_:_:)
-#borrow(metadata)
-pub extern "C" fn nw_ip_metadata_set_ecn_flag(metadata : Object, ecn_flag : Int32) -> Unit = "objc2_nw_ip_metadata_set_ecn_flag"
+pub fn nw_ip_metadata_set_ecn_flag(metadata : Object, ecn_flag : NwIpEcnFlag) -> Unit {
+  objc2_ffi_nw_ip_metadata_set_ecn_flag(metadata, @Objc2Runtime.enum_to_i32(ecn_flag))
+}
 
 ///|
+#borrow(metadata)
+extern "C" fn objc2_ffi_nw_ip_metadata_get_ecn_flag(metadata : Object) -> Int32 = "objc2_nw_ip_metadata_get_ecn_flag"
+
 ///    Gets ECN flags from IP metadata. This will be set only
 ///    for metadata associated with received content.
 ///
@@ -7197,10 +8875,14 @@ pub extern "C" fn nw_ip_metadata_set_ecn_flag(metadata : Object, ecn_flag : Int3
 ///    Returns the ECN flag received from a packet.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_metadata_get_ecn_flag(_:)
-#borrow(metadata)
-pub extern "C" fn nw_ip_metadata_get_ecn_flag(metadata : Object) -> Int32 = "objc2_nw_ip_metadata_get_ecn_flag"
+pub fn nw_ip_metadata_get_ecn_flag(metadata : Object) -> NwIpEcnFlag {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_ip_metadata_get_ecn_flag(metadata)) : NwIpEcnFlag)
+}
 
 ///|
+#borrow(metadata)
+extern "C" fn objc2_ffi_nw_ip_metadata_set_service_class(metadata : Object, service_class : Int32) -> Unit = "objc2_nw_ip_metadata_set_service_class"
+
 ///    Sets service class on IP metadata. This will not generally
 ///    translate into TOS or Traffic Class bits unless the network
 ///    explicitly supports it, but it will impact local queuing of
@@ -7214,10 +8896,14 @@ pub extern "C" fn nw_ip_metadata_get_ecn_flag(metadata : Object) -> Int32 = "obj
 ///   The service class to apply to packets.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_metadata_set_service_class(_:_:)
-#borrow(metadata)
-pub extern "C" fn nw_ip_metadata_set_service_class(metadata : Object, service_class : Int32) -> Unit = "objc2_nw_ip_metadata_set_service_class"
+pub fn nw_ip_metadata_set_service_class(metadata : Object, service_class : NwServiceClass) -> Unit {
+  objc2_ffi_nw_ip_metadata_set_service_class(metadata, @Objc2Runtime.enum_to_i32(service_class))
+}
 
 ///|
+#borrow(metadata)
+extern "C" fn objc2_ffi_nw_ip_metadata_get_service_class(metadata : Object) -> Int32 = "objc2_nw_ip_metadata_get_service_class"
+
 ///    Gets service class from IP metadata. This reflects the value
 ///    set using nw_ip_metadata_set_service_class. It will not
 ///    be received from the network.
@@ -7230,8 +8916,9 @@ pub extern "C" fn nw_ip_metadata_set_service_class(metadata : Object, service_cl
 ///    Returns the service class set on a packet.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ip_metadata_get_service_class(_:)
-#borrow(metadata)
-pub extern "C" fn nw_ip_metadata_get_service_class(metadata : Object) -> Int32 = "objc2_nw_ip_metadata_get_service_class"
+pub fn nw_ip_metadata_get_service_class(metadata : Object) -> NwServiceClass {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_ip_metadata_get_service_class(metadata)) : NwServiceClass)
+}
 
 ///|
 #borrow(metadata)
@@ -7393,8 +9080,8 @@ pub fn nw_listener_set_queue(listener : Object, queue : @Dispatch.DispatchQueue)
 ///   Pass NULL to remove the event handler.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_listener_set_state_changed_handler(_:_:)
-pub fn nw_listener_set_state_changed_handler(listener : Object, handler : (Int, Object?) -> Unit) -> Unit {
-  nw_listener_set_state_changed_handler_raw(listener, objc2_blk_v_of_i32_id(handler).unwrap())
+pub fn nw_listener_set_state_changed_handler(listener : Object, handler : (NwListenerState, Object?) -> Unit) -> Unit {
+  nw_listener_set_state_changed_handler_raw(listener, objc2_blk_v_of_i32_id(fn(objc2_b0, objc2_b1) { handler((@Objc2Runtime.enum_from_i64(objc2_b0.to_int64()) : NwListenerState), objc2_b1) }).unwrap())
 }
 
 ///|
@@ -7628,8 +9315,8 @@ extern "C" fn objc2_ffi_nw_path_monitor_create_with_type(required_interface_type
 ///    Returns NULL on failure. Fails due to invalid parameters.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_monitor_create_with_type(_:)
-pub fn nw_path_monitor_create_with_type(required_interface_type : Int32) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_nw_path_monitor_create_with_type(required_interface_type), "nw_path_monitor_create_with_type"))
+pub fn nw_path_monitor_create_with_type(required_interface_type : NwInterfaceType) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_nw_path_monitor_create_with_type(@Objc2Runtime.enum_to_i32(required_interface_type)), "nw_path_monitor_create_with_type"))
 }
 
 ///|
@@ -7651,6 +9338,9 @@ pub fn nw_path_monitor_create_for_ethernet_channel() -> @Foundation.NSObject rai
 }
 
 ///|
+#borrow(monitor)
+extern "C" fn objc2_ffi_nw_path_monitor_prohibit_interface_type(monitor : Object, interface_type : Int32) -> Unit = "objc2_nw_path_monitor_prohibit_interface_type"
+
 ///    Prohibit this path monitor from using the provided network interface type.
 ///    Call before calling nw_path_monitor_start.
 ///
@@ -7662,8 +9352,9 @@ pub fn nw_path_monitor_create_for_ethernet_channel() -> @Foundation.NSObject rai
 ///   The interface type to prohibit for the path monitor.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_path_monitor_prohibit_interface_type(_:_:)
-#borrow(monitor)
-pub extern "C" fn nw_path_monitor_prohibit_interface_type(monitor : Object, interface_type : Int32) -> Unit = "objc2_nw_path_monitor_prohibit_interface_type"
+pub fn nw_path_monitor_prohibit_interface_type(monitor : Object, interface_type : NwInterfaceType) -> Unit {
+  objc2_ffi_nw_path_monitor_prohibit_interface_type(monitor, @Objc2Runtime.enum_to_i32(interface_type))
+}
 
 ///|
 ///    Set a handler to be called on the queue provided to nw_path_monitor_set_queue
@@ -8868,6 +10559,9 @@ pub extern "C" fn nw_tcp_options_set_enable_fast_open(options : Object, enable_f
 pub extern "C" fn nw_tcp_options_set_disable_ecn(options : Object, disable_ecn : Bool) -> Unit = "objc2_nw_tcp_options_set_disable_ecn"
 
 ///|
+#borrow(options)
+extern "C" fn objc2_ffi_nw_tcp_options_set_multipath_force_version(options : Object, multipath_force_version : Int32) -> Unit = "objc2_nw_tcp_options_set_multipath_force_version"
+
 ///    Configure MPTCP to use a specified MPTCP standard version.
 ///    This ignores the cached value from MPTCP version discovery.
 ///
@@ -8879,8 +10573,9 @@ pub extern "C" fn nw_tcp_options_set_disable_ecn(options : Object, disable_ecn :
 ///   The MPTCP version.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_tcp_options_set_multipath_force_version(_:_:)
-#borrow(options)
-pub extern "C" fn nw_tcp_options_set_multipath_force_version(options : Object, multipath_force_version : Int32) -> Unit = "objc2_nw_tcp_options_set_multipath_force_version"
+pub fn nw_tcp_options_set_multipath_force_version(options : Object, multipath_force_version : NwMultipathVersion) -> Unit {
+  objc2_ffi_nw_tcp_options_set_multipath_force_version(options, @Objc2Runtime.enum_to_i32(multipath_force_version))
+}
 
 ///|
 ///    Checks if a protocol metadata object is compatible with the
@@ -9108,8 +10803,8 @@ extern "C" fn objc2_ffi_nw_ws_create_options(version : Int32) -> NullableObject 
 ///    Returns a retained protocol options object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_create_options(_:)
-pub fn nw_ws_create_options(version : Int32) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_nw_ws_create_options(version), "nw_ws_create_options"))
+pub fn nw_ws_create_options(version : NwWsVersion) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_nw_ws_create_options(@Objc2Runtime.enum_to_i32(version)), "nw_ws_create_options"))
 }
 
 ///|
@@ -9233,11 +10928,14 @@ extern "C" fn objc2_ffi_nw_ws_create_metadata(opcode : Int32) -> NullableObject 
 ///    Returns a retained metadata object representing the WebSocket frame.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_create_metadata(_:)
-pub fn nw_ws_create_metadata(opcode : Int32) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_nw_ws_create_metadata(opcode), "nw_ws_create_metadata"))
+pub fn nw_ws_create_metadata(opcode : NwWsOpcode) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_nw_ws_create_metadata(@Objc2Runtime.enum_to_i32(opcode)), "nw_ws_create_metadata"))
 }
 
 ///|
+#borrow(metadata)
+extern "C" fn objc2_ffi_nw_ws_metadata_get_opcode(metadata : Object) -> Int32 = "objc2_nw_ws_metadata_get_opcode"
+
 ///    Get the opcode on a WebSocket frame.
 ///
 /// Parameters:
@@ -9248,10 +10946,14 @@ pub fn nw_ws_create_metadata(opcode : Int32) -> @Foundation.NSObject {
 ///    The opcode on the WebSocket frame.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_metadata_get_opcode(_:)
-#borrow(metadata)
-pub extern "C" fn nw_ws_metadata_get_opcode(metadata : Object) -> Int32 = "objc2_nw_ws_metadata_get_opcode"
+pub fn nw_ws_metadata_get_opcode(metadata : Object) -> NwWsOpcode {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_ws_metadata_get_opcode(metadata)) : NwWsOpcode)
+}
 
 ///|
+#borrow(metadata)
+extern "C" fn objc2_ffi_nw_ws_metadata_set_close_code(metadata : Object, close_code : Int32) -> Unit = "objc2_nw_ws_metadata_set_close_code"
+
 ///    Set the close code on a WebSocket frame. The WebSocket frame's opcode
 ///    should be nw_ws_opcode_close.
 ///
@@ -9263,10 +10965,14 @@ pub extern "C" fn nw_ws_metadata_get_opcode(metadata : Object) -> Int32 = "objc2
 ///   The close code on the WebSocket frame.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_metadata_set_close_code(_:_:)
-#borrow(metadata)
-pub extern "C" fn nw_ws_metadata_set_close_code(metadata : Object, close_code : Int32) -> Unit = "objc2_nw_ws_metadata_set_close_code"
+pub fn nw_ws_metadata_set_close_code(metadata : Object, close_code : NwWsCloseCode) -> Unit {
+  objc2_ffi_nw_ws_metadata_set_close_code(metadata, @Objc2Runtime.enum_to_i32(close_code))
+}
 
 ///|
+#borrow(metadata)
+extern "C" fn objc2_ffi_nw_ws_metadata_get_close_code(metadata : Object) -> Int32 = "objc2_nw_ws_metadata_get_close_code"
+
 ///    Get the close code from a WebSocket frame. If the close code is equal
 ///    to nw_ws_close_code_no_status_received, it means that a close code
 ///    was not actually present in the WebSocket frame.
@@ -9279,8 +10985,9 @@ pub extern "C" fn nw_ws_metadata_set_close_code(metadata : Object, close_code : 
 ///    The close code on the WebSocket frame.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_metadata_get_close_code(_:)
-#borrow(metadata)
-pub extern "C" fn nw_ws_metadata_get_close_code(metadata : Object) -> Int32 = "objc2_nw_ws_metadata_get_close_code"
+pub fn nw_ws_metadata_get_close_code(metadata : Object) -> NwWsCloseCode {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_ws_metadata_get_close_code(metadata)) : NwWsCloseCode)
+}
 
 ///|
 ///    Set a callback that will notify the client when a pong message has been
@@ -9384,8 +11091,8 @@ extern "C" fn objc2_ffi_nw_ws_response_create(status : Int32, selected_subprotoc
 ///      An instantiated WebSocket server response object.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_create(_:_:)
-pub fn nw_ws_response_create(status : Int32, selected_subprotocol : Bytes) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_nw_ws_response_create(status, selected_subprotocol), "nw_ws_response_create"))
+pub fn nw_ws_response_create(status : NwWsResponseStatus, selected_subprotocol : Bytes) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_nw_ws_response_create(@Objc2Runtime.enum_to_i32(status), selected_subprotocol), "nw_ws_response_create"))
 }
 
 ///|
@@ -9403,8 +11110,8 @@ extern "C" fn objc2_ffi_nw_ws_response_get_status(response : Object) -> Int32 = 
 ///    The status of the server's response.
 ///
 /// Docs: https://developer.apple.com/documentation/network/nw_ws_response_get_status(_:)
-pub fn nw_ws_response_get_status(response : Object?) -> Int32 {
-  objc2_ffi_nw_ws_response_get_status(@Objc2Runtime.object_or_none(response))
+pub fn nw_ws_response_get_status(response : Object?) -> NwWsResponseStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_nw_ws_response_get_status(@Objc2Runtime.object_or_none(response))) : NwWsResponseStatus)
 }
 
 ///|
@@ -10295,13 +12002,13 @@ pub fn NWTxtRecord::dictionary() -> NWTxtRecord {
 
 ///|
 /// `nw_txt_record_find_key` as a method.
-pub fn NWTxtRecord::find_key(self : NWTxtRecord, key : String) -> Int32 {
+pub fn NWTxtRecord::find_key(self : NWTxtRecord, key : String) -> NwTxtRecordFindKey {
   nw_txt_record_find_key(self.0, key)
 }
 
 ///|
 /// `nw_txt_record_access_key` as a method.
-pub fn NWTxtRecord::access_key(self : NWTxtRecord, key : String, access_value : (Bytes, Int, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool {
+pub fn NWTxtRecord::access_key(self : NWTxtRecord, key : String, access_value : (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool {
   nw_txt_record_access_key(self.0, key, access_value)
 }
 
@@ -10325,7 +12032,7 @@ pub fn NWTxtRecord::access_bytes(self : NWTxtRecord, access_bytes : (@Objc2Runti
 
 ///|
 /// `nw_txt_record_apply` as a method.
-pub fn NWTxtRecord::apply(self : NWTxtRecord, applier : (Bytes, Int, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool {
+pub fn NWTxtRecord::apply(self : NWTxtRecord, applier : (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool {
   nw_txt_record_apply(self.0, applier)
 }
 
@@ -10403,7 +12110,7 @@ pub fn NWProtocolMetadata::definition(self : NWProtocolMetadata) -> NWProtocolDe
 
 ///|
 /// `nw_interface_get_type` as a method.
-pub fn NWInterface::type_(self : NWInterface) -> Int32 {
+pub fn NWInterface::type_(self : NWInterface) -> NwInterfaceType {
   nw_interface_get_type(self.0)
 }
 
@@ -10421,7 +12128,7 @@ pub fn NWInterface::index(self : NWInterface) -> UInt {
 
 ///|
 /// `nw_endpoint_get_type` as a method.
-pub fn NWEndpoint::type_(self : NWEndpoint) -> Int32 {
+pub fn NWEndpoint::type_(self : NWEndpoint) -> NwEndpointType {
   nw_endpoint_get_type(self.0)
 }
 
@@ -10751,19 +12458,19 @@ pub fn NWParameters::iterate_prohibited_interfaces(self : NWParameters, iterate_
 
 ///|
 /// `nw_parameters_set_required_interface_type` as a method.
-pub fn NWParameters::set_required_interface_type(self : NWParameters, interface_type : Int32) -> Unit {
+pub fn NWParameters::set_required_interface_type(self : NWParameters, interface_type : NwInterfaceType) -> Unit {
   nw_parameters_set_required_interface_type(self.0, interface_type)
 }
 
 ///|
 /// `nw_parameters_get_required_interface_type` as a method.
-pub fn NWParameters::required_interface_type(self : NWParameters) -> Int32 {
+pub fn NWParameters::required_interface_type(self : NWParameters) -> NwInterfaceType {
   nw_parameters_get_required_interface_type(self.0)
 }
 
 ///|
 /// `nw_parameters_prohibit_interface_type` as a method.
-pub fn NWParameters::prohibit_interface_type(self : NWParameters, interface_type : Int32) -> Unit {
+pub fn NWParameters::prohibit_interface_type(self : NWParameters, interface_type : NwInterfaceType) -> Unit {
   nw_parameters_prohibit_interface_type(self.0, interface_type)
 }
 
@@ -10775,7 +12482,7 @@ pub fn NWParameters::clear_prohibited_interface_types(self : NWParameters) -> Un
 
 ///|
 /// `nw_parameters_iterate_prohibited_interface_types` as a method.
-pub fn NWParameters::iterate_prohibited_interface_types(self : NWParameters, iterate_block : (Int) -> Bool) -> Unit {
+pub fn NWParameters::iterate_prohibited_interface_types(self : NWParameters, iterate_block : (NwInterfaceType) -> Bool) -> Unit {
   nw_parameters_iterate_prohibited_interface_types(self.0, iterate_block)
 }
 
@@ -10865,25 +12572,25 @@ pub fn NWParameters::fast_open_enabled(self : NWParameters) -> Bool {
 
 ///|
 /// `nw_parameters_set_service_class` as a method.
-pub fn NWParameters::set_service_class(self : NWParameters, service_class : Int32) -> Unit {
+pub fn NWParameters::set_service_class(self : NWParameters, service_class : NwServiceClass) -> Unit {
   nw_parameters_set_service_class(self.0, service_class)
 }
 
 ///|
 /// `nw_parameters_get_service_class` as a method.
-pub fn NWParameters::service_class(self : NWParameters) -> Int32 {
+pub fn NWParameters::service_class(self : NWParameters) -> NwServiceClass {
   nw_parameters_get_service_class(self.0)
 }
 
 ///|
 /// `nw_parameters_set_multipath_service` as a method.
-pub fn NWParameters::set_multipath_service(self : NWParameters, multipath_service : Int32) -> Unit {
+pub fn NWParameters::set_multipath_service(self : NWParameters, multipath_service : NwMultipathService) -> Unit {
   nw_parameters_set_multipath_service(self.0, multipath_service)
 }
 
 ///|
 /// `nw_parameters_get_multipath_service` as a method.
-pub fn NWParameters::multipath_service(self : NWParameters) -> Int32 {
+pub fn NWParameters::multipath_service(self : NWParameters) -> NwMultipathService {
   nw_parameters_get_multipath_service(self.0)
 }
 
@@ -10955,13 +12662,13 @@ pub fn NWParameters::prefer_no_proxy(self : NWParameters) -> Bool {
 
 ///|
 /// `nw_parameters_set_expired_dns_behavior` as a method.
-pub fn NWParameters::set_expired_dns_behavior(self : NWParameters, expired_dns_behavior : Int32) -> Unit {
+pub fn NWParameters::set_expired_dns_behavior(self : NWParameters, expired_dns_behavior : NwParametersExpiredDnsBehavior) -> Unit {
   nw_parameters_set_expired_dns_behavior(self.0, expired_dns_behavior)
 }
 
 ///|
 /// `nw_parameters_get_expired_dns_behavior` as a method.
-pub fn NWParameters::expired_dns_behavior(self : NWParameters) -> Int32 {
+pub fn NWParameters::expired_dns_behavior(self : NWParameters) -> NwParametersExpiredDnsBehavior {
   nw_parameters_get_expired_dns_behavior(self.0)
 }
 
@@ -11045,7 +12752,7 @@ pub fn NWBrowseResult::enumerate_interfaces(self : NWBrowseResult, enumerator : 
 
 ///|
 /// `nw_error_get_error_domain` as a method.
-pub fn NWError::error_domain(self : NWError) -> Int32 {
+pub fn NWError::error_domain(self : NWError) -> NwErrorDomain {
   nw_error_get_error_domain(self.0)
 }
 
@@ -11081,7 +12788,7 @@ pub fn NWBrowser::set_browse_results_changed_handler(self : NWBrowser, handler :
 
 ///|
 /// `nw_browser_set_state_changed_handler` as a method.
-pub fn NWBrowser::set_state_changed_handler(self : NWBrowser, state_changed_handler : (Int, NWError?) -> Unit) -> Unit {
+pub fn NWBrowser::set_state_changed_handler(self : NWBrowser, state_changed_handler : (NwBrowserState, NWError?) -> Unit) -> Unit {
   nw_browser_set_state_changed_handler(self.0, fn(a0, a1) { state_changed_handler(a0, a1.map(fn(x) { NWError(x) })) })
 }
 
@@ -11111,13 +12818,13 @@ pub fn NWBrowser::browse_descriptor(self : NWBrowser) -> NWBrowseDescriptor {
 
 ///|
 /// `nw_path_get_status` as a method.
-pub fn NWPath::status(self : NWPath) -> Int32 {
+pub fn NWPath::status(self : NWPath) -> NwPathStatus {
   nw_path_get_status(self.0)
 }
 
 ///|
 /// `nw_path_get_unsatisfied_reason` as a method.
-pub fn NWPath::unsatisfied_reason(self : NWPath) -> Int32 {
+pub fn NWPath::unsatisfied_reason(self : NWPath) -> NwPathUnsatisfiedReason {
   nw_path_get_unsatisfied_reason(self.0)
 }
 
@@ -11171,7 +12878,7 @@ pub fn NWPath::has_dns(self : NWPath) -> Bool {
 
 ///|
 /// `nw_path_uses_interface_type` as a method.
-pub fn NWPath::uses_interface_type(self : NWPath, interface_type : Int32) -> Bool {
+pub fn NWPath::uses_interface_type(self : NWPath, interface_type : NwInterfaceType) -> Bool {
   nw_path_uses_interface_type(self.0, interface_type)
 }
 
@@ -11297,7 +13004,7 @@ pub fn NWConnection::parameters(self : NWConnection) -> NWParameters {
 
 ///|
 /// `nw_connection_set_state_changed_handler` as a method.
-pub fn NWConnection::set_state_changed_handler(self : NWConnection, handler : (Int, NWError?) -> Unit) -> Unit {
+pub fn NWConnection::set_state_changed_handler(self : NWConnection, handler : (NwConnectionState, NWError?) -> Unit) -> Unit {
   nw_connection_set_state_changed_handler(self.0, fn(a0, a1) { handler(a0, a1.map(fn(x) { NWError(x) })) })
 }
 
@@ -11453,7 +13160,7 @@ pub fn NWConnectionGroup::set_queue(self : NWConnectionGroup, queue : @Dispatch.
 
 ///|
 /// `nw_connection_group_set_state_changed_handler` as a method.
-pub fn NWConnectionGroup::set_state_changed_handler(self : NWConnectionGroup, state_changed_handler : (Int, NWError?) -> Unit) -> Unit {
+pub fn NWConnectionGroup::set_state_changed_handler(self : NWConnectionGroup, state_changed_handler : (NwConnectionGroupState, NWError?) -> Unit) -> Unit {
   nw_connection_group_set_state_changed_handler(self.0, fn(a0, a1) { state_changed_handler(a0, a1.map(fn(x) { NWError(x) })) })
 }
 
@@ -11585,7 +13292,7 @@ pub fn NWEstablishmentReport::proxy_endpoint(self : NWEstablishmentReport) -> NW
 
 ///|
 /// `nw_resolution_report_get_source` as a method.
-pub fn NWResolutionReport::source(self : NWResolutionReport) -> Int32 {
+pub fn NWResolutionReport::source(self : NWResolutionReport) -> NwReportResolutionSource {
   nw_resolution_report_get_source(self.0)
 }
 
@@ -11615,13 +13322,13 @@ pub fn NWResolutionReport::preferred_endpoint(self : NWResolutionReport) -> NWEn
 
 ///|
 /// `nw_resolution_report_get_protocol` as a method.
-pub fn NWResolutionReport::protocol(self : NWResolutionReport) -> Int32 {
+pub fn NWResolutionReport::protocol(self : NWResolutionReport) -> NwReportResolutionProtocol {
   nw_resolution_report_get_protocol(self.0)
 }
 
 ///|
 /// `nw_establishment_report_enumerate_resolutions` as a method.
-pub fn NWEstablishmentReport::enumerate_resolutions(self : NWEstablishmentReport, enumerate_block : (Int, UInt64, UInt, NWEndpoint, NWEndpoint) -> Bool) -> Unit {
+pub fn NWEstablishmentReport::enumerate_resolutions(self : NWEstablishmentReport, enumerate_block : (NwReportResolutionSource, UInt64, UInt, NWEndpoint, NWEndpoint) -> Bool) -> Unit {
   nw_establishment_report_enumerate_resolutions(self.0, fn(a0, a1, a2, a3, a4) { enumerate_block(a0, a1, a2, NWEndpoint(a3), NWEndpoint(a4)) })
 }
 
@@ -11645,7 +13352,7 @@ pub fn NWConnection::create_new_data_transfer_report(self : NWConnection) -> NWD
 
 ///|
 /// `nw_data_transfer_report_get_state` as a method.
-pub fn NWDataTransferReport::state(self : NWDataTransferReport) -> Int32 {
+pub fn NWDataTransferReport::state(self : NWDataTransferReport) -> NwDataTransferReportState {
   nw_data_transfer_report_get_state(self.0)
 }
 
@@ -11747,7 +13454,7 @@ pub fn NWDataTransferReport::path_interface(self : NWDataTransferReport, path_in
 
 ///|
 /// `nw_data_transfer_report_get_path_radio_type` as a method.
-pub fn NWDataTransferReport::path_radio_type(self : NWDataTransferReport, path_index : UInt) -> Int32 {
+pub fn NWDataTransferReport::path_radio_type(self : NWDataTransferReport, path_index : UInt) -> NwInterfaceRadioType {
   nw_data_transfer_report_get_path_radio_type(self.0, path_index)
 }
 
@@ -11765,7 +13472,7 @@ pub fn NWEthernetChannel::with_parameters(ether_type : UInt16, interface : NWInt
 
 ///|
 /// `nw_ethernet_channel_set_state_changed_handler` as a method.
-pub fn NWEthernetChannel::set_state_changed_handler(self : NWEthernetChannel, handler : (Int, NWError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn NWEthernetChannel::set_state_changed_handler(self : NWEthernetChannel, handler : (NwEthernetChannelState, NWError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
   nw_ethernet_channel_set_state_changed_handler(self.0, fn(a0, a1) { handler(a0, a1.map(fn(x) { NWError(x) })) })
 }
 
@@ -11993,7 +13700,7 @@ pub fn NWListener::set_queue(self : NWListener, queue : @Dispatch.DispatchQueue)
 
 ///|
 /// `nw_listener_set_state_changed_handler` as a method.
-pub fn NWListener::set_state_changed_handler(self : NWListener, handler : (Int, NWError?) -> Unit) -> Unit {
+pub fn NWListener::set_state_changed_handler(self : NWListener, handler : (NwListenerState, NWError?) -> Unit) -> Unit {
   nw_listener_set_state_changed_handler(self.0, fn(a0, a1) { handler(a0, a1.map(fn(x) { NWError(x) })) })
 }
 
@@ -12059,7 +13766,7 @@ pub fn NWPathMonitor::new() -> NWPathMonitor {
 
 ///|
 /// `nw_path_monitor_create_with_type` as a method.
-pub fn NWPathMonitor::with_type(required_interface_type : Int32) -> NWPathMonitor {
+pub fn NWPathMonitor::with_type(required_interface_type : NwInterfaceType) -> NWPathMonitor {
   NWPathMonitor(nw_path_monitor_create_with_type(required_interface_type).as_object())
 }
 
@@ -12071,7 +13778,7 @@ pub fn NWPathMonitor::for_ethernet_channel() -> @Foundation.NSObject raise @Objc
 
 ///|
 /// `nw_path_monitor_prohibit_interface_type` as a method.
-pub fn NWPathMonitor::prohibit_interface_type(self : NWPathMonitor, interface_type : Int32) -> Unit {
+pub fn NWPathMonitor::prohibit_interface_type(self : NWPathMonitor, interface_type : NwInterfaceType) -> Unit {
   nw_path_monitor_prohibit_interface_type(self.0, interface_type)
 }
 
@@ -12155,7 +13862,7 @@ pub fn NWWsRequest::enumerate_additional_headers(self : NWWsRequest, enumerator 
 
 ///|
 /// `nw_ws_response_create` as a method.
-pub fn NWWsResponse::new(status : Int32, selected_subprotocol : Bytes) -> NWWsResponse {
+pub fn NWWsResponse::new(status : NwWsResponseStatus, selected_subprotocol : Bytes) -> NWWsResponse {
   NWWsResponse(nw_ws_response_create(status, selected_subprotocol).as_object())
 }
 

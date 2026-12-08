@@ -2,6 +2,38 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
+/// C enum `VImageInterpolationMethod`. Cases are `VImageInterpolationMethod::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct VImageInterpolationMethod(UInt)
+
+pub extend VImageInterpolationMethod with Eq::{equal, not_equal}
+
+pub extend VImageInterpolationMethod with Hash::{hash, hash_combine}
+
+pub extend VImageInterpolationMethod with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend VImageInterpolationMethod with @debug.Debug::{to_repr}
+
+pub impl Show for VImageInterpolationMethod with output(self, logger) {
+  logger.write_string("VImageInterpolationMethod(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend VImageInterpolationMethod with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for VImageInterpolationMethod with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for VImageInterpolationMethod with from_raw(raw) {
+  VImageInterpolationMethod(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend VImageInterpolationMethod with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
 /// C enum `FFTDirection`. Cases are `FFTDirection::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
@@ -32,6 +64,70 @@ pub impl @Objc2Runtime.CEnum for FFTDirection with from_raw(raw) {
 }
 
 pub extend FFTDirection with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `VDSPDFTDirection`. Cases are `VDSPDFTDirection::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct VDSPDFTDirection(Int)
+
+pub extend VDSPDFTDirection with Eq::{equal, not_equal}
+
+pub extend VDSPDFTDirection with Hash::{hash, hash_combine}
+
+pub extend VDSPDFTDirection with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend VDSPDFTDirection with @debug.Debug::{to_repr}
+
+pub impl Show for VDSPDFTDirection with output(self, logger) {
+  logger.write_string("VDSPDFTDirection(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend VDSPDFTDirection with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for VDSPDFTDirection with to_raw(self) {
+  self.0.to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for VDSPDFTDirection with from_raw(raw) {
+  VDSPDFTDirection(raw.to_int())
+}
+
+pub extend VDSPDFTDirection with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `VDSPDCTType`. Cases are `VDSPDCTType::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct VDSPDCTType(Int)
+
+pub extend VDSPDCTType with Eq::{equal, not_equal}
+
+pub extend VDSPDCTType with Hash::{hash, hash_combine}
+
+pub extend VDSPDCTType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend VDSPDCTType with @debug.Debug::{to_repr}
+
+pub impl Show for VDSPDCTType with output(self, logger) {
+  logger.write_string("VDSPDCTType(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend VDSPDCTType with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for VDSPDCTType with to_raw(self) {
+  self.0.to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for VDSPDCTType with from_raw(raw) {
+  VDSPDCTType(raw.to_int())
+}
+
+pub extend VDSPDCTType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `BLAS_THREADING`. Cases are `BLAS_THREADING::<case>()`; the raw C constants stay
@@ -226,6 +322,102 @@ pub impl @Objc2Runtime.CEnum for CBLAS_SIDE with from_raw(raw) {
 pub extend CBLAS_SIDE with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
+/// C enum `SparseStatus`. Cases are `SparseStatus::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct SparseStatus(Int)
+
+pub extend SparseStatus with Eq::{equal, not_equal}
+
+pub extend SparseStatus with Hash::{hash, hash_combine}
+
+pub extend SparseStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend SparseStatus with @debug.Debug::{to_repr}
+
+pub impl Show for SparseStatus with output(self, logger) {
+  logger.write_string("SparseStatus(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend SparseStatus with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for SparseStatus with to_raw(self) {
+  self.0.to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for SparseStatus with from_raw(raw) {
+  SparseStatus(raw.to_int())
+}
+
+pub extend SparseStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `SparseMatrixProperty`. Cases are `SparseMatrixProperty::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct SparseMatrixProperty(UInt)
+
+pub extend SparseMatrixProperty with Eq::{equal, not_equal}
+
+pub extend SparseMatrixProperty with Hash::{hash, hash_combine}
+
+pub extend SparseMatrixProperty with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend SparseMatrixProperty with @debug.Debug::{to_repr}
+
+pub impl Show for SparseMatrixProperty with output(self, logger) {
+  logger.write_string("SparseMatrixProperty(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend SparseMatrixProperty with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for SparseMatrixProperty with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for SparseMatrixProperty with from_raw(raw) {
+  SparseMatrixProperty(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend SparseMatrixProperty with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `SparseNorm`. Cases are `SparseNorm::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct SparseNorm(UInt)
+
+pub extend SparseNorm with Eq::{equal, not_equal}
+
+pub extend SparseNorm with Hash::{hash, hash_combine}
+
+pub extend SparseNorm with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend SparseNorm with @debug.Debug::{to_repr}
+
+pub impl Show for SparseNorm with output(self, logger) {
+  logger.write_string("SparseNorm(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend SparseNorm with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for SparseNorm with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for SparseNorm with from_raw(raw) {
+  SparseNorm(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend SparseNorm with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
 /// C enum `SparseKind_t`. Cases are `SparseKind_t::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
@@ -416,6 +608,70 @@ pub impl @Objc2Runtime.CEnum for SparseLSMRConvergenceTest_t with from_raw(raw) 
 }
 
 pub extend SparseLSMRConvergenceTest_t with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `QuadratureStatus`. Cases are `QuadratureStatus::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct QuadratureStatus(Int)
+
+pub extend QuadratureStatus with Eq::{equal, not_equal}
+
+pub extend QuadratureStatus with Hash::{hash, hash_combine}
+
+pub extend QuadratureStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend QuadratureStatus with @debug.Debug::{to_repr}
+
+pub impl Show for QuadratureStatus with output(self, logger) {
+  logger.write_string("QuadratureStatus(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend QuadratureStatus with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for QuadratureStatus with to_raw(self) {
+  self.0.to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for QuadratureStatus with from_raw(raw) {
+  QuadratureStatus(raw.to_int())
+}
+
+pub extend QuadratureStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `QuadratureIntegrator`. Cases are `QuadratureIntegrator::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct QuadratureIntegrator(UInt)
+
+pub extend QuadratureIntegrator with Eq::{equal, not_equal}
+
+pub extend QuadratureIntegrator with Hash::{hash, hash_combine}
+
+pub extend QuadratureIntegrator with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend QuadratureIntegrator with @debug.Debug::{to_repr}
+
+pub impl Show for QuadratureIntegrator with output(self, logger) {
+  logger.write_string("QuadratureIntegrator(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend QuadratureIntegrator with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for QuadratureIntegrator with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for QuadratureIntegrator with from_raw(raw) {
+  QuadratureIntegrator(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend QuadratureIntegrator with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `BNNSDataType`. Cases are `BNNSDataType::<case>()`; the raw C constants stay
@@ -1773,12 +2029,27 @@ pub let kvImageMDTableHint_16Q12 : UInt = 1U
 pub let kvImageMDTableHint_Float : UInt = 2U
 
 ///|
+pub fn VImageInterpolationMethod::kv_image_no_interpolation() -> VImageInterpolationMethod {
+  VImageInterpolationMethod(kvImageNoInterpolation)
+}
+
+/// Raw value of `VImageInterpolationMethod::kv_image_no_interpolation()` (usable as a `match` pattern on `.0`).
 pub let kvImageNoInterpolation : UInt = 0U
 
 ///|
+pub fn VImageInterpolationMethod::kv_image_full_interpolation() -> VImageInterpolationMethod {
+  VImageInterpolationMethod(kvImageFullInterpolation)
+}
+
+/// Raw value of `VImageInterpolationMethod::kv_image_full_interpolation()` (usable as a `match` pattern on `.0`).
 pub let kvImageFullInterpolation : UInt = 1U
 
 ///|
+pub fn VImageInterpolationMethod::kv_image_half_interpolation() -> VImageInterpolationMethod {
+  VImageInterpolationMethod(kvImageHalfInterpolation)
+}
+
+/// Raw value of `VImageInterpolationMethod::kv_image_half_interpolation()` (usable as a `match` pattern on `.0`).
 pub let kvImageHalfInterpolation : UInt = 2U
 
 ///|
@@ -2047,9 +2318,19 @@ pub let vDSP_HANN_DENORM : UInt = 0U
 pub let vDSP_HANN_NORM : UInt = 2U
 
 ///|
+pub fn VDSPDFTDirection::v_dsp_dft_forward() -> VDSPDFTDirection {
+  VDSPDFTDirection(vDSP_DFT_FORWARD)
+}
+
+/// Raw value of `VDSPDFTDirection::v_dsp_dft_forward()` (usable as a `match` pattern on `.0`).
 pub let vDSP_DFT_FORWARD : Int = 1
 
 ///|
+pub fn VDSPDFTDirection::v_dsp_dft_inverse() -> VDSPDFTDirection {
+  VDSPDFTDirection(vDSP_DFT_INVERSE)
+}
+
+/// Raw value of `VDSPDFTDirection::v_dsp_dft_inverse()` (usable as a `match` pattern on `.0`).
 pub let vDSP_DFT_INVERSE : Int = -1
 
 ///|
@@ -2059,12 +2340,27 @@ pub let vDSP_DFT_Interleaved_ComplextoComplex : Int64 = 0L
 pub let vDSP_DFT_Interleaved_RealtoComplex : Int64 = -1L
 
 ///|
+pub fn VDSPDCTType::v_dsp_dct_ii() -> VDSPDCTType {
+  VDSPDCTType(vDSP_DCT_II)
+}
+
+/// Raw value of `VDSPDCTType::v_dsp_dct_ii()` (usable as a `match` pattern on `.0`).
 pub let vDSP_DCT_II : Int = 2
 
 ///|
+pub fn VDSPDCTType::v_dsp_dct_iii() -> VDSPDCTType {
+  VDSPDCTType(vDSP_DCT_III)
+}
+
+/// Raw value of `VDSPDCTType::v_dsp_dct_iii()` (usable as a `match` pattern on `.0`).
 pub let vDSP_DCT_III : Int = 3
 
 ///|
+pub fn VDSPDCTType::v_dsp_dct_iv() -> VDSPDCTType {
+  VDSPDCTType(vDSP_DCT_IV)
+}
+
+/// Raw value of `VDSPDCTType::v_dsp_dct_iv()` (usable as a `match` pattern on `.0`).
 pub let vDSP_DCT_IV : Int = 4
 
 ///|
@@ -2203,39 +2499,99 @@ pub fn CBLAS_SIDE::cblas_right() -> CBLAS_SIDE {
 pub const CblasRight : UInt = 142U
 
 ///|
+pub fn SparseStatus::success() -> SparseStatus {
+  SparseStatus(SPARSE_SUCCESS)
+}
+
+/// Raw value of `SparseStatus::success()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_SUCCESS : Int = 0
 
 ///|
+pub fn SparseStatus::illegal_parameter() -> SparseStatus {
+  SparseStatus(SPARSE_ILLEGAL_PARAMETER)
+}
+
+/// Raw value of `SparseStatus::illegal_parameter()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_ILLEGAL_PARAMETER : Int = -1000
 
 ///|
+pub fn SparseStatus::cannot_set_property() -> SparseStatus {
+  SparseStatus(SPARSE_CANNOT_SET_PROPERTY)
+}
+
+/// Raw value of `SparseStatus::cannot_set_property()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_CANNOT_SET_PROPERTY : Int = -1001
 
 ///|
+pub fn SparseStatus::system_error() -> SparseStatus {
+  SparseStatus(SPARSE_SYSTEM_ERROR)
+}
+
+/// Raw value of `SparseStatus::system_error()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_SYSTEM_ERROR : Int = -1002
 
 ///|
+pub fn SparseMatrixProperty::upper_triangular() -> SparseMatrixProperty {
+  SparseMatrixProperty(SPARSE_UPPER_TRIANGULAR)
+}
+
+/// Raw value of `SparseMatrixProperty::upper_triangular()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_UPPER_TRIANGULAR : UInt = 1U
 
 ///|
+pub fn SparseMatrixProperty::lower_triangular() -> SparseMatrixProperty {
+  SparseMatrixProperty(SPARSE_LOWER_TRIANGULAR)
+}
+
+/// Raw value of `SparseMatrixProperty::lower_triangular()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_LOWER_TRIANGULAR : UInt = 2U
 
 ///|
+pub fn SparseMatrixProperty::upper_symmetric() -> SparseMatrixProperty {
+  SparseMatrixProperty(SPARSE_UPPER_SYMMETRIC)
+}
+
+/// Raw value of `SparseMatrixProperty::upper_symmetric()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_UPPER_SYMMETRIC : UInt = 4U
 
 ///|
+pub fn SparseMatrixProperty::lower_symmetric() -> SparseMatrixProperty {
+  SparseMatrixProperty(SPARSE_LOWER_SYMMETRIC)
+}
+
+/// Raw value of `SparseMatrixProperty::lower_symmetric()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_LOWER_SYMMETRIC : UInt = 8U
 
 ///|
+pub fn SparseNorm::one() -> SparseNorm {
+  SparseNorm(SPARSE_NORM_ONE)
+}
+
+/// Raw value of `SparseNorm::one()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_NORM_ONE : UInt = 171U
 
 ///|
+pub fn SparseNorm::two() -> SparseNorm {
+  SparseNorm(SPARSE_NORM_TWO)
+}
+
+/// Raw value of `SparseNorm::two()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_NORM_TWO : UInt = 173U
 
 ///|
+pub fn SparseNorm::inf() -> SparseNorm {
+  SparseNorm(SPARSE_NORM_INF)
+}
+
+/// Raw value of `SparseNorm::inf()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_NORM_INF : UInt = 175U
 
 ///|
+pub fn SparseNorm::r1() -> SparseNorm {
+  SparseNorm(SPARSE_NORM_R1)
+}
+
+/// Raw value of `SparseNorm::r1()` (usable as a `match` pattern on `.0`).
 pub const SPARSE_NORM_R1 : UInt = 179U
 
 ///|
@@ -3900,33 +4256,83 @@ pub fn SparseLSMRConvergenceTest_t::lsmrct_fong_saunders() -> SparseLSMRConverge
 pub const SparseLSMRCTFongSaunders : Int = 1
 
 ///|
+pub fn QuadratureStatus::success() -> QuadratureStatus {
+  QuadratureStatus(QUADRATURE_SUCCESS)
+}
+
+/// Raw value of `QuadratureStatus::success()` (usable as a `match` pattern on `.0`).
 pub const QUADRATURE_SUCCESS : Int = 0
 
 ///|
+pub fn QuadratureStatus::error() -> QuadratureStatus {
+  QuadratureStatus(QUADRATURE_ERROR)
+}
+
+/// Raw value of `QuadratureStatus::error()` (usable as a `match` pattern on `.0`).
 pub const QUADRATURE_ERROR : Int = -1
 
 ///|
+pub fn QuadratureStatus::invalid_arg_error() -> QuadratureStatus {
+  QuadratureStatus(QUADRATURE_INVALID_ARG_ERROR)
+}
+
+/// Raw value of `QuadratureStatus::invalid_arg_error()` (usable as a `match` pattern on `.0`).
 pub const QUADRATURE_INVALID_ARG_ERROR : Int = -2
 
 ///|
+pub fn QuadratureStatus::alloc_error() -> QuadratureStatus {
+  QuadratureStatus(QUADRATURE_ALLOC_ERROR)
+}
+
+/// Raw value of `QuadratureStatus::alloc_error()` (usable as a `match` pattern on `.0`).
 pub const QUADRATURE_ALLOC_ERROR : Int = -3
 
 ///|
+pub fn QuadratureStatus::internal_error() -> QuadratureStatus {
+  QuadratureStatus(QUADRATURE_INTERNAL_ERROR)
+}
+
+/// Raw value of `QuadratureStatus::internal_error()` (usable as a `match` pattern on `.0`).
 pub const QUADRATURE_INTERNAL_ERROR : Int = -99
 
 ///|
+pub fn QuadratureStatus::integrate_max_eval_error() -> QuadratureStatus {
+  QuadratureStatus(QUADRATURE_INTEGRATE_MAX_EVAL_ERROR)
+}
+
+/// Raw value of `QuadratureStatus::integrate_max_eval_error()` (usable as a `match` pattern on `.0`).
 pub const QUADRATURE_INTEGRATE_MAX_EVAL_ERROR : Int = -101
 
 ///|
+pub fn QuadratureStatus::integrate_bad_behaviour_error() -> QuadratureStatus {
+  QuadratureStatus(QUADRATURE_INTEGRATE_BAD_BEHAVIOUR_ERROR)
+}
+
+/// Raw value of `QuadratureStatus::integrate_bad_behaviour_error()` (usable as a `match` pattern on `.0`).
 pub const QUADRATURE_INTEGRATE_BAD_BEHAVIOUR_ERROR : Int = -102
 
 ///|
+pub fn QuadratureIntegrator::integrate_qng() -> QuadratureIntegrator {
+  QuadratureIntegrator(QUADRATURE_INTEGRATE_QNG)
+}
+
+/// Raw value of `QuadratureIntegrator::integrate_qng()` (usable as a `match` pattern on `.0`).
 pub const QUADRATURE_INTEGRATE_QNG : UInt = 0U
 
 ///|
+pub fn QuadratureIntegrator::integrate_qag() -> QuadratureIntegrator {
+  QuadratureIntegrator(QUADRATURE_INTEGRATE_QAG)
+}
+
+/// Raw value of `QuadratureIntegrator::integrate_qag()` (usable as a `match` pattern on `.0`).
 pub const QUADRATURE_INTEGRATE_QAG : UInt = 1U
 
 ///|
+pub fn QuadratureIntegrator::integrate_qags() -> QuadratureIntegrator {
+  QuadratureIntegrator(QUADRATURE_INTEGRATE_QAGS)
+}
+
+/// Raw value of `QuadratureIntegrator::integrate_qags()` (usable as a `match` pattern on `.0`).
 pub const QUADRATURE_INTEGRATE_QAGS : UInt = 2U
 
 ///|
@@ -15737,19 +16143,19 @@ pub fn[S : @Objc2Runtime.IsCFType] v_dsp_biquad_d(__setup : S, __delay : Ref[Dou
 }
 
 ///|
-#borrow(__setup, __x)
-extern "C" fn objc2_ffi_v_dsp_biquadm(__setup : VDSPBiquadmSetup, __x : @Objc2Runtime.Ptr, __ix : Int64, __iy : Int64, __n : Int64) -> @Objc2Runtime.Ptr = "objc2_vDSP_biquadm"
+#borrow(__setup, __x, __y)
+extern "C" fn objc2_ffi_v_dsp_biquadm(__setup : VDSPBiquadmSetup, __x : @Objc2Runtime.Ptr, __ix : Int64, __y : @Objc2Runtime.Ptr, __iy : Int64, __n : Int64) -> Unit = "vDSP_biquadm"
 
-pub fn v_dsp_biquadm(__setup : VDSPBiquadmSetup, __x : @Objc2Runtime.Ptr, __ix : Int64, __iy : Int64, __n : UInt64) -> @Objc2Runtime.Ptr {
-  objc2_ffi_v_dsp_biquadm(__setup, __x, __ix, __iy, __n.reinterpret_as_int64())
+pub fn v_dsp_biquadm(__setup : VDSPBiquadmSetup, __x : @Objc2Runtime.Ptr, __ix : Int64, __y : @Objc2Runtime.Ptr, __iy : Int64, __n : UInt64) -> Unit {
+  objc2_ffi_v_dsp_biquadm(__setup, __x, __ix, __y, __iy, __n.reinterpret_as_int64())
 }
 
 ///|
-#borrow(__setup, __x)
-extern "C" fn objc2_ffi_v_dsp_biquadm_d(__setup : VDSPBiquadmSetupD, __x : @Objc2Runtime.Ptr, __ix : Int64, __iy : Int64, __n : Int64) -> @Objc2Runtime.Ptr = "objc2_vDSP_biquadmD"
+#borrow(__setup, __x, __y)
+extern "C" fn objc2_ffi_v_dsp_biquadm_d(__setup : VDSPBiquadmSetupD, __x : @Objc2Runtime.Ptr, __ix : Int64, __y : @Objc2Runtime.Ptr, __iy : Int64, __n : Int64) -> Unit = "vDSP_biquadmD"
 
-pub fn v_dsp_biquadm_d(__setup : VDSPBiquadmSetupD, __x : @Objc2Runtime.Ptr, __ix : Int64, __iy : Int64, __n : UInt64) -> @Objc2Runtime.Ptr {
-  objc2_ffi_v_dsp_biquadm_d(__setup, __x, __ix, __iy, __n.reinterpret_as_int64())
+pub fn v_dsp_biquadm_d(__setup : VDSPBiquadmSetupD, __x : @Objc2Runtime.Ptr, __ix : Int64, __y : @Objc2Runtime.Ptr, __iy : Int64, __n : UInt64) -> Unit {
+  objc2_ffi_v_dsp_biquadm_d(__setup, __x, __ix, __y, __iy, __n.reinterpret_as_int64())
 }
 
 ///|
@@ -17981,48 +18387,48 @@ pub fn v_dsp_dft_create_setup(__previous : VDSPDFTSetup?, __length : UInt64) -> 
 #borrow(__previous)
 extern "C" fn objc2_ffi_v_dsp_dft_zop_create_setup(__previous : VDSPDFTSetup, __length : Int64, __direction : Int32) -> VDSPDFTSetup = "vDSP_DFT_zop_CreateSetup"
 
-pub fn v_dsp_dft_zop_create_setup(__previous : VDSPDFTSetup?, __length : UInt64, __direction : Int32) -> VDSPDFTSetup {
+pub fn v_dsp_dft_zop_create_setup(__previous : VDSPDFTSetup?, __length : UInt64, __direction : VDSPDFTDirection) -> VDSPDFTSetup {
   let objc2___previous_raw = match __previous {
     Some(v) => v
     None => null_vdspdftsetup()
   }
-  objc2_ffi_v_dsp_dft_zop_create_setup(objc2___previous_raw, __length.reinterpret_as_int64(), __direction)
+  objc2_ffi_v_dsp_dft_zop_create_setup(objc2___previous_raw, __length.reinterpret_as_int64(), @Objc2Runtime.enum_to_i32(__direction))
 }
 
 ///|
 #borrow(__previous)
 extern "C" fn objc2_ffi_v_dsp_dft_zop_create_setup_d(__previous : VDSPDFTSetupD, __length : Int64, __direction : Int32) -> VDSPDFTSetupD = "vDSP_DFT_zop_CreateSetupD"
 
-pub fn v_dsp_dft_zop_create_setup_d(__previous : VDSPDFTSetupD?, __length : UInt64, __direction : Int32) -> VDSPDFTSetupD {
+pub fn v_dsp_dft_zop_create_setup_d(__previous : VDSPDFTSetupD?, __length : UInt64, __direction : VDSPDFTDirection) -> VDSPDFTSetupD {
   let objc2___previous_raw = match __previous {
     Some(v) => v
     None => null_vdspdftsetupd()
   }
-  objc2_ffi_v_dsp_dft_zop_create_setup_d(objc2___previous_raw, __length.reinterpret_as_int64(), __direction)
+  objc2_ffi_v_dsp_dft_zop_create_setup_d(objc2___previous_raw, __length.reinterpret_as_int64(), @Objc2Runtime.enum_to_i32(__direction))
 }
 
 ///|
 #borrow(__previous)
 extern "C" fn objc2_ffi_v_dsp_dft_zrop_create_setup(__previous : VDSPDFTSetup, __length : Int64, __direction : Int32) -> VDSPDFTSetup = "vDSP_DFT_zrop_CreateSetup"
 
-pub fn v_dsp_dft_zrop_create_setup(__previous : VDSPDFTSetup?, __length : UInt64, __direction : Int32) -> VDSPDFTSetup {
+pub fn v_dsp_dft_zrop_create_setup(__previous : VDSPDFTSetup?, __length : UInt64, __direction : VDSPDFTDirection) -> VDSPDFTSetup {
   let objc2___previous_raw = match __previous {
     Some(v) => v
     None => null_vdspdftsetup()
   }
-  objc2_ffi_v_dsp_dft_zrop_create_setup(objc2___previous_raw, __length.reinterpret_as_int64(), __direction)
+  objc2_ffi_v_dsp_dft_zrop_create_setup(objc2___previous_raw, __length.reinterpret_as_int64(), @Objc2Runtime.enum_to_i32(__direction))
 }
 
 ///|
 #borrow(__previous)
 extern "C" fn objc2_ffi_v_dsp_dft_zrop_create_setup_d(__previous : VDSPDFTSetupD, __length : Int64, __direction : Int32) -> VDSPDFTSetupD = "vDSP_DFT_zrop_CreateSetupD"
 
-pub fn v_dsp_dft_zrop_create_setup_d(__previous : VDSPDFTSetupD?, __length : UInt64, __direction : Int32) -> VDSPDFTSetupD {
+pub fn v_dsp_dft_zrop_create_setup_d(__previous : VDSPDFTSetupD?, __length : UInt64, __direction : VDSPDFTDirection) -> VDSPDFTSetupD {
   let objc2___previous_raw = match __previous {
     Some(v) => v
     None => null_vdspdftsetupd()
   }
-  objc2_ffi_v_dsp_dft_zrop_create_setup_d(objc2___previous_raw, __length.reinterpret_as_int64(), __direction)
+  objc2_ffi_v_dsp_dft_zrop_create_setup_d(objc2___previous_raw, __length.reinterpret_as_int64(), @Objc2Runtime.enum_to_i32(__direction))
 }
 
 ///|
@@ -18053,7 +18459,7 @@ pub fn v_dsp_dft_destroy_setup_d(__setup : VDSPDFTSetupD?) -> Unit {
 #borrow(__setup, __ir_d, __ir_i, __ii_d, __ii_i, __or, __oi)
 extern "C" fn objc2_ffi_v_dsp_dft_zop(__setup : CFType, __ir_d : FixedArray[Double], __ir_i : FixedArray[Int64], __ir_n : Int64, __ii_d : FixedArray[Double], __ii_i : FixedArray[Int64], __ii_n : Int64, __is : Int64, __or : Bytes, __oi : Bytes, __os : Int64, __direction : Int32) -> Unit = "objc2_vDSP_DFT_zop"
 
-pub fn[S : @Objc2Runtime.IsCFType] v_dsp_dft_zop(__setup : S, __ir : ArrayView[Double], __ii : ArrayView[Double], __is : Int64, __or : Ref[Double], __oi : Ref[Double], __os : Int64, __direction : Int32) -> Unit {
+pub fn[S : @Objc2Runtime.IsCFType] v_dsp_dft_zop(__setup : S, __ir : ArrayView[Double], __ii : ArrayView[Double], __is : Int64, __or : Ref[Double], __oi : Ref[Double], __os : Int64, __direction : VDSPDFTDirection) -> Unit {
   let __setup = __setup.as_cftype()
   let objc2___ir_d : FixedArray[Double] = FixedArray::make(__ir.length() * 1, 0.0)
   let objc2___ir_i : FixedArray[Int64] = FixedArray::make(__ir.length() * 0, 0L)
@@ -18071,7 +18477,7 @@ pub fn[S : @Objc2Runtime.IsCFType] v_dsp_dft_zop(__setup : S, __ir : ArrayView[D
   defer @Objc2Runtime.ref_f32_back(objc2___or_buf, __or)
   let objc2___oi_buf = @Objc2Runtime.ref_f32_buf(__oi)
   defer @Objc2Runtime.ref_f32_back(objc2___oi_buf, __oi)
-  objc2_ffi_v_dsp_dft_zop(__setup, objc2___ir_d, objc2___ir_i, __ir.length().to_int64(), objc2___ii_d, objc2___ii_i, __ii.length().to_int64(), __is, objc2___or_buf, objc2___oi_buf, __os, __direction)
+  objc2_ffi_v_dsp_dft_zop(__setup, objc2___ir_d, objc2___ir_i, __ir.length().to_int64(), objc2___ii_d, objc2___ii_i, __ii.length().to_int64(), __is, objc2___or_buf, objc2___oi_buf, __os, @Objc2Runtime.enum_to_i32(__direction))
 }
 
 ///|
@@ -18128,12 +18534,12 @@ pub fn[S : @Objc2Runtime.IsCFType] v_dsp_dft_execute_d(__setup : S, __ir : Array
 #borrow(__previous)
 extern "C" fn objc2_ffi_v_dsp_dct_create_setup(__previous : VDSPDFTSetup, __length : Int64, __type : Int32) -> VDSPDFTSetup = "vDSP_DCT_CreateSetup"
 
-pub fn v_dsp_dct_create_setup(__previous : VDSPDFTSetup?, __length : UInt64, __type : Int32) -> VDSPDFTSetup {
+pub fn v_dsp_dct_create_setup(__previous : VDSPDFTSetup?, __length : UInt64, __type : VDSPDCTType) -> VDSPDFTSetup {
   let objc2___previous_raw = match __previous {
     Some(v) => v
     None => null_vdspdftsetup()
   }
-  objc2_ffi_v_dsp_dct_create_setup(objc2___previous_raw, __length.reinterpret_as_int64(), __type)
+  objc2_ffi_v_dsp_dct_create_setup(objc2___previous_raw, __length.reinterpret_as_int64(), @Objc2Runtime.enum_to_i32(__type))
 }
 
 ///|
@@ -18174,12 +18580,12 @@ extern "C" fn objc2_ffi_v_dsp_dft_interleaved_create_setup(previous : VDSPDFTInt
 ///
 /// Returns: a pointer to the requested DFT setup on success, or 0 if the Length is not supported,
 ///         or having other issues, such as memory allocation.
-pub fn v_dsp_dft_interleaved_create_setup(previous : VDSPDFTInterleavedSetup?, length : UInt64, direction : Int32, realto_complex : Bool) -> VDSPDFTInterleavedSetup {
+pub fn v_dsp_dft_interleaved_create_setup(previous : VDSPDFTInterleavedSetup?, length : UInt64, direction : VDSPDFTDirection, realto_complex : Bool) -> VDSPDFTInterleavedSetup {
   let objc2_previous_raw = match previous {
     Some(v) => v
     None => null_vdspdftinterleavedsetup()
   }
-  objc2_ffi_v_dsp_dft_interleaved_create_setup(objc2_previous_raw, length.reinterpret_as_int64(), direction, realto_complex)
+  objc2_ffi_v_dsp_dft_interleaved_create_setup(objc2_previous_raw, length.reinterpret_as_int64(), @Objc2Runtime.enum_to_i32(direction), realto_complex)
 }
 
 ///|
@@ -18203,12 +18609,12 @@ extern "C" fn objc2_ffi_v_dsp_dft_interleaved_create_setup_d(previous : VDSPDFTI
 ///
 /// Returns: a pointer to the requested DFT setup on success, or 0 if the Length is not supported,
 ///         or having other issues, such as memory allocation.
-pub fn v_dsp_dft_interleaved_create_setup_d(previous : VDSPDFTInterleavedSetupD?, length : UInt64, direction : Int32, realto_complex : Bool) -> VDSPDFTInterleavedSetupD {
+pub fn v_dsp_dft_interleaved_create_setup_d(previous : VDSPDFTInterleavedSetupD?, length : UInt64, direction : VDSPDFTDirection, realto_complex : Bool) -> VDSPDFTInterleavedSetupD {
   let objc2_previous_raw = match previous {
     Some(v) => v
     None => null_vdspdftinterleavedsetupd()
   }
-  objc2_ffi_v_dsp_dft_interleaved_create_setup_d(objc2_previous_raw, length.reinterpret_as_int64(), direction, realto_complex)
+  objc2_ffi_v_dsp_dft_interleaved_create_setup_d(objc2_previous_raw, length.reinterpret_as_int64(), @Objc2Runtime.enum_to_i32(direction), realto_complex)
 }
 
 ///|
@@ -54696,10 +55102,10 @@ pub extern "C" fn sparse_vector_norm_double(nz : UInt64, x : FixedArray[Double],
 extern "C" fn objc2_ffi_sparse_vector_norm_float_complex(nz : Int64, x : @Objc2Runtime.Ptr, indx : Bytes, norm : Int32) -> Double = "objc2_sparse_vector_norm_float_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_vector_norm_float_complex(nz : UInt64, x : @Objc2Runtime.Ptr, indx : Bytes, norm : Int32) -> Double raise @Objc2Runtime.CocoaError {
+pub fn sparse_vector_norm_float_complex(nz : UInt64, x : @Objc2Runtime.Ptr, indx : Bytes, norm : SparseNorm) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_vector_norm_float_complex", b"sparse_vector_norm_float_complex")
   @Objc2Runtime.require_os("sparse_vector_norm_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_vector_norm_float_complex(nz.reinterpret_as_int64(), x, indx, norm)
+  objc2_ffi_sparse_vector_norm_float_complex(nz.reinterpret_as_int64(), x, indx, @Objc2Runtime.enum_to_i32(norm))
 }
 
 ///|
@@ -54707,10 +55113,10 @@ pub fn sparse_vector_norm_float_complex(nz : UInt64, x : @Objc2Runtime.Ptr, indx
 extern "C" fn objc2_ffi_sparse_vector_norm_double_complex(nz : Int64, x : @Objc2Runtime.Ptr, indx : Bytes, norm : Int32) -> Double = "objc2_sparse_vector_norm_double_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_vector_norm_double_complex(nz : UInt64, x : @Objc2Runtime.Ptr, indx : Bytes, norm : Int32) -> Double raise @Objc2Runtime.CocoaError {
+pub fn sparse_vector_norm_double_complex(nz : UInt64, x : @Objc2Runtime.Ptr, indx : Bytes, norm : SparseNorm) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_vector_norm_double_complex", b"sparse_vector_norm_double_complex")
   @Objc2Runtime.require_os("sparse_vector_norm_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_vector_norm_double_complex(nz.reinterpret_as_int64(), x, indx, norm)
+  objc2_ffi_sparse_vector_norm_double_complex(nz.reinterpret_as_int64(), x, indx, @Objc2Runtime.enum_to_i32(norm))
 }
 
 ///|
@@ -54758,7 +55164,7 @@ extern "C" fn objc2_ffi_sparse_matrix_vector_product_dense_float(transa : Int32,
 /// Returns:
 /// On success return SPARSE_SUCCESS and y has been updated with result of the
 /// …
-pub fn sparse_matrix_vector_product_dense_float(transa : CBLAS_TRANSPOSE, alpha : Double, a : SparseMatrixFloat, x : ArrayView[Double], incx : Int64, y : Ref[Double], incy : Int64) -> Int32 {
+pub fn sparse_matrix_vector_product_dense_float(transa : CBLAS_TRANSPOSE, alpha : Double, a : SparseMatrixFloat, x : ArrayView[Double], incx : Int64, y : Ref[Double], incy : Int64) -> SparseStatus {
   let objc2_x_d : FixedArray[Double] = FixedArray::make(x.length() * 1, 0.0)
   let objc2_x_i : FixedArray[Int64] = FixedArray::make(x.length() * 0, 0L)
   for objc2_k, objc2_el in x {
@@ -54767,14 +55173,14 @@ pub fn sparse_matrix_vector_product_dense_float(transa : CBLAS_TRANSPOSE, alpha 
   }
   let objc2_y_buf = @Objc2Runtime.ref_f32_buf(y)
   defer @Objc2Runtime.ref_f32_back(objc2_y_buf, y)
-  objc2_ffi_sparse_matrix_vector_product_dense_float(@Objc2Runtime.enum_to_i32(transa), alpha, a, objc2_x_d, objc2_x_i, x.length().to_int64(), incx, objc2_y_buf, incy)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_matrix_vector_product_dense_float(@Objc2Runtime.enum_to_i32(transa), alpha, a, objc2_x_d, objc2_x_i, x.length().to_int64(), incx, objc2_y_buf, incy)) : SparseStatus)
 }
 
 ///|
 #borrow(a, x_d, x_i, y)
 extern "C" fn objc2_ffi_sparse_matrix_vector_product_dense_double(transa : Int32, alpha : Double, a : SparseMatrixDouble, x_d : FixedArray[Double], x_i : FixedArray[Int64], x_n : Int64, incx : Int64, y : Bytes, incy : Int64) -> Int32 = "objc2_sparse_matrix_vector_product_dense_double"
 
-pub fn sparse_matrix_vector_product_dense_double(transa : CBLAS_TRANSPOSE, alpha : Double, a : SparseMatrixDouble, x : ArrayView[Double], incx : Int64, y : Ref[Double], incy : Int64) -> Int32 {
+pub fn sparse_matrix_vector_product_dense_double(transa : CBLAS_TRANSPOSE, alpha : Double, a : SparseMatrixDouble, x : ArrayView[Double], incx : Int64, y : Ref[Double], incy : Int64) -> SparseStatus {
   let objc2_x_d : FixedArray[Double] = FixedArray::make(x.length() * 1, 0.0)
   let objc2_x_i : FixedArray[Int64] = FixedArray::make(x.length() * 0, 0L)
   for objc2_k, objc2_el in x {
@@ -54783,7 +55189,7 @@ pub fn sparse_matrix_vector_product_dense_double(transa : CBLAS_TRANSPOSE, alpha
   }
   let objc2_y_buf = @Objc2Runtime.ref_f64_buf(y)
   defer @Objc2Runtime.ref_f64_back(objc2_y_buf, y)
-  objc2_ffi_sparse_matrix_vector_product_dense_double(@Objc2Runtime.enum_to_i32(transa), alpha, a, objc2_x_d, objc2_x_i, x.length().to_int64(), incx, objc2_y_buf, incy)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_matrix_vector_product_dense_double(@Objc2Runtime.enum_to_i32(transa), alpha, a, objc2_x_d, objc2_x_i, x.length().to_int64(), incx, objc2_y_buf, incy)) : SparseStatus)
 }
 
 ///|
@@ -54824,20 +55230,20 @@ extern "C" fn objc2_ffi_sparse_vector_triangular_solve_dense_float(transt : Int3
 /// Solve the system of equations x = alpha * T^{-1} * x for x where x is a dense
 /// vector and T is a triangular sparse matrix.  The matrix T must be an upper or
 /// lower triangular matrix.
-pub fn sparse_vector_triangular_solve_dense_float(transt : CBLAS_TRANSPOSE, alpha : Double, t : SparseMatrixFloat, x : Ref[Double], incx : Int64) -> Int32 {
+pub fn sparse_vector_triangular_solve_dense_float(transt : CBLAS_TRANSPOSE, alpha : Double, t : SparseMatrixFloat, x : Ref[Double], incx : Int64) -> SparseStatus {
   let objc2_x_buf = @Objc2Runtime.ref_f32_buf(x)
   defer @Objc2Runtime.ref_f32_back(objc2_x_buf, x)
-  objc2_ffi_sparse_vector_triangular_solve_dense_float(@Objc2Runtime.enum_to_i32(transt), alpha, t, objc2_x_buf, incx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_vector_triangular_solve_dense_float(@Objc2Runtime.enum_to_i32(transt), alpha, t, objc2_x_buf, incx)) : SparseStatus)
 }
 
 ///|
 #borrow(t, x)
 extern "C" fn objc2_ffi_sparse_vector_triangular_solve_dense_double(transt : Int32, alpha : Double, t : SparseMatrixDouble, x : Bytes, incx : Int64) -> Int32 = "objc2_sparse_vector_triangular_solve_dense_double"
 
-pub fn sparse_vector_triangular_solve_dense_double(transt : CBLAS_TRANSPOSE, alpha : Double, t : SparseMatrixDouble, x : Ref[Double], incx : Int64) -> Int32 {
+pub fn sparse_vector_triangular_solve_dense_double(transt : CBLAS_TRANSPOSE, alpha : Double, t : SparseMatrixDouble, x : Ref[Double], incx : Int64) -> SparseStatus {
   let objc2_x_buf = @Objc2Runtime.ref_f64_buf(x)
   defer @Objc2Runtime.ref_f64_back(objc2_x_buf, x)
-  objc2_ffi_sparse_vector_triangular_solve_dense_double(@Objc2Runtime.enum_to_i32(transt), alpha, t, objc2_x_buf, incx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_vector_triangular_solve_dense_double(@Objc2Runtime.enum_to_i32(transt), alpha, t, objc2_x_buf, incx)) : SparseStatus)
 }
 
 ///|
@@ -54921,6 +55327,9 @@ pub fn sparse_outer_product_dense_double(m : UInt64, n : UInt64, nz : UInt64, al
 }
 
 ///|
+#borrow(a, perm)
+extern "C" fn objc2_ffi_sparse_permute_rows_float(a : SparseMatrixFloat, perm : Bytes) -> Int32 = "objc2_sparse_permute_rows_float"
+
 /// Permute the rows of the sparse matrix A based on the provided permutation
 /// array.
 ///
@@ -54943,38 +55352,44 @@ pub fn sparse_outer_product_dense_double(m : UInt64, n : UInt64, nz : UInt64, al
 /// tmp[:] = A[i,:];
 /// A[i,:] = A[perm[i],:];
 /// A[perm[i],:] = tmp[:];
-#borrow(a, perm)
-pub extern "C" fn sparse_permute_rows_float(a : SparseMatrixFloat, perm : Bytes) -> Int32 = "objc2_sparse_permute_rows_float"
+pub fn sparse_permute_rows_float(a : SparseMatrixFloat, perm : Bytes) -> SparseStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_permute_rows_float(a, perm)) : SparseStatus)
+}
 
 ///|
 #borrow(a, perm)
-pub extern "C" fn sparse_permute_rows_double(a : SparseMatrixDouble, perm : Bytes) -> Int32 = "objc2_sparse_permute_rows_double"
+extern "C" fn objc2_ffi_sparse_permute_rows_double(a : SparseMatrixDouble, perm : Bytes) -> Int32 = "objc2_sparse_permute_rows_double"
+
+pub fn sparse_permute_rows_double(a : SparseMatrixDouble, perm : Bytes) -> SparseStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_permute_rows_double(a, perm)) : SparseStatus)
+}
 
 ///|
+#borrow(a, perm)
+extern "C" fn objc2_ffi_sparse_permute_rows_float_complex(a : SparseMatrixFloatComplex, perm : Bytes) -> Int32 = "objc2_sparse_permute_rows_float_complex"
+
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_permute_rows_float_complex(a : SparseMatrixFloatComplex, perm : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_permute_rows_float_complex(a : SparseMatrixFloatComplex, perm : Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_permute_rows_float_complex", b"sparse_permute_rows_float_complex")
   @Objc2Runtime.require_os("sparse_permute_rows_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_guarded_sparse_permute_rows_float_complex(a, perm)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_permute_rows_float_complex(a, perm)) : SparseStatus)
 }
 
 ///|
 #borrow(a, perm)
-extern "C" fn objc2_guarded_sparse_permute_rows_float_complex(a : SparseMatrixFloatComplex, perm : Bytes) -> Int32 = "objc2_sparse_permute_rows_float_complex"
+extern "C" fn objc2_ffi_sparse_permute_rows_double_complex(a : SparseMatrixDoubleComplex, perm : Bytes) -> Int32 = "objc2_sparse_permute_rows_double_complex"
 
-///|
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_permute_rows_double_complex(a : SparseMatrixDoubleComplex, perm : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_permute_rows_double_complex(a : SparseMatrixDoubleComplex, perm : Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_permute_rows_double_complex", b"sparse_permute_rows_double_complex")
   @Objc2Runtime.require_os("sparse_permute_rows_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_guarded_sparse_permute_rows_double_complex(a, perm)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_permute_rows_double_complex(a, perm)) : SparseStatus)
 }
 
 ///|
 #borrow(a, perm)
-extern "C" fn objc2_guarded_sparse_permute_rows_double_complex(a : SparseMatrixDoubleComplex, perm : Bytes) -> Int32 = "objc2_sparse_permute_rows_double_complex"
+extern "C" fn objc2_ffi_sparse_permute_cols_float(a : SparseMatrixFloat, perm : Bytes) -> Int32 = "objc2_sparse_permute_cols_float"
 
-///|
 /// Permute the columns of the sparse matrix A based on the provided permutation
 /// array.
 ///
@@ -54997,38 +55412,44 @@ extern "C" fn objc2_guarded_sparse_permute_rows_double_complex(a : SparseMatrixD
 /// tmp[:] = A[:,j];
 /// A[:,j] = A[:,perm[j]];
 /// A[:,perm[j]] = tmp[:];
-#borrow(a, perm)
-pub extern "C" fn sparse_permute_cols_float(a : SparseMatrixFloat, perm : Bytes) -> Int32 = "objc2_sparse_permute_cols_float"
+pub fn sparse_permute_cols_float(a : SparseMatrixFloat, perm : Bytes) -> SparseStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_permute_cols_float(a, perm)) : SparseStatus)
+}
 
 ///|
 #borrow(a, perm)
-pub extern "C" fn sparse_permute_cols_double(a : SparseMatrixDouble, perm : Bytes) -> Int32 = "objc2_sparse_permute_cols_double"
+extern "C" fn objc2_ffi_sparse_permute_cols_double(a : SparseMatrixDouble, perm : Bytes) -> Int32 = "objc2_sparse_permute_cols_double"
+
+pub fn sparse_permute_cols_double(a : SparseMatrixDouble, perm : Bytes) -> SparseStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_permute_cols_double(a, perm)) : SparseStatus)
+}
 
 ///|
+#borrow(a, perm)
+extern "C" fn objc2_ffi_sparse_permute_cols_float_complex(a : SparseMatrixFloatComplex, perm : Bytes) -> Int32 = "objc2_sparse_permute_cols_float_complex"
+
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_permute_cols_float_complex(a : SparseMatrixFloatComplex, perm : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_permute_cols_float_complex(a : SparseMatrixFloatComplex, perm : Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_permute_cols_float_complex", b"sparse_permute_cols_float_complex")
   @Objc2Runtime.require_os("sparse_permute_cols_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_guarded_sparse_permute_cols_float_complex(a, perm)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_permute_cols_float_complex(a, perm)) : SparseStatus)
 }
 
 ///|
 #borrow(a, perm)
-extern "C" fn objc2_guarded_sparse_permute_cols_float_complex(a : SparseMatrixFloatComplex, perm : Bytes) -> Int32 = "objc2_sparse_permute_cols_float_complex"
+extern "C" fn objc2_ffi_sparse_permute_cols_double_complex(a : SparseMatrixDoubleComplex, perm : Bytes) -> Int32 = "objc2_sparse_permute_cols_double_complex"
 
-///|
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_permute_cols_double_complex(a : SparseMatrixDoubleComplex, perm : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_permute_cols_double_complex(a : SparseMatrixDoubleComplex, perm : Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_permute_cols_double_complex", b"sparse_permute_cols_double_complex")
   @Objc2Runtime.require_os("sparse_permute_cols_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_guarded_sparse_permute_cols_double_complex(a, perm)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_permute_cols_double_complex(a, perm)) : SparseStatus)
 }
 
 ///|
-#borrow(a, perm)
-extern "C" fn objc2_guarded_sparse_permute_cols_double_complex(a : SparseMatrixDoubleComplex, perm : Bytes) -> Int32 = "objc2_sparse_permute_cols_double_complex"
+#borrow(a)
+extern "C" fn objc2_ffi_sparse_elementwise_norm_float(a : SparseMatrixFloat, norm : Int32) -> Double = "objc2_sparse_elementwise_norm_float"
 
-///|
 /// Compute the specified elementwise norm of the sparse matrix A.  This is the
 /// norm of the matrix treated as a vector, not the operator norm.
 ///
@@ -55052,38 +55473,44 @@ extern "C" fn objc2_guarded_sparse_permute_cols_double_complex(a : SparseMatrixD
 ///
 /// If norm is not one of the enumerated norm types, the default value is
 /// SPARSE_NORM_INF.
-#borrow(a)
-pub extern "C" fn sparse_elementwise_norm_float(a : SparseMatrixFloat, norm : Int32) -> Double = "objc2_sparse_elementwise_norm_float"
+pub fn sparse_elementwise_norm_float(a : SparseMatrixFloat, norm : SparseNorm) -> Double {
+  objc2_ffi_sparse_elementwise_norm_float(a, @Objc2Runtime.enum_to_i32(norm))
+}
 
 ///|
 #borrow(a)
-pub extern "C" fn sparse_elementwise_norm_double(a : SparseMatrixDouble, norm : Int32) -> Double = "sparse_elementwise_norm_double"
+extern "C" fn objc2_ffi_sparse_elementwise_norm_double(a : SparseMatrixDouble, norm : Int32) -> Double = "sparse_elementwise_norm_double"
+
+pub fn sparse_elementwise_norm_double(a : SparseMatrixDouble, norm : SparseNorm) -> Double {
+  objc2_ffi_sparse_elementwise_norm_double(a, @Objc2Runtime.enum_to_i32(norm))
+}
 
 ///|
+#borrow(a)
+extern "C" fn objc2_ffi_sparse_elementwise_norm_float_complex(a : SparseMatrixFloatComplex, norm : Int32) -> Double = "objc2_sparse_elementwise_norm_float_complex"
+
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_elementwise_norm_float_complex(a : SparseMatrixFloatComplex, norm : Int32) -> Double raise @Objc2Runtime.CocoaError {
+pub fn sparse_elementwise_norm_float_complex(a : SparseMatrixFloatComplex, norm : SparseNorm) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_elementwise_norm_float_complex", b"sparse_elementwise_norm_float_complex")
   @Objc2Runtime.require_os("sparse_elementwise_norm_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_guarded_sparse_elementwise_norm_float_complex(a, norm)
+  objc2_ffi_sparse_elementwise_norm_float_complex(a, @Objc2Runtime.enum_to_i32(norm))
 }
 
 ///|
 #borrow(a)
-extern "C" fn objc2_guarded_sparse_elementwise_norm_float_complex(a : SparseMatrixFloatComplex, norm : Int32) -> Double = "objc2_sparse_elementwise_norm_float_complex"
+extern "C" fn objc2_ffi_sparse_elementwise_norm_double_complex(a : SparseMatrixDoubleComplex, norm : Int32) -> Double = "objc2_sparse_elementwise_norm_double_complex"
 
-///|
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_elementwise_norm_double_complex(a : SparseMatrixDoubleComplex, norm : Int32) -> Double raise @Objc2Runtime.CocoaError {
+pub fn sparse_elementwise_norm_double_complex(a : SparseMatrixDoubleComplex, norm : SparseNorm) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_elementwise_norm_double_complex", b"sparse_elementwise_norm_double_complex")
   @Objc2Runtime.require_os("sparse_elementwise_norm_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_guarded_sparse_elementwise_norm_double_complex(a, norm)
+  objc2_ffi_sparse_elementwise_norm_double_complex(a, @Objc2Runtime.enum_to_i32(norm))
 }
 
 ///|
 #borrow(a)
-extern "C" fn objc2_guarded_sparse_elementwise_norm_double_complex(a : SparseMatrixDoubleComplex, norm : Int32) -> Double = "objc2_sparse_elementwise_norm_double_complex"
+extern "C" fn objc2_ffi_sparse_operator_norm_float(a : SparseMatrixFloat, norm : Int32) -> Double = "objc2_sparse_operator_norm_float"
 
-///|
 /// Compute the specified operator norm of the sparse matrix A.  For elementwise
 /// norm use elementwise_norm routines.
 ///
@@ -55108,36 +55535,39 @@ extern "C" fn objc2_guarded_sparse_elementwise_norm_double_complex(a : SparseMat
 ///
 /// If norm is not one of the enumerated norm types, the default value is
 /// SPARSE_NORM_INF.
-#borrow(a)
-pub extern "C" fn sparse_operator_norm_float(a : SparseMatrixFloat, norm : Int32) -> Double = "objc2_sparse_operator_norm_float"
+pub fn sparse_operator_norm_float(a : SparseMatrixFloat, norm : SparseNorm) -> Double {
+  objc2_ffi_sparse_operator_norm_float(a, @Objc2Runtime.enum_to_i32(norm))
+}
 
 ///|
 #borrow(a)
-pub extern "C" fn sparse_operator_norm_double(a : SparseMatrixDouble, norm : Int32) -> Double = "sparse_operator_norm_double"
+extern "C" fn objc2_ffi_sparse_operator_norm_double(a : SparseMatrixDouble, norm : Int32) -> Double = "sparse_operator_norm_double"
+
+pub fn sparse_operator_norm_double(a : SparseMatrixDouble, norm : SparseNorm) -> Double {
+  objc2_ffi_sparse_operator_norm_double(a, @Objc2Runtime.enum_to_i32(norm))
+}
 
 ///|
+#borrow(a)
+extern "C" fn objc2_ffi_sparse_operator_norm_float_complex(a : SparseMatrixFloatComplex, norm : Int32) -> Double = "objc2_sparse_operator_norm_float_complex"
+
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_operator_norm_float_complex(a : SparseMatrixFloatComplex, norm : Int32) -> Double raise @Objc2Runtime.CocoaError {
+pub fn sparse_operator_norm_float_complex(a : SparseMatrixFloatComplex, norm : SparseNorm) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_operator_norm_float_complex", b"sparse_operator_norm_float_complex")
   @Objc2Runtime.require_os("sparse_operator_norm_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_guarded_sparse_operator_norm_float_complex(a, norm)
+  objc2_ffi_sparse_operator_norm_float_complex(a, @Objc2Runtime.enum_to_i32(norm))
 }
 
 ///|
 #borrow(a)
-extern "C" fn objc2_guarded_sparse_operator_norm_float_complex(a : SparseMatrixFloatComplex, norm : Int32) -> Double = "objc2_sparse_operator_norm_float_complex"
+extern "C" fn objc2_ffi_sparse_operator_norm_double_complex(a : SparseMatrixDoubleComplex, norm : Int32) -> Double = "objc2_sparse_operator_norm_double_complex"
 
-///|
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_operator_norm_double_complex(a : SparseMatrixDoubleComplex, norm : Int32) -> Double raise @Objc2Runtime.CocoaError {
+pub fn sparse_operator_norm_double_complex(a : SparseMatrixDoubleComplex, norm : SparseNorm) -> Double raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_operator_norm_double_complex", b"sparse_operator_norm_double_complex")
   @Objc2Runtime.require_os("sparse_operator_norm_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_guarded_sparse_operator_norm_double_complex(a, norm)
+  objc2_ffi_sparse_operator_norm_double_complex(a, @Objc2Runtime.enum_to_i32(norm))
 }
-
-///|
-#borrow(a)
-extern "C" fn objc2_guarded_sparse_operator_norm_double_complex(a : SparseMatrixDoubleComplex, norm : Int32) -> Double = "objc2_sparse_operator_norm_double_complex"
 
 ///|
 /// Compute the sum along the specified diagonal of the sparse matrix A.
@@ -55215,7 +55645,7 @@ extern "C" fn objc2_ffi_sparse_matrix_product_dense_float(order : Int32, transa 
 ///   of rows of A and the number of columns is n.  Behavior undefined if this
 ///   is not met. The argument ldc describes how many elements to move between one
 /// …
-pub fn sparse_matrix_product_dense_float(order : CBLAS_ORDER, transa : CBLAS_TRANSPOSE, n : UInt64, alpha : Double, a : SparseMatrixFloat, b : ArrayView[Double], ldb : UInt64, c : Ref[Double], ldc : UInt64) -> Int32 {
+pub fn sparse_matrix_product_dense_float(order : CBLAS_ORDER, transa : CBLAS_TRANSPOSE, n : UInt64, alpha : Double, a : SparseMatrixFloat, b : ArrayView[Double], ldb : UInt64, c : Ref[Double], ldc : UInt64) -> SparseStatus {
   let objc2_b_d : FixedArray[Double] = FixedArray::make(b.length() * 1, 0.0)
   let objc2_b_i : FixedArray[Int64] = FixedArray::make(b.length() * 0, 0L)
   for objc2_k, objc2_el in b {
@@ -55224,14 +55654,14 @@ pub fn sparse_matrix_product_dense_float(order : CBLAS_ORDER, transa : CBLAS_TRA
   }
   let objc2_c_buf = @Objc2Runtime.ref_f32_buf(c)
   defer @Objc2Runtime.ref_f32_back(objc2_c_buf, c)
-  objc2_ffi_sparse_matrix_product_dense_float(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transa), n.reinterpret_as_int64(), alpha, a, objc2_b_d, objc2_b_i, b.length().to_int64(), ldb.reinterpret_as_int64(), objc2_c_buf, ldc.reinterpret_as_int64())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_matrix_product_dense_float(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transa), n.reinterpret_as_int64(), alpha, a, objc2_b_d, objc2_b_i, b.length().to_int64(), ldb.reinterpret_as_int64(), objc2_c_buf, ldc.reinterpret_as_int64())) : SparseStatus)
 }
 
 ///|
 #borrow(a, b_d, b_i, c)
 extern "C" fn objc2_ffi_sparse_matrix_product_dense_double(order : Int32, transa : Int32, n : Int64, alpha : Double, a : SparseMatrixDouble, b_d : FixedArray[Double], b_i : FixedArray[Int64], b_n : Int64, ldb : Int64, c : Bytes, ldc : Int64) -> Int32 = "objc2_sparse_matrix_product_dense_double"
 
-pub fn sparse_matrix_product_dense_double(order : CBLAS_ORDER, transa : CBLAS_TRANSPOSE, n : UInt64, alpha : Double, a : SparseMatrixDouble, b : ArrayView[Double], ldb : UInt64, c : Ref[Double], ldc : UInt64) -> Int32 {
+pub fn sparse_matrix_product_dense_double(order : CBLAS_ORDER, transa : CBLAS_TRANSPOSE, n : UInt64, alpha : Double, a : SparseMatrixDouble, b : ArrayView[Double], ldb : UInt64, c : Ref[Double], ldc : UInt64) -> SparseStatus {
   let objc2_b_d : FixedArray[Double] = FixedArray::make(b.length() * 1, 0.0)
   let objc2_b_i : FixedArray[Int64] = FixedArray::make(b.length() * 0, 0L)
   for objc2_k, objc2_el in b {
@@ -55240,7 +55670,7 @@ pub fn sparse_matrix_product_dense_double(order : CBLAS_ORDER, transa : CBLAS_TR
   }
   let objc2_c_buf = @Objc2Runtime.ref_f64_buf(c)
   defer @Objc2Runtime.ref_f64_back(objc2_c_buf, c)
-  objc2_ffi_sparse_matrix_product_dense_double(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transa), n.reinterpret_as_int64(), alpha, a, objc2_b_d, objc2_b_i, b.length().to_int64(), ldb.reinterpret_as_int64(), objc2_c_buf, ldc.reinterpret_as_int64())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_matrix_product_dense_double(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transa), n.reinterpret_as_int64(), alpha, a, objc2_b_d, objc2_b_i, b.length().to_int64(), ldb.reinterpret_as_int64(), objc2_c_buf, ldc.reinterpret_as_int64())) : SparseStatus)
 }
 
 ///|
@@ -55288,20 +55718,20 @@ extern "C" fn objc2_ffi_sparse_matrix_product_sparse_float(order : Int32, transa
 /// or the leading dimension parameters do not meet their dimension requirements.
 /// On error, C is unchanged.
 /// …
-pub fn sparse_matrix_product_sparse_float(order : CBLAS_ORDER, transa : CBLAS_TRANSPOSE, alpha : Double, a : SparseMatrixFloat, b : SparseMatrixFloat, c : Ref[Double], ldc : UInt64) -> Int32 {
+pub fn sparse_matrix_product_sparse_float(order : CBLAS_ORDER, transa : CBLAS_TRANSPOSE, alpha : Double, a : SparseMatrixFloat, b : SparseMatrixFloat, c : Ref[Double], ldc : UInt64) -> SparseStatus {
   let objc2_c_buf = @Objc2Runtime.ref_f32_buf(c)
   defer @Objc2Runtime.ref_f32_back(objc2_c_buf, c)
-  objc2_ffi_sparse_matrix_product_sparse_float(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transa), alpha, a, b, objc2_c_buf, ldc.reinterpret_as_int64())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_matrix_product_sparse_float(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transa), alpha, a, b, objc2_c_buf, ldc.reinterpret_as_int64())) : SparseStatus)
 }
 
 ///|
 #borrow(a, b, c)
 extern "C" fn objc2_ffi_sparse_matrix_product_sparse_double(order : Int32, transa : Int32, alpha : Double, a : SparseMatrixDouble, b : SparseMatrixDouble, c : Bytes, ldc : Int64) -> Int32 = "objc2_sparse_matrix_product_sparse_double"
 
-pub fn sparse_matrix_product_sparse_double(order : CBLAS_ORDER, transa : CBLAS_TRANSPOSE, alpha : Double, a : SparseMatrixDouble, b : SparseMatrixDouble, c : Ref[Double], ldc : UInt64) -> Int32 {
+pub fn sparse_matrix_product_sparse_double(order : CBLAS_ORDER, transa : CBLAS_TRANSPOSE, alpha : Double, a : SparseMatrixDouble, b : SparseMatrixDouble, c : Ref[Double], ldc : UInt64) -> SparseStatus {
   let objc2_c_buf = @Objc2Runtime.ref_f64_buf(c)
   defer @Objc2Runtime.ref_f64_back(objc2_c_buf, c)
-  objc2_ffi_sparse_matrix_product_sparse_double(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transa), alpha, a, b, objc2_c_buf, ldc.reinterpret_as_int64())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_matrix_product_sparse_double(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transa), alpha, a, b, objc2_c_buf, ldc.reinterpret_as_int64())) : SparseStatus)
 }
 
 ///|
@@ -55348,20 +55778,20 @@ extern "C" fn objc2_ffi_sparse_matrix_triangular_solve_dense_float(order : Int32
 /// invalid or the ldb does not meet its dimension requirements.  On error
 /// B is unchanged.
 /// …
-pub fn sparse_matrix_triangular_solve_dense_float(order : CBLAS_ORDER, transt : CBLAS_TRANSPOSE, nrhs : UInt64, alpha : Double, t : SparseMatrixFloat, b : Ref[Double], ldb : UInt64) -> Int32 {
+pub fn sparse_matrix_triangular_solve_dense_float(order : CBLAS_ORDER, transt : CBLAS_TRANSPOSE, nrhs : UInt64, alpha : Double, t : SparseMatrixFloat, b : Ref[Double], ldb : UInt64) -> SparseStatus {
   let objc2_b_buf = @Objc2Runtime.ref_f32_buf(b)
   defer @Objc2Runtime.ref_f32_back(objc2_b_buf, b)
-  objc2_ffi_sparse_matrix_triangular_solve_dense_float(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transt), nrhs.reinterpret_as_int64(), alpha, t, objc2_b_buf, ldb.reinterpret_as_int64())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_matrix_triangular_solve_dense_float(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transt), nrhs.reinterpret_as_int64(), alpha, t, objc2_b_buf, ldb.reinterpret_as_int64())) : SparseStatus)
 }
 
 ///|
 #borrow(t, b)
 extern "C" fn objc2_ffi_sparse_matrix_triangular_solve_dense_double(order : Int32, transt : Int32, nrhs : Int64, alpha : Double, t : SparseMatrixDouble, b : Bytes, ldb : Int64) -> Int32 = "objc2_sparse_matrix_triangular_solve_dense_double"
 
-pub fn sparse_matrix_triangular_solve_dense_double(order : CBLAS_ORDER, transt : CBLAS_TRANSPOSE, nrhs : UInt64, alpha : Double, t : SparseMatrixDouble, b : Ref[Double], ldb : UInt64) -> Int32 {
+pub fn sparse_matrix_triangular_solve_dense_double(order : CBLAS_ORDER, transt : CBLAS_TRANSPOSE, nrhs : UInt64, alpha : Double, t : SparseMatrixDouble, b : Ref[Double], ldb : UInt64) -> SparseStatus {
   let objc2_b_buf = @Objc2Runtime.ref_f64_buf(b)
   defer @Objc2Runtime.ref_f64_back(objc2_b_buf, b)
-  objc2_ffi_sparse_matrix_triangular_solve_dense_double(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transt), nrhs.reinterpret_as_int64(), alpha, t, objc2_b_buf, ldb.reinterpret_as_int64())
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_matrix_triangular_solve_dense_double(@Objc2Runtime.enum_to_i32(order), @Objc2Runtime.enum_to_i32(transt), nrhs.reinterpret_as_int64(), alpha, t, objc2_b_buf, ldb.reinterpret_as_int64())) : SparseStatus)
 }
 
 ///|
@@ -55421,6 +55851,9 @@ pub fn sparse_matrix_create_double_complex(m : UInt64, n : UInt64) -> SparseMatr
 }
 
 ///|
+#borrow(a)
+extern "C" fn objc2_ffi_sparse_insert_entry_float(a : SparseMatrixFloat, val : Double, i : Int64, j : Int64) -> Int32 = "objc2_sparse_insert_entry_float"
+
 /// Use to build a sparse matrix by inserting one scalar entry at a time.  Update
 /// A[i,j] = val.  A must have been created with one of sparse_matrix_create_float or
 /// sparse_matrix_create_double.
@@ -55461,12 +55894,17 @@ pub fn sparse_matrix_create_double_complex(m : UInt64, n : UInt64) -> SparseMatr
 /// Inserted values may be temporarily held internally within the object and only
 /// inserted into the sparse format when a later computation triggers a need to
 /// insert.
-#borrow(a)
-pub extern "C" fn sparse_insert_entry_float(a : SparseMatrixFloat, val : Double, i : Int64, j : Int64) -> Int32 = "objc2_sparse_insert_entry_float"
+pub fn sparse_insert_entry_float(a : SparseMatrixFloat, val : Double, i : Int64, j : Int64) -> SparseStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_entry_float(a, val, i, j)) : SparseStatus)
+}
 
 ///|
 #borrow(a)
-pub extern "C" fn sparse_insert_entry_double(a : SparseMatrixDouble, val : Double, i : Int64, j : Int64) -> Int32 = "sparse_insert_entry_double"
+extern "C" fn objc2_ffi_sparse_insert_entry_double(a : SparseMatrixDouble, val : Double, i : Int64, j : Int64) -> Int32 = "sparse_insert_entry_double"
+
+pub fn sparse_insert_entry_double(a : SparseMatrixDouble, val : Double, i : Int64, j : Int64) -> SparseStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_entry_double(a, val, i, j)) : SparseStatus)
+}
 
 ///|
 #borrow(a, val_d, val_i, indx, jndx)
@@ -55513,28 +55951,28 @@ extern "C" fn objc2_ffi_sparse_insert_entries_float(a : SparseMatrixFloat, n : I
 ///
 /// Returns:
 /// …
-pub fn sparse_insert_entries_float(a : SparseMatrixFloat, n : UInt64, val : ArrayView[Double], indx : Bytes, jndx : Bytes) -> Int32 {
+pub fn sparse_insert_entries_float(a : SparseMatrixFloat, n : UInt64, val : ArrayView[Double], indx : Bytes, jndx : Bytes) -> SparseStatus {
   let objc2_val_d : FixedArray[Double] = FixedArray::make(val.length() * 1, 0.0)
   let objc2_val_i : FixedArray[Int64] = FixedArray::make(val.length() * 0, 0L)
   for objc2_k, objc2_el in val {
     let objc2_e0 = objc2_el
     objc2_val_d[objc2_k * 1 + 0] = objc2_e0
   }
-  objc2_ffi_sparse_insert_entries_float(a, n.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), indx, jndx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_entries_float(a, n.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), indx, jndx)) : SparseStatus)
 }
 
 ///|
 #borrow(a, val_d, val_i, indx, jndx)
 extern "C" fn objc2_ffi_sparse_insert_entries_double(a : SparseMatrixDouble, n : Int64, val_d : FixedArray[Double], val_i : FixedArray[Int64], val_n : Int64, indx : Bytes, jndx : Bytes) -> Int32 = "objc2_sparse_insert_entries_double"
 
-pub fn sparse_insert_entries_double(a : SparseMatrixDouble, n : UInt64, val : ArrayView[Double], indx : Bytes, jndx : Bytes) -> Int32 {
+pub fn sparse_insert_entries_double(a : SparseMatrixDouble, n : UInt64, val : ArrayView[Double], indx : Bytes, jndx : Bytes) -> SparseStatus {
   let objc2_val_d : FixedArray[Double] = FixedArray::make(val.length() * 1, 0.0)
   let objc2_val_i : FixedArray[Int64] = FixedArray::make(val.length() * 0, 0L)
   for objc2_k, objc2_el in val {
     let objc2_e0 = objc2_el
     objc2_val_d[objc2_k * 1 + 0] = objc2_e0
   }
-  objc2_ffi_sparse_insert_entries_double(a, n.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), indx, jndx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_entries_double(a, n.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), indx, jndx)) : SparseStatus)
 }
 
 ///|
@@ -55542,10 +55980,10 @@ pub fn sparse_insert_entries_double(a : SparseMatrixDouble, n : UInt64, val : Ar
 extern "C" fn objc2_ffi_sparse_insert_entries_float_complex(a : SparseMatrixFloatComplex, n : Int64, val : @Objc2Runtime.Ptr, indx : Bytes, jndx : Bytes) -> Int32 = "objc2_sparse_insert_entries_float_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_insert_entries_float_complex(a : SparseMatrixFloatComplex, n : UInt64, val : @Objc2Runtime.Ptr, indx : Bytes, jndx : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_insert_entries_float_complex(a : SparseMatrixFloatComplex, n : UInt64, val : @Objc2Runtime.Ptr, indx : Bytes, jndx : Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_insert_entries_float_complex", b"sparse_insert_entries_float_complex")
   @Objc2Runtime.require_os("sparse_insert_entries_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_insert_entries_float_complex(a, n.reinterpret_as_int64(), val, indx, jndx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_entries_float_complex(a, n.reinterpret_as_int64(), val, indx, jndx)) : SparseStatus)
 }
 
 ///|
@@ -55553,10 +55991,10 @@ pub fn sparse_insert_entries_float_complex(a : SparseMatrixFloatComplex, n : UIn
 extern "C" fn objc2_ffi_sparse_insert_entries_double_complex(a : SparseMatrixDoubleComplex, n : Int64, val : @Objc2Runtime.Ptr, indx : Bytes, jndx : Bytes) -> Int32 = "objc2_sparse_insert_entries_double_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_insert_entries_double_complex(a : SparseMatrixDoubleComplex, n : UInt64, val : @Objc2Runtime.Ptr, indx : Bytes, jndx : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_insert_entries_double_complex(a : SparseMatrixDoubleComplex, n : UInt64, val : @Objc2Runtime.Ptr, indx : Bytes, jndx : Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_insert_entries_double_complex", b"sparse_insert_entries_double_complex")
   @Objc2Runtime.require_os("sparse_insert_entries_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_insert_entries_double_complex(a, n.reinterpret_as_int64(), val, indx, jndx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_entries_double_complex(a, n.reinterpret_as_int64(), val, indx, jndx)) : SparseStatus)
 }
 
 ///|
@@ -55604,28 +56042,28 @@ extern "C" fn objc2_ffi_sparse_insert_col_float(a : SparseMatrixFloat, j : Int64
 ///
 /// Use to build a sparse matrix by providing a list of point entries for a single
 /// …
-pub fn sparse_insert_col_float(a : SparseMatrixFloat, j : Int64, nz : UInt64, val : ArrayView[Double], indx : Bytes) -> Int32 {
+pub fn sparse_insert_col_float(a : SparseMatrixFloat, j : Int64, nz : UInt64, val : ArrayView[Double], indx : Bytes) -> SparseStatus {
   let objc2_val_d : FixedArray[Double] = FixedArray::make(val.length() * 1, 0.0)
   let objc2_val_i : FixedArray[Int64] = FixedArray::make(val.length() * 0, 0L)
   for objc2_k, objc2_el in val {
     let objc2_e0 = objc2_el
     objc2_val_d[objc2_k * 1 + 0] = objc2_e0
   }
-  objc2_ffi_sparse_insert_col_float(a, j, nz.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), indx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_col_float(a, j, nz.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), indx)) : SparseStatus)
 }
 
 ///|
 #borrow(a, val_d, val_i, indx)
 extern "C" fn objc2_ffi_sparse_insert_col_double(a : SparseMatrixDouble, j : Int64, nz : Int64, val_d : FixedArray[Double], val_i : FixedArray[Int64], val_n : Int64, indx : Bytes) -> Int32 = "objc2_sparse_insert_col_double"
 
-pub fn sparse_insert_col_double(a : SparseMatrixDouble, j : Int64, nz : UInt64, val : ArrayView[Double], indx : Bytes) -> Int32 {
+pub fn sparse_insert_col_double(a : SparseMatrixDouble, j : Int64, nz : UInt64, val : ArrayView[Double], indx : Bytes) -> SparseStatus {
   let objc2_val_d : FixedArray[Double] = FixedArray::make(val.length() * 1, 0.0)
   let objc2_val_i : FixedArray[Int64] = FixedArray::make(val.length() * 0, 0L)
   for objc2_k, objc2_el in val {
     let objc2_e0 = objc2_el
     objc2_val_d[objc2_k * 1 + 0] = objc2_e0
   }
-  objc2_ffi_sparse_insert_col_double(a, j, nz.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), indx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_col_double(a, j, nz.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), indx)) : SparseStatus)
 }
 
 ///|
@@ -55633,10 +56071,10 @@ pub fn sparse_insert_col_double(a : SparseMatrixDouble, j : Int64, nz : UInt64, 
 extern "C" fn objc2_ffi_sparse_insert_col_float_complex(a : SparseMatrixFloatComplex, j : Int64, nz : Int64, val : @Objc2Runtime.Ptr, indx : Bytes) -> Int32 = "objc2_sparse_insert_col_float_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_insert_col_float_complex(a : SparseMatrixFloatComplex, j : Int64, nz : UInt64, val : @Objc2Runtime.Ptr, indx : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_insert_col_float_complex(a : SparseMatrixFloatComplex, j : Int64, nz : UInt64, val : @Objc2Runtime.Ptr, indx : Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_insert_col_float_complex", b"sparse_insert_col_float_complex")
   @Objc2Runtime.require_os("sparse_insert_col_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_insert_col_float_complex(a, j, nz.reinterpret_as_int64(), val, indx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_col_float_complex(a, j, nz.reinterpret_as_int64(), val, indx)) : SparseStatus)
 }
 
 ///|
@@ -55644,10 +56082,10 @@ pub fn sparse_insert_col_float_complex(a : SparseMatrixFloatComplex, j : Int64, 
 extern "C" fn objc2_ffi_sparse_insert_col_double_complex(a : SparseMatrixDoubleComplex, j : Int64, nz : Int64, val : @Objc2Runtime.Ptr, indx : Bytes) -> Int32 = "objc2_sparse_insert_col_double_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_insert_col_double_complex(a : SparseMatrixDoubleComplex, j : Int64, nz : UInt64, val : @Objc2Runtime.Ptr, indx : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_insert_col_double_complex(a : SparseMatrixDoubleComplex, j : Int64, nz : UInt64, val : @Objc2Runtime.Ptr, indx : Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_insert_col_double_complex", b"sparse_insert_col_double_complex")
   @Objc2Runtime.require_os("sparse_insert_col_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_insert_col_double_complex(a, j, nz.reinterpret_as_int64(), val, indx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_col_double_complex(a, j, nz.reinterpret_as_int64(), val, indx)) : SparseStatus)
 }
 
 ///|
@@ -55695,28 +56133,28 @@ extern "C" fn objc2_ffi_sparse_insert_row_float(a : SparseMatrixFloat, i : Int64
 ///
 /// Use to build a sparse matrix by providing a list of point entries for a single
 /// …
-pub fn sparse_insert_row_float(a : SparseMatrixFloat, i : Int64, nz : UInt64, val : ArrayView[Double], jndx : Bytes) -> Int32 {
+pub fn sparse_insert_row_float(a : SparseMatrixFloat, i : Int64, nz : UInt64, val : ArrayView[Double], jndx : Bytes) -> SparseStatus {
   let objc2_val_d : FixedArray[Double] = FixedArray::make(val.length() * 1, 0.0)
   let objc2_val_i : FixedArray[Int64] = FixedArray::make(val.length() * 0, 0L)
   for objc2_k, objc2_el in val {
     let objc2_e0 = objc2_el
     objc2_val_d[objc2_k * 1 + 0] = objc2_e0
   }
-  objc2_ffi_sparse_insert_row_float(a, i, nz.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), jndx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_row_float(a, i, nz.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), jndx)) : SparseStatus)
 }
 
 ///|
 #borrow(a, val_d, val_i, jndx)
 extern "C" fn objc2_ffi_sparse_insert_row_double(a : SparseMatrixDouble, i : Int64, nz : Int64, val_d : FixedArray[Double], val_i : FixedArray[Int64], val_n : Int64, jndx : Bytes) -> Int32 = "objc2_sparse_insert_row_double"
 
-pub fn sparse_insert_row_double(a : SparseMatrixDouble, i : Int64, nz : UInt64, val : ArrayView[Double], jndx : Bytes) -> Int32 {
+pub fn sparse_insert_row_double(a : SparseMatrixDouble, i : Int64, nz : UInt64, val : ArrayView[Double], jndx : Bytes) -> SparseStatus {
   let objc2_val_d : FixedArray[Double] = FixedArray::make(val.length() * 1, 0.0)
   let objc2_val_i : FixedArray[Int64] = FixedArray::make(val.length() * 0, 0L)
   for objc2_k, objc2_el in val {
     let objc2_e0 = objc2_el
     objc2_val_d[objc2_k * 1 + 0] = objc2_e0
   }
-  objc2_ffi_sparse_insert_row_double(a, i, nz.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), jndx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_row_double(a, i, nz.reinterpret_as_int64(), objc2_val_d, objc2_val_i, val.length().to_int64(), jndx)) : SparseStatus)
 }
 
 ///|
@@ -55724,10 +56162,10 @@ pub fn sparse_insert_row_double(a : SparseMatrixDouble, i : Int64, nz : UInt64, 
 extern "C" fn objc2_ffi_sparse_insert_row_float_complex(a : SparseMatrixFloatComplex, i : Int64, nz : Int64, val : @Objc2Runtime.Ptr, jndx : Bytes) -> Int32 = "objc2_sparse_insert_row_float_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_insert_row_float_complex(a : SparseMatrixFloatComplex, i : Int64, nz : UInt64, val : @Objc2Runtime.Ptr, jndx : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_insert_row_float_complex(a : SparseMatrixFloatComplex, i : Int64, nz : UInt64, val : @Objc2Runtime.Ptr, jndx : Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_insert_row_float_complex", b"sparse_insert_row_float_complex")
   @Objc2Runtime.require_os("sparse_insert_row_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_insert_row_float_complex(a, i, nz.reinterpret_as_int64(), val, jndx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_row_float_complex(a, i, nz.reinterpret_as_int64(), val, jndx)) : SparseStatus)
 }
 
 ///|
@@ -55735,10 +56173,10 @@ pub fn sparse_insert_row_float_complex(a : SparseMatrixFloatComplex, i : Int64, 
 extern "C" fn objc2_ffi_sparse_insert_row_double_complex(a : SparseMatrixDoubleComplex, i : Int64, nz : Int64, val : @Objc2Runtime.Ptr, jndx : Bytes) -> Int32 = "objc2_sparse_insert_row_double_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_insert_row_double_complex(a : SparseMatrixDoubleComplex, i : Int64, nz : UInt64, val : @Objc2Runtime.Ptr, jndx : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_insert_row_double_complex(a : SparseMatrixDoubleComplex, i : Int64, nz : UInt64, val : @Objc2Runtime.Ptr, jndx : Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_insert_row_double_complex", b"sparse_insert_row_double_complex")
   @Objc2Runtime.require_os("sparse_insert_row_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_insert_row_double_complex(a, i, nz.reinterpret_as_int64(), val, jndx)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_row_double_complex(a, i, nz.reinterpret_as_int64(), val, jndx)) : SparseStatus)
 }
 
 ///|
@@ -55786,10 +56224,10 @@ extern "C" fn objc2_ffi_sparse_extract_sparse_row_float(a : SparseMatrixFloat, r
 /// - `jndx`
 ///   An array to hold the extracted column indices that correspond to the values in
 /// …
-pub fn sparse_extract_sparse_row_float(a : SparseMatrixFloat, row : Int64, column_start : Int64, column_end : Ref[Int64], nz : UInt64) -> (Int32, Double, Int64) {
+pub fn sparse_extract_sparse_row_float(a : SparseMatrixFloat, row : Int64, column_start : Int64, column_end : Ref[Int64], nz : UInt64) -> (SparseStatus, Double, Int64) {
   let objc2_column_end_buf = @Objc2Runtime.ref_i64_buf(column_end)
   defer @Objc2Runtime.ref_i64_back(objc2_column_end_buf, column_end)
-  let objc2_r = objc2_ffi_sparse_extract_sparse_row_float(a, row, column_start, objc2_column_end_buf, nz.reinterpret_as_int64())
+  let objc2_r = (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_sparse_row_float(a, row, column_start, objc2_column_end_buf, nz.reinterpret_as_int64())) : SparseStatus)
   (objc2_r, @Objc2Runtime.lane_f64(0), @Objc2Runtime.lane_i64(0))
 }
 
@@ -55797,10 +56235,10 @@ pub fn sparse_extract_sparse_row_float(a : SparseMatrixFloat, row : Int64, colum
 #borrow(a, column_end)
 extern "C" fn objc2_ffi_sparse_extract_sparse_row_double(a : SparseMatrixDouble, row : Int64, column_start : Int64, column_end : Bytes, nz : Int64) -> Int32 = "objc2_sparse_extract_sparse_row_double"
 
-pub fn sparse_extract_sparse_row_double(a : SparseMatrixDouble, row : Int64, column_start : Int64, column_end : Ref[Int64], nz : UInt64) -> (Int32, Double, Int64) {
+pub fn sparse_extract_sparse_row_double(a : SparseMatrixDouble, row : Int64, column_start : Int64, column_end : Ref[Int64], nz : UInt64) -> (SparseStatus, Double, Int64) {
   let objc2_column_end_buf = @Objc2Runtime.ref_i64_buf(column_end)
   defer @Objc2Runtime.ref_i64_back(objc2_column_end_buf, column_end)
-  let objc2_r = objc2_ffi_sparse_extract_sparse_row_double(a, row, column_start, objc2_column_end_buf, nz.reinterpret_as_int64())
+  let objc2_r = (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_sparse_row_double(a, row, column_start, objc2_column_end_buf, nz.reinterpret_as_int64())) : SparseStatus)
   (objc2_r, @Objc2Runtime.lane_f64(0), @Objc2Runtime.lane_i64(0))
 }
 
@@ -55809,14 +56247,14 @@ pub fn sparse_extract_sparse_row_double(a : SparseMatrixDouble, row : Int64, col
 extern "C" fn objc2_ffi_sparse_extract_sparse_row_float_complex(a : SparseMatrixFloatComplex, row : Int64, column_start : Int64, column_end : Bytes, nz : Int64, val : @Objc2Runtime.Ptr, jndx : Bytes) -> Int32 = "objc2_sparse_extract_sparse_row_float_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_extract_sparse_row_float_complex(a : SparseMatrixFloatComplex, row : Int64, column_start : Int64, column_end : Ref[Int64], nz : UInt64, val : @Objc2Runtime.Ptr, jndx : Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_extract_sparse_row_float_complex(a : SparseMatrixFloatComplex, row : Int64, column_start : Int64, column_end : Ref[Int64], nz : UInt64, val : @Objc2Runtime.Ptr, jndx : Ref[Int64]) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_extract_sparse_row_float_complex", b"sparse_extract_sparse_row_float_complex")
   @Objc2Runtime.require_os("sparse_extract_sparse_row_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
   let objc2_column_end_buf = @Objc2Runtime.ref_i64_buf(column_end)
   defer @Objc2Runtime.ref_i64_back(objc2_column_end_buf, column_end)
   let objc2_jndx_buf = @Objc2Runtime.ref_i64_buf(jndx)
   defer @Objc2Runtime.ref_i64_back(objc2_jndx_buf, jndx)
-  objc2_ffi_sparse_extract_sparse_row_float_complex(a, row, column_start, objc2_column_end_buf, nz.reinterpret_as_int64(), val, objc2_jndx_buf)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_sparse_row_float_complex(a, row, column_start, objc2_column_end_buf, nz.reinterpret_as_int64(), val, objc2_jndx_buf)) : SparseStatus)
 }
 
 ///|
@@ -55824,14 +56262,14 @@ pub fn sparse_extract_sparse_row_float_complex(a : SparseMatrixFloatComplex, row
 extern "C" fn objc2_ffi_sparse_extract_sparse_row_double_complex(a : SparseMatrixDoubleComplex, row : Int64, column_start : Int64, column_end : Bytes, nz : Int64, val : @Objc2Runtime.Ptr, jndx : Bytes) -> Int32 = "objc2_sparse_extract_sparse_row_double_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_extract_sparse_row_double_complex(a : SparseMatrixDoubleComplex, row : Int64, column_start : Int64, column_end : Ref[Int64], nz : UInt64, val : @Objc2Runtime.Ptr, jndx : Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_extract_sparse_row_double_complex(a : SparseMatrixDoubleComplex, row : Int64, column_start : Int64, column_end : Ref[Int64], nz : UInt64, val : @Objc2Runtime.Ptr, jndx : Ref[Int64]) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_extract_sparse_row_double_complex", b"sparse_extract_sparse_row_double_complex")
   @Objc2Runtime.require_os("sparse_extract_sparse_row_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
   let objc2_column_end_buf = @Objc2Runtime.ref_i64_buf(column_end)
   defer @Objc2Runtime.ref_i64_back(objc2_column_end_buf, column_end)
   let objc2_jndx_buf = @Objc2Runtime.ref_i64_buf(jndx)
   defer @Objc2Runtime.ref_i64_back(objc2_jndx_buf, jndx)
-  objc2_ffi_sparse_extract_sparse_row_double_complex(a, row, column_start, objc2_column_end_buf, nz.reinterpret_as_int64(), val, objc2_jndx_buf)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_sparse_row_double_complex(a, row, column_start, objc2_column_end_buf, nz.reinterpret_as_int64(), val, objc2_jndx_buf)) : SparseStatus)
 }
 
 ///|
@@ -55879,10 +56317,10 @@ extern "C" fn objc2_ffi_sparse_extract_sparse_column_float(a : SparseMatrixFloat
 ///
 /// - `indx`
 /// …
-pub fn sparse_extract_sparse_column_float(a : SparseMatrixFloat, column : Int64, row_start : Int64, row_end : Ref[Int64], nz : UInt64) -> (Int32, Double, Int64) {
+pub fn sparse_extract_sparse_column_float(a : SparseMatrixFloat, column : Int64, row_start : Int64, row_end : Ref[Int64], nz : UInt64) -> (SparseStatus, Double, Int64) {
   let objc2_row_end_buf = @Objc2Runtime.ref_i64_buf(row_end)
   defer @Objc2Runtime.ref_i64_back(objc2_row_end_buf, row_end)
-  let objc2_r = objc2_ffi_sparse_extract_sparse_column_float(a, column, row_start, objc2_row_end_buf, nz.reinterpret_as_int64())
+  let objc2_r = (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_sparse_column_float(a, column, row_start, objc2_row_end_buf, nz.reinterpret_as_int64())) : SparseStatus)
   (objc2_r, @Objc2Runtime.lane_f64(0), @Objc2Runtime.lane_i64(0))
 }
 
@@ -55890,10 +56328,10 @@ pub fn sparse_extract_sparse_column_float(a : SparseMatrixFloat, column : Int64,
 #borrow(a, row_end)
 extern "C" fn objc2_ffi_sparse_extract_sparse_column_double(a : SparseMatrixDouble, column : Int64, row_start : Int64, row_end : Bytes, nz : Int64) -> Int32 = "objc2_sparse_extract_sparse_column_double"
 
-pub fn sparse_extract_sparse_column_double(a : SparseMatrixDouble, column : Int64, row_start : Int64, row_end : Ref[Int64], nz : UInt64) -> (Int32, Double, Int64) {
+pub fn sparse_extract_sparse_column_double(a : SparseMatrixDouble, column : Int64, row_start : Int64, row_end : Ref[Int64], nz : UInt64) -> (SparseStatus, Double, Int64) {
   let objc2_row_end_buf = @Objc2Runtime.ref_i64_buf(row_end)
   defer @Objc2Runtime.ref_i64_back(objc2_row_end_buf, row_end)
-  let objc2_r = objc2_ffi_sparse_extract_sparse_column_double(a, column, row_start, objc2_row_end_buf, nz.reinterpret_as_int64())
+  let objc2_r = (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_sparse_column_double(a, column, row_start, objc2_row_end_buf, nz.reinterpret_as_int64())) : SparseStatus)
   (objc2_r, @Objc2Runtime.lane_f64(0), @Objc2Runtime.lane_i64(0))
 }
 
@@ -55902,14 +56340,14 @@ pub fn sparse_extract_sparse_column_double(a : SparseMatrixDouble, column : Int6
 extern "C" fn objc2_ffi_sparse_extract_sparse_column_float_complex(a : SparseMatrixFloatComplex, column : Int64, row_start : Int64, row_end : Bytes, nz : Int64, val : @Objc2Runtime.Ptr, indx : Bytes) -> Int32 = "objc2_sparse_extract_sparse_column_float_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_extract_sparse_column_float_complex(a : SparseMatrixFloatComplex, column : Int64, row_start : Int64, row_end : Ref[Int64], nz : UInt64, val : @Objc2Runtime.Ptr, indx : Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_extract_sparse_column_float_complex(a : SparseMatrixFloatComplex, column : Int64, row_start : Int64, row_end : Ref[Int64], nz : UInt64, val : @Objc2Runtime.Ptr, indx : Ref[Int64]) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_extract_sparse_column_float_complex", b"sparse_extract_sparse_column_float_complex")
   @Objc2Runtime.require_os("sparse_extract_sparse_column_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
   let objc2_row_end_buf = @Objc2Runtime.ref_i64_buf(row_end)
   defer @Objc2Runtime.ref_i64_back(objc2_row_end_buf, row_end)
   let objc2_indx_buf = @Objc2Runtime.ref_i64_buf(indx)
   defer @Objc2Runtime.ref_i64_back(objc2_indx_buf, indx)
-  objc2_ffi_sparse_extract_sparse_column_float_complex(a, column, row_start, objc2_row_end_buf, nz.reinterpret_as_int64(), val, objc2_indx_buf)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_sparse_column_float_complex(a, column, row_start, objc2_row_end_buf, nz.reinterpret_as_int64(), val, objc2_indx_buf)) : SparseStatus)
 }
 
 ///|
@@ -55917,14 +56355,14 @@ pub fn sparse_extract_sparse_column_float_complex(a : SparseMatrixFloatComplex, 
 extern "C" fn objc2_ffi_sparse_extract_sparse_column_double_complex(a : SparseMatrixDoubleComplex, column : Int64, row_start : Int64, row_end : Bytes, nz : Int64, val : @Objc2Runtime.Ptr, indx : Bytes) -> Int32 = "objc2_sparse_extract_sparse_column_double_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_extract_sparse_column_double_complex(a : SparseMatrixDoubleComplex, column : Int64, row_start : Int64, row_end : Ref[Int64], nz : UInt64, val : @Objc2Runtime.Ptr, indx : Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_extract_sparse_column_double_complex(a : SparseMatrixDoubleComplex, column : Int64, row_start : Int64, row_end : Ref[Int64], nz : UInt64, val : @Objc2Runtime.Ptr, indx : Ref[Int64]) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_extract_sparse_column_double_complex", b"sparse_extract_sparse_column_double_complex")
   @Objc2Runtime.require_os("sparse_extract_sparse_column_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
   let objc2_row_end_buf = @Objc2Runtime.ref_i64_buf(row_end)
   defer @Objc2Runtime.ref_i64_back(objc2_row_end_buf, row_end)
   let objc2_indx_buf = @Objc2Runtime.ref_i64_buf(indx)
   defer @Objc2Runtime.ref_i64_back(objc2_indx_buf, indx)
-  objc2_ffi_sparse_extract_sparse_column_double_complex(a, column, row_start, objc2_row_end_buf, nz.reinterpret_as_int64(), val, objc2_indx_buf)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_sparse_column_double_complex(a, column, row_start, objc2_row_end_buf, nz.reinterpret_as_int64(), val, objc2_indx_buf)) : SparseStatus)
 }
 
 ///|
@@ -56112,28 +56550,28 @@ extern "C" fn objc2_ffi_sparse_insert_block_float(a : SparseMatrixFloat, val_d :
 ///
 /// Returns:
 /// …
-pub fn sparse_insert_block_float(a : SparseMatrixFloat, val : ArrayView[Double], row_stride : UInt64, col_stride : UInt64, bi : Int64, bj : Int64) -> Int32 {
+pub fn sparse_insert_block_float(a : SparseMatrixFloat, val : ArrayView[Double], row_stride : UInt64, col_stride : UInt64, bi : Int64, bj : Int64) -> SparseStatus {
   let objc2_val_d : FixedArray[Double] = FixedArray::make(val.length() * 1, 0.0)
   let objc2_val_i : FixedArray[Int64] = FixedArray::make(val.length() * 0, 0L)
   for objc2_k, objc2_el in val {
     let objc2_e0 = objc2_el
     objc2_val_d[objc2_k * 1 + 0] = objc2_e0
   }
-  objc2_ffi_sparse_insert_block_float(a, objc2_val_d, objc2_val_i, val.length().to_int64(), row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), bi, bj)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_block_float(a, objc2_val_d, objc2_val_i, val.length().to_int64(), row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), bi, bj)) : SparseStatus)
 }
 
 ///|
 #borrow(a, val_d, val_i)
 extern "C" fn objc2_ffi_sparse_insert_block_double(a : SparseMatrixDouble, val_d : FixedArray[Double], val_i : FixedArray[Int64], val_n : Int64, row_stride : Int64, col_stride : Int64, bi : Int64, bj : Int64) -> Int32 = "objc2_sparse_insert_block_double"
 
-pub fn sparse_insert_block_double(a : SparseMatrixDouble, val : ArrayView[Double], row_stride : UInt64, col_stride : UInt64, bi : Int64, bj : Int64) -> Int32 {
+pub fn sparse_insert_block_double(a : SparseMatrixDouble, val : ArrayView[Double], row_stride : UInt64, col_stride : UInt64, bi : Int64, bj : Int64) -> SparseStatus {
   let objc2_val_d : FixedArray[Double] = FixedArray::make(val.length() * 1, 0.0)
   let objc2_val_i : FixedArray[Int64] = FixedArray::make(val.length() * 0, 0L)
   for objc2_k, objc2_el in val {
     let objc2_e0 = objc2_el
     objc2_val_d[objc2_k * 1 + 0] = objc2_e0
   }
-  objc2_ffi_sparse_insert_block_double(a, objc2_val_d, objc2_val_i, val.length().to_int64(), row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), bi, bj)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_block_double(a, objc2_val_d, objc2_val_i, val.length().to_int64(), row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), bi, bj)) : SparseStatus)
 }
 
 ///|
@@ -56141,10 +56579,10 @@ pub fn sparse_insert_block_double(a : SparseMatrixDouble, val : ArrayView[Double
 extern "C" fn objc2_ffi_sparse_insert_block_float_complex(a : SparseMatrixFloatComplex, val : @Objc2Runtime.Ptr, row_stride : Int64, col_stride : Int64, bi : Int64, bj : Int64) -> Int32 = "objc2_sparse_insert_block_float_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_insert_block_float_complex(a : SparseMatrixFloatComplex, val : @Objc2Runtime.Ptr, row_stride : UInt64, col_stride : UInt64, bi : Int64, bj : Int64) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_insert_block_float_complex(a : SparseMatrixFloatComplex, val : @Objc2Runtime.Ptr, row_stride : UInt64, col_stride : UInt64, bi : Int64, bj : Int64) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_insert_block_float_complex", b"sparse_insert_block_float_complex")
   @Objc2Runtime.require_os("sparse_insert_block_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_insert_block_float_complex(a, val, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), bi, bj)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_block_float_complex(a, val, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), bi, bj)) : SparseStatus)
 }
 
 ///|
@@ -56152,10 +56590,10 @@ pub fn sparse_insert_block_float_complex(a : SparseMatrixFloatComplex, val : @Ob
 extern "C" fn objc2_ffi_sparse_insert_block_double_complex(a : SparseMatrixDoubleComplex, val : @Objc2Runtime.Ptr, row_stride : Int64, col_stride : Int64, bi : Int64, bj : Int64) -> Int32 = "objc2_sparse_insert_block_double_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_insert_block_double_complex(a : SparseMatrixDoubleComplex, val : @Objc2Runtime.Ptr, row_stride : UInt64, col_stride : UInt64, bi : Int64, bj : Int64) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_insert_block_double_complex(a : SparseMatrixDoubleComplex, val : @Objc2Runtime.Ptr, row_stride : UInt64, col_stride : UInt64, bi : Int64, bj : Int64) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_insert_block_double_complex", b"sparse_insert_block_double_complex")
   @Objc2Runtime.require_os("sparse_insert_block_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_insert_block_double_complex(a, val, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), bi, bj)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_insert_block_double_complex(a, val, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), bi, bj)) : SparseStatus)
 }
 
 ///|
@@ -56203,20 +56641,20 @@ extern "C" fn objc2_ffi_sparse_extract_block_float(a : SparseMatrixFloat, bi : I
 /// On success SPARSE_SUCCESS is return and val has been updated with the block from
 /// block index bi,bj. If A creation requirements are not met,
 /// …
-pub fn sparse_extract_block_float(a : SparseMatrixFloat, bi : Int64, bj : Int64, row_stride : UInt64, col_stride : UInt64, val : Ref[Double]) -> Int32 {
+pub fn sparse_extract_block_float(a : SparseMatrixFloat, bi : Int64, bj : Int64, row_stride : UInt64, col_stride : UInt64, val : Ref[Double]) -> SparseStatus {
   let objc2_val_buf = @Objc2Runtime.ref_f32_buf(val)
   defer @Objc2Runtime.ref_f32_back(objc2_val_buf, val)
-  objc2_ffi_sparse_extract_block_float(a, bi, bj, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), objc2_val_buf)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_block_float(a, bi, bj, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), objc2_val_buf)) : SparseStatus)
 }
 
 ///|
 #borrow(a, val)
 extern "C" fn objc2_ffi_sparse_extract_block_double(a : SparseMatrixDouble, bi : Int64, bj : Int64, row_stride : Int64, col_stride : Int64, val : Bytes) -> Int32 = "objc2_sparse_extract_block_double"
 
-pub fn sparse_extract_block_double(a : SparseMatrixDouble, bi : Int64, bj : Int64, row_stride : UInt64, col_stride : UInt64, val : Ref[Double]) -> Int32 {
+pub fn sparse_extract_block_double(a : SparseMatrixDouble, bi : Int64, bj : Int64, row_stride : UInt64, col_stride : UInt64, val : Ref[Double]) -> SparseStatus {
   let objc2_val_buf = @Objc2Runtime.ref_f64_buf(val)
   defer @Objc2Runtime.ref_f64_back(objc2_val_buf, val)
-  objc2_ffi_sparse_extract_block_double(a, bi, bj, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), objc2_val_buf)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_block_double(a, bi, bj, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), objc2_val_buf)) : SparseStatus)
 }
 
 ///|
@@ -56224,10 +56662,10 @@ pub fn sparse_extract_block_double(a : SparseMatrixDouble, bi : Int64, bj : Int6
 extern "C" fn objc2_ffi_sparse_extract_block_float_complex(a : SparseMatrixFloatComplex, bi : Int64, bj : Int64, row_stride : Int64, col_stride : Int64, val : @Objc2Runtime.Ptr) -> Int32 = "objc2_sparse_extract_block_float_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_extract_block_float_complex(a : SparseMatrixFloatComplex, bi : Int64, bj : Int64, row_stride : UInt64, col_stride : UInt64, val : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_extract_block_float_complex(a : SparseMatrixFloatComplex, bi : Int64, bj : Int64, row_stride : UInt64, col_stride : UInt64, val : @Objc2Runtime.Ptr) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_extract_block_float_complex", b"sparse_extract_block_float_complex")
   @Objc2Runtime.require_os("sparse_extract_block_float_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_extract_block_float_complex(a, bi, bj, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), val)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_block_float_complex(a, bi, bj, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), val)) : SparseStatus)
 }
 
 ///|
@@ -56235,10 +56673,10 @@ pub fn sparse_extract_block_float_complex(a : SparseMatrixFloatComplex, bi : Int
 extern "C" fn objc2_ffi_sparse_extract_block_double_complex(a : SparseMatrixDoubleComplex, bi : Int64, bj : Int64, row_stride : Int64, col_stride : Int64, val : @Objc2Runtime.Ptr) -> Int32 = "objc2_sparse_extract_block_double_complex"
 
 /// Since: macOS 15.5, iOS 18.5, tvOS 18.5, watchOS 11.5, visionOS 2.5 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn sparse_extract_block_double_complex(a : SparseMatrixDoubleComplex, bi : Int64, bj : Int64, row_stride : UInt64, col_stride : UInt64, val : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn sparse_extract_block_double_complex(a : SparseMatrixDoubleComplex, bi : Int64, bj : Int64, row_stride : UInt64, col_stride : UInt64, val : @Objc2Runtime.Ptr) -> SparseStatus raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("sparse_extract_block_double_complex", b"sparse_extract_block_double_complex")
   @Objc2Runtime.require_os("sparse_extract_block_double_complex", 150500, 180500, 180500, 110500, 20500, 180500)
-  objc2_ffi_sparse_extract_block_double_complex(a, bi, bj, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), val)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_extract_block_double_complex(a, bi, bj, row_stride.reinterpret_as_int64(), col_stride.reinterpret_as_int64(), val)) : SparseStatus)
 }
 
 ///|
@@ -56254,6 +56692,9 @@ pub extern "C" fn sparse_get_block_dimension_for_row(a : @Objc2Runtime.Ptr, i : 
 pub extern "C" fn sparse_get_block_dimension_for_col(a : @Objc2Runtime.Ptr, j : Int64) -> Int64 = "sparse_get_block_dimension_for_col"
 
 ///|
+#borrow(a)
+extern "C" fn objc2_ffi_sparse_commit(a : @Objc2Runtime.Ptr) -> Int32 = "sparse_commit"
+
 /// Force any recently added values to the matrix to be put into the internal
 /// sparse storage format.
 ///
@@ -56274,10 +56715,14 @@ pub extern "C" fn sparse_get_block_dimension_for_col(a : @Objc2Runtime.Ptr, j : 
 /// Adding values to the sparse format can be costly, and batch updates to the
 /// matrices are recommended.  Similarly, use of this routine may be expensive, so
 /// it is best to insert all values of a batch and call this routine once.
-#borrow(a)
-pub extern "C" fn sparse_commit(a : @Objc2Runtime.Ptr) -> Int32 = "sparse_commit"
+pub fn sparse_commit(a : @Objc2Runtime.Ptr) -> SparseStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_commit(a)) : SparseStatus)
+}
 
 ///|
+#borrow(a)
+extern "C" fn objc2_ffi_sparse_get_matrix_property(a : @Objc2Runtime.Ptr, pname : Int32) -> Int64 = "sparse_get_matrix_property"
+
 /// Returns the value of the given property name.
 ///
 /// Parameters:
@@ -56294,10 +56739,14 @@ pub extern "C" fn sparse_commit(a : @Objc2Runtime.Ptr) -> Int32 = "sparse_commit
 ///
 /// Returns the value of the given property name. See matrix properties enumeration
 /// for further property details.
-#borrow(a)
-pub extern "C" fn sparse_get_matrix_property(a : @Objc2Runtime.Ptr, pname : Int32) -> Int64 = "sparse_get_matrix_property"
+pub fn sparse_get_matrix_property(a : @Objc2Runtime.Ptr, pname : SparseMatrixProperty) -> Int64 {
+  objc2_ffi_sparse_get_matrix_property(a, @Objc2Runtime.enum_to_i32(pname))
+}
 
 ///|
+#borrow(a)
+extern "C" fn objc2_ffi_sparse_set_matrix_property(a : @Objc2Runtime.Ptr, pname : Int32) -> Int32 = "sparse_set_matrix_property"
+
 /// Set the given property for a matrix object that has not had any values
 /// inserted.
 ///
@@ -56319,8 +56768,9 @@ pub extern "C" fn sparse_get_matrix_property(a : @Objc2Runtime.Ptr, pname : Int3
 ///
 /// Certain groups of properties are mutually exclusive and setting multiple values
 /// within a group is undefined.
-#borrow(a)
-pub extern "C" fn sparse_set_matrix_property(a : @Objc2Runtime.Ptr, pname : Int32) -> Int32 = "sparse_set_matrix_property"
+pub fn sparse_set_matrix_property(a : @Objc2Runtime.Ptr, pname : SparseMatrixProperty) -> SparseStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_set_matrix_property(a, @Objc2Runtime.enum_to_i32(pname))) : SparseStatus)
+}
 
 ///|
 #borrow(a)
@@ -56358,6 +56808,9 @@ pub extern "C" fn sparse_get_matrix_nonzero_count_for_row(a : @Objc2Runtime.Ptr,
 pub extern "C" fn sparse_get_matrix_nonzero_count_for_column(a : @Objc2Runtime.Ptr, j : Int64) -> Int64 = "sparse_get_matrix_nonzero_count_for_column"
 
 ///|
+#borrow(a)
+extern "C" fn objc2_ffi_sparse_matrix_destroy(a : @Objc2Runtime.Ptr) -> Int32 = "sparse_matrix_destroy"
+
 /// Release any memory associated with the matrix object.
 ///
 /// Parameters:
@@ -56370,8 +56823,9 @@ pub extern "C" fn sparse_get_matrix_nonzero_count_for_column(a : @Objc2Runtime.P
 ///
 /// Release any memory associated with the matrix object.  Upon return the object
 /// is no longer valid and any use of the object is undefined.
-#borrow(a)
-pub extern "C" fn sparse_matrix_destroy(a : @Objc2Runtime.Ptr) -> Int32 = "sparse_matrix_destroy"
+pub fn sparse_matrix_destroy(a : @Objc2Runtime.Ptr) -> SparseStatus {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sparse_matrix_destroy(a)) : SparseStatus)
+}
 
 ///|
 ///|
@@ -57151,9 +57605,11 @@ extern "C" fn objc2_ffi_quadrature_integrate(__f : @Objc2Runtime.Ptr, __a : Doub
 ///
 /// QUADPACK Reference:
 /// …
-pub fn quadrature_integrate(__f : @Objc2Runtime.Ptr, __a : Double, __b : Double, options : @Objc2Runtime.Ptr, status : Ref[Int]?, abs_error : Bytes, workspace_size : UInt64, workspace : @Objc2Runtime.Ptr) -> Double {
-  let objc2_status_buf = @Objc2Runtime.ref_opt_i32_buf(status)
-  defer @Objc2Runtime.ref_opt_i32_back(objc2_status_buf, status)
+pub fn quadrature_integrate(__f : @Objc2Runtime.Ptr, __a : Double, __b : Double, options : @Objc2Runtime.Ptr, status : Ref[QuadratureStatus]?, abs_error : Bytes, workspace_size : UInt64, workspace : @Objc2Runtime.Ptr) -> Double {
+  let objc2_status_raw = status.map(fn(r) { Ref((@Objc2Runtime.enum_to_i64(r.val)).to_int()) })
+  let objc2_status_buf = @Objc2Runtime.ref_opt_i32_buf(objc2_status_raw)
+  defer (match (status, objc2_status_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val.to_int64()) : QuadratureStatus); _ => () })
+  defer @Objc2Runtime.ref_opt_i32_back(objc2_status_buf, objc2_status_raw)
   objc2_ffi_quadrature_integrate(__f, __a, __b, options, objc2_status_buf, abs_error, workspace_size.reinterpret_as_int64(), workspace)
 }
 
@@ -58792,10 +59248,8 @@ pub fn bnns_direct_apply_quantizer(layer_params : @Objc2Runtime.Ptr, filter_para
 pub extern "C" fn bnns_filter_destroy(filter : @Objc2Runtime.Ptr) -> Unit = "BNNSFilterDestroy"
 
 ///|
-#borrow(optimizer_alg_fields, gradients, filter_params)
-extern "C" fn objc2_multi_bnns_optimizer_step(function : Int32, optimizer_alg_fields : @Objc2Runtime.Ptr, number_of_parameters : Int64, gradients : @Objc2Runtime.Ptr, filter_params : @Objc2Runtime.Ptr) -> CFType = "objc2_BNNSOptimizerStep"
-
-extern "C" fn objc2_lane_bnns_optimizer_step_1(idx : Int) -> CFType = "objc2_lane_ptr"
+#borrow(optimizer_alg_fields, parameters, gradients, accumulators, filter_params)
+extern "C" fn objc2_ffi_bnns_optimizer_step(function : Int32, optimizer_alg_fields : @Objc2Runtime.Ptr, number_of_parameters : Int64, parameters : @Objc2Runtime.Ptr, gradients : @Objc2Runtime.Ptr, accumulators : @Objc2Runtime.Ptr, filter_params : @Objc2Runtime.Ptr) -> Int32 = "BNNSOptimizerStep"
 
 /// Apply a single step of optimization to one or more parameters
 ///
@@ -58840,9 +59294,8 @@ extern "C" fn objc2_lane_bnns_optimizer_step_1(idx : Int) -> CFType = "objc2_lan
 /// …
 ///
 /// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use BNNSGraph* APIs.
-pub fn bnns_optimizer_step(function : BNNSOptimizerFunction, optimizer_alg_fields : @Objc2Runtime.Ptr, number_of_parameters : UInt64, gradients : @Objc2Runtime.Ptr, filter_params : @Objc2Runtime.Ptr) -> (CFType, CFType) {
-  let r0 = objc2_multi_bnns_optimizer_step(@Objc2Runtime.enum_to_i32(function), optimizer_alg_fields, number_of_parameters.reinterpret_as_int64(), gradients, filter_params)
-  (r0, objc2_lane_bnns_optimizer_step_1(1))
+pub fn bnns_optimizer_step(function : BNNSOptimizerFunction, optimizer_alg_fields : @Objc2Runtime.Ptr, number_of_parameters : UInt64, parameters : @Objc2Runtime.Ptr, gradients : @Objc2Runtime.Ptr, accumulators : @Objc2Runtime.Ptr, filter_params : @Objc2Runtime.Ptr) -> Int32 {
+  objc2_ffi_bnns_optimizer_step(@Objc2Runtime.enum_to_i32(function), optimizer_alg_fields, number_of_parameters.reinterpret_as_int64(), parameters, gradients, accumulators, filter_params)
 }
 
 ///|
@@ -58885,8 +59338,8 @@ pub fn bnns_clip_by_norm(dest : @Objc2Runtime.Ptr, src : @Objc2Runtime.Ptr, max_
 }
 
 ///|
-#borrow(src)
-extern "C" fn objc2_ffi_bnns_clip_by_global_norm(src : @Objc2Runtime.Ptr, count : Int64, max_norm : Double, use_norm : Double) -> CFType = "objc2_BNNSClipByGlobalNorm"
+#borrow(dest, src)
+extern "C" fn objc2_ffi_bnns_clip_by_global_norm(dest : @Objc2Runtime.Ptr, src : @Objc2Runtime.Ptr, count : Int64, max_norm : Double, use_norm : Double) -> Int32 = "objc2_BNNSClipByGlobalNorm"
 
 /// Clip values of a list of tensors by a maximum global L2-norm.
 ///
@@ -58903,8 +59356,8 @@ extern "C" fn objc2_ffi_bnns_clip_by_global_norm(src : @Objc2Runtime.Ptr, count 
 /// Returns: 0 on success, nonzero on failure
 ///
 /// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use BNNSGraph* APIs.
-pub fn bnns_clip_by_global_norm(src : @Objc2Runtime.Ptr, count : UInt64, max_norm : Double, use_norm : Double) -> CFType {
-  objc2_ffi_bnns_clip_by_global_norm(src, count.reinterpret_as_int64(), max_norm, use_norm)
+pub fn bnns_clip_by_global_norm(dest : @Objc2Runtime.Ptr, src : @Objc2Runtime.Ptr, count : UInt64, max_norm : Double, use_norm : Double) -> Int32 {
+  objc2_ffi_bnns_clip_by_global_norm(dest, src, count.reinterpret_as_int64(), max_norm, use_norm)
 }
 
 ///|
@@ -59215,10 +59668,8 @@ pub fn bnns_fused_filter_apply_backward_batch(filter : @Objc2Runtime.Ptr, batch_
 }
 
 ///|
-#borrow(filter, in_, in_stride, in_delta_stride, out, out_delta)
-extern "C" fn objc2_multi_bnns_fused_filter_apply_backward_multi_input_batch(filter : @Objc2Runtime.Ptr, batch_size : Int64, number_of_inputs : Int64, in_ : @Objc2Runtime.Ptr, in_stride : Bytes, in_delta_stride : Bytes, out : @Objc2Runtime.Ptr, out_stride : Int64, out_delta : @Objc2Runtime.Ptr, out_delta_stride : Int64) -> CFType = "objc2_BNNSFusedFilterApplyBackwardMultiInputBatch"
-
-extern "C" fn objc2_lane_bnns_fused_filter_apply_backward_multi_input_batch_1(idx : Int) -> CFType = "objc2_lane_ptr"
+#borrow(filter, in_, in_stride, in_delta, in_delta_stride, out, out_delta)
+extern "C" fn objc2_ffi_bnns_fused_filter_apply_backward_multi_input_batch(filter : @Objc2Runtime.Ptr, batch_size : Int64, number_of_inputs : Int64, in_ : @Objc2Runtime.Ptr, in_stride : Bytes, in_delta : @Objc2Runtime.Ptr, in_delta_stride : Bytes, out : @Objc2Runtime.Ptr, out_stride : Int64, out_delta : @Objc2Runtime.Ptr, out_delta_stride : Int64) -> CFType = "objc2_BNNSFusedFilterApplyBackwardMultiInputBatch"
 
 /// Apply a fused filter backward to generate gradients.
 ///
@@ -59254,14 +59705,13 @@ extern "C" fn objc2_lane_bnns_fused_filter_apply_backward_multi_input_batch_1(id
 /// Returns: 0 on success, and -1 on failure.
 ///
 /// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use BNNSGraph* APIs.
-pub fn bnns_fused_filter_apply_backward_multi_input_batch(filter : @Objc2Runtime.Ptr, batch_size : UInt64, number_of_inputs : UInt64, in_ : @Objc2Runtime.Ptr, in_stride : Bytes, in_delta_stride : Bytes, out : @Objc2Runtime.Ptr, out_stride : UInt64, out_delta : @Objc2Runtime.Ptr, out_delta_stride : UInt64) -> (CFType, CFType) {
-  let r0 = objc2_multi_bnns_fused_filter_apply_backward_multi_input_batch(filter, batch_size.reinterpret_as_int64(), number_of_inputs.reinterpret_as_int64(), in_, in_stride, in_delta_stride, out, out_stride.reinterpret_as_int64(), out_delta, out_delta_stride.reinterpret_as_int64())
-  (r0, objc2_lane_bnns_fused_filter_apply_backward_multi_input_batch_1(1))
+pub fn bnns_fused_filter_apply_backward_multi_input_batch(filter : @Objc2Runtime.Ptr, batch_size : UInt64, number_of_inputs : UInt64, in_ : @Objc2Runtime.Ptr, in_stride : Bytes, in_delta : @Objc2Runtime.Ptr, in_delta_stride : Bytes, out : @Objc2Runtime.Ptr, out_stride : UInt64, out_delta : @Objc2Runtime.Ptr, out_delta_stride : UInt64) -> CFType {
+  objc2_ffi_bnns_fused_filter_apply_backward_multi_input_batch(filter, batch_size.reinterpret_as_int64(), number_of_inputs.reinterpret_as_int64(), in_, in_stride, in_delta, in_delta_stride, out, out_stride.reinterpret_as_int64(), out_delta, out_delta_stride.reinterpret_as_int64())
 }
 
 ///|
-#borrow(filter, in_, in_stride, in_delta_stride, out, out_delta)
-extern "C" fn objc2_ffi_bnns_arithmetic_filter_apply_backward_batch(filter : @Objc2Runtime.Ptr, batch_size : Int64, number_of_inputs : Int64, in_ : @Objc2Runtime.Ptr, in_stride : Bytes, in_delta_stride : Bytes, out : @Objc2Runtime.Ptr, out_stride : Int64, out_delta : @Objc2Runtime.Ptr, out_delta_stride : Int64) -> CFType = "objc2_BNNSArithmeticFilterApplyBackwardBatch"
+#borrow(filter, in_, in_stride, in_delta, in_delta_stride, out, out_delta)
+extern "C" fn objc2_ffi_bnns_arithmetic_filter_apply_backward_batch(filter : @Objc2Runtime.Ptr, batch_size : Int64, number_of_inputs : Int64, in_ : @Objc2Runtime.Ptr, in_stride : Bytes, in_delta : @Objc2Runtime.Ptr, in_delta_stride : Bytes, out : @Objc2Runtime.Ptr, out_stride : Int64, out_delta : @Objc2Runtime.Ptr, out_delta_stride : Int64) -> Int32 = "objc2_BNNSArithmeticFilterApplyBackwardBatch"
 
 /// Apply an arithmetic filter backward to generate input gradients
 ///
@@ -59289,8 +59739,8 @@ extern "C" fn objc2_ffi_bnns_arithmetic_filter_apply_backward_batch(filter : @Ob
 /// Returns: 0 on success, and -1 on failure.
 ///
 /// Deprecated in macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, newer than the minimum OS (no warning while older systems are supported). Use BNNSGraph* APIs.
-pub fn bnns_arithmetic_filter_apply_backward_batch(filter : @Objc2Runtime.Ptr, batch_size : UInt64, number_of_inputs : UInt64, in_ : @Objc2Runtime.Ptr, in_stride : Bytes, in_delta_stride : Bytes, out : @Objc2Runtime.Ptr, out_stride : UInt64, out_delta : @Objc2Runtime.Ptr, out_delta_stride : UInt64) -> CFType {
-  objc2_ffi_bnns_arithmetic_filter_apply_backward_batch(filter, batch_size.reinterpret_as_int64(), number_of_inputs.reinterpret_as_int64(), in_, in_stride, in_delta_stride, out, out_stride.reinterpret_as_int64(), out_delta, out_delta_stride.reinterpret_as_int64())
+pub fn bnns_arithmetic_filter_apply_backward_batch(filter : @Objc2Runtime.Ptr, batch_size : UInt64, number_of_inputs : UInt64, in_ : @Objc2Runtime.Ptr, in_stride : Bytes, in_delta : @Objc2Runtime.Ptr, in_delta_stride : Bytes, out : @Objc2Runtime.Ptr, out_stride : UInt64, out_delta : @Objc2Runtime.Ptr, out_delta_stride : UInt64) -> Int32 {
+  objc2_ffi_bnns_arithmetic_filter_apply_backward_batch(filter, batch_size.reinterpret_as_int64(), number_of_inputs.reinterpret_as_int64(), in_, in_stride, in_delta, in_delta_stride, out, out_stride.reinterpret_as_int64(), out_delta, out_delta_stride.reinterpret_as_int64())
 }
 
 ///|
@@ -75606,16 +76056,16 @@ pub extern "C" fn v_image_multidimensional_table_release(table : VImageMultidime
 #borrow(srcs, dests, temp_buffer, table)
 extern "C" fn objc2_ffi_v_image_multi_dimensional_interpolated_lookup_table_planar_f(srcs : @Objc2Runtime.Ptr, dests : @Objc2Runtime.Ptr, temp_buffer : Bytes, table : VImageMultidimensionalTable, method_ : Int32, flags : Int32) -> Int64 = "objc2_vImageMultiDimensionalInterpolatedLookupTable_PlanarF"
 
-pub fn v_image_multi_dimensional_interpolated_lookup_table_planar_f(srcs : @Objc2Runtime.Ptr, dests : @Objc2Runtime.Ptr, temp_buffer : Bytes, table : VImageMultidimensionalTable, method_ : Int32, flags : UInt) -> Int64 {
-  objc2_ffi_v_image_multi_dimensional_interpolated_lookup_table_planar_f(srcs, dests, temp_buffer, table, method_, flags.reinterpret_as_int())
+pub fn v_image_multi_dimensional_interpolated_lookup_table_planar_f(srcs : @Objc2Runtime.Ptr, dests : @Objc2Runtime.Ptr, temp_buffer : Bytes, table : VImageMultidimensionalTable, method_ : VImageInterpolationMethod, flags : UInt) -> Int64 {
+  objc2_ffi_v_image_multi_dimensional_interpolated_lookup_table_planar_f(srcs, dests, temp_buffer, table, @Objc2Runtime.enum_to_i32(method_), flags.reinterpret_as_int())
 }
 
 ///|
 #borrow(srcs, dests, temp_buffer, table)
 extern "C" fn objc2_ffi_v_image_multi_dimensional_interpolated_lookup_table_planar16_q12(srcs : @Objc2Runtime.Ptr, dests : @Objc2Runtime.Ptr, temp_buffer : Bytes, table : VImageMultidimensionalTable, method_ : Int32, flags : Int32) -> Int64 = "objc2_vImageMultiDimensionalInterpolatedLookupTable_Planar16Q12"
 
-pub fn v_image_multi_dimensional_interpolated_lookup_table_planar16_q12(srcs : @Objc2Runtime.Ptr, dests : @Objc2Runtime.Ptr, temp_buffer : Bytes, table : VImageMultidimensionalTable, method_ : Int32, flags : UInt) -> Int64 {
-  objc2_ffi_v_image_multi_dimensional_interpolated_lookup_table_planar16_q12(srcs, dests, temp_buffer, table, method_, flags.reinterpret_as_int())
+pub fn v_image_multi_dimensional_interpolated_lookup_table_planar16_q12(srcs : @Objc2Runtime.Ptr, dests : @Objc2Runtime.Ptr, temp_buffer : Bytes, table : VImageMultidimensionalTable, method_ : VImageInterpolationMethod, flags : UInt) -> Int64 {
+  objc2_ffi_v_image_multi_dimensional_interpolated_lookup_table_planar16_q12(srcs, dests, temp_buffer, table, @Objc2Runtime.enum_to_i32(method_), flags.reinterpret_as_int())
 }
 
 ///|

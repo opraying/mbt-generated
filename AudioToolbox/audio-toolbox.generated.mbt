@@ -20259,29 +20259,20 @@ pub fn audio_unit_process(in_unit : @Objc2Runtime.Ptr, io_action_flags : Bytes, 
 }
 
 ///|
-#borrow(in_unit, io_action_flags, in_input_buffer_lists)
-extern "C" fn objc2_ffi_audio_unit_process_multiple(in_unit : @Objc2Runtime.Ptr, io_action_flags : Bytes, in_time_stamp_f0 : Double, in_time_stamp_f1 : Int64, in_time_stamp_f2 : Double, in_time_stamp_f3 : Int64, in_time_stamp_f4 : Int32, in_time_stamp_f5 : Int32, in_time_stamp_f6 : Int32, in_time_stamp_f7 : Int32, in_time_stamp_f8 : Int32, in_time_stamp_f9 : Int32, in_time_stamp_f10 : Int32, in_time_stamp_f11 : Int32, in_time_stamp_f12 : Int32, in_time_stamp_f13 : Int32, in_time_stamp_f14 : Int32, in_number_frames : Int32, in_number_input_buffer_lists : Int32, in_input_buffer_lists : @Objc2Runtime.Ptr, in_number_output_buffer_lists : Int32) -> CFType = "objc2_AudioUnitProcessMultiple"
+#borrow(in_unit, io_action_flags, in_input_buffer_lists, io_output_buffer_lists)
+extern "C" fn objc2_ffi_audio_unit_process_multiple(in_unit : @Objc2Runtime.Ptr, io_action_flags : Bytes, in_time_stamp_f0 : Double, in_time_stamp_f1 : Int64, in_time_stamp_f2 : Double, in_time_stamp_f3 : Int64, in_time_stamp_f4 : Int32, in_time_stamp_f5 : Int32, in_time_stamp_f6 : Int32, in_time_stamp_f7 : Int32, in_time_stamp_f8 : Int32, in_time_stamp_f9 : Int32, in_time_stamp_f10 : Int32, in_time_stamp_f11 : Int32, in_time_stamp_f12 : Int32, in_time_stamp_f13 : Int32, in_time_stamp_f14 : Int32, in_number_frames : Int32, in_number_input_buffer_lists : Int32, in_input_buffer_lists : @Objc2Runtime.Ptr, in_number_output_buffer_lists : Int32, io_output_buffer_lists : @Objc2Runtime.Ptr) -> Int32 = "objc2_AudioUnitProcessMultiple"
 
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiounitprocessmultiple(_:_:_:_:_:_:_:_:)
-fn objc2_st_audio_unit_process_multiple(in_unit : @Objc2Runtime.Ptr, io_action_flags : Bytes, in_time_stamp : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt), in_number_frames : UInt, in_number_input_buffer_lists : UInt, in_input_buffer_lists : @Objc2Runtime.Ptr, in_number_output_buffer_lists : UInt) -> CFType {
-  objc2_ffi_audio_unit_process_multiple(in_unit, io_action_flags, in_time_stamp.0, in_time_stamp.1.reinterpret_as_int64(), in_time_stamp.2, in_time_stamp.3.reinterpret_as_int64(), in_time_stamp.4, in_time_stamp.5, in_time_stamp.6.reinterpret_as_int(), in_time_stamp.7.reinterpret_as_int(), in_time_stamp.8.reinterpret_as_int(), in_time_stamp.9, in_time_stamp.10, in_time_stamp.11, in_time_stamp.12, in_time_stamp.13.reinterpret_as_int(), in_time_stamp.14.reinterpret_as_int(), in_number_frames.reinterpret_as_int(), in_number_input_buffer_lists.reinterpret_as_int(), in_input_buffer_lists, in_number_output_buffer_lists.reinterpret_as_int())
-}
-
-///|
-/// Raw form of `audio_unit_process_multiple`: the `OSStatus` (0 = success) and the result.
-pub fn audio_unit_process_multiple_status(in_unit : @Objc2Runtime.Ptr, io_action_flags : Bytes, in_time_stamp : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt), in_number_frames : UInt, in_number_input_buffer_lists : UInt, in_input_buffer_lists : @Objc2Runtime.Ptr, in_number_output_buffer_lists : UInt) -> (Int, CFType) {
-  let objc2_v = objc2_st_audio_unit_process_multiple(in_unit, io_action_flags, in_time_stamp, in_number_frames, in_number_input_buffer_lists, in_input_buffer_lists, in_number_output_buffer_lists)
-  (@Objc2Runtime.last_status(), objc2_v)
+pub fn audio_unit_process_multiple_status(in_unit : @Objc2Runtime.Ptr, io_action_flags : Bytes, in_time_stamp : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt), in_number_frames : UInt, in_number_input_buffer_lists : UInt, in_input_buffer_lists : @Objc2Runtime.Ptr, in_number_output_buffer_lists : UInt, io_output_buffer_lists : @Objc2Runtime.Ptr) -> Int32 {
+  objc2_ffi_audio_unit_process_multiple(in_unit, io_action_flags, in_time_stamp.0, in_time_stamp.1.reinterpret_as_int64(), in_time_stamp.2, in_time_stamp.3.reinterpret_as_int64(), in_time_stamp.4, in_time_stamp.5, in_time_stamp.6.reinterpret_as_int(), in_time_stamp.7.reinterpret_as_int(), in_time_stamp.8.reinterpret_as_int(), in_time_stamp.9, in_time_stamp.10, in_time_stamp.11, in_time_stamp.12, in_time_stamp.13.reinterpret_as_int(), in_time_stamp.14.reinterpret_as_int(), in_number_frames.reinterpret_as_int(), in_number_input_buffer_lists.reinterpret_as_int(), in_input_buffer_lists, in_number_output_buffer_lists.reinterpret_as_int(), io_output_buffer_lists)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/audiotoolbox/audiounitprocessmultiple(_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `audio_unit_process_multiple_status` returns the raw code.
-pub fn audio_unit_process_multiple(in_unit : @Objc2Runtime.Ptr, io_action_flags : Bytes, in_time_stamp : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt), in_number_frames : UInt, in_number_input_buffer_lists : UInt, in_input_buffer_lists : @Objc2Runtime.Ptr, in_number_output_buffer_lists : UInt) -> CFType raise @Objc2Runtime.StatusError {
-  let (objc2_s, objc2_v) = audio_unit_process_multiple_status(in_unit, io_action_flags, in_time_stamp, in_number_frames, in_number_input_buffer_lists, in_input_buffer_lists, in_number_output_buffer_lists)
-  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
-  objc2_v
+pub fn audio_unit_process_multiple(in_unit : @Objc2Runtime.Ptr, io_action_flags : Bytes, in_time_stamp : (Double, UInt64, Double, UInt64, Int32, Int32, UInt, UInt, UInt, Int32, Int32, Int32, Int32, UInt, UInt), in_number_frames : UInt, in_number_input_buffer_lists : UInt, in_input_buffer_lists : @Objc2Runtime.Ptr, in_number_output_buffer_lists : UInt, io_output_buffer_lists : @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError {
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, audio_unit_process_multiple_status(in_unit, io_action_flags, in_time_stamp, in_number_frames, in_number_input_buffer_lists, in_input_buffer_lists, in_number_output_buffer_lists, io_output_buffer_lists))
 }
 
 ///|

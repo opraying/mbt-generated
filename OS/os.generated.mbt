@@ -794,6 +794,102 @@ pub fn OS_os_workgroup_parallel::debug_description() -> String? {
 }
 
 ///|
+/// C enum `OsClockid`. Cases are `OsClockid::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct OsClockid(UInt)
+
+pub extend OsClockid with Eq::{equal, not_equal}
+
+pub extend OsClockid with Hash::{hash, hash_combine}
+
+pub extend OsClockid with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend OsClockid with @debug.Debug::{to_repr}
+
+pub impl Show for OsClockid with output(self, logger) {
+  logger.write_string("OsClockid(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend OsClockid with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for OsClockid with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for OsClockid with from_raw(raw) {
+  OsClockid(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend OsClockid with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `OsUnfairLockFlags`. Cases are `OsUnfairLockFlags::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct OsUnfairLockFlags(UInt)
+
+pub extend OsUnfairLockFlags with Eq::{equal, not_equal}
+
+pub extend OsUnfairLockFlags with Hash::{hash, hash_combine}
+
+pub extend OsUnfairLockFlags with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend OsUnfairLockFlags with @debug.Debug::{to_repr}
+
+pub impl Show for OsUnfairLockFlags with output(self, logger) {
+  logger.write_string("OsUnfairLockFlags(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend OsUnfairLockFlags with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for OsUnfairLockFlags with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for OsUnfairLockFlags with from_raw(raw) {
+  OsUnfairLockFlags(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend OsUnfairLockFlags with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `OsActivityFlag`. Cases are `OsActivityFlag::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct OsActivityFlag(UInt)
+
+pub extend OsActivityFlag with Eq::{equal, not_equal}
+
+pub extend OsActivityFlag with Hash::{hash, hash_combine}
+
+pub extend OsActivityFlag with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend OsActivityFlag with @debug.Debug::{to_repr}
+
+pub impl Show for OsActivityFlag with output(self, logger) {
+  logger.write_string("OsActivityFlag(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend OsActivityFlag with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for OsActivityFlag with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for OsActivityFlag with from_raw(raw) {
+  OsActivityFlag(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend OsActivityFlag with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
 pub const API_TO_BE_DEPRECATED : Int64 = 100000L
 
 ///|
@@ -869,6 +965,11 @@ pub const OS_LOCK_API_VERSION : Int64 = 20160309L
 pub const OS_ACTIVITY_OBJECT_API : Int64 = 1L
 
 ///|
+pub fn OsClockid::clock_mach_absolute_time() -> OsClockid {
+  OsClockid(OS_CLOCK_MACH_ABSOLUTE_TIME)
+}
+
+/// Raw value of `OsClockid::clock_mach_absolute_time()` (usable as a `match` pattern on `.0`).
 pub const OS_CLOCK_MACH_ABSOLUTE_TIME : UInt = 32U
 
 ///|
@@ -983,6 +1084,11 @@ pub const OS_SIGNPOST_INTERVAL_END : Int = 2
 /// temporarily before blocking, particularly useful when the holder of the
 /// lock is on core. This should only be used for locks where the protected
 /// critical section is always extremely short.
+pub fn OsUnfairLockFlags::flag_none() -> OsUnfairLockFlags {
+  OsUnfairLockFlags(OS_UNFAIR_LOCK_FLAG_NONE)
+}
+
+/// Raw value of `OsUnfairLockFlags::flag_none()` (usable as a `match` pattern on `.0`).
 pub const OS_UNFAIR_LOCK_FLAG_NONE : UInt = 0U
 
 ///|
@@ -990,6 +1096,11 @@ pub const OS_UNFAIR_LOCK_FLAG_NONE : UInt = 0U
 /// temporarily before blocking, particularly useful when the holder of the
 /// lock is on core. This should only be used for locks where the protected
 /// critical section is always extremely short.
+pub fn OsUnfairLockFlags::flag_adaptive_spin() -> OsUnfairLockFlags {
+  OsUnfairLockFlags(OS_UNFAIR_LOCK_FLAG_ADAPTIVE_SPIN)
+}
+
+/// Raw value of `OsUnfairLockFlags::flag_adaptive_spin()` (usable as a `match` pattern on `.0`).
 pub const OS_UNFAIR_LOCK_FLAG_ADAPTIVE_SPIN : UInt = 262144U
 
 ///|
@@ -1009,6 +1120,11 @@ pub const OS_UNFAIR_LOCK_FLAG_ADAPTIVE_SPIN : UInt = 262144U
 ///
 /// Passing both OS_ACTIVITY_FLAG_DETACHED and OS_ACTIVITY_FLAG_IF_NONE_PRESENT
 /// is undefined.
+pub fn OsActivityFlag::default() -> OsActivityFlag {
+  OsActivityFlag(OS_ACTIVITY_FLAG_DEFAULT)
+}
+
+/// Raw value of `OsActivityFlag::default()` (usable as a `match` pattern on `.0`).
 pub const OS_ACTIVITY_FLAG_DEFAULT : UInt = 0U
 
 ///|
@@ -1028,6 +1144,11 @@ pub const OS_ACTIVITY_FLAG_DEFAULT : UInt = 0U
 ///
 /// Passing both OS_ACTIVITY_FLAG_DETACHED and OS_ACTIVITY_FLAG_IF_NONE_PRESENT
 /// is undefined.
+pub fn OsActivityFlag::detached() -> OsActivityFlag {
+  OsActivityFlag(OS_ACTIVITY_FLAG_DETACHED)
+}
+
+/// Raw value of `OsActivityFlag::detached()` (usable as a `match` pattern on `.0`).
 pub const OS_ACTIVITY_FLAG_DETACHED : UInt = 1U
 
 ///|
@@ -1047,6 +1168,11 @@ pub const OS_ACTIVITY_FLAG_DETACHED : UInt = 1U
 ///
 /// Passing both OS_ACTIVITY_FLAG_DETACHED and OS_ACTIVITY_FLAG_IF_NONE_PRESENT
 /// is undefined.
+pub fn OsActivityFlag::if_none_present() -> OsActivityFlag {
+  OsActivityFlag(OS_ACTIVITY_FLAG_IF_NONE_PRESENT)
+}
+
+/// Raw value of `OsActivityFlag::if_none_present()` (usable as a `match` pattern on `.0`).
 pub const OS_ACTIVITY_FLAG_IF_NONE_PRESENT : UInt = 2U
 
 ///|
@@ -1746,18 +1872,18 @@ extern "C" fn objc2_ffi_os_unfair_lock_lock_with_flags(lock : @Objc2Runtime.Ptr,
 ///   Flags to alter the behavior of the lock. See os_unfair_lock_flags_t.
 ///
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
-pub fn os_unfair_lock_lock_with_flags(lock : @Objc2Runtime.Ptr, flags : UInt) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn os_unfair_lock_lock_with_flags(lock : @Objc2Runtime.Ptr, flags : OsUnfairLockFlags) -> Unit raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("os_unfair_lock_lock_with_flags", b"os_unfair_lock_lock_with_flags")
   @Objc2Runtime.require_os("os_unfair_lock_lock_with_flags", 150000, 180000, 180000, 110000, 20000, 180000)
-  objc2_ffi_os_unfair_lock_lock_with_flags(lock, flags.reinterpret_as_int())
+  objc2_ffi_os_unfair_lock_lock_with_flags(lock, @Objc2Runtime.enum_to_i32(flags))
 }
 
 ///|
 #borrow(dso, description, activity)
 extern "C" fn objc2_ffi__os_activity_create(dso : @Objc2Runtime.Ptr, description : Bytes, activity : Object, flags : Int32) -> NullableObject = "objc2__os_activity_create"
 
-pub fn _os_activity_create(dso : @Objc2Runtime.Ptr, description : String, activity : Object, flags : UInt) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi__os_activity_create(dso, @Objc2Runtime.cstring(description), activity, flags.reinterpret_as_int()), "_os_activity_create"))
+pub fn _os_activity_create(dso : @Objc2Runtime.Ptr, description : String, activity : Object, flags : OsActivityFlag) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi__os_activity_create(dso, @Objc2Runtime.cstring(description), activity, @Objc2Runtime.enum_to_i32(flags)), "_os_activity_create"))
 }
 
 ///|
@@ -1773,7 +1899,7 @@ pub fn _os_activity_label_useraction(dso : @Objc2Runtime.Ptr, name : String) -> 
 
 ///|
 /// Do not use directly because your description will not be preserved.
-pub fn _os_activity_initiate(dso : @Objc2Runtime.Ptr, description : String, flags : UInt, activity_block : () -> Unit) -> Unit {
+pub fn _os_activity_initiate(dso : @Objc2Runtime.Ptr, description : String, flags : OsActivityFlag, activity_block : () -> Unit) -> Unit {
   _os_activity_initiate_raw(dso, description, flags, @Objc2Runtime.block_void(activity_block).unwrap())
 }
 
@@ -1783,8 +1909,8 @@ extern "C" fn objc2_ffi__os_activity_initiate(dso : @Objc2Runtime.Ptr, descripti
 
 /// Raw form of `_os_activity_initiate`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn _os_activity_initiate_raw(dso : @Objc2Runtime.Ptr, description : String, flags : UInt, activity_block : @Objc2Runtime.Block) -> Unit {
-  objc2_ffi__os_activity_initiate(dso, @Objc2Runtime.cstring(description), flags.reinterpret_as_int(), activity_block)
+pub fn _os_activity_initiate_raw(dso : @Objc2Runtime.Ptr, description : String, flags : OsActivityFlag, activity_block : @Objc2Runtime.Block) -> Unit {
+  objc2_ffi__os_activity_initiate(dso, @Objc2Runtime.cstring(description), @Objc2Runtime.enum_to_i32(flags), activity_block)
 }
 
 ///|
@@ -1792,8 +1918,8 @@ pub fn _os_activity_initiate_raw(dso : @Objc2Runtime.Ptr, description : String, 
 extern "C" fn objc2_ffi__os_activity_initiate_f(dso : @Objc2Runtime.Ptr, description : Bytes, flags : Int32, context : @Objc2Runtime.Ptr, function : @Objc2Runtime.Ptr) -> Unit = "_os_activity_initiate_f"
 
 /// Do not use directly because your description will not be preserved.
-pub fn _os_activity_initiate_f(dso : @Objc2Runtime.Ptr, description : String, flags : UInt, context : @Objc2Runtime.Ptr, function : @Objc2Runtime.Ptr) -> Unit {
-  objc2_ffi__os_activity_initiate_f(dso, @Objc2Runtime.cstring(description), flags.reinterpret_as_int(), context, function)
+pub fn _os_activity_initiate_f(dso : @Objc2Runtime.Ptr, description : String, flags : OsActivityFlag, context : @Objc2Runtime.Ptr, function : @Objc2Runtime.Ptr) -> Unit {
+  objc2_ffi__os_activity_initiate_f(dso, @Objc2Runtime.cstring(description), @Objc2Runtime.enum_to_i32(flags), context, function)
 }
 
 ///|
@@ -1930,8 +2056,8 @@ extern "C" fn objc2_ffi__os_activity_start(dso : @Objc2Runtime.Ptr, description 
 ///
 /// Deprecated (SDK): macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. use combination of os_activity_create and os_activity_apply/os_activity_scope.
 #deprecated("Apple SDK: macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, visionOS 1.0. use combination of os_activity_create and os_activity_apply/os_activity_scope.")
-pub fn _os_activity_start(dso : @Objc2Runtime.Ptr, description : String, flags : UInt) -> @Foundation.NSObject {
-  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi__os_activity_start(dso, @Objc2Runtime.cstring(description), flags.reinterpret_as_int()), "_os_activity_start"))
+pub fn _os_activity_start(dso : @Objc2Runtime.Ptr, description : String, flags : OsActivityFlag) -> @Foundation.NSObject {
+  @Foundation.NSObject::from_object(@Objc2Runtime.nonnull_object(objc2_ffi__os_activity_start(dso, @Objc2Runtime.cstring(description), @Objc2Runtime.enum_to_i32(flags)), "_os_activity_start"))
 }
 
 ///|

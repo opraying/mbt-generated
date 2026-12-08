@@ -338,6 +338,38 @@ pub impl @Objc2Runtime.CEnum for CSSM_DB_RECORDTYPE with from_raw(raw) {
 pub extend CSSM_DB_RECORDTYPE with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
+/// C enum `ExtensionDataFormat`. Cases are `ExtensionDataFormat::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct ExtensionDataFormat(UInt)
+
+pub extend ExtensionDataFormat with Eq::{equal, not_equal}
+
+pub extend ExtensionDataFormat with Hash::{hash, hash_combine}
+
+pub extend ExtensionDataFormat with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend ExtensionDataFormat with @debug.Debug::{to_repr}
+
+pub impl Show for ExtensionDataFormat with output(self, logger) {
+  logger.write_string("ExtensionDataFormat(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend ExtensionDataFormat with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for ExtensionDataFormat with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for ExtensionDataFormat with from_raw(raw) {
+  ExtensionDataFormat(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend ExtensionDataFormat with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
 /// C enum `SecCredentialType`. Cases are `SecCredentialType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
@@ -432,6 +464,38 @@ pub impl @Objc2Runtime.CEnum for SecKeyOperationType with from_raw(raw) {
 }
 
 pub extend SecKeyOperationType with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `CssmAppledlOpenParametersMask`. Cases are `CssmAppledlOpenParametersMask::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct CssmAppledlOpenParametersMask(UInt)
+
+pub extend CssmAppledlOpenParametersMask with Eq::{equal, not_equal}
+
+pub extend CssmAppledlOpenParametersMask with Hash::{hash, hash_combine}
+
+pub extend CssmAppledlOpenParametersMask with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend CssmAppledlOpenParametersMask with @debug.Debug::{to_repr}
+
+pub impl Show for CssmAppledlOpenParametersMask with output(self, logger) {
+  logger.write_string("CssmAppledlOpenParametersMask(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend CssmAppledlOpenParametersMask with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for CssmAppledlOpenParametersMask with to_raw(self) {
+  self.0.reinterpret_as_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for CssmAppledlOpenParametersMask with from_raw(raw) {
+  CssmAppledlOpenParametersMask(raw.to_int().reinterpret_as_uint())
+}
+
+pub extend CssmAppledlOpenParametersMask with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `SecAuthenticationType`. Cases are `SecAuthenticationType::<case>()`; the raw C constants stay
@@ -688,6 +752,102 @@ pub impl @Objc2Runtime.CEnum for SSLCiphersuiteGroup with from_raw(raw) {
 }
 
 pub extend SSLCiphersuiteGroup with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `TlsProtocolVersion`. Cases are `TlsProtocolVersion::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct TlsProtocolVersion(UInt16)
+
+pub extend TlsProtocolVersion with Eq::{equal, not_equal}
+
+pub extend TlsProtocolVersion with Hash::{hash, hash_combine}
+
+pub extend TlsProtocolVersion with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend TlsProtocolVersion with @debug.Debug::{to_repr}
+
+pub impl Show for TlsProtocolVersion with output(self, logger) {
+  logger.write_string("TlsProtocolVersion(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend TlsProtocolVersion with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for TlsProtocolVersion with to_raw(self) {
+  self.0.to_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for TlsProtocolVersion with from_raw(raw) {
+  TlsProtocolVersion(raw.to_int().to_uint16())
+}
+
+pub extend TlsProtocolVersion with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `TlsCiphersuite`. Cases are `TlsCiphersuite::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct TlsCiphersuite(UInt16)
+
+pub extend TlsCiphersuite with Eq::{equal, not_equal}
+
+pub extend TlsCiphersuite with Hash::{hash, hash_combine}
+
+pub extend TlsCiphersuite with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend TlsCiphersuite with @debug.Debug::{to_repr}
+
+pub impl Show for TlsCiphersuite with output(self, logger) {
+  logger.write_string("TlsCiphersuite(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend TlsCiphersuite with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for TlsCiphersuite with to_raw(self) {
+  self.0.to_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for TlsCiphersuite with from_raw(raw) {
+  TlsCiphersuite(raw.to_int().to_uint16())
+}
+
+pub extend TlsCiphersuite with @Objc2Runtime.CEnum::{to_raw, from_raw}
+
+///|
+/// C enum `TlsCiphersuiteGroup`. Cases are `TlsCiphersuiteGroup::<case>()`; the raw C constants stay
+/// `pub const` for `match` patterns on `.0`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct TlsCiphersuiteGroup(UInt16)
+
+pub extend TlsCiphersuiteGroup with Eq::{equal, not_equal}
+
+pub extend TlsCiphersuiteGroup with Hash::{hash, hash_combine}
+
+pub extend TlsCiphersuiteGroup with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+
+pub extend TlsCiphersuiteGroup with @debug.Debug::{to_repr}
+
+pub impl Show for TlsCiphersuiteGroup with output(self, logger) {
+  logger.write_string("TlsCiphersuiteGroup(")
+  logger.write_string(self.0.to_string())
+  logger.write_string(")")
+}
+
+pub extend TlsCiphersuiteGroup with Show::{output, to_string}
+
+pub impl @Objc2Runtime.CEnum for TlsCiphersuiteGroup with to_raw(self) {
+  self.0.to_int().to_int64()
+}
+
+pub impl @Objc2Runtime.CEnum for TlsCiphersuiteGroup with from_raw(raw) {
+  TlsCiphersuiteGroup(raw.to_int().to_uint16())
+}
+
+pub extend TlsCiphersuiteGroup with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `SSLProtocol`. Cases are `SSLProtocol::<case>()`; the raw C constants stay
@@ -7342,14 +7502,29 @@ pub const CSSM_DB_FILESYSTEMSCAN_MODE : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/cssm_x509_dataformat_encoded
+pub fn ExtensionDataFormat::cssm_x509_dataformat_encoded() -> ExtensionDataFormat {
+  ExtensionDataFormat(CSSM_X509_DATAFORMAT_ENCODED)
+}
+
+/// Raw value of `ExtensionDataFormat::cssm_x509_dataformat_encoded()` (usable as a `match` pattern on `.0`).
 pub const CSSM_X509_DATAFORMAT_ENCODED : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/cssm_x509_dataformat_parsed
+pub fn ExtensionDataFormat::cssm_x509_dataformat_parsed() -> ExtensionDataFormat {
+  ExtensionDataFormat(CSSM_X509_DATAFORMAT_PARSED)
+}
+
+/// Raw value of `ExtensionDataFormat::cssm_x509_dataformat_parsed()` (usable as a `match` pattern on `.0`).
 pub const CSSM_X509_DATAFORMAT_PARSED : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/cssm_x509_dataformat_pair
+pub fn ExtensionDataFormat::cssm_x509_dataformat_pair() -> ExtensionDataFormat {
+  ExtensionDataFormat(CSSM_X509_DATAFORMAT_PAIR)
+}
+
+/// Raw value of `ExtensionDataFormat::cssm_x509_dataformat_pair()` (usable as a `match` pattern on `.0`).
 pub const CSSM_X509_DATAFORMAT_PAIR : UInt = 2U
 
 ///|
@@ -10998,6 +11173,11 @@ pub const CSSM_APPLEDL_OPEN_PARAMETERS_VERSION : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/kcssm_appledl_mask_mode
+pub fn CssmAppledlOpenParametersMask::k_cssm_appledl_mask_mode() -> CssmAppledlOpenParametersMask {
+  CssmAppledlOpenParametersMask(kCSSM_APPLEDL_MASK_MODE)
+}
+
+/// Raw value of `CssmAppledlOpenParametersMask::k_cssm_appledl_mask_mode()` (usable as a `match` pattern on `.0`).
 pub let kCSSM_APPLEDL_MASK_MODE : UInt = 1U
 
 ///|
@@ -13070,154 +13250,344 @@ pub let kSSLCiphersuiteGroupATSFCP_v2_1 : Int = 5
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_protocol_version_t/tlsv10
+pub fn TlsProtocolVersion::tlsv10() -> TlsProtocolVersion {
+  TlsProtocolVersion(tls_protocol_version_TLSv10)
+}
+
+/// Raw value of `TlsProtocolVersion::tlsv10()` (usable as a `match` pattern on `.0`).
 pub let tls_protocol_version_TLSv10 : UInt16 = 769
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_protocol_version_t/tlsv11
+pub fn TlsProtocolVersion::tlsv11() -> TlsProtocolVersion {
+  TlsProtocolVersion(tls_protocol_version_TLSv11)
+}
+
+/// Raw value of `TlsProtocolVersion::tlsv11()` (usable as a `match` pattern on `.0`).
 pub let tls_protocol_version_TLSv11 : UInt16 = 770
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_protocol_version_t/tlsv12
+pub fn TlsProtocolVersion::tlsv12() -> TlsProtocolVersion {
+  TlsProtocolVersion(tls_protocol_version_TLSv12)
+}
+
+/// Raw value of `TlsProtocolVersion::tlsv12()` (usable as a `match` pattern on `.0`).
 pub let tls_protocol_version_TLSv12 : UInt16 = 771
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_protocol_version_t/tlsv13
+pub fn TlsProtocolVersion::tlsv13() -> TlsProtocolVersion {
+  TlsProtocolVersion(tls_protocol_version_TLSv13)
+}
+
+/// Raw value of `TlsProtocolVersion::tlsv13()` (usable as a `match` pattern on `.0`).
 pub let tls_protocol_version_TLSv13 : UInt16 = 772
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_protocol_version_t/dtlsv10
+pub fn TlsProtocolVersion::dtlsv10() -> TlsProtocolVersion {
+  TlsProtocolVersion(tls_protocol_version_DTLSv10)
+}
+
+/// Raw value of `TlsProtocolVersion::dtlsv10()` (usable as a `match` pattern on `.0`).
 pub let tls_protocol_version_DTLSv10 : UInt16 = 65279
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_protocol_version_t/dtlsv12
+pub fn TlsProtocolVersion::dtlsv12() -> TlsProtocolVersion {
+  TlsProtocolVersion(tls_protocol_version_DTLSv12)
+}
+
+/// Raw value of `TlsProtocolVersion::dtlsv12()` (usable as a `match` pattern on `.0`).
 pub let tls_protocol_version_DTLSv12 : UInt16 = 65277
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/rsa_with_3des_ede_cbc_sha
+pub fn TlsCiphersuite::rsa_with_3des_ede_cbc_sha() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_RSA_WITH_3DES_EDE_CBC_SHA)
+}
+
+/// Raw value of `TlsCiphersuite::rsa_with_3des_ede_cbc_sha()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_RSA_WITH_3DES_EDE_CBC_SHA : UInt16 = 10
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/rsa_with_aes_128_cbc_sha
+pub fn TlsCiphersuite::rsa_with_aes_128_cbc_sha() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_RSA_WITH_AES_128_CBC_SHA)
+}
+
+/// Raw value of `TlsCiphersuite::rsa_with_aes_128_cbc_sha()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_RSA_WITH_AES_128_CBC_SHA : UInt16 = 47
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/rsa_with_aes_256_cbc_sha
+pub fn TlsCiphersuite::rsa_with_aes_256_cbc_sha() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_RSA_WITH_AES_256_CBC_SHA)
+}
+
+/// Raw value of `TlsCiphersuite::rsa_with_aes_256_cbc_sha()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_RSA_WITH_AES_256_CBC_SHA : UInt16 = 53
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/rsa_with_aes_128_gcm_sha256
+pub fn TlsCiphersuite::rsa_with_aes_128_gcm_sha256() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_RSA_WITH_AES_128_GCM_SHA256)
+}
+
+/// Raw value of `TlsCiphersuite::rsa_with_aes_128_gcm_sha256()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_RSA_WITH_AES_128_GCM_SHA256 : UInt16 = 156
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/rsa_with_aes_256_gcm_sha384
+pub fn TlsCiphersuite::rsa_with_aes_256_gcm_sha384() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_RSA_WITH_AES_256_GCM_SHA384)
+}
+
+/// Raw value of `TlsCiphersuite::rsa_with_aes_256_gcm_sha384()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_RSA_WITH_AES_256_GCM_SHA384 : UInt16 = 157
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/rsa_with_aes_128_cbc_sha256
+pub fn TlsCiphersuite::rsa_with_aes_128_cbc_sha256() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_RSA_WITH_AES_128_CBC_SHA256)
+}
+
+/// Raw value of `TlsCiphersuite::rsa_with_aes_128_cbc_sha256()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_RSA_WITH_AES_128_CBC_SHA256 : UInt16 = 60
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/rsa_with_aes_256_cbc_sha256
+pub fn TlsCiphersuite::rsa_with_aes_256_cbc_sha256() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_RSA_WITH_AES_256_CBC_SHA256)
+}
+
+/// Raw value of `TlsCiphersuite::rsa_with_aes_256_cbc_sha256()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_RSA_WITH_AES_256_CBC_SHA256 : UInt16 = 61
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_ecdsa_with_3des_ede_cbc_sha
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_3des_ede_cbc_sha() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_ecdsa_with_3des_ede_cbc_sha()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA : UInt16 = 49160
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_ecdsa_with_aes_128_cbc_sha
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_128_cbc_sha() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_ECDSA_WITH_AES_128_CBC_SHA)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_ecdsa_with_aes_128_cbc_sha()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_ECDSA_WITH_AES_128_CBC_SHA : UInt16 = 49161
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_ecdsa_with_aes_256_cbc_sha
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_256_cbc_sha() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_ECDSA_WITH_AES_256_CBC_SHA)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_ecdsa_with_aes_256_cbc_sha()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_ECDSA_WITH_AES_256_CBC_SHA : UInt16 = 49162
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_rsa_with_3des_ede_cbc_sha
+pub fn TlsCiphersuite::ecdhe_rsa_with_3des_ede_cbc_sha() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_rsa_with_3des_ede_cbc_sha()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA : UInt16 = 49170
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_rsa_with_aes_128_cbc_sha
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_128_cbc_sha() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_RSA_WITH_AES_128_CBC_SHA)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_rsa_with_aes_128_cbc_sha()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_RSA_WITH_AES_128_CBC_SHA : UInt16 = 49171
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_rsa_with_aes_256_cbc_sha
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_256_cbc_sha() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_RSA_WITH_AES_256_CBC_SHA)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_rsa_with_aes_256_cbc_sha()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_RSA_WITH_AES_256_CBC_SHA : UInt16 = 49172
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_ecdsa_with_aes_128_cbc_sha256
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_128_cbc_sha256() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_ecdsa_with_aes_128_cbc_sha256()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256 : UInt16 = 49187
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_ecdsa_with_aes_256_cbc_sha384
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_256_cbc_sha384() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_ecdsa_with_aes_256_cbc_sha384()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384 : UInt16 = 49188
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_rsa_with_aes_128_cbc_sha256
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_128_cbc_sha256() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_RSA_WITH_AES_128_CBC_SHA256)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_rsa_with_aes_128_cbc_sha256()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_RSA_WITH_AES_128_CBC_SHA256 : UInt16 = 49191
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_rsa_with_aes_256_cbc_sha384
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_256_cbc_sha384() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_RSA_WITH_AES_256_CBC_SHA384)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_rsa_with_aes_256_cbc_sha384()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_RSA_WITH_AES_256_CBC_SHA384 : UInt16 = 49192
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_ecdsa_with_aes_128_gcm_sha256
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_128_gcm_sha256() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_ecdsa_with_aes_128_gcm_sha256()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 : UInt16 = 49195
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_ecdsa_with_aes_256_gcm_sha384
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_256_gcm_sha384() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_ecdsa_with_aes_256_gcm_sha384()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 : UInt16 = 49196
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_rsa_with_aes_128_gcm_sha256
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_128_gcm_sha256() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_RSA_WITH_AES_128_GCM_SHA256)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_rsa_with_aes_128_gcm_sha256()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_RSA_WITH_AES_128_GCM_SHA256 : UInt16 = 49199
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_rsa_with_aes_256_gcm_sha384
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_256_gcm_sha384() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_RSA_WITH_AES_256_GCM_SHA384)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_rsa_with_aes_256_gcm_sha384()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_RSA_WITH_AES_256_GCM_SHA384 : UInt16 = 49200
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_rsa_with_chacha20_poly1305_sha256
+pub fn TlsCiphersuite::ecdhe_rsa_with_chacha20_poly1305_sha256() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_rsa_with_chacha20_poly1305_sha256()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 : UInt16 = 52392
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/ecdhe_ecdsa_with_chacha20_poly1305_sha256
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_chacha20_poly1305_sha256() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256)
+}
+
+/// Raw value of `TlsCiphersuite::ecdhe_ecdsa_with_chacha20_poly1305_sha256()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 : UInt16 = 52393
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/aes_128_gcm_sha256
+pub fn TlsCiphersuite::aes_128_gcm_sha256() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_AES_128_GCM_SHA256)
+}
+
+/// Raw value of `TlsCiphersuite::aes_128_gcm_sha256()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_AES_128_GCM_SHA256 : UInt16 = 4865
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/aes_256_gcm_sha384
+pub fn TlsCiphersuite::aes_256_gcm_sha384() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_AES_256_GCM_SHA384)
+}
+
+/// Raw value of `TlsCiphersuite::aes_256_gcm_sha384()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_AES_256_GCM_SHA384 : UInt16 = 4866
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_t/chacha20_poly1305_sha256
+pub fn TlsCiphersuite::chacha20_poly1305_sha256() -> TlsCiphersuite {
+  TlsCiphersuite(tls_ciphersuite_CHACHA20_POLY1305_SHA256)
+}
+
+/// Raw value of `TlsCiphersuite::chacha20_poly1305_sha256()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_CHACHA20_POLY1305_SHA256 : UInt16 = 4867
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_group_t/default
+pub fn TlsCiphersuiteGroup::default() -> TlsCiphersuiteGroup {
+  TlsCiphersuiteGroup(tls_ciphersuite_group_default)
+}
+
+/// Raw value of `TlsCiphersuiteGroup::default()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_group_default : UInt16 = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_group_t/compatibility
+pub fn TlsCiphersuiteGroup::compatibility() -> TlsCiphersuiteGroup {
+  TlsCiphersuiteGroup(tls_ciphersuite_group_compatibility)
+}
+
+/// Raw value of `TlsCiphersuiteGroup::compatibility()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_group_compatibility : UInt16 = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_group_t/legacy
+pub fn TlsCiphersuiteGroup::legacy() -> TlsCiphersuiteGroup {
+  TlsCiphersuiteGroup(tls_ciphersuite_group_legacy)
+}
+
+/// Raw value of `TlsCiphersuiteGroup::legacy()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_group_legacy : UInt16 = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_group_t/ats
+pub fn TlsCiphersuiteGroup::ats() -> TlsCiphersuiteGroup {
+  TlsCiphersuiteGroup(tls_ciphersuite_group_ats)
+}
+
+/// Raw value of `TlsCiphersuiteGroup::ats()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_group_ats : UInt16 = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_group_t/ats_compatibility
+pub fn TlsCiphersuiteGroup::ats_compatibility() -> TlsCiphersuiteGroup {
+  TlsCiphersuiteGroup(tls_ciphersuite_group_ats_compatibility)
+}
+
+/// Raw value of `TlsCiphersuiteGroup::ats_compatibility()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_group_ats_compatibility : UInt16 = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/security/tls_ciphersuite_group_t/ats_fcp_v2_1
+pub fn TlsCiphersuiteGroup::ats_fcp_v2_1() -> TlsCiphersuiteGroup {
+  TlsCiphersuiteGroup(tls_ciphersuite_group_ats_fcp_v2_1)
+}
+
+/// Raw value of `TlsCiphersuiteGroup::ats_fcp_v2_1()` (usable as a `match` pattern on `.0`).
 pub let tls_ciphersuite_group_ats_fcp_v2_1 : UInt16 = 5
 
 ///|
@@ -22462,8 +22832,8 @@ extern "C" fn objc2_ffi_sec_protocol_metadata_get_negotiated_tls_protocol_versio
 /// Returns: A `tls_protocol_version_t` value.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_tls_protocol_version(_:)
-pub fn sec_protocol_metadata_get_negotiated_tls_protocol_version(metadata : Object) -> UInt16 {
-  (objc2_ffi_sec_protocol_metadata_get_negotiated_tls_protocol_version(metadata)).to_uint16()
+pub fn sec_protocol_metadata_get_negotiated_tls_protocol_version(metadata : Object) -> TlsProtocolVersion {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sec_protocol_metadata_get_negotiated_tls_protocol_version(metadata)) : TlsProtocolVersion)
 }
 
 ///|
@@ -22499,8 +22869,8 @@ extern "C" fn objc2_ffi_sec_protocol_metadata_get_negotiated_tls_ciphersuite(met
 /// Returns: A `tls_ciphersuite_t`.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_metadata_get_negotiated_tls_ciphersuite(_:)
-pub fn sec_protocol_metadata_get_negotiated_tls_ciphersuite(metadata : Object) -> UInt16 {
-  (objc2_ffi_sec_protocol_metadata_get_negotiated_tls_ciphersuite(metadata)).to_uint16()
+pub fn sec_protocol_metadata_get_negotiated_tls_ciphersuite(metadata : Object) -> TlsCiphersuite {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sec_protocol_metadata_get_negotiated_tls_ciphersuite(metadata)) : TlsCiphersuite)
 }
 
 ///|
@@ -22711,8 +23081,8 @@ extern "C" fn objc2_ffi_sec_protocol_options_append_tls_ciphersuite(options : Ob
 ///   A `tls_ciphersuite_t` value.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_append_tls_ciphersuite(_:_:)
-pub fn sec_protocol_options_append_tls_ciphersuite(options : Object, ciphersuite : UInt16) -> Unit {
-  objc2_ffi_sec_protocol_options_append_tls_ciphersuite(options, ciphersuite.to_int())
+pub fn sec_protocol_options_append_tls_ciphersuite(options : Object, ciphersuite : TlsCiphersuite) -> Unit {
+  objc2_ffi_sec_protocol_options_append_tls_ciphersuite(options, @Objc2Runtime.enum_to_i32(ciphersuite))
 }
 
 ///|
@@ -22750,8 +23120,8 @@ extern "C" fn objc2_ffi_sec_protocol_options_append_tls_ciphersuite_group(option
 ///   A tls_ciphersuite_group_t value.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_append_tls_ciphersuite_group(_:_:)
-pub fn sec_protocol_options_append_tls_ciphersuite_group(options : Object, group : UInt16) -> Unit {
-  objc2_ffi_sec_protocol_options_append_tls_ciphersuite_group(options, group.to_int())
+pub fn sec_protocol_options_append_tls_ciphersuite_group(options : Object, group : TlsCiphersuiteGroup) -> Unit {
+  objc2_ffi_sec_protocol_options_append_tls_ciphersuite_group(options, @Objc2Runtime.enum_to_i32(group))
 }
 
 ///|
@@ -22810,8 +23180,8 @@ extern "C" fn objc2_ffi_sec_protocol_options_set_min_tls_protocol_version(option
 ///   A tls_protocol_version_t enum value.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_min_tls_protocol_version(_:_:)
-pub fn sec_protocol_options_set_min_tls_protocol_version(options : Object, version : UInt16) -> Unit {
-  objc2_ffi_sec_protocol_options_set_min_tls_protocol_version(options, version.to_int())
+pub fn sec_protocol_options_set_min_tls_protocol_version(options : Object, version : TlsProtocolVersion) -> Unit {
+  objc2_ffi_sec_protocol_options_set_min_tls_protocol_version(options, @Objc2Runtime.enum_to_i32(version))
 }
 
 ///|
@@ -22822,8 +23192,8 @@ extern "C" fn objc2_ffi_sec_protocol_options_get_default_min_tls_protocol_versio
 /// Returns: The default minimum TLS version.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_get_default_min_tls_protocol_version()
-pub fn sec_protocol_options_get_default_min_tls_protocol_version() -> UInt16 {
-  (objc2_ffi_sec_protocol_options_get_default_min_tls_protocol_version()).to_uint16()
+pub fn sec_protocol_options_get_default_min_tls_protocol_version() -> TlsProtocolVersion {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sec_protocol_options_get_default_min_tls_protocol_version()) : TlsProtocolVersion)
 }
 
 ///|
@@ -22834,8 +23204,8 @@ extern "C" fn objc2_ffi_sec_protocol_options_get_default_min_dtls_protocol_versi
 /// Returns: The default minimum DTLS version.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_get_default_min_dtls_protocol_version()
-pub fn sec_protocol_options_get_default_min_dtls_protocol_version() -> UInt16 {
-  (objc2_ffi_sec_protocol_options_get_default_min_dtls_protocol_version()).to_uint16()
+pub fn sec_protocol_options_get_default_min_dtls_protocol_version() -> TlsProtocolVersion {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sec_protocol_options_get_default_min_dtls_protocol_version()) : TlsProtocolVersion)
 }
 
 ///|
@@ -22873,8 +23243,8 @@ extern "C" fn objc2_ffi_sec_protocol_options_set_max_tls_protocol_version(option
 ///   A tls_protocol_version_t enum value.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_set_max_tls_protocol_version(_:_:)
-pub fn sec_protocol_options_set_max_tls_protocol_version(options : Object, version : UInt16) -> Unit {
-  objc2_ffi_sec_protocol_options_set_max_tls_protocol_version(options, version.to_int())
+pub fn sec_protocol_options_set_max_tls_protocol_version(options : Object, version : TlsProtocolVersion) -> Unit {
+  objc2_ffi_sec_protocol_options_set_max_tls_protocol_version(options, @Objc2Runtime.enum_to_i32(version))
 }
 
 ///|
@@ -22885,8 +23255,8 @@ extern "C" fn objc2_ffi_sec_protocol_options_get_default_max_tls_protocol_versio
 /// Returns: The default maximum TLS version.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_get_default_max_tls_protocol_version()
-pub fn sec_protocol_options_get_default_max_tls_protocol_version() -> UInt16 {
-  (objc2_ffi_sec_protocol_options_get_default_max_tls_protocol_version()).to_uint16()
+pub fn sec_protocol_options_get_default_max_tls_protocol_version() -> TlsProtocolVersion {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sec_protocol_options_get_default_max_tls_protocol_version()) : TlsProtocolVersion)
 }
 
 ///|
@@ -22897,8 +23267,8 @@ extern "C" fn objc2_ffi_sec_protocol_options_get_default_max_dtls_protocol_versi
 /// Returns: The default maximum DTLS version.
 ///
 /// Docs: https://developer.apple.com/documentation/security/sec_protocol_options_get_default_max_dtls_protocol_version()
-pub fn sec_protocol_options_get_default_max_dtls_protocol_version() -> UInt16 {
-  (objc2_ffi_sec_protocol_options_get_default_max_dtls_protocol_version()).to_uint16()
+pub fn sec_protocol_options_get_default_max_dtls_protocol_version() -> TlsProtocolVersion {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_sec_protocol_options_get_default_max_dtls_protocol_version()) : TlsProtocolVersion)
 }
 
 ///|

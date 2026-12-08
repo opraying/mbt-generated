@@ -775,7 +775,7 @@ int32_t objc2_es_delete_client(void *client) {
 }
 
 ///|
-static void objc2_endpoint_security_blk_v_of_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1) {
+static void objc2_endpoint_security_blk_v_of_oEsClient_ptr_invoke(void *objc2_blk, void * a0, void * a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -789,13 +789,13 @@ static void objc2_endpoint_security_blk_v_of_ptr_ptr_invoke(void *objc2_blk, voi
   }
 }
 
-static struct objc2_gen_block_desc objc2_endpoint_security_blk_v_of_ptr_ptr_desc = {
+static struct objc2_gen_block_desc objc2_endpoint_security_blk_v_of_oEsClient_ptr_desc = {
   0, sizeof(struct objc2_gen_block), objc2_block_copy_helper,
   objc2_block_dispose_helper,
-  "v24@?0^v8^v16", 0,
+  "v24@?0^{es_client_s=}8^v16", 0,
 };
 
-MOONBIT_FFI_EXPORT void *objc2_endpoint_security_blk_v_of_ptr_ptr(void *call, void *closure) {
-  return objc2_block_from_closure(&objc2_endpoint_security_blk_v_of_ptr_ptr_desc,
-      (void (*)(void *, ...))objc2_endpoint_security_blk_v_of_ptr_ptr_invoke, call, closure);
+MOONBIT_FFI_EXPORT void *objc2_endpoint_security_blk_v_of_oEsClient_ptr(void *call, void *closure) {
+  return objc2_block_from_closure(&objc2_endpoint_security_blk_v_of_oEsClient_ptr_desc,
+      (void (*)(void *, ...))objc2_endpoint_security_blk_v_of_oEsClient_ptr_invoke, call, closure);
 }
